@@ -4,14 +4,17 @@
  */
 import { useState } from "react";
 import { useNavigate, useParams } from "@tanstack/react-router";
+import { useQueryClient } from "@tanstack/react-query";
 import { lessonAccess } from "@smriti/app-core";
-import { Button, Card, Chip, ChoiceChips, Icon, ProgressBar, ProgressRing, Text, TopBar } from "@smriti/ui-web";
+import { Button, Card, Chip, ChoiceChips, Dialog, Icon, ProgressBar, ProgressRing, Text, TopBar } from "@smriti/ui-web";
 import { TutorButton } from "../tutor/TutorButton";
 import { useServices } from "../../boot/context";
+import { resetChapter, usePreparedCheck } from "../../lib/checks";
 import { findTopic, useCatalog, type CatalogChapter } from "../../lib/content";
 import { parts, useI18n } from "../../lib/i18n";
 import { useIsPro } from "../../lib/pro";
-import { useLessonProgress, useTopicStatuses } from "../../lib/queries";
+import { LOCAL_KEYS, useLessonProgress, useTopicStatuses } from "../../lib/queries";
+import { toast } from "../../lib/toast";
 import { LoadError, NotFound, RouteLoading } from "../../shell/States";
 
 function useBack(fallback: () => void) {
@@ -23,6 +26,7 @@ export function SubjectScreen() {
   const { t } = useI18n();
   const navigate = useNavigate();
   const catalog = useCatalog();
+  const placement = usePreparedCheck("placement", subjectId);
   const statuses = useTopicStatuses().data;
   const [filter, setFilter] = useState("all");
   const back = useBack(() => void navigate({ to: "/learn" }));
@@ -40,6 +44,7 @@ export function SubjectScreen() {
     <div className="flex flex-col gap-4 pb-6" data-subject={subject.family} data-testid="lrn-01">
       <TopBar title={subject.name} onBack={back} />
       <div className="flex flex-col gap-4 px-4 md:px-8">
+        {(placement.data || placement.isError) && <Button variant="ghost" label={t("learn:LRN-01.overflow.3")} onPress={() => void navigate({ to: "/check/$kind/$scopeId", params: { kind: "placement", scopeId: subjectId } })} testID="subject-find-level" />}
         <ProgressBar value={total ? done / total : 0} label={t("learn:LRN-01.progress", { done, total, percent: Math.round(total ? (done / total) * 100 : 0) })} valueText={t("learn:LRN-01.progress", { done, total, percent: Math.round(total ? (done / total) * 100 : 0) })} />
         <Text variant="caption" tone="muted">
           {t("learn:LRN-01.progress", { done, total, percent: Math.round(total ? (done / total) * 100 : 0) })}
@@ -83,11 +88,17 @@ export function SubjectScreen() {
 
 export function ChapterScreen() {
   const { chapterId } = useParams({ strict: false }) as { chapterId: string };
+  const s = useServices();
+  const queryClient = useQueryClient();
   const { t } = useI18n();
   const navigate = useNavigate();
   const catalog = useCatalog();
+  const testOut = usePreparedCheck("test-out", chapterId);
   const statuses = useTopicStatuses().data;
   const progress = useLessonProgress().data;
+  const [resetOpen, setResetOpen] = useState(false);
+  const [resetBusy, setResetBusy] = useState(false);
+  const [resetError, setResetError] = useState(false);
   const back = useBack(() => void navigate({ to: "/learn" }));
   if (catalog.isError) return <LoadError onRetry={() => void catalog.refetch()} />;
   if (catalog.isPending) return <RouteLoading />;
@@ -109,6 +120,7 @@ export function ChapterScreen() {
           {chapter.name}
         </Text>
         <ProgressBar value={chapter.topics.length ? learned / chapter.topics.length : 0} label={chapter.name} />
+        {(testOut.data || testOut.isError) && <Button variant="secondary" label={t("learn:LRN-06.test_out")} onPress={() => void navigate({ to: "/check/$kind/$scopeId", params: { kind: "test-out", scopeId: chapter.id } })} testID="chapter-test-out" />}
         <Text variant="caption" tone="muted">
           {t("learn:LRN-02.progress", { done: learned, total: chapter.topics.length, minutes: left.reduce((n, x) => n + x.minutes, 0) })}
         </Text>
@@ -142,6 +154,19 @@ export function ChapterScreen() {
         ) : (
           <Text tone="success">{t("learn:LRN-02.chapter_learned_pet_line")}</Text>
         )}
+        <Button variant="ghost" label={t("learn:LRN-02.reset_buttons.1")} onPress={() => setResetOpen(true)} testID="chapter-reset" />
+        <Dialog open={resetOpen} onOpenChange={(open) => { if (!resetBusy) setResetOpen(open); }} title={t("learn:LRN-02.reset_title", { chapter_title: chapter.name })} description={t("learn:LRN-02.reset_body")} confirm={{ label: t("learn:LRN-02.reset_buttons.1"), destructive: true, onPress: () => {
+          if (resetBusy) return;
+          setResetBusy(true);
+          setResetError(false);
+          void resetChapter(s, chapter).then(async () => {
+            await Promise.all(LOCAL_KEYS.map((key) => queryClient.invalidateQueries({ queryKey: key })));
+            setResetOpen(false);
+            toast.show(t("learn:LRN-02.reset_toast"));
+          }).catch(() => setResetError(true)).finally(() => setResetBusy(false));
+        } }} cancel={{ label: t("learn:LRN-02.reset_buttons.2"), onPress: () => { if (!resetBusy) setResetOpen(false); } }} testID="chapter-reset-dialog">
+          {resetError && <div role="alert"><Text tone="error">{t("learn:WEB-01.load_error")}</Text></div>}
+        </Dialog>
       </div>
     </div>
   );
@@ -153,6 +178,8 @@ export function TopicScreen() {
   const { t } = useI18n();
   const navigate = useNavigate();
   const catalog = useCatalog();
+  const chapterId = findTopic(catalog.subjects, topicId)?.chapter.id ?? null;
+  const testOut = usePreparedCheck("test-out", chapterId, true, topicId);
   const pro = useIsPro();
   const statuses = useTopicStatuses().data;
   const progress = useLessonProgress().data;
@@ -216,6 +243,7 @@ export function TopicScreen() {
           </Card>
         )}
         <Button label={parts(t("learn:LRN-03.practise", { n: "" }))[0] ?? ""} variant="ghost" onPress={() => void navigate({ to: "/practice/drill/$topicId", params: { topicId: topic.id } })} testID="practise-topic" />
+        {(testOut.data || testOut.isError) && <Button label={t("learn:LRN-02.long_press_actions.3")} variant="ghost" onPress={() => void navigate({ to: "/check/$kind/$scopeId", params: { kind: "test-out", scopeId: chapter.id }, search: { topic: topic.id } })} testID="topic-test-out" />}
         <Button label={t("learn:LRN-03.explain_back")} variant="ghost" onPress={() => void navigate({ to: "/tutor/feynman/$topicId", params: { topicId: topic.id } })} testID="explain-back" />
       </div>
     </div>

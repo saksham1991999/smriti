@@ -9,7 +9,7 @@ import type { components } from '@smriti/api-client';
 import type { HttpResponse } from '@smriti/app-core';
 
 import type { FeatureContext, FeatureModule, FeatureRequest } from './features';
-import { json } from './server';
+import { json } from './http';
 
 type S = components['schemas'];
 type Level = 'sure' | 'fifty' | 'guess';

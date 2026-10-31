@@ -1,9 +1,10 @@
-import { uuidv7, type LessonSession, type LessonState } from '@smriti/lesson-core';
+import { type LessonSession, type LessonState } from '@smriti/lesson-core';
 import { LessonPlayer } from '@smriti/lesson-player-native';
 import { Button, Dialog, EmptyState, Text } from '@smriti/ui-native';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useApp, useT, useUiState } from '../../src/services/context';
 import { eventSink, finishLesson, prepareLesson, type LessonRunMode } from '../../src/services/lessons';
@@ -20,6 +21,7 @@ export default function LessonScreen() {
   const app = useApp();
   const t = useT();
   const haptics = useHaptics();
+  const insets = useSafeAreaInsets();
   const params = useLocalSearchParams<{ topicId: string; mode?: string; bite?: string }>();
   const mode = MODES.includes(params.mode as LessonRunMode) ? (params.mode as LessonRunMode) : 'deep_dive';
   const locale = useUiState((s) => s.locale);
@@ -80,7 +82,7 @@ export default function LessonScreen() {
   const go = onboarding ? t('learn:LES-05.onboarding_buttons.2') : little ? t('learn:LES-05.little_learner.2') : t('learn:LES-05.exit');
 
   return (
-    <View style={styles.root} testID={onboarding ? 'ONB-13' : 'LES-01'}>
+    <View style={[styles.root, { paddingTop: insets.top, paddingBottom: insets.bottom }]} testID={onboarding ? 'ONB-13' : 'LES-01'}>
       <LessonPlayer
         key={`${prepared.plan.topicId}:${prepared.plan.biteId ?? ''}:${locale}`}
         plan={prepared.plan}
@@ -97,7 +99,7 @@ export default function LessonScreen() {
         onRequestExit={(left) => setExitAsk(left)}
         haptics={{ tap: haptics.tap, success: haptics.success, error: haptics.warning }}
         clock={() => app.now()}
-        newId={(now) => uuidv7(now)}
+        newId={app.newId}
         sessionRef={sessionRef}
       />
       <Dialog

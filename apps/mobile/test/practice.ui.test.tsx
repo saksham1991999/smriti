@@ -61,6 +61,7 @@ test('practice hub, mocks and a tutor answer through the screens', async () => {
   await onboard(rig);
   await renderRouter(appDir, { initialUrl: '/practice' });
   await screen.findByTestId('PRC-01', {}, { timeout: 10_000 });
+  expect(screen.queryByTestId('prc-snap')).toBeNull();
   // The hub came from /v1/practice/hub: no challenge published, so no Play button.
   await screen.findByTestId('prc-challenge-unavailable', {}, { timeout: 10_000 });
   expect(rig.fake.log.some((l) => l.path === '/v1/practice/hub' && l.status === 200)).toBe(true);
@@ -75,6 +76,28 @@ test('practice hub, mocks and a tutor answer through the screens', async () => {
   await fireEvent.press(await screen.findByTestId('tutor-chip-0', {}, { timeout: 10_000 }));
   const answer = await screen.findByTestId('tutor-msg-ai', {}, { timeout: 10_000 });
   expect(answer).toHaveTextContent(/\[fake\] Explain a topic/);
+});
+
+test('history reports a partial failure and shows the empty state after retry succeeds', async () => {
+  await onboard(rig);
+  const handle = rig.fake.handle.bind(rig.fake);
+  let failAttempts = true;
+  jest.spyOn(rig.fake, 'handle').mockImplementation(async (url, init) => {
+    const path = new URL(url).pathname;
+    if (path === '/v1/practice/sessions' || path === '/v1/attempts') {
+      const status = path === '/v1/attempts' && failAttempts ? 503 : 200;
+      const body = status === 200 ? [] : { code: 'unavailable', message: 'Unavailable' };
+      return { status, ok: status === 200, json: async () => body, text: async () => JSON.stringify(body), headers: { get: () => 'application/json' } };
+    }
+    return handle(url, init);
+  });
+  await renderRouter(appDir, { initialUrl: '/practice-history' });
+  await screen.findByTestId('history-error', {}, { timeout: 10_000 });
+  expect(screen.queryByTestId('history-empty')).toBeNull();
+  failAttempts = false;
+  await fireEvent.press(screen.getByText('Try again'));
+  await screen.findByTestId('history-empty', {}, { timeout: 10_000 });
+  expect(screen.queryByTestId('history-error')).toBeNull();
 });
 
 describe('helpers', () => {

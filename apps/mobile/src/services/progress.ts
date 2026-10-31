@@ -61,6 +61,8 @@ export interface HomeModel {
   topicsLeft: number;
 }
 
+export const PLACEMENT_PLAN_KEY = 'placement.plan_chapter';
+
 export async function loadTopicStates(app: SmritiApp): Promise<Map<string, TopicState>> {
   const locale = app.ui.getState().locale;
   const topics = app.deps.content.topics(locale, app.examProfileId());
@@ -82,8 +84,12 @@ export async function loadHome(app: SmritiApp): Promise<HomeModel> {
   const subjects = app.deps.content.subjects(locale, exam);
   const states = await loadTopicStates(app);
   const ordered = [...states.values()];
-  const firstOpen = ordered.find((s) => s.status !== 'learned') ?? null;
-  const inProgress = ordered.find((s) => s.status === 'in_progress') ?? null;
+  const selected = (await app.deps.stores.storage.session_state.get(PLACEMENT_PLAN_KEY))?.data;
+  const chosenChapter = typeof selected === 'string' ? subjects.flatMap((s) => s.chapters).find((c) => c.id === selected) : undefined;
+  const chosenTopics = chosenChapter?.topics.map((topic) => states.get(topic.id)).filter((s): s is TopicState => Boolean(s)) ?? [];
+  const hasOpenChoice = chosenTopics.some((s) => s.status !== 'learned');
+  const firstOpen = (hasOpenChoice ? chosenTopics.find((s) => s.status !== 'learned') : ordered.find((s) => s.status !== 'learned')) ?? null;
+  const inProgress = (hasOpenChoice ? chosenTopics.find((s) => s.status === 'in_progress') : ordered.find((s) => s.status === 'in_progress')) ?? null;
   const chapter = firstOpen ? (app.deps.content.chapterOf(locale, firstOpen.topic.id, exam) ?? null) : (subjects[0]?.chapters[0] ?? null);
   const toRef = (s: TopicState | null): TopicRef | null => (s ? { topicId: s.topic.id, mode: 'deep_dive', ...(s.topic.minutes ? { minutes: s.topic.minutes } : {}) } : null);
   const st = app.store.getState();

@@ -7,7 +7,8 @@
 import { activityByDay, addDays, localDate, type HttpResponse, type LocalDate, type WireEvent } from '@smriti/app-core';
 
 import type { FeatureContext, FeatureModule, FeatureRequest } from './features';
-import { json, type FakeUser } from './server';
+import { json } from './http';
+import type { FakeUser } from './server';
 
 type DailyLimit = 15 | 30 | 45 | 60 | 90 | 120;
 const DAILY_LIMITS: readonly number[] = [15, 30, 45, 60, 90, 120];

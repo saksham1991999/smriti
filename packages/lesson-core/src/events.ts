@@ -8,6 +8,17 @@ export type Confidence = "sure" | "fifty_fifty" | "guess";
 export type EventLessonMode = "deep_dive" | "quick_revision" | "onboarding" | "quick_check";
 export type AnswerContext = "lesson" | "check" | "fix" | "practice" | "review" | "challenge" | "chapter_test";
 
+/** Flatten an answer to the sync contract without sending learner-entered text. */
+export function toWireResponse(response: EventResponse): string[] | number | null {
+  if (response === null) return null;
+  if ("option_ids" in response) return response.option_ids;
+  if ("value" in response) return response.value;
+  if ("pairs" in response) return response.pairs.map((p) => `${p.left}:${p.right}`);
+  if ("rows" in response) return response.rows.flatMap((r) => r.columns.map((c) => `${r.row}:${c}`));
+  if ("blanks" in response) return response.blanks.map((b) => `${b.blank}:${b.key ?? ""}`);
+  return response.order;
+}
+
 export interface LessonStartedPayload {
   topic_id: string;
   mode: EventLessonMode;

@@ -7,6 +7,7 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useAppStore } from "@smriti/app-core/react";
+import { AuthError, defaultQuietHours, effectiveQuietHours } from "@smriti/app-core";
 import {
   Banner,
   Button,
@@ -25,6 +26,7 @@ import { useLinkRequests } from "../auth/LinkRequest";
 import { useServices } from "../../boot/context";
 import { SoftPromptSheet, useAgeBand } from "../../components/SignIn";
 import { ApiError } from "../../lib/api";
+import { ApiError as ClientApiError } from "@smriti/api-client";
 import { useManifest } from "../../lib/content";
 import { eraseGuest, requestDeletion, savedEmail, signOut } from "../../lib/auth";
 import { formatDate, parts, useI18n } from "../../lib/i18n";
@@ -152,15 +154,28 @@ export function Settings() {
   };
   const doSignOut = async () => {
     setBusy(true);
-    await signOut(s).catch(() => undefined);
-    setBusy(false);
-    void navigate({ to: "/welcome", replace: true });
+    try {
+      await signOut(s);
+      void navigate({ to: "/welcome", replace: true });
+    } catch (err) {
+      toast.show(t(err instanceof AuthError && err.message === "merge in progress" ? "auth:AUTH-08.pending_line" : "learn:WEB-01.load_error"), { tone: "error" });
+    } finally {
+      setBusy(false);
+    }
   };
   const doErase = async () => {
     setBusy(true);
-    await eraseGuest(s).catch(() => undefined);
-    setBusy(false);
-    void navigate({ to: "/welcome", replace: true });
+    try {
+      await eraseGuest(s);
+      void navigate({ to: "/welcome", replace: true });
+    } catch (err) {
+      const message = err instanceof ClientApiError && err.code === "guest_merge_in_progress"
+        ? "auth:AUTH-12.guest_erase_merging"
+        : "auth:AUTH-12.guest_erase_failed";
+      toast.show(t(message), { tone: "error" });
+    } finally {
+      setBusy(false);
+    }
   };
   const doDelete = async () => {
     setBusy(true);
@@ -436,6 +451,7 @@ export function NotificationSettings() {
   );
   const [ask, setAsk] = useState(false);
   const [quiet, setQuiet] = useState<{ start: string; end: string } | null>(null);
+  const [quietSaving, setQuietSaving] = useState(false);
   const chips = parts(t("me_money:SET-04.chips"));
   const brand = s.variant.appName[locale];
   const pet = useAppStore((x) => x.pet);
@@ -459,6 +475,7 @@ export function NotificationSettings() {
     const ok = await patch(body);
     if (ok) s.analytics.track("settings_changed", { key, value });
     else toast.show(t("learn:WEB-01.load_error"), { tone: "error" });
+    return ok;
   };
   const row = (key: keyof NotificationPrefs & keyof NotificationPrefsPatch, title: string) =>
     shown(key) ? (
@@ -474,6 +491,14 @@ export function NotificationSettings() {
       />
     ) : null;
   const time = p.reminder_enabled ? hhmm(p.daily_reminder_at) : null;
+  const audience = band === "18p" ? "adult" : band === "u10" || band === "10_12" ? "child" : "teen";
+  const minimumQuiet = defaultQuietHours(audience, s.flags);
+  const currentQuiet = effectiveQuietHours(audience, {
+    start: hhmm(p.quiet_start) ?? minimumQuiet.start,
+    end: hhmm(p.quiet_end) ?? minimumQuiet.end,
+  }, s.flags);
+  const checkedQuiet = quiet ? effectiveQuietHours(audience, quiet, s.flags) : null;
+  const quietValid = !!quiet?.start && !!quiet.end && quiet.start !== quiet.end && (!minor || (checkedQuiet?.start === quiet.start && checkedQuiet.end === quiet.end));
   const allow = async () => {
     const r = await askPermission(s, locale);
     setPerm(r.permission);
@@ -608,15 +633,13 @@ export function NotificationSettings() {
           <SettingsRow
             title={t("me_money:SET-03.quiet_hours")}
             value={t("me_money:SET-03.quiet_value", {
-              start: hhmm(p.quiet_start) ?? "",
-              end: hhmm(p.quiet_end) ?? "",
+              start: currentQuiet.start,
+              end: currentQuiet.end,
             })}
-            onPress={() =>
-              setQuiet({ start: hhmm(p.quiet_start) ?? "22:00", end: hhmm(p.quiet_end) ?? "07:00" })
-            }
+            onPress={() => setQuiet(currentQuiet)}
             testID="notify-quiet"
           />
-          {row("school_hours", t("me_money:SET-03.school_hours"))}
+          {minor ? <SettingsRow title={t("me_money:SET-03.school_hours")} trailing="switch" checked disabled /> : row("school_hours", t("me_money:SET-03.school_hours"))}
           {!minor && perm === "unsupported" && row("email_reminders", t("me_money:SET-03.email"))}
         </SettingsGroup>
         <Text variant="caption" tone="muted">
@@ -637,6 +660,7 @@ export function NotificationSettings() {
         onOpenChange={(o) => !o && setQuiet(null)}
         title={t("me_money:SET-05.title")}
         height="60"
+        dismissible={!quietSaving}
         testID="set-05"
       >
         {quiet && (
@@ -645,6 +669,7 @@ export function NotificationSettings() {
               label={t("me_money:SET-05.start")}
               type="time"
               value={quiet.start}
+              disabled={quietSaving}
               onChange={(e) => setQuiet({ ...quiet, start: e.target.value })}
               testID="quiet-start"
             />
@@ -652,26 +677,32 @@ export function NotificationSettings() {
               label={t("me_money:SET-05.end")}
               type="time"
               value={quiet.end}
+              disabled={quietSaving}
               onChange={(e) => setQuiet({ ...quiet, end: e.target.value })}
               testID="quiet-end"
             />
             <Text tone="muted">
               {t("me_money:SET-05.summary", { start: quiet.start, end: quiet.end })}
             </Text>
+            {quiet.start && quiet.start === quiet.end && <Text tone="error">{t("me_money:SET-05.same_time")}</Text>}
             {minor && (
               <Text variant="caption" tone="muted">
-                {t("me_money:SET-05.minor_note")}
+                {t("me_money:SET-05.minor_bounds", { start: minimumQuiet.start, end: minimumQuiet.end })}
               </Text>
             )}
             <Button
               label={t("me_money:SET-05.save")}
+              disabled={!quietValid || quietSaving}
+              loading={quietSaving}
               onPress={() => {
-                void set(
-                  { quiet_start: quiet.start, quiet_end: quiet.end },
-                  "quiet_hours",
-                  "custom",
-                );
-                setQuiet(null);
+                void (async () => {
+                  setQuietSaving(true);
+                  try {
+                    if (await set({ quiet_start: quiet.start, quiet_end: quiet.end }, "quiet_hours", "custom")) setQuiet(null);
+                  } finally {
+                    setQuietSaving(false);
+                  }
+                })();
               }}
               testID="quiet-save"
             />

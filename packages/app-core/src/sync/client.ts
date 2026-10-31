@@ -33,7 +33,7 @@ export interface TokenSource {
   refresh?(): Promise<string | null>;
 }
 
-export type SyncStatus = 'idle' | 'flushing' | 'backing_off' | 'offline' | 'waiting_for_session' | 'session_ended';
+export type SyncStatus = 'idle' | 'flushing' | 'backing_off' | 'offline' | 'waiting_for_session' | 'session_ended' | 'paused';
 
 export interface FlushResult {
   sent: number;
@@ -86,6 +86,9 @@ export class SyncClient {
   private failures = 0;
   private retryHandle: unknown = null;
   private inflight: Promise<FlushResult> | null = null;
+  private readonly pulls = new Set<Promise<SyncStateResponse>>();
+  private paused = false;
+  private pausing: Promise<void> | null = null;
   private unsubscribe: (() => void) | null = null;
   private listeners = new Set<(s: SyncStatus) => void>();
   private serverStateVersion = 0;
@@ -115,6 +118,7 @@ export class SyncClient {
   start(): void {
     if (this.unsubscribe) return;
     this.unsubscribe = this.o.network.subscribe((online) => {
+      if (this.paused) return;
       if (online) {
         this.clearRetry();
         void this.flush();
@@ -122,6 +126,7 @@ export class SyncClient {
         this.setStatus('offline');
       }
     });
+    if (this.paused) return;
     if (this.o.network.isOnline()) void this.flush();
     else this.setStatus('offline');
   }
@@ -132,16 +137,42 @@ export class SyncClient {
     this.clearRetry();
   }
 
-  /** After the student signs in again (AUTH-31): clears `session_ended` and flushes the kept outbox. */
-  resume(): Promise<FlushResult> {
+  /** Stop new requests and wait for existing sync requests before changing accounts. */
+  pause(): Promise<void> {
+    if (this.pausing) return this.pausing;
+    this.paused = true;
+    this.clearRetry();
+    const task = (async () => {
+      if (this.inflight) await this.inflight;
+      await Promise.allSettled([...this.pulls]);
+      this.clearRetry();
+      this.setStatus('paused');
+    })();
+    this.pausing = task.finally(() => { this.pausing = null; });
+    return this.pausing;
+  }
+
+  /** After sign-in, flush the kept outbox unless an account switch is in progress. */
+  async resume(): Promise<FlushResult> {
+    if (this.pausing) await this.pausing;
+    if (this.paused) return { sent: 0, accepted: 0, rejected: 0, status: 'paused' };
     if (this.status === 'session_ended') this.setStatus('idle');
     this.failures = 0;
     this.clearRetry();
     return this.flush();
   }
 
+  /** Complete the account switch and allow queued events to sync again. */
+  async unpause(): Promise<FlushResult> {
+    if (this.pausing) await this.pausing;
+    this.paused = false;
+    if (this.status === 'paused') this.setStatus('idle');
+    return this.resume();
+  }
+
   /** Call after appending events (debounce in the app if you like). Safe to call repeatedly. */
   flush(): Promise<FlushResult> {
+    if (this.paused) return Promise.resolve({ sent: 0, accepted: 0, rejected: 0, status: 'paused' });
     if (!this.inflight) {
       this.inflight = this.runFlush().finally(() => {
         this.inflight = null;
@@ -191,6 +222,7 @@ export class SyncClient {
     if (this.status === 'session_ended') return { ...result, status: 'session_ended' };
     this.setStatus('flushing');
     for (;;) {
+      if (this.paused) return { ...result, status: 'paused' };
       if (!this.o.network.isOnline()) {
         this.setStatus('offline');
         return { ...result, status: 'offline' };
@@ -201,6 +233,7 @@ export class SyncClient {
         return { ...result, status: 'waiting_for_session' };
       }
       const rows = await this.o.storage.outbox.peek(Math.min(this.o.batchSize, this.batchLimit));
+      if (this.paused) return { ...result, status: 'paused' };
       if (rows.length === 0) break;
       const body: SyncEventsRequest = { device_id: this.o.deviceId, events: rows.map(toWireEvent) };
       let res: SyncEventsResponse;
@@ -219,7 +252,8 @@ export class SyncClient {
           rows.map((r) => r.event_id),
           code,
         );
-        if (err instanceof HttpError && isPermanentClientError(err.status)) {
+        if (this.paused) return { ...result, status: 'paused' };
+        if (err instanceof HttpError && isPermanentClientError(err.status) && err.code !== 'guest_merge_in_progress') {
           // The server refused the whole envelope. Halve the batch to isolate the bad event;
           // a single event it still refuses is dropped like a rejected event (never retried).
           if (rows.length > 1) {
@@ -253,6 +287,7 @@ export class SyncClient {
       result.accepted += res.accepted.length;
       result.rejected += res.rejected.length;
       this.serverStateVersion = Math.max(this.serverStateVersion, res.state_version);
+      if (this.paused) return { ...result, status: 'paused' };
       if (missing.length > 0) {
         // The server neither accepted nor rejected some events: keep them and retry later.
         await this.o.storage.outbox.markFailed(missing, 'not_acknowledged');
@@ -264,6 +299,7 @@ export class SyncClient {
     }
 
     const local = await readStateVersion(this.o.storage);
+    if (this.paused) return { ...result, status: 'paused' };
     if (this.serverStateVersion > local) {
       try {
         await this.pullState();
@@ -285,7 +321,13 @@ export class SyncClient {
       headers: this.headers(token),
       body: JSON.stringify(body),
     });
-    if (!res.ok) throw new HttpError(res.status, `http_${res.status}`);
+    if (!res.ok) {
+      if (res.status === 409) {
+        const problem = await res.json().catch(() => null) as { code?: unknown } | null;
+        if (problem?.code === 'guest_merge_in_progress') throw new HttpError(409, 'guest_merge_in_progress');
+      }
+      throw new HttpError(res.status, `http_${res.status}`);
+    }
     return parseEventsResponse(await res.json());
   }
 
@@ -293,7 +335,14 @@ export class SyncClient {
    * `GET /v1/sync/state?since=` and apply it (server wins). Pass `full` to restore everything
    * (new device, after a merge or reinstall).
    */
-  async pullState(opts: { full?: boolean } = {}): Promise<SyncStateResponse> {
+  pullState(opts: { full?: boolean } = {}): Promise<SyncStateResponse> {
+    if (this.paused) return Promise.reject(new Error('sync_paused'));
+    const task = this.doPullState(opts).finally(() => { this.pulls.delete(task); });
+    this.pulls.add(task);
+    return task;
+  }
+
+  private async doPullState(opts: { full?: boolean }): Promise<SyncStateResponse> {
     const token = await this.o.tokens.getAccessToken();
     if (!token) throw new HttpError(401, 'no_session');
     const since = opts.full ? null : await readStateVersion(this.o.storage);
@@ -365,9 +414,9 @@ export async function applyServerState(tx: StorageTables, state: SyncStateRespon
         flags: prev?.flags ?? 0,
         buried_until: prev?.buried_until ?? null,
         updated_at: now,
-        topic_id: prev?.topic_id ?? null,
-        concept_ids: prev?.concept_ids ?? [],
-        sibling_key: prev?.sibling_key ?? null,
+        topic_id: c.topic_id ?? prev?.topic_id ?? null,
+        concept_ids: c.concept_ids ?? prev?.concept_ids ?? [],
+        sibling_key: c.sibling_key ?? prev?.sibling_key ?? null,
         introduced_on: prev?.introduced_on ?? null,
       };
     });

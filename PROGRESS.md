@@ -1,11 +1,17 @@
 # Smriti build progress
 
-Last updated 2026-10-31. Branch `claude/project-thread-vnixsy`. Screen-by-screen status for iOS, Android and web is in `docs/PARITY.md`; this file is the summary of what is done and everything that is left.
+Last updated 2026-11-01. Branch `claude/project-thread-vnixsy`. Screen-by-screen status for iOS, Android and web is in `docs/PARITY.md`; this file is the summary of what is done and everything that is left.
 
 ## Where the build stands
 
-- The whole workspace passes typecheck, lint and tests (75 of 75 turbo tasks). The API has 544 passing tests, the worker 23. Content check: 543 files, 0 errors.
+- A previous run reported 75 of 75 workspace tasks passing, 544 API tests, 23 worker tests, and 543 content files with no errors. This has not been independently repeated in the current checkout.
+- The current checkout passes 123 web tests, 257 app-core tests, mobile typecheck and lint rules, and 148 mobile Jest tests (5 skipped). The mobile Jest run required `--forceExit` because open handles remained after the tests.
+- An isolated local Postgres and Redis run passed 563 API tests (2 skipped) and 19 worker tests. Merge recovery and sync are also covered by targeted database and shared-client tests.
+- Guest erase now refuses to remove a queued merge source or an account that was linked after its guest token was issued. A durable erase claim blocks new links and merges until Auth completes deletion; a valid guest token can retry after a lost success response. Web keeps its local data when the erase request fails. These protections are tested against isolated Postgres and Redis; the Auth database triggers still need verification on hosted Supabase.
+- Web and mobile can add confirmed guest progress to an existing account. They keep the guest session until the copy completes and show the restored account after recovery from a lost response or restart. Parent-only accounts need an additional confirmation before conversion. Both flows pass against the local API with development identities; web and native mobile also pass with simulated Google/Supabase providers. Shared-device discard, account-specific local databases and real-provider verification remain. The isolated iOS simulator build could not access Keychain because its generated signature lacked a usable entitlement; the new simulator merge flow is not verified.
 - Web and mobile both run the full journey from guest to Pro against the real local API: onboarding, a lesson, streak, sign-in prompt, Google link (dev auth), paywall, fake payment, Pro.
+- Mobile has a Google OAuth PKCE system-browser flow for learner and separate parent sessions, with retryable server finalisation. It needs a configured Supabase Google provider and callback allowlist; real-account sign-in, strict sign-in consent and the native Google SDK remain unverified or unimplemented.
+- Web has Google's sign-in button for learner and separate guardian sessions, retryable link finalisation and the server-versioned guardian notice. Real-account sign-in and merge need verification.
 - Nothing is deployed. Every real account (Supabase, Railway, Cloudflare, Google, Apple, stores, payment providers) still has to be created by the owner (see `docs/DEPLOY.md`).
 - No content is released. `content/releases.json` is empty, so a production publish builds nothing until the owner releases a chapter.
 
@@ -18,7 +24,7 @@ Last updated 2026-10-31. Branch `claude/project-thread-vnixsy`. Screen-by-screen
 - Content skills in `skills/`: syllabus-mapper, exam-blueprint, lesson-author, question-author, pyq-ingest, mnemonic-maker, visual-director, anim-maker, sim-builder, model-3d-sourcer, audio-maker, content-qa.
 
 ### Backend (apps/api, FastAPI)
-- Auth: dev auth locally, Supabase token shape, guest (anonymous) accounts, Google link with merge, Sign in with Apple token revocation on account deletion.
+- Auth: dev auth locally, Supabase token shape, guest (anonymous) accounts, Google link, merge API and worker, Sign in with Apple token revocation on account deletion. Existing-account merge is implemented in the clients but still needs real-provider verification.
 - Sync: offline-first outbox protocol, contract v1.7 (`docs/contracts/sync.md`: test-out, chapter reset, placement marks), shared test vectors with app-core.
 - Learning: lessons and progress, streak with freezes, plant and pet, XP, quests, shop, FSRS spaced repetition, comeback plans, insights (calibration, weak areas, sleep review), memory palaces synced across devices.
 - Practice: drills by concept, chapter and difficulty, PYQ practice, weak spots, daily challenge, free quota, answer checking shared with lesson-core.
@@ -37,13 +43,13 @@ Last updated 2026-10-31. Branch `claude/project-thread-vnixsy`. Screen-by-screen
 
 ### Web app (apps/web, React + Vite)
 - Four tabs, English and Hindi, Night Colour, offline support with a service worker, code-split routes under the 350 KB budget.
-- Onboarding, guest mode, sign-in prompt, Google link and merge, guardian consent, Parent mode with a separate grown-up session.
+- Onboarding, guest mode, sign-in prompt, Google link and confirmed guest merge, guardian consent, Parent mode with a separate grown-up session. The merge still needs real-provider verification.
 - Home, Learn (subject, chapter, topic), lesson player, memory review, decks, focus mode, comeback, insights, memory palaces, Labs with real sims, practice drills, mixed drill, mocks and reports, live mock room, readiness cards, tutor, Feynman, voice screen, Me, pet room, shop, quests, streak check-in, paywall and Pro, notifications and push, settings, teen link requests.
 - Playwright end-to-end tests on a fake API and on the real API, axe accessibility checks, screenshots in both languages and themes.
 
 ### Mobile app (apps/mobile, Expo SDK 57)
 - One codebase built per exam (JEE, NEET, UPSC, SSC, all), SQLite storage, background sync, secure token storage, local notifications, home screen widget data.
-- Onboarding, guest mode, Google and Apple sign-in seams, paywall with RevenueCat seam.
+- Onboarding, guest mode, Google browser OAuth, an Apple sign-in integration, and a paywall with a RevenueCat seam.
 - Home, Learn with subject map and chapter actions (test-out, reset, downloads), lesson player, review with Undo, Labs with real sims and full screen, practice and mocks, practice history and progress, share card, tutor.
 - Little learner mode (three tabs, stories, songs, play), Parent mode, social, Feynman, voice, memory palaces, insights, live mocks.
 - Jest tests including the full guest-to-Pro journey, Maestro flows written (not run, no simulator here), iOS and Android exports build.
@@ -73,7 +79,7 @@ Last updated 2026-10-31. Branch `claude/project-thread-vnixsy`. Screen-by-screen
 ## In progress now
 - Web: social screens, parent-side "Link a teen", managed children, photo doubts, role play, palace sync on the shared store, the remaining streak check-in variants.
 - Mobile: photo doubts, readiness cards, role play, analytics intake, Apple re-auth on deletion, mobile Sentry.
-- Mobile still has to send the v1.6 and v1.7 events (test-out, chapter reset, placement) from its check screens.
+- Both apps send test-out, undo, chapter-reset and placement events with local writes. Web supports chapter and single-topic test-out, confirmed reset and placement, with review cards tested on a second browser against the local API. Fixture placement questions pass UI and two-device tests. Published placement sets, the plan-footer entry, subject overflow placement and native-device verification remain.
 - Lesson narration audio and pet reactions in the players.
 - Marketing site: Hindi home is at about 2.0 s LCP on a phone after the font subset (other Hindi pages are under 2.0 s); confirm on a quiet machine or in CI.
 - Content: Gravitation next. Sims requested: friction on an incline, collision track, flywheel and cord (PhET is non-commercial, so we build our own).

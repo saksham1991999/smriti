@@ -50,7 +50,7 @@ export function useDrillPreview(query: QueryParams<"/v1/practice/drill", "get">,
 export function usePracticeSessions(limit = 20) {
   const api = useApiClient();
   return useQuery({
-    queryKey: queryKeys.practiceSessions(),
+    queryKey: queryKeys.practiceSessionsList(limit),
     queryFn: () => unwrap(api.GET("/v1/practice/sessions", { params: { query: { limit } } }), api),
   });
 }
@@ -205,7 +205,7 @@ export function useGenerateMock() {
 export function useAttempts(limit = 20) {
   const api = useApiClient();
   return useQuery({
-    queryKey: queryKeys.attempts(),
+    queryKey: queryKeys.attemptsList(limit),
     queryFn: () => unwrap(api.GET("/v1/attempts", { params: { query: { limit } } }), api),
   });
 }

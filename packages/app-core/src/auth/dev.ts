@@ -5,6 +5,7 @@ import {
   type AuthClient,
   type AuthEvent,
   type AuthSession,
+  type AuthUser,
   type IdTokenCredential,
   type LinkResult,
 } from './types';
@@ -78,6 +79,11 @@ export class DevAuthClient implements AuthClient {
     return (await this.getSession())?.accessToken ?? null;
   }
 
+  async reloadSession() {
+    this.cached = undefined;
+    return this.getSession();
+  }
+
   async signInAnonymously() {
     const session = await this.request('/v1/dev/auth/anonymous', {}, null);
     await this.save(session, 'SIGNED_IN');
@@ -104,6 +110,17 @@ export class DevAuthClient implements AuthClient {
 
   async signInWithIdToken(c: IdTokenCredential) {
     const session = await this.request('/v1/dev/auth/google', parseDevIdToken(c.idToken), null);
+    await this.save(session, 'SIGNED_IN');
+    return session;
+  }
+
+  async adoptSession(source: AuthClient, expected: AuthUser): Promise<AuthSession> {
+    if (source === this) throw new AuthError('invalid_credentials', 'separate session required');
+    const session = await source.refreshSession();
+    if (!session?.refreshToken) throw new AuthError('session_ended');
+    if (session.user.id !== expected.id || session.user.isAnonymous !== expected.isAnonymous) {
+      throw new AuthError('invalid_credentials', 'account did not match');
+    }
     await this.save(session, 'SIGNED_IN');
     return session;
   }

@@ -10,7 +10,8 @@ import { activityByDay, localDate, type HttpResponse, type WireEvent } from '@sm
 import type { components } from '@smriti/api-client';
 
 import type { FeatureContext, FeatureModule, FeatureRequest } from './features';
-import { json, raw, type FakeUser } from './server';
+import { json, raw } from './http';
+import type { FakeUser } from './server';
 
 type S = components['schemas'];
 type Feature = NonNullable<S['Gate']['features']>[number];

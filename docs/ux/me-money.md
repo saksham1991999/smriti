@@ -1076,6 +1076,7 @@ These are used below and should be added to `DESIGN.md` §5 and built in `ui-nat
 | Off card body | Turn them on so {pet} can remind you. | इन्हें चालू करें, ताकि {pet} आपको याद दिला सके। |
 | Turn on | Turn on | चालू करें |
 | Daily reminder | Daily reminder | रोज़ का रिमाइंडर |
+| Reminder time | Reminder time | रिमाइंडर का समय |
 | Smart timing | Smart timing | स्मार्ट टाइमिंग |
 | Smart timing caption | Moves the reminder close to when you usually study. Adults only. | रिमाइंडर को आपके पढ़ने के आम समय के पास ले जाता है। सिर्फ़ वयस्कों के लिए। |
 | Minor reminder caption | We remind you only at the time you picked. | हम सिर्फ़ आपके चुने समय पर याद दिलाते हैं। |
@@ -1110,6 +1111,7 @@ These are used below and should be added to `DESIGN.md` §5 and built in `ui-nat
 | Email | Remind me by email instead | इसके बजाय ईमेल से याद दिलाएँ |
 | Footer | Billing and account messages always reach you, outside quiet hours. We never send more than a few a day. | बिलिंग और अकाउंट के संदेश हमेशा आते हैं, शांत समय के बाहर। हम दिन में कुछ ही संदेश भेजते हैं। |
 | Paused note | Reminders paused after a week without opening Smriti. They restart when you open it. | एक हफ़्ते तक Smriti न खोलने पर रिमाइंडर रुक गए थे। ऐप खोलते ही फिर चालू होंगे। |
+| Save error | Could not save or sync notification settings. | नोटिफ़िकेशन सेटिंग सेव या सिंक नहीं हो सकीं। |
 
 **Illustration slots:** none large. The permission card uses the pet line avatar.
 **States:** OS permission off (card on top; toggles still editable), guest (Friends group hidden), minor 13–17 (no Smart timing, no Streak and plant group, no inferred-bedtime Bedtime review; instead a Bedtime review at a time they pick, set in MEM-06 and off by default; the Learning rows show "Included in your daily reminder"; Friends group visible only after guardian consent; News hidden; quiet hours default 21:00–07:00; School hours on), under 13 (only Daily reminder, Focus timer and Quiet hours visible, set from Parent mode SET-16), reminders auto-paused after `notify.autopause_after_ignored` ignored reminders (Paused note), offline (changes save locally and update the local scheduler at once), web (email row; smart timing hidden until Web Push is on), dark.
@@ -1165,6 +1167,8 @@ These are used below and should be added to `DESIGN.md` §5 and built in `ui-nat
 | End | Ends | खत्म |
 | Summary | No notifications from {start} to {end}. | {start} से {end} तक कोई नोटिफ़िकेशन नहीं। |
 | Minor note | For students under 18, quiet hours start no later than 9 PM. | 18 से कम उम्र के लिए शांत समय रात 9 बजे या उससे पहले शुरू होता है। |
+| Minor bounds | Quiet hours must include {start} to {end}. | शांत समय में {start} से {end} का समय शामिल होना चाहिए। |
+| Same time | Choose different start and end times. | शुरू और खत्म होने के अलग समय चुनें। |
 | Save | Save | सेव करें |
 
 **Illustration slots:** none (the ring is a Progress component, not an illustration).

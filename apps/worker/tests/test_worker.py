@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Any
 
 import pytest
+from arq import Retry
 from smriti_api.core.config import AppEnv
 from smriti_api.schemas.sync import SyncEventIn
 from smriti_api.services.jobs import QUEUE_BY_JOB, QUEUES, JobDeps, arq_queue_name
@@ -44,6 +45,7 @@ def test_arq_sees_every_setting() -> None:
 def test_crons_live_on_the_default_queue() -> None:
     names = {c.coroutine.__name__ for c in DefaultWorker.cron_jobs}  # type: ignore[attr-defined]
     assert names == {
+        "recover_queued_merges",
         "nightly_rollup",
         "purge_deleted_accounts",
         "db_upkeep",
@@ -178,7 +180,113 @@ async def test_purge_and_merge_wrappers(ctx: dict[str, Any]) -> None:
     assert await jobs.purge_deleted_accounts(ctx) >= 0
     result = await jobs.merge_guest(ctx, str(uuid.uuid4()))
     assert result == {"status": "skipped"}  # unknown or already finished merges are no-ops
+
+
+async def test_merge_worker_retries_transient_errors(monkeypatch: pytest.MonkeyPatch) -> None:
+    async def fail(_deps: object, _merge_id: str) -> dict[str, Any]:
+        raise RuntimeError("temporary failure")
+
+    monkeypatch.setattr(jobs.accounts, "merge_guest_job", fail)
+    with pytest.raises(Retry):
+        await jobs.merge_guest({"deps": object(), "job_try": 1}, "merge")
+    with pytest.raises(RuntimeError, match="temporary failure"):
+        await jobs.merge_guest({"deps": object(), "job_try": 3}, "merge")
+
+
+async def test_merge_sweeper_requeues_a_committed_unqueued_job(
+    ctx: dict[str, Any], deps: JobDeps
+) -> None:
+    target = await new_user(deps, "UTC")
+    merge_id = uuid.uuid4()
+    async with deps.db.admin_tx() as session:
+        await session.execute(
+            text(
+                "insert into app.account_merges (id, source_user_id, target_user_id, status, created_at) values (:id, :source, :target, 'queued', now() - interval '2 minutes')"
+            ),
+            {"id": merge_id, "source": uuid.uuid4(), "target": target},
+        )
+
+    class Queue:
+        def __init__(self) -> None:
+            self.calls: list[tuple[str, str, str, str]] = []
+
+        async def enqueue_job(
+            self, name: str, arg: str, *, _job_id: str, _queue_name: str
+        ) -> object:
+            self.calls.append((name, arg, _job_id, _queue_name))
+            return object()
+
+    queue = Queue()
+    await jobs.recover_queued_merges({**ctx, "redis": queue})
+    assert (
+        "merge_guest",
+        str(merge_id),
+        f"merge_guest:{merge_id}",
+        arq_queue_name("default"),
+    ) in queue.calls
     assert await jobs.ping(ctx) == "pong"
+
+
+async def test_merge_sweeper_recovers_stale_transient_attempts_only(
+    ctx: dict[str, Any], deps: JobDeps
+) -> None:
+    target = await new_user(deps, "UTC")
+    running, transient, recent, permanent, exhausted = (uuid.uuid4() for _ in range(5))
+    async with deps.db.admin_tx() as session:
+        for merge_id, status, code, attempts, age in (
+            (running, "running", None, 1, 20),
+            (transient, "failed", "merge_error", 3, 20),
+            (recent, "failed", "merge_error", 1, 2),
+            (permanent, "failed", "source_not_guest", 1, 20),
+            (exhausted, "failed", "merge_error", 9, 20),
+        ):
+            await session.execute(
+                text(
+                    "insert into app.account_merges (id, source_user_id, target_user_id, status, failure_code, attempts, created_at, last_attempt_at) "
+                    "values (:id, :source, :target, :status, :code, :attempts, now() - interval '1 hour', now() - make_interval(mins => :age))"
+                ),
+                {
+                    "id": merge_id,
+                    "source": uuid.uuid4(),
+                    "target": target,
+                    "status": status,
+                    "code": code,
+                    "attempts": attempts,
+                    "age": age,
+                },
+            )
+
+    class Queue:
+        def __init__(self) -> None:
+            self.calls: list[tuple[str, str]] = []
+
+        async def enqueue_job(
+            self, _name: str, arg: str, *, _job_id: str, _queue_name: str
+        ) -> object:
+            self.calls.append((arg, _job_id))
+            return object()
+
+    queue = Queue()
+    await jobs.recover_queued_merges({**ctx, "redis": queue})
+    assert (str(running), f"merge_guest:{running}:retry:1") in queue.calls
+    assert (str(transient), f"merge_guest:{transient}:retry:3") in queue.calls
+    assert all(arg not in {str(recent), str(permanent), str(exhausted)} for arg, _ in queue.calls)
+    async with deps.db.admin_tx() as session:
+        states = dict(
+            (
+                await session.execute(
+                    text("select id, status from app.account_merges where id = any(:ids)"),
+                    {"ids": [running, transient, recent, permanent, exhausted]},
+                )
+            ).all()
+        )
+    assert states == {
+        running: "queued",
+        transient: "queued",
+        recent: "failed",
+        permanent: "failed",
+        exhausted: "failed",
+    }
 
 
 async def test_content_publish_is_skipped_without_the_tool(

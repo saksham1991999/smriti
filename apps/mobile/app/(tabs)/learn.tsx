@@ -1,5 +1,5 @@
 import { useAppStore } from '@smriti/app-core/react';
-import { Banner, Card, Chip, ContinueCard, Icon, PetAvatar, StreakCard, StreakPill, SubjectTile, Text, useTheme } from '@smriti/ui-native';
+import { Banner, Button, Card, Chip, ContinueCard, Icon, PetAvatar, StreakCard, StreakPill, SubjectTile, Text, useTheme } from '@smriti/ui-native';
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -8,6 +8,7 @@ import { useExperience } from '../../src/features/little/experience';
 import { LittleHome } from '../../src/features/little/LittleHome';
 import { bundledIllustrations } from '../../src/seed/illustrations';
 import { useApp, useT, useUiState } from '../../src/services/context';
+import { placementResultKey, preparePlacement, type PreparedPlacement } from '../../src/services/checks';
 import { examName } from '../../src/services/exams';
 import { loadHome, type HomeModel } from '../../src/services/progress';
 import { Screen } from '../../src/ui/Screen';
@@ -34,16 +35,25 @@ function Home01() {
   const ob = useUiState((s) => s.onboarding);
   const [home, setHome] = useState<HomeModel | null>(null);
   const [online, setOnline] = useState(app.deps.network.isOnline());
+  const [placement, setPlacement] = useState<PreparedPlacement | null>(null);
 
   useFocusEffect(
     useCallback(() => {
       let alive = true;
       setOnline(app.deps.network.isOnline());
-      void loadHome(app).then((h) => alive && setHome(h));
+      void loadHome(app).then(async (h) => {
+        if (!alive) return;
+        setHome(h);
+        const subjectId = h.chapter?.subjectId;
+        const offered = subjectId && (ob.level === 'basics' || ob.level === 'revising') ? preparePlacement(app, subjectId) : null;
+        const result = subjectId ? await app.deps.stores.storage.session_state.get(placementResultKey(subjectId)) : null;
+        const dismissed = subjectId ? await app.deps.stores.storage.session_state.get(`placement.dismissed:${subjectId}`) : null;
+        if (alive) setPlacement(result || dismissed ? null : offered);
+      });
       return () => {
         alive = false;
       };
-    }, [app, locale]),
+    }, [app, locale, ob.level]),
   );
 
   const exam = app.examProfileId();
@@ -144,6 +154,15 @@ function Home01() {
           </View>
         </View>
       ) : null}
+
+      {placement ? <Card outlined testID="find-level-card">
+        <View style={styles.gap6}>
+          <Text variant="heading">{t('learn:HOME-01.find_my_level_card.1')}</Text>
+          <Text variant="body">{t('learn:HOME-01.find_my_level_card.2', { count: placement.plan.cards.length })}</Text>
+          <Button variant="secondary" label={t('learn:HOME-01.find_my_level_card.3')} onPress={() => { app.track('find_level_card_action', {}); router.push({ pathname: '/placement/[subjectId]', params: { subjectId: placement.subject.id } }); }} testID="find-level-start" />
+          <Button variant="ghost" label={t('learn:HOME-01.find_my_level_card.4')} onPress={() => { void app.deps.stores.storage.session_state.put({ key: `placement.dismissed:${placement.subject.id}`, data: true, updated_at: new Date(app.now()).toISOString() }).then(() => setPlacement(null)); }} testID="find-level-dismiss" />
+        </View>
+      </Card> : null}
 
       {home?.subjects.length ? (
         <View style={styles.section}>

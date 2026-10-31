@@ -29,7 +29,7 @@ export default function PracticeHistory() {
   const shown = filter === 'all' ? rows : rows.filter((r) => r.type === filter);
   const groups = groupByDay(shown, app.now(), app.deps.timeZone());
   const loading = sessions.isPending || attempts.isPending;
-  const failed = sessions.isError && attempts.isError;
+  const failed = sessions.isError || attempts.isError;
   const guest = useAppStore((s) => s.session.status !== 'signed_in');
   const typeName: Record<HistoryType, string> = { drill: t('practice:PRC-16.drills'), pyq: t('practice:PRC-16.pyqs'), challenge: t('practice:PRC-16.daily_challenge'), mock: t('practice:PRC-16.mocks') };
   const back = () => (router.canGoBack() ? router.back() : router.replace('/practice' as Href));
@@ -57,9 +57,10 @@ export default function PracticeHistory() {
       {loading ? <Spinner label={t('practice:PRC-16.title')} /> : null}
       {failed ? (
         <Banner
-          tone="offline"
-          icon="WifiSlash"
-          text={t('memory_labs:LAB-05.reason_offline')}
+          tone="warning"
+          icon="Warning"
+          text={t('memory_labs:MEM-25.load_failed')}
+          testID="history-error"
           action={{
             label: t('me_money:ME-23.try_again'),
             onPress: () => {
@@ -69,7 +70,7 @@ export default function PracticeHistory() {
           }}
         />
       ) : null}
-      {!loading && shown.length === 0 ? <EmptyState illustration="ui-search-empty" alt={t('practice:PRC-16.empty')} text={t('practice:PRC-16.empty')} testID="history-empty" /> : null}
+      {!loading && !failed && shown.length === 0 ? <EmptyState illustration="ui-search-empty" alt={t('practice:PRC-16.empty')} text={t('practice:PRC-16.empty')} testID="history-empty" /> : null}
       {groups.map((g) => (
         <View key={g.day} style={styles.gap}>
           <Text variant="label" tone="muted" heading>

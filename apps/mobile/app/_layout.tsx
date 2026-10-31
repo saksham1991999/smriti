@@ -3,7 +3,7 @@ import type { ExamKey } from '@smriti/tokens';
 import { UIProvider } from '@smriti/ui-native';
 import { smritiFonts } from '@smriti/ui-native/fonts';
 import { useFonts } from 'expo-font';
-import { router, Stack, type Href } from 'expo-router';
+import { router, Stack, usePathname, type Href } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
@@ -65,6 +65,13 @@ function Themed({ variant }: { variant: ExamKey }) {
   const pref = useUiState((s) => s.themePref);
   const locale = useUiState((s) => s.locale);
   const system = useColorScheme();
+  const lastAuth = useUiState((s) => s.lastAuth);
+  const pathname = usePathname();
+  useEffect(() => {
+    if (lastAuth?.kind === 'guardian_merge' && pathname !== '/sign-in') {
+      router.push({ pathname: '/sign-in', params: { mode: 'hard', reason: 'restore' } });
+    }
+  }, [lastAuth, pathname]);
   const mode = pref === 'system' ? (system === 'dark' ? 'dark' : 'light') : pref;
   return (
     <UIProvider mode={mode} exam={variant} locale={locale} resolveAsset={resolveAsset}>

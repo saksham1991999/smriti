@@ -208,7 +208,7 @@ You don't set these by hand. They are generated per build by `tools/deploy/src/h
 the CDN Worker, and listed here so you can check them after the first deploy (step 11):
 
 - **Web app:** a Content-Security-Policy that allows only the app itself, the API, the CDN,
-  Supabase (https and wss), the analytics and Sentry hosts when set, and Razorpay Checkout. It also
+  Supabase (https and wss), the analytics and Sentry hosts when set, Razorpay Checkout, and Google Identity Services. It also
   sends HSTS, `nosniff`, `X-Frame-Options: DENY` and a strict referrer policy. `index.html`, the SPA
   fallback, the service worker and the manifest are `no-cache`; `/assets/*` is immutable.
 - **Sims** (on the web app at `/sims/*`, and on the CDN under `https://cdn.<domain>/sims/`): every

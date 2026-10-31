@@ -88,8 +88,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       associatedDomains: [`applinks:${deepLink.host}`],
       infoPlist: {
         ITSAppUsesNonExemptEncryption: false,
-        // One OAuth URL scheme per variant bundle id (public, not a secret).
-        CFBundleURLTypes: variant.googleIosUrlScheme ? [{ CFBundleURLSchemes: [variant.googleIosUrlScheme] }] : [],
+        // Preserve the app's deep links alongside the optional Google OAuth callback.
+        CFBundleURLTypes: [{ CFBundleURLSchemes: [variant.scheme, ...(variant.googleIosUrlScheme ? [variant.googleIosUrlScheme] : [])] }],
       },
       // Widgets (NTF-08..10): the App Group the snapshot is written to, one per environment so
       // dev, preview and production builds installed side by side keep their own data.
@@ -123,6 +123,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       // Web preview: each route is its own chunk, loaded when opened (heavy screens such as the
       // mock runner, labs and the tutor stay out of the first load). Native keeps one bundle.
       ['expo-router', { asyncRoutes: { web: true, default: 'development' } }],
+      ['expo-build-properties', { ios: { enableSceneSupport: true } }],
+      'expo-web-browser',
       'expo-font',
       'expo-secure-store',
       'expo-sqlite',

@@ -33,6 +33,12 @@ test('history merges sessions and attempts, newest first, grouped by day', () =>
   expect(groups[0]!.rows).toHaveLength(2);
 });
 
+test('yesterday follows the local calendar when daylight saving time ends', () => {
+  const rows = historyRows([session('s', '2026-11-01T12:00:00-05:00', 1, 1)], [], 'en');
+  const groups = groupByDay(rows, Date.parse('2026-11-02T00:30:00-05:00'), 'America/New_York');
+  expect(groups[0]).toMatchObject({ day: '2026-11-01', label: 'yesterday' });
+});
+
 test('period stats and the mock trend use only what happened in the period', () => {
   const sessions = [session('s1', '2026-10-29T09:00:00+05:30', 10, 8), session('s2', '2026-09-01T09:00:00+05:30', 20, 5)];
   expect(practiceStats(sessions, periodStart('7d', NOW))).toEqual({ sessions: 1, answered: 10, correct: 8, accuracy: 80 });

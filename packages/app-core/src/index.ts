@@ -23,12 +23,14 @@ export * from './sync/client';
 export * from './auth/types';
 export * from './auth/supabase';
 export * from './auth/dev';
+export * from './auth/merge';
 export * from './auth/softPrompt';
 
 export * from './rules/config';
 export * from './rules/day';
 export * from './rules/streak';
 export * from './rules/plant';
+export * from './rules/optimistic';
 export * from './rules/pet';
 export * from './rules/gems';
 export * from './rules/quests';

@@ -50,6 +50,7 @@ DefaultWorker = _settings(
     "default",
     [
         jobs.merge_guest,
+        jobs.recover_queued_merges,
         jobs.purge_deleted_accounts,
         jobs.nightly_rollup,
         jobs.db_upkeep,
@@ -74,6 +75,7 @@ DefaultWorker = _settings(
         jobs.ping,
     ],
     cron_jobs=[
+        cron(jobs.recover_queued_merges, second=20, unique=True),
         # Every hour, close yesterday for the timezones whose local midnight just passed.
         cron(jobs.nightly_rollup, minute=5, run_at_startup=False, unique=True),
         cron(jobs.purge_deleted_accounts, minute=20, unique=True),

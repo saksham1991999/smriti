@@ -50,3 +50,16 @@ test('a due content card is queued, shown from the bundle, rated and sent', asyn
   expect(rescue.length).toBe(3);
   app.stop();
 });
+
+test('review cards queued by placement show readable questions, summaries and formulas', async () => {
+  const { app, clock } = createTestApp();
+  await app.boot();
+  try {
+    const scheduler = new SrsScheduler({ enableFuzz: false });
+    for (const id of ['04', '05', '06', '07', '08', '09', '11']) {
+      const face = await cardFace(app, scheduler.newCard(`c:fx.chapter-a.topic-a:dd:${id}`, clock.now));
+      expect(face?.front).toBeTruthy();
+      expect(face?.back).toBeTruthy();
+    }
+  } finally { app.stop(); }
+});

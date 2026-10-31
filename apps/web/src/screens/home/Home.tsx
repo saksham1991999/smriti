@@ -4,9 +4,11 @@
  */
 import { lazy, Suspense, useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAppStore } from "@smriti/app-core/react";
 import {
   Banner,
+  Button,
   Card,
   Chip,
   ContinueCard,
@@ -21,6 +23,7 @@ import {
 import { useServices } from "../../boot/context";
 import { SoftPromptSheet } from "../../components/SignIn";
 import { chooseCheckin, localDay, readAndMarkOpen } from "../../lib/checkin";
+import { placementDismissKey, placementResultKey, usePreparedCheck } from "../../lib/checks";
 import { useCatalog } from "../../lib/content";
 import { useHomeModel } from "../../lib/home";
 import { parts, useI18n, withNamespaces, type T } from "../../lib/i18n";
@@ -68,6 +71,14 @@ export function Home() {
   const online = useOnline();
   const catalog = useCatalog();
   const model = useHomeModel();
+  const queryClient = useQueryClient();
+  const level = useOnboarding((x) => x.level);
+  const subjectId = catalog.subjects.find((subject) => subject.chapters.some((chapter) => chapter.id === model?.nextInChapter?.chapterId))?.id ?? null;
+  const placement = usePreparedCheck("placement", subjectId, level === "basics" || level === "revising");
+  const offer = useQuery({
+    queryKey: ["local", "placement-offer", subjectId], enabled: Boolean(subjectId),
+    queryFn: async () => ({ done: await s.storage.session_state.get(placementResultKey(subjectId!)), dismissed: await s.storage.session_state.get(placementDismissKey(subjectId!)) }),
+  });
   const statuses = useTopicStatuses().data;
   const exams = useExams().data;
   const profileId = useProfileIds()[0];
@@ -369,6 +380,17 @@ export function Home() {
           </ol>
         </section>
       )}
+
+      {placement.data && offer.data && !offer.data.done && !offer.data.dismissed && (level === "basics" || level === "revising") && <Card testID="find-level-card">
+        <div className="flex flex-col gap-3">
+          <Text variant="heading" heading>{t("learn:HOME-01.find_my_level_card.1")}</Text>
+          <Text tone="muted">{t("learn:HOME-01.find_my_level_card.2", { count: placement.data.plan.cards.length })}</Text>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" label={t("learn:HOME-01.find_my_level_card.3")} onPress={() => void navigate({ to: "/check/$kind/$scopeId", params: { kind: "placement", scopeId: placement.data!.subject.id } })} testID="find-level-start" />
+            <Button variant="ghost" label={t("learn:HOME-01.find_my_level_card.4")} onPress={() => { void s.storage.session_state.put({ key: placementDismissKey(placement.data!.subject.id), data: true, updated_at: new Date().toISOString() }).then(() => queryClient.invalidateQueries({ queryKey: ["local", "placement-offer", subjectId] })); }} testID="find-level-dismiss" />
+          </div>
+        </div>
+      </Card>}
 
       <section className="flex flex-col gap-3" aria-labelledby="subjects-heading">
         <Text variant="title" heading as="h2" id="subjects-heading">

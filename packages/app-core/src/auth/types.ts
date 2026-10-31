@@ -54,6 +54,8 @@ export type AuthEvent = 'SIGNED_IN' | 'SIGNED_OUT' | 'TOKEN_REFRESHED' | 'USER_U
  */
 export interface AuthClient {
   getSession(): Promise<AuthSession | null>;
+  /** Re-read persisted credentials after another app instance changes the session. */
+  reloadSession(): Promise<AuthSession | null>;
   getAccessToken(): Promise<string | null>;
   /** First launch: a real `auth.users` row flagged anonymous (TRD §6). Web passes a Turnstile token. */
   signInAnonymously(opts?: { captchaToken?: string }): Promise<AuthSession>;
@@ -61,6 +63,8 @@ export interface AuthClient {
   linkIdentity(credential: IdTokenCredential): Promise<LinkResult>;
   /** Restore, merge and switch-account: sign in to the account that owns the identity. */
   signInWithIdToken(credential: IdTokenCredential): Promise<AuthSession>;
+  /** Refresh and adopt a verified session from a separate client once switching is safe. */
+  adoptSession(source: AuthClient, expected: AuthUser): Promise<AuthSession>;
   refreshSession(): Promise<AuthSession | null>;
   signOut(opts?: { scope?: 'local' | 'global' }): Promise<void>;
   onAuthStateChange(listener: (event: AuthEvent, session: AuthSession | null) => void): () => void;

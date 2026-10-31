@@ -96,6 +96,7 @@ export interface TutorHelpline {
 
 /** One tutor stream event (AI-02), typed. Unknown events are skipped. */
 export type TutorStreamEvent =
+  | { type: "session"; sessionId: string; resumed: boolean }
   | { type: "delta"; text: string }
   | { type: "replace"; text: string }
   | {
@@ -127,6 +128,10 @@ export function toTutorEvent(e: SseEvent): TutorStreamEvent | null {
   const str = (k: string) => (typeof payload[k] === "string" ? (payload[k] as string) : "");
   const list = (k: string) => (Array.isArray(payload[k]) ? (payload[k] as unknown[]) : []);
   switch (e.event) {
+    case "session":
+      return typeof payload.session_id === "string"
+        ? { type: "session", sessionId: payload.session_id, resumed: payload.resumed === true }
+        : null;
     case "delta":
     case "replace":
       return { type: e.event, text: str("text") };
@@ -231,6 +236,26 @@ export function streamTutorMessage(
   return tutorEvents(
     api.POST("/v1/tutor/sessions/{session_id}/messages", {
       params: { path: { session_id: sessionId } },
+      body,
+      parseAs: "stream",
+      ...requestInit(o),
+    }),
+    api,
+    o.signal,
+  );
+}
+
+/** Solve a confirmed photo question, using the same safety and quota events as tutor chat. */
+export function streamPhotoDoubtSolve(
+  api: ApiClient,
+  photoId: string,
+  body: Schemas["DoubtSolve"],
+  options?: AbortSignal | TutorCallOptions,
+) {
+  const o = callOptions(options);
+  return tutorEvents(
+    api.POST("/v1/ai/doubt-photos/{photo_id}/solve", {
+      params: { path: { photo_id: photoId } },
       body,
       parseAs: "stream",
       ...requestInit(o),

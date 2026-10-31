@@ -19,7 +19,7 @@ import {
   type WalletSection,
 } from "@smriti/app-core";
 import type { TypedBundle } from "@smriti/content-schema";
-import { visibleBites, type EventEnvelope, type LessonPlan, type LessonState } from "@smriti/lesson-core";
+import { toWireResponse, visibleBites, type AnswerSubmittedPayload, type EventEnvelope, type LessonPlan, type LessonState } from "@smriti/lesson-core";
 import type { Services } from "../boot/services";
 import { useOnboarding } from "./onboarding";
 
@@ -34,21 +34,22 @@ async function putSnapshot(tx: StorageTables, key: string, data: unknown) {
 
 /**
  * The wire context for an answer (sync contract v1.2): checks send `check`, Fix mistakes `fix`.
- * lesson-core emits `lesson` for every mode today, so the host maps it here.
+ * The host also flattens the answer response to the wire format.
  */
 export function wireContext(plan: LessonPlan): "lesson" | "check" | "fix" {
   return plan.mode === "quick_check" ? "check" : plan.mode === "fix_mistakes" ? "fix" : "lesson";
 }
 
 export function toOutboxRow(e: EventEnvelope, plan: LessonPlan): NewOutboxRow {
-  const payload = e.type === "answer_submitted" ? { ...e.payload, context: wireContext(plan) } : e.payload;
+  const answer = e.payload as AnswerSubmittedPayload;
+  const payload = e.type === "answer_submitted" ? { ...answer, response: toWireResponse(answer.response), context: wireContext(plan) } : e.payload;
   return { event_id: e.event_id, type: e.type, payload, occurred_at: e.occurred_at, tz: e.tz } as NewOutboxRow;
 }
 
 /** Writes one lesson-core event (and the topic's in-progress row on start). */
 export async function recordLessonEvent(s: Services, e: EventEnvelope, plan: LessonPlan) {
   await s.recordEnvelopes([toOutboxRow(e, plan)], async (tx) => {
-    if (e.type !== "lesson_started") return;
+    if (e.type !== "lesson_started" || plan.mode === "quick_check") return;
     const existing = await tx.topic_status.get(plan.topicId);
     if (!existing || existing.status === "not_started") {
       await tx.topic_status.put({ topic_id: plan.topicId, status: "in_progress", learned_via: null, percent: 10, updated_at: new Date().toISOString() });

@@ -16,6 +16,7 @@ import {
   NEW_PLANT,
   activityByDay,
   addDays,
+  applyTopicMark,
   derivePetState,
   localDate,
   nextStageAt,
@@ -33,11 +34,18 @@ import {
   type SyncEventPayloads,
   type SyncStateResponse,
   type TopicProgress,
+  type TopicMarkContext,
+  type TopicMarkEvent,
+  type TopicMarkRow,
   type WireEvent,
 } from '@smriti/app-core';
 
 import { CATALOGUE_SNAPSHOT, type CatalogueExam } from '../../content/catalogue';
+import { ContentRepo } from '../../content/repo';
+import { seedPacks } from '../../seed/generated';
 import { FeatureFakes } from './features';
+import { json, raw } from './http';
+export { json, raw } from './http';
 
 export interface FakeUser {
   id: string;
@@ -50,6 +58,7 @@ export interface FakeUser {
   entitlement: EntitlementSection;
   introUsed: boolean;
   createdAt: number;
+  signedUpAt: number | null;
   /** Last answer and version per state section, for `?since=`. */
   sections: Record<string, { json: string; version: number }>;
 }
@@ -87,12 +96,15 @@ const ANSWER_CONTEXTS = new Set(['lesson', 'check', 'fix', 'practice', 'review',
 
 export class FakeApiServer {
   readonly users = new Map<string, FakeUser>();
+  readonly guardianOnly = new Set<string>();
   readonly log: FakeRequestLog[] = [];
   /** Every refused event, by type and code (tests assert this stays empty). */
   readonly rejections: { type: string; code: string }[] = [];
   private tokens = new Map<string, FakeToken>();
   private refreshTokens = new Map<string, string>();
   private byEmail = new Map<string, string>();
+  private mergeIntents = new Map<string, { sourceId: string; deviceId: string; mergeId?: string; key?: string; targetId?: string }>();
+  private merges = new Map<string, { targetId: string; stats: Record<string, unknown> }>();
   private seq = 0;
   private readonly clock: () => number;
   private readonly ttl: number;
@@ -102,6 +114,8 @@ export class FakeApiServer {
   /** Devices registered with `POST /v1/devices`, by user id. */
   readonly devices = new Map<string, { pushToken: string | null; permission: string }>();
   failSyncWith: number | null;
+  failLinkedWith: number | null = null;
+  loseNextMergeResponse = false;
   /** `/v1/config` flags (tests and demos turn Phase 2 and 3 features on here). */
   flags: Record<string, unknown> = {};
   /** Phase 2 and 3 endpoints (parent mode, social, speech, voice, insights, live mocks): ./features. */
@@ -155,6 +169,57 @@ export class FakeApiServer {
 
     const user = bearer ? this.userByToken(bearer) : null;
     if (!user) return json(401, { code: 'unauthorized' });
+
+    if (method === 'POST' && p === '/v1/auth/linked') {
+      if (this.failLinkedWith) return json(this.failLinkedWith, { code: 'unavailable' });
+      if (user.isAnonymous) return json(403, { code: 'sign_in_required' });
+      if (!(init.headers?.['Idempotency-Key'] ?? init.headers?.['idempotency-key'])) return json(422, { code: 'idempotency_key_required' });
+      user.signedUpAt ??= this.clock();
+      return json(200, { profile: this.state(user).profile, consent_needed: false, show_shared_phone_check: false });
+    }
+
+    if (method === 'POST' && p === '/v1/account/merge-intents') {
+      if (!user.isAnonymous) return json(409, { code: 'not_a_guest' });
+      const intent = `merge-intent-${fakeUuid(++this.seq)}`;
+      const deviceId = init.headers?.['x-device-id'] ?? init.headers?.['X-Device-Id'] ?? '';
+      this.mergeIntents.set(intent, { sourceId: user.id, deviceId });
+      return json(200, { merge_intent: intent, expires_at: new Date(this.clock() + 600_000).toISOString() });
+    }
+    if (method === 'POST' && p === '/v1/account/merges') {
+      const intent = this.mergeIntents.get(String(body.merge_intent ?? ''));
+      const deviceId = init.headers?.['x-device-id'] ?? init.headers?.['X-Device-Id'] ?? '';
+      const key = init.headers?.['idempotency-key'] ?? init.headers?.['Idempotency-Key'] ?? '';
+      if (user.isAnonymous || !intent || !key || intent.deviceId !== deviceId) return json(409, { code: 'merge_intent_invalid' });
+      if (intent.mergeId) {
+        if (intent.key !== key || intent.targetId !== user.id) return json(410, { code: 'merge_intent_invalid' });
+        return json(202, { merge_id: intent.mergeId, status: 'queued' });
+      }
+      const guest = this.users.get(intent.sourceId);
+      if (!guest || !guest.isAnonymous || guest.id === user.id) return json(409, { code: 'source_not_guest' });
+      if (this.guardianOnly.has(user.id) && body.convert_guardian !== true) {
+        return json(409, { status: 409, type: 'account_is_guardian', title: 'Parent account', code: 'account_is_guardian' });
+      }
+      if (body.convert_guardian === true) this.guardianOnly.delete(user.id);
+      const lessons = guest.events.filter((event) => event.type === 'lesson_completed').length;
+      if (body.include_progress !== false) for (const event of guest.events) {
+        if (!user.eventIds.has(event.event_id)) { user.events.push(event); user.eventIds.add(event.event_id); }
+      }
+      user.stateVersion = ++this.seq;
+      this.users.delete(guest.id);
+      const mergeId = fakeUuid(++this.seq);
+      intent.mergeId = mergeId;
+      intent.key = key;
+      intent.targetId = user.id;
+      this.merges.set(mergeId, { targetId: user.id, stats: { lessons_added: lessons } });
+      if (this.loseNextMergeResponse) { this.loseNextMergeResponse = false; return json(503, { code: 'unavailable' }); }
+      return json(202, { merge_id: mergeId, status: 'queued' });
+    }
+    if (method === 'GET' && p.startsWith('/v1/account/merges/')) {
+      const mergeId = p.slice('/v1/account/merges/'.length);
+      const merge = this.merges.get(mergeId);
+      if (!merge || merge.targetId !== user.id) return json(404, { code: 'merge_not_found' });
+      return json(200, { merge_id: mergeId, status: 'done', include_progress: true, attempts: 1, failure_code: null, stats: merge.stats, created_at: new Date(this.clock()).toISOString(), finished_at: new Date(this.clock()).toISOString() });
+    }
 
     if (p.startsWith('/v1/sync/') && this.failSyncWith) return json(this.failSyncWith, { code: 'unavailable' });
     if (method === 'POST' && p === '/v1/sync/events') return this.events(user, body);
@@ -284,6 +349,7 @@ export class FakeApiServer {
       stateVersion: ++this.seq,
       entitlement: { plan: 'free', pro_until: null, status: 'active' },
       introUsed: false,
+      signedUpAt: null,
       sections: {},
       createdAt: this.clock(),
     };
@@ -466,21 +532,31 @@ export class FakeApiServer {
   }
 
   private topics(user: FakeUser): TopicProgress[] {
-    const out = new Map<string, TopicProgress>();
+    const rows: Record<string, TopicMarkRow> = {};
+    const ctx: TopicMarkContext = { chapterTopics: {}, subjectTopics: {}, checks: {}, placements: {} };
+    const chapters: Record<string, string[]> = {};
+    const subjects: Record<string, string[]> = {};
+    const repo = new ContentRepo(seedPacks);
+    for (const manifest of seedPacks.en.pack.manifests) {
+      for (const subject of repo.subjects('en', manifest.exam_profile)) {
+        subjects[subject.id] = [...new Set([...(subjects[subject.id] ?? []), ...subject.chapters.flatMap((c) => c.topics.map((t) => t.id))])];
+        for (const chapter of subject.chapters) chapters[chapter.id] = chapter.topics.map((t) => t.id);
+      }
+    }
+    ctx.chapterTopics = chapters;
+    ctx.subjectTopics = subjects;
     for (const e of user.events) {
       if (e.type === 'lesson_started') {
         const p = (e as WireEvent<'lesson_started'>).payload;
         if (p.mode === 'quick_check') continue;
-        if (!out.has(p.topic_id)) out.set(p.topic_id, { topic_id: p.topic_id, status: 'in_progress', percent: 0 });
+        if (!rows[p.topic_id]) rows[p.topic_id] = { status: 'in_progress', learned_via: null };
       }
-      if (e.type === 'lesson_completed') {
-        const p = (e as WireEvent<'lesson_completed'>).payload;
-        if (p.mode === 'quick_check') continue;
-        // The real server knows each bite; the fake marks the topic learned on its first completion.
-        out.set(p.topic_id, { topic_id: p.topic_id, status: 'learned', percent: 100, learned_via: 'lesson' });
+      if (e.type === 'lesson_completed' || e.type === 'topic_tested_out' || e.type === 'topic_test_out_undone' || e.type === 'chapter_reset' || e.type === 'placement_checked') {
+        // The real server tracks lesson bites; this fake marks the first completion as learned.
+        applyTopicMark(rows, e as TopicMarkEvent, ctx);
       }
     }
-    return [...out.values()];
+    return Object.entries(rows).map(([topic_id, row]) => ({ topic_id, ...row, percent: row.status === 'learned' ? 100 : 0 }));
   }
 
   private config() {
@@ -601,25 +677,4 @@ function b64url(text: string): string {
     if (i + 2 < bytes.length) out += alphabet[n & 63]!;
   }
   return out;
-}
-
-export function raw(status: number, text: string, contentType: string): HttpResponse {
-  return {
-    status,
-    ok: status >= 200 && status < 300,
-    json: async () => JSON.parse(text) as unknown,
-    text: async () => text,
-    headers: { get: (n: string) => (n.toLowerCase() === 'content-type' ? contentType : null) },
-  };
-}
-
-export function json(status: number, data: unknown): HttpResponse {
-  const text = JSON.stringify(data);
-  return {
-    status,
-    ok: status >= 200 && status < 300,
-    json: async () => JSON.parse(text) as unknown,
-    text: async () => text,
-    headers: { get: (n: string) => (n.toLowerCase() === 'content-type' ? 'application/json' : null) },
-  };
 }

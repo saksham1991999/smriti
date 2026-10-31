@@ -14,6 +14,7 @@ export const qk = {
   lessonProgress: ["local", "lesson_progress"] as const,
   outbox: ["local", "outbox"] as const,
   srs: ["local", "srs"] as const,
+  placementPlan: ["local", "placement-plan"] as const,
 };
 
 /** Every local query, refreshed after a lesson or a sync pull. */

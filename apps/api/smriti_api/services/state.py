@@ -257,9 +257,25 @@ async def _srs(session: AsyncSession, user_id: uuid.UUID, since: int | None) -> 
     cards = (
         await session.execute(
             text(
-                "select card_ref, due_at, stability, difficulty, state, reps, lapses, last_review_at"
-                " from learn.srs_cards where user_id = :u and not suspended"
-                " and (cast(:since as bigint) is null or sync_version > :since) order by card_ref"
+                """
+                select sc.card_ref, sc.due_at, sc.stability, sc.difficulty, sc.state, sc.reps,
+                       sc.lapses, sc.last_review_at, coalesce(ci.topic_id, q.topic_id) as topic_id,
+                       coalesce(ci.concept_ids, q.concept_ids) as concept_ids, ci.sibling_key
+                  from learn.srs_cards sc
+                  left join content.card_index ci
+                    on left(sc.card_ref, 2) = 'c:' and ci.card_id = substring(sc.card_ref from 3)
+                  left join lateral (
+                    select case when count(distinct st.topic_id) = 1 then min(st.topic_id) end as topic_id,
+                           array_agg(distinct qc.concept_id) as concept_ids
+                      from content.question_concepts qc
+                      join content.concepts co on co.id = qc.concept_id
+                      join content.subtopics st on st.id = co.subtopic_id
+                     where left(sc.card_ref, 2) = 'q:' and qc.question_id = substring(sc.card_ref from 3)
+                  ) q on true
+                 where sc.user_id = :u and not sc.suspended
+                   and (cast(:since as bigint) is null or sc.sync_version > :since)
+                 order by sc.card_ref
+                """
             ),
             {"u": user_id, "since": since},
         )
@@ -281,6 +297,9 @@ async def _srs(session: AsyncSession, user_id: uuid.UUID, since: int | None) -> 
         cards=[
             s.SrsCardState(
                 card_ref=c.card_ref,
+                topic_id=c.topic_id,
+                concept_ids=c.concept_ids,
+                sibling_key=c.sibling_key,
                 due=c.due_at,
                 stability=c.stability,
                 difficulty=c.difficulty,

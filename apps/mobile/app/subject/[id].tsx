@@ -1,4 +1,4 @@
-import { Card, Chip, ChoiceChips, EmptyState, IconButton, Illustration, ProChip, ProgressBar, ProgressRing, Text } from '@smriti/ui-native';
+import { Button, Card, Chip, ChoiceChips, EmptyState, IconButton, Illustration, ProChip, ProgressBar, ProgressRing, Text } from '@smriti/ui-native';
 import { useQuery } from '@tanstack/react-query';
 import { router, useFocusEffect, useLocalSearchParams, type Href } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { bundledIllustrations } from '../../src/seed/illustrations';
 import { useApp, useQueryScope, useT, useUiState } from '../../src/services/context';
+import { preparePlacement } from '../../src/services/checks';
 import { drillKeys, fetchWeakSpots } from '../../src/services/drill';
 import { filterChapters, subjectProgress, unitSections, weakChapters, type ChapterFilter } from '../../src/services/learn';
 import { loadTopicStates, type TopicState } from '../../src/services/progress';
@@ -76,6 +77,7 @@ export default function Subject() {
         </View>
         <ProgressBar value={progress.percent / 100} tone="subject" subject={subject.colorFamily} label={t('learn:LRN-01.ring_a11y', { percent: progress.percent })} />
       </Card>
+      {preparePlacement(app, subject.id) ? <Button variant="ghost" label={t('learn:LRN-01.overflow.3')} onPress={() => { app.track('find_level_card_action', {}); router.push({ pathname: '/placement/[subjectId]', params: { subjectId: subject.id } }); }} testID="subject-find-level" /> : null}
       <ChoiceChips
         label={t('learn:LRN-01.filters.1')}
         hideLabel

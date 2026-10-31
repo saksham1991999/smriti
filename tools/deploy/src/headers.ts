@@ -54,6 +54,7 @@ export function inlineScriptHashes(htmls: Iterable<string>): string[] {
 }
 
 const RAZORPAY = { script: "https://checkout.razorpay.com", frame: ["https://api.razorpay.com", "https://checkout.razorpay.com"], connect: ["https://lumberjack.razorpay.com"] };
+const GOOGLE_IDENTITY = { script: "https://accounts.google.com/gsi/client", style: "https://accounts.google.com/gsi/style", origin: "https://accounts.google.com/gsi/" };
 
 export interface WebOrigins {
   api: string;
@@ -90,14 +91,14 @@ const join = (parts: (string | null | undefined)[]): string => [...new Set(parts
 export function webCsp(o: WebOrigins, scriptHashes: string[] = []): string {
   return [
     "default-src 'self'",
-    `script-src ${join(["'self'", ...scriptHashes, RAZORPAY.script])}`,
+    `script-src ${join(["'self'", ...scriptHashes, RAZORPAY.script, GOOGLE_IDENTITY.script])}`,
     // Radix and Motion set element styles at runtime; Razorpay Checkout injects a stylesheet.
-    "style-src 'self' 'unsafe-inline'",
+    `style-src 'self' 'unsafe-inline' ${GOOGLE_IDENTITY.style}`,
     `img-src ${join(["'self'", "data:", "blob:", o.cdn])}`,
     `media-src ${join(["'self'", "blob:", o.cdn])}`,
     "font-src 'self' data:",
-    `connect-src ${join(["'self'", o.api, o.cdn, o.supabase, o.supabase && wsOrigin(o.supabase), o.analytics, o.sentry, ...RAZORPAY.connect])}`,
-    `frame-src ${join(["'self'", ...RAZORPAY.frame])}`,
+    `connect-src ${join(["'self'", o.api, o.cdn, o.supabase, o.supabase && wsOrigin(o.supabase), o.analytics, o.sentry, ...RAZORPAY.connect, GOOGLE_IDENTITY.origin])}`,
+    `frame-src ${join(["'self'", ...RAZORPAY.frame, GOOGLE_IDENTITY.origin])}`,
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     "object-src 'none'",

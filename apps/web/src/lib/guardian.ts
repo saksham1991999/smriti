@@ -9,9 +9,7 @@ import { create } from "zustand";
 import {
   DevAuthClient,
   MemoryKeyValueStore,
-  devIdToken,
   type AuthClient,
-  type DevIdentity,
   type KeyValueStore,
 } from "@smriti/app-core";
 import { useAppStore } from "@smriti/app-core/react";
@@ -25,11 +23,11 @@ import {
 } from "@smriti/api-client";
 import { useServices } from "../boot/context";
 import type { Services } from "../boot/services";
+import { googleCredential, type GoogleIdentity } from "./googleIdentity";
 import { LazySupabaseAuthClient } from "../platform/lazyAuth";
 import {
   LocalStorageKeyValueStore,
   createFetch,
-  deviceId,
   prefs,
   requestFetch,
   withDevLinkFlag,
@@ -49,11 +47,7 @@ export const SCOPES: readonly Scope[] = ["account", "social", "community", "voic
 /** Scopes a teen asks for from a gated feature (AUTH-18 `{feature}`). */
 export const FEATURE_SCOPES: readonly Scope[] = ["social", "community", "voice", "uploads"];
 
-/**
- * The notice version recorded with a consent (`app.guardian_consents.notice_version`). The API has
- * no published notice yet, so this names the AUTH-20 copy the guardian read. Replace it with the
- * server's notice version once legal publishes one (reported).
- */
+/** The server accepts the on-screen copy version while no full notice version is configured. */
 export const CONSENT_NOTICE_VERSION = "auth-20.copy-1";
 
 const idem = () => ({ "Idempotency-Key": newIdempotencyKey() });
@@ -174,7 +168,7 @@ export interface GuardianSession {
   auth: AuthClient;
   client: ApiClient;
   /** Signs the guardian in (dev identity locally; a Google ID token with AUTH_MODE=supabase). */
-  signIn(identity: DevIdentity): Promise<{ userId: string }>;
+  signIn(identity: GoogleIdentity): Promise<{ userId: string }>;
   /** Ends the guardian session on this device only (flow §6.10 step 5). */
   signOut(): Promise<void>;
 }
@@ -207,7 +201,7 @@ export function createGuardianSession(
     baseUrl: env.API_BASE_URL,
     getAccessToken: () => auth.getAccessToken(),
     appVariant: s.variant.id,
-    deviceId: deviceId(),
+    deviceId: s.deviceId,
     platform: "web",
     fetch: requestFetch(s.interceptor),
   });
@@ -215,11 +209,7 @@ export function createGuardianSession(
     auth,
     client,
     async signIn(identity) {
-      const session = await auth.signInWithIdToken({
-        provider: "google",
-        idToken: devIdToken(identity),
-        nonce: crypto.randomUUID(),
-      });
+      const session = await auth.signInWithIdToken(googleCredential(identity));
       return { userId: session.user.id };
     },
     async signOut() {
@@ -246,6 +236,7 @@ export async function confirmConsent(
   scopes: Scope[],
   method: "google_same_device" | "google_own_device",
   appVersion: string,
+  noticeVersion: string,
 ): Promise<ConsentDecision> {
   return unwrap(
     g.client.POST("/v1/guardian/consent-requests/{code}/confirm", {
@@ -253,7 +244,7 @@ export async function confirmConsent(
       body: {
         declaration: true,
         method,
-        notice_version: CONSENT_NOTICE_VERSION,
+        notice_version: noticeVersion,
         scopes,
         platform: "web",
         app_version: appVersion,
@@ -300,6 +291,7 @@ export type GuardianProblem =
   | "answered"
   | "not_found"
   | "rate_limited"
+  | "notice_outdated"
   | "offline"
   | "server";
 
@@ -308,6 +300,7 @@ export function guardianProblem(err: unknown): GuardianProblem {
     if (err.code === "guardian_is_learner") return "is_learner";
     if (err.code === "guardian_is_minor") return "is_minor";
     if (err.code === "guardian_identity_required") return "identity_required";
+    if (err.code === "consent_notice_outdated") return "notice_outdated";
     if (err.code === "consent_request_expired" || err.status === 410) return "expired";
     if (err.code === "consent_request_answered") return "answered";
     if (err.status === 404) return "not_found";

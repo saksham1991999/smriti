@@ -54,6 +54,7 @@ export const queryKeys = {
   weakSpots: (exam?: string) => ["smriti", "practice", "weak-spots", exam ?? null] as const,
   drill: (query: object) => ["smriti", "practice", "drill", query] as const,
   practiceSessions: () => ["smriti", "practice", "sessions"] as const,
+  practiceSessionsList: (limit: number) => ["smriti", "practice", "sessions", { limit }] as const,
   practiceSession: (id: string) => ["smriti", "practice", "sessions", id] as const,
   pyqPapers: (query: object) => ["smriti", "pyq", "papers", query] as const,
   pyqPaper: (id: string) => ["smriti", "pyq", "paper", id] as const,
@@ -61,6 +62,7 @@ export const queryKeys = {
   mocks: (exam?: string) => ["smriti", "mocks", exam ?? null] as const,
   mock: (id: string) => ["smriti", "mocks", "detail", id] as const,
   attempts: () => ["smriti", "attempts"] as const,
+  attemptsList: (limit: number) => ["smriti", "attempts", { limit }] as const,
   attempt: (id: string) => ["smriti", "attempts", id] as const,
   report: (id: string) => ["smriti", "attempts", id, "report"] as const,
   solutions: (id: string, locale?: string) =>
@@ -69,6 +71,7 @@ export const queryKeys = {
   dailyLeaderboard: (id: string) => ["smriti", "daily-challenge", id, "leaderboard"] as const,
   // Tutor
   tutorSessions: () => ["smriti", "tutor", "sessions"] as const,
+  tutorSessionsList: (limit: number) => ["smriti", "tutor", "sessions", { limit }] as const,
   tutorSession: (id: string) => ["smriti", "tutor", "sessions", id] as const,
   // Billing, guardian, devices and notifications
   entitlement: () => ["smriti", "billing", "entitlement"] as const,

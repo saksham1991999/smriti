@@ -15,6 +15,7 @@ from smriti_api.core.deps import (
     CurrentUserAllowDeletion,
     IdempotencyKey,
     Services,
+    VerifiedUser,
     rate_limited,
     signed_in,
 )
@@ -97,6 +98,7 @@ async def start_merge(
     services: Services,
     key: IdempotencyKey,
     auth: Annotated[AuthContext, signed_in("merge")],
+    client: Client,
 ) -> JSONResponse:
     async def run() -> MergeAccepted:
         merge_id = await accounts.start_merge(
@@ -106,12 +108,23 @@ async def start_merge(
             body.merge_intent,
             body.include_progress,
             body.convert_guardian,
+            client.device_id,
+            key,
         )
         await services.jobs.enqueue("merge_guest", str(merge_id), job_id=f"merge_guest:{merge_id}")
         return MergeAccepted(merge_id=merge_id, status="queued")
 
     return await idempotent(
-        services, scope="merge", subject=auth.user_id, key=key, body=body, fn=run, status=202
+        services,
+        scope="merge",
+        subject=auth.user_id,
+        key=key,
+        body={
+            **body.model_dump(mode="json"),
+            "device_id": str(client.device_id) if client.device_id else None,
+        },
+        fn=run,
+        status=202,
     )
 
 
@@ -124,7 +137,7 @@ async def get_merge(
 
 
 @router.delete("/account", status_code=204, summary="Erase a guest's progress now")
-async def erase_guest(services: Services, auth: CurrentUser) -> Response:
+async def erase_guest(services: Services, auth: VerifiedUser) -> Response:
     await accounts.erase_guest(_deps(services), auth)
     return Response(status_code=204)
 

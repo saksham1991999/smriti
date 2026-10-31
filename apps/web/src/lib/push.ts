@@ -130,7 +130,7 @@ export function useNotificationPrefs() {
   const userId = useAppStore((x) => x.session.userId);
   return useQuery({
     queryKey: ["notification-prefs", userId],
-    enabled: !!userId && !s.fakeApi,
+    enabled: !!userId,
     retry: false,
     staleTime: 60_000,
     queryFn: () => unwrap(s.client.GET("/v1/notification-prefs"), s.client),

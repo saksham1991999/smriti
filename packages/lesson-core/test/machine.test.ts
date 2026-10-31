@@ -339,6 +339,14 @@ describe("checks", () => {
     const unsure = session();
     unsure.run({ type: "start", plan }, { type: "submit", answer: { kind: "number", value: "7" }, confidence: "fifty_fifty" }, { type: "continue" });
     expect(evaluatePlacement(unsure.s.state, first)).toMatchObject({ premarkTopics: [], suggestedChapter: "fx.chapter-a" });
+    const card = plan.cards[0]!;
+    const answer = right.s.state.outcomes[card.key]!;
+    const paragraph = {
+      ...right.s.state,
+      plan: { ...plan, cards: [card, { ...card, key: "second-part" }] },
+      outcomes: { [card.key]: answer, "second-part": { ...answer, correct: false } },
+    };
+    expect(evaluatePlacement(paragraph, first)).toMatchObject({ premarkTopics: [], suggestedChapter: "fx.chapter-a" });
   });
 
   it("Fix mistakes sends answers but no lesson events", () => {

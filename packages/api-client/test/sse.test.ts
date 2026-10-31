@@ -6,6 +6,7 @@ import {
   createSseParser,
   readSse,
   streamTutorMessage,
+  streamPhotoDoubtSolve,
   toTutorEvent,
   tutorAnswerText,
   type SseEvent,
@@ -97,6 +98,10 @@ describe("readSse", () => {
 
 describe("tutor events", () => {
   it("maps the server events and skips unknown or malformed ones", () => {
+    expect(toTutorEvent({ event: "session", data: '{"session_id":"s1","resumed":true}' })).toEqual({
+      type: "session", sessionId: "s1", resumed: true,
+    });
+    expect(toTutorEvent({ event: "session", data: '{}' })).toBeNull();
     expect(toTutorEvent({ event: "delta", data: '{"text":"x"}' })).toEqual({
       type: "delta",
       text: "x",
@@ -211,6 +216,19 @@ describe("streamTutorMessage", () => {
     expect((err as ApiError).status).toBe(401);
     expect(onUnauthorized).toHaveBeenCalledOnce();
   });
+});
+
+it("starts a photo solution and returns its session and streamed answer", async () => {
+  const fetch = vi.fn(async (req: Request) => {
+    expect(req.url).toBe("http://api.test/v1/ai/doubt-photos/photo-1/solve");
+    expect(await req.json()).toMatchObject({ question_text: "Corrected question", reveal: false });
+    return sseResponse(['event: session\ndata: {"session_id":"s1","resumed":false}\n\nevent: delta\ndata: {"text":"Hint"}\n\n']);
+  });
+  const api = createApiClient({ baseUrl: "http://api.test", fetch: fetch as unknown as typeof globalThis.fetch });
+  const events = await all(streamPhotoDoubtSolve(api, "photo-1", {
+    client_message_id: "00000000-0000-4000-8000-000000000001", input: "typed", text: "Corrected question", question_text: "Corrected question", reveal: false,
+  }));
+  expect(events).toEqual([{ type: "session", sessionId: "s1", resumed: false }, { type: "delta", text: "Hint" }]);
 });
 
 describe("queryKeys", () => {

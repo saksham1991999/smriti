@@ -9,9 +9,11 @@ export {
   type Schemas,
 } from "./client";
 export type { components, operations, paths } from "./schema";
+export { uploadDoubtPhoto } from "./photo";
 export {
   createSseParser,
   readSse,
+  streamPhotoDoubtSolve,
   streamTutorAskCard,
   streamTutorAskQuestion,
   streamTutorMessage,

@@ -1,5 +1,6 @@
 import { realScheduler, type Fetch, type HttpRequestInit } from '@smriti/app-core';
 import Constants from 'expo-constants';
+import * as WebBrowser from 'expo-web-browser';
 import { fetch as expoFetch } from 'expo/fetch';
 import { Platform } from 'react-native';
 
@@ -11,7 +12,7 @@ import { FakeApiServer } from '../dev/fake-api/server';
 import { readClientEnv, readSwitches } from '../env';
 import { defaultFlags, getVariant } from '@smriti/config';
 import { deviceBundleFiles } from '../platform/bundleFiles';
-import { expoCrypto } from '../platform/crypto';
+import { ensureSecurePkceCrypto, expoCrypto } from '../platform/crypto';
 import { expoPhotoSource } from '../platform/photos';
 import { deviceSimFiles } from '../platform/simFiles';
 import { installDeviceId } from '../platform/deviceId';
@@ -89,6 +90,13 @@ async function createDeviceApp(): Promise<SmritiApp> {
     fetch: fake ? fake.asFetch() : platformFetch,
     network,
     crypto: expoCrypto,
+    ...(Platform.OS === 'web' ? {} : { oauthBrowser: {
+      ensureSecureCrypto: ensureSecurePkceCrypto,
+      async open(url: string, redirectTo: string) {
+        const result = await WebBrowser.openAuthSessionAsync(url, redirectTo, { preferEphemeralSession: true });
+        return result.type === 'success' ? result.url : null;
+      },
+    } }),
     clock: () => Date.now(),
     scheduler: realScheduler,
     timeZone: deviceTimeZone,
@@ -103,6 +111,7 @@ async function createDeviceApp(): Promise<SmritiApp> {
     appVersion: Constants.expoConfig?.version ?? '1.0.0',
     ...(fake ? {} : { streamFetch: streamingFetch }),
     photos: expoPhotoSource,
+    photoUploadFetch: (url, init) => expoFetch(url, init) as unknown as Promise<Response>,
     simFiles: deviceSimFiles(),
     downloads,
     connection: network,

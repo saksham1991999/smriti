@@ -26,9 +26,11 @@ import {
   healthByMissedDays,
   type AppStore,
   type AuthClient,
+  type AuthSession,
   type Clock,
   type CryptoLike,
   type DevIdentity,
+  type IdTokenCredential,
   type Fetch,
   type KeyedBlobRow,
   type Json,
@@ -64,6 +66,8 @@ import type { ProfileStores } from '../platform/profileDb';
 import { NativeWidgetBridge, type WidgetBridge } from '../platform/widget';
 import { createMobileApiClient, unwrap, type ApiClient } from './api';
 import { widgetData } from './widgetData';
+import { notificationPreferences } from './notificationPrefs';
+import { MobileMergeAccount } from './mergeAccount';
 import { goalAnswer, toWireEnvelope } from './wire';
 import {
   ageBandFrom,
@@ -93,7 +97,7 @@ export interface UiState {
   lessonsCompleted: number;
   config: RemoteConfig;
   /** The last sign-in result, for AUTH-06 and AUTH-08. */
-  lastAuth: { kind: 'linked' | 'restored' | 'merge_needed'; at: string } | null;
+  lastAuth: { kind: 'linked' | 'restored' | 'merge_needed' | 'guardian_merge'; at: string } | null;
   /** Purchase flow (PAY-08 confirming, PAY-09 welcome). */
   purchase: { status: 'idle' | 'confirming' | 'done' | 'pending' | 'failed' | 'cancelled'; code?: string };
   upsellsToday: { day: string; count: number };
@@ -126,6 +130,7 @@ export interface AppDeps {
   timeZone: () => string;
   notifier: LocalNotifier;
   google: GoogleSignInProvider;
+  oauthBrowser?: { open(url: string, redirectTo: string): Promise<string | null>; ensureSecureCrypto(): void };
   apple: AppleSignInProvider;
   content: ContentRepo;
   platform: 'ios' | 'android' | 'web';
@@ -143,6 +148,8 @@ export interface AppDeps {
   streamFetch?: (input: Request) => Promise<Response>;
   /** Camera and photo library for photo doubts; absent in Jest unless a fake is passed. */
   photos?: PhotoSource;
+  /** Binary uploads use expo/fetch; the standard adapter is for JSON bodies. */
+  photoUploadFetch?: (url: string, init: RequestInit) => Promise<Response>;
   /** Where downloaded sims live (expo-file-system on phones); null on web, where sims run from the CDN. */
   simFiles?: SimFiles | null;
   /** LRN-15 chapter downloads; absent when the build has no content CDN (and in most tests). */
@@ -160,6 +167,7 @@ type OnboardingValue = SyncEventPayloads['onboarding_answer']['value'];
 const PREFS_KEY = 'prefs.v1';
 const LESSONS_KEY = 'lessons.completed.v1';
 const UPSELL_KEY = 'upsell.today.v1';
+const PENDING_LINK_KEY = 'auth.pending-link.v1';
 
 /** PRD §11 and R33/R38 until /v1/config answers: ₹1 for the first month, then ₹99/month. */
 const DEFAULT_PRICING = { intro_paise: 100, monthly_paise: 9900 };
@@ -168,6 +176,8 @@ export type LinkOutcome =
   | { status: 'linked' }
   | { status: 'restored' }
   | { status: 'merge_needed' }
+  | { status: 'merge_pending' }
+  | { status: 'guardian_merge' }
   | { status: 'cancelled' }
   | { status: 'error'; code: string };
 
@@ -181,6 +191,7 @@ export class SmritiApp {
   readonly auth: AuthClient;
   readonly outbox: Outbox;
   readonly sync: SyncClient;
+  readonly merge: MobileMergeAccount;
   readonly softPrompt: SoftPromptBudget;
   readonly billing: BillingProvider;
   readonly analytics: AnalyticsClient;
@@ -195,6 +206,13 @@ export class SmritiApp {
   private unsubs: (() => void)[] = [];
   private sessionPromise: Promise<void> | null = null;
   private flushTimer: unknown = null;
+  private reminderPlan: Promise<number> = Promise.resolve(0);
+  private linkFinalisation: Promise<void> | null = null;
+  private linkRetryTimer: unknown = null;
+  private stopped = false;
+  private signingOut = false;
+  private mergeCredential: IdTokenCredential | null = null;
+  private mergeChoiceAvailable = false;
 
   constructor(readonly deps: AppDeps) {
     this.logger = deps.logger ?? silentLogger;
@@ -301,12 +319,22 @@ export class SmritiApp {
         tier: this.isPro() ? 'pro' : 'free',
       }),
     });
+    this.merge = new MobileMergeAccount(this, async () => {
+      this.mergeCredential = null;
+      this.mergeChoiceAvailable = false;
+      await this.finishSignIn('restored');
+    });
   }
 
   // ── Boot ──────────────────────────────────────────────────────────────────
 
   /** Local boot only (onboarding §4 rule 1: the splash never waits for the network). */
   async boot(): Promise<void> {
+    this.stopped = false;
+    // If secure storage is temporarily unavailable, keep local learning open but do not sync
+    // until account recovery can confirm which session owns the outbox.
+    const mergePending = await this.merge.hasPending().catch(() => true);
+    if (mergePending) await this.sync.pause();
     const { kv, storage } = this.deps.stores;
     const nowIso = new Date(this.deps.clock()).toISOString();
     await hydrateAppStore(this.store, storage);
@@ -332,34 +360,50 @@ export class SmritiApp {
       lessonsCompleted: Number.isFinite(lessons) ? lessons : 0,
       upsellsToday: upsell,
     });
+    await notificationPreferences(this).init();
     this.ensureLocalSections();
     this.unsubs.push(this.sync.onStatus((s) => this.store.getState().setSyncStatus(s)));
     this.unsubs.push(
       this.deps.network.subscribe((online) => {
-        if (online) void this.ensureSession();
+        if (online) {
+          void this.ensureSession();
+          if (this.ui.getState().onboarding.completedAt) void notificationPreferences(this).sync();
+        }
       }),
     );
     this.sync.start();
-    void this.ensureSession();
+    if (mergePending) void this.merge.recover().catch(() => undefined);
+    else void this.ensureSession();
     void this.loadConfig();
     if (onboarding.completedAt) {
+      void this.refreshReminders();
       void this.registerDevice();
       void this.notificationOpened(null);
+      void notificationPreferences(this).sync();
     }
   }
 
   stop(): void {
+    this.stopped = true;
+    this.merge.stop();
     this.sync.stop();
     for (const u of this.unsubs) u();
     this.unsubs = [];
     if (this.flushTimer !== null) this.deps.scheduler.clearTimeout(this.flushTimer);
+    if (this.linkRetryTimer !== null) this.deps.scheduler.clearTimeout(this.linkRetryTimer);
+    this.linkRetryTimer = null;
   }
 
   /** The anonymous session (TRD §6). Onboarding never waits for it; failures retry on reconnect. */
   ensureSession(): Promise<void> {
+    if (this.signingOut) return Promise.resolve();
     if (!this.sessionPromise) {
       this.sessionPromise = (async () => {
         try {
+          if (await this.merge.hasPending()) {
+            void this.merge.recover().catch(() => undefined);
+            return;
+          }
           let session = await this.auth.getSession();
           if (!session) {
             if (!this.deps.network.isOnline()) return;
@@ -370,6 +414,7 @@ export class SmritiApp {
             userId: session.user.id,
             isGuest: session.user.isAnonymous,
           });
+          if (!session.user.isAnonymous) void this.finalisePendingLink(session);
           await this.sync.resume();
         } catch (err) {
           this.logger.warn('auth.anonymous_failed', { code: err instanceof AuthError ? err.code : 'unknown' });
@@ -641,7 +686,7 @@ export class SmritiApp {
     this.track('os_notification_result', { result: time ? (granted ? 'granted' : 'denied') : 'not_now' } as never);
     await this.updateOnboarding({ reminderAt: time && granted ? time : null, completedAt: new Date(this.deps.clock()).toISOString() }, 'reminder');
     await this.record('onboarding_answer', { step: 'reminder', value: (time && granted ? time : null) as OnboardingValue });
-    await this.refreshReminders();
+    await notificationPreferences(this).update(time && granted ? { reminder_enabled: true, daily_reminder_at: time } : { reminder_enabled: false });
     void this.registerDevice();
     return { granted };
   }
@@ -713,7 +758,27 @@ export class SmritiApp {
   }
 
   /** Links Google to the guest in place (no data moves), or restores an existing account. */
-  async continueWithGoogle(dev?: DevIdentity): Promise<LinkOutcome> {
+  async continueWithGoogle(dev?: DevIdentity, expectedUserId?: string): Promise<LinkOutcome> {
+    if (this.deps.google.kind === 'native' && this.auth instanceof SupabaseAuthClient && this.deps.oauthBrowser) {
+      try {
+        this.deps.oauthBrowser.ensureSecureCrypto();
+        await this.ensureSession();
+        const session = await this.auth.getSession();
+        const linking = Boolean(session?.user.isAnonymous);
+        if (linking && session) await this.prepareLinkFinalisation(session.user.id);
+        const result = await this.auth.googleOAuth({ redirectTo: `${this.deps.variant.scheme}://auth/callback`, open: this.deps.oauthBrowser.open, link: linking, ...(expectedUserId ? { expectedUserId } : {}) });
+        if (result.status === 'cancelled') return { status: 'cancelled' };
+        if (result.status === 'identity_already_exists') {
+          this.mergeCredential = null;
+          this.mergeChoiceAvailable = true;
+          this.ui.setState({ lastAuth: { kind: 'merge_needed', at: new Date(this.deps.clock()).toISOString() } });
+          return { status: 'merge_needed' };
+        }
+        return await this.finishSignIn(linking ? 'linked' : 'restored');
+      } catch (err) {
+        return { status: 'error', code: err instanceof AuthError ? err.code : 'unknown' };
+      }
+    }
     const nonce = await createNonce(this.deps.crypto);
     let credential;
     try {
@@ -738,10 +803,11 @@ export class SmritiApp {
       const session = await this.auth.getSession();
       let outcome: LinkOutcome;
       if (session?.user.isAnonymous) {
+        await this.prepareLinkFinalisation(session.user.id);
         const r = await this.auth.linkIdentity(credential);
         if (r.status === 'identity_already_exists') {
-          // AUTH-07/08: the identity owns another account. The merge (merge-intents + merges,
-          // auth flow §6.4) needs the API; until then the student chooses on AUTH-08.
+          this.mergeCredential = credential;
+          this.mergeChoiceAvailable = true;
           this.ui.setState({ lastAuth: { kind: 'merge_needed', at: new Date(this.deps.clock()).toISOString() } });
           return { status: 'merge_needed' };
         }
@@ -750,32 +816,130 @@ export class SmritiApp {
         await this.auth.signInWithIdToken(credential);
         outcome = { status: 'restored' };
       }
-      const s = await this.auth.getSession();
-      this.store.getState().setSession({ status: 'signed_in', userId: s?.user.id ?? null, isGuest: false });
-      this.store.getState().patch('profile', { is_guest: false });
-      await this.softPrompt.clear();
-      if (s) await this.billing.identify(s.user.id).catch(() => undefined);
-      this.ui.setState({ lastAuth: { kind: outcome.status === 'linked' ? 'linked' : 'restored', at: new Date(this.deps.clock()).toISOString() } });
-      await this.sync.resume();
-      await this.sync.pullState({ full: true }).catch(() => undefined);
-      return outcome;
+      return await this.finishSignIn(outcome.status === 'linked' ? 'linked' : 'restored');
     } catch (err) {
       return { status: 'error', code: err instanceof AuthError ? err.code : 'unknown' };
     }
   }
 
+  /** Add this guest's progress only after the learner confirms it belongs to this account. */
+  async mergeGuestProgress(): Promise<LinkOutcome> {
+    try {
+      if (this.signingOut) return { status: 'error', code: 'session_ended' };
+      if (!this.mergeChoiceAvailable && !(await this.merge.hasPending())) return { status: 'error', code: 'session_ended' };
+      const result = await this.merge.begin(this.mergeCredential);
+      if (result.status === 'cancelled') return { status: 'cancelled' };
+      if (result.status === 'done') {
+        this.mergeCredential = null;
+        this.mergeChoiceAvailable = false;
+        return { status: 'restored' };
+      }
+      if (result.status === 'guardian') return { status: 'guardian_merge' };
+      return { status: 'merge_pending' };
+    } catch (error) {
+      if (await this.merge.hasPending().catch(() => false)) return { status: 'merge_pending' };
+      return { status: 'error', code: error instanceof AuthError ? error.code : 'unknown' };
+    }
+  }
+
+  async resolveGuardianMerge(convert: boolean): Promise<LinkOutcome> {
+    try {
+      if (convert) this.ui.setState({ lastAuth: null });
+      const result = convert ? await this.merge.confirmGuardian() : await this.merge.cancelGuardian();
+      if (result.status === 'done') return { status: 'restored' };
+      if (result.status === 'guardian') return { status: 'guardian_merge' };
+      if (result.status === 'none') {
+        this.mergeCredential = null;
+        this.mergeChoiceAvailable = false;
+        this.ui.setState({ lastAuth: null });
+        return { status: 'cancelled' };
+      }
+      return { status: 'merge_pending' };
+    } catch (error) {
+      return { status: 'error', code: error instanceof AuthError ? error.code : 'unknown' };
+    }
+  }
+
+  private async finishSignIn(status: 'linked' | 'restored'): Promise<LinkOutcome> {
+    const s = await this.auth.getSession();
+    if (!s || s.user.isAnonymous) throw new AuthError('session_ended', 'no signed-in session');
+    this.store.getState().setSession({ status: 'signed_in', userId: s.user.id, isGuest: false });
+    this.store.getState().patch('profile', { is_guest: false });
+    await this.softPrompt.clear();
+    await this.billing.identify(s.user.id).catch(() => undefined);
+    if (status === 'linked') await this.finalisePendingLink(s);
+    this.ui.setState({ lastAuth: { kind: status, at: new Date(this.deps.clock()).toISOString() } });
+    await this.sync.resume();
+    await this.sync.pullState({ full: true }).catch(() => undefined);
+    if (this.ui.getState().onboarding.completedAt) void notificationPreferences(this).sync();
+    return { status };
+  }
+
+  private async prepareLinkFinalisation(userId: string): Promise<void> {
+    const key = this.newId();
+    await this.deps.stores.secure.set(PENDING_LINK_KEY, JSON.stringify({ userId, key }));
+  }
+
+  /** A failed request remains queued for restart, reconnect, or a later retry. */
+  private finalisePendingLink(session: AuthSession): Promise<void> {
+    if (this.linkFinalisation) return this.linkFinalisation;
+    const task = (async () => {
+      try {
+        const secure = this.deps.stores.secure;
+        const raw = await secure.get(PENDING_LINK_KEY);
+        if (!raw || session.user.isAnonymous || !this.deps.network.isOnline()) return;
+        const pending = JSON.parse(raw) as { userId?: string; key?: string };
+        if (pending.userId !== session.user.id || !pending.key) return;
+        const api = createMobileApiClient({
+          baseUrl: this.deps.env.API_BASE_URL, fetch: this.deps.fetch,
+          getAccessToken: async () => session.accessToken,
+          variant: this.deps.variant.id, platform: this.deps.platform, deviceId: this.deps.deviceId,
+          ...(this.deps.appVersion ? { appVersion: this.deps.appVersion } : {}),
+        });
+        await unwrap(api.POST('/v1/auth/linked', { body: {}, params: { header: { 'Idempotency-Key': pending.key } } }));
+        if (await secure.get(PENDING_LINK_KEY) === raw) await secure.delete(PENDING_LINK_KEY);
+      } catch {
+        this.logger.warn('auth.linked_finalise_failed', { code: 'linked' });
+        if (!this.stopped && this.linkRetryTimer === null) {
+          this.linkRetryTimer = this.deps.scheduler.setTimeout(() => {
+            this.linkRetryTimer = null;
+            void this.auth.getSession().then((current) => current && this.finalisePendingLink(current)).catch(() => undefined);
+          }, 30_000);
+        }
+      }
+    })();
+    this.linkFinalisation = task.finally(() => { this.linkFinalisation = null; });
+    return this.linkFinalisation;
+  }
+
   /** AUTH-12: sign out wipes this profile's local data and starts a fresh guest (TRD §6). */
   async signOut(): Promise<void> {
-    this.sync.stop();
-    await this.auth.signOut({ scope: 'local' });
-    await this.deps.google.signOut();
-    await this.billing.logOut();
-    this.analytics.clear();
-    await this.deps.stores.storage.wipe();
-    await this.widget.clear();
-    for (const k of ['onboarding.v1', PREFS_KEY, LESSONS_KEY, UPSELL_KEY]) await this.deps.stores.kv.delete(k);
-    await this.softPrompt.clear();
-    this.store.getState().reset();
+    if (this.signingOut) return;
+    this.signingOut = true;
+    try {
+      if (this.merge.isRunning() || await this.merge.hasPending()) throw new AuthError('unknown', 'merge in progress');
+      if (this.sessionPromise) await this.sessionPromise;
+      await this.sync.pause();
+      this.sync.stop();
+      if (this.linkRetryTimer !== null) this.deps.scheduler.clearTimeout(this.linkRetryTimer);
+      this.linkRetryTimer = null;
+      await notificationPreferences(this).clear();
+      await this.reminderPlan.catch(() => undefined);
+      await this.deps.notifier.replacePlan([]);
+      await this.auth.signOut({ scope: 'local' });
+      await this.deps.stores.secure.delete(PENDING_LINK_KEY);
+      await this.deps.google.signOut();
+      await this.billing.logOut();
+      this.analytics.clear();
+      await this.deps.stores.storage.wipe();
+      await this.widget.clear();
+      for (const k of ['onboarding.v1', PREFS_KEY, LESSONS_KEY, UPSELL_KEY]) await this.deps.stores.kv.delete(k);
+      await this.softPrompt.clear();
+      this.store.getState().reset();
+      await this.sync.unpause();
+    } finally {
+      this.signingOut = false;
+    }
     await this.boot();
   }
 
@@ -885,23 +1049,31 @@ export class SmritiApp {
   }
 
   /** Rebuilds the 7-day local notification plan (app open, after each sync). */
-  async refreshReminders(): Promise<number> {
+  refreshReminders(): Promise<number> {
+    this.reminderPlan = this.reminderPlan.catch(() => 0).then(() => this.buildReminderPlan());
+    return this.reminderPlan;
+  }
+
+  private async buildReminderPlan(): Promise<number> {
     const ob = this.ui.getState().onboarding;
     const audience = this.audience();
     const quiet = defaultQuietHours(audience, this.flags);
+    const prefs = notificationPreferences(this).state.getState().prefs;
+    // The API encodes times with seconds; the local planner accepts HH:MM.
+    const hhmm = (time: string | null | undefined) => time?.slice(0, 5) ?? null;
     const st = this.store.getState();
     const plan = planLocalNotifications({
       now: this.deps.clock(),
       timeZone: this.deps.timeZone(),
       audience,
       prefs: {
-        reminderEnabled: ob.reminderAt !== null,
-        dailyReminderAt: ob.reminderAt,
-        smartTiming: false,
-        streakSaver: audience === 'adult',
-        quietStart: quiet.start,
-        quietEnd: quiet.end,
-        schoolHours: audience !== 'adult',
+        reminderEnabled: prefs?.reminder_enabled ?? ob.reminderAt !== null,
+        dailyReminderAt: hhmm(prefs ? prefs.daily_reminder_at : ob.reminderAt),
+        smartTiming: audience === 'adult' && (prefs?.smart_timing ?? false),
+        streakSaver: audience === 'adult' && (prefs?.streak_saver ?? false),
+        quietStart: hhmm(prefs?.quiet_start) ?? quiet.start,
+        quietEnd: hhmm(prefs?.quiet_end) ?? quiet.end,
+        schoolHours: audience !== 'adult' || (prefs?.school_hours ?? false),
       },
       config: notifyConfigFromFlags(audience, this.flags),
       todayQualified: st.streak?.today_qualified ?? false,

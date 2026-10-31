@@ -1,10 +1,11 @@
 import { useAppStore } from '@smriti/app-core/react';
-import { uuidv7, type LessonSession, type LessonState } from '@smriti/lesson-core';
+import { type LessonSession, type LessonState } from '@smriti/lesson-core';
 import { LessonPlayer } from '@smriti/lesson-player-native';
 import { Button, Chip, Dialog, EmptyState, PetAvatar, Text, useTheme } from '@smriti/ui-native';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { prepareTestOut, saveTestOut, undoTestOut, type PreparedCheck, type TestOutOutcome } from '../../src/services/checks';
 import { useApp, useT, useUiState } from '../../src/services/context';
@@ -22,6 +23,7 @@ export default function CheckScreen() {
   const app = useApp();
   const t = useT();
   const haptics = useHaptics();
+  const insets = useSafeAreaInsets();
   const theme = useTheme();
   const locale = useUiState((s) => s.locale);
   const online = useUiState(() => app.deps.network.isOnline());
@@ -65,7 +67,7 @@ export default function CheckScreen() {
 
   const count = prepared.plan.cards.length;
   return (
-    <View style={[styles.root, { backgroundColor: theme.colors.bg }]} testID="LES-12">
+    <View style={[styles.root, { backgroundColor: theme.colors.bg, paddingTop: insets.top, paddingBottom: insets.bottom }]} testID="LES-12">
       <View style={styles.band}>
         <Chip icon="Rocket" tone="primary" label={t('learn:LES-12.test_out_chip', { n: Math.min(index + 1, count), count })} testID="check-chip" />
         {index === 0 ? (
@@ -91,7 +93,7 @@ export default function CheckScreen() {
         onRequestExit={() => setExitAsk(true)}
         haptics={{ tap: haptics.tap, success: haptics.success, error: haptics.warning }}
         clock={() => app.now()}
-        newId={(now) => uuidv7(now)}
+        newId={app.newId}
         sessionRef={sessionRef}
       />
       <Dialog
@@ -194,7 +196,7 @@ function CheckResult({ prepared, outcome, onDone }: { prepared: PreparedCheck; o
           label: t('learn:LES-13.undo'),
           onPress: () => {
             setUndoAsk(false);
-            void undoTestOut(app, outcome.marks).then(() => setUndone(true));
+            void undoTestOut(app, outcome.checkId, outcome.marks).then(() => setUndone(true));
           },
         }}
         cancel={{ label: t('learn:LES-13.undo_keep'), onPress: () => setUndoAsk(false) }}

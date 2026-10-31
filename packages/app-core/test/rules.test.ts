@@ -101,6 +101,15 @@ describe('qualifiesDay (R1, R23)', () => {
     const a = todayActivity({ ...EMPTY_DAY, reviews: 6 }, Array.from({ length: 4 }, () => ({ type: 'review_rated' as const, occurred_at: '2026-10-02T04:00:00Z' })), '2026-10-02', 'Asia/Kolkata');
     expect(qualifiesDay(a)).toBe(true);
   });
+
+  it('does not count a placement check as a lesson or double-count a passed Test out', () => {
+    const at = '2026-10-02T04:00:00Z';
+    const check = { type: 'lesson_completed' as const, occurred_at: at, payload: { mode: 'quick_check' } };
+    expect(activityByDay([check], 'Asia/Kolkata').get('2026-10-02')).toBeUndefined();
+    const day = activityByDay([check, { type: 'topic_tested_out', occurred_at: at }], 'Asia/Kolkata').get('2026-10-02');
+    expect(day?.lessonsCompleted).toBe(1);
+    expect(qualifiesDay(day!)).toBe(true);
+  });
 });
 
 describe('streak', () => {

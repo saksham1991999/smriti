@@ -132,15 +132,40 @@ export class ParentSession {
   async signIn(dev?: DevIdentity): Promise<SignInResult> {
     if (!this.app.deps.network.isOnline()) return 'offline';
     if (this.mode() === 'own') {
-      const out = await this.app.continueWithGoogle(dev);
+      const existing = this.store.getState().linked ? await this.app.auth.getSession() : null;
+      if (this.store.getState().linked && !existing) return 'error';
+      const out = await this.app.continueWithGoogle(dev, existing?.user.id);
       if (out.status !== 'linked' && out.status !== 'restored') return out.status === 'cancelled' ? 'cancelled' : 'error';
     } else {
+      let parentAuthenticated = false;
       try {
-        const nonce = await createNonce(this.app.deps.crypto);
-        const credential = await this.app.deps.google.signIn(nonce, dev);
-        if (!credential) return 'cancelled';
-        await this.separateAuth.signInWithIdToken(credential);
+        if (this.app.deps.google.kind === 'native' && this.separateAuth instanceof SupabaseAuthClient && this.app.deps.oauthBrowser) {
+          this.app.deps.oauthBrowser.ensureSecureCrypto();
+          const existing = this.store.getState().linked ? await this.separateAuth.getSession() : null;
+          if (this.store.getState().linked && !existing) return 'error';
+          const result = await this.separateAuth.googleOAuth({
+            redirectTo: `${this.app.deps.variant.scheme}://auth/callback`,
+            open: this.app.deps.oauthBrowser.open,
+            link: false,
+            ...(existing ? { expectedUserId: existing.user.id } : {}),
+          });
+          if (result.status === 'cancelled') return 'cancelled';
+          if (result.status !== 'signed_in') return 'error';
+          parentAuthenticated = true;
+        } else {
+          const nonce = await createNonce(this.app.deps.crypto);
+          const credential = await this.app.deps.google.signIn(nonce, dev);
+          if (!credential) return 'cancelled';
+          await this.separateAuth.signInWithIdToken(credential);
+          parentAuthenticated = true;
+        }
+        const [parent, learner] = await Promise.all([this.separateAuth.getSession(), this.app.auth.getSession()]);
+        if (parent && learner && parent.user.id === learner.user.id) {
+          await this.separateAuth.signOut({ scope: 'local' });
+          return 'error';
+        }
       } catch (err) {
+        if (parentAuthenticated) await this.separateAuth.signOut({ scope: 'local' }).catch(() => undefined);
         return err instanceof AuthError && err.code === 'network' ? 'offline' : 'error';
       }
     }

@@ -80,6 +80,56 @@ test('LRN-06 offers test out from the device, and reset clears the chapter', asy
   await screen.findByTestId('chapter-toast');
 });
 
+test('Find my level opens from the subject and completes without marking a wrong answer', async () => {
+  await onboard(rig);
+  const subject = rig.app.deps.content.subjects('en', rig.app.examProfileId())[0]!;
+  rig.network.set(false);
+  await rig.app.deps.stores.storage.session_state.put({ key: 'placement.plan_chapter', data: 'old-plan', updated_at: new Date(rig.app.now()).toISOString() });
+  await renderRouter(appDir, { initialUrl: `/subject/${subject.id}` });
+  await fireEvent.press(await screen.findByTestId('subject-find-level'));
+  await screen.findByTestId('HOME-08');
+  await fireEvent.press(screen.getByTestId('placement-start'));
+  await screen.findByTestId('LES-12-placement');
+  await fireEvent.press(await screen.findByTestId('lesson-dont-know'));
+  await fireEvent.press(await screen.findByTestId('lesson-got-it'));
+  await screen.findByTestId('LES-13-placement');
+  expect(screen.getByTestId(`placement-row-${CHAPTER}`)).toBeTruthy();
+  expect(screen.queryByTestId('placement-use')).toBeNull();
+  expect((await rig.app.deps.stores.storage.outbox.peek(1000)).some((e) => e.type === 'placement_checked')).toBe(true);
+  await fireEvent.press(screen.getByTestId('placement-keep'));
+  await screen.findByTestId('HOME-01');
+  expect((await rig.app.deps.stores.storage.session_state.get('placement.plan_chapter'))?.data).toBe(CHAPTER);
+});
+
+test('a correct sure placement answer saves the mark and applies the recommended chapter', async () => {
+  await onboard(rig);
+  const subject = rig.app.deps.content.subjects('en', rig.app.examProfileId())[0]!;
+  rig.network.set(false);
+  await renderRouter(appDir, { initialUrl: `/placement/${subject.id}` });
+  await fireEvent.press(await screen.findByTestId('placement-start'));
+  await fireEvent.press(within(await screen.findByTestId('keypad')).getByLabelText('7'));
+  await fireEvent.press(screen.getByRole('radio', { name: 'Sure' }));
+  await fireEvent.press(screen.getByTestId('lesson-check'));
+  await fireEvent.press(await screen.findByTestId('lesson-got-it'));
+  await screen.findByTestId('LES-13-placement');
+  expect((await rig.app.deps.stores.storage.topic_status.get(subject.chapters[0]!.topics[0]!.id))?.learned_via).toBe('placement');
+  await fireEvent.press(screen.getByTestId('placement-use'));
+  await screen.findByTestId('HOME-01');
+  expect((await rig.app.deps.stores.storage.session_state.get('placement.plan_chapter'))?.data).toBe(CHAPTER);
+});
+
+test('the Home offer can be dismissed without removing the subject entry', async () => {
+  await onboard(rig);
+  await rig.app.answerLevel('basics');
+  await renderRouter(appDir, { initialUrl: '/learn' });
+  await screen.findByTestId('find-level-card');
+  await fireEvent.press(screen.getByTestId('find-level-dismiss'));
+  await until(async () => Boolean(await rig.app.deps.stores.storage.session_state.get('placement.dismissed:fx')));
+  expect(screen.queryByTestId('find-level-card')).toBeNull();
+  await fireEvent.press(screen.getByTestId('subject-fx'));
+  expect(await screen.findByTestId('subject-find-level')).toBeTruthy();
+});
+
 test('MEM-03 Undo drops the last rating before it reaches the outbox', async () => {
   await onboard(rig);
   const s = new SrsScheduler({ enableFuzz: false });

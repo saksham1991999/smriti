@@ -3,7 +3,7 @@
  * screen needs it to render: every AuthClient call is async, so the first call waits for the chunk
  * (TRD §15 first-route budget). `onAuthStateChange` subscribes as soon as the chunk arrives.
  */
-import type { AuthClient, AuthEvent, AuthSession, IdTokenCredential, KeyValueStore, LinkResult } from "@smriti/app-core";
+import { AuthError, type AuthClient, type AuthEvent, type AuthSession, type AuthUser, type IdTokenCredential, type KeyValueStore, type LinkResult } from "@smriti/app-core";
 
 export interface SupabaseAuthOptions {
   url: string;
@@ -11,6 +11,7 @@ export interface SupabaseAuthOptions {
   storage: KeyValueStore;
   storageKey: string;
   detectSessionInUrl: boolean;
+  autoRefreshToken?: boolean;
 }
 
 export class LazySupabaseAuthClient implements AuthClient {
@@ -29,6 +30,9 @@ export class LazySupabaseAuthClient implements AuthClient {
   async getAccessToken(): Promise<string | null> {
     return (await this.load()).getAccessToken();
   }
+  async reloadSession(): Promise<AuthSession | null> {
+    return (await this.load()).reloadSession();
+  }
   async signInAnonymously(opts?: { captchaToken?: string }): Promise<AuthSession> {
     return (await this.load()).signInAnonymously(opts);
   }
@@ -37,6 +41,10 @@ export class LazySupabaseAuthClient implements AuthClient {
   }
   async signInWithIdToken(credential: IdTokenCredential): Promise<AuthSession> {
     return (await this.load()).signInWithIdToken(credential);
+  }
+  async adoptSession(source: AuthClient, expected: AuthUser): Promise<AuthSession> {
+    if (source === this) throw new AuthError("invalid_credentials", "separate session required");
+    return (await this.load()).adoptSession(source, expected);
   }
   async refreshSession(): Promise<AuthSession | null> {
     return (await this.load()).refreshSession();

@@ -3,12 +3,31 @@ import { SrsScheduler } from '@smriti/app-core';
 
 import type { ChapterView, SubjectView, TopicView } from '../src/content/repo';
 import { chapterProgress, dueByTopic, filterChapters, subjectProgress, unitSections, weakChapters } from '../src/services/learn';
-import type { TopicState } from '../src/services/progress';
+import { loadHome, PLACEMENT_PLAN_KEY, type TopicState } from '../src/services/progress';
 import { createTestApp } from './harness';
 
 const topic = (id: string, minutes: number | null): TopicView => ({ id, name: id, chapterId: 'ch', sort: 0, depth: {}, hasDeepDive: true, hasQuickRevision: true, freeDeepDive: true, minutes });
 const chapter = (id: string, topics: TopicView[]): ChapterView => ({ id, name: id, subjectId: 's', unitId: 'u', free: true, topics });
 const state = (tp: TopicView, status: TopicState['status'], percent: number): TopicState => ({ topic: tp, status, percent, bitesCompleted: [] });
+
+test('Home follows the selected placement chapter until its topics are learned', async () => {
+  const { app } = createTestApp();
+  await app.boot();
+  try {
+    const first = app.deps.content.subjects('en', app.examProfileId())[0]!;
+    const original = first.chapters[0]!;
+    const laterTopic = { ...original.topics[0]!, id: 'later-topic', chapterId: 'later-chapter' };
+    const later = { ...original, id: 'later-chapter', topics: [laterTopic] };
+    const subject = { ...first, chapters: [original, later] };
+    jest.spyOn(app.deps.content, 'subjects').mockReturnValue([subject]);
+    jest.spyOn(app.deps.content, 'topics').mockReturnValue([...original.topics, laterTopic]);
+    jest.spyOn(app.deps.content, 'chapterOf').mockImplementation((_locale, id) => id === laterTopic.id ? later : original);
+    await app.deps.stores.storage.session_state.put({ key: PLACEMENT_PLAN_KEY, data: later.id, updated_at: new Date(app.now()).toISOString() });
+    expect((await loadHome(app)).chapter?.id).toBe(later.id);
+    await app.deps.stores.storage.topic_status.put({ topic_id: laterTopic.id, status: 'learned', learned_via: 'lesson', percent: 100, updated_at: new Date(app.now()).toISOString() });
+    expect((await loadHome(app)).chapter?.id).toBe(original.id);
+  } finally { app.stop(); }
+});
 
 test('chapter progress picks the topic to continue and the minutes left', () => {
   const [a, b, c] = [topic('a', 5), topic('b', 7), topic('c', null)];

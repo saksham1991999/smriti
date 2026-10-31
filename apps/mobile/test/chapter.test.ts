@@ -5,12 +5,12 @@ import { LessonSession, uuidv7, currentCard, type LessonState } from '@smriti/le
 import { ContentDownloads } from '../src/content/downloads';
 import { ContentRepo } from '../src/content/repo';
 import { seedPacks } from '../src/seed/generated';
-import { checkItemCount, defaultChapterChoice, prepareTestOut, testOutQuestions, resetChapter, saveTestOut, undoTestOut, type PreparedCheck } from '../src/services/checks';
+import { checkItemCount, defaultChapterChoice, preparePlacement, prepareTestOut, testOutQuestions, resetChapter, savePlacement, saveTestOut, undoTestOut, type PreparedCheck, type PreparedPlacement } from '../src/services/checks';
 import { saveLessonResult } from '../src/services/progress';
 import { createTestApp, nodeCrypto } from './harness';
 import { rightAnswer } from './play';
 
-function playCheck(app: ReturnType<typeof createTestApp>['app'], prepared: PreparedCheck, missTopics: Set<string>): LessonState {
+function playCheck(app: ReturnType<typeof createTestApp>['app'], prepared: PreparedCheck | PreparedPlacement, missTopics: Set<string>): LessonState {
   const s = new LessonSession({ config: prepared.config, clock: () => app.now(), tz: 'Asia/Kolkata', newId: (now) => uuidv7(now) });
   s.dispatch({ type: 'start', plan: prepared.plan });
   for (let guard = 0; guard < 400; guard++) {
@@ -53,7 +53,8 @@ async function bootedApp() {
 }
 
 test('test out marks passed topics learned, never failed, and Undo clears only its marks', async () => {
-  const { app, chapter } = await bootedApp();
+  const { app, chapter, network } = await bootedApp();
+  network.set(false);
   const prepared = prepareTestOut(app, chapter.id);
   expect(prepared).not.toBeNull();
   expect(prepared!.plan.mode).toBe('quick_check');
@@ -63,30 +64,66 @@ test('test out marks passed topics learned, never failed, and Undo clears only i
   expect(checked.length).toBeGreaterThan(1);
   const [missed, ...rest] = checked as [string, ...string[]];
 
-  // One topic was already learned by a lesson: the check leaves its row alone.
-  const already = rest[0]!;
+  // An unrelated learned topic is left alone.
+  const already = 'previously-learned-topic';
   await app.deps.stores.storage.topic_status.put({ topic_id: already, status: 'learned', learned_via: 'lesson', percent: 100, updated_at: new Date(app.now()).toISOString() });
 
   const state = playCheck(app, prepared!, new Set([missed]));
   const out = await saveTestOut(app, prepared!, state);
+  expect(app.store.getState().streak).toMatchObject({ current: 1, today_qualified: true });
   expect(out.result.unfinished).toBe(false);
   expect(out.result.passed.sort()).toEqual([...rest].sort());
   expect(out.result.worthALesson).toEqual([missed]);
-  expect(out.marks.map((m) => m.topicId).sort()).toEqual(rest.filter((t) => t !== already).sort());
+  expect(out.marks.map((m) => m.topicId).sort()).toEqual([...rest].sort());
+  expect(out.marks.length).toBeGreaterThan(0);
 
   const rows = new Map((await app.deps.stores.storage.topic_status.all()).map((r) => [r.topic_id, r]));
   expect(rows.get(missed)).toBeUndefined();
   expect(rows.get(already)?.learned_via).toBe('lesson');
   for (const m of out.marks) expect(rows.get(m.topicId)).toMatchObject({ status: 'learned', learned_via: 'test_out' });
 
-  await undoTestOut(app, out.marks);
+  const queued = await app.deps.stores.storage.outbox.peek(1000);
+  expect(queued.find((e) => e.type === 'topic_tested_out')?.payload).toMatchObject({ check_id: out.checkId, chapter_id: chapter.id, topic_ids: expect.arrayContaining(rest) });
+
+  await undoTestOut(app, out.checkId, out.marks);
+  expect(app.store.getState().streak?.current).toBe(1);
   const after = new Map((await app.deps.stores.storage.topic_status.all()).map((r) => [r.topic_id, r]));
   for (const m of out.marks) expect(after.get(m.topicId)).toBeUndefined();
   expect(after.get(already)?.learned_via).toBe('lesson');
+  expect((await app.deps.stores.storage.outbox.peek(1000)).find((e) => e.type === 'topic_test_out_undone')?.payload).toMatchObject({ check_id: out.checkId });
+});
+
+test('test out preserves prior learned progress and undo does not replace a later lesson', async () => {
+  const { app, chapter, network } = await bootedApp();
+  network.set(false);
+  const prepared = prepareTestOut(app, chapter.id)!;
+  const [already, later] = [...prepared.checked] as [string, string];
+  const now = new Date(app.now()).toISOString();
+  await app.deps.stores.storage.topic_status.put({ topic_id: already, status: 'learned', learned_via: 'lesson', percent: 100, updated_at: now });
+  const outcome = await saveTestOut(app, prepared, playCheck(app, prepared, new Set()));
+  expect(outcome.marks.some((m) => m.topicId === already)).toBe(false);
+  expect(outcome.marks.some((m) => m.topicId === later)).toBe(true);
+  await app.deps.stores.storage.topic_status.put({ topic_id: later, status: 'learned', learned_via: 'lesson', percent: 100, updated_at: now });
+  await undoTestOut(app, outcome.checkId, outcome.marks);
+  expect((await app.deps.stores.storage.topic_status.get(already))?.learned_via).toBe('lesson');
+  expect((await app.deps.stores.storage.topic_status.get(later))?.learned_via).toBe('lesson');
+});
+
+test('test out does not queue a sync event if the local progress write fails', async () => {
+  const { app, chapter, network } = await bootedApp();
+  network.set(false);
+  const prepared = prepareTestOut(app, chapter.id)!;
+  const storage = app.deps.stores.storage;
+  const put = jest.spyOn(storage.topic_status, 'put').mockRejectedValueOnce(new Error('write failed'));
+  await expect(saveTestOut(app, prepared, playCheck(app, prepared, new Set()))).rejects.toThrow('write failed');
+  put.mockRestore();
+  expect(await storage.topic_status.all()).toEqual([]);
+  expect((await storage.outbox.peek(1000)).some((e) => e.type === 'topic_tested_out')).toBe(false);
 });
 
 test('an unfinished check marks nothing', async () => {
-  const { app, chapter } = await bootedApp();
+  const { app, chapter, network } = await bootedApp();
+  network.set(false);
   const prepared = prepareTestOut(app, chapter.id)!;
   const s = new LessonSession({ config: prepared.config, clock: () => app.now(), tz: 'Asia/Kolkata', newId: (now) => uuidv7(now) });
   s.dispatch({ type: 'start', plan: prepared.plan });
@@ -95,6 +132,91 @@ test('an unfinished check marks nothing', async () => {
   expect(out.result.unfinished).toBe(true);
   expect(out.marks).toEqual([]);
   expect(await app.deps.stores.storage.topic_status.all()).toEqual([]);
+  expect((await app.deps.stores.storage.outbox.peek(1000)).some((e) => e.type === 'topic_tested_out')).toBe(false);
+});
+
+test('placement saves marks and review requests offline, then replaces only its own marks on redo', async () => {
+  const { app, chapter, network, fake } = await bootedApp();
+  await app.ensureSession();
+  network.set(false);
+  const prepared = preparePlacement(app, chapter.subjectId)!;
+  expect(prepared.plan.cards.length).toBeGreaterThan(0);
+  const firstTopic = chapter.topics[0]!.id;
+  const result = await savePlacement(app, prepared, playCheck(app, prepared, new Set()));
+  expect(result.result.premarkTopics).toEqual([firstTopic]);
+  expect(await app.deps.stores.storage.topic_status.get(firstTopic)).toMatchObject({ status: 'learned', learned_via: 'placement' });
+  expect((await app.deps.stores.storage.srs_cards.all()).some((c) => c.topic_id === firstTopic)).toBe(true);
+  const events = await app.deps.stores.storage.outbox.peek(1000);
+  expect(events.find((e) => e.type === 'placement_checked')?.payload).toMatchObject({ subject_id: chapter.subjectId, topic_ids: [firstTopic] });
+  expect(events.find((e) => e.type === 'cards_queued')?.payload).toMatchObject({ source: 'lesson', concept_ids: expect.any(Array) });
+  network.set(true);
+  await app.syncNow();
+  await app.sync.pullState({ full: true });
+  expect((await app.deps.stores.storage.topic_status.get(firstTopic))?.learned_via).toBe('placement');
+  network.set(false);
+  await savePlacement(app, prepared, playCheck(app, prepared, new Set(prepared.plan.cards.map((c) => c.topicId))));
+  expect(await app.deps.stores.storage.topic_status.get(firstTopic)).toMatchObject({ status: 'not_started', learned_via: null });
+  network.set(true);
+  await app.syncNow();
+  await app.sync.pullState({ full: true });
+  expect((await app.deps.stores.storage.topic_status.get(firstTopic))?.status).toBe('not_started');
+  expect(fake.rejections).toEqual([]);
+});
+
+test('placement preserves a topic already learned in a lesson and incomplete checks save nothing', async () => {
+  const { app, chapter, network } = await bootedApp();
+  network.set(false);
+  const prepared = preparePlacement(app, chapter.subjectId)!;
+  const firstTopic = chapter.topics[0]!.id;
+  await app.deps.stores.storage.topic_status.put({ topic_id: firstTopic, status: 'learned', learned_via: 'lesson', percent: 100, updated_at: new Date(app.now()).toISOString() });
+  await savePlacement(app, prepared, playCheck(app, prepared, new Set()));
+  await savePlacement(app, prepared, playCheck(app, prepared, new Set(prepared.plan.cards.map((c) => c.topicId))));
+  expect((await app.deps.stores.storage.topic_status.get(firstTopic))?.learned_via).toBe('lesson');
+  const session = new LessonSession({ config: prepared.config, clock: () => app.now(), tz: 'Asia/Kolkata', newId: () => app.newId() });
+  session.dispatch({ type: 'start', plan: prepared.plan });
+  session.dispatch({ type: 'exit' });
+  const count = await app.deps.stores.storage.outbox.count();
+  expect((await savePlacement(app, prepared, session.state)).result.unfinished).toBe(true);
+  expect(await app.deps.stores.storage.outbox.count()).toBe(count);
+});
+
+test('placement does not queue a check or review request when the local write fails', async () => {
+  const { app, chapter, network } = await bootedApp();
+  network.set(false);
+  const prepared = preparePlacement(app, chapter.subjectId)!;
+  const put = jest.spyOn(app.deps.stores.storage.topic_status, 'put').mockRejectedValueOnce(new Error('write failed'));
+  await expect(savePlacement(app, prepared, playCheck(app, prepared, new Set()))).rejects.toThrow('write failed');
+  put.mockRestore();
+  expect(await app.deps.stores.storage.topic_status.all()).toEqual([]);
+  expect(await app.deps.stores.storage.srs_cards.all()).toEqual([]);
+  expect((await app.deps.stores.storage.outbox.peek(1000)).some((event) => event.type === 'placement_checked' || event.type === 'cards_queued')).toBe(false);
+});
+
+test('offline test out, undo and chapter reset survive sync and a full state pull', async () => {
+  const { app, chapter, network, fake } = await bootedApp();
+  await app.ensureSession();
+  network.set(false);
+  const prepared = prepareTestOut(app, chapter.id)!;
+  const out = await saveTestOut(app, prepared, playCheck(app, prepared, new Set()));
+  expect(out.marks.length).toBeGreaterThan(0);
+
+  network.set(true);
+  await app.syncNow();
+  await app.sync.pullState({ full: true });
+  expect((await app.deps.stores.storage.topic_status.get(out.marks[0]!.topicId))?.learned_via).toBe('test_out');
+
+  await undoTestOut(app, out.checkId, out.marks);
+  await app.syncNow();
+  await app.sync.pullState({ full: true });
+  expect((await app.deps.stores.storage.topic_status.get(out.marks[0]!.topicId))?.status).toBe('not_started');
+
+  const second = await saveTestOut(app, prepared, playCheck(app, prepared, new Set()));
+  await app.syncNow();
+  await resetChapter(app, chapter);
+  await app.syncNow();
+  await app.sync.pullState({ full: true });
+  expect((await app.deps.stores.storage.topic_status.get(second.marks[0]!.topicId))?.status).toBe('not_started');
+  expect(fake.rejections).toEqual([]);
 });
 
 test('"Mark as learned" checks one topic only', async () => {
@@ -114,7 +236,8 @@ test('LRN-06 counts the answers the check asks for, paragraph parts included', a
 });
 
 test('reset clears the chapter’s topic status and lesson progress', async () => {
-  const { app, chapter } = await bootedApp();
+  const { app, chapter, network } = await bootedApp();
+  network.set(false);
   const [a, b] = chapter.topics as [typeof chapter.topics[0], typeof chapter.topics[0]];
   const now = new Date(app.now()).toISOString();
   await app.deps.stores.storage.topic_status.put({ topic_id: a.id, status: 'learned', learned_via: 'test_out', percent: 100, updated_at: now });
@@ -123,6 +246,7 @@ test('reset clears the chapter’s topic status and lesson progress', async () =
   await resetChapter(app, chapter);
   expect(await app.deps.stores.storage.topic_status.all()).toEqual([]);
   expect(await app.deps.stores.storage.lesson_progress.all()).toEqual([]);
+  expect((await app.deps.stores.storage.outbox.peek(1000)).find((e) => e.type === 'chapter_reset')?.payload).toEqual({ chapter_id: chapter.id });
 });
 
 test('LRN-06 defaults to Test out until most topics are learned', () => {

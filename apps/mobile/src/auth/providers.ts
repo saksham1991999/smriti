@@ -34,14 +34,8 @@ export class DevGoogleSignIn implements GoogleSignInProvider {
 }
 
 /**
- * Production Google sign-in (decision D5): `@react-native-google-signin/google-signin`'s Universal
- * Sign In module, Credential Manager on Android and GoogleSignIn-iOS on iOS, with the hashed
- * nonce. The licensed module and the per-variant iOS client ids are not available in this
- * environment, so the native module is not linked yet; this class keeps the seam.
- * To turn it on: add the package and its config plugin (iosUrlScheme from the variant), set
- * EXPO_PUBLIC_GOOGLE_SIGNIN=native, EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID and the variant's
- * GOOGLE_IOS_CLIENT_ID_<VARIANT>, and implement `signIn` with
- * `GoogleOneTapSignIn.signIn({ nonce: nonce.hashed })`, returning `{ provider: 'google', idToken, nonce: nonce.raw }`.
+ * Marks a production provider. Supabase-backed mobile sessions use the system-browser PKCE
+ * flow in SmritiApp; direct native ID-token sign-in is not linked yet.
  */
 export class NativeGoogleSignIn implements GoogleSignInProvider {
   readonly kind = 'native' as const;

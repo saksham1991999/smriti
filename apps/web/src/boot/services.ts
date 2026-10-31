@@ -10,6 +10,7 @@ import {
   SoftPromptBudget,
   SrsScheduler,
   SyncClient,
+  UUID_RE,
   createAppStore,
   createIdGenerator,
   hydrateAppStore,
@@ -17,6 +18,7 @@ import {
   silentLogger,
   type AppStore,
   type AuthClient,
+  type AuthSession,
   type Fetch,
   type Logger,
   type NewOutboxRow,
@@ -53,19 +55,22 @@ import {
   type RequestInterceptor,
 } from "../platform/web";
 import { createApi, type Api } from "../lib/api";
-import { createApiClient, type ApiClient } from "@smriti/api-client";
+import { createApiClient, unwrap, type ApiClient, type Schemas } from "@smriti/api-client";
 import { createBillingProvider, type BillingProvider } from "../lib/billing";
 import { contentBase } from "../lib/content";
+import { createWebMergeAccount, type WebMergeAccount } from "../lib/mergeAccount";
 
 export interface Services {
   env: ClientEnv;
   variant: Variant;
+  deviceId: string;
   flags: Flags;
   storage: DexieStorage;
   kv: LocalStorageKeyValueStore;
   outbox: Outbox;
   sync: SyncClient;
   auth: AuthClient;
+  merge: WebMergeAccount;
   store: AppStore;
   analytics: AnalyticsClient;
   analyticsTransport: Transport;
@@ -100,6 +105,10 @@ export interface Services {
   ): Promise<void>;
   /** Makes sure there is a guest or signed-in session; never blocks the UI on failure. */
   ensureSession(): Promise<void>;
+  prepareLinkFinalisation(userId: string): Promise<void>;
+  finalisePendingLink(session: AuthSession): Promise<Schemas["LinkedResponse"] | null>;
+  pendingConsentUser(): Promise<string | null>;
+  acknowledgeConsentPrompt(userId: string): Promise<void>;
   /** Pull the full server state into storage and the store. */
   refreshState(full?: boolean): Promise<void>;
 }
@@ -126,6 +135,13 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
   let flags = createFlags();
   const kv = new LocalStorageKeyValueStore();
   const storage = new DexieStorage(opts.dbName ?? "smriti-local");
+  const installId = await storage.transaction(async (tx) => {
+    const saved = await tx.session_state.get("device.id");
+    const candidate = typeof saved?.data === "string" ? saved.data : deviceId();
+    const id = UUID_RE.test(candidate) ? candidate : crypto.randomUUID();
+    await tx.session_state.put({ key: "device.id", data: id, updated_at: new Date().toISOString() });
+    return id;
+  });
   const fetchImpl = createFetch(opts.interceptor);
   const network = new BrowserNetwork();
   const clock = () => Date.now();
@@ -160,7 +176,7 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
       getAccessToken: () => auth.getAccessToken(),
       refresh: async () => (await auth.refreshSession())?.accessToken ?? null,
     },
-    deviceId: deviceId(),
+    deviceId: installId,
     variant: variant.id,
     scheduler: realScheduler,
     clock,
@@ -180,7 +196,7 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
     baseUrl: env.API_BASE_URL,
     getAccessToken: () => auth.getAccessToken(),
     appVariant: variant.id,
-    deviceId: deviceId(),
+    deviceId: installId,
     platform: "web",
     fetch: requestFetch(opts.interceptor),
   });
@@ -197,6 +213,42 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
       })
     : new MemoryTransport();
   const newId = createIdGenerator(globalThis.crypto, clock);
+  const pendingLinkKey = "auth.pending-link.v1";
+  const pendingConsentKey = "auth.pending-consent.v1";
+  let finalisation: Promise<Schemas["LinkedResponse"] | null> | null = null;
+  let retryTimer: ReturnType<typeof setTimeout> | null = null;
+  const finalisePendingLink = (session: AuthSession): Promise<Schemas["LinkedResponse"] | null> => {
+    if (finalisation) return finalisation;
+    const task = (async () => {
+      try {
+        const raw = await kv.get(pendingLinkKey);
+        if (!raw || session.user.isAnonymous || !network.isOnline()) return null;
+        const pending = JSON.parse(raw) as { userId?: string; key?: string };
+        if (pending.userId !== session.user.id || !pending.key) return null;
+        const capturedClient = createApiClient({
+          baseUrl: env.API_BASE_URL, getAccessToken: async () => session.accessToken,
+          appVariant: variant.id, deviceId: installId, platform: "web", fetch: requestFetch(opts.interceptor),
+        });
+        const result = await unwrap(capturedClient.POST("/v1/auth/linked", { body: {}, params: { header: { "Idempotency-Key": pending.key } } }));
+        if (result.consent_needed && await kv.get(pendingLinkKey) === raw) {
+          await kv.set(pendingConsentKey, session.user.id);
+          if (await kv.get(pendingLinkKey) === raw) window.dispatchEvent(new Event("smriti:guardian-consent-needed"));
+          else if (await kv.get(pendingConsentKey) === session.user.id) await kv.delete(pendingConsentKey);
+        }
+        if (await kv.get(pendingLinkKey) === raw) await kv.delete(pendingLinkKey);
+        return result;
+      } catch {
+        logger.warn("auth.linked_finalise_failed", { code: "linked" });
+        if (!retryTimer) retryTimer = setTimeout(() => {
+          retryTimer = null;
+          void auth.getSession().then((current) => current && finalisePendingLink(current)).catch(() => undefined);
+        }, 30_000);
+        return null;
+      }
+    })();
+    finalisation = task.finally(() => { finalisation = null; });
+    return finalisation;
+  };
   const analytics = new AnalyticsClient({
     transport: analyticsTransport,
     clock,
@@ -232,12 +284,14 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
   const services: Services = {
     env,
     variant,
+    deviceId: installId,
     flags,
     storage,
     kv,
     outbox,
     sync,
     auth,
+    get merge() { return merge; },
     store,
     analytics,
     analyticsTransport,
@@ -271,8 +325,13 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
       scheduleFlush();
     },
     async ensureSession() {
+      if (await merge.hasPending()) {
+        void merge.recover().catch(() => undefined);
+        return;
+      }
       const existing = await auth.getSession().catch(() => null);
       if (existing) {
+        if (!existing.user.isAnonymous) void finalisePendingLink(existing);
         store
           .getState()
           .setSession({
@@ -294,6 +353,19 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
         store.getState().setSession({ status: "local_guest", isGuest: true });
       }
     },
+    async prepareLinkFinalisation(userId) {
+      await kv.set(pendingLinkKey, JSON.stringify({ userId, key: newId() }));
+    },
+    finalisePendingLink,
+    async pendingConsentUser() {
+      const userId = await kv.get(pendingConsentKey);
+      if (!userId) return null;
+      const session = await auth.getSession();
+      return session && !session.user.isAnonymous && session.user.id === userId ? userId : null;
+    },
+    async acknowledgeConsentPrompt(userId) {
+      if (await kv.get(pendingConsentKey) === userId) await kv.delete(pendingConsentKey);
+    },
     async refreshState(full = false) {
       try {
         await sync.pullState({ full });
@@ -303,6 +375,11 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
     },
   };
 
+  const merge = createWebMergeAccount(services);
   await hydrateAppStore(store, storage).catch(() => undefined);
+  if (await merge.hasPending()) {
+    await sync.pause();
+    void merge.recover().catch(() => undefined);
+  }
   return services;
 }

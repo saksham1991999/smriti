@@ -3,9 +3,9 @@
  * button opens a test-email form that stands in for Google (WEB-01 dev sign-in); the same
  * `connectGoogle` runs either way.
  */
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useAppStore } from "@smriti/app-core/react";
-import { AuthError, type DevIdentity } from "@smriti/app-core";
+import { AuthError, type MergeOutcome } from "@smriti/app-core";
 import { ApiError } from "@smriti/api-client";
 import type { MessageKey } from "@smriti/i18n";
 import {
@@ -25,8 +25,10 @@ import { parts, useI18n } from "../lib/i18n";
 import { useOnline } from "../lib/network";
 import { ageBandFrom, useOnboarding } from "../lib/onboarding";
 import { toast } from "../lib/toast";
-import { mergeAddedSomething, useMergeNotice } from "../lib/merge";
+import { mergeAddedSomething, mergeResult, useMergeNotice } from "../lib/merge";
+import type { GoogleIdentity } from "../lib/googleIdentity";
 import { TextField } from "./Field";
+import { GoogleIdButton } from "./GoogleIdButton";
 
 export type SoftReason =
   | "lesson_3"
@@ -140,43 +142,45 @@ export function GoogleIdentityStep({
   guardian,
   disabled,
 }: {
-  onIdentity: (identity: DevIdentity) => Promise<string | null | void>;
+  onIdentity: (identity: GoogleIdentity) => Promise<string | null | void>;
   onCancel?: () => void;
   guardian?: boolean;
   disabled?: boolean;
 }) {
   const s = useServices();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const online = useOnline();
   const [form, setForm] = useState(false);
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [busy, setBusy] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [problem, setProblem] = useState<{ kind: SignInProblemKind; trace: string | null } | null>(
     null,
   );
   const dev = s.env.AUTH_MODE === "dev";
 
-  const submit = async () => {
-    if (!email.includes("@")) {
-      setError(t("learn:WEB-01.dev_email_error"));
-      return;
-    }
+  const deliver = async (identity: GoogleIdentity) => {
     setBusy(true);
     setError(null);
     try {
-      const msg = await onIdentity({
-        email: email.trim(),
-        name: name.trim() || email.split("@")[0] || "Student",
-      });
+      const msg = await onIdentity(identity);
       if (msg) setError(msg);
     } catch (err) {
       s.logger.warn("auth.connect_failed", { code: signInErrorCode(err) });
       setProblem(signInProblem(err));
     } finally {
       setBusy(false);
+      setAttempt((n) => n + 1);
     }
+  };
+  const submit = async () => {
+    if (!email.includes("@")) {
+      setError(t("learn:WEB-01.dev_email_error"));
+      return;
+    }
+    await deliver({ email: email.trim(), name: name.trim() || email.split("@")[0] || "Student" });
   };
 
   if (!online)
@@ -196,7 +200,7 @@ export function GoogleIdentityStep({
         guardian={guardian}
         onRetry={() => {
           setProblem(null);
-          void submit();
+          if (dev) void submit();
         }}
         onBack={() => {
           setProblem(null);
@@ -204,6 +208,23 @@ export function GoogleIdentityStep({
         }}
       />
     );
+  if (!form && !dev) {
+    if (!s.env.GOOGLE_WEB_CLIENT_ID) return <SignInProblem kind="our_side" onRetry={() => undefined} onBack={onCancel} guardian={guardian} />;
+    return (
+      <div className="flex flex-col gap-2">
+        <GoogleIdButton
+          key={attempt}
+          clientId={s.env.GOOGLE_WEB_CLIENT_ID}
+          locale={locale}
+          disabled={Boolean(disabled || busy)}
+          onClick={() => s.analytics.track("auth_provider_tapped", { provider: "google", flow: "button" })}
+          onCredential={(credential) => void deliver({ email: "", name: "", credential })}
+          onError={() => setProblem({ kind: "our_side", trace: null })}
+        />
+        {error && <p role="alert" className="m-0 text-body text-error-text">{error}</p>}
+      </div>
+    );
+  }
   if (!form)
     return (
       <GoogleButton
@@ -211,8 +232,7 @@ export function GoogleIdentityStep({
         disabled={disabled}
         onPress={() => {
           s.analytics.track("auth_provider_tapped", { provider: "google", flow: "button" });
-          if (dev) setForm(true);
-          else setProblem({ kind: "our_side", trace: null });
+          setForm(true);
         }}
         testID="google-button"
       />
@@ -274,10 +294,101 @@ export function GoogleStep({
   onCancel?: () => void;
 }) {
   const s = useServices();
+  const { t } = useI18n();
+  const [identity, setIdentity] = useState<GoogleIdentity | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [waiting, setWaiting] = useState(false);
+  const [guardian, setGuardian] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const finishedMerge = useRef<string | null>(null);
+
+  const finish = useCallback((result: Extract<MergeOutcome, { status: "done" }>) => {
+    if (finishedMerge.current === result.mergeId) return;
+    finishedMerge.current = result.mergeId;
+    void s.merge.acknowledge(result.mergeId).catch(() => undefined);
+    s.analytics.track("auth_linked", { provider: "google", path: "merge", reason });
+    onDone({ path: "merge", merge: mergeResult(result.mergeId, { status: "done", stats: result.stats }) });
+  }, [onDone, reason, s]);
+
+  useEffect(() => {
+    let active = true;
+    const completed = (event: Event) => {
+      const result = (event as CustomEvent<MergeOutcome>).detail;
+      if (result?.status === "done") finish(result);
+    };
+    window.addEventListener("smriti:merge-completed", completed);
+    void s.merge.hasPending().then(async (pending) => pending ? s.merge.recover() : s.merge.completed()).then((result) => {
+      if (!active || !result) return;
+      if (result.status === "done") finish(result);
+      else if (result.status === "guardian") setGuardian(true);
+      else if (result.status === "pending" || result.status === "failed") setWaiting(true);
+    }).catch(() => undefined);
+    const needsGuardian = () => { setWaiting(false); setGuardian(true); };
+    window.addEventListener("smriti:merge-guardian", needsGuardian);
+    return () => { active = false; window.removeEventListener("smriti:merge-guardian", needsGuardian); window.removeEventListener("smriti:merge-completed", completed); };
+  }, [s, finish]);
+
+  const beginMerge = async () => {
+    if (!identity) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await s.merge.begin(identity);
+      if (result.status === "done") finish(result);
+      else if (result.status === "guardian") setGuardian(true);
+      else setWaiting(true);
+    } catch (err) {
+      if (await s.merge.hasPending()) setWaiting(true);
+      else setError(err instanceof AuthError && err.message === "browser lock unavailable"
+        ? t("auth:AUTH-07.browser_unavailable") : t("learn:WEB-01.load_error"));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const guardianChoice = async (convert: boolean) => {
+    setBusy(true);
+    setError(null);
+    try {
+      const result = convert ? await s.merge.confirmGuardian() : await s.merge.cancelGuardian();
+      if (result.status === "done") finish(result);
+      else if (result.status === "guardian") setGuardian(true);
+      else if (result.status === "none") { setGuardian(false); setIdentity(null); setWaiting(false); }
+      else { setGuardian(false); setWaiting(true); }
+    } catch {
+      setError(t("learn:WEB-01.load_error"));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  if (identity || waiting || guardian) return (
+    <div className="flex flex-col gap-3" data-testid={guardian ? "auth-09-guardian" : waiting ? "auth-08-pending" : "auth-07"}>
+      <Text variant="heading">{t(guardian ? "auth:AUTH-09.parent_title" : waiting ? "auth:AUTH-08.pending_title" : "auth:AUTH-07.title")}</Text>
+      <Text tone="muted">{t(guardian ? "auth:AUTH-09.parent_body_without_count" : waiting ? "auth:AUTH-08.pending_line" : "auth:AUTH-07.confirm_without_counts")}</Text>
+      {error && <p role="alert" className="m-0 text-body text-error-text">{error}</p>}
+      {guardian ? <>
+        <Button label={t("auth:AUTH-09.parent_secondary")} loading={busy} disabled={busy} onPress={() => void guardianChoice(true)} testID="auth-09-learn" />
+        <Button label={t("auth:AUTH-09.parent_primary")} variant="secondary" disabled={busy} onPress={() => void guardianChoice(false)} testID="auth-09-different" />
+      </> : <>
+        {!waiting && <Button label={t("auth:AUTH-07.yes")} loading={busy} disabled={busy} onPress={() => void beginMerge()} testID="auth-07-add" />}
+        <Button label={t("auth:AUTH-02.back")} variant="ghost" disabled={busy} onPress={() => { setIdentity(null); setWaiting(false); if (waiting) onCancel?.(); }} />
+      </>}
+    </div>
+  );
   return (
     <GoogleIdentityStep
       onCancel={onCancel}
-      onIdentity={async (identity) => onDone(await connectGoogle(s, identity, reason))}
+      onIdentity={async (identity) => {
+        try {
+          const outcome = await connectGoogle(s, identity, reason);
+          if (outcome.path !== "link" || !outcome.consentNeeded) onDone(outcome);
+        }
+        catch (err) {
+          if (err instanceof AuthError && err.code === "identity_already_exists") { setIdentity(identity); return; }
+          throw err;
+        }
+      }}
     />
   );
 }

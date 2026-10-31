@@ -20,7 +20,8 @@ environment (logic and tests in `tools/deploy/src/headers.ts`):
 - **Web, every path:** `Content-Security-Policy` allowing only `'self'`, the API (`VITE_API_BASE_URL`),
   the CDN (`VITE_CDN_BASE_URL`), Supabase (`VITE_SUPABASE_URL`, https and wss), and, when set,
   the analytics endpoint and the Sentry ingest host. Razorpay Checkout's script, frame and log hosts
-  are also allowed, because `apps/web/src/lib/billing.ts` loads Checkout. No `unsafe-eval`, and no
+  are also allowed, because `apps/web/src/lib/billing.ts` loads Checkout. Google Identity Services
+  endpoints are allowed for the Google sign-in button. No `unsafe-eval`, and no
   inline script except by hash. `frame-ancestors 'none'`, HSTS, `nosniff`,
   `strict-origin-when-cross-origin`, and a Permissions-Policy that allows only the microphone (voice
   tutor) and payment. `Cache-Control: no-cache` for `index.html`, the SPA fallback, `sw.js`,
@@ -54,9 +55,8 @@ The web build makes hidden source maps (`sourcemap: "hidden"`: no `sourceMapping
 Sentry for the release (`VITE_RELEASE`, the commit sha). It then deletes every `.map` file from
 `apps/web/dist` and fails if any file still points at one, so no source map is ever deployed.
 
-Google Identity Services and Turnstile are not in the web CSP yet, because `apps/web` doesn't load
-them today. Add their hosts in `tools/deploy/src/headers.ts` in the same change that adds the
-scripts (`accounts.google.com/gsi/client`, `challenges.cloudflare.com`).
+Turnstile is not in the web CSP yet, because `apps/web` does not load it today. Add its hosts in
+`tools/deploy/src/headers.ts` when adding the script (`challenges.cloudflare.com`).
 
 ## R2 buckets (TRD §8)
 

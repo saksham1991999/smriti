@@ -379,6 +379,8 @@ No name field, no school or city question, no pet sheet in either form.
 |---|---|---|
 | Title | Is this progress yours? | क्या यह प्रोग्रेस आपकी है? |
 | Body | This phone has {lessons} lessons and a {n}-day streak from before you signed in. Add them to your account? | साइन इन से पहले इस फ़ोन पर {lessons} लेसन और {n} दिन की स्ट्रीक है। क्या इन्हें अपने अकाउंट में जोड़ें? |
+| Confirm without counts | Add this device's progress to your account? | क्या इस डिवाइस की प्रोग्रेस अपने अकाउंट में जोड़ें? |
+| Browser unavailable | This browser cannot restore the account. Try another updated browser. | यह ब्राउज़र अकाउंट वापस नहीं ला सकता। कोई दूसरा अपडेट किया हुआ ब्राउज़र आज़माएँ। |
 | Yes | Yes, add them | हाँ, जोड़ें |
 | No | No, it's someone else's | नहीं, यह किसी और की है |
 | No note | It will be removed from this phone. Your account stays as it is. | यह इस फ़ोन से हटा दी जाएगी। आपका अकाउंट जैसा है वैसा ही रहेगा। |
@@ -426,6 +428,9 @@ No name field, no school or city question, no pet sheet in either form.
 | Buddy row, both kept | {pet_b} is visiting your pet room | {pet_b} आपके पेट रूम में है |
 | Pending title | Almost there | बस थोड़ा और |
 | Pending line | We're still adding your progress. It will show up soon. | हम अभी आपकी प्रोग्रेस जोड़ रहे हैं। यह जल्द दिखेगी। |
+| Restore unavailable title | This account already has progress | इस अकाउंट में पहले से प्रोग्रेस है |
+| Restore unavailable line | Your guest progress is still on this phone. Account restore is not available here yet. | गेस्ट की प्रोग्रेस अभी इस फ़ोन पर है। यहाँ अकाउंट की प्रोग्रेस वापस लाना अभी उपलब्ध नहीं है। |
+| Restore unavailable web | Your guest progress is still on this device. Account restore is not available here yet. | गेस्ट की प्रोग्रेस अभी इस डिवाइस पर है। यहाँ अकाउंट की प्रोग्रेस वापस लाना अभी उपलब्ध नहीं है। |
 | Great | Great | बढ़िया |
 
 **Illustration slots:** `pet-cat` / `pet-dog` (the pet the account keeps), 1:1, proud pose holding the plant. Two pets: both pet presets side by side, the visiting one waving. Alt text intent: "{account_pet} with your plant" or "{pet_a} and {pet_b} together".
@@ -466,6 +471,7 @@ No name field, no school or city question, no pet sheet in either form.
 |---|---|---|
 | Parent title | This Google account is a parent account | यह Google अकाउंट एक पैरेंट अकाउंट है |
 | Parent body | It's linked to {count} learners as their parent or guardian. | यह {count} बच्चों के पैरेंट या अभिभावक के रूप में जुड़ा है। |
+| Parent body without count | This account is linked to learners as their parent or guardian. | यह अकाउंट बच्चों के पैरेंट या अभिभावक के रूप में जुड़ा है। |
 | Parent primary | Use a different Google account | दूसरा Google अकाउंट इस्तेमाल करें |
 | Parent secondary | It's me, I want to learn too | यह मैं ही हूँ, मुझे भी पढ़ना है |
 | Different account title | You signed in with a different account | आपने दूसरे अकाउंट से साइन इन किया है |
@@ -611,6 +617,8 @@ No name field, no school or city question, no pet sheet in either form.
 | Title | Erase this phone's progress? | इस फ़ोन की प्रोग्रेस मिटाएँ? |
 | Body | You're a guest, so this can't be undone. Your streak, pet and notes will be gone. | आप गेस्ट हैं, इसलिए इसे वापस नहीं लाया जा सकता। आपकी स्ट्रीक, पेट और नोट्स मिट जाएँगे। |
 | Erase | Erase | मिटाएँ |
+| Failed | Could not erase progress. Check your connection and try again. | प्रोग्रेस नहीं मिट सकी। इंटरनेट जाँचें और फिर कोशिश करें। |
+| Merging | Your progress is moving to your account. Try again after it finishes. | आपकी प्रोग्रेस आपके अकाउंट में जा रही है। पूरा होने के बाद फिर कोशिश करें। |
 
 **Interaction and motion:** standard sheet. After sign-out the app fades to ONB-01 with `slow`. Warning haptic on [Sign out anyway] and [Erase].
 
@@ -969,6 +977,8 @@ No name field, no school or city question, no pet sheet in either form.
 | DigiLocker row | Confirm your age with DigiLocker | DigiLocker से अपनी उम्र की पुष्टि करें |
 | DigiLocker line | We only ask DigiLocker whether you are 18 or older. | हम DigiLocker से सिर्फ़ यह पूछते हैं कि आपकी उम्र 18 या उससे ज़्यादा है या नहीं। |
 | Notice link | Read the full notice | पूरी सूचना पढ़ें |
+| Notice unavailable | The consent notice is unavailable. Try again before you agree. | सहमति की सूचना उपलब्ध नहीं है। सहमति देने से पहले फिर कोशिश करें। |
+| Notice changed | The notice changed. Read it and confirm again. | सूचना बदल गई है। इसे पढ़ें और फिर पुष्टि करें। |
 | Never link | What we never do | हम क्या कभी नहीं करते |
 | Never list (sheet) | No ads. No selling data. No open chat with strangers. No tracking for ads. | कोई विज्ञापन नहीं। डेटा की बिक्री नहीं। अनजान लोगों से खुली चैट नहीं। विज्ञापन के लिए ट्रैकिंग नहीं। |
 | Change later | You can change this any time in Parent mode. | आप इसे कभी भी पैरेंट मोड में बदल सकते हैं। |

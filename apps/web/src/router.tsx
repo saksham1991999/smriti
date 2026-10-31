@@ -109,6 +109,12 @@ const lessonRoute = createRoute({
     "LessonScreen",
   ),
 });
+const checkRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/check/$kind/$scopeId",
+  validateSearch: (search: Record<string, unknown>): { topic?: string } => ({ topic: typeof search.topic === "string" ? search.topic : undefined }),
+  component: lazyRouteComponent(() => import("./screens/lesson/CheckScreen"), "CheckScreen"),
+});
 const lessonCompleteRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/lesson-complete",
@@ -494,6 +500,7 @@ const routeTree = rootRoute.addChildren([
   dailyGoalRoute,
   reminderRoute,
   lessonRoute,
+  checkRoute,
   lessonCompleteRoute,
   reviewRoute,
   paywallRoute,

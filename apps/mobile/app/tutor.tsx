@@ -39,6 +39,7 @@ export default function Tutor() {
   const scope = useQueryScope();
   const pet = useAppStore((s) => s.pet);
   useUiState((s) => s.locale);
+  useUiState((s) => s.config.flags);
   const exam = app.examProfileId();
   const context = typeof params.context === 'string' ? params.context : null;
   const reopen = typeof params.session === 'string' ? params.session : null;
@@ -143,7 +144,7 @@ export default function Tutor() {
   const chips = context
     ? [t('tutor_social:AI-02.starter_chips.1'), t('tutor_social:AI-02.starter_chips.2'), t('tutor_social:AI-02.starter_chips.3')]
     : [t('tutor_social:AI-02.starter_chips_no_context.1'), t('tutor_social:AI-02.starter_chips_no_context.2'), t('tutor_social:AI-02.starter_chips_no_context.3')];
-  const canPhoto = !app.isLittleLearner() && app.ageBand() !== '10_12' && app.ageBand() !== 'u10';
+  const canPhoto = app.flags.get('feature.photo_doubt') === true && !app.isLittleLearner() && app.ageBand() !== '10_12' && app.ageBand() !== 'u10';
 
   const footer = (
     <View style={styles.footer}>

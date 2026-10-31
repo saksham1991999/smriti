@@ -6,6 +6,7 @@ to them, applied to ``learn.topic_status`` exactly as ``applyTopicMark`` does on
 from __future__ import annotations
 
 import json
+import uuid
 from collections.abc import AsyncIterator
 from typing import Any
 
@@ -118,3 +119,34 @@ async def test_placement_marks_follow_the_shared_vector(
     for topic_id, row in last.items():
         if row["status"] == "learned":
             assert by_topic[topic_id]["learned_via"] == row["learned_via"], topic_id
+
+
+async def test_check_events_accept_answers_without_creating_a_subject_progress_row(
+    client: httpx.AsyncClient, services: AppServices, content: str
+) -> None:
+    guest = await new_guest(client)
+    result = await post_events(client, guest, [
+        event("lesson_started", {"topic_id": "fx", "mode": "quick_check", "bundle_version": "placement:fx", "locale": "en"}),
+        event("answer_submitted", {"topic_id": "fx.chapter-a.topic-a", "question_id": "q.fx.chapter-a.topic-a.0004", "context": "check", "response": 7, "correct": True, "attempt": 1, "confidence": "sure", "ms_to_answer": 1000}),
+    ])
+    assert result["rejected"] == []
+    assert await _rows(services, guest.user_id) == {}
+    async with services.db.admin_tx() as session:
+        context = (await session.execute(text("select context from learn.question_attempts where user_id = :u and question_id = :q"), {"u": guest.user_id, "q": "q.fx.chapter-a.topic-a.0004"})).scalar_one()
+    assert context == "practice"
+
+
+async def test_a_placement_check_does_not_qualify_a_streak_day(
+    client: httpx.AsyncClient, services: AppServices, content: str
+) -> None:
+    guest = await new_guest(client)
+    result = await post_events(client, guest, [event("lesson_completed", {"topic_id": "fx", "mode": "quick_check", "cards_seen": 1, "correct": 1, "total": 1, "ms_total": 20000, "xp": 10})])
+    assert result["rejected"] == []
+    async with services.db.admin_tx() as session:
+        row = (await session.execute(text("select lessons_completed, qualified from learn.activity_days where user_id = :u"), {"u": guest.user_id})).one()
+    assert (row.lessons_completed, row.qualified) == (0, False)
+    result = await post_events(client, guest, [event("topic_tested_out", {"check_id": str(uuid.uuid4()), "chapter_id": "fx.chapter-a", "topic_ids": ["fx.chapter-a.topic-a"]})])
+    assert result["rejected"] == []
+    async with services.db.admin_tx() as session:
+        row = (await session.execute(text("select lessons_completed, qualified from learn.activity_days where user_id = :u"), {"u": guest.user_id})).one()
+    assert (row.lessons_completed, row.qualified) == (1, True)

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Outlet } from "@tanstack/react-router";
+import { Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Banner, Toast } from "@smriti/ui-web";
 import { useServices } from "../boot/context";
 import { useT } from "../lib/i18n";
@@ -20,6 +20,8 @@ export function RootLayout() {
   const current = useToast((x) => x.current);
   const dismiss = useToast((x) => x.dismiss);
   const wasOffline = useRef(false);
+  const navigate = useNavigate();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
   useConfig();
 
   useEffect(() => {
@@ -29,6 +31,35 @@ export function RootLayout() {
       toast.show(t("learn:WEB-01.back_online"), { icon: "CloudCheck" });
     }
   }, [online, t]);
+
+  useEffect(() => {
+    let active = true;
+    const showConsent = async () => {
+      if (pathname.startsWith("/parent") || (pathname.startsWith("/guardian/") && pathname !== "/guardian/ask")) return;
+      const userId = await s.pendingConsentUser();
+      if (!active || !userId) return;
+      if (pathname !== "/guardian/ask") {
+        await navigate({ to: "/guardian/ask", search: { scope: "account", from: pathname === "/login" ? "/learn" : pathname } });
+      }
+      if (active) await s.acknowledgeConsentPrompt(userId);
+    };
+    const onNeeded = () => void showConsent().catch(() => undefined);
+    window.addEventListener("smriti:guardian-consent-needed", onNeeded);
+    void showConsent().catch(() => undefined);
+    return () => { active = false; window.removeEventListener("smriti:guardian-consent-needed", onNeeded); };
+  }, [s, navigate, pathname, online]);
+
+  useEffect(() => {
+    let active = true;
+    const showGuardian = () => {
+      if (active && pathname !== "/login") void navigate({ to: "/login", search: { reason: "restore", next: pathname } });
+    };
+    window.addEventListener("smriti:merge-guardian", showGuardian);
+    void s.merge.hasPending().then(async (pending) => pending ? s.merge.recover() : null).then((result) => {
+      if (result && result.status === "guardian") showGuardian();
+    }).catch(() => undefined);
+    return () => { active = false; window.removeEventListener("smriti:merge-guardian", showGuardian); };
+  }, [s, navigate, pathname]);
 
   return (
     <>

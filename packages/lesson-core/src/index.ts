@@ -4,7 +4,7 @@ export { evaluatePlacement, evaluateTestOut } from "./check-result.js";
 export type { PlacementResult, TestOutResult } from "./check-result.js";
 export { lessonConfig, RULED_DEFAULTS } from "./config.js";
 export type { LessonConfig, XpConfig } from "./config.js";
-export { envelope, uuidv7 } from "./events.js";
+export { envelope, toWireResponse, uuidv7 } from "./events.js";
 export type {
   AnswerContext,
   AnswerSubmittedPayload,

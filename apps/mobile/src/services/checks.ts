@@ -1,8 +1,8 @@
-import { lessonProgressKey, type TopicStatusRow } from '@smriti/app-core';
+import { chapterResetPayload, endOfLocalDay, lessonProgressKey, memoryConfigFromFlags, optimisticTestOutDay, placementCheckedPayload, queueCardsForConcepts, SrsScheduler, topicTestedOutPayload, topicTestOutUndonePayload, type CardsIndexRow, type Json, type TopicStatusRow } from '@smriti/app-core';
 import type { TypedBundle } from '@smriti/content-schema/runtime';
-import { evaluateTestOut, planCheck, selectTestOut, type CheckQuestion, type LessonConfig, type LessonPlan, type LessonState, type TestOutResult } from '@smriti/lesson-core';
+import { evaluatePlacement, evaluateTestOut, planCheck, selectPlacement, selectTestOut, type CheckQuestion, type LessonConfig, type LessonPlan, type LessonState, type PlacementResult, type TestOutResult } from '@smriti/lesson-core';
 
-import type { ChapterView, TopicView } from '../content/repo';
+import type { ChapterView, SubjectView, TopicView } from '../content/repo';
 import type { SmritiApp } from './app';
 import { lessonConfigFrom } from './lessons';
 
@@ -96,6 +96,94 @@ export function prepareTestOut(app: SmritiApp, chapterId: string, topicId?: stri
   };
 }
 
+export interface PreparedPlacement {
+  plan: LessonPlan;
+  bundle: TypedBundle;
+  config: LessonConfig;
+  subject: SubjectView;
+  chapters: ChapterView[];
+}
+
+/** The available placement questions follow the manifest's chapter and topic order. */
+export function preparePlacement(app: SmritiApp, subjectId: string): PreparedPlacement | null {
+  const locale = app.ui.getState().locale;
+  const subject = app.deps.content.subjects(locale, app.examProfileId()).find((s) => s.id === subjectId);
+  if (!subject) return null;
+  const bundles = practiceBundles(app, subject.chapters.flatMap((c) => c.topics));
+  const questions = selectPlacement(bundles, Math.min(100, app.flags.get('learn.find_level_questions')));
+  if (!questions.length) return null;
+  const chapters = subject.chapters.filter((c) => questions.some((q) => q.chapterId === c.id));
+  return {
+    plan: planCheck(questions, { scopeId: subject.id, bundleVersion: `placement:${subject.id}`, locale }),
+    bundle: mergeBundles(bundles), config: lessonConfigFrom(app), subject, chapters,
+  };
+}
+
+export const placementResultKey = (subjectId: string) => `placement.result:${subjectId}`;
+
+export interface PlacementOutcome {
+  result: PlacementResult;
+  correct: number;
+  total: number;
+  xp: number;
+}
+
+export function suggestedPlacementChapter(prepared: PreparedPlacement, result: PlacementResult): ChapterView | null {
+  if (result.suggestedChapter) return prepared.subject.chapters.find((c) => c.id === result.suggestedChapter) ?? null;
+  const last = prepared.chapters.at(-1);
+  const index = prepared.subject.chapters.findIndex((c) => c.id === last?.id);
+  return prepared.subject.chapters[index + 1] ?? last ?? null;
+}
+
+/** Save replacement marks and review requests with their outbox events in one transaction. */
+export async function savePlacement(app: SmritiApp, prepared: PreparedPlacement, state: LessonState): Promise<PlacementOutcome> {
+  const result = evaluatePlacement(state, (id) => prepared.subject.chapters.find((c) => c.id === id)?.topics[0]?.id ?? null);
+  const outcome = { result, correct: prepared.plan.cards.filter((c) => state.outcomes[c.key]?.correct).length, total: prepared.plan.cards.length, xp: state.xp };
+  if (result.unfinished) return outcome;
+
+  const now = app.now();
+  const timestamp = new Date(now).toISOString();
+  const keep = new Set(result.premarkTopics);
+  const topics = prepared.subject.chapters.flatMap((c) => c.topics);
+  const config = memoryConfigFromFlags(app.flags);
+  const scheduler = new SrsScheduler(config.scheduler);
+  await app.record('placement_checked', placementCheckedPayload(app.newId(), prepared.subject.id, result.premarkTopics), async (tx) => {
+    const concepts = new Set<string>();
+    const index: CardsIndexRow[] = [];
+    for (const topic of topics) {
+      const previous = await tx.topic_status.get(topic.id);
+      if (previous?.status === 'learned' && previous.learned_via === 'placement' && !keep.has(topic.id)) {
+        await tx.topic_status.put({ topic_id: topic.id, status: 'not_started', learned_via: null, percent: 0, updated_at: timestamp });
+      } else if (keep.has(topic.id) && (!previous || previous.status === 'not_started' || (previous.status === 'learned' && previous.learned_via === 'placement'))) {
+        if (!previous || previous.status === 'not_started') await tx.topic_status.put({ topic_id: topic.id, status: 'learned', learned_via: 'placement', percent: 100, updated_at: timestamp });
+        for (const id of Object.keys(topic.depth)) concepts.add(id);
+        const lesson = app.deps.content.load(app.ui.getState().locale, topic.id, 'deep_dive', app.examProfileId())?.bundle;
+        for (const card of lesson?.cards ?? []) {
+          if (!['formula', 'memory_hook', 'question', 'summary', 'worked_example', 'derivation', 'common_traps'].includes(card.type) || !card.concepts.length) continue;
+          index.push({ card_id: card.id, bundle_id: lesson!.id, topic_id: topic.id, concept_ids: card.concepts, kind: card.type });
+        }
+      }
+    }
+    await tx.cards_index.putMany(index);
+    const ids = [...concepts];
+    for (let i = 0; i < ids.length; i += 200) {
+      const cards = await tx.srs_cards.all();
+      const queued = queueCardsForConcepts({
+        conceptIds: ids.slice(i, i + 200), source: 'lesson', cards, index,
+        now, timeZone: app.deps.timeZone(), scheduler, targetRetention: 0.9,
+        maxNew: config.queueFromPracticeMax,
+        todayQueued: cards.filter((c) => !c.suspended && Date.parse(c.due_at) < endOfLocalDay(app.today(), app.deps.timeZone())).length,
+        dailyReviewCap: config.queue.dailyReviewCap,
+      });
+      await tx.srs_cards.putMany([...queued.started, ...queued.pulledForward]);
+      await app.outbox.record(tx, 'cards_queued', queued.event);
+    }
+    await tx.session_state.put({ key: placementResultKey(prepared.subject.id), data: { suggestedChapter: suggestedPlacementChapter(prepared, result)?.id ?? null }, updated_at: timestamp });
+  });
+  app.track('check_completed', { kind: 'placement', subject_id: prepared.subject.id, correct: outcome.correct, total: outcome.total, topics_passed: String(result.premarkTopics.length) });
+  return outcome;
+}
+
 /** One topic this check marked, with the row it replaced, so "Undo this" restores it exactly. */
 export interface TestOutMark {
   topicId: string;
@@ -103,6 +191,7 @@ export interface TestOutMark {
 }
 
 export interface TestOutOutcome {
+  checkId: string;
   result: TestOutResult;
   correct: number;
   total: number;
@@ -114,37 +203,47 @@ export interface TestOutOutcome {
 
 /**
  * Marks the passed topics learned (`learned_via: test_out`) on the device. A topic that is already
- * learned keeps its row. Reported under contract changes: the sync contract has no event that
- * carries the mark, so a pulled `topic_progress` replaces it until the server derives it.
+ * learned keeps its row. The event and local marks are saved in one transaction.
  */
 export async function saveTestOut(app: SmritiApp, prepared: PreparedCheck, state: LessonState): Promise<TestOutOutcome> {
   const result = evaluateTestOut(state);
   const outcomes = prepared.plan.cards.map((c) => state.outcomes[c.key]);
   const correct = outcomes.filter((o) => o?.correct === true).length;
   const total = prepared.plan.cards.length;
+  const checkId = app.newId();
   const marks: TestOutMark[] = [];
-  if (!result.unfinished) {
-    const { storage } = app.deps.stores;
+  if (!result.unfinished && result.passed.length) {
     const now = new Date(app.now()).toISOString();
-    await storage.transaction(async (tx) => {
+    const current = app.store.getState();
+    const optimistic = optimisticTestOutDay(current.streak, current.plant);
+    await app.record('topic_tested_out', topicTestedOutPayload(checkId, prepared.chapter.id, result.passed), async (tx) => {
       for (const topicId of result.passed) {
         const previous = (await tx.topic_status.get(topicId)) ?? null;
         if (previous?.status === 'learned') continue;
         await tx.topic_status.put({ topic_id: topicId, status: 'learned', learned_via: 'test_out', percent: 100, updated_at: now });
         marks.push({ topicId, previous });
       }
+      if (optimistic) {
+        await tx.profile_snapshot.put({ key: 'streak', data: optimistic.streak as unknown as Json, updated_at: now });
+        if (optimistic.plant) await tx.profile_snapshot.put({ key: 'plant', data: optimistic.plant as unknown as Json, updated_at: now });
+      }
     });
+    if (optimistic) app.store.setState({ streak: optimistic.streak, ...(optimistic.plant ? { plant: optimistic.plant } : {}) });
+  }
+  if (!result.unfinished) {
     for (const m of marks) app.track('topic_learned', { topic_id: m.topicId, learned_via: 'test_out' });
     app.track('check_completed', { kind: 'test_out', subject_id: prepared.chapter.subjectId, correct, total, topics_passed: String(result.passed.length) });
   }
-  return { result, correct, total, xp: state.xp, marks };
+  return { checkId, result, correct, total, xp: state.xp, marks };
 }
 
 /** LES-13 "Undo this": clears only the marks this check made. */
-export async function undoTestOut(app: SmritiApp, marks: TestOutMark[]): Promise<void> {
-  const { storage } = app.deps.stores;
-  await storage.transaction(async (tx) => {
+export async function undoTestOut(app: SmritiApp, checkId: string, marks: TestOutMark[]): Promise<void> {
+  if (!marks.length) return;
+  await app.record('topic_test_out_undone', topicTestOutUndonePayload(checkId, marks), async (tx) => {
     for (const m of marks) {
+      const current = await tx.topic_status.get(m.topicId);
+      if (current?.status !== 'learned' || current.learned_via !== 'test_out') continue;
       if (m.previous) await tx.topic_status.put(m.previous);
       else await tx.topic_status.delete(m.topicId);
     }
@@ -153,14 +252,12 @@ export async function undoTestOut(app: SmritiApp, marks: TestOutMark[]): Promise
 
 /**
  * LRN-02 "Reset chapter progress": topics go back to not started, including ones learned by Test
- * out or Find my level. Review cards, XP and the streak stay. Local only for now (contract change:
- * no sync event resets topic progress on the server).
+ * out or Find my level. Review cards, XP and the streak stay.
  */
 export async function resetChapter(app: SmritiApp, chapter: ChapterView): Promise<void> {
-  const { storage } = app.deps.stores;
-  const progress = await storage.lesson_progress.all();
   const ids = new Set(chapter.topics.map((t) => t.id));
-  await storage.transaction(async (tx) => {
+  await app.record('chapter_reset', chapterResetPayload(chapter.id), async (tx) => {
+    const progress = await tx.lesson_progress.all();
     for (const id of ids) await tx.topic_status.delete(id);
     for (const p of progress) if (ids.has(p.topic_id)) await tx.lesson_progress.delete(lessonProgressKey(p.topic_id, p.mode));
   });

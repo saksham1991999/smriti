@@ -9,7 +9,8 @@
  */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
-import { useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { unwrap } from "@smriti/api-client";
 import { useAppStore } from "@smriti/app-core/react";
 import {
   Banner,
@@ -31,6 +32,7 @@ import { useServices } from "../../boot/context";
 import { GoogleIdentityStep } from "../../components/SignIn";
 import {
   SCOPES,
+  CONSENT_NOTICE_VERSION,
   confirmConsent,
   createConsentRequest,
   createGuardianSession,
@@ -72,6 +74,9 @@ const SCOPE_NAME: Record<Scope, MessageKey> = {
 };
 
 const firstName = (name: string | null | undefined) => (name ?? "").trim().split(/\s+/)[0] ?? "";
+const secureNoticeUrl = (value: string | null | undefined): string | null => {
+  try { return value && new URL(value).protocol === "https:" ? value : null; } catch { return null; }
+};
 
 /** AUTH-18 `{feature}`: the first feature asked, or "saving your account" for an account-only ask. */
 function useFeature() {
@@ -147,6 +152,8 @@ function problemLine(t: T, p: GuardianProblem, learner: string): string {
       return t("auth:WEB-07.review_answered");
     case "rate_limited":
       return t("auth:AUTH-30.too_many_line");
+    case "notice_outdated":
+      return t("auth:AUTH-20.notice_changed");
     case "offline":
       return t("auth:AUTH-30.offline_line");
     default:
@@ -327,28 +334,37 @@ function ConsentReview({
   onNotYou: () => void;
 }) {
   const s = useServices();
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const online = useOnline();
+  const notice = useQuery({
+    queryKey: ["guardian", "consent-notice", locale],
+    queryFn: () => unwrap(s.client.GET("/v1/guardian/consent-notice", { params: { query: { locale } } }), s.client),
+    retry: false,
+  });
   const asked = SCOPES.filter((x) => x === "account" || req.scopes.includes(x));
   const [on, setOn] = useState<Set<Scope>>(() => new Set(asked));
   const [declared, setDeclared] = useState(false);
   const [busy, setBusy] = useState<"agree" | "decline" | null>(null);
   const [problem, setProblem] = useState<GuardianProblem | null>(null);
   const [never, setNever] = useState(false);
+  const noticeUrl = secureNoticeUrl(notice.data?.url);
+  const noticeReady = Boolean(notice.data && !notice.isFetching && !notice.isError && (!notice.data.version || (notice.data.published && noticeUrl)));
   const learner = firstName(req.learner_first_name) || t("auth:WEB-07.your_child");
   const titleRef = useRef<HTMLHeadingElement>(null);
   useEffect(() => titleRef.current?.focus(), []);
 
   const decide = async (agree: boolean) => {
+    if (agree && !noticeReady) return;
     setBusy(agree ? "agree" : "decline");
     setProblem(null);
     try {
       const d = agree
-        ? await confirmConsent(g, code, Array.from(on), method, __APP_VERSION__)
+        ? await confirmConsent(g, code, Array.from(on), method, __APP_VERSION__, notice.data?.version ?? CONSENT_NOTICE_VERSION)
         : await declineConsent(g, code);
       onDecided(d);
     } catch (err) {
       const p = guardianProblem(err);
+      if (p === "notice_outdated") { setDeclared(false); void notice.refetch(); }
       s.logger.warn("guardian.decide_failed", { code: p });
       setProblem(p);
     } finally {
@@ -426,6 +442,9 @@ function ConsentReview({
         testID="consent-declaration"
       />
       <div className="flex flex-wrap gap-2">
+        {notice.data?.published && noticeUrl && (
+          <a href={noticeUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-touch items-center rounded-button px-2 text-label text-primary-text underline focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary" data-testid="consent-notice">{t("auth:AUTH-20.notice_link")}</a>
+        )}
         <Button
           variant="ghost"
           size="sm"
@@ -442,12 +461,18 @@ function ConsentReview({
           {problemLine(t, problem, learner)}
         </p>
       )}
+      {(notice.isError || (notice.data?.version && (!notice.data.published || !noticeUrl))) && (
+        <div role="alert" className="flex flex-col items-start gap-2" data-testid="consent-notice-unavailable">
+          <Text tone="error">{t("auth:AUTH-20.notice_unavailable")}</Text>
+          <Button variant="ghost" label={t("auth:AUTH-30.try_again")} onPress={() => void notice.refetch()} />
+        </div>
+      )}
       {!closed && (
         <div className="flex flex-col gap-2 sm:flex-row-reverse sm:justify-start">
           <Button
             label={t("auth:AUTH-20.agree")}
             loading={busy === "agree"}
-            disabled={!declared || !online || busy !== null}
+            disabled={!declared || !online || busy !== null || !noticeReady}
             onPress={() => void decide(true)}
             testID="consent-agree"
           />

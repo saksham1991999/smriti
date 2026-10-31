@@ -113,6 +113,7 @@ async def test_concept_ids_alone_start_the_concepts_system_cards(
     cards = {c["card_ref"]: c for c in (await get_state(client, s))["srs"]["cards"]}
     assert set(cards) == {"c:cq.topic:dd:02", "c:cq.topic:dd:03", "c:cq.topic:dd:04"}
     assert all(c["state"] == 0 for c in cards.values())
+    assert all(c["topic_id"] == "cq-topic" and C1 in c["concept_ids"] for c in cards.values())
     now = datetime.now(UTC).isoformat()
     assert all(c["due"] <= now for c in cards.values())
 
@@ -121,6 +122,20 @@ async def test_concept_ids_alone_start_the_concepts_system_cards(
         client, s, [event("cards_queued", {"concept_ids": [C1], "source": "practice"})]
     )
     assert len((await get_state(client, s))["srs"]["cards"]) == 3
+
+
+async def test_question_review_cards_include_their_unambiguous_topic(
+    client: httpx.AsyncClient, services: AppServices, content: str
+) -> None:
+    guest = await new_guest(client)
+    async with services.db.admin_tx() as session:
+        await session.execute(
+            text("insert into learn.srs_cards (user_id, card_ref, state, due_at, stability, difficulty) values (:u, :r, 0, now(), 0, 0)"),
+            {"u": guest.user_id, "r": "q:q.fx.chapter-a.topic-a.0001"},
+        )
+    cards = (await get_state(client, guest))["srs"]["cards"]
+    assert cards[0]["topic_id"] == "fx.chapter-a.topic-a"
+    assert cards[0]["concept_ids"] == ["fx.chapter-a.topic-a.sub-1.concept-1"]
 
 
 async def test_queue_respects_the_practice_max_and_the_daily_cap(

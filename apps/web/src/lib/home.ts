@@ -3,14 +3,16 @@
  * the local snapshot so Home never waits for the network; `selectHero` picks the one main action.
  */
 import { useMemo } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { buildDailyQueue, localDate, selectHero, selectSecondary, type BiteInProgress, type DailyQueue, type Hero, type SecondaryRow, type TopicRef } from "@smriti/app-core";
 import { useAppStore } from "@smriti/app-core/react";
 import { useServices } from "../boot/context";
 import { timeZone } from "../platform/web";
 import { useCatalog, type CatalogSubject, type CatalogTopic } from "./content";
+import { PLACEMENT_PLAN_KEY } from "./checks";
 import { useTodayMinutes } from "./daily";
 import { useOnboarding } from "./onboarding";
-import { useLessonProgress, useSrsCards, useTodayActivity, useTopicStatuses } from "./queries";
+import { qk, useLessonProgress, useSrsCards, useTodayActivity, useTopicStatuses } from "./queries";
 
 /** Today's capped review queue (R22): Home shows `cards.length`, never the raw backlog. */
 export function useReviewQueue(): DailyQueue | null {
@@ -58,6 +60,7 @@ export function useHomeModel(): HomeModel | null {
   const ob = useOnboarding();
   const todayMinutes = useTodayMinutes();
   const activity = useTodayActivity();
+  const chosen = useQuery({ queryKey: qk.placementPlan, queryFn: () => s.storage.session_state.get(PLACEMENT_PLAN_KEY) }).data?.data;
 
   return useMemo(() => {
     if (!catalog.manifest || !statuses || !progress) return null;
@@ -71,7 +74,8 @@ export function useHomeModel(): HomeModel | null {
     const learned = all.filter((x) => statuses.get(x.topic.id)?.status === "learned");
     const latest = [...progress.values()].sort((a, b) => b.updated_at.localeCompare(a.updated_at))[0];
     const latestChapter = latest ? topics.get(latest.topic_id)?.chapterId : undefined;
-    const inChapter = notLearned.find((x) => x.chapterId === latestChapter) ?? notLearned[0];
+    const selected = typeof chosen === "string" ? notLearned.find((x) => x.chapterId === chosen) : undefined;
+    const inChapter = selected ?? notLearned.find((x) => x.chapterId === latestChapter) ?? notLearned[0];
     let bite: BiteInProgress | null = null;
     for (const p of progress.values()) {
       if (p.completed_at || p.last_card_index <= 0) continue;
@@ -100,7 +104,7 @@ export function useHomeModel(): HomeModel | null {
       continueMaxAgeDays: s.flags.get("home.continue_max_age_days"),
       goalRingFull: dailyGoal !== null && todayMinutes >= dailyGoal,
       planDone: notLearned.length === 0,
-      planTopic: notLearned[0] ? ref(notLearned[0].topic) : null,
+      planTopic: inChapter ? ref(inChapter.topic) : null,
       nextTopicInChapter: inChapter ? ref(inChapter.topic) : null,
       learnedTopicForRevision: learned[0] ? ref(learned[0].topic, "quick_revision") : null,
       shortestFreeBite: (() => {
@@ -122,5 +126,5 @@ export function useHomeModel(): HomeModel | null {
       todayMinutes,
       dailyGoal,
     };
-  }, [catalog.manifest, catalog.subjects, statuses, progress, queue, streak, plant, profileGoal, ob, todayMinutes, activity.reviews, s]);
+  }, [catalog.manifest, catalog.subjects, statuses, progress, queue, streak, plant, profileGoal, ob, todayMinutes, activity.reviews, s, chosen]);
 }

@@ -11,6 +11,7 @@ import type { HttpResponse, SyncStateResponse } from '@smriti/app-core';
 import { AiFakes } from './ai';
 import { InsightsFakes } from './insights';
 import { LiveFakes } from './live';
+import { NotificationPrefsFake } from './notification-prefs';
 import { ParentFakes } from './parent';
 import { SocialFakes } from './social';
 import type { FakeUser } from './server';
@@ -42,6 +43,7 @@ export class FeatureFakes {
   readonly ai: AiFakes;
   readonly insights: InsightsFakes;
   readonly live: LiveFakes;
+  readonly notificationPrefs: NotificationPrefsFake;
   private readonly modules: FeatureModule[];
 
   constructor(readonly ctx: FeatureContext) {
@@ -50,7 +52,8 @@ export class FeatureFakes {
     this.ai = new AiFakes(ctx);
     this.insights = new InsightsFakes(ctx);
     this.live = new LiveFakes(ctx);
-    this.modules = [this.parent, this.social, this.ai, this.insights, this.live];
+    this.notificationPrefs = new NotificationPrefsFake(ctx);
+    this.modules = [this.parent, this.social, this.ai, this.insights, this.live, this.notificationPrefs];
   }
 
   /** Adds a module (later features register theirs here). */

@@ -11,6 +11,24 @@ import { playToEnd } from './play';
 const DAY = 86_400_000;
 
 describe('guest to Pro (services)', () => {
+  it('plays a lesson without global crypto using the device random source', async () => {
+    const originalCrypto = Object.getOwnPropertyDescriptor(globalThis, 'crypto');
+    const { app } = createTestApp();
+    try {
+      Object.defineProperty(globalThis, 'crypto', { configurable: true, value: undefined });
+      await app.boot();
+      await app.chooseLocale('en');
+      await app.answerGoal(['jee-main-2027'], null);
+      const run = openLesson(app, { topicId: firstTopicId(app)!, mode: 'onboarding' })!;
+      expect(playToEnd(run).phase).toBe('complete');
+      await run.drain();
+    } finally {
+      app.stop();
+      if (originalCrypto) Object.defineProperty(globalThis, 'crypto', originalCrypto);
+      else Reflect.deleteProperty(globalThis, 'crypto');
+    }
+  });
+
   it('onboards a guest, completes lessons, links Google and buys Pro', async () => {
     const { app, fake, clock } = createTestApp({ variant: 'all' });
     await app.boot();

@@ -28,6 +28,7 @@ export default function SignIn() {
   const pet = useAppStore((s) => s.pet);
   const streak = useAppStore((s) => s.streak);
   const lessons = useUiState((s) => s.lessonsCompleted);
+  const lastAuth = useUiState((s) => s.lastAuth);
   const [busy, setBusy] = useState(false);
   const [outcome, setOutcome] = useState<LinkOutcome | null>(null);
   const [devOpen, setDevOpen] = useState(false);
@@ -40,6 +41,14 @@ export default function SignIn() {
   useEffect(() => {
     if (Platform.OS === 'ios') void app.deps.apple.isAvailable().then(setApple).catch(() => setApple(false));
   }, [app]);
+
+  useEffect(() => {
+    if (lastAuth?.kind === 'restored' && (outcome === null || outcome.status === 'merge_pending')) {
+      const recovered = app.merge.consumeRecoveredCompletion();
+      if (recovered || outcome?.status === 'merge_pending') setOutcome({ status: 'restored' });
+    }
+    if ((outcome === null || outcome.status === 'merge_pending') && lastAuth?.kind === 'guardian_merge') setOutcome({ status: 'guardian_merge' });
+  }, [app, lastAuth, outcome]);
 
   const close = () => (params.from !== 'lesson_end' && router.canGoBack() ? router.back() : router.replace('/learn' as Href));
   const done = () => {
@@ -91,14 +100,26 @@ export default function SignIn() {
     );
   }
 
-  if (outcome?.status === 'merge_needed') {
+  if (outcome?.status === 'merge_needed' || outcome?.status === 'merge_pending' || outcome?.status === 'guardian_merge') {
+    const pending = outcome.status === 'merge_pending';
+    const guardian = outcome.status === 'guardian_merge';
     return (
-      <Screen testID="AUTH-08" footer={<Button label={t('auth:AUTH-08.great')} onPress={done} fullWidth />}>
+      <Screen testID={guardian ? 'AUTH-09' : pending ? 'AUTH-08' : 'AUTH-07'} footer={
+        <View style={styles.form}>
+          {guardian ? <>
+            <Button label={t('auth:AUTH-09.parent_secondary')} loading={busy} disabled={busy} onPress={() => void run(() => app.resolveGuardianMerge(true))} fullWidth testID="auth-09-learn" />
+            <Button label={t('auth:AUTH-09.parent_primary')} variant="secondary" disabled={busy} onPress={() => void run(() => app.resolveGuardianMerge(false))} fullWidth testID="auth-09-different" />
+          </> : <>
+            {!pending ? <Button label={t('auth:AUTH-07.yes')} loading={busy} disabled={busy} onPress={() => void run(() => app.mergeGuestProgress())} fullWidth testID="auth-07-add" /> : null}
+            <Button label={t('ui:common.back')} variant="secondary" disabled={busy} onPress={pending ? close : () => setOutcome(null)} fullWidth />
+          </>}
+        </View>
+      }>
         <Text variant="display" heading>
-          {t('auth:AUTH-08.pending_title')}
+          {t(guardian ? 'auth:AUTH-09.parent_title' : pending ? 'auth:AUTH-08.pending_title' : 'auth:AUTH-07.title')}
         </Text>
         <Text variant="body" tone="muted">
-          {t('auth:AUTH-08.pending_line')}
+          {t(guardian ? 'auth:AUTH-09.parent_body_without_count' : pending ? 'auth:AUTH-08.pending_line' : 'auth:AUTH-07.confirm_without_counts')}
         </Text>
       </Screen>
     );

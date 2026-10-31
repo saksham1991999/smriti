@@ -20,6 +20,7 @@ export default function Practice() {
   const t = useT();
   const theme = useTheme();
   const locale = useUiState((s) => s.locale);
+  useUiState((s) => s.config.flags);
   const online = app.deps.network.isOnline();
   const scope = useQueryScope();
   const exam = app.examProfileId();
@@ -111,7 +112,7 @@ export default function Practice() {
         <Tile icon="TrendUp" title={t('practice:PRC-01.tile_analytics')} onPress={() => router.push('/progress' as Href)} testID="prc-tile-analytics" />
       </View>
 
-      {app.ageBand() !== '10_12' && app.ageBand() !== 'u10' ? (
+      {app.flags.get('feature.photo_doubt') === true && !little && app.ageBand() !== '10_12' && app.ageBand() !== 'u10' ? (
         <Card outlined onPress={() => router.push('/photo-doubt' as Href)} accessibilityLabel={t('practice:PRC-01.snap_a_doubt')} testID="prc-snap">
           <View style={styles.row}>
             <Icon name="Sparkle" color="primary" />

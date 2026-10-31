@@ -15,6 +15,7 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import httpx
 import structlog
+from arq import Retry
 from smriti_api.ai.factory import build_gateway
 from smriti_api.core.config import REPO_ROOT, AppEnv, Settings, get_settings
 from smriti_api.core.db import Database
@@ -49,7 +50,7 @@ from smriti_api.services import (
 )
 from smriti_api.services.analytics import LogAnalyticsSink
 from smriti_api.services.auth_admin import build_auth_admin
-from smriti_api.services.jobs import JobDeps
+from smriti_api.services.jobs import JobDeps, arq_queue_name
 from smriti_api.services.privacy import ConsentAwareAnalytics
 from smriti_api.services.state import rollup_user
 from sqlalchemy import text
@@ -112,7 +113,51 @@ def _deps(ctx: Ctx) -> JobDeps:
 
 
 async def merge_guest(ctx: Ctx, merge_id: str) -> dict[str, Any]:
-    return await accounts.merge_guest_job(_deps(ctx), merge_id)
+    try:
+        return await accounts.merge_guest_job(_deps(ctx), merge_id)
+    except Exception as exc:
+        attempt = int(ctx.get("job_try", 1))
+        if attempt < 3:
+            raise Retry(defer=2**attempt) from exc
+        raise
+
+
+async def recover_queued_merges(ctx: Ctx) -> int:
+    """Recover unqueued, interrupted and transiently failed merge jobs."""
+    pool = ctx.get("redis")
+    if pool is None:
+        return 0
+    async with _deps(ctx).db.system_tx() as session:
+        # The worker timeout is 10 minutes. Wait 15 minutes before reclaiming an
+        # interrupted job, so the queue's own three retries have time to finish.
+        await session.execute(
+            text(
+                "update app.account_merges set status = 'queued' "
+                "where id in (select id from app.account_merges "
+                "where (status = 'running' or (status = 'failed' and failure_code = 'merge_error')) "
+                "and attempts < 9 and coalesce(last_attempt_at, created_at) < now() - interval '15 minutes' "
+                "order by coalesce(last_attempt_at, created_at) limit 100 for update skip locked)"
+            )
+        )
+        rows = (
+            await session.execute(
+                text(
+                    "select id, attempts from app.account_merges where status = 'queued' and created_at < now() - interval '30 seconds' order by created_at limit 100"
+                )
+            )
+        ).all()
+    queued = 0
+    for merge_id, attempts in rows:
+        job_id = f"merge_guest:{merge_id}" + (f":retry:{attempts}" if attempts else "")
+        job = await pool.enqueue_job(
+            "merge_guest",
+            str(merge_id),
+            _job_id=job_id,
+            _queue_name=arq_queue_name("default"),
+        )
+        if job is not None:
+            queued += 1
+    return queued
 
 
 async def purge_deleted_accounts(ctx: Ctx) -> int:

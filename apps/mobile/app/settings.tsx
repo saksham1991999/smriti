@@ -1,4 +1,5 @@
 import { useAppStore } from '@smriti/app-core/react';
+import { AuthError } from '@smriti/app-core';
 import { Button, ChoiceChips, Dialog, IconButton, SettingsGroup, SettingsRow, Text } from '@smriti/ui-native';
 import Constants from 'expo-constants';
 import { router, type Href } from 'expo-router';
@@ -18,22 +19,32 @@ export default function Settings() {
   const signedIn = useAppStore((s) => s.session.status === 'signed_in');
   const pet = useAppStore((s) => s.pet);
   const [askOut, setAskOut] = useState(false);
+  const [signOutError, setSignOutError] = useState<'pending' | 'generic' | null>(null);
   const version = Constants.expoConfig?.version ?? '0.0.0';
 
   const signOut = async () => {
     setAskOut(false);
-    await app.signOut();
-    router.replace('/' as Href);
+    try {
+      await app.signOut();
+      router.replace('/' as Href);
+    } catch (error) {
+      setSignOutError(error instanceof AuthError && error.message === 'merge in progress' ? 'pending' : 'generic');
+    }
   };
 
   return (
     <Screen testID="SET-01">
+      {signOutError ? <Text tone="error">{t(signOutError === 'pending' ? 'auth:AUTH-08.pending_line' : 'learn:WEB-01.load_error')}</Text> : null}
       <View style={styles.top}>
         <IconButton icon="CaretLeft" label={t('ui:common.back')} onPress={() => (router.canGoBack() ? router.back() : router.replace('/me' as Href))} testID="settings-back" />
         <Text variant="title" heading>
           {t('me_money:SET-01.title')}
         </Text>
       </View>
+
+      <SettingsGroup>
+        <SettingsRow title={t('me_money:SET-01.notifications')} icon="Bell" onPress={() => router.push('/notification-settings' as Href)} testID="set-notifications" />
+      </SettingsGroup>
 
       <SettingsGroup title={t('me_money:SET-06.title')}>
         <View style={styles.pad}>

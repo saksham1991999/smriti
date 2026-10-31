@@ -53,6 +53,7 @@ interface DayStats {
 
 function text(v: unknown): string {
   if (typeof v === 'string') return v;
+  if (Array.isArray(v)) return v.map(text).filter(Boolean).join('\n');
   if (v && typeof v === 'object' && 'text' in v && typeof (v as { text: unknown }).text === 'string') return (v as { text: string }).text;
   return '';
 }
@@ -94,8 +95,14 @@ export async function cardFace(app: SmritiApp, row: SrsCardRow): Promise<CardFac
     const b = app.deps.content.load(locale, topicId, mode, exam);
     const card = b?.bundle.cards.find((c) => (c as { id?: string }).id === ref.id) as Record<string, unknown> | undefined;
     if (card) {
-      const front = text(card.title) || text(card.front) || text(card.prompt) || text(card.hook);
-      const back = text(card.body) || text(card.back) || text(card.summary) || text(card.text);
+      const question = typeof card.question === 'string' ? b?.bundle.questions[card.question] : undefined;
+      if (question && question.type !== 'paragraph') {
+        return { kind: 'question', front: question.stem, back: question.solution?.feynman || text(question.solution?.steps), topicId, question };
+      }
+      const mnemonic = typeof card.mnemonic === 'string' ? b?.bundle.mnemonics[card.mnemonic] : undefined;
+      const steps = Array.isArray(card.steps) ? card.steps.map((step) => typeof step === 'object' && step ? text((step as Record<string, unknown>).latex) || text((step as Record<string, unknown>).say) : text(step)).filter(Boolean).join('\n') : '';
+      const front = text(card.title) || text(card.front) || text(card.prompt) || text(card.hook) || text(card.problem) || b?.bundle.topic.name || '';
+      const back = text(card.body) || text(card.back) || text(card.summary) || text(card.text) || text(card.points) || text(card.latex) || text(card.answer) || steps || text(mnemonic?.text);
       if (front || back) return { kind: 'content', front: front || back, back: front ? back : '', topicId, question: null };
     }
   }

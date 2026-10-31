@@ -1,5 +1,5 @@
 import type { TypedBundle } from '@smriti/content-schema/runtime';
-import { LessonSession, lessonConfig, nextBite, planLesson, uuidv7, type EventEnvelope, type LessonConfig, type LessonPlan, type LessonSummary } from '@smriti/lesson-core';
+import { LessonSession, lessonConfig, nextBite, planLesson, type EventEnvelope, type LessonConfig, type LessonPlan, type LessonSummary } from '@smriti/lesson-core';
 
 import type { LessonEnd, SmritiApp } from './app';
 import { loadTopicStates, nextBiteFor, saveLessonResult } from './progress';
@@ -110,7 +110,7 @@ export function openLesson(
     config: prepared.config,
     clock: () => app.now(),
     tz: app.deps.timeZone(),
-    newId: (now) => uuidv7(now),
+    newId: app.newId,
     onEvent: sink.push,
   });
   return { session, plan: prepared.plan, bundle: prepared.bundle, config: prepared.config, drain: sink.drain };

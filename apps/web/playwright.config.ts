@@ -22,7 +22,7 @@ export default defineConfig({
   projects: [
     {
       name: "fake",
-      testIgnore: /(real-api|screens)\.spec\.ts/,
+      testIgnore: /(real-api|screens|google-identity)\.spec\.ts/,
       use: { ...devices["Desktop Chrome"], baseURL: "http://127.0.0.1:4317" },
     },
     {

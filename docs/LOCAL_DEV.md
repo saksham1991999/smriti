@@ -107,3 +107,11 @@ The journey writes no study content. Lessons and questions come from the publish
 | API tests | `cd apps/api && uv run pytest` (needs `pnpm db:up`; uses `smriti_test`) |
 | Fixture content for tests | `pnpm --filter @smriti/content-publish publish:fixtures` |
 | Two worktrees on one Postgres | `SMRITI_DB_NAME=smriti_a pnpm db:reset`, then point `DATABASE_URL` at it |
+
+## Mobile Google OAuth
+
+For a Supabase-backed mobile build, enable the Google provider and manual identity linking in the Supabase project. Add the following callback URLs to its redirect allowlist: `smriti-all://auth/callback`, `smriti-jee://auth/callback`, `smriti-neet://auth/callback`, `smriti-upsc://auth/callback`, and `smriti-ssc://auth/callback`. Configure the Google OAuth client in Supabase as described by the provider setup. Mobile opens the system browser and uses a PKCE authorization code; the local fake API continues to use the development provider.
+
+## Web Google sign-in
+
+Set the public `VITE_GOOGLE_WEB_CLIENT_ID` to the Google web client configured in Supabase. Add the web app origin to that client's authorized JavaScript origins. The app uses Google's button with a nonce; the development fake uses the test identity form. Production restore and guest merge are not yet available.

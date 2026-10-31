@@ -8,7 +8,7 @@ export type Locale = 'en' | 'hi';
 export type Confidence = 'sure' | 'fifty_fifty' | 'guess';
 export type LessonMode = 'deep_dive' | 'quick_revision' | 'onboarding' | 'quick_check';
 /** `mock`: an answer in a submitted mock attempt (contract v1.3); it carries `attempt_id`. */
-export type AnswerContext = 'lesson' | 'practice' | 'review' | 'challenge' | 'chapter_test' | 'mock';
+export type AnswerContext = 'lesson' | 'check' | 'fix' | 'practice' | 'review' | 'challenge' | 'chapter_test' | 'mock';
 export type ReviewRating = 1 | 2 | 3 | 4;
 export type AgeBand = 'u10' | '10_12' | '13_17' | '18p';
 
@@ -33,7 +33,7 @@ export interface SyncEventPayloads {
     question_id?: string;
     context: AnswerContext;
     /** Option ids, a number or a text key: never free text typed by the student. */
-    response: string[] | number | string;
+    response: string[] | number | string | null;
     correct: boolean;
     attempt: 1 | 2;
     confidence: Confidence | null;
@@ -262,6 +262,9 @@ export interface WalletSection {
 
 export interface SrsCardState {
   card_ref: string;
+  topic_id?: string | null;
+  concept_ids?: string[] | null;
+  sibling_key?: string | null;
   due: string;
   stability: number;
   difficulty: number;

@@ -147,7 +147,14 @@ function Gate() {
           disabled={!online}
           onIdentity={async (identity) => {
             const session = newParentSession(s, stay);
-            await session.signIn(identity);
+            const { userId } = await session.signIn(identity);
+            let learner;
+            try { learner = await s.auth.getSession(); }
+            catch (err) { await session.signOut(); throw err; }
+            if (userId === learner?.user.id) {
+              await session.signOut();
+              return t("auth:WEB-07.is_learner_no_name");
+            }
             useParentSession.getState().set(session, stay);
             s.analytics.track("parent_signed_in", { entry: "set_gate", stay_signed_in: stay });
             return null;

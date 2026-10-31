@@ -40,7 +40,7 @@ import {
 } from "@smriti/ui-web";
 import type { Rating } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
-import { useBundle } from "../../lib/content";
+import { bundleEntry, useBundle, useCatalog } from "../../lib/content";
 import { useReviewQueue } from "../../lib/home";
 import { formatDate, useI18n } from "../../lib/i18n";
 import { rateCard } from "../../lib/learner";
@@ -565,7 +565,13 @@ function ReviewCard({ row, onRated }: { row: SrsCardRow; onRated: (r: ReviewRati
   const s = useServices();
   const { t } = useI18n();
   const online = useOnline();
-  const bundle = useBundle(row.topic_id ?? null, "deep_dive");
+  const catalog = useCatalog();
+  const [kind, id] = [row.card_ref.slice(0, 1), row.card_ref.slice(2)];
+  const candidates = catalog.subjects.flatMap((subject) => subject.chapters.flatMap((chapter) => chapter.topics));
+  const matching = candidates.filter((topic) => kind === "c" ? id.startsWith(`${topic.id}:`) : kind === "q" && id.startsWith(`q.${topic.id}.`));
+  const topicId = row.topic_id ?? (matching.length === 1 ? matching[0]!.id : null);
+  const bundle = useBundle(topicId, "deep_dive");
+  const practice = useBundle(kind === "q" ? topicId : null, "practice");
   const [shown, setShown] = useState(false);
   const [busy, setBusy] = useState(false);
   const opened = useRef(Date.now());
@@ -574,9 +580,10 @@ function ReviewCard({ row, onRated }: { row: SrsCardRow; onRated: (r: ReviewRati
     [row, s.srs, t],
   );
 
-  if (bundle.isPending) return <Spinner label={t("learn:WEB-01.loading")} />;
-  const b = bundle.data?.bundle;
-  const [kind, id] = [row.card_ref.slice(0, 1), row.card_ref.slice(2)];
+  if (catalog.isPending || (topicId && ((bundleEntry(catalog.manifest, topicId, "deep_dive") && bundle.isPending) || (kind === "q" && bundleEntry(catalog.manifest, topicId, "practice") && practice.isPending)))) return <Spinner label={t("learn:WEB-01.loading")} />;
+  const practiceBundle = practice.data?.bundle;
+  const questionInPractice = practiceBundle && (practiceBundle.questions[id] || Object.values(practiceBundle.questions).some((q) => q.type === "paragraph" && q.children.some((child) => child.id === id)));
+  const b = kind === "q" && questionInPractice ? practiceBundle : bundle.data?.bundle;
   const card = b && kind === "c" ? b.cards.find((c) => c.id === id) : undefined;
   const qid = card?.type === "question" ? card.question : kind === "q" ? id : null;
   const question =
@@ -604,7 +611,7 @@ function ReviewCard({ row, onRated }: { row: SrsCardRow; onRated: (r: ReviewRati
   }
   return (
     <PlayerProvider
-      value={{ t, bundle: b, contentBaseUrl: contentUrl(bundle.data?.baseUrl ?? "", ""), online }}
+      value={{ t, bundle: b, contentBaseUrl: contentUrl((b === practice.data?.bundle ? practice.data?.baseUrl : bundle.data?.baseUrl) ?? "", ""), online }}
     >
       <div
         className="flex flex-col gap-4 rounded-card bg-surface p-4 shadow-card"

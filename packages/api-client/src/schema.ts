@@ -9600,6 +9600,8 @@ export interface components {
     SrsCardState: {
       /** Card Ref */
       card_ref: string;
+      /** Concept Ids */
+      concept_ids?: string[] | null;
       /** Difficulty */
       difficulty: number;
       /**
@@ -9613,10 +9615,14 @@ export interface components {
       last_review: string | null;
       /** Reps */
       reps: number;
+      /** Sibling Key */
+      sibling_key?: string | null;
       /** Stability */
       stability: number;
       /** State */
       state: number;
+      /** Topic Id */
+      topic_id?: string | null;
     };
     /** SrsState */
     SrsState: {
@@ -10636,6 +10642,10 @@ export interface operations {
       query?: never;
       header?: {
         "Idempotency-Key"?: string | null;
+        "x-app-variant"?: string | null;
+        "x-app-version"?: string | null;
+        "x-device-id"?: string | null;
+        "x-platform"?: string | null;
       };
       path?: never;
       cookie?: never;

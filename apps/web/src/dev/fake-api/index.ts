@@ -9,6 +9,8 @@
  */
 import { getResponse, http, HttpResponse, type RequestHandler } from "msw";
 import type { SyncEventsRequest, WireEvent } from "@smriti/app-core";
+import type { components } from "@smriti/api-client";
+import type { Manifest } from "@smriti/content-schema";
 import { FIXTURE_EXAMS, fixtureConfig } from "./fixtures";
 import { computeState, emptyDb, validateEvent, type FakeDbData, type FakeUser } from "./state";
 import { createPhase2Handlers } from "./phase2";
@@ -119,8 +121,39 @@ export function createFakeApi(opts: FakeApiOptions): FakeApi {
   const unauthorized = () => HttpResponse.json({ code: "unauthorized" }, { status: 401 });
   const byEmail = (email: string) => Object.values(data.users).find((x) => x.email === email && !x.deletedAt);
 
+  const notificationPrefs = (u: FakeUser) => {
+    const band = computeState(u, now()).profile?.age_band;
+    const minor = band !== "18p";
+    const child = band === "u10" || band === "10_12";
+    const prefs: components["schemas"]["NotificationPrefs"] = u.notificationPrefs ?? {
+      reminder_enabled: true, daily_reminder_at: null, smart_timing: false, streak_saver: false,
+      pet_plant_nudges: false, review_due: true, weak_area_alerts: true, daily_challenge: true,
+      sleep_review: false, bedtime_review_time: null, focus_timer: true, friends: true,
+      exam_alerts: true, news: false, email_reminders: false, quiet_start: child ? "20:00" : minor ? "21:00" : "22:00",
+      quiet_end: child ? "08:00" : "07:00", school_hours: minor, focus_until: null, paused: false,
+      adult_only: ["smart_timing", "streak_saver", "pet_plant_nudges", "sleep_review", "news"],
+    };
+    if (minor) return { ...prefs, smart_timing: false, streak_saver: false, pet_plant_nudges: false, sleep_review: false, news: false, school_hours: true };
+    return prefs;
+  };
+
   const handlers: RequestHandler[] = [
     ...createPhase2Handlers({ url, authed, unauthorized, now, loadContent: opts.loadContent, users: () => data.users }),
+    http.get(url("/v1/notification-prefs"), ({ request }) => {
+      const user = authed(request);
+      return user ? HttpResponse.json(notificationPrefs(user)) : unauthorized();
+    }),
+    http.patch(url("/v1/notification-prefs"), async ({ request }) => {
+      const user = authed(request);
+      if (!user) return unauthorized();
+      const patch = await request.json() as components["schemas"]["NotificationPrefsPatch"];
+      const current = notificationPrefs(user);
+      const minor = computeState(user, now()).profile?.age_band !== "18p";
+      if (minor && (current.adult_only.some((key) => patch[key as keyof typeof patch] === true) || patch.school_hours === false)) return problem(403, "not_allowed_for_minors");
+      user.notificationPrefs = { ...current, ...patch } as components["schemas"]["NotificationPrefs"];
+      save();
+      return HttpResponse.json(notificationPrefs(user));
+    }),
     // ── Dev auth (sync contract "Dev auth") ──────────────────────────────────
     http.post(url("/v1/dev/auth/anonymous"), () => session(newUser(true, null, null), "anonymous")),
     http.post(url("/v1/dev/auth/google"), async ({ request }) => {
@@ -172,10 +205,13 @@ export function createFakeApi(opts: FakeApiOptions): FakeApi {
       save();
       return HttpResponse.json({ accepted, rejected, state_version: u.version });
     }),
-    http.get(url("/v1/sync/state"), ({ request }) => {
+    http.get(url("/v1/sync/state"), async ({ request }) => {
       const u = authed(request);
       if (!u) return unauthorized();
-      return HttpResponse.json(computeState(u, now()));
+      const profile = computeState(u, now()).profile?.exam_profile_ids[0] ?? "fx-exam-2027";
+      let manifest;
+      try { manifest = await opts.loadContent(`manifests/${profile}.${u.locale}.json`); } catch { manifest = undefined; }
+      return HttpResponse.json(computeState(u, now(), manifest as Manifest | undefined));
     }),
 
     // ── Config and content (published fixture manifests) ──────────────────────
@@ -255,12 +291,13 @@ export function createFakeApi(opts: FakeApiOptions): FakeApi {
       const st = computeState(u, now());
       return HttpResponse.json({ profile: st.profile, consent_needed: false, show_shared_phone_check: false });
     }),
-    http.post(url("/v1/account/merge-intents"), ({ request }) => {
+    http.post(url("/v1/account/merge-intents"), async ({ request }) => {
       const u = authed(request);
       if (!u) return unauthorized();
       if (!u.isAnonymous) return problem(409, "not_a_guest");
       const token = `${rid()}${rid()}`.replace(/-/g, "");
-      data.mergeIntents[token] = { guestId: u.id, email: "" };
+      const body = (await request.json()) as { has_unsent_events?: boolean };
+      data.mergeIntents[token] = { guestId: u.id, email: "", deviceId: request.headers.get("X-Device-Id") ?? "", unsent: body.has_unsent_events === true };
       save();
       return HttpResponse.json({ merge_intent: token, expires_at: new Date(now() + 600_000).toISOString() });
     }),
@@ -269,9 +306,18 @@ export function createFakeApi(opts: FakeApiOptions): FakeApi {
       if (!u || u.isAnonymous) return problem(403, "sign_in_required");
       const body = (await request.json()) as { merge_intent?: string; include_progress?: boolean };
       const intent = body.merge_intent ? data.mergeIntents[body.merge_intent] : undefined;
+      const key = request.headers.get("Idempotency-Key") ?? "";
+      const device = request.headers.get("X-Device-Id") ?? "";
+      if (intent?.deviceId && intent.deviceId !== device) return problem(403, "merge_device_mismatch");
+      if (intent?.mergeId) {
+        if (!key || intent.key !== key || intent.targetId !== u.id) return problem(410, "merge_intent_invalid");
+        if (intent.include !== (body.include_progress !== false)) return problem(422, "idempotency_key_reused");
+        return HttpResponse.json({ merge_id: intent.mergeId, status: "queued" }, { status: 202 });
+      }
       const guest = intent ? data.users[intent.guestId] : undefined;
       if (!intent || !guest) return problem(409, "merge_intent_invalid");
       if (guest.id === u.id) return problem(409, "same_account");
+      if (intent.unsent && body.include_progress !== false) return problem(409, "merge_unsent_events");
       // Union of events (event ids keep it idempotent). The account keeps its own pet and profile.
       if (body.include_progress !== false) {
         const have = new Set(u.events.map((e) => e.event_id));
@@ -286,8 +332,8 @@ export function createFakeApi(opts: FakeApiOptions): FakeApi {
       }
       u.version += 1;
       guest.deletedAt = now();
-      delete data.mergeIntents[body.merge_intent ?? ""];
       const mergeId = rid();
+      Object.assign(intent, { mergeId, key, targetId: u.id, include: body.include_progress !== false });
       data.merges = { ...(data.merges ?? {}), [mergeId]: { userId: u.id, at: now(), include: body.include_progress !== false } };
       save();
       return HttpResponse.json({ merge_id: mergeId, status: "queued" }, { status: 202 });

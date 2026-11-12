@@ -89,7 +89,10 @@ export function eventSink(app: SmritiApp): { push: (env: EventEnvelope) => void;
     push: (env) => {
       if (seen.has(env.event_id)) return;
       seen.add(env.event_id);
-      chain = chain.then(() => app.recordEnvelope(env)).catch(() => undefined);
+      // One retry for a busy database; a second failure is logged (type only, never the payload).
+      chain = chain
+        .then(() => app.recordEnvelope(env).catch(() => app.recordEnvelope(env)))
+        .catch(() => app.deps.logger?.warn('lesson.event_lost', { type: env.type }));
     },
     drain: () => chain,
   };

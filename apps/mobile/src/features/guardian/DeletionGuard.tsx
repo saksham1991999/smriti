@@ -25,7 +25,10 @@ export function DeletionGuard() {
       .then((s) => {
         if (s.scheduledFor) router.push('/keep-account' as Href);
       })
-      .catch(() => undefined);
+      // Offline or a server error: check again on the next screen change instead of never.
+      .catch(() => {
+        checked.current = null;
+      });
   }, [app, userId, lastAuth, pathname]);
   return null;
 }

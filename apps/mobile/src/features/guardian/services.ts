@@ -1,4 +1,5 @@
 import { ApiError, type ApiClient, type components } from '@smriti/api-client';
+import { guardianProblemFor, type GuardianProblem } from '@smriti/app-core';
 import type { MessageKey, MessageValues } from '@smriti/i18n';
 
 import { unwrap } from '../../services/api';
@@ -49,61 +50,10 @@ export function scopeAllowed(c: MyConsent | undefined, scope: Scope): boolean {
 
 // ── Errors: every server code a consent or link call can return, as one problem ────────────────
 
-export type Problem =
-  | 'is_learner'
-  | 'is_minor'
-  | 'identity_required'
-  | 'expired'
-  | 'answered'
-  | 'not_found'
-  | 'rate_limited'
-  | 'retry_later'
-  | 'notice_outdated'
-  | 'not_needed'
-  | 'teen_only'
-  | 'managed'
-  | 'age_unknown'
-  | 'sign_in'
-  | 'offline'
-  | 'server';
+export type Problem = GuardianProblem;
 
 export function problemOf(err: unknown): Problem {
-  if (!(err instanceof ApiError)) return 'offline';
-  switch (err.code) {
-    case 'guardian_is_learner':
-      return 'is_learner';
-    case 'guardian_is_minor':
-      return 'is_minor';
-    case 'guardian_identity_required':
-      return 'identity_required';
-    case 'consent_notice_outdated':
-      return 'notice_outdated';
-    case 'consent_request_expired':
-    case 'link_request_expired':
-      return 'expired';
-    case 'consent_request_answered':
-    case 'link_request_answered':
-      return 'answered';
-    case 'consent_retry_later':
-      return 'retry_later';
-    case 'consent_not_needed':
-      return 'not_needed';
-    case 'teen_only':
-      return 'teen_only';
-    case 'managed_account_required':
-      return 'managed';
-    case 'age_unknown':
-      return 'age_unknown';
-    case 'login_required':
-    case 'session_ended':
-      return 'sign_in';
-    case 'network_error':
-      return 'offline';
-  }
-  if (err.status === 410) return 'expired';
-  if (err.status === 404) return 'not_found';
-  if (err.status === 429) return 'rate_limited';
-  return 'server';
+  return err instanceof ApiError ? guardianProblemFor(err.code, err.status) : 'offline';
 }
 
 /** `retry_at` from a 429 `consent_retry_later` (the server puts it on the problem). */

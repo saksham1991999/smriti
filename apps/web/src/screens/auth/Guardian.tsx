@@ -155,6 +155,7 @@ function problemLine(t: T, p: GuardianProblem, learner: string): string {
     case "answered":
       return t("auth:WEB-07.review_answered");
     case "rate_limited":
+    case "retry_later":
       return t("auth:AUTH-30.too_many_line");
     case "notice_outdated":
       return t("auth:AUTH-20.notice_changed");

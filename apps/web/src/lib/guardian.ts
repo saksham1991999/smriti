@@ -12,6 +12,8 @@ import {
   type AuthClient,
   type KeyValueStore,
   supabaseConfig,
+  guardianProblemFor,
+  type GuardianProblem,
 } from "@smriti/app-core";
 import { useAppStore } from "@smriti/app-core/react";
 import {
@@ -284,17 +286,7 @@ export async function withdrawScope(
 }
 
 /** The guardian-facing error for a failed step (AUTH-19/20/22 states, AUTH-30 otherwise). */
-export type GuardianProblem =
-  | "is_learner"
-  | "is_minor"
-  | "identity_required"
-  | "expired"
-  | "answered"
-  | "not_found"
-  | "rate_limited"
-  | "notice_outdated"
-  | "offline"
-  | "server";
+export type { GuardianProblem };
 
 /** AUTH-26: a managed child's age group from the class picked (auth.md: class 1 to 5 is under 10). */
 export const bandForClass = (classNo: number): "u10" | "10_12" => (classNo <= 5 ? "u10" : "10_12");
@@ -315,16 +307,6 @@ export async function createManagedChild(
 }
 
 export function guardianProblem(err: unknown): GuardianProblem {
-  if (err instanceof ApiError) {
-    if (err.code === "guardian_is_learner") return "is_learner";
-    if (err.code === "guardian_is_minor") return "is_minor";
-    if (err.code === "guardian_identity_required") return "identity_required";
-    if (err.code === "consent_notice_outdated") return "notice_outdated";
-    if (err.code === "consent_request_expired" || err.status === 410) return "expired";
-    if (err.code === "consent_request_answered") return "answered";
-    if (err.status === 404) return "not_found";
-    if (err.status === 429) return "rate_limited";
-    return "server";
-  }
+  if (err instanceof ApiError) return guardianProblemFor(err.code, err.status);
   return typeof navigator !== "undefined" && !navigator.onLine ? "offline" : "server";
 }

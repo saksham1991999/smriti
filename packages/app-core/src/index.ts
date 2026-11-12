@@ -25,6 +25,7 @@ export * from './auth/supabase';
 export * from './auth/dev';
 export * from './auth/merge';
 export * from './auth/softPrompt';
+export * from './auth/guardianProblem';
 
 export * from './rules/config';
 export * from './rules/day';

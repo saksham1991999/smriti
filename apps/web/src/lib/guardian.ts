@@ -11,6 +11,7 @@ import {
   MemoryKeyValueStore,
   type AuthClient,
   type KeyValueStore,
+  supabaseConfig,
 } from "@smriti/app-core";
 import { useAppStore } from "@smriti/app-core/react";
 import {
@@ -182,11 +183,11 @@ export function createGuardianSession(
     ? new LocalStorageKeyValueStore("smriti.parent.")
     : new MemoryKeyValueStore();
   const env = s.env;
+  const sb = supabaseConfig(env);
   const auth: AuthClient =
-    env.AUTH_MODE === "supabase" && env.SUPABASE_URL && env.SUPABASE_ANON_KEY
+    sb
       ? new LazySupabaseAuthClient({
-          url: env.SUPABASE_URL,
-          anonKey: env.SUPABASE_ANON_KEY,
+          ...sb,
           storage: store,
           storageKey: "smriti-guardian-auth",
           detectSessionInUrl: false,

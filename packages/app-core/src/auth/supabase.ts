@@ -269,6 +269,11 @@ export function supabaseStorageAdapter(store: KeyValueStore) {
 type SupabaseFetch = NonNullable<NonNullable<NonNullable<Parameters<typeof createClient>[2]>['global']>['fetch']>;
 
 /** Creates the Supabase client the app uses for one profile (its own storage key). */
+/** The Supabase project to sign in with, or null when the app runs on dev auth. */
+export function supabaseConfig(env: { AUTH_MODE?: string; SUPABASE_URL?: string | undefined; SUPABASE_ANON_KEY?: string | undefined }): { url: string; anonKey: string } | null {
+  return env.AUTH_MODE === 'supabase' && env.SUPABASE_URL && env.SUPABASE_ANON_KEY ? { url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY } : null;
+}
+
 export function createSupabaseClientForProfile(opts: {
   url: string;
   anonKey: string;

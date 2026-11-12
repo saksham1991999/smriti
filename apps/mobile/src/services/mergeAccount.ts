@@ -1,10 +1,10 @@
 import {
-  AuthError, DevAuthClient, MergeCoordinator, SupabaseAuthClient, createSupabaseClientForProfile,
+  AuthError, DevAuthClient, MergeCoordinator, SupabaseAuthClient,
   type IdTokenCredential, type KeyValueStore, type MergeOutcome,
 } from '@smriti/app-core';
 import { ApiError } from '@smriti/api-client';
 
-import { withDevLinkFlag } from '../auth/devLinkFetch';
+import { createAuthClient } from '../auth/client';
 import { createMobileApiClient, unwrap } from './api';
 import type { SmritiApp } from './app';
 
@@ -31,12 +31,7 @@ export class MobileMergeAccount {
   constructor(private readonly app: SmritiApp, private readonly onDone: () => Promise<void>) {
     const { env, variant, fetch, clock, platform, deviceId, appVersion } = app.deps;
     this.store = mergeStore(app);
-    this.target = env.AUTH_MODE === 'supabase' && env.SUPABASE_URL && env.SUPABASE_ANON_KEY
-      ? new SupabaseAuthClient(createSupabaseClientForProfile({
-          url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY, storage: this.store,
-          storageKey: 'target-auth', autoRefreshToken: false, fetch: fetch as never,
-        }))
-      : new DevAuthClient({ baseUrl: env.API_BASE_URL, fetch: withDevLinkFlag(fetch), store: this.store, clock });
+    this.target = createAuthClient(app.deps, { storage: this.store, storageKey: 'target-auth', autoRefreshToken: false });
     const client = (token: string) => createMobileApiClient({
       baseUrl: env.API_BASE_URL, fetch, getAccessToken: async () => token, variant: variant.id,
       platform, deviceId, ...(appVersion ? { appVersion } : {}),

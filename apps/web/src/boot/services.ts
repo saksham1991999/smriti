@@ -29,6 +29,7 @@ import {
   type StorageTables,
   type SyncEventPayloads,
   type SyncEventType,
+  supabaseConfig,
 } from "@smriti/app-core";
 import {
   AnalyticsClient,
@@ -237,10 +238,10 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
   const outbox = new Outbox({ crypto: globalThis.crypto, clock, timeZone });
 
   let auth: AuthClient;
-  if (env.AUTH_MODE === "supabase" && env.SUPABASE_URL && env.SUPABASE_ANON_KEY) {
+  const sb = supabaseConfig(env);
+  if (sb) {
     auth = new LazySupabaseAuthClient({
-      url: env.SUPABASE_URL,
-      anonKey: env.SUPABASE_ANON_KEY,
+      ...sb,
       storage: kv,
       storageKey: "smriti-web-auth",
       detectSessionInUrl: true,

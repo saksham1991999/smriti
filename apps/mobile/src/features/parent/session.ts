@@ -1,9 +1,7 @@
 import {
   AuthError,
-  DevAuthClient,
   SupabaseAuthClient,
   createNonce,
-  createSupabaseClientForProfile,
   hashParentPin,
   parentGateSteps,
   verifyParentPin,
@@ -16,7 +14,7 @@ import {
 } from '@smriti/app-core';
 import { createStore, type StoreApi } from 'zustand/vanilla';
 
-import { withDevLinkFlag } from '../../auth/devLinkFetch';
+import { createAuthClient } from '../../auth/client';
 import { createMobileApiClient, type ApiClient } from '../../services/api';
 import type { SmritiApp } from '../../services/app';
 import { experienceFor } from '../little/experience';
@@ -76,13 +74,7 @@ export class ParentSession {
     const { env, variant, stores } = app.deps;
     this.secure = stores.secure;
     const scoped = new PrefixedStore(stores.secure, 'parent.');
-    if (env.AUTH_MODE === 'supabase' && env.SUPABASE_URL && env.SUPABASE_ANON_KEY) {
-      this.separateAuth = new SupabaseAuthClient(
-        createSupabaseClientForProfile({ url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY, storage: stores.secure, storageKey: `smriti-${variant.id}-parent-auth`, fetch: app.deps.fetch as never }),
-      );
-    } else {
-      this.separateAuth = new DevAuthClient({ baseUrl: env.API_BASE_URL, fetch: withDevLinkFlag(app.deps.fetch), store: scoped, clock: app.deps.clock });
-    }
+    this.separateAuth = createAuthClient(app.deps, { storage: stores.secure, storageKey: `smriti-${variant.id}-parent-auth`, devStore: scoped });
     this.separateApi = createMobileApiClient({
       baseUrl: env.API_BASE_URL,
       fetch: app.deps.fetch,

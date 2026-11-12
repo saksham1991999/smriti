@@ -1,5 +1,5 @@
 import { ApiError } from '@smriti/api-client';
-import { AuthError, DevAuthClient, MemoryKeyValueStore, SupabaseAuthClient, createNonce, createSupabaseClientForProfile, type AuthClient, type AuthSession, type DevIdentity } from '@smriti/app-core';
+import { AuthError, DevAuthClient, MemoryKeyValueStore, SupabaseAuthClient, createNonce, createSupabaseClientForProfile, supabaseConfig, type AuthClient, type AuthSession, type DevIdentity } from '@smriti/app-core';
 
 import { withDevLinkFlag } from '../../auth/devLinkFetch';
 import { createMobileApiClient, unwrap } from '../../services/api';
@@ -40,14 +40,9 @@ export async function rememberClass(app: SmritiApp, childId: string, schoolClass
   await app.deps.stores.kv.set(CLASSES_KEY, JSON.stringify({ ...(await classes(app)), [childId]: schoolClass }));
 }
 
-function supabaseConfig(app: SmritiApp) {
-  const { env } = app.deps;
-  return env.AUTH_MODE === 'supabase' && env.SUPABASE_URL && env.SUPABASE_ANON_KEY ? { url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY } : null;
-}
-
 /** A client whose session lives only in memory and never refreshes by itself (no shared refresh token). */
 function memoryClient(app: SmritiApp) {
-  const sb = supabaseConfig(app);
+  const sb = supabaseConfig(app.deps.env);
   const store = new MemoryKeyValueStore();
   if (sb) {
     const client = createSupabaseClientForProfile({

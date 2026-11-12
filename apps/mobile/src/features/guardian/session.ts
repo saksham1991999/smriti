@@ -1,6 +1,6 @@
-import { AuthError, DevAuthClient, MemoryKeyValueStore, SupabaseAuthClient, createNonce, createSupabaseClientForProfile, type AuthClient, type DevIdentity } from '@smriti/app-core';
+import { AuthError, MemoryKeyValueStore, SupabaseAuthClient, createNonce, type AuthClient, type DevIdentity } from '@smriti/app-core';
 
-import { withDevLinkFlag } from '../../auth/devLinkFetch';
+import { createAuthClient } from '../../auth/client';
 import { createMobileApiClient, type ApiClient } from '../../services/api';
 import type { SmritiApp } from '../../services/app';
 
@@ -24,10 +24,7 @@ export function createEphemeralSession(app: SmritiApp): EphemeralSession {
   const deps = app.deps;
   const { env, variant } = deps;
   const store = new MemoryKeyValueStore();
-  const auth: AuthClient =
-    env.AUTH_MODE === 'supabase' && env.SUPABASE_URL && env.SUPABASE_ANON_KEY
-      ? new SupabaseAuthClient(createSupabaseClientForProfile({ url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY, storage: store, storageKey: `smriti-${variant.id}-ephemeral-auth`, fetch: deps.fetch as never }))
-      : new DevAuthClient({ baseUrl: env.API_BASE_URL, fetch: withDevLinkFlag(deps.fetch), store, clock: deps.clock });
+  const auth: AuthClient = createAuthClient(deps, { storage: store, storageKey: `smriti-${variant.id}-ephemeral-auth` });
   const api = createMobileApiClient({
     baseUrl: env.API_BASE_URL,
     fetch: deps.fetch,

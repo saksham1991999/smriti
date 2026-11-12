@@ -1,7 +1,6 @@
 import { AnalyticsClient, audienceFromAgeBand, type EventName, type EventProps, type Transport } from '@smriti/analytics';
 import {
   AuthError,
-  DevAuthClient,
   Outbox,
   SoftPromptBudget,
   SyncClient,
@@ -11,7 +10,6 @@ import {
   createNonce,
   decideSoftPrompt,
   decodeJwtClaims,
-  createSupabaseClientForProfile,
   defaultQuietHours,
   hydrateAppStore,
   isPro,
@@ -53,7 +51,7 @@ import { createI18n, type MessageKey, type MessageValues, type Translator } from
 import type { EventEnvelope, LessonSummary } from '@smriti/lesson-core';
 import { createStore, type StoreApi } from 'zustand/vanilla';
 
-import { withDevLinkFlag } from '../auth/devLinkFetch';
+import { createAuthClient } from '../auth/client';
 import type { AppleSignInProvider, GoogleSignInProvider } from '../auth/providers';
 import { FakeBilling, RevenueCatBilling, type IntroEligibility } from '../billing/fake';
 import type { BillingProvider, PurchaseResult } from '../billing/types';
@@ -268,18 +266,7 @@ export class SmritiApp {
     this.i18n = createI18n({ locale: 'en', brand: variant.appName.en });
     addPendingStrings(this.i18n);
 
-    if (env.AUTH_MODE === 'supabase' && env.SUPABASE_URL && env.SUPABASE_ANON_KEY) {
-      const client = createSupabaseClientForProfile({
-        url: env.SUPABASE_URL,
-        anonKey: env.SUPABASE_ANON_KEY,
-        storage: stores.secure,
-        storageKey: `smriti-${variant.id}-auth`,
-        fetch: deps.fetch as never,
-      });
-      this.auth = new SupabaseAuthClient(client);
-    } else {
-      this.auth = new DevAuthClient({ baseUrl: env.API_BASE_URL, fetch: withDevLinkFlag(deps.fetch), store: stores.secure, clock: deps.clock });
-    }
+    this.auth = createAuthClient(deps, { storage: stores.secure, storageKey: `smriti-${variant.id}-auth` });
 
     this.api = createMobileApiClient({
       baseUrl: env.API_BASE_URL,

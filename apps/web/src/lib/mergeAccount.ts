@@ -1,4 +1,4 @@
-import { AuthError, DevAuthClient, MergeCoordinator, type KeyValueStore, type MergeOutcome } from "@smriti/app-core";
+import { AuthError, DevAuthClient, MergeCoordinator, supabaseConfig, type KeyValueStore, type MergeOutcome } from "@smriti/app-core";
 import { ApiError, createApiClient, unwrap } from "@smriti/api-client";
 
 import type { Services } from "../boot/services";
@@ -45,9 +45,10 @@ export async function withWebMergeLock<T>(operation: () => Promise<T>, required 
 export function createWebMergeAccount(s: Services): WebMergeAccount {
   const store = mergeStore(s, "merge.");
   const env = s.env;
-  const target = env.AUTH_MODE === "supabase" && env.SUPABASE_URL && env.SUPABASE_ANON_KEY
+  const sb = supabaseConfig(env);
+  const target = sb
     ? new LazySupabaseAuthClient({
-        url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY, storage: store,
+        ...sb, storage: store,
         storageKey: "target-auth", detectSessionInUrl: false, autoRefreshToken: false,
       })
     : new DevAuthClient({ baseUrl: env.API_BASE_URL, fetch: withDevLinkFlag(createFetch(s.interceptor)), store, clock: () => Date.now() });

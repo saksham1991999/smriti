@@ -266,7 +266,7 @@ describe('SyncClient', () => {
     client.stop();
   });
 
-  it('drops one event the server keeps failing on, once a state pull shows the server is up', async () => {
+  it('drops one event the server keeps failing on, once the next event alone is accepted', async () => {
     let first: string | null = null;
     const { client, add, storage, warnings } = setup({
       handler: (url, _init, body) => {
@@ -283,6 +283,16 @@ describe('SyncClient', () => {
     expect(await client.flush()).toMatchObject({ status: 'idle', accepted: 2, rejected: 1 });
     expect(await storage.outbox.count()).toBe(0);
     expect(warnings.some((w) => w.message === 'sync.event_dropped')).toBe(true);
+    client.stop();
+  });
+
+  it('keeps every event when the events route fails for all of them but state answers', async () => {
+    const { client, add, storage } = setup({
+      handler: (url) => (url.endsWith('/v1/sync/events') ? jsonResponse(500, {}) : jsonResponse(200, { state_version: 0 })),
+    });
+    await add(3);
+    for (let i = 0; i < 8; i++) await client.flush();
+    expect(await storage.outbox.count()).toBe(3);
     client.stop();
   });
 

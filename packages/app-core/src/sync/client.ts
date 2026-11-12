@@ -277,13 +277,20 @@ export class SyncClient {
             this.batchLimit = Math.ceil(rows.length / 2);
             continue;
           }
-          // One event alone still fails while the server answers a state pull: drop it so later
-          // progress syncs. During an outage the pull fails too and nothing is dropped.
-          if (await this.pullState().then(() => true, () => false)) {
-            await this.o.storage.outbox.remove(rows.map((r) => r.event_id));
+          // One event alone still fails. Send the next one alone: only if the server takes it is the
+          // first one at fault, and it is dropped so later progress syncs. With no next event nothing
+          // is blocked, and in an outage the next one fails too: then nothing is dropped.
+          const next = (await this.o.storage.outbox.peek(2))[1];
+          const probe = next ? await this.postEvents({ device_id: this.o.deviceId, events: [toWireEvent(next)] }, token).catch(() => null) : null;
+          const accepted = probe?.accepted.includes(next!.event_id) ?? false;
+          const rejected = probe?.rejected.some((x) => x.event_id === next!.event_id) ?? false;
+          if (probe && next && (accepted || rejected)) {
+            await this.o.storage.outbox.remove([...rows.map((r) => r.event_id), next.event_id]);
             this.o.logger.warn('sync.event_dropped', { code, attempts: rows[0]!.attempts + 1 });
-            result.sent += 1;
-            result.rejected += 1;
+            this.serverStateVersion = Math.max(this.serverStateVersion, probe.state_version);
+            result.sent += 2;
+            result.accepted += accepted ? 1 : 0;
+            result.rejected += rejected ? 2 : 1;
             continue;
           }
         }

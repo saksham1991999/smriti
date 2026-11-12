@@ -240,8 +240,11 @@ export class SyncClient {
       try {
         res = await this.postEvents(body, token).catch(async (err: unknown) => {
           if (err instanceof HttpError && err.status === 401 && this.o.tokens.refresh) {
+            const stale = token;
             token = await this.o.tokens.refresh();
             if (!token) throw new HttpError(401, 'session_ended');
+            // The refresh could not reach Auth and handed back the same token: back off, do not end the session.
+            if (token === stale) throw new Error('refresh_unavailable');
             return this.postEvents(body, token);
           }
           throw err;

@@ -255,6 +255,17 @@ describe('SyncClient', () => {
     expect(await client.resume()).toMatchObject({ status: 'idle', accepted: 2 });
   });
 
+  it('backs off, not session_ended, when the refresh cannot reach Auth and returns the same token', async () => {
+    const { client, add, storage } = setup({
+      tokens: { getAccessToken: async () => 'stale', refresh: async () => 'stale' },
+      handler: () => jsonResponse(401, {}),
+    });
+    await add(1);
+    expect(await client.flush()).toMatchObject({ status: 'backing_off' });
+    expect(await storage.outbox.count()).toBe(1);
+    client.stop();
+  });
+
   it('a successful refresh retries the same batch', async () => {
     let token = 'stale';
     const { client, add, storage } = setup({

@@ -66,7 +66,7 @@ export default function SignIn() {
   };
   const run = async (fn: () => Promise<LinkOutcome>) => {
     setBusy(true);
-    const r = await fn();
+    const r = await fn().catch((): LinkOutcome => ({ status: 'error', code: 'unknown' }));
     setBusy(false);
     setOutcome(r);
   };

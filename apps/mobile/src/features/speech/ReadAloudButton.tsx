@@ -26,7 +26,7 @@ export function ReadAloudButton({ text, label, size = 44, source = 'chat', testI
   if (!speechFor(app).out.available) return null;
   const play = async () => {
     setBusy(true);
-    const r = await readAloud(app, text);
+    const r = await readAloud(app, text).catch((): SpeakResult => 'unavailable');
     playing.current = r === 'played';
     setBusy(false);
     if (r === 'played') app.track('tutor_read_aloud_played', { source });

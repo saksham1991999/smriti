@@ -125,8 +125,11 @@ export function RolePlayView({ card, locale, online, onComplete, onSkip }: RoleP
     if (rec) {
       recording.current = null;
       setMic('sending');
-      const audio = await rec.stop();
-      const out = audio ? await transcribe(app, audio) : ({ kind: 'failed' } as const);
+      // A recorder or network that throws must not leave the mic stuck on "sending".
+      const out = await rec
+        .stop()
+        .then((audio) => (audio ? transcribe(app, audio) : ({ kind: 'failed' } as const)))
+        .catch(() => ({ kind: 'failed' }) as const);
       if (out.kind !== 'text') return setMic('failed');
       setMic('idle');
       setDemo(false);

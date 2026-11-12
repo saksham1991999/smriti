@@ -60,10 +60,13 @@ export default function TeachBack() {
     if (recording && rec.current) {
       setRecording(false);
       setTranscribing(true);
-      const audio = await rec.current.stop();
+      const recorder = rec.current;
       rec.current = null;
-      const out = audio ? await transcribe(app, audio) : { kind: 'failed' as const };
-      setTranscribing(false);
+      const out = await recorder
+        .stop()
+        .then((audio) => (audio ? transcribe(app, audio) : { kind: 'failed' as const }))
+        .catch(() => ({ kind: 'failed' as const }))
+        .finally(() => setTranscribing(false));
       if (out.kind === 'text') {
         setText((v) => (v ? `${v} ${out.text}` : out.text));
         setInput('voice');

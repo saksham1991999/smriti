@@ -934,6 +934,7 @@ These are used below and should be added to `DESIGN.md` §5 and built in `ui-nat
 | Make again | Make again | फिर बनाएँ |
 | Try again | Try again | फिर कोशिश करें |
 | Empty | No books yet. | अभी कोई किताब नहीं। |
+| Row pdf | PDF book | PDF पुस्तक |
 
 **Illustration slots:** the cover thumbnails from ME-22; empty: `empty-state`, the pet reading a big book.
 **States:** making (indeterminate progress), ready, expired, failed, offline (books opened before open from cache; others disabled), dark.
@@ -1370,6 +1371,9 @@ These are used below and should be added to `DESIGN.md` §5 and built in `ui-nat
 | Initial | First name and initial | पहला नाम और शुरुआती अक्षर |
 | Minor name line | Other students see {nickname} | दूसरे विद्यार्थियों को {nickname} दिखता है |
 | Export | Request a copy of my data | मेरे डेटा की कॉपी मँगाएँ |
+| Export row | Copy of my data | मेरे डेटा की प्रति |
+| Export limit | You can ask for one copy a day. Try again tomorrow. | आप एक दिन में एक ही प्रति माँग सकते हैं। कल फिर कोशिश करें। |
+| Export failed | We couldn't make your copy. Try again. | हम आपकी प्रति नहीं बना पाए। फिर कोशिश करें। |
 | Policy | Privacy policy | निजता नीति |
 | Terms | Terms of use | उपयोग की शर्तें |
 | Delete | Delete my account | मेरा अकाउंट हटाएँ |

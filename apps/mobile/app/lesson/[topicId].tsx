@@ -40,6 +40,7 @@ export default function LessonScreen() {
   const sessionRef = useRef<LessonSession | null>(null);
   const [exitAsk, setExitAsk] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
+  const [saveFailed, setSaveFailed] = useState<LessonState | null>(null);
   const onboarding = mode === 'onboarding';
   const little = app.isLittleLearner();
   const pet = useAppStore((s) => s.pet);
@@ -58,7 +59,16 @@ export default function LessonScreen() {
   const complete = async (s: LessonState) => {
     if (!s.summary || busy) return;
     setBusy(true);
-    const end = await finishLesson(app, prepared, s.summary, sink);
+    setSaveFailed(null);
+    let end: Awaited<ReturnType<typeof finishLesson>>;
+    try {
+      end = await finishLesson(app, prepared, s.summary, sink);
+    } catch {
+      // The player calls onComplete once: keep the state so [Try again] can save it.
+      setBusy(false);
+      setSaveFailed(s);
+      return;
+    }
     if (onboarding) {
       await app.finishFirstLesson({ topicId: end.topicId, xp: end.summary.xp, accuracy: end.summary.accuracy, minutes: minutesOf(end.summary.msTotal) });
       router.replace('/onboarding/first-win' as Href);
@@ -130,6 +140,14 @@ export default function LessonScreen() {
         cancel={{ label: go, onPress: () => void leave() }}
         testID="LES-05"
       />
+      {saveFailed ? (
+        <View style={styles.busy}>
+          <Text variant="caption" tone="error" align="center">
+            {t('learn:LES-11.error')}
+          </Text>
+          <Button variant="secondary" label={t('learn:LES-11.try_again')} onPress={() => void complete(saveFailed)} testID="lesson-save-retry" />
+        </View>
+      ) : null}
       {busy ? (
         <View style={styles.busy} pointerEvents="none">
           <Text variant="caption" tone="muted">

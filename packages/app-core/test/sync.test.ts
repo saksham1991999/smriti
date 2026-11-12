@@ -266,6 +266,34 @@ describe('SyncClient', () => {
     client.stop();
   });
 
+  it('drops one event the server keeps failing on, once a state pull shows the server is up', async () => {
+    let first: string | null = null;
+    const { client, add, storage, warnings } = setup({
+      handler: (url, _init, body) => {
+        if (!url.endsWith('/v1/sync/events')) return jsonResponse(200, { state_version: 0 });
+        const ids = (body as SyncEventsRequest).events.map((e) => e.event_id);
+        first ??= ids[0]!;
+        if (ids.includes(first)) return jsonResponse(500, {});
+        return jsonResponse(200, { accepted: ids, rejected: [], state_version: 0 });
+      },
+    });
+    await add(3);
+    for (let i = 0; i < 4; i++) expect(await client.flush()).toMatchObject({ status: 'backing_off' });
+    expect(await storage.outbox.count()).toBe(3);
+    expect(await client.flush()).toMatchObject({ status: 'idle', accepted: 2, rejected: 1 });
+    expect(await storage.outbox.count()).toBe(0);
+    expect(warnings.some((w) => w.message === 'sync.event_dropped')).toBe(true);
+    client.stop();
+  });
+
+  it('keeps every event through an outage of repeated 5xx', async () => {
+    const { client, add, storage } = setup({ handler: () => jsonResponse(503, {}) });
+    await add(2);
+    for (let i = 0; i < 8; i++) await client.flush();
+    expect(await storage.outbox.count()).toBe(2);
+    client.stop();
+  });
+
   it('a successful refresh retries the same batch', async () => {
     let token = 'stale';
     const { client, add, storage } = setup({

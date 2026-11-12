@@ -6,6 +6,8 @@ import { toWireEvent } from './outbox';
 import type { SyncEventsRequest, SyncEventsResponse, SyncStateResponse } from './types';
 
 export const SYNC_BATCH_SIZE = 200;
+/** Failed sends of the oldest event before a repeating 5xx is treated as that event's fault. */
+const POISON_AFTER = 5;
 export const STATE_VERSION_KEY = 'sync.state_version';
 export const SNAPSHOT_SECTIONS = ['profile', 'streak', 'plant', 'pet', 'wallet', 'entitlement'] as const;
 export type SnapshotSection = (typeof SNAPSHOT_SECTIONS)[number];
@@ -268,6 +270,22 @@ export class SyncClient {
           result.sent += 1;
           result.rejected += 1;
           continue;
+        }
+        if (err instanceof HttpError && err.status >= 500 && rows[0]!.attempts + 1 >= POISON_AFTER) {
+          // A 5xx that keeps coming back: split the batch to find the event the server cannot take.
+          if (rows.length > 1) {
+            this.batchLimit = Math.ceil(rows.length / 2);
+            continue;
+          }
+          // One event alone still fails while the server answers a state pull: drop it so later
+          // progress syncs. During an outage the pull fails too and nothing is dropped.
+          if (await this.pullState().then(() => true, () => false)) {
+            await this.o.storage.outbox.remove(rows.map((r) => r.event_id));
+            this.o.logger.warn('sync.event_dropped', { code, attempts: rows[0]!.attempts + 1 });
+            result.sent += 1;
+            result.rejected += 1;
+            continue;
+          }
         }
         if (err instanceof HttpError && err.status === 401) {
           this.o.logger.warn('sync.session_ended', { batch: rows.length });

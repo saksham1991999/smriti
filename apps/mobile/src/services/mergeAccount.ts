@@ -106,6 +106,8 @@ export class MobileMergeAccount {
   }
 
   private run(operation: () => Promise<Result>, recovering = false): Promise<Result> {
+    // A tap (confirm, cancel) waits for a background recover and then runs; only recovers share a run.
+    if (this.running && !recovering) return this.running.catch(() => undefined).then(() => this.run(operation));
     if (!this.running) this.running = (async () => {
       try {
         const result = await operation();

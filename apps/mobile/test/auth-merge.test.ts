@@ -122,6 +122,22 @@ test('merges into a parent account only after its owner confirms', async () => {
   } finally { app.stop(); }
 });
 
+test('a confirm tapped during a background recover still converts the parent account', async () => {
+  const { app, fake } = createTestApp();
+  const account = fake.addLearner({ ...identity, birthYear: 2000 });
+  fake.guardianOnly.add(account.id);
+  try {
+    await app.boot();
+    await app.ensureSession();
+    await app.continueWithGoogle(identity);
+    expect(await app.mergeGuestProgress()).toEqual({ status: 'guardian_merge' });
+    const recovering = app.merge.recover();
+    expect(await app.resolveGuardianMerge(true)).toEqual({ status: 'restored' });
+    await recovering;
+    expect((await app.auth.getSession())?.user.id).toBe(account.id);
+  } finally { app.stop(); }
+});
+
 test('restores the parent-account choice after restart', async () => {
   const { app, fake } = createTestApp();
   const account = fake.addLearner({ ...identity, birthYear: 2000 });

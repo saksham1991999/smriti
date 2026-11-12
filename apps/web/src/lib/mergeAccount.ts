@@ -109,7 +109,9 @@ export function createWebMergeAccount(s: Services): WebMergeAccount {
   const schedule = (delay = 5_000) => {
     if (!timer) timer = setTimeout(() => { timer = null; void recover().catch(() => undefined); }, delay);
   };
-  const run = (operation: () => Promise<MergeOutcome>): Promise<MergeOutcome> => {
+  const run = (operation: () => Promise<MergeOutcome>, recovering = false): Promise<MergeOutcome> => {
+    // A tap (confirm, cancel) waits for a background recover and then runs; only recovers share a run.
+    if (running && !recovering) return running.catch(() => undefined).then(() => run(operation));
     if (!running) running = (async () => {
       try {
         // Multiple tabs share the guest database and the secondary credential store.
@@ -122,7 +124,7 @@ export function createWebMergeAccount(s: Services): WebMergeAccount {
     })().finally(() => { running = null; });
     return running;
   };
-  const recover = () => run(() => coordinator.resume());
+  const recover = () => run(() => coordinator.resume(), true);
   return {
     hasPending: () => coordinator.hasPending(),
     completed: async () => {

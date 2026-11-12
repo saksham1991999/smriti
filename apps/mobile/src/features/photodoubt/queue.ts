@@ -17,6 +17,8 @@ export interface QueuedPhoto {
   /** Who took it. A queued photo of another user is deleted, never uploaded. */
   userId: string | null;
   createdAt: string;
+  /** The picker's uri; `photo.uri` is the re-encoded copy, so the same pick is matched on this. */
+  source?: string;
 }
 
 export const QUEUE_KEY = 'photo-doubt.queue.v1';
@@ -55,7 +57,7 @@ export async function queuedPhoto(app: SmritiApp): Promise<QueuedPhoto | null> {
 /** Keeps the re-encoded copy of `photo` (photos.ts `prepare`), never the picker's original file. */
 export async function queuePhoto(app: SmritiApp, photo: PickedPhoto, key: string, copy: CopyPhoto = copyToDocuments): Promise<QueuedPhoto | null> {
   const prev = await queuedPhoto(app);
-  if (prev && prev.photo.uri === photo.uri) return prev;
+  if (prev && prev.source === photo.uri) return prev;
   if (prev) deleteFile(prev.photo.uri);
   if (!app.deps.photos) return null;
   const prepared = await app.deps.photos.prepare(photo);
@@ -65,7 +67,7 @@ export async function queuePhoto(app: SmritiApp, photo: PickedPhoto, key: string
   } finally {
     prepared.cleanup();
   }
-  const q: QueuedPhoto = { photo: { ...photo, uri, mimeType: 'image/jpeg' }, exam: app.examProfileId(), key, userId: app.store.getState().session.userId ?? null, createdAt: new Date(app.now()).toISOString() };
+  const q: QueuedPhoto = { photo: { ...photo, uri, mimeType: 'image/jpeg' }, exam: app.examProfileId(), key, userId: app.store.getState().session.userId ?? null, createdAt: new Date(app.now()).toISOString(), source: photo.uri };
   await app.deps.stores.kv.set(QUEUE_KEY, JSON.stringify(q));
   return q;
 }

@@ -48,21 +48,17 @@ type G = typeof globalThis & {
   navigator?: { mediaDevices?: { getUserMedia(c: { audio: boolean }): Promise<{ getTracks(): { stop(): void }[] }> } };
 };
 
+/** Read-aloud on the web: the same audio element player as narration. */
 export class WebAudioOut implements AudioOut {
-  private current: BrowserAudio | null = null;
+  private readonly port = htmlAudioPort();
   get available() {
-    return typeof (globalThis as G).Audio === 'function';
+    return this.port !== undefined;
   }
   async play(url: string) {
-    this.stop();
-    const A = (globalThis as G).Audio;
-    if (!A) return;
-    this.current = new A(url);
-    await this.current.play().catch(() => undefined);
+    this.port?.play(url);
   }
   stop() {
-    this.current?.pause();
-    this.current = null;
+    this.port?.stop();
   }
 }
 
@@ -210,3 +206,56 @@ export const nativeAudioIn: AudioIn = {
 /** No audio (tests and builds without a player). */
 export const noAudioOut: AudioOut = { available: false, play: async () => undefined, stop: () => undefined };
 export const noAudioIn: AudioIn = { available: false, start: async () => null };
+
+/** The browser's audio element as a lesson-core `AudioPort` (song tracks, narration, prompts, read-aloud). */
+function htmlAudioPort(): AudioPort | undefined {
+  if (typeof Audio === 'undefined') return undefined;
+  let el: HTMLAudioElement | null = null;
+  let timer: ReturnType<typeof setInterval> | null = null;
+  const listeners = new Set<(e: AudioEvent) => void>();
+  const emit = (e: AudioEvent) => listeners.forEach((l) => l(e));
+  const stopTimer = () => {
+    if (timer) clearInterval(timer);
+    timer = null;
+  };
+  const startTimer = () => {
+    stopTimer();
+    timer = setInterval(() => el && emit({ type: 'position', ms: Math.round(el.currentTime * 1000) }), 250);
+  };
+  return {
+    play(src) {
+      el?.pause();
+      el = new Audio(src);
+      el.onended = () => {
+        stopTimer();
+        emit({ type: 'ended' });
+      };
+      el.onerror = () => {
+        stopTimer();
+        emit({ type: 'error' });
+      };
+      el.play().then(startTimer, () => emit({ type: 'error' }));
+    },
+    pause() {
+      el?.pause();
+      stopTimer();
+    },
+    resume() {
+      el?.play().then(startTimer, () => emit({ type: 'error' }));
+    },
+    stop() {
+      el?.pause();
+      el = null;
+      stopTimer();
+    },
+    subscribe(l) {
+      listeners.add(l);
+      return () => listeners.delete(l);
+    },
+  };
+}
+
+/** Narration and activity audio: the browser's audio element on web, expo-audio on phones. */
+export function audioPort(): AudioPort | undefined {
+  return Platform.OS === 'web' ? htmlAudioPort() : nativeAudioPort();
+}

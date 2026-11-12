@@ -6,7 +6,8 @@ import { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { completeActivity } from '../../../src/features/little/activities';
-import { glyphMaskFor, webAudioPort } from '../../../src/features/little/media';
+import { glyphMaskFor } from '../../../src/features/little/media';
+import { audioPort } from '../../../src/platform/audio';
 import { useApp, useT, useUiState } from '../../../src/services/context';
 import { Screen } from '../../../src/ui/Screen';
 
@@ -29,7 +30,7 @@ export default function ActivityScreen() {
   const online = useUiState(() => app.deps.network.isOnline());
   const exam = app.examProfileId();
   const loaded = useMemo(() => (kind && params.topic ? app.deps.content.loadActivities(locale, params.topic, kind, exam) : null), [app, kind, params.topic, locale, exam]);
-  const audio = useMemo(() => webAudioPort(), []);
+  const audio = useMemo(() => audioPort(), []);
   const glyphMask = useMemo(() => glyphMaskFor({ latin: theme.fonts.latin[700], devanagari: theme.fonts.devanagari[700] }), [theme]);
   const pet = app.store.getState().pet;
   const subject = params.topic ? app.deps.content.subjectOf(locale, params.topic, exam)?.id : undefined;

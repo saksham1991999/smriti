@@ -10,7 +10,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { renderLessonSim } from '../../src/features/lesson/LessonSim';
 import { renderLessonVideo } from '../../src/features/lesson/LessonVideo';
 import { renderRolePlay } from '../../src/features/roleplay/RolePlayView';
-import { audioUrl, lessonAudio, useAudible } from '../../src/features/lesson/narration';
+import { audioPort } from '../../src/platform/audio';
+import { audioUrl, useAudible } from '../../src/features/lesson/narration';
 import { useApp, useT, useUiState } from '../../src/services/context';
 import { eventSink, finishLesson, prepareLesson, type LessonRunMode } from '../../src/services/lessons';
 import { useHaptics, minutesOf } from '../../src/ui/hooks';
@@ -44,7 +45,7 @@ export default function LessonScreen() {
   const pet = useAppStore((s) => s.pet);
   const sounds = useUiState((s) => s.sounds);
   const audible = useAudible();
-  const audio = useMemo(() => lessonAudio(), []);
+  const audio = useMemo(() => audioPort(), []);
 
   if (!prepared) {
     return (

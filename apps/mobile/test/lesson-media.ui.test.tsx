@@ -291,6 +291,6 @@ test('a sim that fails to start shows the card idea inline with [Try again]', as
 
 test('little learner players get the native audio player on phones', () => {
   // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { webAudioPort } = require('../src/features/little/media') as typeof import('../src/features/little/media');
-  expect(webAudioPort()).toBe(nativeAudioPort());
+  const { audioPort } = require('../src/platform/audio') as typeof import('../src/platform/audio');
+  expect(audioPort()).toBe(nativeAudioPort());
 });

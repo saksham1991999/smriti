@@ -1,67 +1,13 @@
-import type { AudioEvent, AudioPort, GlyphMask } from '@smriti/lesson-core';
+import type { GlyphMask } from '@smriti/lesson-core';
 import { Platform } from 'react-native';
 
-import { nativeAudioPort } from '../../platform/audio';
-
 /**
- * Host pieces the little learner players need (lesson-core `AudioPort`, `GlyphMask`).
- *
- * Audio: on the web an HTMLAudioElement plays song tracks, narration and prompts; on the phone
- * expo-audio does (`nativeAudioPort`, one shared player).
+ * Host pieces the little learner players need (lesson-core `GlyphMask`; audio is platform/audio.ts `audioPort`).
  *
  * Trace: the glyph's ink is rasterised from the app's own font (never drawn paths). On the web a
  * 2D canvas does it; the phone needs Skia or pre-rendered masks, so there the player accepts any
  * trace (its documented fallback).
  */
-export function webAudioPort(): AudioPort | undefined {
-  // Phones: the expo-audio player (platform/audio.ts).
-  if (Platform.OS !== 'web') return nativeAudioPort();
-  if (typeof Audio === 'undefined') return undefined;
-  let el: HTMLAudioElement | null = null;
-  let timer: ReturnType<typeof setInterval> | null = null;
-  const listeners = new Set<(e: AudioEvent) => void>();
-  const emit = (e: AudioEvent) => listeners.forEach((l) => l(e));
-  const stopTimer = () => {
-    if (timer) clearInterval(timer);
-    timer = null;
-  };
-  const startTimer = () => {
-    stopTimer();
-    timer = setInterval(() => el && emit({ type: 'position', ms: Math.round(el.currentTime * 1000) }), 250);
-  };
-  return {
-    play(src) {
-      el?.pause();
-      el = new Audio(src);
-      el.onended = () => {
-        stopTimer();
-        emit({ type: 'ended' });
-      };
-      el.onerror = () => {
-        stopTimer();
-        emit({ type: 'error' });
-      };
-      el.play().then(startTimer, () => emit({ type: 'error' }));
-    },
-    pause() {
-      el?.pause();
-      stopTimer();
-    },
-    resume() {
-      el?.play().then(startTimer, () => emit({ type: 'error' }));
-    },
-    stop() {
-      el?.pause();
-      el = null;
-      stopTimer();
-    },
-    subscribe(l) {
-      listeners.add(l);
-      return () => listeners.delete(l);
-    },
-  };
-}
-
 /** Font families as the app registers them (ui-native `fonts.ts`). */
 export interface GlyphFonts {
   latin: string;

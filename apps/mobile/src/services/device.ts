@@ -81,6 +81,7 @@ async function createDeviceApp(): Promise<SmritiApp> {
         deviceId,
         appVersion: Constants.expoConfig?.version ?? '1.0.0',
         token: async () => (appRef ? appRef.auth.getAccessToken() : null),
+        fetch: platformFetch,
       });
   // Bundles and manifests live under `{CDN}/c/` (TRD §8); the API's manifest response names it too.
   const downloads = new ContentDownloads({

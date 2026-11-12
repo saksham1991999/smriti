@@ -1,4 +1,5 @@
 import { httpTransport, type Transport } from '@smriti/analytics';
+import type { Fetch } from '@smriti/app-core';
 
 /**
  * Product analytics batches to `EXPO_PUBLIC_ANALYTICS_URL` (the API's `POST /v1/analytics/events`),
@@ -18,6 +19,8 @@ export function analyticsTransport(o: {
   appVersion: string;
   /** The session's access token; the ingest route is per learner. */
   token: () => Promise<string | null>;
+  /** The app's platform fetch, as every other device call uses. */
+  fetch: Fetch;
 }): Transport | undefined {
   if (!o.url) return undefined;
   return httpTransport({
@@ -27,7 +30,7 @@ export function analyticsTransport(o: {
       const token = await o.token().catch(() => null);
       // No session yet (offline first launch): keep the batch; the client retries with backoff.
       if (!token) throw new Error('analytics no_session');
-      const res = await fetch(url, { ...init, headers: { ...init.headers, Authorization: `Bearer ${token}` } });
+      const res = await o.fetch(url, { ...init, headers: { ...init.headers, Authorization: `Bearer ${token}` } });
       return { ok: res.ok, status: res.status };
     },
   });

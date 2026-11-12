@@ -88,6 +88,11 @@ function Paper({ runner }: { runner: MockRunner }) {
     }
   };
 
+  // An autosave can learn that the server closed the paper (deadline, another device): show the report.
+  useEffect(() => {
+    if (runner.phase === 'submitted' && !busy) router.replace({ pathname: '/report/[id]', params: { id: a.id } });
+  }, [runner.phase, busy, a.id]);
+
   // Autosave, a save when the app goes to the background, and the deadline.
   useEffect(() => {
     const timer = setInterval(() => {

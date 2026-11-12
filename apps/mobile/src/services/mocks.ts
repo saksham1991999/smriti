@@ -168,6 +168,7 @@ export class MockRunner {
   current: string;
   draft: Answer | null = null;
   phase: RunnerPhase;
+  private submitting: Promise<Report> | null = null;
   /** Answers the server refused, by question id, with its code (MOCK-07 over_attempt and so on). */
   rejected = new Map<string, string>();
   lastSavedAt: number | null = null;
@@ -496,11 +497,26 @@ export class MockRunner {
   }
 
   /** Saves what is left, then submits (MOCK-16) or, at the deadline, auto-submits (MOCK-17). */
-  async submit(expired = false): Promise<Report> {
+  submit(expired = false): Promise<Report> {
+    // The deadline timer, the confirm sheet and the section sheet can all submit: send one POST.
+    this.submitting ??= this.send(expired).finally(() => { this.submitting = null; });
+    return this.submitting;
+  }
+
+  private async send(expired: boolean): Promise<Report> {
+    const before = this.phase;
     this.phase = 'submitting';
     this.changed();
-    await this.flush();
-    const report = await unwrap(this.app.api.POST('/v1/attempts/{attempt_id}/submit', path(this.attempt.id)));
+    let report: Report;
+    try {
+      await this.flush();
+      report = await unwrap(this.app.api.POST('/v1/attempts/{attempt_id}/submit', path(this.attempt.id)));
+    } catch (error) {
+      // Offline or refused: the paper stays open so the student can submit again.
+      if (this.phase === 'submitting') this.phase = before;
+      this.changed();
+      throw error;
+    }
     this.phase = expired ? 'expired' : 'submitted';
     // Today's plan: a submitted mock marks its mock item done (HOME-02).
     if (this.attempt.mock_id) void this.app.planStore.getState().markDoneLocal(`mock:${this.attempt.mock_id}`);

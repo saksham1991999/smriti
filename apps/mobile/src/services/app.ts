@@ -193,6 +193,16 @@ const PENDING_LINK_KEY = 'auth.pending-link.v1';
 /** Set while a sign-out or profile switch owes this device a wipe (see `changeAccount`). */
 const WIPE_KEY = 'profile.wipe-pending.v1';
 
+/** A stored JSON row, or `fallback` when it is missing or corrupt: one bad row must not stop boot. */
+function parseOr<T>(raw: string | null, fallback: T): T {
+  if (raw === null) return fallback;
+  try {
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
 /** PRD §11 and R33/R38 until /v1/config answers: ₹1 for the first month, then ₹99/month. */
 const DEFAULT_PRICING = { intro_paise: 100, monthly_paise: 9900 };
 
@@ -372,9 +382,9 @@ export class SmritiApp {
     await hydrateAppStore(this.store, storage);
     const onboarding = await readOnboarding(kv, nowIso);
     if (!(await kv.get('onboarding.v1'))) await writeOnboarding(kv, onboarding);
-    const prefs = JSON.parse((await kv.get(PREFS_KEY)) ?? '{}') as Prefs;
+    const prefs = parseOr<Prefs>(await kv.get(PREFS_KEY), {});
     const lessons = Number((await kv.get(LESSONS_KEY)) ?? '0');
-    const upsell = JSON.parse((await kv.get(UPSELL_KEY)) ?? '{"day":"","count":0}') as UiState['upsellsToday'];
+    const upsell = parseOr<UiState['upsellsToday']>(await kv.get(UPSELL_KEY), { day: '', count: 0 });
     const locale = onboarding.locale ?? prefs.locale ?? 'en';
     await this.i18n.setLocale(locale);
     const session = await this.auth.getSession().catch(() => null);

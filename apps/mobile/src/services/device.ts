@@ -45,7 +45,8 @@ const platformFetch: Fetch = (url: string, init?: HttpRequestInit) =>
 
 /** Builds the app for this device and boots it (once). */
 export function getDeviceApp(): Promise<SmritiApp> {
-  if (!singleton) singleton = createDeviceApp();
+  // A failed build is not cached: the next call tries again instead of keeping the rejection.
+  if (!singleton) singleton = createDeviceApp().catch((error: unknown) => { singleton = null; throw error; });
   return singleton;
 }
 

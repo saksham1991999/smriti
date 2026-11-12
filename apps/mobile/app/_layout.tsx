@@ -36,10 +36,13 @@ export default function RootLayout() {
   const [app, setApp] = useState<SmritiApp | null>(null);
   useEffect(() => {
     let alive = true;
-    void getDeviceApp().then(async (a) => {
+    const start = async () => {
+      const a = await getDeviceApp();
       if (!a.ui.getState().ready) await a.boot();
       if (alive) setApp(a);
-    });
+    };
+    // A boot that throws (storage busy at launch) gets one more try instead of a splash forever.
+    void start().catch(() => (alive ? start() : undefined)).catch(() => undefined);
     return () => {
       alive = false;
     };

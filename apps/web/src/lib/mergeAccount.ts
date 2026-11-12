@@ -79,6 +79,7 @@ export function createWebMergeAccount(s: Services): WebMergeAccount {
 
   let timer: ReturnType<typeof setTimeout> | null = null;
   let running: Promise<MergeOutcome> | null = null;
+  let runningRecover = false;
   const finish = async (result: MergeOutcome) => {
     if (result.status === "done" || result.status === "failed") {
       // Another account than the guest on screen: drop its plan and account queries (as finishSignIn).
@@ -110,8 +111,10 @@ export function createWebMergeAccount(s: Services): WebMergeAccount {
     if (!timer) timer = setTimeout(() => { timer = null; void recover().catch(() => undefined); }, delay);
   };
   const run = (operation: () => Promise<MergeOutcome>, recovering = false): Promise<MergeOutcome> => {
-    // A tap (confirm, cancel) waits for a background recover and then runs; only recovers share a run.
-    if (running && !recovering) return running.catch(() => undefined).then(() => run(operation));
+    // A tap (confirm, cancel) waits for a background recover and then runs; a second tap on the same
+    // action shares the run that is going.
+    if (running && !recovering && runningRecover) return running.catch(() => undefined).then(() => run(operation));
+    if (!running) runningRecover = recovering;
     if (!running) running = (async () => {
       try {
         // Multiple tabs share the guest database and the secondary credential store.

@@ -26,6 +26,7 @@ export class MobileMergeAccount {
   private readonly coordinator: MergeCoordinator;
   private timer: unknown = null;
   private running: Promise<Result> | null = null;
+  private recovering = false;
   private recoveredCompletion = false;
 
   constructor(private readonly app: SmritiApp, private readonly onDone: (failed: boolean) => Promise<void>) {
@@ -106,13 +107,15 @@ export class MobileMergeAccount {
   }
 
   private run(operation: () => Promise<Result>, recovering = false): Promise<Result> {
-    // A tap (confirm, cancel) waits for a background recover and then runs; only recovers share a run.
-    if (this.running && !recovering) return this.running.catch(() => undefined).then(() => this.run(operation));
+    // A tap (confirm, cancel) waits for a background recover and then runs; a second tap on the same
+    // action shares the run that is going.
+    if (this.running && !recovering && this.recovering) return this.running.catch(() => undefined).then(() => this.run(operation));
+    if (!this.running) this.recovering = recovering;
     if (!this.running) this.running = (async () => {
       try {
         const result = await operation();
         if (result.status === 'done' || result.status === 'failed') {
-          if (recovering) this.recoveredCompletion = true;
+          if (recovering && result.status === 'done') this.recoveredCompletion = true;
           await this.onDone(result.status === 'failed');
           await this.store.delete(this.target instanceof SupabaseAuthClient ? 'target-auth' : 'auth.dev.session');
         } else if (result.status === 'pending') this.schedule();

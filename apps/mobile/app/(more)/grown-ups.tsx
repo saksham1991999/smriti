@@ -98,13 +98,13 @@ export default function GrownUps() {
   if (view === 'dev') {
     actions = (
       <Stack gap={12} style={{}}>
-        <Text variant="heading">{app.tPending('learn:WEB-01.dev_sign_in_title')}</Text>
+        <Text variant="heading">{app.t('learn:WEB-01.dev_sign_in_title')}</Text>
         <Text variant="caption" tone="muted">
-          {app.tPending('learn:WEB-01.dev_sign_in_body')}
+          {app.t('learn:WEB-01.dev_sign_in_body')}
         </Text>
-        <Field label={app.tPending('learn:WEB-01.dev_email')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" testID="set13-dev-email" />
-        <Field label={app.tPending('learn:WEB-01.dev_name')} value={name} onChangeText={setName} testID="set13-dev-name" />
-        <Button label={app.tPending('learn:WEB-01.dev_submit')} disabled={!email.includes('@') || busy} loading={busy} onPress={() => void google({ email, name })} fullWidth testID="set13-dev-submit" />
+        <Field label={app.t('learn:WEB-01.dev_email')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" testID="set13-dev-email" />
+        <Field label={app.t('learn:WEB-01.dev_name')} value={name} onChangeText={setName} testID="set13-dev-name" />
+        <Button label={app.t('learn:WEB-01.dev_submit')} disabled={!email.includes('@') || busy} loading={busy} onPress={() => void google({ email, name })} fullWidth testID="set13-dev-submit" />
         <Button variant="ghost" label={t('ui:common.back')} onPress={() => setView('gate')} fullWidth />
       </Stack>
     );

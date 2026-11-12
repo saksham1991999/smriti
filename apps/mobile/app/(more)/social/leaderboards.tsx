@@ -4,7 +4,6 @@ import { router, type Href } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
-import { pk } from '../../../src/features/guardian/services';
 import { loadBoard, personName, type Board } from '../../../src/features/social/services';
 import { SocialGate } from '../../../src/features/social/ui';
 import { useApp, useT } from '../../../src/services/context';
@@ -35,7 +34,7 @@ function Leaderboards() {
   }, [app, scope, period]);
   const back = () => (router.canGoBack() ? router.back() : router.replace('/friends' as Href));
   const b = board.data;
-  const reason = b && !b.available ? (b.reason === 'pick_school' ? t('tutor_social:SOC-10.pick_school') : b.reason === 'pick_city' ? t('tutor_social:SOC-10.pick_city') : b.reason === 'not_in_squad' ? t('tutor_social:SOC-10.not_in_a_squad') : t(pk('tutor_social:SOC-10.unavailable'))) : null;
+  const reason = b && !b.available ? (b.reason === 'pick_school' ? t('tutor_social:SOC-10.pick_school') : b.reason === 'pick_city' ? t('tutor_social:SOC-10.pick_city') : b.reason === 'not_in_squad' ? t('tutor_social:SOC-10.not_in_a_squad') : t('tutor_social:SOC-10.unavailable')) : null;
 
   return (
     <Screen testID="SOC-10">

@@ -149,7 +149,7 @@ export default function Chapter() {
           const dueN = learned ? (due.get(tp.id) ?? 0) : 0;
           const local = app.deps.content.available(locale, tp.id, learned && tp.hasQuickRevision ? 'quick_revision' : 'deep_dive', exam);
           const icon: IconName = learned ? 'CheckCircle' : st?.status === 'in_progress' ? 'Play' : isNext ? 'Play' : 'Circle';
-          const stateWord = learned ? app.tPending('learn:WEB-01.learned') : '';
+          const stateWord = learned ? app.t('learn:WEB-01.learned') : '';
           return (
             <View key={tp.id}>
               <View style={styles.railRow}>

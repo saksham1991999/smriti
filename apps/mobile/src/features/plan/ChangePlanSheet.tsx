@@ -1,5 +1,4 @@
 import { PlanChangeError, alternativeToItem, fittingIds, type Plan, type PlanItem } from '@smriti/app-core';
-import type { MessageKey, MessageValues } from '@smriti/i18n';
 import { Button, Icon, PressableScale, Sheet, Text, useTheme, useUI } from '@smriti/ui-native';
 import { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -10,9 +9,6 @@ import { useHaptics } from '../../ui/hooks';
 import { itemMeta, itemTitle } from './model';
 import { PlanIcon } from './ui';
 
-/** HOME-03 keys typed by hand. The shared catalogue has them now, so this type and its cast can go. */
-type PendingKey = 'HOME-03.later' | 'HOME-03.minutes_a11y' | 'HOME-03.swap_options_a11y';
-
 /**
  * HOME-03, change today's plan (sheet, 60%): the time I have today and swaps. [Update plan] sends
  * the time change first, then each swap (contract "POST /v1/plan/today/changes"); offline, the
@@ -21,7 +17,6 @@ type PendingKey = 'HOME-03.later' | 'HOME-03.minutes_a11y' | 'HOME-03.swap_optio
 export function ChangePlanSheet({ open, onOpenChange, plan, doneIds }: { open: boolean; onOpenChange: (open: boolean) => void; plan: Plan; doneIds: ReadonlySet<string> }) {
   const app = useApp();
   const t = useT();
-  const tp = (key: PendingKey, values?: MessageValues) => app.t(`learn:${key}` as MessageKey, values);
   const haptics = useHaptics();
   const options = plan.timeOptions ?? app.flags.get('plan.time_options');
   const current = plan.minutes ?? plan.goalMinutes;
@@ -76,7 +71,7 @@ export function ChangePlanSheet({ open, onOpenChange, plan, doneIds }: { open: b
       footer={<Button label={t('learn:HOME-03.update')} loading={busy} onPress={() => void update()} fullWidth testID="plan-update" />}
     >
       <View style={styles.gap}>
-        <MinutesControl label={t('learn:HOME-03.time_label')} options={options} value={minutes} onChange={pick} visible={(n) => t('learn:HOME-03.minutes', { n })} spoken={(n) => tp('HOME-03.minutes_a11y', { n })} />
+        <MinutesControl label={t('learn:HOME-03.time_label')} options={options} value={minutes} onChange={pick} visible={(n) => t('learn:HOME-03.minutes', { n })} spoken={(n) => t('learn:HOME-03.minutes_a11y', { n })} />
         <Text variant="caption" tone="muted">
           {t('learn:HOME-03.note')}
         </Text>
@@ -89,9 +84,9 @@ export function ChangePlanSheet({ open, onOpenChange, plan, doneIds }: { open: b
                 key={item.id}
                 item={item}
                 later={fits !== null && !fits.has(item.id)}
-                laterLabel={tp('HOME-03.later')}
+                laterLabel={t('learn:HOME-03.later')}
                 swapLabel={t('learn:HOME-03.swap')}
-                optionsLabel={tp('HOME-03.swap_options_a11y', { n: alts.length + 1 })}
+                optionsLabel={t('learn:HOME-03.swap_options_a11y', { n: alts.length + 1 })}
                 choices={alts.length ? [item, ...alts.map(alternativeToItem)] : []}
                 choiceIds={alts.length ? [item.id, ...alts.map((a) => a.alternativeId)] : []}
                 chosen={swaps[item.id] ?? item.id}

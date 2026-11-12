@@ -9,7 +9,6 @@ import { Field } from '../../../src/features/shared/Field';
 import { QrCode } from '../../../src/features/social/QrCode';
 import { scannedInviteHref } from '../../../src/features/social/scan/parse';
 import { ScanView } from '../../../src/features/social/scan/ScanView';
-import { pk } from '../../../src/features/guardian/services';
 import { acceptInvite, inviteLink, loadInvite, personName, requestFriend, searchHandle, type Person } from '../../../src/features/social/services';
 import { avatarOf, shareOrCopy, SocialToast, socialKeys, useGate } from '../../../src/features/social/ui';
 import { useApp, useT } from '../../../src/services/context';
@@ -111,7 +110,7 @@ export default function AddFriends() {
           ) : null}
           {link ? (
             <Stack gap={8}>
-              <QrCode value={link} label={t(pk('tutor_social:SOC-05.qr_a11y'))} testID="soc05-qr" />
+              <QrCode value={link} label={t('tutor_social:SOC-05.qr_a11y')} testID="soc05-qr" />
               <Text variant="caption" tone="muted" align="center">
                 {t('tutor_social:SOC-05.my_qr_hint')}
               </Text>

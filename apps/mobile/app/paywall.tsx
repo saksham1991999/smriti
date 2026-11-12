@@ -159,10 +159,10 @@ export default function Paywall() {
       <Dialog
         open={fakeAsk}
         onOpenChange={setFakeAsk}
-        title={app.tPending('learn:WEB-01.fake_pay_title')}
-        description={app.tPending('learn:WEB-01.fake_pay_body')}
-        confirm={{ label: app.tPending('learn:WEB-01.fake_pay_approve'), onPress: () => void fakePay(true) }}
-        cancel={{ label: app.tPending('learn:WEB-01.fake_pay_decline'), onPress: () => void fakePay(false) }}
+        title={app.t('learn:WEB-01.fake_pay_title')}
+        description={app.t('learn:WEB-01.fake_pay_body')}
+        confirm={{ label: app.t('learn:WEB-01.fake_pay_approve'), onPress: () => void fakePay(true) }}
+        cancel={{ label: app.t('learn:WEB-01.fake_pay_decline'), onPress: () => void fakePay(false) }}
         testID="fake-pay"
       />
     </Screen>

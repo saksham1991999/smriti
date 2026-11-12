@@ -141,18 +141,18 @@ export default function SignIn() {
   // Locally there is no Google: the dev form stands in for the account picker (sync contract "Dev auth").
   const devForm = (
     <View style={styles.form} testID="dev-google">
-      <Text variant="heading">{app.tPending('learn:WEB-01.dev_sign_in_title')}</Text>
+      <Text variant="heading">{app.t('learn:WEB-01.dev_sign_in_title')}</Text>
       <Text variant="caption" tone="muted">
-        {app.tPending('learn:WEB-01.dev_sign_in_body')}
+        {app.t('learn:WEB-01.dev_sign_in_body')}
       </Text>
-      <TextInput value={email} onChangeText={setEmail} autoCapitalize="none" autoComplete="email" keyboardType="email-address" placeholder={app.tPending('learn:WEB-01.dev_email')} placeholderTextColor={theme.colors.inkMuted} accessibilityLabel={app.tPending('learn:WEB-01.dev_email')} style={input} testID="dev-email" />
+      <TextInput value={email} onChangeText={setEmail} autoCapitalize="none" autoComplete="email" keyboardType="email-address" placeholder={app.t('learn:WEB-01.dev_email')} placeholderTextColor={theme.colors.inkMuted} accessibilityLabel={app.t('learn:WEB-01.dev_email')} style={input} testID="dev-email" />
       {email && !email.includes('@') ? (
         <Text variant="caption" tone="error">
-          {app.tPending('learn:WEB-01.dev_email_error')}
+          {app.t('learn:WEB-01.dev_email_error')}
         </Text>
       ) : null}
-      <TextInput value={name} onChangeText={setName} placeholder={app.tPending('learn:WEB-01.dev_name')} placeholderTextColor={theme.colors.inkMuted} accessibilityLabel={app.tPending('learn:WEB-01.dev_name')} style={input} testID="dev-name" />
-      <Button label={app.tPending('learn:WEB-01.dev_submit')} disabled={!email.includes('@')} onPress={submitDev} fullWidth testID="dev-submit" />
+      <TextInput value={name} onChangeText={setName} placeholder={app.t('learn:WEB-01.dev_name')} placeholderTextColor={theme.colors.inkMuted} accessibilityLabel={app.t('learn:WEB-01.dev_name')} style={input} testID="dev-name" />
+      <Button label={app.t('learn:WEB-01.dev_submit')} disabled={!email.includes('@')} onPress={submitDev} fullWidth testID="dev-submit" />
       <Button variant="ghost" size="sm" label={t('ui:common.back')} onPress={() => setDevOpen(false)} fullWidth />
     </View>
   );

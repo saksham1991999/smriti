@@ -1,6 +1,7 @@
 import { Banner, Button, Card, Text, TopBar } from '@smriti/ui-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router, type Href } from 'expo-router';
+import type { MessageKey } from '@smriti/i18n';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -10,13 +11,11 @@ import {
   durationText,
   loadLinkRequests,
   madeLinkRequests,
-  pk,
   problemOf,
   problemText,
   readRequestAsGuardian,
   type ConsentForGuardian,
   type GuardianLinkRequest,
-  type PendingKey,
   type Problem,
 } from '../../../src/features/guardian/services';
 import { ConsentReview, GuardianDone } from '../../../src/features/guardian/ui';
@@ -28,7 +27,7 @@ import { useApp, useT } from '../../../src/services/context';
 import { Screen, Stack } from '../../../src/ui/Screen';
 import { useOnline } from '../../../src/ui/hooks';
 
-const STATUS: Record<GuardianLinkRequest['status'], PendingKey> = {
+const STATUS: Record<GuardianLinkRequest['status'], MessageKey> = {
   pending: 'me_money:SET-18.status_pending',
   accepted: 'me_money:SET-18.status_accepted_no_name',
   declined: 'me_money:SET-18.status_declined',
@@ -125,14 +124,14 @@ function Link() {
 
   return (
     <Screen testID="SET-18-link">
-      <TopBar title={t(pk('me_money:SET-18.link_title'))} onBack={back} />
+      <TopBar title={t('me_money:SET-18.link_title')} onBack={back} />
       {!online ? <Banner tone="offline" icon="WifiSlash" text={t('me_money:SET-14.offline')} /> : null}
-      <Text variant="body">{t(pk('me_money:SET-18.link_body'))}</Text>
+      <Text variant="body">{t('me_money:SET-18.link_body')}</Text>
       {shown ? (
         <Card testID="set18-code-card">
           <Stack gap={12} style={styles.centre}>
-            <QrCode value={shown.link} label={t(pk('me_money:SET-18.link_qr_a11y'))} testID="set18-qr" />
-            <View accessible accessibilityLabel={`${t(pk('auth:AUTH-27.code_label'))}: ${shown.code.split('').join(' ')}`}>
+            <QrCode value={shown.link} label={t('me_money:SET-18.link_qr_a11y')} testID="set18-qr" />
+            <View accessible accessibilityLabel={`${t('auth:AUTH-27.code_label')}: ${shown.code.split('').join(' ')}`}>
               <Text variant="display" numeric align="center" testID="set18-code">
                 {shown.code}
               </Text>
@@ -140,11 +139,11 @@ function Link() {
             <Text variant="caption" tone="muted" align="center">
               {t('auth:AUTH-21.expires', { duration: durationText(Date.parse(shown.expires_at) - app.now(), locale) })}
             </Text>
-            <Button icon="PaperPlaneRight" label={t('auth:AUTH-21.share')} onPress={() => void shareOrCopy(t(pk('me_money:SET-18.link_share_message'), { app_name: app.appName(), link: shown.link }), shown.link)} testID="set18-share" />
+            <Button icon="PaperPlaneRight" label={t('auth:AUTH-21.share')} onPress={() => void shareOrCopy(t('me_money:SET-18.link_share_message', { app_name: app.appName(), link: shown.link }), shown.link)} testID="set18-share" />
           </Stack>
         </Card>
       ) : (
-        <Button label={t(pk('me_money:SET-18.link_make'))} icon="Plus" loading={busy === 'make'} disabled={!online || busy !== null || mine.isPending} onPress={() => void run('make', () => createLinkRequest(app))} testID="set18-make" />
+        <Button label={t('me_money:SET-18.link_make')} icon="Plus" loading={busy === 'make'} disabled={!online || busy !== null || mine.isPending} onPress={() => void run('make', () => createLinkRequest(app))} testID="set18-make" />
       )}
       {problem ? (
         <View accessibilityLiveRegion="assertive">
@@ -156,7 +155,7 @@ function Link() {
       {requests.isError ? <Banner tone="warning" icon="Warning" text={problemText(t, problemOf(requests.error))} action={{ label: t('auth:AUTH-30.try_again'), onPress: () => void requests.refetch() }} /> : null}
       {list.length ? (
         <Stack gap={8}>
-          <Text variant="heading">{t(pk('me_money:SET-18.requests'))}</Text>
+          <Text variant="heading">{t('me_money:SET-18.requests')}</Text>
           {list.map((r) => {
             const pending = r.status === 'pending' && Date.parse(r.expires_at) > app.now();
             const canReview = r.status === 'accepted' && Boolean(r.consent_request_id) && Boolean(mine.data?.[r.id]);
@@ -164,10 +163,10 @@ function Link() {
               <Card key={r.id} testID={`set18-request-${r.id}`}>
                 <Stack row gap={12}>
                   <View style={styles.grow}>
-                    <Text variant="label">{r.status === 'accepted' && r.learner_first_name ? t(pk('me_money:SET-18.status_accepted'), { name: r.learner_first_name }) : t(pk(STATUS[pending || r.status !== 'pending' ? r.status : 'expired']))}</Text>
+                    <Text variant="label">{r.status === 'accepted' && r.learner_first_name ? t('me_money:SET-18.status_accepted', { name: r.learner_first_name }) : t(STATUS[pending || r.status !== 'pending' ? r.status : 'expired'])}</Text>
                     {r.status === 'accepted' && !canReview ? (
                       <Text variant="caption" tone="muted">
-                        {t(pk('me_money:SET-18.review_elsewhere'))}
+                        {t('me_money:SET-18.review_elsewhere')}
                       </Text>
                     ) : null}
                   </View>

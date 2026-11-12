@@ -6,7 +6,7 @@ import { router, type Href } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { Linking, Platform, StyleSheet, View } from 'react-native';
 
-import { pk, problemOf, problemText } from '../src/features/guardian/services';
+import { problemOf, problemText } from '../src/features/guardian/services';
 import { createEphemeralSession } from '../src/features/guardian/session';
 import { GuardianSignIn } from '../src/features/guardian/ui';
 import { useApp, useT } from '../src/services/context';
@@ -98,7 +98,7 @@ export default function DeleteAccount() {
         await g.signOut();
         setConfirmed(false);
         setProof(null);
-        setError(t(pk('auth:AUTH-15.reauth_required')));
+        setError(t('auth:AUTH-15.reauth_required'));
       } else setError(problemText(t, problemOf(err)));
     } finally {
       setBusy(false);
@@ -139,7 +139,7 @@ export default function DeleteAccount() {
           </View>
         ) : (
           <>
-            <Text variant="body">{t(pk('auth:AUTH-15.reauth_required'))}</Text>
+            <Text variant="body">{t('auth:AUTH-15.reauth_required')}</Text>
             <GuardianSignIn signIn={reauth} disabled={!online} error={error} />
             {apple ? <AppleButton disabled={!online} onPress={() => void reauthApple()} testID="auth15-apple" /> : null}
           </>
@@ -217,7 +217,7 @@ export default function DeleteAccount() {
       </Stack>
       {!online ? (
         <Text variant="body" tone="muted" testID="auth13-offline">
-          {t(pk('auth:AUTH-13.offline'))}
+          {t('auth:AUTH-13.offline')}
         </Text>
       ) : null}
     </Screen>

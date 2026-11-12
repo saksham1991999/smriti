@@ -4,7 +4,6 @@ import { router, type Href } from 'expo-router';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { pk } from '../../../src/features/guardian/services';
 import { loadLeagueResult } from '../../../src/features/social/services';
 import { crestFor, useLocale, SocialGate } from '../../../src/features/social/ui';
 import { useApp, useT } from '../../../src/services/context';
@@ -32,7 +31,7 @@ function LeagueResult() {
   const pet = app.store.getState().pet;
   if (q.isPending) return <Screen testID="SOC-09"><Spinner label={t('tutor_social:SOC-09.continue')} /></Screen>;
   const name = r?.tier_name[locale] ?? '';
-  const title = !r ? t(pk('tutor_social:SOC-09.none')) : r.result === 'promoted' ? t('tutor_social:SOC-09.promoted_title', { tier_name: name }) : r.result === 'stayed' ? t('tutor_social:SOC-09.stayed_title', { tier_name: name }) : t('tutor_social:SOC-09.demoted_title', { tier_name: name });
+  const title = !r ? t('tutor_social:SOC-09.none') : r.result === 'promoted' ? t('tutor_social:SOC-09.promoted_title', { tier_name: name }) : r.result === 'stayed' ? t('tutor_social:SOC-09.stayed_title', { tier_name: name }) : t('tutor_social:SOC-09.demoted_title', { tier_name: name });
   return (
     <Screen testID="SOC-09" footer={<Button label={t('tutor_social:SOC-09.continue')} onPress={done} testID="soc09-continue" />}>
       {q.isError ? <Banner tone="offline" icon="WifiSlash" text={t('tutor_social:SOC-15.offline')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void q.refetch() }} /> : null}

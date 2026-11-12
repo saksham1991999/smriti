@@ -5,7 +5,7 @@ import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { answerLinkRequest, claimLinkRequest, loadNotice, loadTeenLinkRequests, pk, problemOf, problemText, type Problem } from '../../src/features/guardian/services';
+import { answerLinkRequest, claimLinkRequest, loadNotice, loadTeenLinkRequests, problemOf, problemText, type Problem } from '../../src/features/guardian/services';
 import { guardianKeys } from '../../src/features/guardian/ui';
 import { Field } from '../../src/features/shared/Field';
 import { useApp, useT } from '../../src/services/context';
@@ -101,7 +101,7 @@ export default function LinkRequest() {
         <Stack gap={16}>
           <View accessibilityLiveRegion="polite">
             <Text variant="title" heading testID="auth27-answered">
-              {answered === 'accepted' ? t(pk('auth:AUTH-27.linked')) : t('auth:AUTH-27.no_result')}
+              {answered === 'accepted' ? t('auth:AUTH-27.linked') : t('auth:AUTH-27.no_result')}
             </Text>
           </View>
           <Button label={t('auth:AUTH-23.continue')} onPress={leave} testID="auth27-done" />
@@ -128,14 +128,14 @@ export default function LinkRequest() {
         <Stack gap={16}>
           {list.data ? (
             <Text variant="body" tone="muted" testID="auth27-empty">
-              {t(pk('auth:AUTH-27.empty'))}
+              {t('auth:AUTH-27.empty')}
             </Text>
           ) : null}
           <Card>
             <Stack gap={12}>
-              <Text variant="heading">{t(pk('auth:AUTH-27.code_heading'))}</Text>
-              <Field label={t(pk('auth:AUTH-27.code_label'))} value={code} onChangeText={setCode} autoCapitalize="characters" autoCorrect={false} maxLength={12} testID="auth27-code" />
-              <Button variant="secondary" label={t(pk('auth:AUTH-27.code_submit'))} loading={busy} disabled={!code.trim() || busy || !online} onPress={() => void claim(code)} testID="auth27-claim" />
+              <Text variant="heading">{t('auth:AUTH-27.code_heading')}</Text>
+              <Field label={t('auth:AUTH-27.code_label')} value={code} onChangeText={setCode} autoCapitalize="characters" autoCorrect={false} maxLength={12} testID="auth27-code" />
+              <Button variant="secondary" label={t('auth:AUTH-27.code_submit')} loading={busy} disabled={!code.trim() || busy || !online} onPress={() => void claim(code)} testID="auth27-claim" />
             </Stack>
           </Card>
         </Stack>

@@ -5,7 +5,6 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { endDuo, loadDuos, nudgeDuo, personName } from '../../../../src/features/social/services';
-import { pk } from '../../../../src/features/guardian/services';
 import { avatarOf, CheerSheet, socialKeys, SocialGate } from '../../../../src/features/social/ui';
 import { useApp, useT } from '../../../../src/services/context';
 import { BackHeader, Screen, Stack } from '../../../../src/ui/Screen';
@@ -37,7 +36,7 @@ function DuoDetail() {
     return (
       <Screen testID="SOC-25">
         <BackHeader title={t('tutor_social:SOC-12.title')} backLabel={t('ui:common.back')} onBack={back} />
-        {duos.isError ? <Banner tone="offline" icon="WifiSlash" text={t('tutor_social:SOC-15.offline')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void duos.refetch() }} /> : <Text variant="body" testID="soc25-missing">{t(pk('tutor_social:SOC-25.missing'))}</Text>}
+        {duos.isError ? <Banner tone="offline" icon="WifiSlash" text={t('tutor_social:SOC-15.offline')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void duos.refetch() }} /> : <Text variant="body" testID="soc25-missing">{t('tutor_social:SOC-25.missing')}</Text>}
       </Screen>
     );
   }

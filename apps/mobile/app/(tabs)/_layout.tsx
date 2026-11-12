@@ -19,7 +19,7 @@ export default function TabsLayout() {
   // A deep link into the tabs before onboarding is done goes back to the step it stopped at.
   if (step && step !== 'done') return <Redirect href={STEP_ROUTE[step] as Href} />;
   const all: Record<string, NavItem> = {
-    learn: { key: 'learn', label: app.tPending('learn:WEB-01.tab_learn'), icon: 'House' },
+    learn: { key: 'learn', label: app.t('learn:WEB-01.tab_learn'), icon: 'House' },
     labs: { key: 'labs', label: app.t('memory_labs:LAB-01.title'), icon: 'Flask' },
     practice: { key: 'practice', label: app.t('practice:PRC-01.title'), icon: 'Exam' },
     friends: { key: 'friends', label: app.t('tutor_social:SOC-01.title'), icon: 'UsersThree' },

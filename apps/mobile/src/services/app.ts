@@ -526,8 +526,6 @@ export class SmritiApp {
   languageName = (l: 'en' | 'hi'): string => this.i18n.i18n.t('learn:WEB-01.language_button', { lng: l === 'en' ? 'hi' : 'en' }) as string;
 
   /** WEB-01 and WEB-02 keys, cast by hand. The shared catalogue has them now, so callers can use `t`. */
-  tPending = (key: `learn:WEB-01.${string}` | `learn:WEB-02.${string}`, values?: MessageValues): string => this.t(key as MessageKey, values);
-
   appName(): string {
     return this.deps.variant.appName[this.ui.getState().locale];
   }

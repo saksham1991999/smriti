@@ -273,10 +273,10 @@ function Hero({
       case 'goal_met':
         return { eyebrow: t('learn:HOME-01.hero_goal_met.1'), action: t('learn:HOME-01.hero_goal_met.3') };
       default:
-        return { eyebrow: t('learn:HOME-01.hero_next_topic.1'), action: app.tPending('learn:WEB-01.start') };
+        return { eyebrow: t('learn:HOME-01.hero_next_topic.1'), action: app.t('learn:WEB-01.start') };
     }
   })();
-  const meta = [subject?.name, minutes ? app.tPending('learn:WEB-01.minutes', { n: minutes }) : null].filter(Boolean).join(' · ');
+  const meta = [subject?.name, minutes ? app.t('learn:WEB-01.minutes', { n: minutes }) : null].filter(Boolean).join(' · ');
   return (
     <ContinueCard
       subject={subject?.colorFamily ?? 'physics'}

@@ -65,9 +65,9 @@ export function GuardianSignIn({ signIn, disabled, error }: { signIn: (dev?: { e
     <Stack gap={12}>
       {dev ? (
         <>
-          <Field label={app.tPending('learn:WEB-01.dev_email')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" testID="guardian-dev-email" />
-          <Field label={app.tPending('learn:WEB-01.dev_name')} value={name} onChangeText={setName} testID="guardian-dev-name" />
-          <Button label={app.tPending('learn:WEB-01.dev_submit')} disabled={!email.includes('@') || busy || disabled} loading={busy} onPress={() => void go({ email, name })} testID="guardian-dev-submit" />
+          <Field label={app.t('learn:WEB-01.dev_email')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" testID="guardian-dev-email" />
+          <Field label={app.t('learn:WEB-01.dev_name')} value={name} onChangeText={setName} testID="guardian-dev-name" />
+          <Button label={app.t('learn:WEB-01.dev_submit')} disabled={!email.includes('@') || busy || disabled} loading={busy} onPress={() => void go({ email, name })} testID="guardian-dev-submit" />
         </>
       ) : (
         <GoogleButton loading={busy} disabled={busy || disabled} onPress={() => void go()} platform={app.deps.platform} testID="guardian-google" />

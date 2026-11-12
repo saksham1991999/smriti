@@ -77,15 +77,15 @@ export function problemText(t: (k: MessageKey, v?: MessageValues) => string, p: 
     case 'notice_outdated':
       return t('auth:AUTH-20.notice_changed');
     case 'not_needed':
-      return t(pk('auth:AUTH-27.adult'));
+      return t('auth:AUTH-27.adult');
     case 'teen_only':
-      return t(pk('auth:AUTH-27.teen_only'));
+      return t('auth:AUTH-27.teen_only');
     case 'managed':
       return t('auth:AUTH-24.child_side_line_shown_to_the_child_before_set_13');
     case 'age_unknown':
-      return t(pk('auth:AUTH-18.age_unknown'));
+      return t('auth:AUTH-18.age_unknown');
     case 'not_found':
-      return t(pk('auth:AUTH-27.code_invalid'));
+      return t('auth:AUTH-27.code_invalid');
     case 'rate_limited':
     case 'retry_later':
       return t('auth:AUTH-30.too_many_line');
@@ -97,38 +97,6 @@ export function problemText(t: (k: MessageKey, v?: MessageValues) => string, p: 
       return t('auth:AUTH-30.our_side_line');
   }
 }
-
-/** Keys typed by hand. The shared catalogue has them now, so this type and its cast can go. */
-export type PendingKey =
-  | 'auth:AUTH-27.adult'
-  | 'auth:AUTH-27.teen_only'
-  | 'auth:AUTH-27.empty'
-  | 'auth:AUTH-27.code_heading'
-  | 'auth:AUTH-27.code_label'
-  | 'auth:AUTH-27.code_submit'
-  | 'auth:AUTH-27.code_invalid'
-  | 'auth:AUTH-27.linked'
-  | 'auth:AUTH-18.age_unknown'
-  | 'auth:AUTH-13.offline'
-  | 'auth:AUTH-15.reauth_required'
-  | 'me_money:SET-18.link_title'
-  | 'me_money:SET-18.link_body'
-  | 'me_money:SET-18.link_make'
-  | 'me_money:SET-18.link_qr_a11y'
-  | 'me_money:SET-18.link_share_message'
-  | 'me_money:SET-18.requests'
-  | 'me_money:SET-18.status_pending'
-  | 'me_money:SET-18.status_accepted'
-  | 'me_money:SET-18.status_accepted_no_name'
-  | 'me_money:SET-18.status_declined'
-  | 'me_money:SET-18.status_expired'
-  | 'me_money:SET-18.status_cancelled'
-  | 'me_money:SET-18.review_elsewhere'
-  | 'tutor_social:SOC-09.none'
-  | 'tutor_social:SOC-10.unavailable'
-  | 'tutor_social:SOC-25.missing'
-  | 'tutor_social:SOC-05.qr_a11y';
-export const pk = (k: PendingKey): MessageKey => k as MessageKey;
 
 // ── The teen's own consent (AUTH-18, AUTH-21, AUTH-23) ──────────────────────────────────────────
 

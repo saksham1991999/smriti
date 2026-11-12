@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { router, type Href } from 'expo-router';
 
 import { useApp, useT } from '../../services/context';
-import { dateText, loadAccountStatus, loadTeenLinkRequests, pk } from './services';
+import { dateText, loadAccountStatus, loadTeenLinkRequests } from './services';
 import { useMyConsent } from './ui';
 
 /**
@@ -33,7 +33,7 @@ export function AccountRows() {
       {scheduled ? <Banner tone="warning" icon="Warning" text={t('auth:AUTH-17.title', { date: dateText(scheduled, app.ui.getState().locale) })} action={{ label: t('auth:AUTH-17.keep'), onPress: () => router.push('/keep-account' as Href) }} testID="set-deletion-scheduled" /> : null}
       {teen ? (
         <SettingsGroup>
-          <SettingsRow title={parent ? t('auth:AUTH-27.settings_row', { parent_first_name: parent }) : t(pk('auth:AUTH-27.code_heading'))} icon="ShieldCheck" onPress={() => router.push('/consent/link-request' as Href)} testID="set-link-guardian" />
+          <SettingsRow title={parent ? t('auth:AUTH-27.settings_row', { parent_first_name: parent }) : t('auth:AUTH-27.code_heading')} icon="ShieldCheck" onPress={() => router.push('/consent/link-request' as Href)} testID="set-link-guardian" />
         </SettingsGroup>
       ) : null}
       {canDelete && !scheduled ? (

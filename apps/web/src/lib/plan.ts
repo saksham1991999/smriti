@@ -5,7 +5,7 @@
  */
 import { useEffect, useSyncExternalStore } from "react";
 import type { useNavigate } from "@tanstack/react-router";
-import { buildDailyQueue, fitPlanItems, localDate, todayActivity, type LocalPlanInput, type Plan, type PlanItem, type PlanStore } from "@smriti/app-core";
+import { buildDailyQueue, fitPlanItems, localDate, markReviewDone, todayActivity, type LocalPlanInput, type Plan, type PlanItem, type PlanStore } from "@smriti/app-core";
 import { useStoreSelector } from "@smriti/app-core/react";
 import type { Manifest } from "@smriti/content-schema";
 import type { Locale } from "@smriti/i18n";
@@ -73,17 +73,6 @@ export async function resetPlan(s: Pick<Services, "planStore">): Promise<void> {
   seenDone = null;
   loaded = null;
   await s.planStore.getState().reset();
-}
-
-/**
- * MEM-04 (contract "Done tracking", as mobile's `markReviewDone`): the plan's review item is done
- * when today's queue is empty or today's ratings reach its card count. A capped session is not enough.
- */
-export async function markReviewDone(store: PlanStore, left: { queue: number; ratedToday: number }): Promise<void> {
-  const st = store.getState();
-  const item = st.plan?.items.find((i) => i.kind === "review");
-  if (!item || st.doneIds.has(item.id)) return;
-  if (left.queue === 0 || left.ratedToday >= (item.ref.cards ?? 0)) await st.markDoneLocal(item.id);
 }
 
 /** `markReviewDone` with today's queue and ratings read from this device (as Home's review queue). */

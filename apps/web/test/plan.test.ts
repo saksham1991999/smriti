@@ -6,12 +6,12 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { InMemoryStorage, createPlanStore, planHttpApi, type Plan, type PlanItem, type PlanStore } from "@smriti/app-core";
+import { InMemoryStorage, createPlanStore, markReviewDone, planHttpApi, type Plan, type PlanItem, type PlanStore } from "@smriti/app-core";
 import type { Services } from "../src/boot/services";
 import { connectGoogle } from "../src/lib/auth";
 import type { Manifest } from "@smriti/content-schema";
 import { createFakeApi } from "../src/dev/fake-api";
-import { laterIds, localPlanInput, markReviewDone, pendingText, planTarget, publishPlanFacts, resetPlan, seenDoneIds, topicOfConcept, watchPlanDay, type PlanFacts } from "../src/lib/plan";
+import { laterIds, localPlanInput, pendingText, planTarget, publishPlanFacts, resetPlan, seenDoneIds, topicOfConcept, watchPlanDay, type PlanFacts } from "../src/lib/plan";
 
 const manifest = { topics: { "t.a": { depth: { "c.1": 1, "c.2": 2 } }, "t.b": { depth: { "c.3": 1 } } } } as unknown as Manifest;
 const item = (over: Partial<PlanItem>): PlanItem => ({ id: "x", kind: "learn", minutes: 4, ref: {}, route: "LES-01", ...over });

@@ -386,3 +386,14 @@ export function planHttpApi(o: PlanHttpOptions): PlanApi {
     change: (c, key) => call('POST', '/v1/plan/today/changes', c, key),
   };
 }
+
+/**
+ * MEM-04 (contract "Done tracking"): the plan's review item is done
+ * when today's queue is empty or today's ratings reach its card count. A capped session is not enough.
+ */
+export async function markReviewDone(store: PlanStore, left: { queue: number; ratedToday: number }): Promise<void> {
+  const st = store.getState();
+  const item = st.plan?.items.find((i) => i.kind === 'review');
+  if (!item || st.doneIds.has(item.id)) return;
+  if (left.queue === 0 || left.ratedToday >= (item.ref.cards ?? 0)) await st.markDoneLocal(item.id);
+}

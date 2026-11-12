@@ -8,7 +8,7 @@ import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AppState, StyleSheet, View } from 'react-native';
 
-import { markReviewDone } from '../src/features/plan/done';
+import { markReviewDoneOnDevice } from '../src/features/plan/done';
 import { useApp, useT } from '../src/services/context';
 import { clock } from '../src/services/drill';
 import type { Confidence } from '../src/services/mocks';
@@ -131,7 +131,7 @@ export default function Review() {
   const finish = async () => {
     await commit();
     setDone(true);
-    if (!rescue) void markReviewDone(app);
+    if (!rescue) void markReviewDoneOnDevice(app);
     if (rescue && items) await reviews.finishRescue(items.length, app.now() - startedAt.current);
     void queries.invalidateQueries({ queryKey: ['smriti', 'memory'] });
   };

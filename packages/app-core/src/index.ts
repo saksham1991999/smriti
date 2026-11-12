@@ -22,6 +22,7 @@ export * from './sync/client';
 
 export * from './auth/types';
 export * from './auth/supabase';
+export * from './auth/supabaseConfig';
 export * from './auth/dev';
 export * from './auth/merge';
 export * from './auth/softPrompt';

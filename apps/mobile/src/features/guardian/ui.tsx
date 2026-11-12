@@ -5,7 +5,7 @@ import { Button, Chip, GoogleButton, Icon, Illustration, OptionCard, PetLine, Sh
 import type { IconName } from '@smriti/tokens/ui';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useState, type ReactNode } from 'react';
-import { Linking, Platform, StyleSheet, View } from 'react-native';
+import { Linking, StyleSheet, View } from 'react-native';
 
 import { useApp, useT } from '../../services/context';
 import { Stack } from '../../ui/Screen';
@@ -76,7 +76,7 @@ export function GuardianSignIn({ signIn, disabled, error }: { signIn: (dev?: { e
           <Button label={app.tPending('learn:WEB-01.dev_submit')} disabled={!email.includes('@') || busy || disabled} loading={busy} onPress={() => void go({ email, name })} testID="guardian-dev-submit" />
         </>
       ) : (
-        <GoogleButton loading={busy} disabled={busy || disabled} onPress={() => void go()} platform={Platform.OS === 'web' ? 'web' : Platform.OS === 'ios' ? 'ios' : 'android'} testID="guardian-google" />
+        <GoogleButton loading={busy} disabled={busy || disabled} onPress={() => void go()} platform={app.deps.platform} testID="guardian-google" />
       )}
       {shown ? (
         <View accessibilityLiveRegion="polite">

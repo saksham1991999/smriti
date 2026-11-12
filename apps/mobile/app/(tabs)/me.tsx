@@ -86,7 +86,7 @@ export default function Me() {
             <Text variant="body" tone="muted">
               {t('me_money:ME-01.guest_card_body', { pet: pet?.name ?? '' })}
             </Text>
-            <GoogleButton onPress={goSignIn} platform={Platform.OS === 'web' ? 'web' : Platform.OS === 'ios' ? 'ios' : 'android'} testID="me-google" />
+            <GoogleButton onPress={goSignIn} platform={app.deps.platform} testID="me-google" />
             <TrustLine />
           </View>
         </Card>

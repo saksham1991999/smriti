@@ -160,7 +160,7 @@ export default function SignIn() {
     devForm
   ) : (
     <>
-      {showGoogle ? <GoogleButton loading={busy} disabled={busy} onPress={google} platform={Platform.OS === 'web' ? 'web' : Platform.OS === 'ios' ? 'ios' : 'android'} testID="google-button" /> : null}
+      {showGoogle ? <GoogleButton loading={busy} disabled={busy} onPress={google} platform={app.deps.platform} testID="google-button" /> : null}
       {appleAuth && apple ? <AppleButton loading={busy} disabled={busy} onPress={() => void run(() => app.continueWithApple())} testID="apple-button" /> : null}
       <Button variant="secondary" label={soft ? t('auth:AUTH-01.later') : t('auth:AUTH-02.back')} onPress={() => void later()} fullWidth testID="auth-later" />
       <TrustLine />

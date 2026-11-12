@@ -3,7 +3,7 @@ import { useAppStore, useStoreSelector } from '@smriti/app-core/react';
 import { Banner, Button, GoogleButton, Illustration, Text, TrustLine, useTheme } from '@smriti/ui-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { parentSession, type PinResult } from '../../src/features/parent/session';
 import { Field } from '../../src/features/shared/Field';
@@ -141,7 +141,7 @@ export default function GrownUps() {
     actions = (
       <Stack gap={12}>
         {!online ? <Banner tone="offline" icon="WifiSlash" text={t('me_money:SET-13.needs_internet')} testID="set13-offline" /> : null}
-        <GoogleButton loading={busy} disabled={busy || !online} onPress={() => void google()} platform={Platform.OS === 'web' ? 'web' : Platform.OS === 'ios' ? 'ios' : 'android'} testID="set13-google" />
+        <GoogleButton loading={busy} disabled={busy || !online} onPress={() => void google()} platform={app.deps.platform} testID="set13-google" />
         <TrustLine />
       </Stack>
     );

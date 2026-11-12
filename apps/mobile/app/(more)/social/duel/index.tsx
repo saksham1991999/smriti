@@ -35,13 +35,24 @@ export default function DuelSetup() {
 
   useEffect(() => {
     if (queue?.state !== 'waiting' || queue.timed_out) return;
+    // One poll at a time, and none after a match: a slow answer must not open the duel twice.
+    let polling = false;
+    let matched = false;
     const timer = setInterval(() => {
-      void randomState(app).then((q) => {
-        if (q.state === 'matched' && q.duel) {
-          app.track('duel_match_wait', { result: 'found', wait_ms: app.deps.clock() - started.current });
-          open(q.duel.id);
-        } else setQueue(q);
-      });
+      if (polling || matched) return;
+      polling = true;
+      void randomState(app)
+        .then((q) => {
+          if (matched) return;
+          if (q.state === 'matched' && q.duel) {
+            matched = true;
+            clearInterval(timer);
+            app.track('duel_match_wait', { result: 'found', wait_ms: app.deps.clock() - started.current });
+            open(q.duel.id);
+          } else setQueue(q);
+        })
+        .catch(() => undefined)
+        .finally(() => { polling = false; });
     }, 1000);
     return () => clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps

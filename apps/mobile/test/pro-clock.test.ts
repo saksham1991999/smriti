@@ -14,3 +14,15 @@ test('setting the device clock back does not bring an ended Pro back', async () 
   expect(Number(await app.deps.stores.kv.get('clock.latest-seen.v1'))).toBeGreaterThan(0);
   app.stop();
 });
+
+test('a clock that ran ahead once does not lock out Pro after it is corrected online', async () => {
+  const { app, clock } = createTestApp();
+  const real = clock.now;
+  clock.now = real + 365 * 86_400_000; // booted once with the clock a year ahead
+  await app.boot();
+  clock.now = real;
+  app.store.getState().patch('entitlement', { plan: 'pro', status: 'active', pro_until: new Date(real + 30 * 86_400_000).toISOString() } as never);
+  expect(app.isPro()).toBe(true);
+  expect(Number(await app.deps.stores.kv.get('clock.latest-seen.v1'))).toBe(real);
+  app.stop();
+});

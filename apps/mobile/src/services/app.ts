@@ -558,11 +558,19 @@ export class SmritiApp {
   }
 
   isPro(): boolean {
-    // Never earlier than a time this device has already seen: a clock set back does not extend Pro.
-    this.latestSeen = Math.max(this.latestSeen, this.deps.clock());
+    const clock = this.deps.clock();
+    const online = this.deps.network.isOnline();
+    if (online && this.latestSeen > clock) {
+      // Online, the server's entitlement status decides; a time saved while the clock ran ahead is
+      // corrected so it cannot lock out a paying student later.
+      this.latestSeen = clock;
+      void this.deps.stores.kv.set(LATEST_SEEN_KEY, String(clock)).catch(() => undefined);
+    }
+    // Offline, never earlier than a time this device has already seen: a clock set back does not extend Pro.
+    this.latestSeen = Math.max(this.latestSeen, clock);
     return isPro(this.store.getState().entitlement, {
-      now: this.latestSeen,
-      online: this.deps.network.isOnline(),
+      now: online ? clock : this.latestSeen,
+      online,
       offlineGraceDays: this.flags.get('billing.offline_grace_days'),
     });
   }

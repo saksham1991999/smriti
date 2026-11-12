@@ -29,7 +29,8 @@ function Username() {
   const app = useApp();
   const t = useT();
   const qc = useQueryClient();
-  const me = useQuery({ queryKey: ['social', 'me'], queryFn: () => unwrap(app.api.POST('/v1/social/me/first-visit')) });
+  // A POST behind a query: no automatic retries, so a failure does not send it three more times.
+  const me = useQuery({ queryKey: ['social', 'me'], queryFn: () => unwrap(app.api.POST('/v1/social/me/first-visit')), retry: false });
   const adult = app.store.getState().profile?.age_band === '18p';
   const [handle, setHandle] = useState('');
   const [discoverable, setDiscoverable] = useState(true);

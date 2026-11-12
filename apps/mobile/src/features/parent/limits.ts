@@ -73,15 +73,13 @@ export class DeviceLimits {
     await this.load();
     try {
       const limits = await unwrap(this.app.api.GET('/v1/me/limits'));
-      const use = timeUseFor(this.store.getState().use, this.app.today());
+      await this.app.deps.stores.kv.set(LIMITS_KEY, JSON.stringify(limits));
       // The server counts synced minutes from every device; the device counts unsynced ones.
-      const merged: TimeUse = {
+      await this.updateUse((use) => ({
         ...use,
         usedMinutes: Math.max(use.usedMinutes, limits.minutes_today),
         extraMinutes: Math.max(use.extraMinutes, limits.extra_minutes),
-      };
-      await this.app.deps.stores.kv.set(LIMITS_KEY, JSON.stringify(limits));
-      await this.saveUse(merged);
+      }));
       this.store.setState({ limits, request: limits.request ?? null });
       return limits;
     } catch {
@@ -106,8 +104,7 @@ export class DeviceLimits {
 
   /** One more active minute on this device. */
   async addMinutes(minutes: number): Promise<void> {
-    const u = this.use();
-    await this.saveUse({ ...u, usedMinutes: u.usedMinutes + minutes });
+    await this.updateUse((u) => ({ ...u, usedMinutes: u.usedMinutes + minutes }));
   }
 
   state(inActivity: boolean): TimeLimitState {
@@ -127,8 +124,7 @@ export class DeviceLimits {
       const code = (res.error as { code?: string } | undefined)?.code;
       return code === 'declined_today' ? { kind: 'declined_today' } : { kind: 'needs_internet' };
     }
-    const u = this.use();
-    await this.saveUse({ ...u, requestsToday: u.requestsToday + 1 });
+    await this.updateUse((u) => ({ ...u, requestsToday: u.requestsToday + 1 }));
     this.store.setState({ request: res.data });
     this.app.track('time_request_sent', { decision: 'sent' });
     return { kind: 'sent', request: res.data };
@@ -139,15 +135,17 @@ export class DeviceLimits {
     const limits = await this.refresh();
     const req = limits?.request ?? null;
     if (req?.status === 'allowed') {
-      const u = this.use();
-      if (u.extraMinutes < (limits?.extra_minutes ?? 0)) await this.saveUse(grantMoreTime(u, (limits?.extra_minutes ?? 0) - u.extraMinutes));
+      const granted = limits?.extra_minutes ?? 0;
+      if (this.use().extraMinutes < granted) await this.updateUse((u) => (u.extraMinutes < granted ? grantMoreTime(u, granted - u.extraMinutes) : u));
     }
     return req;
   }
 
-  private async saveUse(use: TimeUse): Promise<void> {
-    await this.app.deps.stores.kv.set(USE_KEY, JSON.stringify(use));
+  /** The store changes first, before any await, so overlapping updates each see the last one. */
+  private async updateUse(change: (u: TimeUse) => TimeUse): Promise<void> {
+    const use = change(this.use());
     this.store.setState({ use });
+    await this.app.deps.stores.kv.set(USE_KEY, JSON.stringify(use));
   }
 }
 

@@ -189,6 +189,7 @@ const PREFS_KEY = 'prefs.v1';
 type Prefs = Partial<Pick<UiState, 'themePref' | 'haptics' | 'sounds' | 'locale' | 'analyticsSince' | 'downloadWifiOnly' | 'downloadBothLanguages'>>;
 const LESSONS_KEY = 'lessons.completed.v1';
 const UPSELL_KEY = 'upsell.today.v1';
+const LATEST_SEEN_KEY = 'clock.latest-seen.v1';
 const PENDING_LINK_KEY = 'auth.pending-link.v1';
 /** Set while a sign-out or profile switch owes this device a wipe (see `changeAccount`). */
 const WIPE_KEY = 'profile.wipe-pending.v1';
@@ -236,6 +237,7 @@ export class SmritiApp {
   /** UUIDv7 ids for client-made records (tutor message ids, idempotency). */
   readonly newId: () => string;
   private readonly retryKeys = new Map<string, string>();
+  private latestSeen = 0;
   /** Today's plan (HOME-02, HOME-03), built in features/plan/store.ts. */
   readonly planStore: PlanStore;
   flags: Flags = defaultFlags;
@@ -385,6 +387,8 @@ export class SmritiApp {
     const prefs = parseOr<Prefs>(await kv.get(PREFS_KEY), {});
     const lessons = Number((await kv.get(LESSONS_KEY)) ?? '0');
     const upsell = parseOr<UiState['upsellsToday']>(await kv.get(UPSELL_KEY), { day: '', count: 0 });
+    this.latestSeen = Math.max(Number((await kv.get(LATEST_SEEN_KEY)) ?? 0) || 0, this.deps.clock());
+    await kv.set(LATEST_SEEN_KEY, String(this.latestSeen));
     const locale = onboarding.locale ?? prefs.locale ?? 'en';
     await this.i18n.setLocale(locale);
     const session = await this.auth.getSession().catch(() => null);
@@ -556,8 +560,10 @@ export class SmritiApp {
   }
 
   isPro(): boolean {
+    // Never earlier than a time this device has already seen: a clock set back does not extend Pro.
+    this.latestSeen = Math.max(this.latestSeen, this.deps.clock());
     return isPro(this.store.getState().entitlement, {
-      now: this.deps.clock(),
+      now: this.latestSeen,
       online: this.deps.network.isOnline(),
       offlineGraceDays: this.flags.get('billing.offline_grace_days'),
     });

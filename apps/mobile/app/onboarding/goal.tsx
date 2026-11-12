@@ -7,6 +7,7 @@ import { goalsFor } from '../../src/content/catalogue';
 import { useApp, useT, useUiState } from '../../src/services/context';
 import { categoryIllustration } from '../../src/services/exams';
 import { questionSteps, STEP_ROUTE } from '../../src/services/onboarding';
+import { useBusy } from '../../src/ui/hooks';
 import { OnboardingFrame } from '../../src/ui/Onboarding';
 
 const CLASS_GROUPS: { key: 'group_little_learners' | 'group_middle' | 'group_senior'; classes: number[] }[] = [
@@ -49,10 +50,12 @@ export default function Goal() {
     return t('onboarding:ONB-02.reaction_government_jobs');
   })();
 
-  const next = async () => {
-    const s = await app.answerGoal(goals, goals.includes('school') ? schoolClass : null);
-    router.push(STEP_ROUTE[s.step] as Href);
-  };
+  const [busy, run] = useBusy();
+  const next = () =>
+    run(async () => {
+      const s = await app.answerGoal(goals, goals.includes('school') ? schoolClass : null);
+      router.push(STEP_ROUTE[s.step] as Href);
+    });
 
   return (
     <OnboardingFrame
@@ -62,7 +65,7 @@ export default function Goal() {
       headline={t('onboarding:ONB-02.headline')}
       helper={t('onboarding:ONB-02.helper')}
       petLine={reaction}
-      footer={<Button label={t('onboarding:ONB-02.primary')} disabled={goals.length === 0} onPress={() => void next()} fullWidth testID="goal-continue" />}
+      footer={<Button label={t('onboarding:ONB-02.primary')} disabled={goals.length === 0 || busy} onPress={() => void next()} fullWidth testID="goal-continue" />}
     >
       <View style={styles.grid}>
         {options.map((e) => (

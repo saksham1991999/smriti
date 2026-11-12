@@ -658,8 +658,9 @@ export class SmritiApp {
     const cur = this.ui.getState().onboarding;
     let next: OnboardingState = { ...cur, ...patch };
     if (advanceFrom) next = { ...next, step: nextStep(advanceFrom, next) };
-    await writeOnboarding(this.deps.stores.kv, next);
+    // The store first, before the await: an overlapping update builds on this one, not on `cur`.
     this.ui.setState({ onboarding: next });
+    await writeOnboarding(this.deps.stores.kv, next);
     return next;
   }
 

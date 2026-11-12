@@ -62,6 +62,14 @@ export function provideVoiceTransport(app: SmritiApp, t: VoiceTransport): void {
 
 type Turn = S['TranscriptTurn'];
 const TURN_MAX = 4000;
+/** A connect that has not opened by then fails like a dropped socket. */
+const CONNECT_TIMEOUT_MS = 20_000;
+
+function withTimeout<T>(work: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const expired = new Promise<never>((_, reject) => { timer = setTimeout(() => reject(new Error('connect_timeout')), ms); });
+  return Promise.race([work, expired]).finally(() => clearTimeout(timer));
+}
 
 export function createVoiceSession(app: SmritiApp): VoiceSession {
   const store = createStore<VoiceState>(() => ({ kind: 'idle' }));
@@ -71,8 +79,9 @@ export function createVoiceSession(app: SmritiApp): VoiceSession {
   let connectStarted = 0;
   let capTimer: ReturnType<typeof setTimeout> | null = null;
   let flashcards = 0;
-  // The screen closed while connecting: whatever connects afterwards is shut at once.
-  let cancelled = false;
+  // Each start() takes a number; end() or a newer start() makes an older run stale, so it stops and
+  // never connects a second session or overwrites the newer state.
+  let generation = 0;
   // Live captions, joined per speaker: the transcript AI-15 can show (the server screens and stores it).
   let turns: Turn[] = [];
 
@@ -88,30 +97,32 @@ export function createVoiceSession(app: SmritiApp): VoiceSession {
   const session: VoiceSession = {
     store,
     async start(contextRef = null) {
-      cancelled = false;
+      const run = ++generation;
+      const stale = () => run !== generation;
+      const failNow = (reason: VoiceUnavailable, quota: VoiceQuota | null) => (stale() ? undefined : fail(reason, quota));
       if (!app.deps.network.isOnline()) return fail('offline', null);
       store.setState({ kind: 'checking' }, true);
       await app.ensureSession();
       const q = await app.api.GET('/v1/voice/quota').catch(() => null);
       const quota = q?.data ?? null;
-      if (!quota) return fail(q ? 'error' : 'offline', null);
-      if (!quota.available) return fail((quota.reason as VoiceUnavailable | null) ?? 'error', quota);
-      if (!transport.available) return fail('device', quota);
-      if (cancelled) return;
+      if (!quota) return failNow(q ? 'error' : 'offline', null);
+      if (!quota.available) return failNow((quota.reason as VoiceUnavailable | null) ?? 'error', quota);
+      if (!transport.available) return failNow('device', quota);
+      if (stale()) return;
       store.setState({ kind: 'connecting', quota }, true);
       connectStarted = app.deps.clock();
       const res = await app.api.POST('/v1/voice/sessions', { body: { client_session_id: app.newId(), context_ref: contextRef, exam: app.examProfileId() } }).catch(() => null);
       if (!res?.data) {
         const reason = ((res?.error as { reason?: string } | undefined)?.reason as VoiceUnavailable | undefined) ?? 'error';
-        return fail(reason, quota);
+        return failNow(reason, quota);
       }
-      if (cancelled) return;
+      if (stale()) return;
       const minted = res.data;
       id = minted.id;
       turns = [];
       flashcards = 0;
       try {
-        await transport.connect(minted, {
+        await withTimeout(transport.connect(minted, {
           onState: (activity) => {
             const s = store.getState();
             if (s.kind === 'live') store.setState({ ...s, activity }, true);
@@ -127,12 +138,12 @@ export function createVoiceSession(app: SmritiApp): VoiceSession {
             if (call.name === 'queue_cards') flashcards += 1;
             return out.data.result;
           },
-        });
+        }), CONNECT_TIMEOUT_MS);
       } catch {
         transport.close();
-        return cancelled ? undefined : fail('error', quota);
+        return failNow('error', quota);
       }
-      if (cancelled) return transport.close();
+      if (stale()) return transport.close();
       app.track('voice_session_started', { connect_ms: app.deps.clock() - connectStarted });
       store.setState({ kind: 'live', quota, activity: 'listening', muted: false, startedAt: app.deps.clock() }, true);
       // The server sized this session to its cap or to today's time left, whichever is less.
@@ -148,7 +159,7 @@ export function createVoiceSession(app: SmritiApp): VoiceSession {
     async end(reason = 'user') {
       const s = store.getState();
       if (s.kind === 'checking' || s.kind === 'connecting') {
-        cancelled = true;
+        generation += 1;
         transport.close();
         store.setState({ kind: 'idle' }, true);
         return;

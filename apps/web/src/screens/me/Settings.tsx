@@ -25,8 +25,7 @@ import {
 import { useLinkRequests } from "../auth/LinkRequest";
 import { useServices } from "../../boot/context";
 import { SoftPromptSheet, useAgeBand } from "../../components/SignIn";
-import { ApiError } from "../../lib/api";
-import { ApiError as ClientApiError } from "@smriti/api-client";
+import { ApiError } from "@smriti/api-client";
 import { useManifest } from "../../lib/content";
 import { eraseGuest, requestDeletion, savedEmail, signOut } from "../../lib/auth";
 import { formatDate, parts, useI18n } from "../../lib/i18n";
@@ -172,7 +171,7 @@ export function Settings() {
       await eraseGuest(s);
       void navigate({ to: "/welcome", replace: true });
     } catch (err) {
-      const message = err instanceof ClientApiError && err.code === "guest_merge_in_progress"
+      const message = err instanceof ApiError && err.code === "guest_merge_in_progress"
         ? "auth:AUTH-12.guest_erase_merging"
         : "auth:AUTH-12.guest_erase_failed";
       toast.show(t(message), { tone: "error" });

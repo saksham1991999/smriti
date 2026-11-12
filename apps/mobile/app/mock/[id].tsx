@@ -38,7 +38,9 @@ export default function MockDetailScreen() {
     try {
       const lang = m.languages.includes(language) ? language : ((m.languages[0] as 'en' | 'hi' | undefined) ?? 'en');
       const a = await startAttempt(app, m.id, lang, examDay ? 'strict' : 'practice');
+      // The list and this detail: back within the cache time shows Resume, not a second Begin.
       void queries.invalidateQueries({ queryKey: ['smriti', 'mocks'] });
+      void queries.invalidateQueries({ queryKey: ['smriti', 'mock'] });
       router.replace({ pathname: '/attempt/[id]', params: { id: a.id } });
     } catch {
       setFailed(true);

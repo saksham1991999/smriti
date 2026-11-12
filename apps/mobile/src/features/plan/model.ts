@@ -1,4 +1,4 @@
-import { planItemCopy, planItemDeepLink, planSlot, EXAM_SOON_DAYS, type Plan, type PlanItem } from '@smriti/app-core';
+import { planItemCopy, planItemDeepLink, type PlanItem } from '@smriti/app-core';
 import type { MessageKey } from '@smriti/i18n';
 
 import type { SmritiApp } from '../../services/app';
@@ -71,35 +71,4 @@ export function needsInternet(app: SmritiApp, item: PlanItem): boolean {
     return !app.deps.content.available(app.ui.getState().locale, item.ref.topicId, mode, app.examProfileId());
   }
   return false;
-}
-
-/**
- * HOME-03 preview: the ids that still fit when the student picks `minutes`, by the contract's
- * fitting rule (review, topic, drill, mock, daily challenge; drill first when the exam is near).
- * Done and swapped items always stay. The server's rebuild may also add new items; those show
- * after [Update plan].
- */
-export function fittingIds(plan: Plan, minutes: number, doneIds: ReadonlySet<string>): Set<string> {
-  const keep = new Set(plan.items.filter((i) => doneIds.has(i.id) || i.swapped).map((i) => i.id));
-  const by = new Map(plan.items.map((i) => [planSlot(i.kind), i]));
-  let used = [...keep].reduce((n, id) => n + (plan.items.find((i) => i.id === id)?.minutes ?? 0), 0);
-  const fits = (i: PlanItem | undefined, rule: (i: PlanItem) => boolean) => {
-    if (!i || keep.has(i.id) || !rule(i)) return;
-    keep.add(i.id);
-    used += i.minutes;
-  };
-  fits(by.get('review'), () => true);
-  const topic = () => fits(by.get('topic'), () => used < minutes || keep.size === 0);
-  const drill = () => fits(by.get('drill'), (i) => used + i.minutes <= minutes);
-  const soon = typeof plan.exam?.daysLeft === 'number' && plan.exam.daysLeft <= EXAM_SOON_DAYS;
-  if (soon) {
-    drill();
-    topic();
-  } else {
-    topic();
-    drill();
-  }
-  fits(by.get('mock'), (i) => used + i.minutes <= minutes);
-  fits(by.get('daily_challenge'), () => true);
-  return keep;
 }

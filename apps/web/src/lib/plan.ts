@@ -5,7 +5,7 @@
  */
 import { useEffect, useSyncExternalStore } from "react";
 import type { useNavigate } from "@tanstack/react-router";
-import { buildDailyQueue, buildLocalPlan, localDate, planSlot, todayActivity, type LocalPlanInput, type Plan, type PlanItem, type PlanStore } from "@smriti/app-core";
+import { buildDailyQueue, fitPlanItems, localDate, todayActivity, type LocalPlanInput, type Plan, type PlanItem, type PlanStore } from "@smriti/app-core";
 import { useStoreSelector } from "@smriti/app-core/react";
 import type { Manifest } from "@smriti/content-schema";
 import type { Locale } from "@smriti/i18n";
@@ -256,31 +256,11 @@ export function needsInternet(item: PlanItem, online: boolean): boolean {
 
 /**
  * Ids of items that drop out at `minutes` (HOME-03 "Later"), by app-core's fitting rule over the
- * current items. Done and swapped items always stay, like the server's rebuild.
+ * current items. Done and swapped items always stay, but (unlike the server) their minutes do not count.
  */
 export function laterIds(plan: Plan, minutes: number, doneIds: ReadonlySet<string>): Set<string> {
-  const of = (kind: PlanItem["kind"]) => plan.items.find((i) => i.kind === kind);
-  const review = of("review");
-  const topic = of("learn") ?? of("revise");
-  const drill = of("drill");
-  const mock = of("mock");
-  const cards = review?.ref.cards ?? 0;
-  const fitted = buildLocalPlan({
-    day: plan.day,
-    goalMinutes: plan.goalMinutes,
-    minutes,
-    reviewsDue: review ? Math.max(1, cards) : 0,
-    comebackActive: false,
-    // Chosen so the review keeps its own minutes: ceil(cards × spc / 60) = review.minutes.
-    secondsPerCard: review ? (review.minutes * 60 - 1) / Math.max(1, cards) : 0,
-    newTopic: topic?.ref.topicId ? { topicId: topic.ref.topicId, minutes: topic.minutes, mode: topic.kind === "revise" ? "quick_revision" : "deep_dive" } : null,
-    drill: drill ? { conceptIds: drill.ref.conceptIds ?? [], minutes: drill.minutes } : null,
-    mock: mock?.ref.mockId ? { mockId: mock.ref.mockId, minutes: mock.minutes } : null,
-    dailyChallengeOpen: Boolean(of("daily_challenge")),
-    examDaysLeft: plan.exam?.daysLeft ?? null,
-  });
-  const kept = new Set(fitted.items.map((i) => planSlot(i.kind)));
-  return new Set(plan.items.filter((i) => !kept.has(planSlot(i.kind)) && !doneIds.has(i.id) && !i.swapped).map((i) => i.id));
+  const stay = fitPlanItems(plan.items, minutes, plan.exam?.daysLeft);
+  return new Set(plan.items.filter((i) => !stay.has(i.id) && !doneIds.has(i.id) && !i.swapped).map((i) => i.id));
 }
 
 // ── Strings not yet in the catalogues (src/i18n-pending/plan.json) ───────────

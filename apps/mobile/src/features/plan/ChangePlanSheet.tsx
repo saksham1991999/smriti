@@ -1,4 +1,4 @@
-import { PlanChangeError, alternativeToItem, type Plan, type PlanItem } from '@smriti/app-core';
+import { PlanChangeError, alternativeToItem, fittingIds, type Plan, type PlanItem } from '@smriti/app-core';
 import type { MessageKey, MessageValues } from '@smriti/i18n';
 import { Button, Icon, PressableScale, Sheet, Text, useTheme, useUI } from '@smriti/ui-native';
 import { useEffect, useMemo, useState } from 'react';
@@ -7,7 +7,7 @@ import Animated, { LinearTransition, useAnimatedStyle, withTiming } from 'react-
 
 import { useApp, useT } from '../../services/context';
 import { useHaptics } from '../../ui/hooks';
-import { fittingIds, itemMeta, itemTitle } from './model';
+import { itemMeta, itemTitle } from './model';
 import { PlanIcon } from './ui';
 
 /** HOME-03 keys that wait in `src/i18n/pending-learn.json` until the shared catalogue has them. */

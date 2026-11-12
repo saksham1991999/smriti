@@ -128,48 +128,66 @@ export function sumMinutes(items: readonly PlanItem[]): number {
   return items.reduce((n, i) => n + i.minutes, 0);
 }
 
-export function buildLocalPlan(input: LocalPlanInput): Plan {
-  const fit = input.minutes ?? input.goalMinutes;
-  const slots: Partial<Record<PlanSlot, PlanItem>> = {};
-  let used = 0;
+/**
+ * The contract's fitting rule, the same as the server's `fit()` (services/plan.py): items in `keep`
+ * (done or swapped) are in first and their minutes count; then the review; the topic while time is
+ * left (or nothing is in yet), even if it runs over; the drill and the mock only if they fit (the
+ * drill before the topic when the exam is near); the daily challenge always. Returns the ids that stay.
+ */
+export function fitPlanItems(items: readonly PlanItem[], minutes: number, examDaysLeft: number | null | undefined, keep: ReadonlySet<string> = new Set()): Set<string> {
+  const stay = new Set(items.filter((i) => keep.has(i.id)).map((i) => i.id));
+  const by = new Map(items.map((i) => [planSlot(i.kind), i]));
+  let used = items.reduce((n, i) => n + (stay.has(i.id) ? i.minutes : 0), 0);
+  const take = (i: PlanItem | undefined, rule: (i: PlanItem) => boolean) => {
+    if (!i || stay.has(i.id) || !rule(i)) return;
+    stay.add(i.id);
+    used += i.minutes;
+  };
+  take(by.get('review'), () => true);
+  const topic = () => take(by.get('topic'), () => used < minutes || stay.size === 0);
+  const drill = () => take(by.get('drill'), (i) => used + i.minutes <= minutes);
+  if (typeof examDaysLeft === 'number' && examDaysLeft <= EXAM_SOON_DAYS) {
+    drill();
+    topic();
+  } else {
+    topic();
+    drill();
+  }
+  take(by.get('mock'), (i) => used + i.minutes <= minutes);
+  take(by.get('daily_challenge'), () => true);
+  return stay;
+}
+
+/** HOME-03 preview: the ids that stay at `minutes`. Done and swapped items always stay. */
+export function fittingIds(plan: Plan, minutes: number, doneIds: ReadonlySet<string>): Set<string> {
+  const keep = new Set(plan.items.filter((i) => doneIds.has(i.id) || i.swapped).map((i) => i.id));
+  return fitPlanItems(plan.items, minutes, plan.exam?.daysLeft, keep);
+}
+
+/** Every item the inputs offer, before fitting, in screen order. */
+function localCandidates(input: LocalPlanInput): PlanItem[] {
+  const out: PlanItem[] = [];
   if (input.reviewsDue > 0) {
     const minutes = Math.max(1, Math.ceil((input.reviewsDue * input.secondsPerCard) / 60));
-    slots.review = { id: 'review', kind: 'review', minutes, ref: { cards: input.reviewsDue }, route: input.comebackActive ? 'MEM-02' : 'MEM-03' };
-    used += minutes;
+    out.push({ id: 'review', kind: 'review', minutes, ref: { cards: input.reviewsDue }, route: input.comebackActive ? 'MEM-02' : 'MEM-03' });
   }
-  const addTopic = () => {
-    const t = input.newTopic;
-    // Added when there is time left or nothing is in the list yet; it may go over the time.
-    if (!t || (used >= fit && Object.keys(slots).length > 0)) return;
+  const t = input.newTopic;
+  if (t) {
     const kind: PlanItemKind = t.mode === 'quick_revision' ? 'revise' : 'learn';
-    slots.topic = { id: `${kind}:${t.topicId}`, kind, minutes: t.minutes, ref: { topicId: t.topicId, mode: t.mode }, route: kind === 'revise' ? 'LRN-07' : 'LES-01' };
-    used += t.minutes;
-  };
-  const addDrill = () => {
-    const d = input.drill;
-    if (!d || used + d.minutes > fit) return;
-    slots.drill = { id: 'drill', kind: 'drill', minutes: d.minutes, ref: { conceptIds: d.conceptIds }, route: 'PRC-03' };
-    used += d.minutes;
-  };
-  // Exam soon: the drill is fitted before the topic; the screen order stays the same.
-  const examSoon = typeof input.examDaysLeft === 'number' && input.examDaysLeft <= EXAM_SOON_DAYS;
-  if (examSoon) {
-    addDrill();
-    addTopic();
-  } else {
-    addTopic();
-    addDrill();
+    out.push({ id: `${kind}:${t.topicId}`, kind, minutes: t.minutes, ref: { topicId: t.topicId, mode: t.mode }, route: kind === 'revise' ? 'LRN-07' : 'LES-01' });
   }
-  if (input.mock && used + input.mock.minutes <= fit) {
-    slots.mock = { id: `mock:${input.mock.mockId}`, kind: 'mock', minutes: input.mock.minutes, ref: { mockId: input.mock.mockId }, route: 'MOCK-02' };
-    used += input.mock.minutes;
-  }
-  if (input.dailyChallengeOpen) {
-    slots.daily_challenge = { id: 'daily_challenge', kind: 'daily_challenge', minutes: 1, ref: {}, route: 'PRC-11' };
-    used += 1;
-  }
-  const items = PLAN_SLOTS.flatMap((s) => (slots[s] ? [slots[s]] : []));
-  return { day: input.day, goalMinutes: input.goalMinutes, minutes: fit, items, totalMinutes: used, source: 'local' };
+  if (input.drill) out.push({ id: 'drill', kind: 'drill', minutes: input.drill.minutes, ref: { conceptIds: input.drill.conceptIds }, route: 'PRC-03' });
+  if (input.mock) out.push({ id: `mock:${input.mock.mockId}`, kind: 'mock', minutes: input.mock.minutes, ref: { mockId: input.mock.mockId }, route: 'MOCK-02' });
+  if (input.dailyChallengeOpen) out.push({ id: 'daily_challenge', kind: 'daily_challenge', minutes: 1, ref: {}, route: 'PRC-11' });
+  return out;
+}
+
+export function buildLocalPlan(input: LocalPlanInput): Plan {
+  const fit = input.minutes ?? input.goalMinutes;
+  const all = localCandidates(input);
+  const stay = fitPlanItems(all, fit, input.examDaysLeft);
+  const items = all.filter((i) => stay.has(i.id));
+  return { day: input.day, goalMinutes: input.goalMinutes, minutes: fit, items, totalMinutes: sumMinutes(items), source: 'local' };
 }
 
 /** The first unfinished item: what the hero card follows. */

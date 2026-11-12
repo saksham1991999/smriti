@@ -203,17 +203,11 @@ export function createPlanStore(deps: PlanServiceDeps): PlanStore {
       const prev = get().plan;
       const input = await deps.localInput();
       if (!input) return prev ? show({ ...prev, minutes }) : null;
-      const fresh = buildLocalPlan({ ...input, minutes, examDaysLeft: input.examDaysLeft ?? prev?.exam?.daysLeft ?? null });
-      // Done and swapped items stay in their slots, as in the server's rebuild.
-      // ponytail: kept items do not count toward fitting the new ones (the server's rebuild counts them).
+      // Done and swapped items stay in their slots and their minutes count, as in the server's rebuild.
       const done = get().doneIds;
-      const kept = new Map((prev?.items ?? []).filter((i) => i.swapped || done.has(i.id)).map((i) => [planSlot(i.kind), i]));
-      const fresher = new Map(fresh.items.map((i) => [planSlot(i.kind), i]));
-      const items = PLAN_SLOTS.flatMap((s) => {
-        const i = kept.get(s) ?? fresher.get(s);
-        return i ? [i] : [];
-      });
-      return show({ ...serverFacts(prev), ...fresh, doneIds: prev?.doneIds ?? [], items, totalMinutes: sumMinutes(items) });
+      const kept = (prev?.items ?? []).filter((i) => i.swapped || done.has(i.id));
+      const fresh = buildLocalPlan({ ...input, minutes, examDaysLeft: input.examDaysLeft ?? prev?.exam?.daysLeft ?? null }, kept);
+      return show({ ...serverFacts(prev), ...fresh, doneIds: prev?.doneIds ?? [] });
     };
 
     const swapLocal = (itemId: string, alternativeId: string): Promise<Plan> => {

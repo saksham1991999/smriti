@@ -182,10 +182,19 @@ function localCandidates(input: LocalPlanInput): PlanItem[] {
   return out;
 }
 
-export function buildLocalPlan(input: LocalPlanInput): Plan {
+/**
+ * A plan from the device's own inputs. `kept` (done or swapped items of the plan it replaces) hold
+ * their slots and their minutes count toward the time, as in the server's rebuild.
+ */
+export function buildLocalPlan(input: LocalPlanInput, kept: readonly PlanItem[] = []): Plan {
   const fit = input.minutes ?? input.goalMinutes;
-  const all = localCandidates(input);
-  const stay = fitPlanItems(all, fit, input.examDaysLeft);
+  const keptBy = new Map(kept.map((i) => [planSlot(i.kind), i]));
+  const fresh = new Map(localCandidates(input).map((i) => [planSlot(i.kind), i]));
+  const all = PLAN_SLOTS.flatMap((s) => {
+    const i = keptBy.get(s) ?? fresh.get(s);
+    return i ? [i] : [];
+  });
+  const stay = fitPlanItems(all, fit, input.examDaysLeft, new Set(kept.map((i) => i.id)));
   const items = all.filter((i) => stay.has(i.id));
   return { day: input.day, goalMinutes: input.goalMinutes, minutes: fit, items, totalMinutes: sumMinutes(items), source: 'local' };
 }

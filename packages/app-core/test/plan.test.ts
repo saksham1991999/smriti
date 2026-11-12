@@ -322,10 +322,11 @@ describe('plan store: changes', () => {
     t.env.online = false;
     await t.s().markDoneLocal('drill');
     const plan = await t.s().changeTime(5);
-    // The fresh local plan for 5 min drops its drill, but the done server drill stays in its slot.
-    expect(ids(plan)).toEqual(['review', 'learn:phy.kin.1', 'drill', 'daily_challenge']);
-    expect(plan?.items[0]?.minutes).toBe(4);
-    expect(plan).toMatchObject({ source: 'local', minutes: 5, exam: { daysLeft: 152 }, totalMinutes: 4 + 5 + 5 + 1 });
+    // The done review and drill keep their slots and their minutes count, as in the server's fit():
+    // they already fill the 5 min, so the new topic stays out.
+    expect(ids(plan)).toEqual(['review', 'drill', 'daily_challenge']);
+    expect(plan).toMatchObject({ source: 'local', minutes: 5, exam: { daysLeft: 152 } });
+    expect(plan?.totalMinutes).toBe((plan?.items ?? []).reduce((n, i) => n + i.minutes, 0));
     expect(await pendingOf(t.storage)).toEqual([{ day: TODAY, change: { kind: 'time', minutes: 5 }, key: 'key-1' }]);
     expect(t.sent).toEqual([]);
   });

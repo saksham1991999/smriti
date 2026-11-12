@@ -5,7 +5,7 @@
  */
 import { useEffect, useSyncExternalStore } from "react";
 import type { useNavigate } from "@tanstack/react-router";
-import { buildDailyQueue, fitPlanItems, localDate, markReviewDone, todayActivity, type LocalPlanInput, type Plan, type PlanItem, type PlanStore } from "@smriti/app-core";
+import { buildDailyQueue, fittingIds, localDate, markReviewDone, todayActivity, type LocalPlanInput, type Plan, type PlanItem, type PlanStore } from "@smriti/app-core";
 import { useStoreSelector } from "@smriti/app-core/react";
 import type { Manifest } from "@smriti/content-schema";
 import type { Locale } from "@smriti/i18n";
@@ -245,12 +245,12 @@ export function needsInternet(item: PlanItem, online: boolean): boolean {
 // ── HOME-03 preview ──────────────────────────────────────────────────────────
 
 /**
- * Ids of items that drop out at `minutes` (HOME-03 "Later"), by app-core's fitting rule over the
- * current items. Done and swapped items always stay, but (unlike the server) their minutes do not count.
+ * Ids of items that drop out at `minutes` (HOME-03 "Later"), by the server's fitting rule: done and
+ * swapped items always stay and their minutes count.
  */
 export function laterIds(plan: Plan, minutes: number, doneIds: ReadonlySet<string>): Set<string> {
-  const stay = fitPlanItems(plan.items, minutes, plan.exam?.daysLeft);
-  return new Set(plan.items.filter((i) => !stay.has(i.id) && !doneIds.has(i.id) && !i.swapped).map((i) => i.id));
+  const stay = fittingIds(plan, minutes, doneIds);
+  return new Set(plan.items.filter((i) => !stay.has(i.id)).map((i) => i.id));
 }
 
 // ── Strings not yet in the catalogues (src/i18n-pending/plan.json) ───────────

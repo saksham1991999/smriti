@@ -54,9 +54,10 @@ describe("laterIds (HOME-03 preview)", () => {
     expect([...laterIds(plan, 5, new Set())]).toEqual(["drill"]);
   });
 
-  it("never drops a done or swapped item", () => {
-    expect([...laterIds(plan, 5, new Set(["drill"]))]).toEqual([]);
-    expect([...laterIds({ ...plan, items: plan.items.map((i) => (i.id === "drill" ? { ...i, swapped: true } : i)) }, 5, new Set())]).toEqual([]);
+  it("never drops a done or swapped item, and counts its minutes as the server does", () => {
+    // Review 3 + kept drill 3 already fill 5 min, so the topic goes to Later.
+    expect([...laterIds(plan, 5, new Set(["drill"]))]).toEqual(["learn:t.a"]);
+    expect([...laterIds({ ...plan, items: plan.items.map((i) => (i.id === "drill" ? { ...i, swapped: true } : i)) }, 5, new Set())]).toEqual(["learn:t.a"]);
   });
 });
 

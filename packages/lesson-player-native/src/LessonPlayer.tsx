@@ -52,7 +52,7 @@ import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { ScrollView, StyleSheet, View, type ImageSourcePropType } from "react-native";
 
 import { CardView, type SimCardData, type VideoCardData } from "./cards";
-import { PlayerProvider, sharedKey, usePlayer as usePlayerT, type PlayerContextValue, type Translate } from "./context";
+import { PlayerProvider, usePlayer as usePlayerT, type PlayerContextValue, type Translate } from "./context";
 import { canSubmit, initialDraft, QuestionView } from "./questions";
 import { CornerPet } from "./CornerPet";
 import { useNarration } from "./narration";
@@ -258,7 +258,7 @@ export function LessonPlayer(props: LessonPlayerProps) {
                 <View style={styles.kindRow}>
                   <Icon name={KIND_ICON[kind] ?? "BookBookmark"} size={16} color="subjectText" />
                   <Text variant="label" tone="subject" subject={props.subject} style={styles.grow}>
-                    {t(sharedKey(`kind_${kind === "cheat_sheet_ref" ? "cheat_sheet" : kind}`))}
+                    {t(`learn:WEB-02.kind_${kind === "cheat_sheet_ref" ? "cheat_sheet" : kind}` as MessageKey)}
                   </Text>
                   {narration.toggle ? (
                     <IconButton
@@ -301,7 +301,7 @@ export function LessonPlayer(props: LessonPlayerProps) {
                 ) : null}
                 {readOnly ? (
                   <Text variant="caption" tone="muted">
-                    {t(sharedKey("read_only_note"))}
+                    {t("learn:WEB-02.read_only_note")}
                   </Text>
                 ) : null}
                 {state.phase === "question" && !readOnly && rules.confidenceRow ? (
@@ -447,10 +447,10 @@ function Footer({
     return (
       <View style={styles.footerRow}>
         <View style={styles.grow}>
-          <Button variant="secondary" label={t(sharedKey("previous_card_a11y"))} icon="CaretLeft" onPress={() => onAction({ type: "back" })} fullWidth />
+          <Button variant="secondary" label={t("learn:WEB-02.previous_card_a11y")} icon="CaretLeft" onPress={() => onAction({ type: "back" })} fullWidth />
         </View>
         <View style={styles.grow}>
-          <Button label={t(sharedKey("next_card"))} icon="CaretRight" iconPosition="end" onPress={() => onAction({ type: "forward" })} fullWidth testID="lesson-forward" />
+          <Button label={t("learn:WEB-02.next_card")} icon="CaretRight" iconPosition="end" onPress={() => onAction({ type: "forward" })} fullWidth testID="lesson-forward" />
         </View>
       </View>
     );
@@ -462,7 +462,7 @@ function Footer({
           {rapidSummary && ratingIntervals ? <RatingButtons intervals={ratingIntervals} onRate={onRate} /> : null}
           {state.pendingTask ? (
             <Text variant="caption" tone="muted" align="center">
-              {t(sharedKey("task_first"))}
+              {t("learn:WEB-02.task_first")}
             </Text>
           ) : null}
           <Button

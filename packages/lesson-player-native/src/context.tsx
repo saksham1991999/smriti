@@ -27,10 +27,3 @@ export function usePlayer(): PlayerContextValue {
   if (!v) throw new Error("lesson-player-native components need <LessonPlayer>");
   return v;
 }
-
-/**
- * Strings the native and web players share. They are named after the web player's WEB-02 keys so
- * both read one catalogue entry; until that catalogue lands on this branch a missing key returns
- * the key (see the mobile report, "Root changes needed").
- */
-export const sharedKey = (slug: string): MessageKey => `learn:WEB-02.${slug}` as MessageKey;

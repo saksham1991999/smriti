@@ -3,7 +3,7 @@ import { ImageBrokenIcon } from "./phosphor";
 import { useState } from "react";
 import { Image, StyleSheet, View } from "react-native";
 
-import { sharedKey, usePlayer } from "./context";
+import { usePlayer } from "./context";
 
 /**
  * A card picture from `bundle.media`. Pictures are Agnes art published with the bundle; when one is
@@ -24,7 +24,7 @@ export function Media({ mediaRef, testID, maxHeight = 220 }: { mediaRef: string 
   if (!source || broken) {
     // A decorative picture adds nothing, so it simply goes away.
     if (m.decorative) return null;
-    const label = m.alt ?? t(sharedKey("media_missing"));
+    const label = m.alt ?? t("learn:WEB-02.media_missing");
     return (
       <View testID={broken ? `${testID ?? "media"}-failed` : testID} accessible accessibilityRole="image" accessibilityLabel={label} style={[styles.missing, { backgroundColor: theme.colors.surfaceSunken, borderRadius: theme.radius.md }]}>
         {broken ? <ImageBrokenIcon size={20} weight="bold" color={theme.colors.inkMuted} /> : <Icon name="FileText" size={20} color="inkMuted" />}

@@ -67,9 +67,7 @@ export default function ActivityScreen() {
     ...(subject ? { subject } : {}),
     clock: app.deps.clock,
     onComplete,
-    // The story's completion lands in an effect after [Done]: leave on the next tick so it is
-    // recorded before this screen unmounts.
-    onExit: (reason: 'close' | 'done') => (reason === 'done' ? setTimeout(leave, 0) : leave()),
+    onExit: () => leave(),
   };
 
   return (

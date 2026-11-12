@@ -2,10 +2,10 @@ import {
   AuthError, DevAuthClient, MergeCoordinator, SupabaseAuthClient,
   type IdTokenCredential, type KeyValueStore, type MergeOutcome,
 } from '@smriti/app-core';
-import { ApiError } from '@smriti/api-client';
+import { ApiError, unwrap } from '@smriti/api-client';
 
 import { createAuthClient } from '../auth/client';
-import { createMobileApiClient, unwrap } from './api';
+import { createMobileApiClient } from './api';
 import type { SmritiApp } from './app';
 
 type Result = MergeOutcome | { status: 'cancelled' };

@@ -6,7 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Field } from '../../../src/features/shared/Field';
 import { socialKeys, SocialGate } from '../../../src/features/social/ui';
-import { unwrap } from '../../../src/services/api';
+import { unwrap } from '@smriti/api-client';
 import { useApp, useT } from '../../../src/services/context';
 import { Screen, Stack } from '../../../src/ui/Screen';
 

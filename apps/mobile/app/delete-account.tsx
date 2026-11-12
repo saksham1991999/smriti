@@ -1,5 +1,5 @@
 import { useAppStore } from '@smriti/app-core/react';
-import { ApiError } from '@smriti/api-client';
+import { ApiError, unwrap } from '@smriti/api-client';
 import { AppleButton, Button, Card, Chip, Icon, Illustration, Text, TopBar, useTheme } from '@smriti/ui-native';
 import type { IconName } from '@smriti/tokens/ui';
 import { router, type Href } from 'expo-router';
@@ -9,7 +9,6 @@ import { Linking, Platform, StyleSheet, View } from 'react-native';
 import { pk, problemOf, problemText } from '../src/features/guardian/services';
 import { createEphemeralSession } from '../src/features/guardian/session';
 import { GuardianSignIn, useOnline } from '../src/features/guardian/ui';
-import { unwrap } from '../src/services/api';
 import { useApp, useT } from '../src/services/context';
 import { Screen, Stack } from '../src/ui/Screen';
 

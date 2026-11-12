@@ -1,10 +1,9 @@
-import { ApiError, type components } from '@smriti/api-client';
+import { ApiError, unwrap, type components } from '@smriti/api-client';
 import { careActionToWire, NEW_PLANT, revivalDaysLeft, revivalQuest, rulesConfigFromFlags, type PetCareAction, type PlantHealth, type PlantSection, type PlantState } from '@smriti/app-core';
 import type { Flags } from '@smriti/config';
 import { useAppStore } from '@smriti/app-core/react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 
-import { unwrap } from '../../services/api';
 import type { SmritiApp } from '../../services/app';
 import { useApp, useQueryScope } from '../../services/context';
 

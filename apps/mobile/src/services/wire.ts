@@ -7,13 +7,9 @@ import { toWireResponse, type EventEnvelope, type EventResponse } from '@smriti/
  */
 
 /**
- * `answer_submitted.response` on the wire is "the option ids, number or text key" (sync.md):
- * a list of keys, one key, a number or null (`ResponseKey` = `[A-Za-z0-9_.:-]{0,64}`).
- * lesson-core emits a tagged object, so it is flattened here without losing what was chosen.
+ * Envelope payloads as the API takes them: `answer_submitted.response` flattened by lesson-core's
+ * `toWireResponse` (the option ids, number or text key of sync.md).
  */
-export { toWireResponse };
-
-/** Envelope payloads as the API takes them. */
 export function toWireEnvelope(env: EventEnvelope): EventEnvelope {
   if (env.type !== 'answer_submitted') return env;
   const p = env.payload as { response: EventResponse };

@@ -42,4 +42,3 @@ export function createMobileApiClient(opts: {
   });
 }
 
-export { unwrap, type ApiClient };

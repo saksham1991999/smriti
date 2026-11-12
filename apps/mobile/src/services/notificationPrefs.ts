@@ -1,8 +1,7 @@
-import type { components } from '@smriti/api-client';
+import { unwrap, type components } from '@smriti/api-client';
 import { defaultQuietHours } from '@smriti/app-core';
 import { createStore } from 'zustand/vanilla';
 
-import { unwrap } from './api';
 import type { SmritiApp } from './app';
 
 type Prefs = components['schemas']['NotificationPrefs'];

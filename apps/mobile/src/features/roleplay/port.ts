@@ -1,6 +1,6 @@
 import type { RolePlayPort } from '@smriti/lesson-core';
 
-import { unwrap } from '../../services/api';
+import { unwrap } from '@smriti/api-client';
 import type { SmritiApp } from '../../services/app';
 
 /** lesson-core's `RolePlayPort` on api-client (docs/contracts/roleplay.md). */

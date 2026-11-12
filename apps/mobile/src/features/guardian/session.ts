@@ -1,7 +1,8 @@
 import { AuthError, MemoryKeyValueStore, SupabaseAuthClient, createNonce, type AuthClient, type DevIdentity } from '@smriti/app-core';
 
 import { createAuthClient } from '../../auth/client';
-import { createMobileApiClient, type ApiClient } from '../../services/api';
+import { type ApiClient } from '@smriti/api-client';
+import { createMobileApiClient } from '../../services/api';
 import type { SmritiApp } from '../../services/app';
 
 export type SignInOutcome = 'ok' | 'cancelled' | 'offline' | 'error';

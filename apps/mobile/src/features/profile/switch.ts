@@ -1,8 +1,8 @@
-import { ApiError } from '@smriti/api-client';
+import { ApiError, unwrap } from '@smriti/api-client';
 import { AuthError, DevAuthClient, MemoryKeyValueStore, SupabaseAuthClient, createNonce, createSupabaseClientForProfile, supabaseConfig, type AuthClient, type AuthSession, type DevIdentity } from '@smriti/app-core';
 
 import { withDevLinkFlag } from '../../auth/devLinkFetch';
-import { createMobileApiClient, unwrap } from '../../services/api';
+import { createMobileApiClient } from '../../services/api';
 import type { SmritiApp } from '../../services/app';
 import { emptyOnboarding, writeOnboarding, type OnboardingState } from '../../services/onboarding';
 import { deviceLimits } from '../parent/limits';

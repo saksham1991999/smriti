@@ -15,7 +15,8 @@ import {
 import { createStore, type StoreApi } from 'zustand/vanilla';
 
 import { createAuthClient } from '../../auth/client';
-import { createMobileApiClient, type ApiClient } from '../../services/api';
+import { type ApiClient } from '@smriti/api-client';
+import { createMobileApiClient } from '../../services/api';
 import type { SmritiApp } from '../../services/app';
 import { experienceFor } from '../little/experience';
 

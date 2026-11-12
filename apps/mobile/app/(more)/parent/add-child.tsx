@@ -13,7 +13,7 @@ import { parentSession } from '../../../src/features/parent/session';
 import { ParentOnly } from '../../../src/features/parent/ui';
 import { rememberClass } from '../../../src/features/profile/switch';
 import { Field } from '../../../src/features/shared/Field';
-import { unwrap } from '../../../src/services/api';
+import { unwrap } from '@smriti/api-client';
 import { useApp, useT } from '../../../src/services/context';
 import { useHaptics } from '../../../src/ui/hooks';
 import { Screen, Stack } from '../../../src/ui/Screen';

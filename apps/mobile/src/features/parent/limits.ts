@@ -10,10 +10,9 @@ import {
   type TimeLimits,
   type TimeUse,
 } from '@smriti/app-core';
-import type { components } from '@smriti/api-client';
+import { unwrap, type components } from '@smriti/api-client';
 import { createStore, type StoreApi } from 'zustand/vanilla';
 
-import { unwrap } from '../../services/api';
 import type { SmritiApp } from '../../services/app';
 
 export type MyLimits = components['schemas']['MyLimits'];

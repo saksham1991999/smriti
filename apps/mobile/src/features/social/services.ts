@@ -1,7 +1,6 @@
-import type { components } from '@smriti/api-client';
+import { unwrap, type components } from '@smriti/api-client';
 import type { MessageKey } from '@smriti/i18n';
 
-import { unwrap } from '../../services/api';
 import type { SmritiApp } from '../../services/app';
 
 type S = components['schemas'];

@@ -2,7 +2,7 @@ import { Banner, Spinner } from '@smriti/ui-native';
 import { useQuery } from '@tanstack/react-query';
 import { Redirect, router, useLocalSearchParams, type Href } from 'expo-router';
 
-import { unwrap } from '../../src/services/api';
+import { unwrap } from '@smriti/api-client';
 import { useApp, useT } from '../../src/services/context';
 import { SocialGate } from '../../src/features/social/ui';
 import { BackHeader, Screen } from '../../src/ui/Screen';

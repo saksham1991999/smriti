@@ -1,5 +1,5 @@
 import { useAppStore } from '@smriti/app-core/react';
-import { ApiError } from '@smriti/api-client';
+import { ApiError, unwrap } from '@smriti/api-client';
 import { Banner, Button, Illustration, Spinner, Text } from '@smriti/ui-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router, type Href } from 'expo-router';
@@ -8,7 +8,6 @@ import { StyleSheet } from 'react-native';
 
 import { dateText, loadAccountStatus, problemOf, problemText } from '../src/features/guardian/services';
 import { useOnline } from '../src/features/guardian/ui';
-import { unwrap } from '../src/services/api';
 import { useApp, useT } from '../src/services/context';
 import { Screen, Stack } from '../src/ui/Screen';
 

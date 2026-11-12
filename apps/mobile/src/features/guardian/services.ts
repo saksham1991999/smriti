@@ -1,8 +1,7 @@
-import { ApiError, type ApiClient, type components } from '@smriti/api-client';
+import { ApiError, unwrap, type ApiClient, type components } from '@smriti/api-client';
 import { guardianProblemFor, type GuardianProblem } from '@smriti/app-core';
 import type { MessageKey, MessageValues } from '@smriti/i18n';
 
-import { unwrap } from '../../services/api';
 import type { SmritiApp } from '../../services/app';
 import { parentSession } from '../parent/session';
 

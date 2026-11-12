@@ -4,7 +4,7 @@ import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { unwrap } from '../../src/services/api';
+import { unwrap } from '@smriti/api-client';
 import { useApp, useT } from '../../src/services/context';
 import { acceptInvite, personName, species, type Person } from '../../src/features/social/services';
 import { socialKeys, SocialGate } from '../../src/features/social/ui';

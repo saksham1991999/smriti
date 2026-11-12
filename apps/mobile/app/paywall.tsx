@@ -88,7 +88,7 @@ export default function Paywall() {
     return (
       <Screen
         testID="PAY-08"
-        footer={purchase.status === 'pending' ? <Button variant="secondary" label={t('me_money:PAY-08.check_again')} onPress={() => void app.purchasePro()} fullWidth testID="pay-check-again" /> : undefined}
+        footer={purchase.status === 'pending' ? <Button variant="secondary" label={t('me_money:PAY-08.check_again')} onPress={() => void app.confirmPro()} fullWidth testID="pay-check-again" /> : undefined}
       >
         <View style={styles.center}>
           <Spinner size={32} label={t('me_money:PAY-08.title')} />

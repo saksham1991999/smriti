@@ -216,6 +216,7 @@ export class SmritiApp {
   readonly outbox: Outbox;
   readonly sync: SyncClient;
   readonly merge: MobileMergeAccount;
+  private purchasing: Promise<UiState['purchase']> | null = null;
   readonly softPrompt: SoftPromptBudget;
   readonly billing: BillingProvider;
   readonly analytics: AnalyticsClient;
@@ -346,9 +347,9 @@ export class SmritiApp {
       this.mergeCredential = null;
       this.mergeChoiceAvailable = false;
       await this.finishSignIn('restored');
-    });
       // Signed in, but the guest progress was not added: no "restored" notice.
       if (failed) this.ui.setState({ lastAuth: null });
+    });
     this.planStore = createMobilePlanStore(this);
   }
 
@@ -892,8 +893,8 @@ export class SmritiApp {
         return { status: 'restored' };
       }
       if (result.status === 'guardian') return { status: 'guardian_merge' };
-      return { status: 'merge_pending' };
       if (result.status === 'failed') return { status: 'error', code: 'merge_failed' };
+      return { status: 'merge_pending' };
     } catch (error) {
       if (await this.merge.hasPending().catch(() => false)) return { status: 'merge_pending' };
       return { status: 'error', code: error instanceof AuthError ? error.code : 'unknown' };
@@ -905,8 +906,8 @@ export class SmritiApp {
       if (convert) this.ui.setState({ lastAuth: null });
       const result = convert ? await this.merge.confirmGuardian() : await this.merge.cancelGuardian();
       if (result.status === 'done') return { status: 'restored' };
-      if (result.status === 'guardian') return { status: 'guardian_merge' };
       if (result.status === 'failed') return { status: 'error', code: 'merge_failed' };
+      if (result.status === 'guardian') return { status: 'guardian_merge' };
       if (result.status === 'none') {
         this.mergeCredential = null;
         this.mergeChoiceAvailable = false;
@@ -1113,17 +1114,33 @@ export class SmritiApp {
    * Buys Pro through the BillingProvider, then waits for the server to confirm (PAY-08). Pro is
    * never unlocked from the store result alone: the entitlement comes from `/v1/sync/state`.
    */
-  async purchasePro(opts: { confirmTimeoutMs?: number; pollMs?: number } = {}): Promise<UiState['purchase']> {
+  purchasePro(opts: { confirmTimeoutMs?: number; pollMs?: number } = {}): Promise<UiState['purchase']> {
+    // One store purchase at a time: a second tap must not open a second payment sheet.
+    this.purchasing ??= this.buyPro(opts).finally(() => { this.purchasing = null; });
+    return this.purchasing;
+  }
+
+  private async buyPro(opts: { confirmTimeoutMs?: number; pollMs?: number }): Promise<UiState['purchase']> {
     const session = await this.auth.getSession();
     if (!session || session.user.isAnonymous) return this.setPurchase({ status: 'failed', code: 'sign_in_required' });
-    await this.billing.identify(session.user.id).catch(() => undefined);
-    const offers = await this.billing.offers();
-    const offer = offers[0];
-    if (!offer) return this.setPurchase({ status: 'failed', code: 'no_offer' });
-    const result: PurchaseResult = await this.billing.purchase(offer.productId);
+    let result: PurchaseResult;
+    try {
+      await this.billing.identify(session.user.id).catch(() => undefined);
+      const offer = (await this.billing.offers())[0];
+      if (!offer) return this.setPurchase({ status: 'failed', code: 'no_offer' });
+      result = await this.billing.purchase(offer.productId);
+    } catch {
+      // A store that is not set up (RevenueCat stub) or not reachable.
+      return this.setPurchase({ status: 'failed', code: 'store_unavailable' });
+    }
     if (result.status === 'cancelled') return this.setPurchase({ status: 'cancelled' });
     if (result.status === 'pending') return this.setPurchase({ status: 'pending' });
     if (result.status === 'failed') return this.setPurchase({ status: 'failed', code: result.code });
+    return this.confirmPro(opts);
+  }
+
+  /** PAY-08 [Check again]: polls the server for the entitlement; never starts a new store purchase. */
+  async confirmPro(opts: { confirmTimeoutMs?: number; pollMs?: number } = {}): Promise<UiState['purchase']> {
     this.setPurchase({ status: 'confirming' });
     const deadline = this.deps.clock() + (opts.confirmTimeoutMs ?? 30_000);
     for (;;) {

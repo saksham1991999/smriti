@@ -3,8 +3,10 @@ these endpoints start or stop things at the provider and record what we know so 
 
 from __future__ import annotations
 
+import json
+import secrets
 import uuid
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import structlog
@@ -489,3 +491,68 @@ async def cancel_for_deletion(db: Database, integrations: Integrations, user_id:
             await billing.recompute_entitlement(session, user_id)
         done += 1
     return done
+
+
+async def dev_approve(
+    db: Database,
+    integrations: Integrations,
+    auth: AuthContext | None,
+    subscription_id: str,
+    link_token: str | None,
+) -> b.EntitlementOut:
+    """Local and test only (``POST /v1/dev/billing/approve``): plays Razorpay's
+    ``subscription.activated`` webhook for a checkout the web test approve step accepted. The
+    synthesized event goes through the webhook's own parser and handler, so Pro turns on exactly
+    as it would from Razorpay. A PAY-17 link page has no sign-in: its token is the credential."""
+    from smriti_api.services.child_pay_links import token_hash  # child_pay_links imports this
+
+    async with db.system_tx() as session:
+        row = (
+            await session.execute(
+                text(
+                    "select s.user_id, s.is_intro, p.period, p.price_paise, p.intro_price_paise"
+                    " from billing.subscriptions s join billing.products p on p.id = s.product_id"
+                    " where s.source = 'razorpay' and s.external_id = :e"
+                    " and (cast(:h as text) is null or exists (select 1 from billing.payment_links l"
+                    " where l.token_hash = :h and l.subscription_id = s.id))"
+                ),
+                {"e": subscription_id, "h": token_hash(link_token) if link_token else None},
+            )
+        ).one_or_none()
+    if row is None or (link_token is None and (auth is None or auth.user_id != row.user_id)):
+        raise ApiError(404, "subscription_not_found", "No such subscription for this caller")
+    now = datetime.now(UTC)
+    start = int(now.timestamp())
+    end = int((now + timedelta(days=365 if row.period == "year" else 30)).timestamp())
+    sub = {
+        "id": subscription_id,
+        "entity": "subscription",
+        "status": "active",
+        "current_start": start,
+        "current_end": end,
+        "paid_count": 1,
+        "offer_id": "offer_fake" if row.is_intro else None,
+        "notes": {"user_id": str(row.user_id), "intro": "1" if row.is_intro else "0"},
+    }
+    pay = {
+        "id": f"pay_fake{secrets.token_hex(7)}",
+        "entity": "payment",
+        "amount": int((row.is_intro and row.intro_price_paise) or row.price_paise),
+        "status": "captured",
+        "method": "upi",
+        "created_at": start,
+    }
+    body = json.dumps(
+        {
+            "entity": "event",
+            "event": "subscription.activated",
+            "payload": {"subscription": {"entity": sub}, "payment": {"entity": pay}},
+            "created_at": start,
+        }
+    ).encode()
+    event = integrations.razorpay.parse_webhook(
+        body, {"x-razorpay-event-id": f"evt_fake{secrets.token_hex(7)}"}
+    )
+    await billing.handle_webhook(db, integrations, event)
+    log.info("dev_billing_approved", intro=bool(row.is_intro))
+    return await get_entitlement(db, row.user_id)

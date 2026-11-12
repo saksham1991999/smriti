@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Image, View, type StyleProp, type ViewStyle } from "react-native";
 import {
+  icon3dFromIllustration,
   petImageNames,
   plantImageNames,
   type IllustrationContract,
@@ -9,6 +10,7 @@ import {
   type PlantViewContract,
 } from "@smriti/tokens/ui";
 import { useSubject, useTheme, useUI } from "../theme";
+import { Icon3D } from "./Icon3D";
 
 export interface IllustrationProps extends IllustrationContract {
   style?: StyleProp<ViewStyle>;
@@ -21,7 +23,22 @@ export interface IllustrationProps extends IllustrationContract {
  * `{assetBaseUrl}{name}.webp`), tries `fallback` names on error, and shows the P6 placeholder tile
  * (subject tint) while loading. Never draw art here: every image comes from skills/visual-director.
  */
-export function Illustration({ name, fallback, alt, decorative, width = 96, height = 96, fit = "contain", dimmed, style, subject, testID }: IllustrationProps) {
+export function Illustration(props: IllustrationProps) {
+  // A finished 3D icon plays its loop (tools/icon3d); every other name is a still Agnes image.
+  const { altFor } = useUI();
+  const three = icon3dFromIllustration(props.name);
+  if (three) {
+    const size = Math.min(props.width ?? 96, props.height ?? 96);
+    return (
+      <View style={[{ width: props.width ?? 96, height: props.height ?? 96, alignItems: "center", justifyContent: "center" }, props.style]}>
+        <Icon3D name={three} size={size} label={props.decorative ? undefined : (props.alt ?? altFor(props.name))} testID={props.testID} />
+      </View>
+    );
+  }
+  return <IllustrationImage {...props} />;
+}
+
+function IllustrationImage({ name, fallback, alt, decorative, width = 96, height = 96, fit = "contain", dimmed, style, subject, testID }: IllustrationProps) {
   const { assetSource, altFor, t } = useUI();
   const s = useSubject(subject);
   const theme = useTheme();

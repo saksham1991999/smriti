@@ -1,8 +1,13 @@
+import type { AudioEvent, AudioPort } from '@smriti/lesson-core';
+import { AudioModule, createAudioPlayer, RecordingPresets, requestRecordingPermissionsAsync, setAudioModeAsync, type AudioMode, type AudioPlayer, type RecordingOptions } from 'expo-audio';
+import { File } from 'expo-file-system';
+import { Platform } from 'react-native';
+
 /**
- * Audio out (read-aloud) and in (dictation). The web build uses the browser's own audio element
- * and MediaRecorder. The native player and recorder need `expo-audio`, which is not linked in
- * this build yet: native reports `available: false` and the screens hide the speaker and mic
- * buttons instead of failing (to turn it on: add expo-audio and implement `NativeAudio`).
+ * Audio out (read-aloud, lesson narration) and in (dictation). The web build uses the browser's
+ * own audio element and MediaRecorder. Native audio out plays through expo-audio
+ * (`nativeAudioPort`); native audio in records a short AAC file with expo-audio (`nativeAudioIn`),
+ * reads it into memory and deletes it, so no recording stays on the phone.
  */
 export interface AudioOut {
   readonly available: boolean;
@@ -10,16 +15,27 @@ export interface AudioOut {
   stop(): void;
 }
 
+/** A finished recording: a Blob on web, the file's bytes on a phone (both are fetch bodies). */
+export interface RecordedAudio {
+  data: Blob | Uint8Array;
+  mime: string;
+}
+
 export interface Recording {
-  stop(): Promise<{ data: Blob; mime: string } | null>;
+  stop(): Promise<RecordedAudio | null>;
   cancel(): void;
 }
 
 export interface AudioIn {
   readonly available: boolean;
-  /** null when the permission is refused (AI-12). */
-  start(): Promise<Recording | null>;
+  /** null when the permission is refused (AI-12). Recording stops by itself after `maxSeconds`. */
+  start(maxSeconds?: number): Promise<Recording | null>;
 }
+
+/** The app's normal mode: the silent switch silences it, other audio ducks, no background, no mic. */
+export const PLAYBACK_MODE: Partial<AudioMode> = { playsInSilentMode: false, interruptionMode: 'duckOthers', shouldPlayInBackground: false, allowsRecording: false };
+/** While the mic is open (iOS needs `playsInSilentMode` with recording). */
+export const RECORD_MODE: Partial<AudioMode> = { playsInSilentMode: true, interruptionMode: 'doNotMix', shouldPlayInBackground: false, allowsRecording: true };
 
 interface BrowserAudio {
   play(): Promise<void>;
@@ -82,6 +98,115 @@ export class WebAudioIn implements AudioIn {
   }
 }
 
-/** Native until expo-audio is linked. */
+let shared: AudioPort | null = null;
+
+/**
+ * Native audio out on expo-audio: one player for lesson narration and read-aloud, so a new sound
+ * replaces the last one. Audio mode: the silent switch silences it (`playsInSilentMode: false`),
+ * other apps' audio is lowered while it speaks and comes back after (`duckOthers`), it never
+ * plays in the background (`shouldPlayInBackground: false`) and never records.
+ */
+export function nativeAudioPort(): AudioPort {
+  if (shared) return shared;
+  let player: AudioPlayer | null = null;
+  const listeners = new Set<(e: AudioEvent) => void>();
+  const emit = (e: AudioEvent) => listeners.forEach((l) => l(e));
+  const ensure = () => {
+    if (player) return player;
+    setAudioModeAsync(PLAYBACK_MODE).catch(() => undefined);
+    const p = createAudioPlayer(null, { updateInterval: 250 });
+    p.addListener('playbackStatusUpdate', (s) => {
+      if (s.didJustFinish) emit({ type: 'ended' });
+      else if (s.playing) emit({ type: 'position', ms: Math.round(s.currentTime * 1000) });
+    });
+    player = p;
+    return p;
+  };
+  shared = {
+    play(src) {
+      const p = ensure();
+      p.replace({ uri: src });
+      p.play();
+    },
+    pause: () => player?.pause(),
+    resume: () => player?.play(),
+    stop() {
+      if (!player) return;
+      player.pause();
+      player.seekTo(0).catch(() => undefined);
+    },
+    subscribe(listener) {
+      listeners.add(listener);
+      return () => void listeners.delete(listener);
+    },
+  };
+  return shared;
+}
+
+/** Read-aloud on the native player. */
+export const nativeAudioOut: AudioOut = {
+  available: true,
+  play: async (url) => nativeAudioPort().play(url),
+  stop: () => nativeAudioPort().stop(),
+};
+
+/** Mono 16 kHz AAC: enough for speech-to-text, and two minutes stay well under the API's 10 MB cap. */
+function speechRecordingOptions(): Partial<RecordingOptions> {
+  const preset = RecordingPresets.HIGH_QUALITY;
+  // The native recorder takes the platform options flattened in (what expo-audio's hook does).
+  return { extension: preset.extension, sampleRate: 16000, numberOfChannels: 1, bitRate: 32000, isMeteringEnabled: false, ...(Platform.OS === 'ios' ? preset.ios : preset.android) } as Partial<RecordingOptions>;
+}
+
+/**
+ * Dictation on the phone (expo-audio). Asks for the mic, records until `stop()` or `maxSeconds`,
+ * then returns the bytes and deletes the file; `cancel()` deletes it unread. The audio mode goes
+ * back to `PLAYBACK_MODE` either way.
+ */
+export const nativeAudioIn: AudioIn = {
+  available: true,
+  async start(maxSeconds = 120) {
+    const permission = await requestRecordingPermissionsAsync().catch(() => null);
+    if (!permission?.granted) return null;
+    let recorder: InstanceType<typeof AudioModule.AudioRecorder> | null = null;
+    try {
+      await setAudioModeAsync(RECORD_MODE);
+      recorder = new AudioModule.AudioRecorder(speechRecordingOptions());
+      await recorder.prepareToRecordAsync();
+      recorder.record({ forDuration: maxSeconds });
+    } catch {
+      recorder?.release();
+      await setAudioModeAsync(PLAYBACK_MODE).catch(() => undefined);
+      return null;
+    }
+    const rec = recorder;
+    let done = false;
+    const finish = async (keep: boolean): Promise<RecordedAudio | null> => {
+      if (done) return null;
+      done = true;
+      await rec.stop().catch(() => undefined);
+      const uri = rec.uri;
+      rec.release();
+      await setAudioModeAsync(PLAYBACK_MODE).catch(() => undefined);
+      if (!uri) return null;
+      const file = new File(uri);
+      try {
+        if (!keep || !file.exists) return null;
+        const bytes = await file.bytes();
+        return bytes.length ? { data: bytes, mime: 'audio/mp4' } : null;
+      } catch {
+        return null;
+      } finally {
+        try {
+          file.delete();
+        } catch {
+          /* Already gone: the cache can be cleared by the OS. */
+        }
+      }
+    };
+    return { stop: () => finish(true), cancel: () => void finish(false) };
+  },
+};
+
+/** No audio (tests and builds without a player). */
 export const noAudioOut: AudioOut = { available: false, play: async () => undefined, stop: () => undefined };
 export const noAudioIn: AudioIn = { available: false, start: async () => null };

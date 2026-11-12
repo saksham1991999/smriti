@@ -1,0 +1,1578 @@
+{
+  "schema": "questions@1",
+  "topic": "economy.money-banking-institutions.money-functions-types",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 3 Money and Banking",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI, Handbook of Statistics on Indian Economy (money stock measures); RBI currency management pages",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (money, legal tender, M3 stems)",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "questions": [
+    {
+      "id": "q.economy.money-banking-institutions.money-functions-types.0001",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.money-functions-types.functions.four-functions",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which two functions of money are primary?",
+        "hi": "मुद्रा के कौन-से दो कार्य मुख्य हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Medium of exchange and measure of value",
+            "hi": "विनिमय का माध्यम और मूल्य का माप"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Store of value and deferred payment",
+            "hi": "मूल्य का संचय और स्थगित भुगतान"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Standard of deferred payment alone",
+            "hi": "केवल स्थगित भुगतान का मानक"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Barter and credit",
+            "hi": "वस्तु-विनिमय और उधार"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Start with the functions named in the summary card.",
+          "hi": "सारांश कार्ड में दिए कार्यों से शुरू कीजिए।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Primary functions are the medium of exchange and the measure of value.",
+          "hi": "मुख्य कार्य विनिमय का माध्यम और मूल्य का माप हैं।"
+        },
+        "steps": [
+          {
+            "en": "Primary: medium of exchange, measure of value.",
+            "hi": "मुख्य: विनिमय का माध्यम, मूल्य का माप।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Store of value and deferred payment are secondary.",
+              "hi": "मूल्य का संचय और स्थगित भुगतान गौण हैं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Only one secondary function is given.",
+              "hi": "यहाँ केवल एक गौण कार्य दिया गया है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Barter is not a function of money.",
+              "hi": "वस्तु-विनिमय मुद्रा का कार्य नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.money-functions-types.0002",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.money-functions-types.types.legal-tender",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which of these is legal tender in India?",
+        "hi": "इनमें से कौन-सी भारत में वैध मुद्रा है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A cheque drawn on a bank",
+            "hi": "बैंक पर काटा गया चेक"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A one-rupee note",
+            "hi": "एक रुपये का नोट"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A bank draft",
+            "hi": "बैंक ड्राफ़्ट"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A demand draft",
+            "hi": "डिमांड ड्राफ़्ट"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Ask: can a shopkeeper refuse it?",
+          "hi": "पूछिए: क्या दुकानदार इसे मना कर सकता है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Notes and coins must be accepted in payment, so they are legal tender. Cheques and drafts are not.",
+          "hi": "नोट और सिक्के भुगतान में स्वीकार करने होते हैं, इसलिए वे वैध मुद्रा हैं। चेक और ड्राफ़्ट नहीं।"
+        },
+        "steps": [
+          {
+            "en": "Notes and coins are legal tender.",
+            "hi": "नोट और सिक्के वैध मुद्रा हैं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "A cheque is not legal tender.",
+              "hi": "चेक वैध मुद्रा नहीं है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "A bank draft is fiduciary money.",
+              "hi": "बैंक ड्राफ़्ट विश्वास मुद्रा है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "A demand draft is fiduciary money.",
+              "hi": "डिमांड ड्राफ़्ट विश्वास मुद्रा है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.money-functions-types.0003",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.money-functions-types.supply.money-measures",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which measure is called broad money?",
+        "hi": "किस माप को व्यापक मुद्रा कहते हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "M0",
+            "hi": "M0"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "M1",
+            "hi": "M1"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "M3",
+            "hi": "M3"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "M2",
+            "hi": "M2"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Look for the measure that adds bank time deposits.",
+          "hi": "वह माप देखिए जिसमें बैंक की समय जमा जुड़ती है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "M3 adds bank time deposits to M1, so it is broad money.",
+          "hi": "M3 में M1 के साथ बैंक की समय जमा जुड़ती है, इसलिए यह व्यापक मुद्रा है।"
+        },
+        "steps": [
+          {
+            "en": "M3 = M1 + time deposits with banks.",
+            "hi": "M3 = M1 + बैंकों की समय जमा।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "M0 is reserve money, the base.",
+              "hi": "M0 आरक्षित मुद्रा, यानी आधार है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "M1 is narrow money.",
+              "hi": "M1 संकीर्ण मुद्रा है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "M2 adds post office savings only.",
+              "hi": "M2 में केवल डाकघर बचत जुड़ती है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 50,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.money-functions-types.0004",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.money-functions-types.issue.currency-issue",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Who issues the one-rupee note?",
+        "hi": "एक रुपये का नोट कौन जारी करता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The Reserve Bank of India",
+            "hi": "भारतीय रिज़र्व बैंक"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "State Bank of India",
+            "hi": "भारतीय स्टेट बैंक"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "NABARD",
+            "hi": "नाबार्ड"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The Government of India (Ministry of Finance)",
+            "hi": "भारत सरकार (वित्त मंत्रालय)"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The exception to the RBI rule is the one-rupee note.",
+          "hi": "RBI के नियम का अपवाद एक रुपये का नोट है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The RBI issues all notes except the one-rupee note, which the Government issues with all coins.",
+          "hi": "RBI एक रुपये के नोट को छोड़कर सभी नोट जारी करता है; एक रुपये का नोट और सभी सिक्के सरकार जारी करती है।"
+        },
+        "steps": [
+          {
+            "en": "One-rupee note and all coins: Government of India.",
+            "hi": "एक रुपये का नोट और सभी सिक्के: भारत सरकार।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The RBI issues all other notes.",
+              "hi": "RBI अन्य सभी नोट जारी करता है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "SBI is a commercial bank.",
+              "hi": "SBI एक वाणिज्यिक बैंक है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "NABARD is a development bank.",
+              "hi": "नाबार्ड एक विकास बैंक है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.money-functions-types.0005",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.money-functions-types.issue.demonetisation-2000-notes",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "When did the RBI withdraw Rs 2,000 notes from circulation?",
+        "hi": "RBI ने 2,000 रुपये के नोट कब चलन से हटाए?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "19 May 2023",
+            "hi": "19 मई 2023"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "8 November 2016",
+            "hi": "8 नवंबर 2016"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "1 April 2020",
+            "hi": "1 अप्रैल 2020"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "1 December 2022",
+            "hi": "1 दिसंबर 2022"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Compare with the demonetisation date first.",
+          "hi": "पहले विमुद्रीकरण की तिथि से तुलना कीजिए।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The RBI withdrew Rs 2,000 notes on 19 May 2023. They remain legal tender.",
+          "hi": "RBI ने 2,000 रुपये के नोट 19 मई 2023 को चलन से हटाए। वे अब भी वैध मुद्रा हैं।"
+        },
+        "steps": [
+          {
+            "en": "Withdrawal date: 19 May 2023.",
+            "hi": "चलन से हटाने की तिथि: 19 मई 2023।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is the demonetisation of Rs 500 and Rs 1,000 notes.",
+              "hi": "वह 500 और 1,000 रुपये के नोटों का विमुद्रीकरण था।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Not the withdrawal date of Rs 2,000 notes.",
+              "hi": "यह 2,000 रुपये के नोटों के चलन से हटाने की तिथि नहीं है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "That is the retail digital rupee pilot.",
+              "hi": "वह डिजिटल रुपये के खुदरा पायलट की तिथि है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.money-functions-types.0006",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.money-functions-types.supply.reserve-money",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What is reserve money (M0)?",
+        "hi": "आरक्षित मुद्रा (M0) क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "M1 + time deposits with banks",
+            "hi": "M1 + बैंकों की समय जमा"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Currency in circulation + bankers' deposits with the RBI + other RBI deposits",
+            "hi": "चलन में मुद्रा + बैंकों की RBI में जमा + RBI की अन्य जमा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "M3 minus M1",
+            "hi": "M3 घटा M1"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Savings deposits with post offices",
+            "hi": "डाकघर की बचत जमा"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Reserve money is also called high-powered money.",
+          "hi": "आरक्षित मुद्रा को उच्च-शक्ति मुद्रा भी कहते हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Reserve money is the base from which the banking system builds broad money.",
+          "hi": "आरक्षित मुद्रा वह आधार है जिससे बैंकिंग प्रणाली व्यापक मुद्रा बनाती है।"
+        },
+        "steps": [
+          {
+            "en": "M0 = C + bankers' deposits + other RBI deposits.",
+            "hi": "M0 = C + बैंकों की जमा + RBI की अन्य जमा।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "That is the M3 part.",
+              "hi": "वह M3 का भाग है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "M3 minus M1 is not a standard measure.",
+              "hi": "M3 घटा M1 कोई मानक माप नहीं है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "That is part of M2.",
+              "hi": "वह M2 का भाग है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 50,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.money-functions-types.0007",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.money-functions-types.types.near-money-and-digital",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "On which date did the digital rupee begin as a wholesale pilot?",
+        "hi": "डिजिटल रुपया थोक पायलट के रूप में किस तिथि को शुरू हुआ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1 December 2022",
+            "hi": "1 दिसंबर 2022"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "1 November 2021",
+            "hi": "1 नवंबर 2021"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "1 November 2022",
+            "hi": "1 नवंबर 2022"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "15 August 2022",
+            "hi": "15 अगस्त 2022"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The wholesale pilot came before the retail pilot.",
+          "hi": "थोक पायलट खुदरा पायलट से पहले आया।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The wholesale pilot began on 1 November 2022, and the retail pilot on 1 December 2022.",
+          "hi": "थोक पायलट 1 नवंबर 2022 को और खुदरा पायलट 1 दिसंबर 2022 को शुरू हुआ।"
+        },
+        "steps": [
+          {
+            "en": "Wholesale: 1 Nov 2022. Retail: 1 Dec 2022.",
+            "hi": "थोक: 1 नवंबर 2022। खुदरा: 1 दिसंबर 2022।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "That is the retail pilot date.",
+              "hi": "वह खुदरा पायलट की तिथि है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Wrong year.",
+              "hi": "गलत वर्ष।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Not a date in this rollout.",
+              "hi": "इस शुरुआत की तिथि नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 50,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.money-functions-types.0008",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.money-functions-types.supply.gresham-law",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Gresham's law states that:",
+        "hi": "ग्रेशम का नियम कहता है कि:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Good money drives bad money out of circulation",
+            "hi": "अच्छी मुद्रा खोटी मुद्रा को चलन से बाहर करती है"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Money is what money does",
+            "hi": "मुद्रा वही है जो मुद्रा करती है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Money has value only because of its metal",
+            "hi": "मुद्रा का मूल्य केवल उसकी धातु से है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Bad money drives good money out of circulation",
+            "hi": "खोटी मुद्रा अच्छी मुद्रा को चलन से बाहर करती है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Ask who keeps which coin.",
+          "hi": "पूछिए कौन-सा सिक्का कौन रखता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Bad money is spent and good money is kept, so good money leaves circulation.",
+          "hi": "खोटी मुद्रा खर्च होती है और अच्छी मुद्रा रख ली जाती है, इसलिए अच्छी मुद्रा चलन से बाहर चली जाती है।"
+        },
+        "steps": [
+          {
+            "en": "Bad money in circulation, good money hoarded.",
+            "hi": "चलन में खोटी मुद्रा, अच्छी मुद्रा संचित।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "That reverses the law.",
+              "hi": "यह नियम का उलटा है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "A quote by Francis A. Walker, not the law.",
+              "hi": "यह फ़्रांसिस ए. वॉकर का उद्धरण है, नियम नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Describes commodity money, not Gresham.",
+              "hi": "यह वस्तु मुद्रा का वर्णन है, ग्रेशम का नियम नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.money-functions-types.0009",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.money-functions-types.types.legal-tender",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Fiat money has value because:",
+        "hi": "फ़िएट मुद्रा का मूल्य इसलिए है कि:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The government declares it legal tender",
+            "hi": "सरकार उसे वैध मुद्रा घोषित करती है"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It is made of gold",
+            "hi": "वह सोने से बनी है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It can be exchanged for a cheque",
+            "hi": "उसे चेक से बदला जा सकता है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Banks hold deposits against it",
+            "hi": "बैंक उसके विरुद्ध जमा रखते हैं"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think about what the material is worth in fiat money.",
+          "hi": "फ़िएट मुद्रा में सामग्री की कीमत पर सोचिए।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Fiat money is backed by a government declaration, not by its material.",
+          "hi": "फ़िएट मुद्रा सरकारी घोषणा पर टिकी है, किसी सामग्री पर नहीं।"
+        },
+        "steps": [
+          {
+            "en": "Value comes from legal tender status.",
+            "hi": "मूल्य वैध मुद्रा के दर्जे से आता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That describes metallic money.",
+              "hi": "यह धातु मुद्रा का वर्णन है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "A cheque is fiduciary money, not the source of value.",
+              "hi": "चेक विश्वास मुद्रा है, मूल्य का स्रोत नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Deposits are not what gives fiat money its value.",
+              "hi": "जमा फ़िएट मुद्रा को मूल्य नहीं देती।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 50,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.money-functions-types.0010",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.money-functions-types.types.money-types",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which of these is an example of fiduciary money?",
+        "hi": "इनमें से कौन-सी विश्वास मुद्रा का उदाहरण है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A one-rupee note",
+            "hi": "एक रुपये का नोट"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A cheque",
+            "hi": "चेक"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A gold coin",
+            "hi": "सोने का सिक्का"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Cattle used in barter",
+            "hi": "वस्तु-विनिमय में प्रयुक्त पशु"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Which item needs trust, not a government declaration?",
+          "hi": "कौन-सी वस्तु सरकारी घोषणा नहीं, भरोसा माँगती है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A cheque works on trust in the drawer's bank balance, so it is fiduciary money.",
+          "hi": "चेक खाताधारक के बैंक शेष पर भरोसे से चलता है, इसलिए वह विश्वास मुद्रा है।"
+        },
+        "steps": [
+          {
+            "en": "Cheque = trust-based payment.",
+            "hi": "चेक = भरोसे पर आधारित भुगतान।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "A note is fiat money.",
+              "hi": "नोट फ़िएट मुद्रा है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Gold is metallic money.",
+              "hi": "सोना धातु मुद्रा है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Cattle is commodity money.",
+              "hi": "पशु वस्तु मुद्रा है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.money-functions-types.0011",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.money-functions-types.functions.four-functions",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The standard of deferred payment means:",
+        "hi": "स्थगित भुगतान का मानक का अर्थ है:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A form of barter",
+            "hi": "वस्तु-विनिमय का एक रूप"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Money kept only to store value",
+            "hi": "केवल मूल्य संचय के लिए रखी गई मुद्रा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Money used to measure debts payable in the future",
+            "hi": "भविष्य में देय ऋणों को मापने के लिए प्रयुक्त मुद्रा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A type of metal coin",
+            "hi": "धातु के सिक्के का एक प्रकार"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Deferred means later.",
+          "hi": "स्थगित का अर्थ है बाद में।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Money acts as a common yardstick for debts that will be paid later.",
+          "hi": "मुद्रा भविष्य में चुकाए जाने वाले ऋणों का साझा पैमाना बनती है।"
+        },
+        "steps": [
+          {
+            "en": "Deferred payment: a debt paid later, measured in money.",
+            "hi": "स्थगित भुगतान: बाद में चुकाया जाने वाला ऋण, मुद्रा में मापा गया।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Barter has no money at all.",
+              "hi": "वस्तु-विनिमय में कोई मुद्रा नहीं होती।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That describes store of value.",
+              "hi": "यह मूल्य संचय का वर्णन है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Not a function of money.",
+              "hi": "यह मुद्रा का कार्य नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 50,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.money-functions-types.0012",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.money-functions-types.supply.money-measures",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "M2 equals:",
+        "hi": "M2 बराबर है:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "M1 + time deposits with banks",
+            "hi": "M1 + बैंकों की समय जमा"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "M3 + all post office deposits",
+            "hi": "M3 + डाकघर की सभी जमा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Reserve money + M1",
+            "hi": "आरक्षित मुद्रा + M1"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "M1 + savings deposits with post office savings banks",
+            "hi": "M1 + डाकघर बचत बैंकों की बचत जमा"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Match the depositor to the measure.",
+          "hi": "जमा करने वाले को माप से मिलाइए।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "M2 is M1 plus post office savings deposits. Bank time deposits go into M3.",
+          "hi": "M2 = M1 + डाकघर बचत जमा। बैंक की समय जमा M3 में जाती है।"
+        },
+        "steps": [
+          {
+            "en": "M2 = M1 + post office savings deposits.",
+            "hi": "M2 = M1 + डाकघर की बचत जमा।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "That is M3.",
+              "hi": "वह M3 है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is M4.",
+              "hi": "वह M4 है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Reserve money is M0, not M2.",
+              "hi": "आरक्षित मुद्रा M0 है, M2 नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 50,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.money-functions-types.0013",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.money-functions-types.types.near-money-and-digital",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which of these is near money?",
+        "hi": "इनमें से कौन-सी निकट मुद्रा है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A treasury bill",
+            "hi": "ट्रेज़री बिल"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A one-rupee note",
+            "hi": "एक रुपये का नोट"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Cash in hand",
+            "hi": "हाथ में नकद"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A current account balance",
+            "hi": "चालू खाते का शेष"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Near money is not yet cash.",
+          "hi": "निकट मुद्रा अभी नकद नहीं होती।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A treasury bill can quickly turn into money. Cash and current balances already are money.",
+          "hi": "ट्रेज़री बिल जल्दी मुद्रा में बदल सकता है। नकद और चालू खाते का शेष पहले से मुद्रा हैं।"
+        },
+        "steps": [
+          {
+            "en": "Near money = quick to convert, not yet money.",
+            "hi": "निकट मुद्रा = जल्दी बदलने योग्य, पर अभी मुद्रा नहीं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is already money.",
+              "hi": "वह पहले से मुद्रा है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "That is already money.",
+              "hi": "वह पहले से मुद्रा है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "That is already money (part of M1).",
+              "hi": "वह पहले से मुद्रा है (M1 का भाग)।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.money-functions-types.0014",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.money-functions-types.supply.reserve-money",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The money multiplier is:",
+        "hi": "मुद्रा गुणक है:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "M0 ÷ M3",
+            "hi": "M0 ÷ M3"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "M3 ÷ M0",
+            "hi": "M3 ÷ M0"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "M1 ÷ M0",
+            "hi": "M1 ÷ M0"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "M2 ÷ M1",
+            "hi": "M2 ÷ M1"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Broad money goes on top.",
+          "hi": "व्यापक मुद्रा शीर्ष पर रहती है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Broad money divided by reserve money shows how much broad money the base supports.",
+          "hi": "व्यापक मुद्रा को आरक्षित मुद्रा से भाग देने पर पता चलता है कि आधार कितनी व्यापक मुद्रा को सहारा देता है।"
+        },
+        "steps": [
+          {
+            "en": "Multiplier = M3 ÷ M0.",
+            "hi": "गुणक = M3 ÷ M0।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Inverted.",
+              "hi": "उलटा।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Uses M1 instead of M3.",
+              "hi": "M3 की जगह M1 का प्रयोग।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Not the multiplier.",
+              "hi": "यह गुणक नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 50,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.money-functions-types.0015",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.money-functions-types.functions.barter-problem",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What is the main problem of barter?",
+        "hi": "वस्तु-विनिमय की मुख्य समस्या क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Lack of metal coins",
+            "hi": "धातु के सिक्कों की कमी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Too many banks",
+            "hi": "बहुत अधिक बैंक"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Lack of a double coincidence of wants",
+            "hi": "आवश्यकताओं के दोहरे संयोग की कमी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "High inflation",
+            "hi": "ऊँची मुद्रास्फीति"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think about two people who each hold the wrong goods.",
+          "hi": "उन दो लोगों पर सोचिए जिनके पास एक-दूसरे के काम की वस्तु नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "In barter, each side must want what the other has, at the same time.",
+          "hi": "वस्तु-विनिमय में दोनों पक्षों को एक ही समय में एक-दूसरे की वस्तु चाहिए।"
+        },
+        "steps": [
+          {
+            "en": "Double coincidence of wants is missing.",
+            "hi": "आवश्यकताओं का दोहरा संयोग नहीं मिलता।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Barter needs no coins.",
+              "hi": "वस्तु-विनिमय में सिक्कों की ज़रूरत नहीं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Not the issue.",
+              "hi": "यह समस्या नहीं है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Inflation is a different topic.",
+              "hi": "मुद्रास्फीति एक अलग विषय है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    }
+  ]
+}

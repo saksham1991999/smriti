@@ -217,7 +217,7 @@ function Options({
         return (
           <OptionCard
             key={o.id}
-            label={o.text}
+            label={<RichText as="span" text={o.text} className="font-semibold" />}
             keyLabel={KEYS[i]}
             multiple={multiple}
             state={state}

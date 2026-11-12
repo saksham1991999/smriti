@@ -1,0 +1,463 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 2 National Income Accounting [facts.md S1]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S2]",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI, National Accounts Statistics: concepts and definitions; new GDP series with base year 2022-23, 27 Feb 2026 [facts.md S3]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI press note, Provisional Estimates of GDP for 2025-26, 5 Jun 2026 (PIB release) [facts.md S4]",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269286",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive rewritten from the video script into card text; facts F29801-F29825 of the chapter facts.md unchanged. Images reused from this topic video pipeline (flat cut-paper style). Hindi written for this file.",
+  "id": "economy.national-income-indicators.nominal-vs-real:deep_dive",
+  "topic": "economy.national-income-indicators.nominal-vs-real",
+  "mode": "deep_dive",
+  "estimated_minutes": 17,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real",
+    "economy.national-income-indicators.nominal-vs-real.base-year.base-year-reference",
+    "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule",
+    "economy.national-income-indicators.nominal-vs-real.india-series.india-2022-23-series"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Two ways to value output",
+        "hi": "उत्पादन का मूल्य आँकने के दो तरीके"
+      },
+      "subtopic": "economy.national-income-indicators.nominal-vs-real.values",
+      "card_ids": [
+        "economy.national-income-indicators.nominal-vs-real:dd:01",
+        "economy.national-income-indicators.nominal-vs-real:dd:02",
+        "economy.national-income-indicators.nominal-vs-real:dd:03",
+        "economy.national-income-indicators.nominal-vs-real:dd:04"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "The base year",
+        "hi": "आधार वर्ष"
+      },
+      "subtopic": "economy.national-income-indicators.nominal-vs-real.base-year",
+      "card_ids": [
+        "economy.national-income-indicators.nominal-vs-real:dd:05",
+        "economy.national-income-indicators.nominal-vs-real:dd:06",
+        "economy.national-income-indicators.nominal-vs-real:dd:07",
+        "economy.national-income-indicators.nominal-vs-real:dd:08"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "The growth shortcut",
+        "hi": "वृद्धि का शॉर्टकट"
+      },
+      "subtopic": "economy.national-income-indicators.nominal-vs-real.real-growth",
+      "card_ids": [
+        "economy.national-income-indicators.nominal-vs-real:dd:09",
+        "economy.national-income-indicators.nominal-vs-real:dd:10",
+        "economy.national-income-indicators.nominal-vs-real:dd:11",
+        "economy.national-income-indicators.nominal-vs-real:dd:12",
+        "economy.national-income-indicators.nominal-vs-real:dd:13"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "India's numbers",
+        "hi": "भारत के आँकड़े"
+      },
+      "subtopic": "economy.national-income-indicators.nominal-vs-real.india-series",
+      "card_ids": [
+        "economy.national-income-indicators.nominal-vs-real:dd:14",
+        "economy.national-income-indicators.nominal-vs-real:dd:15",
+        "economy.national-income-indicators.nominal-vs-real:dd:16",
+        "economy.national-income-indicators.nominal-vs-real:dd:17",
+        "economy.national-income-indicators.nominal-vs-real:dd:18",
+        "economy.national-income-indicators.nominal-vs-real:dd:19"
+      ],
+      "estimated_minutes": 5
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:01",
+      "type": "story",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The rice bag",
+        "hi": "चावल का बोरा"
+      },
+      "body": {
+        "en": "In the base year a shopkeeper sells 100 kg of rice at Rs 20 a kg. Next year he sells 110 kg, but the price is Rs 25 a kg. He sold 10% more rice, yet his sales value rose much more.\n\nWhich number shows the growth of the rice itself?",
+        "hi": "आधार वर्ष में एक दुकानदार 100 किलो चावल 20 रुपये किलो बेचता है। अगले वर्ष वह 110 किलो बेचता है, पर कीमत 25 रुपये किलो है। उसने 10% ज़्यादा चावल बेचा, फिर भी उसकी बिक्री की रकम कहीं ज़्यादा बढ़ी।\n\nचावल की असली वृद्धि कौन-सी संख्या बताएगी?"
+      },
+      "media": "img.national-income-indicators.nominal-vs-real-rice"
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Nominal and real",
+        "hi": "नॉमिनल और वास्तविक"
+      },
+      "body": {
+        "en": "Nominal GDP values output at the prices of the same year. Real GDP values output at the constant prices of one base year. Nominal GDP can rise only because prices rise. Real GDP rises only when output rises.",
+        "hi": "नॉमिनल GDP उत्पादन को उसी वर्ष की कीमतों पर आँकता है। वास्तविक GDP उत्पादन को एक आधार वर्ष की स्थिर कीमतों पर आँकता है। नॉमिनल GDP केवल कीमतें बढ़ने से बढ़ सकता है। वास्तविक GDP केवल उत्पादन बढ़ने पर बढ़ता है।"
+      },
+      "media": "img.national-income-indicators.nominal-vs-real-rice",
+      "highlights": [
+        {
+          "term": {
+            "en": "Nominal GDP",
+            "hi": "नॉमिनल GDP"
+          },
+          "definition": {
+            "en": "Also called money GDP, or GDP at current prices.",
+            "hi": "इसे मनी GDP या वर्तमान कीमतों पर GDP भी कहते हैं।"
+          }
+        },
+        {
+          "term": {
+            "en": "Real GDP",
+            "hi": "वास्तविक GDP"
+          },
+          "definition": {
+            "en": "Also called GDP at constant prices.",
+            "hi": "इसे स्थिर कीमतों पर GDP भी कहते हैं।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:03",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real"
+      ],
+      "depth": 1,
+      "question": "q.economy.national-income-indicators.nominal-vs-real.0001"
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:04",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Nominal = current (now) prices. Real = base-year (constant) prices.",
+          "hi": "नॉमिनल = वर्तमान कीमतें। वास्तविक = आधार वर्ष की (स्थिर) कीमतें।"
+        },
+        {
+          "en": "Real GDP is the right measure for comparing output over time.",
+          "hi": "समय के साथ उत्पादन की तुलना के लिए वास्तविक GDP सही माप है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.base-year.base-year-reference"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The reference year",
+        "hi": "संदर्भ वर्ष"
+      },
+      "body": {
+        "en": "The base year is the reference year whose prices value every other year's output. In the base year itself, nominal GDP equals real GDP, because the two prices are the same.",
+        "hi": "आधार वर्ष वह संदर्भ वर्ष है जिसकी कीमतें हर दूसरे वर्ष के उत्पादन को आँकती हैं। आधार वर्ष में नॉमिनल GDP और वास्तविक GDP बराबर होते हैं, क्योंकि दोनों की कीमतें एक ही हैं।"
+      },
+      "media": "img.national-income-indicators.nominal-vs-real-think"
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.base-year.base-year-reference"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Choosing a base year",
+        "hi": "आधार वर्ष चुनना"
+      },
+      "body": {
+        "en": "A base year should be a normal year: no drought, no war and no big price shock. It should also be recent enough to match today's economy. Base years are revised about once a decade.",
+        "hi": "आधार वर्ष सामान्य होना चाहिए: न सूखा, न युद्ध, न बड़ा मूल्य झटका। वह इतना हाल का भी हो कि आज की अर्थव्यवस्था से मेल खाए। आधार वर्ष लगभग दशक में एक बार बदले जाते हैं।"
+      },
+      "media": "img.national-income-indicators.nominal-vs-real-surprised"
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:07",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.base-year.base-year-reference"
+      ],
+      "depth": 1,
+      "question": "q.economy.national-income-indicators.nominal-vs-real.0005"
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:08",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.base-year.base-year-reference"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Base year = the reference year for prices.",
+          "hi": "आधार वर्ष = कीमतों का संदर्भ वर्ष।"
+        },
+        {
+          "en": "Nominal equals real in the base year.",
+          "hi": "आधार वर्ष में नॉमिनल और वास्तविक बराबर होते हैं।"
+        },
+        {
+          "en": "Pick a normal and recent year.",
+          "hi": "सामान्य और हाल का वर्ष चुनें।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:09",
+      "type": "formula",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Real growth, approximate",
+        "hi": "वास्तविक वृद्धि, अनुमान"
+      },
+      "latex": "g_{real} \\approx g_{nominal} - \\pi",
+      "symbols": [
+        {
+          "symbol": "g_real",
+          "meaning": {
+            "en": "Real growth rate",
+            "hi": "वास्तविक वृद्धि दर"
+          },
+          "unit": "%"
+        },
+        {
+          "symbol": "g_nominal",
+          "meaning": {
+            "en": "Nominal growth rate",
+            "hi": "नॉमिनल वृद्धि दर"
+          },
+          "unit": "%"
+        },
+        {
+          "symbol": "pi",
+          "meaning": {
+            "en": "Inflation rate",
+            "hi": "मुद्रास्फीति दर"
+          },
+          "unit": "%"
+        }
+      ],
+      "conditions": {
+        "en": "Use for small rates. Use the exact rule for big ones.",
+        "hi": "छोटी दरों के लिए लें। बड़ी दरों के लिए सटीक नियम लें।"
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:10",
+      "type": "worked_example",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "GNP is 16% higher than last year and inflation is 9%. About how much has production grown?",
+        "hi": "GNP पिछले वर्ष से 16% ऊँचा है और मुद्रास्फीति 9% है। उत्पादन लगभग कितना बढ़ा?"
+      },
+      "solution_steps": [
+        {
+          "en": "Real growth is about nominal growth minus inflation: 16 - 9 = 7%.",
+          "hi": "वास्तविक वृद्धि लगभग नॉमिनल वृद्धि घटाकर मुद्रास्फीति है: 16 - 9 = 7%।"
+        },
+        {
+          "en": "The exact rule gives about 6.4%. The exam uses the subtraction rule.",
+          "hi": "सटीक नियम से लगभग 6.4% आता है। परीक्षा में घटाने वाला नियम चलता है।"
+        }
+      ],
+      "answer": {
+        "en": "About 7%",
+        "hi": "लगभग 7%"
+      },
+      "answer_value": {
+        "value": 7,
+        "unit": "%",
+        "tolerance": {
+          "abs": 0.5
+        }
+      },
+      "common_trap": {
+        "en": "Do not add inflation to nominal growth. Inflation is removed from it.",
+        "hi": "नॉमिनल वृद्धि में मुद्रास्फीति न जोड़ें। उसमें से मुद्रास्फीति घटाई जाती है।"
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:11",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.nominal-vs-real.0009"
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Going further: big rates",
+        "hi": "आगे: बड़ी दरें"
+      },
+      "body": {
+        "en": "The subtraction rule drifts when rates are big. The exact rule is (1 + nominal growth) divided by (1 + inflation), minus 1. For 12% nominal growth and 5% inflation, it gives about 6.7%, not 7%.",
+        "hi": "जब दरें बड़ी हों, तो घटाने वाला नियम गलत होने लगता है। सटीक नियम है (1 + नॉमिनल वृद्धि) ÷ (1 + मुद्रास्फीति) − 1। 12% नॉमिनल वृद्धि और 5% मुद्रास्फीति के लिए यह लगभग 6.7% देता है, 7% नहीं।"
+      },
+      "media": "img.national-income-indicators.nominal-vs-real-think"
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:13",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Real growth ≈ nominal growth minus inflation.",
+          "hi": "वास्तविक वृद्धि ≈ नॉमिनल वृद्धि घटाकर मुद्रास्फीति।"
+        },
+        {
+          "en": "Real GDP = nominal GDP divided by the deflator, times 100.",
+          "hi": "वास्तविक GDP = नॉमिनल GDP ÷ अवमूल्यक × 100।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.india-series.india-2022-23-series"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "India's new series",
+        "hi": "भारत की नई शृंखला"
+      },
+      "body": {
+        "en": "MoSPI moved GDP to base year 2022-23 on 27 February 2026, replacing the 2011-12 series. The provisional estimates for 2025-26 (June 2026) give real GDP of Rs 323.12 lakh crore at 2022-23 prices, and nominal GDP of Rs 346.36 lakh crore.",
+        "hi": "MoSPI ने 27 फ़रवरी 2026 को GDP का आधार वर्ष 2022-23 किया और 2011-12 शृंखला की जगह ली। 2025-26 के अनंतिम अनुमान (जून 2026) 2022-23 की कीमतों पर वास्तविक GDP 323.12 लाख करोड़ रुपये और नॉमिनल GDP 346.36 लाख करोड़ रुपये देते हैं।"
+      },
+      "media": "img.national-income-indicators.nominal-vs-real-celebrate"
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:15",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.india-series.india-2022-23-series"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.nominal-vs-real.0012"
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:16",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.india-series.india-2022-23-series"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.nominal-vs-real.0013"
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:17",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.india-series.india-2022-23-series"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.nominal-vs-real.0014"
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:18",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real.1",
+        "hi": "m.economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real.2"
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real:dd:19",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.india-series.india-2022-23-series"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Real GDP 2025-26: Rs 323.12 lakh crore at 2022-23 prices.",
+          "hi": "वास्तविक GDP 2025-26: 2022-23 की कीमतों पर 323.12 लाख करोड़ रुपये।"
+        },
+        {
+          "en": "Nominal GDP 2025-26: Rs 346.36 lakh crore.",
+          "hi": "नॉमिनल GDP 2025-26: 346.36 लाख करोड़ रुपये।"
+        },
+        {
+          "en": "GDP is revised in stages: advance, provisional, then revised.",
+          "hi": "GDP चरणों में संशोधित होता है: अग्रिम, अनंतिम, फिर संशोधित।"
+        }
+      ]
+    }
+  ]
+}

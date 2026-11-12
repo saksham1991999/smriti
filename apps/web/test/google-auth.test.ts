@@ -87,9 +87,10 @@ it("waits for sync before wiping a signed-out profile and starts a fresh session
     storage: { wipe: async () => { order.push("wipe"); }, session_state: { put } },
     kv: { clearAll: () => undefined },
     store: { getState: () => ({ reset: () => undefined }) },
+    planStore: { getState: () => ({ reset: async () => { order.push("plan"); } }) },
     ensureSession,
   } as unknown as Services;
   await signOut(s);
-  expect(order).toEqual(["pause", "stop", "signout", "wipe", "device", "unpause", "start", "guest"]);
+  expect(order).toEqual(["pause", "stop", "signout", "wipe", "plan", "device", "unpause", "start", "guest"]);
   expect(put).toHaveBeenCalledWith(expect.objectContaining({ key: "device.id", data: "device-id" }));
 });

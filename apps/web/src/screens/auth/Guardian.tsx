@@ -28,6 +28,8 @@ import {
   TrustLine,
   type IconName,
 } from "@smriti/ui-web";
+// Below 48 px the mark drops its rays: the favicon version (DESIGN.md §12, brand/logo/README.md).
+import faviconMark from "../../../../../brand/logo/svg/smriti-favicon.svg?url";
 import { useServices } from "../../boot/context";
 import { GoogleIdentityStep } from "../../components/SignIn";
 import {
@@ -51,10 +53,12 @@ import {
   type Scope,
 } from "../../lib/guardian";
 import type { MessageKey } from "@smriti/i18n";
+import { useF1Text } from "../../lib/f1";
 import { formatDate, useI18n, type T } from "../../lib/i18n";
 import { useOnline } from "../../lib/network";
 import { toast } from "../../lib/toast";
 import { RouteLoading } from "../../shell/States";
+import { InviteQr } from "../social/qr";
 
 const SCOPE_ICON: Record<Scope, IconName> = {
   account: "CloudCheck",
@@ -122,7 +126,7 @@ function GuardianFrame({
       data-testid={testID}
     >
       <div className="flex items-center gap-2">
-        <Illustration name="logo-mark" width={24} height={24} decorative />
+        <img src={faviconMark} width={24} height={24} alt="" aria-hidden className="shrink-0" />
         <Text variant="caption" tone="muted" className="flex-1">
           {t("auth:AUTH-19.guardian_kicker")}
         </Text>
@@ -834,6 +838,7 @@ export function ConsentHandoff() {
 export function ConsentLink() {
   const s = useServices();
   const { t, locale } = useI18n();
+  const f1 = useF1Text();
   const navigate = useNavigate();
   const held = useConsentFlow((x) => x.request);
   const finish = useFinish();
@@ -913,6 +918,10 @@ export function ConsentLink() {
           {t("auth:AUTH-21.title")}
         </Text>
         <Text>{t("auth:AUTH-21.body")}</Text>
+        {/* AUTH-21 item 4: the code the body asks them to scan, made from the link (a data mark). */}
+        <div className="mx-auto rounded-card bg-surface p-4" data-testid="consent-qr">
+          <InviteQr value={held.link} label={f1("AUTH-21.qr_label")} size={208} testID="consent-qr-code" />
+        </div>
         <Card tone="sunken">
           <p className="m-0 text-label break-all" data-testid="consent-link-url">
             {held.link}

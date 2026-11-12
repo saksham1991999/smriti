@@ -169,14 +169,17 @@ export function GoogleIdentityStep({
       if (msg) setError(msg);
     } catch (err) {
       s.logger.warn("auth.connect_failed", { code: signInErrorCode(err) });
-      setProblem(signInProblem(err));
+      // Dev sign-in: a 422 is the typed email or name failing validation, so say so under the form.
+      if (dev && (err instanceof AuthError || err instanceof ApiError) && err.status === 422) setError(t("learn:WEB-01.dev_email_error"));
+      else setProblem(signInProblem(err));
     } finally {
       setBusy(false);
       setAttempt((n) => n + 1);
     }
   };
   const submit = async () => {
-    if (!email.includes("@")) {
+    // The API's own pattern (DevGoogleRequest), so a typo shows here instead of as a 422.
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim())) {
       setError(t("learn:WEB-01.dev_email_error"));
       return;
     }
@@ -209,7 +212,8 @@ export function GoogleIdentityStep({
       />
     );
   if (!form && !dev) {
-    if (!s.env.GOOGLE_WEB_CLIENT_ID) return <SignInProblem kind="our_side" onRetry={() => undefined} onBack={onCancel} guardian={guardian} />;
+    // No client id in this build: no Google button at all, rather than an error with a dead retry.
+    if (!s.env.GOOGLE_WEB_CLIENT_ID) return null;
     return (
       <div className="flex flex-col gap-2">
         <GoogleIdButton
@@ -232,6 +236,10 @@ export function GoogleIdentityStep({
         disabled={disabled}
         onPress={() => {
           s.analytics.track("auth_provider_tapped", { provider: "google", flow: "button" });
+          // Each opening starts empty, not with the last attempt's values.
+          setEmail("");
+          setName("");
+          setError(null);
           setForm(true);
         }}
         testID="google-button"

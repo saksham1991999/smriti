@@ -247,6 +247,19 @@ async def test_pyq_papers_and_filters(client: httpx.AsyncClient, content: str) -
     assert none.json() == []
 
 
+async def test_pyq_text_search(client: httpx.AsyncClient, content: str) -> None:
+    """The PRC-08 ``q`` filter: full-text on the publisher's stem tsvector (HOME-05)."""
+    s = await learner(client, content)
+    hit = await client.get("/v1/pyq", params={"q": "fixture stem"}, headers=s.headers)
+    assert hit.status_code == 200, hit.text
+    assert [q["question_id"] for q in hit.json()] == ["q.fx.chapter-a.topic-a.0005"]
+    miss = await client.get("/v1/pyq", params={"q": "quantum entanglement"}, headers=s.headers)
+    assert miss.json() == []
+    # A blank query is no query: everything comes back, as without the parameter.
+    blank = await client.get("/v1/pyq", params={"q": "   "}, headers=s.headers)
+    assert [q["question_id"] for q in blank.json()] == ["q.fx.chapter-a.topic-a.0005"]
+
+
 async def test_weak_spots_follow_owner_thresholds(
     client: httpx.AsyncClient, services: AppServices, content: str
 ) -> None:

@@ -1,0 +1,267 @@
+{
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "DD News, 'Cabinet approves higher MSP for 14 Kharif crops for 2026-27 marketing season', 13 May 2026",
+      "url": "https://ddnews.gov.in/en/cabinet-approves-higher-msp-for-14-kharif-crops-for-2026-27-marketing-season/",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "Rural Voice, 'Wheat MSP hiked by Rs 25 to Rs 2,610 for 2027-28 rabi season', 30 Sep 2026",
+      "url": "https://eng.ruralvoice.in/latest-news/wheat-msp-hiked-by-rs-25-to-rs-2610-for-2027-28-rabi-season-less-than-1-pc-increase.html",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Commission for Agricultural Costs and Prices, Food Corporation of India, Department of Food and Public Distribution",
+      "url": "https://cacp.da.gov.in",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "PIB, Cabinet decision on PMGKAY free foodgrains for five years from 1 Jan 2024 (29 Nov 2023)",
+      "retrieved": "2026-10-24",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1980686"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive for MSP and PDS. Rewritten from the video script as card text; facts from _shared/facts.md unchanged. Images reused from the video pipeline (flat cut-paper art, no text).",
+  "schema": "lesson@1",
+  "id": "economy.agriculture-food-security.msp-pds:deep_dive",
+  "topic": "economy.agriculture-food-security.msp-pds",
+  "mode": "deep_dive",
+  "estimated_minutes": 14,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.agriculture-food-security.msp-pds.msp.msp-basics",
+    "economy.agriculture-food-security.msp-pds.msp.current-msp-rates",
+    "economy.agriculture-food-security.msp-pds.msp.msp-legal-limits",
+    "economy.agriculture-food-security.msp-pds.procurement.fci-procurement",
+    "economy.agriculture-food-security.msp-pds.pds.pds-structure",
+    "economy.agriculture-food-security.msp-pds.pds.pds-reforms-pmgkay"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Minimum support price",
+        "hi": "न्यूनतम समर्थन मूल्य"
+      },
+      "subtopic": "economy.agriculture-food-security.msp-pds.msp",
+      "card_ids": [
+        "economy.agriculture-food-security.msp-pds:dd:01",
+        "economy.agriculture-food-security.msp-pds:dd:02",
+        "economy.agriculture-food-security.msp-pds:dd:03",
+        "economy.agriculture-food-security.msp-pds:dd:04"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Buying grain",
+        "hi": "अनाज की ख़रीद"
+      },
+      "subtopic": "economy.agriculture-food-security.msp-pds.procurement",
+      "card_ids": [
+        "economy.agriculture-food-security.msp-pds:dd:05"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Public distribution",
+        "hi": "सार्वजनिक वितरण"
+      },
+      "subtopic": "economy.agriculture-food-security.msp-pds.pds",
+      "card_ids": [
+        "economy.agriculture-food-security.msp-pds:dd:06",
+        "economy.agriculture-food-security.msp-pds:dd:07",
+        "economy.agriculture-food-security.msp-pds:dd:08",
+        "economy.agriculture-food-security.msp-pds:dd:09",
+        "economy.agriculture-food-security.msp-pds:dd:10"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.agriculture-food-security.msp-pds:dd:01",
+      "type": "story",
+      "concepts": [
+        "economy.agriculture-food-security.msp-pds.msp.msp-basics"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "From the farm gate to the ration shop",
+        "hi": "खेत के दरवाज़े से राशन की दुकान तक"
+      },
+      "body": {
+        "en": "A farmer sells wheat to the government at MSP. The grain goes to a warehouse. Later the same grain reaches a family at a fair price shop.\n\nThis is the chain. Each step has a different body.",
+        "hi": "एक किसान सरकार को MSP पर गेहूँ बेचता है। अनाज गोदाम में जाता है। बाद में वही अनाज उचित मूल्य की दुकान से एक परिवार तक पहुँचता है।\n\nयह श्रृंखला है। हर चरण की अलग संस्था है।"
+      },
+      "media": "img.agriculture-food-security.msp-pds-scene"
+    },
+    {
+      "id": "economy.agriculture-food-security.msp-pds:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "economy.agriculture-food-security.msp-pds.msp.msp-basics"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Who decides the floor price",
+        "hi": "न्यूनतम दाम कौन तय करता है"
+      },
+      "body": {
+        "en": "MSP is a floor. The government offers to buy a crop at this price if prices fall. It is announced before sowing, so farmers know the price in advance.\n\nThe chain has three steps. CACP advises. The Cabinet decides. The rule since 2018-19 is at least 1.5 times the average cost of production.",
+        "hi": "MSP एक न्यूनतम दाम है। दाम गिरने पर सरकार इसी दाम पर फ़सल ख़रीदने का प्रस्ताव देती है। यह बुवाई से पहले घोषित होता है, ताकि किसान पहले से दाम जानें।\n\nक्रम तीन चरण का है। CACP सलाह देता है। कैबिनेट फ़ैसला करती है। 2018-19 से नियम है कि MSP औसत उत्पादन लागत का कम से कम 1.5 गुना हो।"
+      },
+      "media": "img.agriculture-food-security.msp-pds-think"
+    },
+    {
+      "id": "economy.agriculture-food-security.msp-pds:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "economy.agriculture-food-security.msp-pds.msp.current-msp-rates"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Season first, then rupees",
+        "hi": "पहले मौसम, फिर रुपये"
+      },
+      "body": {
+        "en": "MSP figures change every season. Paddy for kharif 2026-27 is Rs 2,441 per quintal. Wheat for rabi 2027-28 is Rs 2,610 per quintal.\n\nThe wheat rise was only Rs 25, which is a small increase. Read the season and the year before you read the price.",
+        "hi": "MSP हर मौसम में बदलता है। ख़रीफ़ 2026-27 में धान Rs 2,441 प्रति क्विंटल है। रबी 2027-28 में गेहूँ Rs 2,610 प्रति क्विंटल है।\n\nगेहूँ में बढ़ोतरी केवल Rs 25 थी, जो छोटी है। दाम पढ़ने से पहले मौसम और वर्ष पढ़ें।"
+      },
+      "media": "img.agriculture-food-security.msp-pds-happy"
+    },
+    {
+      "id": "economy.agriculture-food-security.msp-pds:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "economy.agriculture-food-security.msp-pds.msp.msp-legal-limits"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "A floor, not a law",
+        "hi": "दाम का तल, क़ानून नहीं"
+      },
+      "body": {
+        "en": "MSP is a promise to buy at a price. It is not a law. No law makes the government buy at MSP.\n\nThe Shanta Kumar Committee (2014) found that only about 6% of farmers sold to the government at MSP.",
+        "hi": "MSP एक दाम पर ख़रीदने का वादा है। यह क़ानून नहीं है। कोई क़ानून सरकार को MSP पर ख़रीदने के लिए बाध्य नहीं करता।\n\nशांता कुमार समिति (2014) ने पाया कि केवल लगभग 6% किसान सरकार को MSP पर बेचते हैं।"
+      },
+      "media": "img.agriculture-food-security.msp-pds-sad"
+    },
+    {
+      "id": "economy.agriculture-food-security.msp-pds:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "economy.agriculture-food-security.msp-pds.procurement.fci-procurement"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "CACP advises, Cabinet decides, FCI buys, PDS gives",
+        "hi": "CACP सलाह देता है, कैबिनेट फ़ैसला करती है, FCI ख़रीदता है, PDS देता है"
+      },
+      "body": {
+        "en": "FCI is the buyer. It stores grain in a buffer stock, which keeps supply steady and prices calm.\n\nMost buying is wheat and rice. Since 1997-98, states can also buy grain themselves.",
+        "hi": "FCI ख़रीदार है। यह बफ़र स्टॉक में अनाज रखता है, जिससे आपूर्ति स्थिर रहती है और दाम शांत।\n\nअधिकतर ख़रीद गेहूँ और चावल की है। 1997-98 से राज्य भी ख़ुद अनाज ख़रीद सकते हैं।"
+      },
+      "media": "img.agriculture-food-security.msp-pds-extra"
+    },
+    {
+      "id": "economy.agriculture-food-security.msp-pds:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "economy.agriculture-food-security.msp-pds.pds.pds-structure"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The fair price shop",
+        "hi": "उचित मूल्य की दुकान"
+      },
+      "body": {
+        "en": "Think of the ration shop at the end of the chain. It sells grain cheaply. The Centre sends the grain. The state picks the families and runs the shop.\n\nUnder One Nation One Ration Card, a family can use any shop in India.",
+        "hi": "श्रृंखला के आख़िर में राशन की दुकान को सोचिए। वह अनाज सस्ता बेचती है। केंद्र अनाज भेजता है। राज्य परिवार चुनता है और दुकान चलाता है।\n\nवन नेशन वन राशन कार्ड के तहत परिवार भारत की किसी भी दुकान से राशन ले सकता है।"
+      },
+      "media": "img.agriculture-food-security.msp-pds-scene"
+    },
+    {
+      "id": "economy.agriculture-food-security.msp-pds:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "economy.agriculture-food-security.msp-pds.pds.pds-reforms-pmgkay"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "From 1992 to free grain",
+        "hi": "1992 से मुफ़्त अनाज तक"
+      },
+      "body": {
+        "en": "PDS changed in steps. The Revamped PDS came in 1992. The Targeted PDS came in 1997. NFSA in 2013 made food security a legal right.\n\nUnder PMGKAY, about 81.35 crore people get free foodgrain from 1 January 2024.",
+        "hi": "PDS चरणों में बदला। संशोधित PDS 1992 में आया। लक्षित PDS 1997 में। 2013 में NFSA ने खाद्य सुरक्षा को क़ानूनी अधिकार बनाया।\n\nPMGKAY के तहत 1 जनवरी 2024 से लगभग 81.35 करोड़ लोगों को मुफ़्त अनाज मिलता है।"
+      },
+      "media": "img.agriculture-food-security.msp-pds-happy"
+    },
+    {
+      "id": "economy.agriculture-food-security.msp-pds:dd:08",
+      "type": "summary",
+      "concepts": [
+        "economy.agriculture-food-security.msp-pds.msp.msp-basics",
+        "economy.agriculture-food-security.msp-pds.msp.current-msp-rates",
+        "economy.agriculture-food-security.msp-pds.msp.msp-legal-limits",
+        "economy.agriculture-food-security.msp-pds.procurement.fci-procurement",
+        "economy.agriculture-food-security.msp-pds.pds.pds-structure",
+        "economy.agriculture-food-security.msp-pds.pds.pds-reforms-pmgkay"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "MSP is announced before sowing, set on CACP advice and approved by the Cabinet.",
+          "hi": "MSP बुवाई से पहले घोषित होता है, CACP की सलाह पर तय और कैबिनेट से स्वीकृत।"
+        },
+        {
+          "en": "Kharif 2026-27 paddy: Rs 2,441 per quintal. Rabi 2027-28 wheat: Rs 2,610 per quintal.",
+          "hi": "ख़रीफ़ 2026-27 धान: Rs 2,441 प्रति क्विंटल। रबी 2027-28 गेहूँ: Rs 2,610 प्रति क्विंटल।"
+        },
+        {
+          "en": "FCI buys and stores grain; PDS sells it through fair price shops.",
+          "hi": "FCI अनाज ख़रीदता और रखता है; PDS उसे उचित मूल्य की दुकानों से बेचता है।"
+        },
+        {
+          "en": "MSP has no legal guarantee; PMGKAY gives free grain from 1 January 2024.",
+          "hi": "MSP की कोई क़ानूनी गारंटी नहीं; PMGKAY 1 जनवरी 2024 से मुफ़्त अनाज देती है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.agriculture-food-security.msp-pds:dd:09",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.agriculture-food-security.msp-pds.procurement.fci-procurement"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.agriculture-food-security.msp-pds.procurement.fci-procurement.1",
+        "hi": "m.economy.agriculture-food-security.msp-pds.procurement.fci-procurement.2"
+      }
+    },
+    {
+      "id": "economy.agriculture-food-security.msp-pds:dd:10",
+      "type": "question",
+      "concepts": [
+        "economy.agriculture-food-security.msp-pds.msp.msp-basics"
+      ],
+      "depth": 1,
+      "question": "q.economy.agriculture-food-security.msp-pds.0001"
+    }
+  ]
+}

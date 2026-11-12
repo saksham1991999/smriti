@@ -1,0 +1,625 @@
+{
+  "schema": "lesson@1",
+  "id": "geography.oceanography.marine-resources:deep_dive",
+  "topic": "geography.oceanography.marine-resources",
+  "mode": "deep_dive",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Britannica: Marine sediment [facts.md S2]",
+      "url": "https://www.britannica.com/science/marine-sediment",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "INCOIS: Deep Ocean Mission [facts.md S1]",
+      "url": "https://incois.gov.in/site/deep-ocean.jsp",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Seawater [facts.md S3]",
+      "url": "https://www.britannica.com/science/seawater",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Continental shelf [facts.md S4]",
+      "url": "https://www.britannica.com/science/continental-shelf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Guano",
+      "url": "https://www.britannica.com/science/guano",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Guano",
+      "url": "https://en.wikipedia.org/wiki/Guano",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "ISA: Q&A on the ISA",
+      "url": "https://isa.org.jm/faq-for-media/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "UN News: Deep dive into the International Seabed Authority",
+      "url": "https://news.un.org/en/story/2025/07/1165464",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Tidal power",
+      "url": "https://www.britannica.com/science/tidal-power",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "National Geographic Education: Tidal Energy",
+      "url": "https://education.nationalgeographic.org/resource/tidal-energy/",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A for 04-marine-resources, written from facts.md rows F60101 to F60112 (no content.json exists). Run A has no question, mnemonic or cheat_sheet_ref cards (Run B adds them). No video card: youtube-upload-state.json has no row for this topic folder. Images: three requests reused from topic 01 (shelf-fishing, tide-beach, deep-trench) and five new Agnes requests generated for this topic; none approved. New facts beyond facts.md (guano, ISA, tidal energy) each carry two independent sources checked on 2026-11-08. EEZ law detail is left to topic 06-eez-law-sea; the ISA gets one mention only.",
+  "estimated_minutes": 18,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.oceanography.marine-resources.deposits.deposits-by-origin",
+    "geography.oceanography.marine-resources.deposits.turbidity-currents",
+    "geography.oceanography.marine-resources.deposits.ooze-and-red-clay",
+    "geography.oceanography.marine-resources.deposits.deposit-coverage-shares",
+    "geography.oceanography.marine-resources.resources.resource-categories",
+    "geography.oceanography.marine-resources.resources.shelf-resources",
+    "geography.oceanography.marine-resources.resources.living-resources",
+    "geography.oceanography.marine-resources.resources.polymetallic-nodules",
+    "geography.oceanography.marine-resources.resources.hydrothermal-sulphides",
+    "geography.oceanography.marine-resources.resources.chemical-resources",
+    "geography.oceanography.marine-resources.energy-india.tidal-and-wave-energy",
+    "geography.oceanography.marine-resources.energy-india.otec",
+    "geography.oceanography.marine-resources.energy-india.deep-ocean-mission"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "The floor keeps a record",
+        "hi": "तल एक रिकॉर्ड रखता है"
+      },
+      "subtopic": "geography.oceanography.marine-resources.deposits",
+      "card_ids": [
+        "geography.oceanography.marine-resources:dd:01",
+        "geography.oceanography.marine-resources:dd:02",
+        "geography.oceanography.marine-resources:dd:03",
+        "geography.oceanography.marine-resources:dd:04",
+        "geography.oceanography.marine-resources:dd:05",
+        "geography.oceanography.marine-resources:dd:06"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "What we take from the shelf and the deep",
+        "hi": "मग्न तट और गहराई से क्या लेते हैं"
+      },
+      "subtopic": "geography.oceanography.marine-resources.resources",
+      "card_ids": [
+        "geography.oceanography.marine-resources:dd:07",
+        "geography.oceanography.marine-resources:dd:08",
+        "geography.oceanography.marine-resources:dd:09",
+        "geography.oceanography.marine-resources:dd:10",
+        "geography.oceanography.marine-resources:dd:11",
+        "geography.oceanography.marine-resources:dd:12",
+        "geography.oceanography.marine-resources:dd:13",
+        "geography.oceanography.marine-resources:dd:14"
+      ],
+      "estimated_minutes": 7
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Energy and India's deep mission",
+        "hi": "ऊर्जा और भारत का गहरा मिशन"
+      },
+      "subtopic": "geography.oceanography.marine-resources.energy-india",
+      "card_ids": [
+        "geography.oceanography.marine-resources:dd:15",
+        "geography.oceanography.marine-resources:dd:16",
+        "geography.oceanography.marine-resources:dd:17",
+        "geography.oceanography.marine-resources:dd:18",
+        "geography.oceanography.marine-resources:dd:19"
+      ],
+      "estimated_minutes": 5
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.oceanography.marine-resources:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.oceanography.marine-resources.deposits.deposits-by-origin"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The sea keeps a library of the land",
+        "hi": "सागर भूमि की एक लाइब्रेरी रखता है"
+      },
+      "body": {
+        "en": "Every river that reaches the coast lays down the sand and soil it carried. The deep floor keeps the remains of sea creatures and even the dust of space rocks. That library is our resource map: where each deposit lies decides what we can take from the sea.",
+        "hi": "जो भी नदी तट तक पहुँचती है, वह अपनी रेत और मिट्टी वहीँ गिरा देती है। गहरा तल समुद्री जीवों के अवशेष, यहाँ तक कि अंतरिक्ष की चट्टानों की धूल भी सँभाल कर रखता है। वही लाइब्रेरी हमारा संसाधन-नक्शा है: हर निक्षेप की जगह तय करती है कि हम सागर से क्या ले सकते हैं।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Marine sediment [facts.md S2]",
+        "url": "https://www.britannica.com/science/marine-sediment",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.marine-resources.deposits.deposits-by-origin"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Five families by origin",
+        "hi": "उत्पत्ति से पाँच कुलें"
+      },
+      "body": {
+        "en": "Ocean deposits are classified by origin into five families: terrigenous, biogenic, volcanic, chemical and cosmic.\n\nTerrigenous material is rock and soil from land, carried by rivers, wind and ice. Biogenic material is the remains of marine organisms. The other three come from submarine eruptions, precipitates from seawater and meteorites.",
+        "hi": "सागरीय निक्षेपों का वर्गीकरण उत्पत्ति के आधार पर पाँच कुलों में होता है: स्थलज (terrigenous), जीवज (biogenic), ज्वालामुखीज (volcanic), रासायनिक और अंतहिक्षीय (cosmic)।\n\nस्थलज पदार्थ भूमि की चट्टान और मिट्टी हैं, जिन्हें नदियाँ, हवा और बर्फ़ लाती हैं। जीवज पदार्थ समुद्री जीवों के अवशेष हैं। बाकी तीन समुद्र के भीतर के ज्वालामुखी विस्फोटों, समुद्री जल के अवक्षेपों और उल्कापिंडों से आते हैं।"
+      },
+      "media": "img.oceanography.marine-deposit-layers",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Marine sediment [facts.md S2]",
+        "url": "https://www.britannica.com/science/marine-sediment",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.marine-resources.deposits.turbidity-currents"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Down the canyon: turbidity currents",
+        "hi": "संकर से नीचे: आविल धाराएँ"
+      },
+      "body": {
+        "en": "Terrigenous material reaches the deep floor mainly through submarine canyons. Sediment that slumps mixes with water, runs down the canyon as a turbidity current, and spreads over the rise and plain.\n\nEach current leaves one deposit, a turbidite: graded, coarsest at the base and finest at the top, and it often carries shallow-water fossils into deep water.",
+        "hi": "स्थलज पदार्थ मुख्य रूप से जलयती संकरों (submarine canyons) के रास्ते गहरे तल तक पहुँचता है। धँसती तलछट पानी में मिलकर आविल धारा (turbidity current) की तरह संकर से नीचे बहती है और उभार तथा मैदान पर फैल जाती है।\n\nहर धारा एक निक्षेप छोड़ती है, टर्बिडाइट (turbidite): श्रेणीकृत, तल पर सबसे मोटा और ऊपर सबसे महीन, और इसमें प्रायः उथले जल के जीवाश्म गहरे जल तक पहुँच जाते हैं।"
+      },
+      "media": "img.oceanography.marine-deposit-layers",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Marine sediment [facts.md S2]",
+        "url": "https://www.britannica.com/science/marine-sediment",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.marine-resources.deposits.ooze-and-red-clay"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Ooze or red clay? The 30 per cent rule",
+        "hi": "ऊज़ या लाल मृत्तिका? 30 प्रतिशत का नियम"
+      },
+      "body": {
+        "en": "When biogenic remains exceed 30 per cent by volume, the deposit is an ooze, named for the dominant organism: Globigerina ooze from foraminiferans, and radiolarian and diatom ooze from silica skeletons.\n\nBelow 30 per cent it is deep sea clay, also called red clay: the fine residue of the deepest and least productive water.",
+        "hi": "जब जीवज अवशेष आयतन के 30 प्रतिशत से अधिक होते हैं, तो निक्षेप ऊज़ (ooze) कहलाता है, और उसका नाम उसके प्रधान जीव पर रखा जाता है: फोरामिनिफेरा (foraminiferans) से ग्लोबिजेरिना ऊज़, तथा सिलिका कंकालों से रेडियोलारियन और डायटम ऊज़।\n\n30 प्रतिशत से कम होने पर वह गहरा सागरीय मृत्तिका (deep sea clay) होता है, जिसे लाल मृत्तिका भी कहते हैं: सबसे गहरे और सबसे कम उत्पादक जल का महीन अवशेष।"
+      },
+      "media": "img.oceanography.marine-deposit-layers",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Marine sediment [facts.md S2]",
+        "url": "https://www.britannica.com/science/marine-sediment",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.marine-resources.deposits.deposit-coverage-shares"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Small area, most of the volume",
+        "hi": "छोटा क्षेत्र, आयतन का अधिकांश"
+      },
+      "body": {
+        "en": "Sediment near continents covers about 25 per cent of the sea floor, yet it holds about 90 per cent of all sediment volume, because it piles up fast.\n\nSlowly gathering pelagic sediment does the opposite: it spreads over about 75 per cent of the deep floor but stays thin.",
+        "hi": "महाद्वीपों के पास की तलछट सागर तल के लगभग 25 प्रतिशत भाग को ढकती है, फिर भी सारे निक्षेप आयतन का लगभग 90 प्रतिशत हिस्सा उसी के पास होता है, क्योंकि वह तेज़ी से जमा होती है।\n\nधीरे-धीरे जमा होने वाला गहरे जल का निक्षेप (pelagic) उल्टा काम करता है: वह गहरे तल के लगभग 75 प्रतिशत भाग में फैला है, पर पतला रहता है।"
+      },
+      "media": "img.oceanography.marine-deposit-layers",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Marine sediment [facts.md S2]",
+        "url": "https://www.britannica.com/science/marine-sediment",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:06",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.marine-resources.deposits.deposits-by-origin",
+        "geography.oceanography.marine-resources.deposits.turbidity-currents",
+        "geography.oceanography.marine-resources.deposits.ooze-and-red-clay",
+        "geography.oceanography.marine-resources.deposits.deposit-coverage-shares"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Five families by origin: terrigenous, biogenic, volcanic, chemical, cosmic.",
+          "hi": "उत्पत्ति से पाँच कुलें: स्थलज, जीवज, ज्वालामुखीज, रासायनिक, अंतहिक्षीय।"
+        },
+        {
+          "en": "Turbidity currents run down submarine canyons; their graded deposit is a turbidite.",
+          "hi": "आविल धाराएँ जलयती संकरों से नीचे बहती हैं; उनका श्रेणीकृत निक्षेप टर्बिडाइट है।"
+        },
+        {
+          "en": "Above 30 per cent biogenic: ooze. Below: red clay.",
+          "hi": "जीवज 30 प्रतिशत से ऊपर: ऊज़। नीचे: लाल मृत्तिका।"
+        },
+        {
+          "en": "Near-continent sediment: about 25 per cent of the floor, about 90 per cent of the volume.",
+          "hi": "महाद्वीपों के पास की तलछट: तल के लगभग 25 प्रतिशत, आयतन के लगभग 90 प्रतिशत।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Marine sediment [facts.md S2]",
+        "url": "https://www.britannica.com/science/marine-sediment",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:07",
+      "type": "story",
+      "concepts": [
+        "geography.oceanography.marine-resources.resources.shelf-resources"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Fish above, oil below",
+        "hi": "ऊपर मछली, नीचे तेल"
+      },
+      "body": {
+        "en": "A fishing boat floats over the shelf with full nets. A few kilometres under the same boat, drills pull oil and gas out of rock. The shelf is the sea's busiest floor: the fish come from its water and the fuel comes from under it.",
+        "hi": "एक मछुआरा नाव मग्न तट के ऊपर भरे जालों के साथ तैर रही है। उसी नाव के नीचे कुछ किलोमीटर दूर, ड्रिल चट्टान से तेल और गैस निकाल रहे हैं। मग्न तट सागर का सबसे व्यस्त तल है: मछली उसके जल से आती है और ईंधन उसके नीचे से।"
+      },
+      "media": "img.oceanography.shelf-fishing",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Continental shelf [facts.md S4]",
+        "url": "https://www.britannica.com/science/continental-shelf",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.marine-resources.resources.resource-categories"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Four categories",
+        "hi": "चार श्रेणियाँ"
+      },
+      "body": {
+        "en": "Marine resources fall into four working categories.\n\nLiving: fish. Mineral: petroleum, natural gas, sand and gravel, placer minerals, manganese nodules and hydrothermal sulphides. Chemical: common salt, magnesium and bromine. Energy and fresh water: tides, waves, temperature difference and desalination.",
+        "hi": "सागरीय संसाधन चार कार्यशील श्रेणियों में बँटते हैं।\n\nजीवित: मछली। खनिज: पेट्रोलियम, प्राकृतिक गैस, रेत और बजरी, तटीय खनिज (placer minerals), मैंगनीज़ गांठें और जलतापीय सल्फाइड। रासायनिक: साधारण नमक, मैग्नीशियम और ब्रोमीन। ऊर्जा और ताज़ा जल: ज्वार, तरंगें, तापमान अंतर और विलवणीकरण (desalination)।"
+      },
+      "media": "img.oceanography.shelf-fishing",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Seawater [facts.md S3]",
+        "url": "https://www.britannica.com/science/seawater",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.marine-resources.resources.shelf-resources"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The busiest floor: oil, gas and fish",
+        "hi": "सबसे व्यस्त तल: तेल, गैस और मछली"
+      },
+      "body": {
+        "en": "The continental shelf supplies petroleum and natural gas, sulfur and shell carbonate. Its shallow, nutrient-fed water carries the richest fishing grounds.\n\nThat mix makes the shelf the most exploited part of the ocean.",
+        "hi": "महाद्वीपीय मग्न तट पेट्रोलियम और प्राकृतिक गैस, गंधक तथा शंख-खोल से बना कैल्शियम कार्बोनेट देता है। इसका उथला, पोषक तत्त्वों से भरा जल सबसे समृद्ध मत्स्य क्षेत्र रखता है।\n\nयही मेल मग्न तट को महासागर का सबसे अधिक दोहन होने वाला भाग बनाता है।"
+      },
+      "media": "img.oceanography.shelf-fishing",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Continental shelf [facts.md S4]",
+        "url": "https://www.britannica.com/science/continental-shelf",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.marine-resources.resources.living-resources"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Fish and guano",
+        "hi": "मछली और गुआनो (guano)"
+      },
+      "body": {
+        "en": "Fish are the sea's main living resource, and the great fisheries sit on the shelf.\n\nThe sea also feeds the fields: guano, the accumulated excrement of birds, bats and seals, is valued as fertiliser. It is rich in nitrogen, phosphate and potassium, and bird guano comes mainly from islands off Peru, Baja California and Africa.",
+        "hi": "मछली सागर का मुख्य जीवित संसाधन है, और विशाल मत्स्य क्षेत्र मग्न तट पर बसते हैं।\n\nसागर खेतों को भी पोषित करता है: गुआनो (guano), यानी पक्षियों, चमगादड़ों और सीलों का जमा विष्ठा, उर्वरक के रूप में मूल्यवान है। यह नाइट्रोजन, फॉस्फेट और पोटैशियम से भरपूर होता है, और पक्षियों का गुआनो मुख्यतः पेरू, बाहा कैलिफ़ोर्निया और अफ़्रीका के तटों के पास के द्वीपों से आता है।"
+      },
+      "media": "img.oceanography.shelf-fishing",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Guano",
+        "url": "https://www.britannica.com/science/guano",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.marine-resources.resources.polymetallic-nodules"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Metals lying on the deep plain",
+        "hi": "गहरे मैदान पर पड़ी धातुएँ"
+      },
+      "body": {
+        "en": "Polymetallic or manganese nodules are the deep sea's mineral target: India's Deep Ocean Mission is aimed at 300 million tonnes of metal deposits across 75,000 square km of Indian Ocean seabed.\n\nBeyond national borders, the International Seabed Authority organises and controls mineral activities in the Area. This is exploration, not a working mine.",
+        "hi": "बहातु या मैंगनीज़ गांठें (polymetallic or manganese nodules) गहरे सागर का खनिज लक्ष्य हैं: भारत के डीप ओशन मिशन (Deep Ocean Mission) का लक्ष्य हिंद महासागर के सागर तल के 75,000 वर्ग किलोमीटर में 300 मिलियन टन धातु भंडार है।\n\nराष्ट्रीय सीमाओं से परे अंतरराष्ट्रीय समुद्र तल प्राधिकरण (International Seabed Authority) 'the Area' में खनिज गतिविधियों को संगठित और नियंत्रित करता है। यह अन्वेषण है, कोई चालू खान नहीं।"
+      },
+      "media": "img.oceanography.nodule-field",
+      "source": {
+        "kind": "other",
+        "ref": "INCOIS: Deep Ocean Mission [facts.md S1]",
+        "url": "https://incois.gov.in/site/deep-ocean.jsp",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.marine-resources.resources.hydrothermal-sulphides"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Chimneys on the ridge",
+        "hi": "कटक पर चिमनियाँ"
+      },
+      "body": {
+        "en": "Multi-metal hydrothermal sulphides form at mid-ocean ridges, where hot mineral-rich water vents from the crust and leaves its metals around the chimneys.\n\nThe Deep Ocean Mission surveys the Indian Ocean ridges looking for them.",
+        "hi": "बहातु जलतापीय सल्फाइड (multi-metal hydrothermal sulphides) मध्य-महासागर कटकों पर बनते हैं, जहाँ भू-पर्पटी से गर्म, खनिजों से भरा जल निकलता है और अपनी धातुएँ चिमनियों के आस-पास छोड़ देता है।\n\nडीप ओशन मिशन इन्हीं के लिए हिंद महासागर के कटकों का सर्वेक्षण करता है।"
+      },
+      "media": "img.oceanography.hydrothermal-vent",
+      "source": {
+        "kind": "other",
+        "ref": "INCOIS: Deep Ocean Mission [facts.md S1]",
+        "url": "https://incois.gov.in/site/deep-ocean.jsp",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.marine-resources.resources.chemical-resources"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The sea as a chemical works",
+        "hi": "रासायनिक कारखाना: सागर"
+      },
+      "body": {
+        "en": "Seawater is a commercial source of magnesium and bromine. Common salt is still obtained by evaporating seawater.\n\nDesalted seawater also supplies drinking water in dry coastal regions, so the same water yields chemicals and fresh water.",
+        "hi": "समुद्री जल मैग्नीशियम और ब्रोमीन का वाणिज्यिक स्रोत है। साधारण नमक आज भी समुद्री जल को वाष्पित करके प्राप्त किया जाता है।\n\nविलवणीकृत जल शुष्क तटीय क्षेत्रों को पीने का पानी भी देता है, इसलिए वही जल रसायन और ताज़ा पानी दोनों देता है।"
+      },
+      "media": "img.oceanography.salt-pans",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Seawater [facts.md S3]",
+        "url": "https://www.britannica.com/science/seawater",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:14",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.marine-resources.resources.resource-categories",
+        "geography.oceanography.marine-resources.resources.shelf-resources",
+        "geography.oceanography.marine-resources.resources.living-resources",
+        "geography.oceanography.marine-resources.resources.polymetallic-nodules",
+        "geography.oceanography.marine-resources.resources.hydrothermal-sulphides",
+        "geography.oceanography.marine-resources.resources.chemical-resources"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Four categories: living, mineral, chemical, energy and fresh water.",
+          "hi": "चार श्रेणियाँ: जीवित, खनिज, रासायनिक, ऊर्जा और ताज़ा जल।"
+        },
+        {
+          "en": "Shelf: petroleum, natural gas, sulfur, shell carbonate, and the richest fisheries.",
+          "hi": "मग्न तट: पेट्रोलियम, प्राकृतिक गैस, गंधक, शंख-खोल कार्बोनेट, और सबसे समृद्ध मत्स्य क्षेत्र।"
+        },
+        {
+          "en": "Guano: seabird excrement as fertiliser, rich in nitrogen, phosphate and potassium.",
+          "hi": "गुआनो: समुद्री पक्षियों का विष्ठा-उर्वरक, नाइट्रोजन, फॉस्फेट और पोटैशियम से भरपूर।"
+        },
+        {
+          "en": "Nodules: the deep sea target, 300 million tonnes across 75,000 square km in India's mission.",
+          "hi": "गांठें: गहरे सागर का लक्ष्य, भारत के मिशन में 75,000 वर्ग किलोमीटर में 300 मिलियन टन।"
+        },
+        {
+          "en": "Sulphides: form at mid-ocean ridges.",
+          "hi": "सल्फाइड: मध्य-महासागर कटकों पर बनते हैं।"
+        },
+        {
+          "en": "Chemicals: salt by evaporation, plus magnesium and bromine.",
+          "hi": "रसायन: वाष्पीकरण से नमक, साथ में मैग्नीशियम और ब्रोमीन।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "INCOIS: Deep Ocean Mission [facts.md S1]",
+        "url": "https://incois.gov.in/site/deep-ocean.jsp",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:15",
+      "type": "story",
+      "concepts": [
+        "geography.oceanography.marine-resources.energy-india.tidal-and-wave-energy"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The sea never stops lifting",
+        "hi": "सागर कभी उठना नहीं भूलता"
+      },
+      "body": {
+        "en": "Twice a day the tide lifts the sea and lays it back down. Every wave that rolls into a shore gives up its push. A resource that returns on its own schedule, without being dug up, is worth watching.",
+        "hi": "दिन में दो बार ज्वार सागर को उठाता है और वापस नीचे रख देता है। हर तरंग जो किनारे से टकराती है, अपना धक्का छोड़ देती है। जो संसाधन अपने आप, अपने समय-पर लौटता है, बिना खोदे निकाले, वह ध्यान देने लायक है।"
+      },
+      "media": "img.oceanography.tide-beach",
+      "source": {
+        "kind": "other",
+        "ref": "National Geographic Education: Tidal Energy",
+        "url": "https://education.nationalgeographic.org/resource/tidal-energy/",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.marine-resources.energy-india.tidal-and-wave-energy"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Tides and waves as energy",
+        "hi": "ज्वार और तरंगें, ऊर्जा के रूप में"
+      },
+      "body": {
+        "en": "Tidal energy is power produced by the surge of ocean waters during the rise and fall of tides, and it is renewable.\n\nIt sits in the sea's fourth resource category, energy and fresh water, next to temperature difference and desalination.",
+        "hi": "ज्वारीय ऊर्जा (tidal energy) ज्वार के उठने और गिरने के दौरान सागरीय जल के उमड़ने से बनने वाली ऊर्जा है, और यह नवीकरणीय (renewable) है।\n\nयह सागर की चौथी संसाधन श्रेणी, यानी ऊर्जा और ताज़ा जल में आती है, जिसमें तापमान अंतर और विलवणीकरण भी शामिल हैं।"
+      },
+      "media": "img.oceanography.tide-beach",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Tidal power",
+        "url": "https://www.britannica.com/science/tidal-power",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.marine-resources.energy-india.otec"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "OTEC: warm top, cold bottom",
+        "hi": "OTEC: ऊपर गर्म, नीचे ठंडा"
+      },
+      "body": {
+        "en": "Ocean Thermal Energy Conversion uses the temperature difference between warm surface water and cold deep water to generate power.\n\nThe same plant can drive desalination, so one platform can yield power and fresh water together.",
+        "hi": "ओटेक (OTEC, Ocean Thermal Energy Conversion) सतही गर्म जल और गहरे ठंडे जल के बीच तापमान अंतर से ऊर्जा बनाता है।\n\nयही संयंत्र विलवणीकरण (desalination) भी चला सकता है, इसलिए एक ही मंच ऊर्जा और ताज़ा पानी दोनों दे सकता है।"
+      },
+      "media": "img.oceanography.otec-platform",
+      "source": {
+        "kind": "other",
+        "ref": "INCOIS: Deep Ocean Mission [facts.md S1]",
+        "url": "https://incois.gov.in/site/deep-ocean.jsp",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:18",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.marine-resources.energy-india.deep-ocean-mission"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "India's Deep Ocean Mission",
+        "hi": "भारत का डीप ओशन मिशन (Deep Ocean Mission)"
+      },
+      "body": {
+        "en": "India's Deep Ocean Mission runs from 2021 to 2028 at 4,077 crore under the Ministry of Earth Sciences, with six verticals and a manned submersible rated to 6,000 m.\n\nIts stated target: 300 million tonnes of metal deposits across 75,000 square km of Indian Ocean seabed.",
+        "hi": "भारत का डीप ओशन मिशन (Deep Ocean Mission) पृथ्वी विज्ञान मंत्रालय के अधीन 2021 से 2028 तक 4,077 करोड़ की लागत से चलता है; इसमें छह कार्यक्रम और 6,000 मीटर तक के मानवयुक्त पनडुब्बी हैं।\n\nइसका घोषित लक्ष्य: हिंद महासागर के सागर तल के 75,000 वर्ग किलोमीटर में 300 मिलियन टन धातु भंडार।"
+      },
+      "media": "img.oceanography.deep-trench",
+      "source": {
+        "kind": "other",
+        "ref": "INCOIS: Deep Ocean Mission [facts.md S1]",
+        "url": "https://incois.gov.in/site/deep-ocean.jsp",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.marine-resources:dd:19",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.marine-resources.energy-india.tidal-and-wave-energy",
+        "geography.oceanography.marine-resources.energy-india.otec",
+        "geography.oceanography.marine-resources.energy-india.deep-ocean-mission"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Tides and waves: renewable flows in the energy category.",
+          "hi": "ज्वार और तरंगें: ऊर्जा श्रेणी के नवीकरणीय प्रवाह।"
+        },
+        {
+          "en": "OTEC: power from the surface-to-deep temperature difference; it can also drive desalination.",
+          "hi": "OTEC: सतह से गहराई तक के तापमान अंतर से ऊर्जा; विलवणीकरण भी चला सकता है।"
+        },
+        {
+          "en": "Deep Ocean Mission: 2021 to 2028, six verticals, submersible to 6,000 m, 300 million tonne target.",
+          "hi": "डीप ओशन मिशन: 2021 से 2028, छह कार्यक्रम, 6,000 मीटर तक की पनडुब्बी, 300 मिलियन टन का लक्ष्य।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "INCOIS: Deep Ocean Mission [facts.md S1]",
+        "url": "https://incois.gov.in/site/deep-ocean.jsp",
+        "retrieved": "2026-10-26"
+      }
+    }
+  ]
+}

@@ -672,6 +672,7 @@ No name field, no school or city question, no pet sheet in either form.
 | Grace line | You'll have {grace_days} days to change your mind. | आपके पास मन बदलने के लिए {grace_days} दिन होंगे। |
 | Continue | Continue | आगे बढ़ें |
 | Keep | Keep my account | मेरा अकाउंट रखें |
+| Offline | Connect to the internet to delete your account. | अकाउंट डिलीट करने के लिए इंटरनेट से जुड़ें। |
 
 **Illustration slots:** none. This is a serious screen; the pet doesn't appear.
 
@@ -749,6 +750,7 @@ No name field, no school or city question, no pet sheet in either form.
 | Delete | Delete my account | मेरा अकाउंट डिलीट करें |
 | Wrong account | That's a different Google account. Use the one you signed in with. | यह दूसरा Google अकाउंट है। वही इस्तेमाल करें जिससे आपने साइन इन किया था। |
 | Cancel | Cancel | रद्द करें |
+| Reauth required | Please sign in again to confirm. | पुष्टि के लिए कृपया फिर से साइन इन करें। |
 
 **Illustration slots:** none.
 
@@ -870,6 +872,7 @@ No name field, no school or city question, no pet sheet in either form.
 | Guardian note | They'll sign in with their own Google account and see exactly what you can use. | वे अपने Google अकाउंट से साइन इन करेंगे और देखेंगे कि आप क्या-क्या इस्तेमाल कर सकते हैं। |
 | Not now | Not now | अभी नहीं |
 | Pet line | It's quick, I promise! | बस एक मिनट लगेगा! |
+| Age unknown | Tell us your class or birth year first. | पहले अपनी कक्षा या जन्म का साल बताएँ। |
 
 **Illustration slots:** `sunny-scene`, 3:2, an Indian teen and a parent on a sofa at home looking at one phone together, warm light, everyday clothes. Alt text intent: "A student and a parent looking at a phone together". Generated once and reused from the image index.
 
@@ -1300,6 +1303,15 @@ No name field, no school or city question, no pet sheet in either form.
 | Offline | Connect to the internet to answer. | जवाब देने के लिए इंटरनेट से जुड़ें। |
 | Failed | That didn't go through. Try again in a moment. | यह नहीं हो पाया। थोड़ी देर में फिर कोशिश करें। |
 | Settings row | {parent_first_name} wants to link as your guardian | {parent_first_name} आपके अभिभावक के रूप में जुड़ना चाहते हैं |
+| Adult | You're 18 or older, so you don't need a guardian. | आपकी उम्र 18 या उससे ज़्यादा है, इसलिए आपको अभिभावक की ज़रूरत नहीं है। |
+| Teen only | Linking a guardian is for students aged 13 to 17 who sign in with their own account. | अभिभावक जोड़ना 13 से 17 साल के उन छात्रों के लिए है जो अपने अकाउंट से साइन इन करते हैं। |
+| Empty | No one has asked to link as your guardian right now. | अभी किसी ने आपके अभिभावक के रूप में जुड़ने के लिए नहीं कहा है। |
+| Code heading | Have a code from your parent? | क्या माता-पिता से कोई कोड मिला है? |
+| Code label | Code | कोड |
+| Code submit | Check code | कोड जाँचें |
+| Code invalid | That code didn't work. Check it and try again. | यह कोड नहीं चला। इसे जाँचें और फिर कोशिश करें। |
+| Linked | Done. Your parent will now choose what you can use. | हो गया। अब आपके माता-पिता तय करेंगे कि आप क्या इस्तेमाल कर सकते हैं। |
+| Expired | This link doesn't work any more. Ask your parent for a new one. | यह लिंक अब काम नहीं करता। माता-पिता से नया लिंक माँगें। |
 
 **Illustration slots:** reuses AUTH-18's `sunny-scene`.
 

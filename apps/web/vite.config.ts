@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig, type Plugin } from "vite";
-import { VitePWA } from "vite-plugin-pwa";
+import { VitePWA, type VitePWAOptions } from "vite-plugin-pwa";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const devDir = join(here, "src", "dev");
@@ -88,6 +88,22 @@ function fixtureContent(mode: string): Plugin | null {
   };
 }
 
+/**
+ * Service worker runtime caching; the first matching rule wins. `/sims/index.json` names each
+ * sim's current version folder and changes in place, so it is network-first: a stale copy would
+ * point at a version folder a later deploy removed. The sim folders themselves are versioned.
+ */
+export const runtimeCaching: NonNullable<NonNullable<VitePWAOptions["workbox"]>["runtimeCaching"]> = [
+  { urlPattern: ({ url }) => url.pathname === "/sims/index.json", handler: "NetworkFirst", options: { cacheName: "sims-index", networkTimeoutSeconds: 4 } },
+  { urlPattern: ({ url }) => url.pathname.startsWith("/sims/"), handler: "StaleWhileRevalidate", options: { cacheName: "sims" } },
+  // Bundles and media are content-addressed and immutable: cache first (TRD 7.2).
+  {
+    urlPattern: ({ url }) => /\/c\/(bundles|assets)\//.test(url.pathname),
+    handler: "CacheFirst",
+    options: { cacheName: "content", expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 90 } },
+  },
+];
+
 /** Modes that may run the in-process fake API. Every other mode gets a stub that throws. */
 const FAKE_MODES = new Set(["fake", "e2e", "test"]);
 
@@ -126,15 +142,7 @@ export default defineConfig(({ mode }) => ({
         navigateFallback: "/index.html",
         navigateFallbackDenylist: [/^\/sims\//, /^\/v1\//, /^\/c\//],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-        runtimeCaching: [
-          { urlPattern: ({ url }) => url.pathname.startsWith("/sims/"), handler: "StaleWhileRevalidate", options: { cacheName: "sims" } },
-          // Bundles and media are content-addressed and immutable: cache first (TRD 7.2).
-          {
-            urlPattern: ({ url }) => /\/c\/(bundles|assets)\//.test(url.pathname),
-            handler: "CacheFirst",
-            options: { cacheName: "content", expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 90 } },
-          },
-        ],
+        runtimeCaching,
       },
     }),
   ],

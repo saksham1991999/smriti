@@ -8,9 +8,8 @@
     },
     "subject": "chem",
     "concepts": [
-      "chem.equilibrium.acid-base-titration",
-      "chem.equilibrium.indicators",
-      "chem.equilibrium.ph-scale"
+      "chem.practical-chemistry.titrimetry.core.titrations",
+      "chem.equilibrium.acid-base-ionisation.core.water-ionisation-ph"
     ],
     "tasks": 4,
     "taskSpecs": [
@@ -136,23 +135,258 @@
     ],
     "preferredOrientation": "any",
     "entry": "index.html",
-    "sizeBytes": 365581,
+    "sizeBytes": 366181,
+    "licence": "owned",
+    "attribution": null,
+    "aspect": "4:3"
+  },
+  {
+    "id": "collision-track",
+    "version": "1.0.1",
+    "title": {
+      "en": "Collision track",
+      "hi": "संघट्ट पथ"
+    },
+    "subject": "phy",
+    "concepts": [
+      "phy.work-energy-power.collisions.core.elastic-inelastic-collisions"
+    ],
+    "tasks": 3,
+    "taskSpecs": [
+      {
+        "id": "equal-masses",
+        "prompt": {
+          "en": "Set both masses to 1 kg, choose an elastic collision and launch cart 1 at 4 m/s. Read the final velocity of cart 2.",
+          "hi": "दोनों द्रव्यमान 1 kg रखिए, प्रत्यास्थ संघट्ट चुनिए और गाड़ी 1 को 4 m/s से चलाइए। गाड़ी 2 का अंतिम वेग पढ़िए।"
+        },
+        "hint": {
+          "en": "Set m1 and m2 to 1 kg, then press Launch and wait for the collision.",
+          "hi": "m1 और m2 को 1 kg रखिए, फिर चलाइए दबाइए और संघट्ट तक रुकिए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mass1",
+              "value": 1,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "mass2",
+              "value": 1,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "v1_initial",
+              "value": 4,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "condition",
+              "rule": "collision",
+              "args": {
+                "is": "elastic"
+              }
+            },
+            {
+              "kind": "target",
+              "quantity": "v2_final",
+              "value": 4,
+              "tolerance": 0.05
+            }
+          ]
+        }
+      },
+      {
+        "id": "light-on-heavy",
+        "prompt": {
+          "en": "Set cart 1 to 1 kg and cart 2 to 3 kg, elastic, 4 m/s. Read the final velocity of cart 1.",
+          "hi": "गाड़ी 1 को 1 kg और गाड़ी 2 को 3 kg रखिए, प्रत्यास्थ, 4 m/s। गाड़ी 1 का अंतिम वेग पढ़िए।"
+        },
+        "hint": {
+          "en": "A negative velocity means cart 1 moves back the way it came.",
+          "hi": "ऋणात्मक वेग का अर्थ है कि गाड़ी 1 जिस ओर से आई थी, उसी ओर वापस जाती है।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mass1",
+              "value": 1,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "mass2",
+              "value": 3,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "v1_initial",
+              "value": 4,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "condition",
+              "rule": "collision",
+              "args": {
+                "is": "elastic"
+              }
+            },
+            {
+              "kind": "target",
+              "quantity": "v1_final",
+              "value": -2,
+              "tolerance": 0.05
+            }
+          ]
+        }
+      },
+      {
+        "id": "stick",
+        "prompt": {
+          "en": "Keep 1 kg and 3 kg at 4 m/s but make the carts stick together. Read the kinetic energy lost.",
+          "hi": "1 kg और 3 kg को 4 m/s पर रखिए पर गाड़ियों को आपस में सटने दीजिए। गतिज ऊर्जा की क्षति पढ़िए।"
+        },
+        "hint": {
+          "en": "Choose \"Carts stick together\", then launch again.",
+          "hi": "\"गाड़ियाँ आपस में सट जाती हैं\" चुनिए, फिर दोबारा चलाइए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mass1",
+              "value": 1,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "mass2",
+              "value": 3,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "v1_initial",
+              "value": 4,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "condition",
+              "rule": "collision",
+              "args": {
+                "is": "stick"
+              }
+            },
+            {
+              "kind": "target",
+              "quantity": "ke_lost",
+              "value": 6,
+              "tolerance": 0.05
+            }
+          ]
+        }
+      }
+    ],
+    "readings": [
+      {
+        "name": "v1_final",
+        "unit": "m/s",
+        "label": {
+          "en": "Cart 1 final velocity v1f",
+          "hi": "गाड़ी 1 का अंतिम वेग v1f"
+        }
+      },
+      {
+        "name": "v2_final",
+        "unit": "m/s",
+        "label": {
+          "en": "Cart 2 final velocity v2f",
+          "hi": "गाड़ी 2 का अंतिम वेग v2f"
+        }
+      },
+      {
+        "name": "ke_lost",
+        "unit": "J",
+        "label": {
+          "en": "Kinetic energy lost",
+          "hi": "गतिज ऊर्जा की क्षति"
+        }
+      },
+      {
+        "name": "momentum",
+        "unit": "kg m/s",
+        "label": {
+          "en": "Total momentum p",
+          "hi": "कुल संवेग p"
+        }
+      },
+      {
+        "name": "kinetic_energy",
+        "unit": "J",
+        "label": {
+          "en": "Total kinetic energy K",
+          "hi": "कुल गतिज ऊर्जा K"
+        }
+      },
+      {
+        "name": "mass1",
+        "unit": "kg",
+        "label": {
+          "en": "Mass of cart 1 m1",
+          "hi": "गाड़ी 1 का द्रव्यमान m1"
+        }
+      },
+      {
+        "name": "mass2",
+        "unit": "kg",
+        "label": {
+          "en": "Mass of cart 2 m2",
+          "hi": "गाड़ी 2 का द्रव्यमान m2"
+        }
+      },
+      {
+        "name": "v1_initial",
+        "unit": "m/s",
+        "label": {
+          "en": "Starting velocity of cart 1 v1",
+          "hi": "गाड़ी 1 का प्रारंभिक वेग v1"
+        }
+      }
+    ],
+    "capabilities": [
+      "tasks",
+      "record",
+      "pause",
+      "set_params",
+      "snapshot",
+      "resize"
+    ],
+    "preferredOrientation": "any",
+    "entry": "index.html",
+    "sizeBytes": 369994,
     "licence": "owned",
     "attribution": null,
     "aspect": "4:3"
   },
   {
     "id": "convex-lens-bench",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "title": {
       "en": "Optics bench: convex lens",
       "hi": "प्रकाशिक बेंच: उत्तल लेंस"
     },
     "subject": "phy",
     "concepts": [
-      "phy.light-refraction.convex-lens-image-formation",
-      "phy.light-refraction.lens-formula",
-      "phy.light-refraction.magnification"
+      "phy.ray-optics.spherical-refraction.core.lens-formulae",
+      "phy.ray-optics.spherical-refraction.core.lens-power-combination"
     ],
     "tasks": 4,
     "taskSpecs": [
@@ -291,10 +525,496 @@
     ],
     "preferredOrientation": "landscape",
     "entry": "index.html",
-    "sizeBytes": 368158,
+    "sizeBytes": 368710,
     "licence": "owned",
     "attribution": null,
-    "aspect": "16:10"
+    "aspect": "16:9"
+  },
+  {
+    "id": "flywheel-cord",
+    "version": "1.0.1",
+    "title": {
+      "en": "Flywheel and cord",
+      "hi": "गतिपालक पहिया और डोरी"
+    },
+    "subject": "phy",
+    "concepts": [
+      "phy.rotational-motion.rotational-dynamics.core.rotational-equations",
+      "phy.rotational-motion.torque-angular-momentum.core.torque",
+      "phy.rotational-motion.moment-of-inertia-topic.core.standard-moments-of-inertia"
+    ],
+    "tasks": 3,
+    "taskSpecs": [
+      {
+        "id": "disc",
+        "prompt": {
+          "en": "Keep a 20 kg disc of radius 0.2 m and pull the cord with 25 N. Read the angular acceleration.",
+          "hi": "20 kg और 0.2 m त्रिज्या की चकती रखिए और डोरी को 25 N से खींचिए। कोणीय त्वरण पढ़िए।"
+        },
+        "hint": {
+          "en": "Choose Disc, with mass 20 kg, radius 0.20 m and pull 25 N, then press Start.",
+          "hi": "चकती चुनिए, द्रव्यमान 20 kg, त्रिज्या 0.20 m और खिंचाव 25 N रखिए, फिर शुरू करें दबाइए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mass",
+              "value": 20,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "radius",
+              "value": 0.2,
+              "tolerance": 0.001
+            },
+            {
+              "kind": "target",
+              "quantity": "pull",
+              "value": 25,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "ring",
+              "value": 0,
+              "tolerance": 0
+            },
+            {
+              "kind": "range",
+              "quantity": "unwound",
+              "min": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "alpha",
+              "value": 12.5,
+              "tolerance": 0.05
+            }
+          ]
+        }
+      },
+      {
+        "id": "energy",
+        "prompt": {
+          "en": "With the same settings, let 2 m of cord unwind from rest. Read the kinetic energy of the wheel.",
+          "hi": "उन्हीं मानों के साथ, विराम से 2 m डोरी खुलने दीजिए। पहिए की गतिज ऊर्जा पढ़िए।"
+        },
+        "hint": {
+          "en": "Set the cord to unwind to 2.0 m and press Start. Wait until the run stops.",
+          "hi": "खुलने वाली डोरी 2.0 m रखिए और शुरू करें दबाइए। रुकने तक प्रतीक्षा कीजिए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "pull",
+              "value": 25,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "unwound",
+              "value": 2,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "kinetic_energy",
+              "value": 50,
+              "tolerance": 0.1
+            }
+          ]
+        }
+      },
+      {
+        "id": "ring",
+        "prompt": {
+          "en": "Switch the wheel to a ring of the same mass and radius and pull with 25 N again. Read the angular acceleration.",
+          "hi": "पहिए को समान द्रव्यमान और त्रिज्या के वलय में बदलिए और फिर 25 N से खींचिए। कोणीय त्वरण पढ़िए।"
+        },
+        "hint": {
+          "en": "Choose Ring. Keep mass 20 kg, radius 0.20 m and pull 25 N, then press Start.",
+          "hi": "वलय चुनिए। द्रव्यमान 20 kg, त्रिज्या 0.20 m और खिंचाव 25 N ही रखिए, फिर शुरू करें दबाइए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mass",
+              "value": 20,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "radius",
+              "value": 0.2,
+              "tolerance": 0.001
+            },
+            {
+              "kind": "target",
+              "quantity": "pull",
+              "value": 25,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "ring",
+              "value": 1,
+              "tolerance": 0
+            },
+            {
+              "kind": "range",
+              "quantity": "unwound",
+              "min": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "alpha",
+              "value": 6.25,
+              "tolerance": 0.05
+            }
+          ]
+        }
+      }
+    ],
+    "readings": [
+      {
+        "name": "torque",
+        "unit": "N m",
+        "label": {
+          "en": "Torque τ = FR",
+          "hi": "बल आघूर्ण τ = FR"
+        }
+      },
+      {
+        "name": "moment_of_inertia",
+        "unit": "kg m²",
+        "label": {
+          "en": "Moment of inertia I",
+          "hi": "जड़त्व आघूर्ण I"
+        }
+      },
+      {
+        "name": "alpha",
+        "unit": "rad/s²",
+        "label": {
+          "en": "Angular acceleration α",
+          "hi": "कोणीय त्वरण α"
+        }
+      },
+      {
+        "name": "unwound",
+        "unit": "m",
+        "label": {
+          "en": "Cord unwound s",
+          "hi": "खुली डोरी s"
+        }
+      },
+      {
+        "name": "omega",
+        "unit": "rad/s",
+        "label": {
+          "en": "Angular speed ω",
+          "hi": "कोणीय चाल ω"
+        }
+      },
+      {
+        "name": "work",
+        "unit": "J",
+        "label": {
+          "en": "Work done W = Fs",
+          "hi": "किया गया कार्य W = Fs"
+        }
+      },
+      {
+        "name": "kinetic_energy",
+        "unit": "J",
+        "label": {
+          "en": "Kinetic energy K = Iω²/2",
+          "hi": "गतिज ऊर्जा K = Iω²/2"
+        }
+      },
+      {
+        "name": "mass",
+        "unit": "kg",
+        "label": {
+          "en": "Mass M",
+          "hi": "द्रव्यमान M"
+        }
+      },
+      {
+        "name": "radius",
+        "unit": "m",
+        "label": {
+          "en": "Radius R",
+          "hi": "त्रिज्या R"
+        }
+      },
+      {
+        "name": "pull",
+        "unit": "N",
+        "label": {
+          "en": "Pull F",
+          "hi": "खिंचाव F"
+        }
+      },
+      {
+        "name": "ring",
+        "unit": "",
+        "label": {
+          "en": "Ring (1) or disc (0)",
+          "hi": "वलय (1) या चकती (0)"
+        }
+      }
+    ],
+    "capabilities": [
+      "tasks",
+      "record",
+      "pause",
+      "set_params",
+      "snapshot",
+      "resize"
+    ],
+    "preferredOrientation": "any",
+    "entry": "index.html",
+    "sizeBytes": 371066,
+    "licence": "owned",
+    "attribution": null,
+    "aspect": "4:3"
+  },
+  {
+    "id": "friction-incline",
+    "version": "1.0.1",
+    "title": {
+      "en": "Friction on a tilted plank",
+      "hi": "झुके तख़्ते पर घर्षण"
+    },
+    "subject": "phy",
+    "concepts": [
+      "phy.laws-of-motion.friction.core.static-kinetic-friction"
+    ],
+    "tasks": 3,
+    "taskSpecs": [
+      {
+        "id": "friction-15",
+        "prompt": {
+          "en": "Raise the plank to 15°. The block stays put. Read the friction force.",
+          "hi": "तख़्ते को 15° तक उठाइए। गुटका स्थिर रहता है। घर्षण बल पढ़िए।"
+        },
+        "hint": {
+          "en": "Keep the mass at 2 kg and μs at 0.5. Set the plank angle to 15.0°.",
+          "hi": "द्रव्यमान 2 kg और μs 0.5 ही रखिए। तख़्ते का कोण 15.0° कीजिए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mass",
+              "value": 2,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "mu_s",
+              "value": 0.5,
+              "tolerance": 0.005
+            },
+            {
+              "kind": "target",
+              "quantity": "gravity",
+              "value": 9.8,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "angle",
+              "value": 15,
+              "tolerance": 0.25
+            },
+            {
+              "kind": "target",
+              "quantity": "friction",
+              "value": 5.07,
+              "tolerance": 0.1
+            }
+          ]
+        }
+      },
+      {
+        "id": "friction-20",
+        "prompt": {
+          "en": "Raise it to 20° and read the friction again.",
+          "hi": "इसे 20° तक उठाकर घर्षण फिर पढ़िए।"
+        },
+        "hint": {
+          "en": "Change only the plank angle, to 20.0°.",
+          "hi": "केवल तख़्ते का कोण बदलकर 20.0° कीजिए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mass",
+              "value": 2,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "mu_s",
+              "value": 0.5,
+              "tolerance": 0.005
+            },
+            {
+              "kind": "target",
+              "quantity": "gravity",
+              "value": 9.8,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "angle",
+              "value": 20,
+              "tolerance": 0.25
+            },
+            {
+              "kind": "target",
+              "quantity": "friction",
+              "value": 6.7,
+              "tolerance": 0.1
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip-angle",
+        "prompt": {
+          "en": "Keep raising it slowly. Read the angle at which the block starts to slide.",
+          "hi": "इसे धीरे-धीरे उठाते रहिए। वह कोण पढ़िए जिस पर गुटका खिसकना शुरू करता है।"
+        },
+        "hint": {
+          "en": "Use the + button next to the plank angle. Stop at the first angle where the block slides.",
+          "hi": "तख़्ते के कोण के पास वाला + बटन दबाइए। उस पहले कोण पर रुकिए जिस पर गुटका खिसकता है।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mu_s",
+              "value": 0.5,
+              "tolerance": 0.005
+            },
+            {
+              "kind": "target",
+              "quantity": "angle",
+              "value": 26.6,
+              "tolerance": 0.5
+            },
+            {
+              "kind": "target",
+              "quantity": "slipping",
+              "value": 1,
+              "tolerance": 0
+            }
+          ]
+        }
+      }
+    ],
+    "readings": [
+      {
+        "name": "angle",
+        "unit": "°",
+        "label": {
+          "en": "Plank angle θ",
+          "hi": "तख़्ते का कोण θ"
+        }
+      },
+      {
+        "name": "normal_force",
+        "unit": "N",
+        "label": {
+          "en": "Normal force N",
+          "hi": "अभिलंब बल N"
+        }
+      },
+      {
+        "name": "friction",
+        "unit": "N",
+        "label": {
+          "en": "Friction f",
+          "hi": "घर्षण बल f"
+        }
+      },
+      {
+        "name": "limiting_friction",
+        "unit": "N",
+        "label": {
+          "en": "Limiting friction μs N",
+          "hi": "सीमांत घर्षण μs N"
+        }
+      },
+      {
+        "name": "acceleration",
+        "unit": "m/s²",
+        "label": {
+          "en": "Acceleration a",
+          "hi": "त्वरण a"
+        }
+      },
+      {
+        "name": "mass",
+        "unit": "kg",
+        "label": {
+          "en": "Mass m",
+          "hi": "द्रव्यमान m"
+        }
+      },
+      {
+        "name": "mu_s",
+        "unit": "",
+        "label": {
+          "en": "Coefficient of static friction μs",
+          "hi": "स्थैतिक घर्षण गुणांक μs"
+        }
+      },
+      {
+        "name": "gravity",
+        "unit": "m/s²",
+        "label": {
+          "en": "Gravity g",
+          "hi": "गुरुत्वीय त्वरण g"
+        }
+      },
+      {
+        "name": "slipping",
+        "unit": "",
+        "label": {
+          "en": "Block slips (1 yes, 0 no)",
+          "hi": "गुटका खिसकता है (1 हाँ, 0 नहीं)"
+        }
+      }
+    ],
+    "capabilities": [
+      "tasks",
+      "record",
+      "pause",
+      "set_params",
+      "snapshot",
+      "resize"
+    ],
+    "preferredOrientation": "any",
+    "entry": "index.html",
+    "sizeBytes": 366618,
+    "licence": "owned",
+    "attribution": null,
+    "aspect": "4:3"
   },
   {
     "id": "motion-graphs",
@@ -539,7 +1259,7 @@
     ],
     "preferredOrientation": "any",
     "entry": "index.html",
-    "sizeBytes": 369732,
+    "sizeBytes": 370293,
     "licence": "owned",
     "attribution": null,
     "aspect": "1:1"
@@ -703,7 +1423,7 @@
     ],
     "preferredOrientation": "any",
     "entry": "index.html",
-    "sizeBytes": 368054,
+    "sizeBytes": 368615,
     "licence": "owned",
     "attribution": null,
     "aspect": "4:3"
@@ -966,7 +1686,7 @@
     ],
     "preferredOrientation": "any",
     "entry": "index.html",
-    "sizeBytes": 369622,
+    "sizeBytes": 370183,
     "licence": "owned",
     "attribution": null,
     "aspect": "4:3"
@@ -980,9 +1700,9 @@
     },
     "subject": "phy",
     "concepts": [
-      "phy.oscillations.simple-pendulum",
-      "phy.oscillations.time-period",
-      "phy.gravitation.acceleration-due-to-gravity"
+      "phy.oscillations.simple-pendulum.core.simple-pendulum-period",
+      "phy.oscillations.periodic-motion.core.periodic-motion-def",
+      "phy.gravitation.acceleration-gravity.core.g-variation"
     ],
     "tasks": 4,
     "taskSpecs": [
@@ -1156,7 +1876,7 @@
     ],
     "preferredOrientation": "any",
     "entry": "index.html",
-    "sizeBytes": 365116,
+    "sizeBytes": 365811,
     "licence": "owned",
     "attribution": null,
     "aspect": "4:3"

@@ -355,10 +355,13 @@ async def pyq_questions(
     difficulty: str | None,
     qtype: str | None,
     status: str | None,
+    q: str | None,
     limit: int,
     offset: int,
 ) -> list[p.PyqQuestion]:
-    """PRC-08 filters. Every PYQ is listed; none is locked (R25)."""
+    """PRC-08 filters. Every PYQ is listed; none is locked (R25). ``q`` is a full-text match on
+    the question's indexed text (the publisher fills ``content.questions.search``)."""
+    query = q.strip() if isinstance(q, str) else None
     async with db.system_tx() as session:
         learner = await load_learner(session, auth.user_id, auth.is_anonymous)
         exam_id = await _exam_id(session, learner.exam_or_primary(exam))
@@ -387,6 +390,8 @@ async def pyq_questions(
                        and (cast(:topic as text) is null or loc.topic_id = :topic)
                        and (cast(:d as text) is null or q.difficulty_label = :d)
                        and (cast(:t as text) is null or q.type = :t)
+                       and (cast(:q as text) is null
+                            or q.search @@ websearch_to_tsquery('simple', cast(:q as text)))
                      order by pp.year desc, pq.paper_id, pq.number
                     """
                 ),
@@ -399,6 +404,7 @@ async def pyq_questions(
                     "topic": topic,
                     "d": difficulty,
                     "t": qtype,
+                    "q": query or None,
                 },
             )
         ).all()

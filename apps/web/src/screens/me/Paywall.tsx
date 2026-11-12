@@ -8,13 +8,16 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import type { EntitlementSection } from "@smriti/app-core";
 import { useAppStore } from "@smriti/app-core/react";
+import { unwrap } from "@smriti/api-client";
 import {
   Button,
   Card,
   Chip,
+  Dialog,
   Icon,
   Illustration,
   PetLine,
+  PetView,
   Sheet,
   Spinner,
   Text,
@@ -33,6 +36,8 @@ import { toast } from "../../lib/toast";
 import { useAgeBand } from "../../components/SignIn";
 import { GrownUpCheck } from "../../components/GrownUpCheck";
 import type { PaywallSearch } from "../../router";
+import { useW2Text } from "../ai/pending";
+import { errorCode } from "../phase2/shared/errors";
 
 const DAY = 86_400_000;
 
@@ -90,6 +95,11 @@ export function Paywall() {
   const eligible = elig.data ? (elig.data.eligible ?? elig.data.eligibleHint) : false;
   const tracked = useRef(false);
   const [grownUp, setGrownUp] = useState(false);
+  const w2 = useW2Text();
+  // PAY-03 [Send to my parent] → a PAY-17 link (48 h, one open link at a time) the parent pays with, no sign-in.
+  const [sending, setSending] = useState(false);
+  const [payLink, setPayLink] = useState<{ url: string; expiresAt: string } | null>(null);
+  const canShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
   const now = new Date();
   const renew = addMonth(now);
   const reminder = new Date(
@@ -128,14 +138,56 @@ export function Paywall() {
     if (band && band !== "18p") setGrownUp(true);
     else toCheckout();
   };
+  const sendToParent = async () => {
+    s.analytics.track("grownup_check_answered", { answer: "send_link" });
+    setSending(true);
+    try {
+      const r = await unwrap(s.client.POST("/v1/billing/child-payment-links", { body: { plan: "monthly" } }), s.client);
+      setGrownUp(false);
+      setPayLink({ url: r.url, expiresAt: r.expires_at });
+    } catch (e) {
+      const code = errorCode(e);
+      toast.show(code === "child_link_disabled" ? w2("PAY-03.link_off") : code === "already_pro" ? t("me_money:PAY-09.title") : w2("PAY-03.link_failed"), { tone: "error" });
+    } finally {
+      setSending(false);
+    }
+  };
+  const shareLink = async () => {
+    if (!payLink) return;
+    if (canShare) {
+      // The learner may close the share sheet; the link stays on screen to copy.
+      await navigator.share({ title: w2("PAY-03.link_title"), url: payLink.url }).catch(() => undefined);
+      return;
+    }
+    await navigator.clipboard?.writeText(payLink.url).then(() => toast.show(w2("PAY-03.copied"), { icon: "Check" }), () => undefined);
+  };
   const grownUpCheck = (
-    <GrownUpCheck
-      open={grownUp}
-      child={band === "u10" || band === "10_12"}
-      eligible={eligible}
-      onYes={() => (band === "13_17" ? toCheckout() : void navigate({ to: "/parent" }))}
-      onClose={() => setGrownUp(false)}
-    />
+    <>
+      <GrownUpCheck
+        open={grownUp}
+        child={band === "u10" || band === "10_12"}
+        eligible={eligible}
+        onYes={() => (band === "13_17" ? toCheckout() : void navigate({ to: "/parent" }))}
+        onClose={() => setGrownUp(false)}
+        // Teens only and online only: under-13s are managed, so their parent buys in Parent mode.
+        onSend={band === "13_17" && !guest && online ? () => void sendToParent() : undefined}
+        sending={sending}
+      />
+      <Dialog
+        open={!!payLink}
+        onOpenChange={(o) => !o && setPayLink(null)}
+        title={w2("PAY-03.link_title")}
+        description={payLink ? w2("PAY-03.link_body", { time: formatDate(payLink.expiresAt, locale, { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }) }) : undefined}
+        confirm={{ label: canShare ? w2("PAY-03.share") : w2("PAY-03.copy"), onPress: () => void shareLink() }}
+        cancel={{ label: w2("PAY-03.done"), onPress: () => setPayLink(null) }}
+        testID="pay-03-link"
+      >
+        <label className="flex flex-col gap-1">
+          <span className="text-caption text-ink-muted">{w2("PAY-03.link_label")}</span>
+          <input readOnly value={payLink?.url ?? ""} onFocus={(e) => e.currentTarget.select()} className="h-12 w-full rounded-md border-2 border-track bg-surface-sunken px-3 text-label text-ink outline-none focus-visible:outline-[3px] focus-visible:outline-primary" data-testid="pay-03-link-url" />
+        </label>
+      </Dialog>
+    </>
   );
 
   if (pro) {
@@ -261,7 +313,7 @@ export function Paywall() {
           {t("me_money:PAY-01.everywhere", { brand })}
         </Text>
       </main>
-      <footer className="fixed inset-x-0 bottom-0 border-t border-hairline bg-surface px-4 py-3">
+      <footer className="fixed inset-x-0 bottom-0 border-t border-line bg-surface px-4 py-3">
         <div className="mx-auto flex max-w-[560px] flex-col gap-2">
           {!online && (
             <Text variant="caption" tone="muted">
@@ -523,12 +575,7 @@ export function ProWelcome() {
       data-testid="pay-09"
     >
       <main id="main" className="flex flex-col items-center gap-4">
-        <Illustration
-          name={pet?.species === "dog" ? "dog-celebrate" : "cat-celebrate"}
-          width={240}
-          height={240}
-          decorative
-        />
+        <PetView species={pet?.species === "dog" ? "dog" : "cat"} mood="excited" size={220} decorative />
         <Text variant="title" heading as="h1" align="center" testID="pro-on">
           {t("me_money:PAY-09.title")}
         </Text>

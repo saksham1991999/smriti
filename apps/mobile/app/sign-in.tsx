@@ -1,3 +1,4 @@
+import { DevAuthClient, SupabaseAuthClient } from '@smriti/app-core';
 import { useAppStore } from '@smriti/app-core/react';
 import { AppleButton, Button, Chip, GoogleButton, Illustration, Text, TrustLine, useTheme } from '@smriti/ui-native';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
@@ -36,11 +37,19 @@ export default function SignIn() {
   const [name, setName] = useState('');
   const [apple, setApple] = useState(false);
   const dev = app.deps.google.kind === 'dev';
+  const supabase = app.auth instanceof SupabaseAuthClient;
+  const devAuth = app.auth instanceof DevAuthClient;
+  // Google: the dev form on dev auth, or Supabase's system-browser flow (SmritiApp.continueWithGoogle).
+  // The native Google module is not linked (NativeGoogleSignIn always fails), so any other pairing
+  // would be a dead button.
+  const showGoogle = dev ? devAuth : supabase && Boolean(app.deps.oauthBrowser);
+  // Apple: iOS only, with an auth client that can take its token (dev Apple or Supabase).
+  const appleAuth = Platform.OS === 'ios' && (supabase || devAuth);
   const petName = pet?.name ?? '';
 
   useEffect(() => {
-    if (Platform.OS === 'ios') void app.deps.apple.isAvailable().then(setApple).catch(() => setApple(false));
-  }, [app]);
+    if (appleAuth) void app.deps.apple.isAvailable().then(setApple).catch(() => setApple(false));
+  }, [app, appleAuth]);
 
   useEffect(() => {
     if (lastAuth?.kind === 'restored' && (outcome === null || outcome.status === 'merge_pending')) {
@@ -151,8 +160,8 @@ export default function SignIn() {
     devForm
   ) : (
     <>
-      <GoogleButton loading={busy} disabled={busy} onPress={google} platform={Platform.OS === 'web' ? 'web' : Platform.OS === 'ios' ? 'ios' : 'android'} testID="google-button" />
-      {apple ? <AppleButton loading={busy} disabled={busy} onPress={() => void run(() => app.continueWithApple())} testID="apple-button" /> : null}
+      {showGoogle ? <GoogleButton loading={busy} disabled={busy} onPress={google} platform={Platform.OS === 'web' ? 'web' : Platform.OS === 'ios' ? 'ios' : 'android'} testID="google-button" /> : null}
+      {appleAuth && apple ? <AppleButton loading={busy} disabled={busy} onPress={() => void run(() => app.continueWithApple())} testID="apple-button" /> : null}
       <Button variant="secondary" label={soft ? t('auth:AUTH-01.later') : t('auth:AUTH-02.back')} onPress={() => void later()} fullWidth testID="auth-later" />
       <TrustLine />
       <Text variant="caption" tone="muted" align="center">

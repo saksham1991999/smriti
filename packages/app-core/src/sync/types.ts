@@ -85,8 +85,11 @@ export interface SyncEventPayloads {
   rescue_completed: { cards: number; ms_total: number };
   /** memory-labs §5.14: ids only. */
   cards_queued: { concept_ids: string[]; source: CardsQueuedSource };
-  /** memory-labs §5.2. */
-  comeback_plan_started: { days_away: number; cards: number };
+  /**
+   * memory-labs §5.2. `start_day`, `plan_days` and `daily_chunk` (optional) let the server's plan
+   * (`GET /v1/plan/today`) use the device's comeback window; every server version accepts them.
+   */
+  comeback_plan_started: { days_away: number; cards: number; start_day?: string; plan_days?: number; daily_chunk?: number };
   /**
    * (v1.4) A little learner finished a story, song or play activity (lesson-core
    * `ActivityCompletion`, see `activityCompletedPayload`). Ids and counts only, no free text.

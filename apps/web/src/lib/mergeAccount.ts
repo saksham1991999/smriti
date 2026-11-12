@@ -5,6 +5,8 @@ import type { Services } from "../boot/services";
 import { LazySupabaseAuthClient } from "../platform/lazyAuth";
 import { createFetch, requestFetch, withDevLinkFlag } from "../platform/web";
 import { googleCredential, type GoogleIdentity } from "./googleIdentity";
+import { resetPlan } from "./plan";
+import { clearAccountQueries } from "./queries";
 
 /** IndexedDB is durable even when the browser has disabled localStorage. */
 function mergeStore(s: Services, prefix: string): KeyValueStore {
@@ -78,6 +80,11 @@ export function createWebMergeAccount(s: Services): WebMergeAccount {
   let running: Promise<MergeOutcome> | null = null;
   const finish = async (result: MergeOutcome) => {
     if (result.status === "done") {
+      // Another account than the guest on screen: drop its plan and account queries (as finishSignIn).
+      if (s.store.getState().session.userId !== result.targetUserId) {
+        await resetPlan(s);
+        clearAccountQueries();
+      }
       s.store.getState().setSession({ status: "signed_in", userId: result.targetUserId, isGuest: false });
       await s.softPrompt.clear();
       await s.refreshState(true);

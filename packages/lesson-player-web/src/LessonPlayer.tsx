@@ -4,12 +4,11 @@
  * `state.phase` and the current card. Every event the session produces goes to `onEvent` as a
  * sync envelope, in order, for the host to put in the outbox.
  */
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { TypedBundle } from "@smriti/content-schema";
 import {
   autoNarrate,
   cardNarration,
-  checkSimTask,
   currentCard,
   isReadOnly,
   LessonSession,
@@ -19,6 +18,7 @@ import {
   readyMediaUrl,
   shownAnswer,
   shownOptionIds,
+  simSlot,
   workedSolution,
   type Answer,
   type AudioPort,
@@ -29,6 +29,8 @@ import {
   type LessonPlan,
   type LessonState,
   type Rating,
+  type RolePlaySlotProps,
+  type SimSlot,
 } from "@smriti/lesson-core";
 import {
   Button,
@@ -45,7 +47,7 @@ import {
   focusRing,
   type Confidence as UiConfidence,
 } from "@smriti/ui-web";
-import { CardView, Title, type SimCardData, type SimHostApi } from "./cards";
+import { CardView, Title, type SimCardData } from "./cards";
 import { contentUrl, PlayerProvider, type PlayerContextValue, type Translate } from "./context";
 import { useNarration } from "./narration";
 import { canSubmit, initialDraft, QuestionView } from "./questions";
@@ -66,7 +68,18 @@ export interface LessonPlayerProps {
   pet?: { species: "cat" | "dog"; name: string };
   /** Next-interval labels for Quick Revision self-rating (from app-core FSRS previews). */
   ratingIntervals?: Record<"again" | "hard" | "good" | "easy", string>;
-  renderSim?: (card: SimCardData, api: SimHostApi) => ReactNode | null;
+  /**
+   * Renders the live sim on a sim card (LES-01.7), or null for the card's static fallback (no sim
+   * here, offline and not cached, failed to load). `slot` is lesson-core's `SimSlot`; the old
+   * `reportTask` name still works.
+   */
+  renderSim?: (card: SimCardData, slot: SimSlot) => ReactNode | null;
+  /**
+   * Hosts AI-21 in place on a role-play card (LES-01.16). Without it, or when it returns null, the
+   * card shows the opening line and the "Needs internet" note as before. While it shows, the
+   * player's footer is hidden: the hosted view calls `onComplete` or `onSkip`.
+   */
+  renderRolePlay?: (props: RolePlaySlotProps) => ReactNode;
   onEvent: (e: EventEnvelope) => void;
   /** After each card change: what to save for resume (learn §7.3 rule 1). */
   onProgress?: (p: { lastCardIndex: number; biteId: string | null; bundleVersion: string | null }) => void;
@@ -85,6 +98,11 @@ export interface LessonPlayerProps {
   audio?: AudioPort;
   /** The app's sound setting: when muted, narration never starts by itself and stops if playing. */
   muted?: boolean;
+  /**
+   * The header's mute button (LES-01), which flips the same setting as SET-08 "Sounds". Hidden
+   * when absent. `label` names the action for the current state ("Turn sounds off" while on).
+   */
+  sound?: { label: string; onToggle: () => void };
   /** Each time narration starts, for `narration_played` (`auto`: it started by itself). */
   onNarrationPlayed?: (p: { cardId: string | null; auto: boolean }) => void;
 }
@@ -168,20 +186,13 @@ export function LessonPlayer(props: LessonPlayerProps) {
     [t, bundle, props.contentBaseUrl, props.online],
   );
 
-  const simApi: SimHostApi = {
-    reportTask: (taskId, measurement) => {
-      if (card?.card?.type !== "sim") return;
-      const res = checkSimTask(card.card, taskId, measurement);
-      if (res.known) act({ type: "sim_task", taskId, correct: res.correct });
-    },
-  };
-
   if (state.phase === "complete" || state.phase === "preview_end" || state.phase === "exited" || !card) return null;
 
   const total = plan.previewLimit !== null ? Math.min(plan.previewLimit, plan.cards.length) : plan.cards.length;
   const q = card.question;
   const phase = state.phase;
-  const kind = q ? "question" : (card.card?.type ?? "question");
+  // A cheat-sheet reference card shows the cheat sheet, so it carries that label.
+  const kind = q ? "question" : card.card?.type === "cheat_sheet_ref" ? "cheat_sheet" : (card.card?.type ?? "question");
   const browsing = phase === "card" || phase === "question";
   const outcome = state.outcomes[card.key];
   const pet = props.pet;
@@ -230,6 +241,18 @@ export function LessonPlayer(props: LessonPlayerProps) {
   const isSim = card.card?.type === "sim";
   const online = props.online ?? true;
   const onlineOnlyBlocked = card.onlineOnly && (!online || card.card?.type === "roleplay");
+  const simApi = card.card?.type === "sim" ? simSlot(card.card, online, act) : undefined;
+  const hosted =
+    // Little learners never get a role play (the server answers 403 roleplay_not_for_age).
+    card.card?.type === "roleplay" && !readOnly && plan.mode !== "little" && props.renderRolePlay
+      ? (props.renderRolePlay({
+          card: card.card,
+          locale: plan.locale === "hi" ? "hi" : "en",
+          online,
+          onComplete: () => act({ type: "next" }),
+          onSkip: () => act({ type: "skip_online" }),
+        }) ?? null)
+      : null;
 
   let footer: ReactNode;
   if (readOnly && browsing) {
@@ -255,6 +278,9 @@ export function LessonPlayer(props: LessonPlayerProps) {
     footer = <Button label={t("learn:LES-02.try_again")} onPress={() => act({ type: "try_again" })} testID="lesson-try-again" />;
   } else if (phase === "feedback" || phase === "explain") {
     footer = <Button label={phase === "explain" ? t("learn:LES-02.got_it") : t("learn:LES-01.continue")} onPress={() => act({ type: "continue" })} testID="lesson-continue" />;
+  } else if (hosted !== null) {
+    // The hosted role play owns [Continue lesson] and [Skip].
+    footer = null;
   } else if (onlineOnlyBlocked) {
     footer = <Button label={t("learn:LES-01.skip")} onPress={() => act({ type: "skip_online" })} testID="lesson-skip-online" />;
   } else {
@@ -273,7 +299,14 @@ export function LessonPlayer(props: LessonPlayerProps) {
 
   return (
     <PlayerProvider value={ctx}>
-      <Shell {...props} total={total} state={state} counter={rules.counter} onBack={browsing && state.viewIndex > 0 ? () => act({ type: "back" }) : null}>
+      <Shell
+        {...props}
+        total={total}
+        state={state}
+        counter={rules.counter}
+        // No Back while a hosted role play shows: leaving would drop the chat and start it again.
+        onBack={browsing && state.viewIndex > 0 && hosted === null ? () => act({ type: "back" }) : null}
+      >
         <section className="flex flex-1 flex-col gap-4 rounded-card-large bg-surface p-[18px] shadow-card" aria-labelledby="lesson-card-kind">
           <div ref={headingRef} tabIndex={-1} className="flex items-center gap-2 outline-none">
             <span id="lesson-card-kind" className="rounded-full bg-subject-tint px-3 py-1 text-label font-bold text-subject-text" data-testid="lesson-card-kind">
@@ -328,6 +361,7 @@ export function LessonPlayer(props: LessonPlayerProps) {
               onWidget={(response) => act({ type: "widget", response })}
               renderSim={props.renderSim}
               simApi={simApi}
+              rolePlaySlot={hosted !== null ? <Fragment key={card.key}>{hosted}</Fragment> : undefined}
               taskDone={!!outcome && (outcome.correct !== null || outcome.skipped)}
             />
           ) : null}
@@ -454,7 +488,12 @@ export function LessonPlayer(props: LessonPlayerProps) {
           </div>
         )}
 
-        <div className="sticky bottom-0 flex flex-col gap-2 bg-bg pt-2 pb-[max(16px,env(safe-area-inset-bottom))]">{footer}</div>
+        {/* Only with something in it: an empty sticky band would cover the bottom of a hosted card. */}
+        {footer != null && (
+          <div className="sticky bottom-0 flex flex-col gap-2 bg-bg pt-2 pb-[max(16px,env(safe-area-inset-bottom))]" data-testid="lesson-footer">
+            {footer}
+          </div>
+        )}
       </Shell>
     </PlayerProvider>
   );
@@ -494,10 +533,12 @@ function Shell({
   total,
   state,
   onRequestExit,
+  muted,
+  sound,
   counter,
   onBack,
   children,
-}: Pick<LessonPlayerProps, "t" | "subject" | "onRequestExit"> & { total: number; state: LessonState; counter: boolean; onBack: (() => void) | null; children: ReactNode }) {
+}: Pick<LessonPlayerProps, "t" | "subject" | "onRequestExit" | "muted" | "sound"> & { total: number; state: LessonState; counter: boolean; onBack: (() => void) | null; children: ReactNode }) {
   const done = Math.min(state.index, total);
   return (
     <div className="flex min-h-dvh flex-col bg-bg" data-subject={subject} data-testid="lesson-player" data-phase={state.phase}>
@@ -513,6 +554,7 @@ function Shell({
             {t("learn:LES-01.counter", { n: Math.min(state.viewIndex + 1, total), total })}
           </Text>
         )}
+        {sound && <IconButton icon={muted ? "SpeakerSlash" : "SpeakerHigh"} label={sound.label} onPress={sound.onToggle} testID="lesson-sound" />}
       </header>
       <main className="mx-auto flex w-full max-w-[720px] flex-1 flex-col gap-4 px-4 pb-2">{children}</main>
     </div>

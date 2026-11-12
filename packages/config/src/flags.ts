@@ -339,7 +339,7 @@ export const FLAG_REGISTRY = {
   'learn.video_complete_pct': owner(fraction, 'learn §8'),
   'learn.weak_filter_min_attempts': owner(posInt, 'ux/learn'),
   'plan.time_options': def(z.array(posInt).check(z.minLength(1)), [5, 10, 20, 30], 'proposed', 'learn §8 (defaults to R6 goal options)'),
-  'plan.swap_alternatives_max': owner(posInt, 'learn §8'),
+  'plan.swap_alternatives_max': def(posInt, 3, 'proposed', 'learn §8, docs/contracts/plan.md'),
   'search.recent_max': owner(posInt, 'learn §8'),
 
   // ── Memory and labs (memory-labs §11) ────────────────────────────────────

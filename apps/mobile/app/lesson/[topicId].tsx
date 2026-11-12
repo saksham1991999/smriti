@@ -1,11 +1,16 @@
+import { useAppStore } from '@smriti/app-core/react';
 import { type LessonSession, type LessonState } from '@smriti/lesson-core';
 import { LessonPlayer } from '@smriti/lesson-player-native';
 import { Button, Dialog, EmptyState, Text } from '@smriti/ui-native';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useMemo, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { renderLessonSim } from '../../src/features/lesson/LessonSim';
+import { renderLessonVideo } from '../../src/features/lesson/LessonVideo';
+import { renderRolePlay } from '../../src/features/roleplay/RolePlayView';
+import { audioUrl, lessonAudio, useAudible } from '../../src/features/lesson/narration';
 import { useApp, useT, useUiState } from '../../src/services/context';
 import { eventSink, finishLesson, prepareLesson, type LessonRunMode } from '../../src/services/lessons';
 import { useHaptics, minutesOf } from '../../src/ui/hooks';
@@ -36,6 +41,10 @@ export default function LessonScreen() {
   const [busy, setBusy] = useState(false);
   const onboarding = mode === 'onboarding';
   const little = app.isLittleLearner();
+  const pet = useAppStore((s) => s.pet);
+  const sounds = useUiState((s) => s.sounds);
+  const audible = useAudible();
+  const audio = useMemo(() => lessonAudio(), []);
 
   if (!prepared) {
     return (
@@ -82,7 +91,8 @@ export default function LessonScreen() {
   const go = onboarding ? t('learn:LES-05.onboarding_buttons.2') : little ? t('learn:LES-05.little_learner.2') : t('learn:LES-05.exit');
 
   return (
-    <View style={[styles.root, { paddingTop: insets.top, paddingBottom: insets.bottom }]} testID={onboarding ? 'ONB-13' : 'LES-01'}>
+    // Keyboard-safe for typed role-play replies (AI-21).
+    <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.root, { paddingTop: insets.top, paddingBottom: insets.bottom }]} testID={onboarding ? 'ONB-13' : 'LES-01'}>
       <LessonPlayer
         key={`${prepared.plan.topicId}:${prepared.plan.biteId ?? ''}:${locale}`}
         plan={prepared.plan}
@@ -101,6 +111,14 @@ export default function LessonScreen() {
         clock={() => app.now()}
         newId={app.newId}
         sessionRef={sessionRef}
+        renderSim={(card, slot) => renderLessonSim(app, card, slot)}
+        renderVideo={renderLessonVideo}
+        renderRolePlay={(p) => renderRolePlay(app, p)}
+        audio={audio}
+        muted={!sounds || !audible}
+        resolveAudio={(url) => audioUrl(app.deps.content.asset(locale, url))}
+        onNarrationPlayed={() => app.track('narration_played')}
+        {...(pet ? { pet: { species: pet.species === 'dog' ? 'dog' : 'cat', name: pet.name } } : {})}
       />
       <Dialog
         open={exitAsk !== null}
@@ -118,7 +136,7 @@ export default function LessonScreen() {
           </Text>
         </View>
       ) : null}
-    </View>
+    </KeyboardAvoidingView>
   );
 }
 

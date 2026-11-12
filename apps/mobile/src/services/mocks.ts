@@ -497,6 +497,8 @@ export class MockRunner {
     await this.flush();
     const report = await unwrap(this.app.api.POST('/v1/attempts/{attempt_id}/submit', path(this.attempt.id)));
     this.phase = expired ? 'expired' : 'submitted';
+    // Today's plan: a submitted mock marks its mock item done (HOME-02).
+    if (this.attempt.mock_id) void this.app.planStore.getState().markDoneLocal(`mock:${this.attempt.mock_id}`);
     await this.app.deps.stores.kv.delete(MockRunner.storageKey(this.attempt.id)).catch(() => undefined);
     this.changed();
     return report;
@@ -504,7 +506,8 @@ export class MockRunner {
 
   private adopt(a: Attempt) {
     this.skewMs = Date.parse(a.server_time) - this.app.deps.clock();
-    this.attempt = { ...a, questions: this.attempt.questions ?? null };
+    // Pause, resume and save replies carry no questions, so no media or maths either: keep the paper's.
+    this.attempt = { ...a, questions: this.attempt.questions ?? null, media: this.attempt.media ?? {}, math: this.attempt.math ?? {} };
     this.phase = a.status !== 'in_progress' ? 'submitted' : a.paused ? 'paused' : 'running';
     this.changed();
   }

@@ -4,7 +4,7 @@
  * `init.params`; anything invalid falls back to the default.
  */
 
-import type { ParamValue, ParamValues, Reading, TaskSpec } from '@smriti/sim-bridge';
+import type { ParamValue, ParamValues, Reading, RecordedMeasurement, TaskSpec } from '@smriti/sim-bridge';
 
 export type ParamSchema =
   | { type: 'number'; default: number; min: number; max: number; step: number; unit?: string }
@@ -93,6 +93,13 @@ export function readingMaker(manifest: Pick<SimManifest, 'readings'>): (name: st
     if (!def) throw new Error(`reading ${name} is not in the manifest`);
     return { name, value, unit: def.unit, label: def.label, precision };
   };
+}
+
+/** A measurement of one reading, with every other reading as its context (sims' `record`). */
+export function recordReading(readings: readonly Reading[], name: string): RecordedMeasurement | null {
+  const main = readings.find((r) => r.name === name);
+  if (!main) return null;
+  return { name, value: Number(main.value.toFixed(4)), unit: main.unit, context: readings.filter((r) => r.name !== name) };
 }
 
 export function rangeOf(schema: ParamsSchema, key: string): Extract<ParamSchema, { type: 'number' }> {

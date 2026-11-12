@@ -1,11 +1,16 @@
 #!/usr/bin/env -S npx tsx
 /**
  * pnpm --filter @smriti/content-schema content:check [--root <dir>]... [--out <file>]
- *   [--write-coverage] [--strict] [--quiet]
+ *   [--write-coverage] [--strict] [--quiet] [--chapter <subject>/<chapter>]... [--allow <code>]...
  *
  * Validates content against the schemas, checks references, the concept graph, bilingual
  * completeness and blueprints, computes the coverage report per exam profile, writes a JSON
  * report, and exits non-zero on any error (or any warning with --strict).
+ *
+ * --chapter judges only findings in that chapter's files (graph, lessons, questions, extras,
+ * mnemonics, media requests, inventory), so one chapter agent is not failed by another chapter.
+ * --allow drops a finding code from the verdict, e.g. `--allow media_not_approved` while images
+ * wait for a person's approval. The whole tree is still loaded, so references are checked fully.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -18,10 +23,12 @@ interface Args {
   writeCoverage: boolean;
   strict: boolean;
   quiet: boolean;
+  chapters: string[];
+  allow: string[];
 }
 
 function parseArgs(argv: string[]): Args {
-  const args: Args = { roots: [], out: null, writeCoverage: false, strict: false, quiet: false };
+  const args: Args = { roots: [], out: null, writeCoverage: false, strict: false, quiet: false, chapters: [], allow: [] };
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     const next = (): string => {
@@ -34,9 +41,11 @@ function parseArgs(argv: string[]): Args {
     else if (a === "--write-coverage") args.writeCoverage = true;
     else if (a === "--strict") args.strict = true;
     else if (a === "--quiet") args.quiet = true;
+    else if (a === "--chapter") args.chapters.push(next().replace(/^\/+|\/+$/g, ""));
+    else if (a === "--allow") args.allow.push(next());
     else if (a === "--help" || a === "-h") {
       console.log(
-        "content:check [--root <dir>]... [--out <report.json>] [--write-coverage] [--strict] [--quiet]",
+        "content:check [--root <dir>]... [--out <report.json>] [--write-coverage] [--strict] [--quiet] [--chapter <subject>/<chapter>]... [--allow <code>]...",
       );
       process.exit(0);
     } else throw new Error(`unknown argument ${a}`);
@@ -45,6 +54,9 @@ function parseArgs(argv: string[]): Args {
 }
 
 const args = parseArgs(process.argv.slice(2));
+/** A chapter's files: `.../{subject}/{chapter}.json` or `.../{subject}/{chapter}/...`. */
+const inChapter = (file: string) => args.chapters.some((c) => file.includes(`${c}/`) || file.endsWith(`${c}.json`));
+const counts = (f: { code: string; file: string }) => !args.allow.includes(f.code) && (!args.chapters.length || inChapter(f.file));
 const repoRoot = findRepoRoot();
 const report = runContentCheck({
   repoRoot,
@@ -76,11 +88,17 @@ for (const root of report.roots) {
       console.log(`    ${s.id}: ${s.tally.percent}%${s.released ? " (released)" : ""}${s.ready ? " ready" : " not ready"}`);
     }
   }
-  const shown = args.quiet ? root.findings.filter((f) => f.severity === "error") : root.findings;
+  const judged = root.findings.filter(counts);
+  const shown = args.quiet ? judged.filter((f) => f.severity === "error") : judged;
   for (const f of shown) {
     console.log(`  ${f.severity === "error" ? "ERROR" : "warn "} ${f.code} ${f.file}${f.path ? ` ${f.path}` : ""}: ${f.message}`);
   }
 }
+// The verdict: the whole report, or only the findings in --chapter files and not in --allow.
+const judgedAll = report.roots.flatMap((r) => r.findings.filter(counts));
+const ok = args.chapters.length || args.allow.length
+  ? judgedAll.every((f) => f.severity !== "error" && !(args.strict && f.severity === "warning"))
+  : report.ok;
 console.log(`\nreport: ${out}`);
-console.log(report.ok ? "content check passed" : "content check FAILED");
-process.exit(report.ok ? 0 : 1);
+console.log(ok ? "content check passed" : "content check FAILED");
+process.exit(ok ? 0 : 1);

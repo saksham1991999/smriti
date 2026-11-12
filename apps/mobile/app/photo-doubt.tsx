@@ -1,25 +1,40 @@
 import { useAppStore } from '@smriti/app-core/react';
-import { Banner, Button, Card, ChatBubble, Icon, Spinner, Text, useTheme } from '@smriti/ui-native';
-import { ApiError, type TutorHelpline } from '@smriti/api-client';
+import { PhotoDoubtSession, photoDoubtGate, type PhotoDoubtBlock, type PhotoDoubtState } from '@smriti/app-core';
+import type { MessageKey } from '@smriti/i18n';
+import { Banner, Button, Card, ChatBubble, Icon, Spinner, Text, TextField, useTheme } from '@smriti/ui-native';
+import { useQuery } from '@tanstack/react-query';
 import { Redirect, router, type Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { Image, Linking, StyleSheet, TextInput, View } from 'react-native';
+import { Image, Linking, Platform, StyleSheet, View } from 'react-native';
 
 import type { Offer } from '../src/billing/types';
+import { askHref, loadMyConsent } from '../src/features/guardian/services';
+import { guardianKeys, useOnline } from '../src/features/guardian/ui';
+import { clearQueuedPhoto, queuedPhoto, queuePhoto } from '../src/features/photodoubt/queue';
+import { photoDoubtPort } from '../src/features/photodoubt/session';
+import { CrisisCard } from '../src/features/roleplay/RolePlayView';
 import type { PhotoResult, PickedPhoto } from '../src/platform/photos';
 import { useApp, useT, useUiState } from '../src/services/context';
-import { readPhotoDoubt, saveTutorCard, similarPhotoQuestions, solvePhotoDoubt, type PhotoDoubtResult, type PhotoSimilar } from '../src/services/tutor';
+import { saveTutorCard } from '../src/services/tutor';
 import { withPrices } from '../src/ui/FreeLimitSheet';
 import { BackHeader, Screen } from '../src/ui/Screen';
 
 const rupees = (paise: number) => `₹${(paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
-
-type Step = { kind: 'permission' } | { kind: 'denied' } | { kind: 'crop'; photo: PickedPhoto; key: string } | { kind: 'reading'; photo: PickedPhoto; key: string } | { kind: 'failed'; photo: PickedPhoto; key: string; code: string } | { kind: 'result'; photo: PickedPhoto; result: PhotoDoubtResult };
+const pending = (k: string) => `tutor_social:${k}` as MessageKey;
+const REASON: Record<string, MessageKey> = {
+  blurry: 'tutor_social:AI-18.blurry',
+  no_question: 'tutor_social:AI-18.no_question',
+  multiple: 'tutor_social:AI-18.many_questions',
+  not_study: 'tutor_social:AI-18.not_study',
+  personal: 'tutor_social:AI-18.not_study',
+};
 
 /**
- * Photo doubts: AI-07 teaser for free students (a Pro tool), then AI-12 camera permission, AI-16
- * capture (the system camera through `PhotoSource`), AI-17 crop (the picker's own crop) and AI-18
- * reading. Not offered to under-13s. Only the photo the student takes is sent, without EXIF.
+ * Photo doubts, AI-07 and AI-12 to AI-19, on app-core's `PhotoDoubtSession` (contract
+ * docs/contracts/photo-doubt.md). The gate runs first: under 13 never sees it, free students get
+ * the AI-07 teaser (paywall), and a minor without the guardian's `uploads` scope is sent to
+ * AUTH-18. A photo taken offline waits in the documents folder and is sent when the phone is
+ * online again (while this screen is open). Only the photo the student takes is sent, without EXIF.
  */
 export default function PhotoDoubt() {
   const app = useApp();
@@ -28,23 +43,46 @@ export default function PhotoDoubt() {
   useAppStore((s) => s.entitlement);
   const pricing = useUiState((s) => s.config.pricing);
   useUiState((s) => s.config.flags);
-  const [step, setStep] = useState<Step>({ kind: 'permission' });
-  const [offer, setOffer] = useState<Offer | null>(null);
-  const [question, setQuestion] = useState('');
+  const online = useOnline();
+  // The caller's guardian consent, guests included (the upload checks it again).
+  const consent = useQuery({ queryKey: guardianKeys.consent, retry: false, staleTime: 15_000, queryFn: () => loadMyConsent(app) });
+  const [state, setState] = useState<PhotoDoubtState | null>(null);
+  const [photo, setPhoto] = useState<PickedPhoto | null>(null);
+  const [denied, setDenied] = useState(false);
   const [editing, setEditing] = useState(false);
-  const [answer, setAnswer] = useState('');
-  const [busy, setBusy] = useState(false);
-  const [solved, setSolved] = useState(false);
-  const [revealed, setRevealed] = useState(false);
-  const [solveError, setSolveError] = useState(false);
-  const [sessionId, setSessionId] = useState<string | null>(null);
-  const [safety, setSafety] = useState<{ kind: string; helplines: TutorHelpline[] } | null>(null);
-  const [similar, setSimilar] = useState<PhotoSimilar | null>(null);
   const [saved, setSaved] = useState(false);
-  const pendingSolve = useRef<{ id: string; question: string; reveal: boolean } | null>(null);
-  const child = app.isLittleLearner() || app.ageBand() === '10_12' || app.ageBand() === 'u10';
+  const [offer, setOffer] = useState<Offer | null>(null);
+  /** The queued photo's key, used once for its upload so a resend is still one upload. */
+  const nextKey = useRef<string | null>(null);
+  const session = useRef<PhotoDoubtSession<PickedPhoto, AbortSignal> | null>(null);
+  if (!session.current) {
+    session.current = new PhotoDoubtSession<PickedPhoto, AbortSignal>({
+      port: photoDoubtPort(app),
+      newId: () => {
+        const k = nextKey.current ?? app.newId();
+        nextKey.current = null;
+        return k;
+      },
+      online: app.deps.network.isOnline(),
+      queueable: Platform.OS !== 'web',
+      exam: app.examProfileId(),
+      revealText: t('tutor_social:AI-19.full_solution'),
+      abortController: () => new AbortController(),
+      onChange: setState,
+      onEvent: (e) => app.track(e.name, e.props),
+    });
+  }
+  const pd = session.current;
+  const s = state ?? pd.state;
+
   const enabled = app.flags.get('feature.photo_doubt') === true;
   const pro = app.isPro();
+  const c = consent.data;
+  // Unknown age counts as a minor: the guardian check then decides.
+  const band = c?.age_band ?? app.ageBand() ?? '13_17';
+  const child = app.isLittleLearner() || band === 'u10' || band === '10_12';
+  const gate: PhotoDoubtBlock | null = photoDoubtGate({ isPro: pro, ageBand: band, consentScopes: c ? (c.state === 'not_required' ? ['uploads'] : c.scopes) : null });
+  const waitingForConsent = gate?.code === 'guardian_consent_required' && consent.isLoading;
   const close = () => (router.canGoBack() ? router.back() : router.replace('/tutor' as Href));
 
   useEffect(() => {
@@ -55,9 +93,43 @@ export default function PhotoDoubt() {
       .catch(() => setOffer(null));
   }, [app, pro, child, enabled]);
 
+  // A photo queued earlier (maybe before a restart): send it now, or wait for the network.
+  const ready = enabled && !gate;
+  useEffect(() => {
+    if (!ready) return;
+    void queuedPhoto(app).then((q) => {
+      if (!q || pd.state.phase !== 'idle') return;
+      // Another learner's photo (they signed out before it was sent) is deleted, never sent.
+      if (q.userId !== (app.store.getState().session.userId ?? null)) return void clearQueuedPhoto(app);
+      nextKey.current = q.key;
+      setPhoto(q.photo);
+      pd.pick();
+      pd.picked(q.photo);
+      void pd.use();
+    });
+  }, [app, pd, ready]);
+
+  // Leaving the screen stops a running solve stream.
+  useEffect(() => () => pd.dispose(), [pd]);
+
+  // The network came back: send the waiting photo.
+  useEffect(() => {
+    pd.setOnline(online);
+    if (online && pd.state.phase === 'offline') void pd.retry();
+  }, [online, pd]);
+
+  // Offline: keep the photo; once the server has it, forget the copy.
+  useEffect(() => {
+    if (s.phase === 'offline' && pd.pendingPhoto && s.uploadKey) void queuePhoto(app, pd.pendingPhoto, s.uploadKey);
+    if (s.phase === 'confirm' || s.phase === 'unreadable' || s.phase === 'blocked') void clearQueuedPhoto(app);
+  }, [app, pd, s.phase, s.uploadKey]);
+
   const take = async (from: 'camera' | 'gallery') => {
     const src = app.deps.photos;
     if (!src) return;
+    pd.pick();
+    setSaved(false);
+    setEditing(false);
     let r: PhotoResult;
     try {
       r = from === 'camera' ? await src.takePhoto() : await src.choosePhoto();
@@ -65,81 +137,21 @@ export default function PhotoDoubt() {
       r = { status: 'cancelled' };
     }
     app.track('photo_doubt_step', { step: r.status === 'denied' ? 'permission_denied' : from === 'camera' ? 'capture' : 'gallery' });
-    if (r.status === 'denied') setStep({ kind: 'denied' });
-    else if (r.status === 'picked') setStep({ kind: 'crop', photo: r.photo, key: app.newId() });
+    setDenied(r.status === 'denied');
+    if (r.status === 'picked') {
+      setPhoto(r.photo);
+      pd.picked(r.photo);
+    } else pd.cancel();
   };
-  const use = async (photo: PickedPhoto, key: string) => {
-    setStep({ kind: 'reading', photo, key });
-    try {
-      const result = await readPhotoDoubt(app, photo, key);
-      app.track('photo_doubt_step', { step: result.status === 'read' ? 'read_ok' : 'read_failed', fail_reason: result.reason ?? result.status });
-      setQuestion(result.question_text ?? '');
-      setAnswer('');
-      setSolved(false);
-      setRevealed(false);
-      setSessionId(null);
-      setSafety(null);
-      setSimilar(null);
-      setSaved(false);
-      setEditing(false);
-      pendingSolve.current = null;
-      setStep({ kind: 'result', photo, result });
-    } catch (error) {
-      const code = error instanceof ApiError ? error.code : 'error';
-      app.track('photo_doubt_step', { step: 'read_failed', fail_reason: code });
-      setStep({ kind: 'failed', photo, key, code });
-    }
-  };
-  const solve = async (photoId: string, reveal: boolean) => {
-    const clean = question.trim();
-    if (!clean || busy) return;
-    setBusy(true);
-    setSolveError(false);
-    setSafety(null);
-    const previousAnswer = answer;
-    setAnswer('');
-    let completed = false;
-    let streamFailed = false;
-    const pending = pendingSolve.current;
-    const messageId = pending && pending.question === clean && pending.reveal === reveal ? pending.id : app.newId();
-    pendingSolve.current = { id: messageId, question: clean, reveal };
-    try {
-      await solvePhotoDoubt(app, photoId, clean, reveal, reveal ? t('tutor_social:AI-19.full_solution') : clean, messageId, (event) => {
-        if (event.type === 'session') setSessionId(event.sessionId);
-        else if (event.type === 'delta') setAnswer((v) => v + event.text);
-        else if (event.type === 'replace') setAnswer(event.text);
-        else if (event.type === 'safety' && (event.kind === 'crisis' || event.kind === 'refusal')) setSafety({ kind: event.kind, helplines: event.helplines });
-        else if (event.type === 'error' || event.type === 'quota_exhausted') streamFailed = true;
-        else if (event.type === 'done') {
-          completed = true;
-          const status = event.data.status;
-          if (status === 'crisis' || status === 'refused') {
-            const kind = status === 'refused' ? 'refusal' : status;
-            setSafety((current) => current?.kind === kind ? current : { kind, helplines: [] });
-          }
-          else if (status !== 'ok') streamFailed = true;
-        }
-      });
-      if (!completed || streamFailed) { setAnswer(previousAnswer); setSolveError(true); }
-      else {
-        pendingSolve.current = null;
-        setSolved(true);
-        if (reveal) { setRevealed(true); setSaved(false); }
-        app.track('photo_doubt_step', { step: 'solved' });
-        void similarPhotoQuestions(app, photoId).then(setSimilar).catch(() => undefined);
-      }
-    } catch {
-      setAnswer(previousAnswer);
-      setSolveError(true);
-    } finally {
-      setBusy(false);
-    }
+  const retake = () => {
+    void clearQueuedPhoto(app);
+    void take('camera');
   };
 
   // Under-13s never see the entry; a stray link goes back to the chat.
   if (child || !enabled) return <Redirect href={'/tutor' as Href} />;
 
-  if (!pro) {
+  if (gate?.code === 'pro_required') {
     const intro = rupees(offer?.introPricePaise ?? pricing.intro_paise);
     const monthly = rupees(offer?.pricePaise ?? pricing.monthly_paise);
     return (
@@ -155,7 +167,7 @@ export default function PhotoDoubt() {
         <BackHeader title={t('tutor_social:AI-07.photo_title')} backLabel={t('ui:common.close')} onBack={close} />
         <Card tone="tint">
           <View style={styles.gap}>
-            <Icon name="Sparkle" color="primary" />
+            <Icon name="Camera" color="primary" />
             <Text variant="title" heading>
               {t('tutor_social:AI-07.photo_title')}
             </Text>
@@ -171,75 +183,173 @@ export default function PhotoDoubt() {
     );
   }
 
+  const block = s.phase === 'blocked' ? s.block : gate;
+  const consentBlock = block?.code === 'guardian_consent_required';
+
   return (
     <Screen testID="AI-16">
       <BackHeader title={t('tutor_social:AI-07.photo_title')} backLabel={t('ui:common.close')} onBack={close} />
-      {step.kind === 'permission' ? (
-        <View style={styles.gap} testID="AI-12">
-          <Text variant="title" heading>
-            {t('tutor_social:AI-12.camera_title')}
-          </Text>
-          <Text variant="body">{t('tutor_social:AI-12.camera_body')}</Text>
-          <Text variant="caption" tone="muted">
-            {t('tutor_social:AI-16.hint')}
-          </Text>
-          <Button label={t('tutor_social:AI-12.allow_camera')} onPress={() => void take('camera')} testID="photo-camera" />
-          <Button variant="secondary" label={t('tutor_social:AI-12.camera_fallback')} onPress={() => void take('gallery')} testID="photo-gallery" />
-          <Button variant="ghost" label={t('tutor_social:AI-12.not_now')} onPress={close} />
+
+      {waitingForConsent ? <Spinner label={t('ui:common.loading')} /> : null}
+
+      {consentBlock && !waitingForConsent ? (
+        <View style={styles.gap} testID="photo-consent">
+          <Banner tone="info" icon="ShieldCheck" text={t('auth:AUTH-18.body', { feature: t('auth:AUTH-18.feature_uploads') })} testID="photo-upload-error" />
+          <Button label={t('auth:AUTH-18.title')} onPress={() => router.push(askHref('uploads', '/photo-doubt') as Href)} testID="photo-ask-grown-up" />
         </View>
       ) : null}
-      {step.kind === 'denied' ? (
-        <View style={styles.gap} testID="photo-denied">
-          <Text variant="title" heading>
-            {t('tutor_social:AI-12.camera_denied_title', { brand: app.appName() })}
-          </Text>
-          <Text variant="body">{t('tutor_social:AI-12.denied_body')}</Text>
-          <Button label={t('tutor_social:AI-12.open_settings')} onPress={() => void Linking.openSettings()} />
-          <Button variant="secondary" label={t('tutor_social:AI-12.camera_fallback')} onPress={() => void take('gallery')} />
-        </View>
+      {block?.code === 'quota_exhausted' ? <Banner tone="info" text={t('tutor_social:AI-06.pro_fair_use_variant_body')} testID="photo-quota" /> : null}
+      {block?.code === 'pro_required' && s.phase === 'blocked' ? (
+        <Button label={t('tutor_social:AI-07.primary')} onPress={() => router.push({ pathname: '/paywall', params: { from: 'photo_doubt' } })} testID="teaser-pro" />
       ) : null}
-      {step.kind === 'crop' || step.kind === 'reading' || step.kind === 'failed' || step.kind === 'result' ? (
-        <View style={styles.gap} testID={step.kind === 'crop' ? 'AI-17' : 'AI-18'}>
-          <Image source={{ uri: step.photo.uri }} accessibilityLabel={t('tutor_social:AI-18.title')} resizeMode="contain" style={[styles.photo, { aspectRatio: step.photo.width / Math.max(1, step.photo.height), borderRadius: theme.radius.card, backgroundColor: theme.colors.surfaceSunken }]} />
-          {step.kind === 'crop' ? (
+
+      {!block && (s.phase === 'idle' || s.phase === 'picking') ? (
+        denied ? (
+          <View style={styles.gap} testID="photo-denied">
+            <Text variant="title" heading>
+              {t('tutor_social:AI-12.camera_denied_title', { brand: app.appName() })}
+            </Text>
+            <Text variant="body">{t('tutor_social:AI-12.denied_body')}</Text>
+            <Button label={t('tutor_social:AI-12.open_settings')} onPress={() => void Linking.openSettings()} />
+            <Button variant="secondary" label={t('tutor_social:AI-12.camera_fallback')} onPress={() => void take('gallery')} testID="photo-gallery" />
+          </View>
+        ) : (
+          <View style={styles.gap} testID="AI-12">
+            <Text variant="title" heading>
+              {t('tutor_social:AI-12.camera_title')}
+            </Text>
+            <Text variant="body">{t('tutor_social:AI-12.camera_body')}</Text>
+            <Text variant="caption" tone="muted">
+              {t('tutor_social:AI-16.hint')}
+            </Text>
+            <Button label={t('tutor_social:AI-12.allow_camera')} icon="Camera" onPress={() => void take('camera')} testID="photo-camera" />
+            <Button variant="secondary" label={t('tutor_social:AI-12.camera_fallback')} onPress={() => void take('gallery')} testID="photo-gallery" />
+            <Button variant="ghost" label={t('tutor_social:AI-12.not_now')} onPress={close} />
+          </View>
+        )
+      ) : null}
+
+      {photo && !consentBlock && s.phase !== 'idle' && s.phase !== 'picking' ? (
+        <View style={styles.gap} testID={s.phase === 'cropping' ? 'AI-17' : s.phase === 'offline' ? 'photo-queued' : s.phase === 'confirm' || s.phase === 'unreadable' || s.phase === 'uploading' ? 'AI-18' : 'AI-19'}>
+          <Image
+            source={{ uri: photo.uri }}
+            accessibilityLabel={t(pending('AI-18.photo_alt'))}
+            resizeMode="contain"
+            style={[styles.photo, { aspectRatio: photo.width / Math.max(1, photo.height), borderRadius: theme.radius.card, backgroundColor: theme.colors.surfaceSunken }]}
+          />
+
+          {s.phase === 'cropping' ? (
             <>
               <Text variant="caption" tone="muted" align="center">
                 {t('tutor_social:AI-17.hint')}
               </Text>
               <View style={styles.row}>
-                <Button variant="secondary" label={t('tutor_social:AI-17.retake')} onPress={() => void take('camera')} style={styles.grow} />
-                <Button label={t('tutor_social:AI-17.use_photo')} onPress={() => void use(step.photo, step.key)} style={styles.grow} testID="photo-use" />
+                <Button variant="secondary" label={t('tutor_social:AI-17.retake')} onPress={retake} style={styles.grow} testID="photo-retake" />
+                <Button label={t('tutor_social:AI-17.use_photo')} onPress={() => void pd.use()} style={styles.grow} testID="photo-use" />
               </View>
             </>
           ) : null}
-          {step.kind === 'reading' ? <Spinner label={t('tutor_social:AI-18.reading')} /> : null}
-          {step.kind === 'failed' ? (
+
+          {s.phase === 'offline' ? (
+            <View style={styles.row} accessibilityLiveRegion="polite" testID="photo-offline">
+              <Icon name="CloudSlash" color="inkMuted" />
+              <View style={styles.grow}>
+                <Text variant="label">{t(pending('AI-18.queued_row'))}</Text>
+                <Text variant="body" tone="muted">
+                  {t('tutor_social:AI-18.queued_offline')}
+                </Text>
+              </View>
+            </View>
+          ) : null}
+
+          {s.phase === 'uploading' ? (
+            <View accessibilityLiveRegion="polite">
+              <Spinner label={t('tutor_social:AI-18.reading')} />
+            </View>
+          ) : null}
+
+          {s.phase === 'unreadable' ? (
             <>
-              <Banner tone="warning" icon="Warning" text={step.code === 'guardian_consent_required' ? t('auth:AUTH-18.body', { feature: t('auth:AUTH-18.feature_uploads') }) : t('tutor_social:AI-02.server_error')} testID="photo-upload-error" />
-              {step.code !== 'guardian_consent_required' ? <Button label={t('tutor_social:AI-02.try_again')} onPress={() => void use(step.photo, step.key)} testID="photo-retry" /> : null}
-              <Button variant="secondary" label={t('tutor_social:AI-18.retake')} onPress={() => void take('camera')} />
+              <Banner tone="warning" icon="Warning" text={t(REASON[s.unreadable?.reason ?? ''] ?? 'tutor_social:AI-18.no_question')} testID="photo-unavailable" />
+              <Button label={t('tutor_social:AI-18.retake')} onPress={retake} testID="photo-retake" />
             </>
           ) : null}
-          {step.kind === 'result' && step.result.status !== 'read' ? (
+
+          {s.phase === 'error' ? (
             <>
-              <Banner tone="warning" icon="Warning" text={step.result.reason === 'blurry' ? t('tutor_social:AI-18.blurry') : step.result.reason === 'no_question' ? t('tutor_social:AI-18.no_question') : step.result.reason === 'multiple' ? t('tutor_social:AI-18.many_questions') : step.result.reason === 'not_study' || step.result.reason === 'personal' ? t('tutor_social:AI-18.not_study') : t('tutor_social:AI-02.server_error')} testID="photo-unavailable" />
-              <Button variant="secondary" label={t('tutor_social:AI-18.retake')} onPress={() => void take('camera')} />
+              <Banner tone="warning" icon="Warning" text={t('tutor_social:AI-02.server_error')} testID={s.error?.step === 'upload' ? 'photo-upload-error' : 'photo-solve-error'} />
+              <Button label={t('tutor_social:AI-02.try_again')} onPress={() => void pd.retry()} testID="photo-retry" />
+              <Button variant="secondary" label={t('tutor_social:AI-18.retake')} onPress={retake} />
             </>
           ) : null}
-          {step.kind === 'result' && step.result.status === 'read' ? (
+
+          {s.photoId && s.phase !== 'unreadable' && s.phase !== 'uploading' && !(s.phase === 'error' && s.error?.step === 'upload') ? (
             <>
-              <Text variant="heading">{t('tutor_social:AI-18.confirm')}</Text>
-              {editing && !solved ? <TextInput value={question} onChangeText={setQuestion} multiline maxLength={4000} accessibilityLabel={t('tutor_social:AI-18.title')} style={[styles.input, { color: theme.colors.ink, backgroundColor: theme.colors.surfaceSunken, borderRadius: theme.radius.md }]} testID="photo-question" /> : <Text variant="body">{question}</Text>}
-              {!solved ? <Button variant="secondary" label={t('tutor_social:AI-18.edit')} onPress={() => setEditing((v) => !v)} disabled={busy} testID="photo-edit" /> : null}
-              {safety ? <Card><Text variant="body">{t(safety.kind === 'crisis' ? 'tutor_social:AI-08.crisis_body' : 'tutor_social:AI-08.refusal')}</Text>{safety.helplines.map((h) => <Button key={`${h.name}-${h.number}`} label={t('tutor_social:AI-08.call_button', { helpline_name: h.name })} onPress={() => void Linking.openURL(`tel:${h.number.replace(/[^\d+]/g, '')}`)} />)}{safety.kind === 'crisis' ? <Text variant="label">{t('tutor_social:AI-08.trusted_person')}</Text> : null}</Card> : answer ? <ChatBubble role="tutor" text={answer} authorName="" streaming={busy} showAiLabel={!busy} testID="photo-answer" /> : null}
-              {busy ? <Spinner label={t('tutor_social:AI-02.thinking', { pet_name: '' })} /> : null}
-              {solveError ? <Banner tone="warning" icon="Warning" text={t('tutor_social:AI-02.server_error')} testID="photo-solve-error" /> : null}
-              {!solved ? <Button label={t('tutor_social:AI-18.solve')} onPress={() => void solve(step.result.id, false)} disabled={busy || !question.trim()} testID="photo-solve" /> : null}
-              {solved && !revealed && !safety ? <Button label={t('tutor_social:AI-19.full_solution')} onPress={() => void solve(step.result.id, true)} disabled={busy} testID="photo-reveal" /> : null}
-              {sessionId && !busy ? <Button variant="secondary" label={t('tutor_social:AI-19.follow_up')} onPress={() => router.replace({ pathname: '/tutor', params: { session: sessionId } })} testID="photo-follow-up" /> : null}
-              {solved && !safety && answer && !busy ? <Button variant="ghost" label={saved ? t('tutor_social:AI-04.saved_state') : t('tutor_social:AI-02.save_as_flashcard')} disabled={saved} onPress={() => void saveTutorCard(app, question, answer).then(() => setSaved(true)).catch(() => setSolveError(true))} testID="photo-save" /> : null}
-              {solved && !safety && similar?.question_ids.length ? <Button variant="secondary" label={t('tutor_social:AI-19.similar')} onPress={() => { app.track('photo_doubt_similar_opened', { count: similar.question_ids.length }); router.push({ pathname: '/drill', params: { questions: similar.question_ids.join(','), source: 'photo_doubt' } }); }} testID="photo-similar" /> : null}
+              <Text variant="heading" heading>
+                {s.phase === 'confirm' ? t('tutor_social:AI-18.confirm') : t('tutor_social:AI-18.title')}
+              </Text>
+              {editing && s.phase === 'confirm' ? (
+                <TextField label={t(pending('AI-18.question_label'))} value={s.questionText} onChange={(v) => pd.edit(v)} multiline maxLength={4000} testID="photo-question" />
+              ) : (
+                <Text variant="body">{s.questionText}</Text>
+              )}
+              {s.phase === 'confirm' ? (
+                <View style={styles.row}>
+                  <Button variant="secondary" label={t('tutor_social:AI-18.edit')} onPress={() => setEditing((v) => !v)} style={styles.grow} testID="photo-edit" />
+                  <Button label={t('tutor_social:AI-18.solve')} onPress={() => void pd.solve(false)} disabled={!s.questionText.trim()} style={styles.grow} testID="photo-solve" />
+                </View>
+              ) : null}
             </>
+          ) : null}
+
+          {s.phase === 'safety' && s.safety ? (
+            s.safety.kind === 'crisis' ? (
+              <CrisisCard helplines={s.safety.helplines} petName="" />
+            ) : (
+              <Card testID="photo-refusal">
+                <Text variant="body">{t('tutor_social:AI-08.refusal')}</Text>
+              </Card>
+            )
+          ) : null}
+
+          {s.answer && s.phase !== 'safety' ? <ChatBubble role="tutor" text={s.answer} authorName="" streaming={s.phase === 'streaming' || s.phase === 'solving'} showAiLabel={s.phase === 'done'} testID="photo-answer" /> : null}
+          {s.phase === 'solving' ? (
+            <View accessibilityLiveRegion="polite">
+              <Spinner label={t('tutor_social:AI-02.thinking', { pet_name: '' })} />
+            </View>
+          ) : null}
+
+          {s.phase === 'done' ? (
+            <View style={styles.gap}>
+              {!s.revealed ? <Button label={t('tutor_social:AI-19.full_solution')} onPress={() => void pd.solve(true)} testID="photo-reveal" /> : null}
+              {s.similar.concepts.length ? (
+                <Text variant="caption" tone="muted" testID="photo-concepts">
+                  {`${t('tutor_social:AI-19.concepts')}: ${s.similar.concepts.map((x) => x.name[app.ui.getState().locale] ?? x.name.en ?? x.id).join(', ')}`}
+                </Text>
+              ) : null}
+              {s.similar.status === 'ready' && s.similar.questionIds.length ? (
+                <Button
+                  variant="secondary"
+                  label={t(pending('AI-19.similar_n'), { n: s.similar.questionIds.length })}
+                  onPress={() => {
+                    app.track('photo_doubt_similar_opened', { count: s.similar.questionIds.length });
+                    router.push({ pathname: '/drill', params: { questions: s.similar.questionIds.join(','), source: 'photo_doubt' } });
+                  }}
+                  testID="photo-similar"
+                />
+              ) : null}
+              <Button
+                variant="ghost"
+                label={saved ? t('tutor_social:AI-04.saved_state') : t('tutor_social:AI-02.save_as_flashcard')}
+                disabled={saved}
+                onPress={() => void saveTutorCard(app, s.questionText, s.answer).then(() => setSaved(true))}
+                testID="photo-save"
+              />
+            </View>
+          ) : null}
+
+          {s.sessionId && (s.phase === 'done' || s.phase === 'safety') ? (
+            <Button variant="secondary" label={t('tutor_social:AI-19.follow_up')} onPress={() => router.replace({ pathname: '/tutor', params: { session: s.sessionId! } })} testID="photo-follow-up" />
           ) : null}
         </View>
       ) : null}
@@ -249,8 +359,7 @@ export default function PhotoDoubt() {
 
 const styles = StyleSheet.create({
   gap: { gap: 12 },
-  row: { flexDirection: 'row', gap: 12 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   grow: { flex: 1 },
   photo: { width: '100%' },
-  input: { minHeight: 100, padding: 12, textAlignVertical: 'top' },
 });

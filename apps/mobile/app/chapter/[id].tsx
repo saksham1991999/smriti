@@ -1,5 +1,5 @@
 import { Button, Card, Chip, Icon, IconButton, Illustration, PressableScale, ProgressBar, Sheet, Text, Toast, useTheme } from '@smriti/ui-native';
-import type { IconName } from '@smriti/tokens/ui';
+import { subjectArtName, type IconName } from '@smriti/tokens/ui';
 import { router, useFocusEffect, useLocalSearchParams, type Href } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -61,7 +61,8 @@ export default function Chapter() {
   }
   const n = subject.chapters.indexOf(chapter) + 1;
   const family = subject.colorFamily;
-  const art = bundledIllustrations[`subject-${family}`] ? `subject-${family}` : null;
+  const artName = subjectArtName(subject.id, family);
+  const art = bundledIllustrations[artName] ? artName : null;
   const open = (tp: TopicView) => {
     const learned = states.get(tp.id)?.status === 'learned';
     app.track('topic_start_tapped', {});

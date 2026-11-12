@@ -245,7 +245,7 @@ async def test_me_patch_and_summary(client: httpx.AsyncClient) -> None:
     ] == "login_required"
     r = await client.put(
         "/v1/me/exams",
-        json={"exam_profile_ids": ["neet-ug-2027", "jee-main-2027"], "primary": "jee-main-2027"},
+        json={"exam_profile_ids": ["neet-ug-2026", "jee-main-2027"], "primary": "jee-main-2027"},
         headers=s.headers,
     )
     assert r.json()["profile"]["primary_exam_profile_id"] == "jee-main-2027"

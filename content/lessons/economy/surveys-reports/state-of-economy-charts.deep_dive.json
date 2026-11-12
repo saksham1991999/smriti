@@ -1,0 +1,467 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "IMF World Economic Outlook, October 2026, reported by IBEF, 'IMF Raises India's 2026 GDP Growth Forecast to 7%' [facts.md S1]",
+      "url": "https://www.ibef.org/news/imf-raises-india-s-2026-growth-forecast-to-7-citing-resilient-domestic-demand",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "IMF October 2026 WEO database, reported by Shoonya, 'India GDP 2029: IMF Revises Dollar Projection' [facts.md S2]",
+      "url": "https://shoonya.com/blog/why-india-will-cross-5-trillion-a-year-later-than-imf-expected-in-april/",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "PRS Legislative Research, 'Economic Survey 2025-26' summary [facts.md S3]",
+      "url": "https://prsindia.org/policy/report-summaries/economic-survey-2025-26",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "NSO (MoSPI), press note on the new GDP series (base year 2022-23) and Provisional Estimates of Annual GDP 2025-26 [facts.md S4]",
+      "url": "https://www.mospi.gov.in/uploads/latestReleases/latest_release_1772189865181_f040336d-bc57-4aed-b80f-586d9ccb279e_Press_Note_on_New_Series_of_GDP_Estimates_with_Base_Year_2022-23_27022026.pdf",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "pyq",
+      "ref": "Smriti SSC CGL study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (Economic Survey stems) [facts.md S4]",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive written as card text from the chapter facts (_shared/facts.md); fact ids are in the inventory. Hindi written for this file. No video card: the topic has no YouTube upload row.",
+  "id": "economy.surveys-reports.state-of-economy-charts:deep_dive",
+  "topic": "economy.surveys-reports.state-of-economy-charts",
+  "mode": "deep_dive",
+  "estimated_minutes": 18.9,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.surveys-reports.state-of-economy-charts.growth.growth-data",
+    "economy.surveys-reports.state-of-economy-charts.forecasts.forecast-revisions",
+    "economy.surveys-reports.state-of-economy-charts.dollar-size.dollar-gdp",
+    "economy.surveys-reports.state-of-economy-charts.inflation-health.inflation-and-health",
+    "economy.surveys-reports.state-of-economy-charts.charts.reading-charts"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Growth data",
+        "hi": "वृद्धि के आँकड़े"
+      },
+      "subtopic": "economy.surveys-reports.state-of-economy-charts.growth",
+      "card_ids": [
+        "economy.surveys-reports.state-of-economy-charts:dd:01",
+        "economy.surveys-reports.state-of-economy-charts:dd:02",
+        "economy.surveys-reports.state-of-economy-charts:dd:03",
+        "economy.surveys-reports.state-of-economy-charts:dd:04"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Forecasts",
+        "hi": "अनुमान"
+      },
+      "subtopic": "economy.surveys-reports.state-of-economy-charts.forecasts",
+      "card_ids": [
+        "economy.surveys-reports.state-of-economy-charts:dd:05",
+        "economy.surveys-reports.state-of-economy-charts:dd:06",
+        "economy.surveys-reports.state-of-economy-charts:dd:07",
+        "economy.surveys-reports.state-of-economy-charts:dd:08",
+        "economy.surveys-reports.state-of-economy-charts:dd:09"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Dollar size",
+        "hi": "डॉलर में आकार"
+      },
+      "subtopic": "economy.surveys-reports.state-of-economy-charts.dollar-size",
+      "card_ids": [
+        "economy.surveys-reports.state-of-economy-charts:dd:10",
+        "economy.surveys-reports.state-of-economy-charts:dd:11",
+        "economy.surveys-reports.state-of-economy-charts:dd:12",
+        "economy.surveys-reports.state-of-economy-charts:dd:13"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Inflation and health",
+        "hi": "मुद्रास्फीति और स्वास्थ्य"
+      },
+      "subtopic": "economy.surveys-reports.state-of-economy-charts.inflation-health",
+      "card_ids": [
+        "economy.surveys-reports.state-of-economy-charts:dd:14",
+        "economy.surveys-reports.state-of-economy-charts:dd:15",
+        "economy.surveys-reports.state-of-economy-charts:dd:16",
+        "economy.surveys-reports.state-of-economy-charts:dd:17",
+        "economy.surveys-reports.state-of-economy-charts:dd:18"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "Reading the charts",
+        "hi": "चार्ट पढ़ना"
+      },
+      "subtopic": "economy.surveys-reports.state-of-economy-charts.charts",
+      "card_ids": [
+        "economy.surveys-reports.state-of-economy-charts:dd:19",
+        "economy.surveys-reports.state-of-economy-charts:dd:20",
+        "economy.surveys-reports.state-of-economy-charts:dd:21"
+      ],
+      "estimated_minutes": 3
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:01",
+      "type": "story",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.growth.growth-data"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The economy in charts",
+        "hi": "चार्टों में अर्थव्यवस्था"
+      },
+      "body": {
+        "en": "The state of the economy is told in charts: bars of growth, bars of forecasts, bars of size in dollars, and bars of inflation. A chart is only as good as its source and its year.",
+        "hi": "अर्थव्यवस्था की स्थिति चार्टों में बताई जाती है: वृद्धि के बार, अनुमानों के बार, डॉलर में आकार के बार, और मुद्रास्फीति के बार। चार्ट उतना ही अच्छा है जितना उसका स्रोत और वर्ष।"
+      },
+      "media": "img.surveys-reports.04-market-stalls"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.growth.growth-data"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Growth: 7.1, then 7.7",
+        "hi": "वृद्धि: 7.1, फिर 7.7"
+      },
+      "body": {
+        "en": "India's real GDP grew 7.1% in 2024-25 in the new GDP series and 7.7% in 2025-26, by the NSO's provisional estimate.\n\nGDP grew 7.8% in April to June 2025, the first quarter of 2025-26.",
+        "hi": "NSO के अनंतिम अनुमान के अनुसार भारत की वास्तविक GDP 2024-25 में 7.1% और 2025-26 में 7.7% बढ़ी।\n\nअप्रैल से जून 2025 में, यानी 2025-26 की पहली तिमाही में, GDP 7.8% बढ़ी।"
+      },
+      "media": "img.surveys-reports.04-market-stalls"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:03",
+      "type": "question",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.growth.growth-data"
+      ],
+      "depth": 1,
+      "question": "q.economy.surveys-reports.state-of-economy-charts.0001"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:04",
+      "type": "summary",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.growth.growth-data"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "7.1% (2024-25); 7.7% (2025-26, NSO provisional).",
+          "hi": "7.1% (2024-25); 7.7% (2025-26, NSO अनंतिम)।"
+        },
+        {
+          "en": "7.8% in the first quarter of 2025-26.",
+          "hi": "2025-26 की पहली तिमाही में 7.8%।"
+        },
+        {
+          "en": "Manufacturing: 9% in the second quarter of 2025-26.",
+          "hi": "विनिर्माण: 2025-26 की दूसरी तिमाही में 9%।"
+        }
+      ]
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.forecasts.forecast-revisions"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Forecasts for 2026-27",
+        "hi": "2026-27 के अनुमान"
+      },
+      "body": {
+        "en": "In October 2026, the IMF raised India's growth forecast for 2026-27 to 7%, from 6.4% in July. The RBI put growth for 2026-27 at 7.1%.\n\nThe Economic Survey had projected 6.8% to 7.2%. The IMF cited strong domestic demand and services.",
+        "hi": "अक्तूबर 2026 में IMF ने भारत का 2026-27 का वृद्धि अनुमान जुलाई के 6.4% से बढ़ाकर 7% किया। RBI ने 2026-27 की वृद्धि 7.1% आँकी।\n\nआर्थिक सर्वेक्षण ने 6.8% से 7.2% का अनुमान दिया था। IMF ने मज़बूत घरेलू माँग और सेवाओं को कारण बताया।"
+      },
+      "media": "img.surveys-reports.04-think"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:06",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.growth.growth-data"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.surveys-reports.state-of-economy-charts.growth.growth-data.1",
+        "hi": "m.economy.surveys-reports.state-of-economy-charts.growth.growth-data.2"
+      },
+      "media": "img.surveys-reports.04-cheer"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.forecasts.forecast-revisions"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Forecasts further out",
+        "hi": "आगे के अनुमान"
+      },
+      "body": {
+        "en": "The IMF also forecasts 7% growth for India in 2027-28.\n\nIt forecasts world growth of 3.1% in 2026 and 3.4% in 2027.",
+        "hi": "IMF भारत के लिए 2027-28 में 7% वृद्धि का अनुमान देता है।\n\nवह विश्व वृद्धि 2026 में 3.1% और 2027 में 3.4% का अनुमान देता है।"
+      },
+      "media": "img.surveys-reports.04-worry"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:08",
+      "type": "question",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.forecasts.forecast-revisions"
+      ],
+      "depth": 2,
+      "question": "q.economy.surveys-reports.state-of-economy-charts.0002"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:09",
+      "type": "summary",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.forecasts.forecast-revisions"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "IMF (Oct 2026): 7% for 2026-27; July was 6.4%.",
+          "hi": "IMF (अक्तूबर 2026): 2026-27 के लिए 7%; जुलाई में 6.4% था।"
+        },
+        {
+          "en": "RBI (Oct 2026): 7.1% for 2026-27.",
+          "hi": "RBI (अक्तूबर 2026): 2026-27 के लिए 7.1%।"
+        },
+        {
+          "en": "Survey: 6.8% to 7.2% for 2026-27.",
+          "hi": "सर्वेक्षण: 2026-27 के लिए 6.8% से 7.2%।"
+        }
+      ]
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.dollar-size.dollar-gdp"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The dollar size",
+        "hi": "डॉलर में आकार"
+      },
+      "body": {
+        "en": "The IMF projects India's economy at about 4.06 trillion US dollars in 2026.\n\nIt expects India to cross 5 trillion dollars in 2029, a year later than its April forecast. In April 2026 it had put India's 2026 economy at 4.2 trillion dollars.",
+        "hi": "IMF का अनुमान है कि 2026 में भारत की अर्थव्यवस्था लगभग 4.06 ट्रिलियन अमेरिकी डॉलर होगी।\n\nवह उम्मीद करता है कि भारत 2029 में 5 ट्रिलियन डॉलर पार करेगा, अपने अप्रैल अनुमान से एक वर्ष बाद। अप्रैल 2026 में उसने भारत की 2026 की अर्थव्यवस्था 4.2 ट्रिलियन डॉलर आँकी थी।"
+      },
+      "media": "img.surveys-reports.04-note"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.dollar-size.dollar-gdp"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Why rupees and dollars differ",
+        "hi": "रुपये और डॉलर में अंतर क्यों"
+      },
+      "body": {
+        "en": "Dollar GDP can fall even when rupee GDP rises, if the rupee weakens. The IMF projects India at about 4.52 trillion dollars in 2027 and 5.54 trillion in 2029.\n\nIMF figures use India's fiscal year.",
+        "hi": "रुपया कमज़ोर हो तो डॉलर GDP घट सकती है, भले ही रुपये में GDP बढ़े। IMF का अनुमान है कि भारत 2027 में लगभग 4.52 ट्रिलियन और 2029 में 5.54 ट्रिलियन डॉलर होगा।\n\nIMF के आँकड़े भारत के वित्तीय वर्ष पर आधारित हैं।"
+      },
+      "media": "img.surveys-reports.04-market-stalls"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:12",
+      "type": "question",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.dollar-size.dollar-gdp"
+      ],
+      "depth": 2,
+      "question": "q.economy.surveys-reports.state-of-economy-charts.0003"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:13",
+      "type": "summary",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.dollar-size.dollar-gdp"
+      ],
+      "depth": 3,
+      "points": [
+        {
+          "en": "2026: about 4.06 trillion dollars (IMF).",
+          "hi": "2026: लगभग 4.06 ट्रिलियन डॉलर (IMF)।"
+        },
+        {
+          "en": "2029: 5 trillion crossed (a year later than April).",
+          "hi": "2029: 5 ट्रिलियन पार (अप्रैल के अनुमान से एक वर्ष बाद)।"
+        },
+        {
+          "en": "Rupee weakness can cut dollar GDP.",
+          "hi": "रुपये की कमज़ोरी डॉलर GDP घटा सकती है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.inflation-health.inflation-and-health"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Inflation",
+        "hi": "मुद्रास्फीति"
+      },
+      "body": {
+        "en": "Retail inflation fell from 4.6% in 2024-25 to 1.7% in April to December 2025. The RBI's inflation target is 4%, with a band of 2% on either side.\n\nForex reserves in January 2026 covered about 11 months of imports.",
+        "hi": "खुदरा मुद्रास्फीति 2024-25 के 4.6% से घटकर अप्रैल से दिसंबर 2025 में 1.7% रह गई। RBI का मुद्रास्फीति लक्ष्य 4% है, दोनों ओर 2% की बैंड के साथ।\n\nजनवरी 2026 में विदेशी मुद्रा भंडार लगभग 11 महीने के आयात के बराबर था।"
+      },
+      "media": "img.surveys-reports.04-think"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.inflation-health.inflation-and-health"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Health of the economy",
+        "hi": "अर्थव्यवस्था का स्वास्थ्य"
+      },
+      "body": {
+        "en": "Services were about 54% of GDP in the first half of 2025-26. The current account deficit was 0.8% of GDP.\n\nThe fiscal deficit target falls from 4.4% of GDP in 2025-26 to 4.3% in 2026-27.",
+        "hi": "2025-26 की पहली छमाही में सेवाएँ GDP का लगभग 54% थीं। चालू खाता घाटा GDP का 0.8% था।\n\nराजकोषीय घाटे का लक्ष्य 2025-26 के GDP के 4.4% से घटकर 2026-27 में 4.3% होता है।"
+      },
+      "media": "img.surveys-reports.04-market-stalls"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.inflation-health.inflation-and-health"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Consumption and debt",
+        "hi": "उपभोग और ऋण"
+      },
+      "body": {
+        "en": "Private consumption was 61.5% of GDP in 2025-26.\n\nCentral government debt is estimated at 55.6% of GDP in 2026-27.",
+        "hi": "2025-26 में निजी उपभोग GDP का 61.5% था।\n\n2026-27 में केंद्र सरकार का ऋण GDP का 55.6% आँका गया है।"
+      },
+      "media": "img.surveys-reports.04-cheer"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:17",
+      "type": "question",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.inflation-health.inflation-and-health"
+      ],
+      "depth": 2,
+      "question": "q.economy.surveys-reports.state-of-economy-charts.0004"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:18",
+      "type": "summary",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.inflation-health.inflation-and-health"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Inflation: 4.6% (2024-25) to 1.7% (April to December 2025).",
+          "hi": "मुद्रास्फीति: 4.6% (2024-25) से 1.7% (अप्रैल से दिसंबर 2025)।"
+        },
+        {
+          "en": "Consumption 61.5%; debt 55.6%; fiscal deficit 4.3%.",
+          "hi": "उपभोग 61.5%; ऋण 55.6%; राजकोषीय घाटा 4.3%।"
+        },
+        {
+          "en": "Inflation target: 4%, band 2% on either side.",
+          "hi": "मुद्रास्फीति लक्ष्य: 4%, दोनों ओर 2% की बैंड।"
+        }
+      ]
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:19",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.charts.reading-charts"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Reading the charts",
+        "hi": "चार्ट कैसे पढ़ें"
+      },
+      "body": {
+        "en": "Real GDP removes the effect of price changes. Nominal GDP does not, so use real GDP to compare growth over time.\n\nThe IMF publishes the World Economic Outlook in April and October, with updates in January and July.",
+        "hi": "वास्तविक GDP क़ीमतों में बदलाव का असर हटाता है। नॉमिनल GDP ऐसा नहीं करता, इसलिए समय के साथ वृद्धि की तुलना के लिए वास्तविक GDP लें।\n\nIMF विश्व आर्थिक दृष्टिकोण अप्रैल और अक्तूबर में प्रकाशित करता है, जनवरी और जुलाई में अपडेट के साथ।"
+      },
+      "media": "img.surveys-reports.04-note"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:20",
+      "type": "question",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.charts.reading-charts"
+      ],
+      "depth": 3,
+      "question": "q.economy.surveys-reports.state-of-economy-charts.0005"
+    },
+    {
+      "id": "economy.surveys-reports.state-of-economy-charts:dd:21",
+      "type": "summary",
+      "concepts": [
+        "economy.surveys-reports.state-of-economy-charts.charts.reading-charts"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Real GDP: price changes removed.",
+          "hi": "वास्तविक GDP: क़ीमतों का असर हटा हुआ।"
+        },
+        {
+          "en": "IMF WEO: April and October; updates January and July.",
+          "hi": "IMF WEO: अप्रैल और अक्तूबर; अपडेट जनवरी और जुलाई में।"
+        }
+      ]
+    }
+  ]
+}

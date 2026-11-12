@@ -40,6 +40,11 @@ describe.each(modes)("text pairs in %s mode", (mode) => {
     }
   });
 
+  it("track (progress ring and bar behind the fill) on every ground it sits on", () => {
+    const tints = [c.primaryTint, c.streakTint, ...subjectFamilies.map((f) => subjects[f][mode].tint)];
+    for (const g of [c.bg, c.surface, c.surfaceRaised, ...tints]) expectRatio(c.track, g, NON_TEXT, "track");
+  });
+
   it("toast (ink fill with bg text)", () => {
     expectRatio(c.bg, c.ink, AA, "bg on ink");
   });

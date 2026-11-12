@@ -13,6 +13,7 @@ import type { ContentSet } from "@smriti/content-schema/check";
 import { relative } from "node:path";
 
 import { canonicalJson, uuidv5 } from "./canonical.js";
+import { buildMathMap } from "./math.js";
 import { freeInSubjectOrder } from "./plan.js";
 
 type Value = string | number | boolean | null | Raw;
@@ -60,6 +61,12 @@ export interface SqlInputs {
   itemVersions: Map<string, number>;
   /** question id -> current version */
   questionVersions: Map<string, number>;
+  /**
+   * A server question's formula that does not render is left out of its `math` map (the player
+   * shows its TeX source) and reported here, one warning per formula, instead of failing the
+   * publish. Unset: it fails the publish, as in bundles.
+   */
+  mathWarning?: (warning: string) => void;
 }
 
 export interface SqlOutput {
@@ -439,7 +446,8 @@ export function generateSql(inp: SqlInputs): SqlOutput {
   const keyRows: Value[][] = [];
   const qcRows: Value[][] = [];
   // Full source bodies for the API (mock papers, the daily challenge, tutor context). Service
-  // only, like question_keys: server-only questions never ship in bundles.
+  // only, like question_keys: server-only questions never ship in bundles. `math` is the body's
+  // pre-rendered maths in both languages, the bundle `math` map's shape (TRD §4).
   const bodyRows: Value[][] = [];
   for (const { q, topic, parentUse } of questions) {
     const question = q as Question;
@@ -458,7 +466,7 @@ export function generateSql(inp: SqlInputs): SqlOutput {
       raw(`to_tsvector('simple', ${lit(Object.values(stem).join(" "))})`),
     ]);
     if ("answer" in question && question.answer) keyRows.push([question.id, jsonb(question.answer), null]);
-    bodyRows.push([question.id, textArr([...parentUse].sort()), jsonb(question)]);
+    bodyRows.push([question.id, textArr([...parentUse].sort()), jsonb(question), jsonb(buildMathMap(question, inp.mathWarning && ((e) => inp.mathWarning?.(`${question.id}: ${e.message}`))))]);
     for (const c of question.concepts ?? []) {
       const id = set.aliases.get(c.id) ?? c.id;
       if (conceptIds.has(id)) qcRows.push([question.id, id, c.weight]);
@@ -471,7 +479,7 @@ export function generateSql(inp: SqlInputs): SqlOutput {
     ["id"],
   );
   upsert("question_keys", ["question_id", "answer", "partial_rule"], keyRows, ["question_id"]);
-  upsert("question_bodies", ["question_id", "uses", "body"], bodyRows, ["question_id"]);
+  upsert("question_bodies", ["question_id", "uses", "body", "math"], bodyRows, ["question_id"]);
   del("question_concepts", "question_id", qRows.map((r) => r[0] as string));
   upsert("question_concepts", ["question_id", "concept_id", "weight"], qcRows, ["question_id", "concept_id"]);
 
@@ -531,9 +539,13 @@ export function generateSql(inp: SqlInputs): SqlOutput {
   for (const { doc: l } of set.lessons) {
     if (!topicIds.has(l.topic)) continue;
     for (const c of l.cards) {
-      if (c.type !== "video" || videos.has(c.youtube_id)) continue;
+      if (c.type !== "video") continue;
       const title = c.title ?? set.topics.get(l.topic)?.topic.name;
-      if (title) videos.set(c.youtube_id, [c.youtube_id, jsonb(title), l.topic]);
+      if (!title) continue;
+      // One row per upload: a per-locale id map holds one YouTube video per language.
+      for (const id of typeof c.youtube_id === "string" ? [c.youtube_id] : Object.values(c.youtube_id)) {
+        if (id && !videos.has(id)) videos.set(id, [id, jsonb(title), l.topic]);
+      }
     }
   }
   upsert("videos", ["youtube_id", "title", "topic_id"], [...videos.values()], ["youtube_id"]);

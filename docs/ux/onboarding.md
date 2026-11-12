@@ -781,7 +781,7 @@ No quiz, no placement panel (R27). The "Find my level" check is HOME-08 on Home 
 | Key | EN | HI |
 |---|---|---|
 | Headline | How much time a day? | रोज़ कितना समय? |
-| Helper | You just did {minutes} minutes. Pick what feels easy. | आपने अभी {minutes} मिनट पढ़ा। जो आसान लगे, वह चुनें। |
+| Helper | You just did {minutes, plural, one {# minute} other {# minutes}}. Pick what feels easy. | आपने अभी {minutes, plural, one {# मिनट} other {# मिनट}} पढ़ा। जो आसान लगे, वह चुनें। |
 | Helper (deferred) | Pick what feels easy. | जो आसान लगे, वह चुनें। |
 | Headline (parent) | How long should your child learn each day? | बच्चा रोज़ कितनी देर पढ़े? |
 | Stop 5 | 5 min · Casual | 5 मिनट · आराम से |

@@ -1,0 +1,1188 @@
+{
+  "schema": "media-requests@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Smriti video pipeline stills (content-img and work/images of each topic, Agnes AI, flat cut-paper style)",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:visual-director",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Images reused from the Smriti video pipeline (content-img and work/images in each topic folder; prompts in each topic's work/asset-manifest.csv). Reviewed for text: none found. Status generated: a person must approve each image.",
+  "requests": [
+    {
+      "id": "img.foreign-trade-bop.bop-pic",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused from the video pipeline: topic 01 content-img/a002.png (flat cut-paper family scene on the chapter teal ground). Used for household and remittance cards.",
+      "must_show": [
+        "family",
+        "food on plates"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A family sits on a mat with food on plates, two adults and a child.",
+        "hi": "एक चटाई पर परिवार बैठा है, थालियों में खाना रखा है; दो बड़े और एक बच्चा।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.bop-components:dd:08",
+        "economy.foreign-trade-bop.bop-components:dd:09",
+        "economy.foreign-trade-bop.bop-components:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "f7f47a4b9a7e76d10b7e24c8959e8d65a07e5bc882a0b8a0c5bfad70ab235c17",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 19244,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.bop-think",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A001 (mascot thinking, hook). Flat cut-paper, no text. Agnes prompt in topic work/asset-manifest.csv.",
+      "must_show": [
+        "mascot",
+        "thinking pose"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot, a small coral shipping container character, stands with one hand at its chin in a thinking pose.",
+        "hi": "मस्कट, छोटा मूँगा-रंग का शिपिंग कंटेनर पात्र, ठोड़ी पर एक हाथ रखे सोच की मुद्रा में खड़ा है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.bop-components:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "ad9d29b87928525c816ef96dcc9f941a79527da1769767cf26ffb370a2cc39bb",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7662,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.bop-worry",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A003 (mascot worried, trap). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "worried pose"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot stands with both hands on its cheeks and a worried face.",
+        "hi": "मस्कट दोनों हाथ गालों पर रखे चिंतित चेहरे के साथ खड़ा है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.bop-components:dd:12",
+        "economy.foreign-trade-bop.bop-components:dd:13",
+        "economy.foreign-trade-bop.bop-components:dd:14",
+        "economy.foreign-trade-bop.bop-components:dd:19"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c7ba3810ca669d96c8e7f671acd3649d789e3dcbdf16314956cd652fbfbbf096",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7974,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.bop-cheer",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A004 (mascot celebrating, recap). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "raised arms",
+        "paper pieces"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot raises both arms with paper confetti falling around it.",
+        "hi": "मस्कट दोनों हाथ ऊपर उठाए है; चारों ओर कागज़ के रंगीन टुकड़े गिर रहे हैं।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.bop-components:dd:17",
+        "economy.foreign-trade-bop.bop-components:dd:18",
+        "economy.foreign-trade-bop.bop-components:dd:21",
+        "economy.foreign-trade-bop.bop-components:dd:22"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "58de729d9392712f893463ba51d4f969a1529017d672380e6bdcc51591080b20",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 11076,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.bop-book",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A005 (mascot with a book, definitions). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "open book"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot holds an open book.",
+        "hi": "मस्कट के हाथ में खुली किताब है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.bop-components:dd:02",
+        "economy.foreign-trade-bop.bop-components:dd:03",
+        "economy.foreign-trade-bop.bop-components:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "bddf4c318a36c756c7d2fbdf776549174b9d7bf186391511beace5182a34a547",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 10902,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.ftp-pic",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused from the video pipeline: topic 02 content-img/a002.png (flat cut-paper scene on the chapter teal ground).",
+      "must_show": [
+        "children",
+        "green mat"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A group of children sits on a green mat outdoors.",
+        "hi": "हरी चटाई पर बाहर बच्चों का एक समूह बैठा है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.trade-policy-ftp:dd:06",
+        "economy.foreign-trade-bop.trade-policy-ftp:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0852aae1df611b5b0cad38e75598e5d003db4bbe029ba51a909660908a5f1cc4",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 15216,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.ftp-think",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A001 (mascot thinking, hook). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "thinking pose"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot, a small coral shipping container character, stands with one hand at its chin in a thinking pose.",
+        "hi": "मस्कट, छोटा मूँगा-रंग का शिपिंग कंटेनर पात्र, ठोड़ी पर एक हाथ रखे सोच की मुद्रा में खड़ा है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.trade-policy-ftp:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "2cf2695e4d75fb40a406c0bc92d6a0e825c5eecbb65f2403ca75cf13cddf38b6",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8450,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.ftp-worry",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A003 (mascot worried, trap). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "worried pose"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot stands with both hands on its cheeks and a worried face.",
+        "hi": "मस्कट दोनों हाथ गालों पर रखे चिंतित चेहरे के साथ खड़ा है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.trade-policy-ftp:dd:07",
+        "economy.foreign-trade-bop.trade-policy-ftp:dd:13",
+        "economy.foreign-trade-bop.trade-policy-ftp:dd:19"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "41783fa241df50756d0e16d51e36cf8bd5894169942cdcbe1fd4c3c8d9455759",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7872,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.ftp-cheer",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A004 (mascot celebrating, recap). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "raised arms",
+        "paper pieces"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot raises both arms with paper confetti falling around it.",
+        "hi": "मस्कट दोनों हाथ ऊपर उठाए है; चारों ओर कागज़ के रंगीन टुकड़े गिर रहे हैं।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.trade-policy-ftp:dd:11",
+        "economy.foreign-trade-bop.trade-policy-ftp:dd:12",
+        "economy.foreign-trade-bop.trade-policy-ftp:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "9c667c6b56dc6f18fda1bd6ddb93fb869563b4b26ca64243e7eee0819fe3b20f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 11110,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.ftp-tool",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A005 (mascot with a small object, explain beat). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "small object"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot holds a small object in one hand.",
+        "hi": "मस्कट एक हाथ में एक छोटी वस्तु पकड़े है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.trade-policy-ftp:dd:02",
+        "economy.foreign-trade-bop.trade-policy-ftp:dd:15",
+        "economy.foreign-trade-bop.trade-policy-ftp:dd:20"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d88d76eef992f1ed5c8644fe05fe31b6e41008c14d849856ab757302cdf903ce",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8808,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.fdi-pic",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused from the video pipeline: topic 03 content-img/a002.png (flat cut-paper scene on the chapter teal ground).",
+      "must_show": [
+        "girl",
+        "heart",
+        "plate"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A girl in a yellow dress stands beside a red heart and a white plate.",
+        "hi": "पीली फ़्रॉक में एक लड़की लाल दिल और सफ़ेद थाली के पास खड़ी है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.fdi-fpi:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e99c3f1b61f8103cff0d48b9032c1eaaea53abec5d58c0739a86f5e56c5eb038",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 14198,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.fdi-think",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A001 (mascot thinking, hook). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "thinking pose"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot, a small coral shipping container character, stands with one hand at its chin in a thinking pose.",
+        "hi": "मस्कट, छोटा मूँगा-रंग का शिपिंग कंटेनर पात्र, ठोड़ी पर एक हाथ रखे सोच की मुद्रा में खड़ा है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.fdi-fpi:dd:01",
+        "economy.foreign-trade-bop.fdi-fpi:dd:20"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d70ebb6e59286a13e571d976a367593c6e008beeeff4fd4299bf3cf49617da1f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7958,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.fdi-worry",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A003 (mascot worried, trap). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "worried pose"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot stands with both hands on its cheeks and a worried face.",
+        "hi": "मस्कट दोनों हाथ गालों पर रखे चिंतित चेहरे के साथ खड़ा है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.fdi-fpi:dd:07",
+        "economy.foreign-trade-bop.fdi-fpi:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e22cfd5f2ac1a8df79249d59b3a8edd7576f4eff39fa566bb59c95bc2eb5ad74",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8424,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.fdi-cheer",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A004 (mascot celebrating, recap). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "raised arms",
+        "paper pieces"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot raises both arms with paper confetti falling around it.",
+        "hi": "मस्कट दोनों हाथ ऊपर उठाए है; चारों ओर कागज़ के रंगीन टुकड़े गिर रहे हैं।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.fdi-fpi:dd:08",
+        "economy.foreign-trade-bop.fdi-fpi:dd:13",
+        "economy.foreign-trade-bop.fdi-fpi:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "458838ccab58f54b63e7f65ef7be55b6fc8298c5fd411a76445b248513f68591",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 11278,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.fdi-book",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A005 (mascot with an open book, definitions). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "open book"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot holds an open book.",
+        "hi": "मस्कट के हाथ में खुली किताब है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.fdi-fpi:dd:02",
+        "economy.foreign-trade-bop.fdi-fpi:dd:03",
+        "economy.foreign-trade-bop.fdi-fpi:dd:15",
+        "economy.foreign-trade-bop.fdi-fpi:dd:19"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a04feaaafb806c82ed7ca85113994e572f1347a595857181c2f7bf0a4b55f4a5",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 14222,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.fx-pic",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused from the video pipeline: topic 04 content-img/a002.png (flat cut-paper stacked coins on the chapter teal ground). Used for the rate and NEER cards.",
+      "must_show": [
+        "stacked coins",
+        "small to large"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A rising row of coins, small silver ones on the left and large gold ones on the right.",
+        "hi": "सिक्कों की एक उठती पंक्ति, बाईं ओर छोटे चाँदी के और दाईं ओर बड़े सुनहरे सिक्के।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.exchange-rate:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "476949238d86a89d4a354f3a6cd1a8f785c50a0856ea942679a5c65fbc3b09d2",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 18670,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.fx-think",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A001 (mascot thinking, hook). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "thinking pose"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot, a small coral shipping container character, stands with one hand at its chin in a thinking pose.",
+        "hi": "मस्कट, छोटा मूँगा-रंग का शिपिंग कंटेनर पात्र, ठोड़ी पर एक हाथ रखे सोच की मुद्रा में खड़ा है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.exchange-rate:dd:01",
+        "economy.foreign-trade-bop.exchange-rate:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "9dffd655fd6794bf3bce14484007e40a00722deb7806ad8ec26fbf86402fc2a7",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8762,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.fx-worry",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A003 (mascot worried, trap). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "worried pose"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot stands with both hands on its cheeks and a worried face.",
+        "hi": "मस्कट दोनों हाथ गालों पर रखे चिंतित चेहरे के साथ खड़ा है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.exchange-rate:dd:06",
+        "economy.foreign-trade-bop.exchange-rate:dd:12",
+        "economy.foreign-trade-bop.exchange-rate:dd:20"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "286e1027ad0794c9d447696a9f23670442cf3e4f3f67fa61f6d1d160f37b7ea4",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8694,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.fx-cheer",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A004 (mascot celebrating, recap). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "raised arms",
+        "paper pieces"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot raises both arms with paper confetti falling around it.",
+        "hi": "मस्कट दोनों हाथ ऊपर उठाए है; चारों ओर कागज़ के रंगीन टुकड़े गिर रहे हैं।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.exchange-rate:dd:03",
+        "economy.foreign-trade-bop.exchange-rate:dd:16",
+        "economy.foreign-trade-bop.exchange-rate:dd:17",
+        "economy.foreign-trade-bop.exchange-rate:dd:21"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a5dbf46d44d8463de69567454940190ddae88258c2175e4c529b565013bd7f07",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 10108,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.fx-coins",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A005 (mascot holding coins, explain beat). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "coins"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot holds a tall stack of coins.",
+        "hi": "मस्कट के हाथ में सिक्कों का ऊँचा ढेर है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.exchange-rate:dd:02",
+        "economy.foreign-trade-bop.exchange-rate:dd:07",
+        "economy.foreign-trade-bop.exchange-rate:dd:22"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "202cb1eb1f462558d85324bac703ad70afacdcf3ccb864c39acea4988f28c60a",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 13324,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.rupee-house",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused from the video pipeline: topic 05 content-img/a002.png (flat cut-paper house on the chapter teal ground). Used for account and home-bank cards.",
+      "must_show": [
+        "house",
+        "door",
+        "cylinder"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A white house with a red roof, a door and a gas cylinder beside it.",
+        "hi": "लाल छत और दरवाज़े वाला एक सफ़ेद घर, उसके बगल में गैस सिलेंडर।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:03",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:17"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "f07d6f6ef244af3f609f7562467dd8a1d33b5f1371a4b16d8ade97a8f60aac80",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 22450,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.rupee-think",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A001 (mascot thinking, hook). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "thinking pose"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot, a small coral shipping container character, stands with one hand at its chin in a thinking pose.",
+        "hi": "मस्कट, छोटा मूँगा-रंग का शिपिंग कंटेनर पात्र, ठोड़ी पर एक हाथ रखे सोच की मुद्रा में खड़ा है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:01",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e4db917ed29be0b3a232645452d344cb0f5f50077afd9cf37ea31d95eb2c9ebe",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8262,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.rupee-worry",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A003 (mascot worried, trap). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "worried pose"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot stands with both hands on its cheeks and a worried face.",
+        "hi": "मस्कट दोनों हाथ गालों पर रखे चिंतित चेहरे के साथ खड़ा है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:08",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:12",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:16"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "6df76695fe8d47b96565c26584c0a842e392ddafcef732d2f671cc2dd813d093",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8398,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.rupee-cheer",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A004 (mascot celebrating, recap). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "raised arms",
+        "paper pieces"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot raises both arms with paper confetti falling around it.",
+        "hi": "मस्कट दोनों हाथ ऊपर उठाए है; चारों ओर कागज़ के रंगीन टुकड़े गिर रहे हैं।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:07",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:20"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "71a06c966df1842ef21948b57826edb8ef879e9cee4323d1821a7aa00a9caa43",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 10578,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.rupee-shelter",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A005 (mascot carrying a small house, explain beat). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "small house"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot carries a small house on its head.",
+        "hi": "मस्कट अपने सिर पर एक छोटा घर उठाए है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:02",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:09",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:13",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:21"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "acc5febb7e7b2f0129780f8fbf5b07e179520b18893c9c21e09a9bdd6439e0f6",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 10660,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.fta-pic",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused from the video pipeline: topic 06 content-img/a002.png (flat cut-paper scene on the chapter teal ground). Used for agreement and signing cards.",
+      "must_show": [
+        "man",
+        "woman",
+        "open door",
+        "paper"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A man and a woman stand at an open door, one of them holding a paper.",
+        "hi": "एक खुले दरवाज़े पर एक पुरुष और एक महिला खड़े हैं; एक के हाथ में काग़ज़ है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.fta-list-india:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0375a6161adbef5b0b23095c66e9e95e8c8289ddd4f259ccf8b15508b4f83fad",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 16690,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.fta-think",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A001 (mascot thinking, hook). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "thinking pose"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot, a small coral shipping container character, stands with one hand at its chin in a thinking pose.",
+        "hi": "मस्कट, छोटा मूँगा-रंग का शिपिंग कंटेनर पात्र, ठोड़ी पर एक हाथ रखे सोच की मुद्रा में खड़ा है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.fta-list-india:dd:01",
+        "economy.foreign-trade-bop.fta-list-india:dd:14",
+        "economy.foreign-trade-bop.fta-list-india:dd:22"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "9fc07a697ea8729e07fd8332246c3a069c06b1e3d69d5a728287604155cab1ca",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8046,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.fta-worry",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A003 (mascot worried, trap). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "worried pose"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot stands with both hands on its cheeks and a worried face.",
+        "hi": "मस्कट दोनों हाथ गालों पर रखे चिंतित चेहरे के साथ खड़ा है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.fta-list-india:dd:03",
+        "economy.foreign-trade-bop.fta-list-india:dd:09",
+        "economy.foreign-trade-bop.fta-list-india:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0fa51be97df747d8819c0cfdbf29e9e4e3b23fff24f1b0768a9e73c180b2a1db",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8130,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.fta-cheer",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A004 (mascot celebrating, recap). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "raised arms",
+        "paper pieces"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot raises both arms with paper confetti falling around it.",
+        "hi": "मस्कट दोनों हाथ ऊपर उठाए है; चारों ओर कागज़ के रंगीन टुकड़े गिर रहे हैं।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.fta-list-india:dd:07",
+        "economy.foreign-trade-bop.fta-list-india:dd:12",
+        "economy.foreign-trade-bop.fta-list-india:dd:19"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "9c667c6b56dc6f18fda1bd6ddb93fb869563b4b26ca64243e7eee0819fe3b20f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 11110,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.foreign-trade-bop.fta-clip",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A005 (mascot with a clipboard, agreement text). Flat cut-paper, no text.",
+      "must_show": [
+        "mascot",
+        "clipboard"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot holds a clipboard.",
+        "hi": "मस्कट के हाथ में क्लिपबोर्ड है।"
+      },
+      "used_by": [
+        "economy.foreign-trade-bop.fta-list-india:dd:04",
+        "economy.foreign-trade-bop.fta-list-india:dd:08",
+        "economy.foreign-trade-bop.fta-list-india:dd:13",
+        "economy.foreign-trade-bop.fta-list-india:dd:23",
+        "economy.foreign-trade-bop.fta-list-india:dd:24"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "866680d39c74c366f80d37b240cbfe6cc35a1c6af3bb8585c120d849f85d0394",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 11720,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    }
+  ]
+}

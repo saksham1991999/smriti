@@ -50,7 +50,9 @@ export function readSwitches(env: ClientEnv): MobileSwitches {
     revenuecatAppleKey: process.env.EXPO_PUBLIC_REVENUECAT_APPLE_KEY,
     revenuecatGoogleKey: process.env.EXPO_PUBLIC_REVENUECAT_GOOGLE_KEY,
     simBaseUrl: process.env.EXPO_PUBLIC_SIM_BASE_URL,
-    ...(devLike && process.env.EXPO_PUBLIC_DEV_REVENUECAT_WEBHOOK_AUTH ? { devRevenueCatWebhookAuth: process.env.EXPO_PUBLIC_DEV_REVENUECAT_WEBHOOK_AUTH } : {}),
+    // Local default: the value the local API accepts (DEV_REVENUECAT_WEBHOOK_AUTH in apps/api, what
+    // `pnpm stack:mobile` writes), so a fake purchase works without a hand-edited .env.
+    ...(devLike ? { devRevenueCatWebhookAuth: process.env.EXPO_PUBLIC_DEV_REVENUECAT_WEBHOOK_AUTH || 'Bearer dev-revenuecat-webhook' } : {}),
   };
 }
 

@@ -103,3 +103,41 @@ async def test_stt_stays_on_v1_listen() -> None:
             b"audio", mime="audio/webm", locale="hi"
         )
     assert seen[0].url.path == "/v1/listen" and out.text == "ok"
+
+
+async def _read_aloud_keys(**voices: str) -> dict[str, str]:
+    """The read-aloud cache key per locale, for a gateway built from these DEEPGRAM_TTS_MODEL*
+    settings the way the app builds it."""
+    from smriti_api.ai.factory import build_gateway
+    from smriti_api.core.config import Settings
+    from smriti_api.core.db import Database
+    from smriti_api.services import speech
+
+    env = {"deepgram_tts_model": "", "deepgram_tts_model_hi": "", "deepgram_tts_model_en": ""}
+    settings = Settings().model_copy(
+        update={"ai_provider": "agnes", "deepgram_api_key": "k", "deepgram_stt_model": "stt"}
+        | env
+        | voices
+    )
+    db = Database(settings.database_url)  # never connects: the key needs no database
+    async with httpx.AsyncClient() as http:
+        ai = build_gateway(settings, db, http)
+        keys = {
+            loc: speech.cache_key("Read this aloud", loc, speech.tts_model(ai, loc))
+            for loc in ("hi", "en")
+        }
+    await db.dispose()
+    return keys
+
+
+async def test_read_aloud_cache_key_follows_the_locale_voice() -> None:
+    before = await _read_aloud_keys(deepgram_tts_model_hi="hi-v1", deepgram_tts_model_en="en-v1")
+    after = await _read_aloud_keys(deepgram_tts_model_hi="hi-v2", deepgram_tts_model_en="en-v1")
+    # A new Hindi voice misses the old Hindi audio; English audio stays cached.
+    assert before["hi"] != after["hi"]
+    assert before["en"] == after["en"]
+    # The fallback voice moves only the locales that have no voice of their own.
+    old = await _read_aloud_keys(deepgram_tts_model="any-v1", deepgram_tts_model_hi="hi-v1")
+    new = await _read_aloud_keys(deepgram_tts_model="any-v2", deepgram_tts_model_hi="hi-v1")
+    assert old["en"] != new["en"]
+    assert old["hi"] == new["hi"] == before["hi"]

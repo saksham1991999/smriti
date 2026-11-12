@@ -1,0 +1,306 @@
+{
+ "schema": "lesson@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:lesson-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "Deep Dive from _shared/facts.md rows F036 to F039. Rewritten as card text; facts unchanged. The vote examples are arithmetic illustrations. Images: none yet.",
+ "id": "quant.percentage.election-margins:deep_dive",
+ "topic": "quant.percentage.election-margins",
+ "mode": "deep_dive",
+ "estimated_minutes": 10,
+ "min_depth": 1,
+ "max_depth": 2,
+ "concepts": [
+  "quant.percentage.election-margins.valid-votes.valid-votes-base",
+  "quant.percentage.election-margins.winning-margin.winning-margin"
+ ],
+ "cards": [
+  {
+   "id": "quant.percentage.election-margins:dd:01",
+   "type": "story",
+   "concepts": [
+    "quant.percentage.election-margins.winning-margin.winning-margin"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "A village vote",
+    "hi": "गाँव का चुनाव"
+   },
+   "body": {
+    "en": "In a village vote, the winner gets 55% of the valid votes and wins by 3,000 votes. How many valid votes were cast? Work it out, then read on.",
+    "hi": "गाँव के चुनाव में विजेता को वैध मतों का 55% मिलता है और वह 3,000 मतों से जीतता है। कितने वैध मत पड़े? हल करें, फिर आगे पढ़ें।"
+   }
+  },
+  {
+   "id": "quant.percentage.election-margins:dd:02",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.election-margins.valid-votes.valid-votes-base"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Votes polled",
+    "hi": "पड़े मत"
+   },
+   "latex": "\\text{votes polled} = \\text{valid votes} + \\text{invalid votes}",
+   "symbols": [
+    {
+     "symbol": "valid votes",
+     "meaning": {
+      "en": "votes that count for a candidate",
+      "hi": "वे मत जो किसी उम्मीदवार के लिए गिने जाते हैं"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "invalid votes",
+     "meaning": {
+      "en": "votes that are rejected",
+      "hi": "वे मत जो अस्वीकार होते हैं"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "Voters who did not vote are not in votes polled.",
+    "hi": "जिन मतदाताओं ने मत नहीं दिया, वे पड़े मतों में नहीं आते।"
+   }
+  },
+  {
+   "id": "quant.percentage.election-margins:dd:03",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.election-margins.valid-votes.valid-votes-base"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "Polled votes are 40,000 and invalid votes are 4,000. Find the valid votes.",
+    "hi": "पड़े मत 40,000 हैं और अवैध मत 4,000 हैं। वैध मत निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "Valid = polled - invalid = 40,000 - 4,000 = 36,000.",
+     "hi": "वैध = पड़े - अवैध = 40,000 - 4,000 = 36,000।"
+    }
+   ],
+   "answer": {
+    "en": "36,000 valid votes.",
+    "hi": "36,000 वैध मत।"
+   },
+   "common_trap": {
+    "en": "A candidate's percent applies to valid votes only. Use 36,000, not 40,000, as the base.",
+    "hi": "उम्मीदवार का प्रतिशत केवल वैध मतों पर लगता है। आधार 36,000 लें, 40,000 नहीं।"
+   }
+  },
+  {
+   "id": "quant.percentage.election-margins:dd:04",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.election-margins.winning-margin.winning-margin"
+   ],
+   "depth": 2,
+   "title": {
+    "en": "Margin of two candidates",
+    "hi": "दो उम्मीदवारों का अंतर"
+   },
+   "latex": "\\text{margin} = (2 \\times \\text{winner's percent} - 100)\\% \\text{ of valid votes}",
+   "symbols": [
+    {
+     "symbol": "winner's percent",
+     "meaning": {
+      "en": "the winner's share of valid votes",
+      "hi": "वैध मतों में विजेता का हिस्सा"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "The loser has 100 minus the winner's percent, so the gap is twice the winner's percent minus 100.",
+    "hi": "हारने वाले का हिस्सा 100 में से विजेता का प्रतिशत घटाने पर आता है, इसलिए अंतर विजेता के प्रतिशत के दोगुने में से 100 घटाने पर आता है।"
+   }
+  },
+  {
+   "id": "quant.percentage.election-margins:dd:05",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.election-margins.winning-margin.winning-margin"
+   ],
+   "depth": 2,
+   "problem": {
+    "en": "The winner has 55% of valid votes and wins by 3,000. Find the valid votes.",
+    "hi": "विजेता के पास वैध मतों का 55% है और वह 3,000 से जीतता है। वैध मत निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "Margin percent = 2 × 55 - 100 = 10%.",
+     "hi": "अंतर प्रतिशत = 2 × 55 - 100 = 10%।"
+    },
+    {
+     "en": "Valid votes = 3,000 ÷ 0.10 = 30,000.",
+     "hi": "वैध मत = 3,000 ÷ 0.10 = 30,000।"
+    }
+   ],
+   "answer": {
+    "en": "30,000 valid votes.",
+    "hi": "30,000 वैध मत।"
+   }
+  },
+  {
+   "id": "quant.percentage.election-margins:dd:06",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.election-margins.winning-margin.winning-margin"
+   ],
+   "depth": 2,
+   "problem": {
+    "en": "Valid votes are 25,000. Candidate A gets 60%. Find the margin.",
+    "hi": "वैध मत 25,000 हैं। उम्मीदवार A को 60% मिलता है। अंतर निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "A - B = 60% - 40% = 20% of valid votes.",
+     "hi": "A - B = 60% - 40% = वैध मतों का 20%।"
+    },
+    {
+     "en": "20% of 25,000 = 5,000.",
+     "hi": "25,000 का 20% = 5,000।"
+    }
+   ],
+   "answer": {
+    "en": "A wins by 5,000 votes.",
+    "hi": "A 5,000 मतों से जीतता है।"
+   }
+  },
+  {
+   "id": "quant.percentage.election-margins:dd:07",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.election-margins.winning-margin.winning-margin"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.election-margins.0001"
+  },
+  {
+   "id": "quant.percentage.election-margins:dd:08",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.election-margins.valid-votes.valid-votes-base"
+   ],
+   "depth": 2,
+   "problem": {
+    "en": "A poll has 50,000 votes polled. 40,000 are valid. The winner has 55% of the valid votes. What is his vote count?",
+    "hi": "एक चुनाव में 50,000 मत पड़े। 40,000 वैध हैं। विजेता के पास वैध मतों का 55% है। उसके मत कितने हैं?"
+   },
+   "solution_steps": [
+    {
+     "en": "The percent applies to valid votes, so 55% of 40,000 = 22,000.",
+     "hi": "प्रतिशत वैध मतों पर लगता है, अतः 40,000 का 55% = 22,000।"
+    },
+    {
+     "en": "Using 50,000 would give 27,500, which is wrong.",
+     "hi": "50,000 लेने पर 27,500 आता, जो गलत है।"
+    }
+   ],
+   "answer": {
+    "en": "22,000 votes.",
+    "hi": "22,000 मत।"
+   },
+   "common_trap": {
+    "en": "Using votes polled (50,000) as the base gives 27,500. The base is the valid votes.",
+    "hi": "पड़े मतों (50,000) को आधार लेने पर 27,500 आता है। आधार वैध मत है।"
+   }
+  },
+  {
+   "id": "quant.percentage.election-margins:dd:09",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.election-margins.valid-votes.valid-votes-base"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.election-margins.0002"
+  },
+  {
+   "id": "quant.percentage.election-margins:dd:10",
+   "type": "summary",
+   "concepts": [
+    "quant.percentage.election-margins.valid-votes.valid-votes-base",
+    "quant.percentage.election-margins.winning-margin.winning-margin"
+   ],
+   "depth": 2,
+   "points": [
+    {
+     "en": "Percents apply to valid votes. Votes polled = valid + invalid.",
+     "hi": "प्रतिशत वैध मतों पर लगते हैं। पड़े मत = वैध + अवैध।"
+    },
+    {
+     "en": "Two candidates: margin = (2 × winner's percent - 100)% of valid votes.",
+     "hi": "दो उम्मीदवार: अंतर = वैध मतों का (2 × विजेता का प्रतिशत - 100)%।"
+    },
+    {
+     "en": "Valid votes = margin ÷ margin percent.",
+     "hi": "वैध मत = अंतर ÷ अंतर का प्रतिशत।"
+    }
+   ]
+  }
+ ],
+ "bites": [
+  {
+   "id": "bite-1",
+   "title": {
+    "en": "Valid votes",
+    "hi": "वैध मत"
+   },
+   "subtopic": "quant.percentage.election-margins.valid-votes",
+   "card_ids": [
+    "quant.percentage.election-margins:dd:01",
+    "quant.percentage.election-margins:dd:02",
+    "quant.percentage.election-margins:dd:03"
+   ],
+   "estimated_minutes": 5
+  },
+  {
+   "id": "bite-2",
+   "title": {
+    "en": "Winning margin",
+    "hi": "जीत का अंतर"
+   },
+   "subtopic": "quant.percentage.election-margins.winning-margin",
+   "card_ids": [
+    "quant.percentage.election-margins:dd:04",
+    "quant.percentage.election-margins:dd:05",
+    "quant.percentage.election-margins:dd:06",
+    "quant.percentage.election-margins:dd:07",
+    "quant.percentage.election-margins:dd:08",
+    "quant.percentage.election-margins:dd:09",
+    "quant.percentage.election-margins:dd:10"
+   ],
+   "estimated_minutes": 6
+  }
+ ]
+}

@@ -1,0 +1,704 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "Constitution of India, Legislative Department: article text of 32, 226 and 359 [facts.md S1]",
+      "url": "https://legislative.gov.in/constitution-of-india/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "official",
+      "ref": "Supreme Court of India: judgment records and case years [facts.md S3]",
+      "url": "https://www.sci.gov.in/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Indian Kanoon: full text of L. Chandra Kumar (1997) and A. D. M. Jabalpur (1976), with Puttaswamy (2017) [facts.md S4]",
+      "url": "https://indiankanoon.org/",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "SSC CGL style single-answer MCQs for the topic writs-32-226. Answer letters rotate over a to d (a 3, b 4, c 4, d 4). Fifteen questions as the batch brief asks; the question-author minimum of three practice questions per concept is not met for every concept, see the batch report.",
+  "topic": "polity.fundamental-rights.writs-32-226",
+  "questions": [
+    {
+      "id": "q.polity.fundamental-rights.writs-32-226.0001",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.fundamental-rights.writs-32-226.article-32-226.sc-hc-writ-reach", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Under Article 32, the Supreme Court can issue a writ:",
+        "hi": "अनुच्छेद 32 के अंतर्गत सर्वोच्च न्यायालय रिट कब जारी कर सकता है:"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "for any purpose the Court thinks fit", "hi": "न्यायालय जिस किसी भी प्रयोजन को उचित समझे उसके लिए" } },
+        { "id": "b", "text": { "en": "only for the enforcement of a fundamental right", "hi": "केवल मौलिक अधिकार के प्रवर्तन के लिए" } },
+        { "id": "c", "text": { "en": "only against the State", "hi": "केवल राज्य के विरुद्ध" } },
+        { "id": "d", "text": { "en": "only during an Emergency", "hi": "केवल आपातकाल के दौरान" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        { "en": "Look for the phrase 'enforcement of the rights in Part III' in Article 32(1).", "hi": "अनुच्छेद 32(1) में 'भाग III के अधिकारों का प्रवर्तन' वाक्यांश देखें।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Supreme Court's writ power is narrow. It exists to protect fundamental rights, and for no other purpose.",
+          "hi": "सर्वोच्च न्यायालय की रिट-शक्ति सीमित है। वह मौलिक अधिकारों की रक्षा के लिए है, किसी और प्रयोजन के लिए नहीं।"
+        },
+        "steps": [
+          { "en": "Article 32(2) lets the Court issue writs for the enforcement of the rights in Part III.", "hi": "अनुच्छेद 32(2) न्यायालय को भाग III के अधिकारों के प्रवर्तन के लिए रिट जारी करने देता है।" },
+          { "en": "So the writ must enforce a fundamental right. Any other legal right is outside Article 32.", "hi": "इसलिए रिट किसी मौलिक अधिकार का प्रवर्तन करे। कोई अन्य विधिक अधिकार अनुच्छेद 32 के बाहर है।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "That is the High Court's wider power under Article 226, not the Supreme Court's.", "hi": "यह अनुच्छेद 226 के अंतर्गत उच्च न्यायालय की व्यापक शक्ति है, सर्वोच्च न्यायालय की नहीं।" } },
+          { "option_id": "c", "why": { "en": "Article 32 runs against whoever violates the right, not only the State.", "hi": "अनुच्छेद 32 उस किसी के विरुद्ध चलता है जो अधिकार का उल्लंघन करे, केवल राज्य के विरुद्ध नहीं।" } },
+          { "option_id": "d", "why": { "en": "Emergency limits come from Article 359, not from the scope of Article 32.", "hi": "आपातकाल की सीमाएँ अनुच्छेद 359 से आती हैं, अनुच्छेद 32 के दायरे से नहीं।" } }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.fundamental-rights.writs-32-226.0002",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.fundamental-rights.writs-32-226.five-writs.habeas-corpus", "weight": 0.6 },
+        { "id": "polity.fundamental-rights.writs-32-226.five-writs.mandamus", "weight": 0.4 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which writ can be issued against a private individual who unlawfully detains another person?",
+        "hi": "कौन-सी रिट उस निजी व्यक्ति के विरुद्ध जारी हो सकती है जो किसी को अवैध रूप से बंदी बनाए हुए है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Habeas corpus", "hi": "बंदी प्रत्यक्षीकरण (habeas corpus)" } },
+        { "id": "b", "text": { "en": "Mandamus", "hi": "परमादेश (mandamus)" } },
+        { "id": "c", "text": { "en": "Quo warranto", "hi": "अधिकार-पृच्छा (quo warranto)" } },
+        { "id": "d", "text": { "en": "Prohibition", "hi": "प्रतिषेध (prohibition)" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [
+        { "en": "Mandamus needs a public duty. Here the wrong is a private detention.", "hi": "परमादेश के लिए लोक कर्तव्य चाहिए। यहाँ गलती निजी बंदीकरण की है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "If someone is locked up illegally, the remedy is to bring the person before the court. That is habeas corpus, and it reaches a private jailer too.",
+          "hi": "यदि कोई व्यक्ति अवैध रूप से बंद है, तो उपचार यह है कि उसे न्यायालय के समक्ष लाया जाए। यही बंदी प्रत्यक्षीकरण है, और यह निजी बंदीकर्ता पर भी लागू होता है।"
+        },
+        "steps": [
+          { "en": "Habeas corpus is issued against a person who detains another unlawfully, and it runs against a private person as well as the State.", "hi": "बंदी प्रत्यक्षीकरण उस व्यक्ति के विरुद्ध जारी होता है जो किसी को अवैध रूप से बंदी बनाए, और यह निजी व्यक्ति तथा राज्य दोनों पर चलता है।" },
+          { "en": "Mandamus needs a public duty owed by a public authority, so it does not fit.", "hi": "परमादेश के लिए लोक प्राधिकारी का लोक कर्तव्य चाहिए, इसलिए यह उपयुक्त नहीं।" }
+        ],
+        "shortcut": { "en": "Unlawful detention means habeas corpus.", "hi": "अवैध बंदीकरण का अर्थ है बंदी प्रत्यक्षीकरण।" },
+        "shortcut_fails_when": { "en": "When the question names a detention that is lawful, the answer changes.", "hi": "जब प्रश्न में वैध बंदीकरण हो, तब उत्तर बदल जाता है।" },
+        "common_traps": [
+          { "option_id": "b", "why": { "en": "Mandamus does not lie against a private individual.", "hi": "परमादेश किसी निजी व्यक्ति के विरुद्ध नहीं चलता।" } },
+          { "option_id": "c", "why": { "en": "Quo warranto asks by what authority a public office is held, not about detention.", "hi": "अधिकार-पृच्छा पूछती है कि लोक पद किस अधिकार से धारण है, बंदीकरण के बारे में नहीं।" } },
+          { "option_id": "d", "why": { "en": "Prohibition is issued by a higher court to a lower court or tribunal.", "hi": "प्रतिषेध उच्च न्यायालय द्वारा निम्न न्यायालय या अधिकरण को जारी होता है।" } }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.fundamental-rights.writs-32-226.0003",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.fundamental-rights.writs-32-226.five-writs.prohibition", "weight": 0.5 },
+        { "id": "polity.fundamental-rights.writs-32-226.five-writs.certiorari", "weight": 0.5 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which statement about prohibition and certiorari is correct?",
+        "hi": "प्रतिषेध और उत्प्रेषण के बारे में कौन-सा कथन सही है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Prohibition quashes an order already made; certiorari stops a court before it acts.", "hi": "प्रतिषेध पहले से बने आदेश को रद्द करता है; उत्प्रेषण न्यायालय को कार्य करने से पहले रोकता है।" } },
+        { "id": "b", "text": { "en": "Both are preventive and issue only against private persons.", "hi": "दोनों निवारक हैं और केवल निजी व्यक्तियों के विरुद्ध जारी होते हैं।" } },
+        { "id": "c", "text": { "en": "Both are available only for money bills.", "hi": "दोनों केवल धन विधेयकों के लिए उपलब्ध हैं।" } },
+        { "id": "d", "text": { "en": "Prohibition is preventive and comes before the order; certiorari quashes an order already passed.", "hi": "प्रतिषेध निवारक है और आदेश से पहले आता है; उत्प्रेषण पारित आदेश को रद्द करता है।" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [
+        { "en": "Ask whether the writ comes before the order or after it.", "hi": "सोचें कि रिट आदेश से पहले आती है या बाद में।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Prohibition is a stop sign placed before the lower body moves. Certiorari is a cancellation stamp placed on an order that has already been made.",
+          "hi": "प्रतिषेध एक रोक-चिह्न है जो निम्न निकाय के चलने से पहले लगाया जाता है। उत्प्रेषण उस आदेश पर लगाई गई रद्द करने की मुहर है जो पहले ही बन चुका है।"
+        },
+        "steps": [
+          { "en": "Prohibition is issued by a higher court to stop a lower court or tribunal from exceeding jurisdiction. It comes before the order.", "hi": "प्रतिषेध उच्च न्यायालय द्वारा निम्न न्यायालय या अधिकरण को अधिकार-क्षेत्र से बाहर जाने से रोकने के लिए जारी होता है। यह आदेश से पहले आता है।" },
+          { "en": "Certiorari quashes an order already passed for want of jurisdiction, an error of law apparent on the record, or a breach of natural justice.", "hi": "उत्प्रेषण पारित आदेश को अधिकार-क्षेत्र के अभाव, अभिलेख पर स्पष्ट विधिक त्रुटि या प्राकृतिक न्याय के उल्लंघन के आधार पर रद्द करता है।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "The two meanings are swapped. Prohibition is preventive, certiorari is curative.", "hi": "दोनों के अर्थ उलट दिए गए हैं। प्रतिषेध निवारक है, उत्प्रेषण उपचारात्मक।" } },
+          { "option_id": "b", "why": { "en": "Neither writ is limited to private persons. Both lie against judicial or quasi judicial bodies.", "hi": "कोई भी रिट निजी व्यक्तियों तक सीमित नहीं। दोनों न्यायिक या अर्ध-न्यायिक निकायों के विरुद्ध चलती हैं।" } },
+          { "option_id": "c", "why": { "en": "Money bills have no link to these writs.", "hi": "धन विधेयकों का इन रिटों से कोई संबंध नहीं।" } }
+        ]
+      },
+      "ideal_time_s": 75,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.fundamental-rights.writs-32-226.0004",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.fundamental-rights.writs-32-226.article-32-226.article-226-high-court-power", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Article 226(2) allows a High Court to act when the cause of action arises:",
+        "hi": "अनुच्छेद 226(2) उच्च न्यायालय को तब कार्य करने देता है जब वाद-हेतु उत्पन्न हो:"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "anywhere in India, without limit", "hi": "भारत में कहीं भी, बिना सीमा के" } },
+        { "id": "b", "text": { "en": "only in a court of the Union Government", "hi": "केवल संघ सरकार के किसी न्यायालय में" } },
+        { "id": "c", "text": { "en": "within its territorial jurisdiction", "hi": "अपने क्षेत्रीय अधिकार-क्षेत्र के भीतर" } },
+        { "id": "d", "text": { "en": "only in a criminal matter", "hi": "केवल आपराधिक मामले में" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        { "en": "The key word is 'territorial'.", "hi": "मुख्य शब्द 'क्षेत्रीय' है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A High Court is a regional court. It acts when the wrong happens inside its own area.",
+          "hi": "उच्च न्यायालय एक क्षेत्रीय न्यायालय है। वह तब कार्य करता है जब गलती उसके अपने क्षेत्र में हो।"
+        },
+        "steps": [
+          { "en": "Article 226(2) covers a cause of action that arises within the territorial jurisdiction of the High Court.", "hi": "अनुच्छेद 226(2) उस वाद-हेतु पर लागू है जो उच्च न्यायालय के क्षेत्रीय अधिकार-क्षेत्र में उत्पन्न हो।" }
+        ],
+        "shortcut": { "en": "Territorial means inside the court's area.", "hi": "क्षेत्रीय का अर्थ है न्यायालय के क्षेत्र के भीतर।" },
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "That describes the Supreme Court's reach under Article 32, which covers the whole country.", "hi": "यह अनुच्छेद 32 के अंतर्गत सर्वोच्च न्यायालय की पहुँच का वर्णन है, जो पूरे देश तक है।" } },
+          { "option_id": "b", "why": { "en": "The clause names no Union court; it names the High Court's own area.", "hi": "खंड में कोई संघीय न्यायालय नहीं है; यह उच्च न्यायालय के अपने क्षेत्र का उल्लेख करता है।" } },
+          { "option_id": "d", "why": { "en": "The clause is not limited to any type of case.", "hi": "खंड किसी एक प्रकार के मामले तक सीमित नहीं है।" } }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.fundamental-rights.writs-32-226.0005",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.fundamental-rights.writs-32-226.five-writs.quo-warranto", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "A writ of quo warranto requires a person holding a public office to:",
+        "hi": "अधिकार-पृच्छा रिट किसी लोक पद धारक से क्या माँगती है:"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "produce a detained person before the court", "hi": "किसी बंदी को न्यायालय के समक्ष प्रस्तुत करना" } },
+        { "id": "b", "text": { "en": "show the authority under which the office is held", "hi": "वह अधिकार दिखाना जिसके तहत पद धारण किया गया है" } },
+        { "id": "c", "text": { "en": "perform a public duty that it has refused", "hi": "वह लोक कर्तव्य निभाना जिसे उसने टाला है" } },
+        { "id": "d", "text": { "en": "stop a lower court from hearing a case", "hi": "किसी निम्न न्यायालय को मामला सुनने से रोकना" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        { "en": "The Latin means 'by what authority'.", "hi": "लैटिन का अर्थ है 'किस अधिकार से'।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Quo warranto is a question to an office holder: who gave you this post, and under what power?",
+          "hi": "अधिकार-पृच्छा पद धारक से एक प्रश्न है: यह पद किसने दिया, और किस शक्ति से?"
+        },
+        "steps": [
+          { "en": "The writ requires a person holding a public office of a substantive character to show the authority for holding it.", "hi": "यह रिट स्थायी प्रकृति के लोक पद धारक से उस अधिकार को दिखाने की माँग करती है जिसके तहत वह पद धारण करता है।" },
+          { "en": "Any member of the public may seek it.", "hi": "जनता का कोई भी सदस्य इसे माँग सकता है।" }
+        ],
+        "shortcut": { "en": "'By what authority' means quo warranto.", "hi": "'किस अधिकार से' का अर्थ है अधिकार-पृच्छा।" },
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Producing a detained person is habeas corpus.", "hi": "बंदी को प्रस्तुत कराना बंदी प्रत्यक्षीकरण है।" } },
+          { "option_id": "c", "why": { "en": "Performing a public duty is mandamus.", "hi": "लोक कर्तव्य निभाने का आदेश परमादेश है।" } },
+          { "option_id": "d", "why": { "en": "Stopping a lower court is prohibition.", "hi": "निम्न न्यायालय को रोकना प्रतिषेध है।" } }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.fundamental-rights.writs-32-226.0006",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.fundamental-rights.writs-32-226.article-32-226.article-32-suspension-359", "weight": 1 }
+      ],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which provision says that the right under Article 32 shall not be suspended, except as otherwise provided by the Constitution?",
+        "hi": "कौन-सा प्रावधान कहता है कि अनुच्छेद 32 का अधिकार, संविधान में अन्यथा उपबंधित के सिवाय, निलंबित नहीं होगा?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Article 32(4)", "hi": "अनुच्छेद 32(4)" } },
+        { "id": "b", "text": { "en": "Article 19(2)", "hi": "अनुच्छेद 19(2)" } },
+        { "id": "c", "text": { "en": "Article 226(2)", "hi": "अनुच्छेद 226(2)" } },
+        { "id": "d", "text": { "en": "Article 368", "hi": "अनुच्छेद 368" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [
+        { "en": "The clause sits inside Article 32 itself.", "hi": "यह खंड स्वयं अनुच्छेद 32 के भीतर है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Article 32 protects its own remedy. Clause four says the remedy cannot be switched off, except where the Constitution itself allows it.",
+          "hi": "अनुच्छेद 32 अपने उपचार की रक्षा करता है। खंड चार कहता है कि उपचार बंद नहीं किया जा सकता, सिवाय वहाँ जहाँ संविधान स्वयं अनुमति दे।"
+        },
+        "steps": [
+          { "en": "Article 32(4) says the right guaranteed by the article shall not be suspended, except as otherwise provided by the Constitution.", "hi": "अनुच्छेद 32(4) कहता है कि इस अनुच्छेद द्वारा प्रदत्त अधिकार निलंबित नहीं होगा, सिवाय उन मामलों के जो संविधान में अन्यथा उपबंधित हैं।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "b", "why": { "en": "Article 19(2) lists the grounds for reasonable restrictions on free speech.", "hi": "अनुच्छेद 19(2) वाक्-स्वातंत्र्य पर उचित निर्बंधों के आधार देता है।" } },
+          { "option_id": "c", "why": { "en": "Article 226(2) covers the territorial reach of a High Court.", "hi": "अनुच्छेद 226(2) उच्च न्यायालय की क्षेत्रीय पहुँच से संबंधित है।" } },
+          { "option_id": "d", "why": { "en": "Article 368 covers the amendment of the Constitution.", "hi": "अनुच्छेद 368 संविधान संशोधन से संबंधित है।" } }
+        ]
+      },
+      "ideal_time_s": 75,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.fundamental-rights.writs-32-226.0007",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.fundamental-rights.writs-32-226.article-32-226.article-226-high-court-power", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "A High Court can issue writs under Article 226 for:",
+        "hi": "उच्च न्यायालय अनुच्छेद 226 के अंतर्गत रिट किस प्रयोजन से जारी कर सकता है:"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "only the enforcement of fundamental rights", "hi": "केवल मौलिक अधिकारों का प्रवर्तन" } },
+        { "id": "b", "text": { "en": "only the enforcement of Directive Principles", "hi": "केवल नीति-निदेशक तत्वों का प्रवर्तन" } },
+        { "id": "c", "text": { "en": "the enforcement of fundamental rights or any other purpose", "hi": "मौलिक अधिकारों का प्रवर्तन या कोई अन्य प्रयोजन" } },
+        { "id": "d", "text": { "en": "only the election of Members of Parliament", "hi": "केवल संसद-सदस्यों का निर्वाचन" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        { "en": "Compare with Article 32, which stops at fundamental rights.", "hi": "अनुच्छेद 32 से तुलना करें, जो मौलिक अधिकारों पर रुकता है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The High Court can do what the Supreme Court does for fundamental rights, and also for other purposes. That is why its writ power is wider.",
+          "hi": "उच्च न्यायालय वह सब कर सकता है जो सर्वोच्च न्यायालय मौलिक अधिकारों के लिए करता है, और अन्य प्रयोजनों के लिए भी। इसी से इसकी रिट-शक्ति व्यापक है।"
+        },
+        "steps": [
+          { "en": "Article 226(1) allows directions, orders or writs for the enforcement of fundamental rights or for any other purpose.", "hi": "अनुच्छेद 226(1) मौलिक अधिकारों के प्रवर्तन या किसी अन्य प्रयोजन के लिए निर्देश, आदेश या रिट की अनुमति देता है।" }
+        ],
+        "shortcut": { "en": "Look for 'any other purpose' in Article 226.", "hi": "अनुच्छेद 226 में 'किसी अन्य प्रयोजन' वाक्यांश देखें।" },
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "That is the Supreme Court's limit under Article 32, not the High Court's.", "hi": "यह अनुच्छेद 32 के अंतर्गत सर्वोच्च न्यायालय की सीमा है, उच्च न्यायालय की नहीं।" } },
+          { "option_id": "b", "why": { "en": "Directive Principles are not enforceable through writs.", "hi": "नीति-निदेशक तत्व रिटों के माध्यम से प्रवर्तनीय नहीं हैं।" } },
+          { "option_id": "d", "why": { "en": "Elections to Parliament are not a writ purpose under Article 226.", "hi": "संसद के निर्वाचन अनुच्छेद 226 के अंतर्गत रिट का प्रयोजन नहीं हैं।" } }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.fundamental-rights.writs-32-226.0008",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.fundamental-rights.writs-32-226.article-32-226.judicial-review-basic-structure", "weight": 1 }
+      ],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "In L. Chandra Kumar v Union of India (1997), the Supreme Court held that judicial review by the High Courts and the Supreme Court:",
+        "hi": "L. Chandra Kumar v Union of India (1997) में सर्वोच्च न्यायालय ने कहा कि उच्च न्यायालयों और सर्वोच्च न्यायालय का न्यायिक पुनरावलोकन:"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "is a statutory power that Parliament may remove by an ordinary law", "hi": "एक वैधानिक शक्ति है जिसे संसद साधारण विधि से हटा सकती है" } },
+        { "id": "b", "text": { "en": "is limited to Article 19 cases only", "hi": "केवल अनुच्छेद 19 के मामलों तक सीमित है" } },
+        { "id": "c", "text": { "en": "applies only to money bills", "hi": "केवल धन विधेयकों पर लागू होता है" } },
+        { "id": "d", "text": { "en": "is part of the basic structure and cannot be taken away by a tribunal", "hi": "मूल संरचना का भाग है और कोई अधिकरण इसे छीन नहीं सकता" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [
+        { "en": "Judicial review as part of the basic structure cannot be removed by ordinary law.", "hi": "मूल संरचना के भाग के रूप में न्यायिक पुनरावलोकन साधारण विधि से नहीं हटाया जा सकता।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Court said the power to check government and tribunals is a core feature of the Constitution. An ordinary law or a tribunal cannot switch it off.",
+          "hi": "न्यायालय ने कहा कि सरकार और अधिकरणों की जाँच की शक्ति संविधान की मूल विशेषता है। कोई साधारण विधि या अधिकरण इसे बंद नहीं कर सकता।"
+        },
+        "steps": [
+          { "en": "L. Chandra Kumar (1997): judicial review by the High Courts under Article 226 and by the Supreme Court under Article 32 is part of the basic structure.", "hi": "L. Chandra Kumar (1997): अनुच्छेद 226 के अंतर्गत उच्च न्यायालयों और अनुच्छेद 32 के अंतर्गत सर्वोच्च न्यायालय का न्यायिक पुनरावलोकन मूल संरचना का भाग है।" },
+          { "en": "So a tribunal cannot take that power away.", "hi": "इसलिए कोई अधिकरण यह शक्ति छीन नहीं सकता।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Basic structure features cannot be removed by ordinary law.", "hi": "मूल संरचना की विशेषताएँ साधारण विधि से नहीं हटाई जा सकतीं।" } },
+          { "option_id": "b", "why": { "en": "Judicial review is not limited to Article 19.", "hi": "न्यायिक पुनरावलोकन अनुच्छेद 19 तक सीमित नहीं है।" } },
+          { "option_id": "c", "why": { "en": "Money bills have no link to this holding.", "hi": "धन विधेयकों का इस निर्णय से कोई संबंध नहीं।" } }
+        ]
+      },
+      "ideal_time_s": 90,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.fundamental-rights.writs-32-226.0009",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.fundamental-rights.writs-32-226.five-writs.habeas-corpus", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "The Latin phrase 'habeas corpus' is commonly rendered as:",
+        "hi": "लैटिन वाक्यांश 'habeas corpus' का सामान्य अर्थ है:"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "we command", "hi": "हम आदेश देते हैं" } },
+        { "id": "b", "text": { "en": "you shall have the body", "hi": "शरीर को हाज़िर करो" } },
+        { "id": "c", "text": { "en": "to forbid", "hi": "मना करना" } },
+        { "id": "d", "text": { "en": "by what authority", "hi": "किस अधिकार से" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        { "en": "It is the writ that asks for a person to be produced.", "hi": "यही वह रिट है जो किसी व्यक्ति को प्रस्तुत करने को कहती है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Habeas corpus asks the court to bring the body of the detained person before it.",
+          "hi": "बंदी प्रत्यक्षीकरण न्यायालय से माँगता है कि बंदी का शरीर उसके समक्ष लाया जाए।"
+        },
+        "steps": [
+          { "en": "'Habeas corpus' means 'you shall have the body'.", "hi": "'habeas corpus' का अर्थ है 'शरीर को हाज़िर करो'।" }
+        ],
+        "shortcut": { "en": "Body in court means habeas corpus.", "hi": "शरीर को न्यायालय में लाना बंदी प्रत्यक्षीकरण है।" },
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "'We command' is mandamus.", "hi": "'हम आदेश देते हैं' परमादेश है।" } },
+          { "option_id": "c", "why": { "en": "'To forbid' is prohibition.", "hi": "'मना करना' प्रतिषेध है।" } },
+          { "option_id": "d", "why": { "en": "'By what authority' is quo warranto.", "hi": "'किस अधिकार से' अधिकार-पृच्छा है।" } }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.fundamental-rights.writs-32-226.0010",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.fundamental-rights.writs-32-226.five-writs.mandamus", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Mandamus does NOT lie against:",
+        "hi": "परमादेश निम्न में से किसके विरुद्ध नहीं चलता:"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "a public authority that has refused to perform a public duty", "hi": "एक लोक प्राधिकारी जिसने लोक कर्तव्य निभाने से इनकार किया हो" } },
+        { "id": "b", "text": { "en": "a State government officer", "hi": "एक राज्य सरकार का अधिकारी" } },
+        { "id": "c", "text": { "en": "a private individual", "hi": "एक निजी व्यक्ति" } },
+        { "id": "d", "text": { "en": "a statutory body", "hi": "एक वैधानिक निकाय" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        { "en": "Mandamus needs a public duty owed by a public body.", "hi": "परमादेश के लिए लोक निकाय का लोक कर्तव्य चाहिए।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Mandamus pushes a public body to do its job. A private person has no public job to be pushed to do.",
+          "hi": "परमादेश किसी लोक निकाय को उसका काम करने के लिए बाध्य करता है। किसी निजी व्यक्ति का कोई लोक कार्य नहीं होता जिसे बाध्य किया जा सके।"
+        },
+        "steps": [
+          { "en": "Mandamus orders a public authority to perform a public duty.", "hi": "परमादेश किसी लोक प्राधिकारी को लोक कर्तव्य निभाने का आदेश देता है।" },
+          { "en": "It does not lie against a private individual, against the President or a Governor, or to compel a purely discretionary duty.", "hi": "यह किसी निजी व्यक्ति, राष्ट्रपति या राज्यपाल के विरुद्ध नहीं चलता, और न पूर्णतः विवेकाधीन कर्तव्य के लिए।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "This is exactly where mandamus lies.", "hi": "ठीक यहीं परमादेश चलता है।" } },
+          { "option_id": "b", "why": { "en": "A State officer performing a public duty is a valid target.", "hi": "लोक कर्तव्य निभाने वाला राज्य का अधिकारी वैध लक्ष्य है।" } },
+          { "option_id": "d", "why": { "en": "A statutory body performs public duties, so mandamus can lie against it.", "hi": "वैधानिक निकाय लोक कर्तव्य निभाता है, इसलिए उसके विरुद्ध परमादेश चल सकता है।" } }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.fundamental-rights.writs-32-226.0011",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.fundamental-rights.writs-32-226.five-writs.prohibition", "weight": 1 }
+      ],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Prohibition is issued:",
+        "hi": "प्रतिषेध कब जारी होता है:"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "before an order is made, to stop a lower court or tribunal exceeding its jurisdiction", "hi": "आदेश बनने से पहले, निम्न न्यायालय या अधिकरण को अधिकार-क्षेत्र से बाहर जाने से रोकने के लिए" } },
+        { "id": "b", "text": { "en": "after an order is made, to quash it", "hi": "आदेश बनने के बाद, उसे रद्द करने के लिए" } },
+        { "id": "c", "text": { "en": "to release a detained person", "hi": "किसी बंदी को रिहा करने के लिए" } },
+        { "id": "d", "text": { "en": "to ask a public officer to show his authority", "hi": "किसी लोक अधिकारी से उसका अधिकार दिखाने को कहने के लिए" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [
+        { "en": "The word 'forbid' signals a stop before action.", "hi": "'मना करना' शब्द कार्य से पहले रोक का संकेत है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A higher court shouts stop to a lower body before it steps over the line. That is prohibition.",
+          "hi": "उच्च न्यायालय निम्न निकाय को रेखा पार करने से पहले रुकने को कहता है। यही प्रतिषेध है।"
+        },
+        "steps": [
+          { "en": "Prohibition is preventive. It is issued by a higher court to a lower court or tribunal to stop it exceeding or abusing its jurisdiction.", "hi": "प्रतिषेध निवारक है। यह उच्च न्यायालय द्वारा निम्न न्यायालय या अधिकरण को उसके अधिकार-क्षेत्र से बाहर जाने या उसके दुरुपयोग से रोकने के लिए जारी होता है।" }
+        ],
+        "shortcut": { "en": "Prohibition is 'before'; certiorari is 'after'.", "hi": "प्रतिषेध 'पहले' है; उत्प्रेषण 'बाद में'।" },
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "b", "why": { "en": "That describes certiorari.", "hi": "यह उत्प्रेषण का वर्णन है।" } },
+          { "option_id": "c", "why": { "en": "Release of a detained person is habeas corpus.", "hi": "बंदी की रिहाई बंदी प्रत्यक्षीकरण है।" } },
+          { "option_id": "d", "why": { "en": "Asking for authority is quo warranto.", "hi": "अधिकार माँगना अधिकार-पृच्छा है।" } }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.fundamental-rights.writs-32-226.0012",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.fundamental-rights.writs-32-226.five-writs.certiorari", "weight": 1 }
+      ],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Certiorari may quash an order when the authority that passed it:",
+        "hi": "उत्प्रेषण किसी आदेश को तब रद्द कर सकता है जब आदेश पारित करने वाले प्राधिकारी ने:"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "has not yet made the order", "hi": "अभी तक आदेश न बनाया हो" } },
+        { "id": "b", "text": { "en": "is a private school", "hi": "कोई निजी विद्यालय हो" } },
+        { "id": "c", "text": { "en": "has issued a money bill", "hi": "धन विधेयक जारी किया हो" } },
+        { "id": "d", "text": { "en": "acted without jurisdiction, or breached natural justice", "hi": "अधिकार-क्षेत्र के बिना कार्य किया हो, या प्राकृतिक न्याय का उल्लंघन किया हो" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [
+        { "en": "The grounds are want of jurisdiction, error of law apparent on the record, and breach of natural justice.", "hi": "आधार हैं: अधिकार-क्षेत्र का अभाव, अभिलेख पर स्पष्ट विधिक त्रुटि, और प्राकृतिक न्याय का उल्लंघन।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Certiorari cancels a bad order after it is made. It works only if the maker had no power, made an obvious legal mistake, or ignored fair hearing.",
+          "hi": "उत्प्रेषण गलत आदेश बनने के बाद उसे रद्द करता है। यह तभी चलता है जब बनाने वाले के पास शक्ति न रही हो, स्पष्ट विधिक भूल हो, या निष्पक्ष सुनवाई की अनदेखी हुई हो।"
+        },
+        "steps": [
+          { "en": "Certiorari quashes an order already passed by a lower court, tribunal or authority.", "hi": "उत्प्रेषण किसी निम्न न्यायालय, अधिकरण या प्राधिकारी द्वारा पारित आदेश को रद्द करता है।" },
+          { "en": "The grounds: want of jurisdiction, an error of law apparent on the face of the record, or a breach of natural justice.", "hi": "आधार: अधिकार-क्षेत्र का अभाव, अभिलेख पर स्पष्ट विधिक त्रुटि, या प्राकृतिक न्याय का उल्लंघन।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "An order not yet made cannot be quashed. That is prohibition's preventive role.", "hi": "जो आदेश अभी बना ही न हो, उसे रद्द नहीं किया जा सकता। यह प्रतिषेध की निवारक भूमिका है।" } },
+          { "option_id": "b", "why": { "en": "The identity of the body is not a ground. The ground is the defect in the order.", "hi": "निकाय की पहचान आधार नहीं है। आधार आदेश की त्रुटि है।" } },
+          { "option_id": "c", "why": { "en": "Money bills are not a ground for certiorari.", "hi": "धन विधेयक उत्प्रेषण का आधार नहीं हैं।" } }
+        ]
+      },
+      "ideal_time_s": 75,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.fundamental-rights.writs-32-226.0013",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.fundamental-rights.writs-32-226.article-32-226.judicial-review-basic-structure", "weight": 0.6 },
+        { "id": "polity.fundamental-rights.writs-32-226.five-writs.habeas-corpus", "weight": 0.4 }
+      ],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "In A. D. M. Jabalpur v Shivakant Shukla (1976), a five judge bench held that a detenu could not ask for habeas corpus during the Emergency. Which later case overruled that view?",
+        "hi": "A. D. M. Jabalpur v Shivakant Shukla (1976) में पाँच न्यायाधीशों की पीठ ने कहा कि आपातकाल में कोई बंदी बंदी प्रत्यक्षीकरण नहीं माँग सकता। बाद के किस मामले ने इस दृष्टिकोण को पलटा?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Maneka Gandhi v Union of India (1978)", "hi": "मेनका गांधी v Union of India (1978)" } },
+        { "id": "b", "text": { "en": "K. S. Puttaswamy v Union of India (2017)", "hi": "के. एस. पुट्टस्वामी v Union of India (2017)" } },
+        { "id": "c", "text": { "en": "L. Chandra Kumar v Union of India (1997)", "hi": "L. Chandra Kumar v Union of India (1997)" } },
+        { "id": "d", "text": { "en": "Indra Sawhney v Union of India (1992)", "hi": "इंदिरा साहनी v Union of India (1992)" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        { "en": "The nine judge bench of 2017 is the one about privacy.", "hi": "2017 की नौ न्यायाधीशों की पीठ निजता वाला मामला है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "In 1976 the Court said no habeas corpus during the Emergency. In 2017 a nine judge bench said that view was wrong and overruled it.",
+          "hi": "1976 में न्यायालय ने कहा कि आपातकाल में बंदी प्रत्यक्षीकरण नहीं। 2017 में नौ न्यायाधीशों की पीठ ने कहा कि वह दृष्टिकोण ग़लत था और उसे पलट दिया।"
+        },
+        "steps": [
+          { "en": "A. D. M. Jabalpur (1976): five judges, no habeas corpus during the Emergency.", "hi": "A. D. M. Jabalpur (1976): पाँच न्यायाधीश, आपातकाल में बंदी प्रत्यक्षीकरण नहीं।" },
+          { "en": "K. S. Puttaswamy (2017): nine judges, the view was overruled.", "hi": "K. S. Puttaswamy (2017): नौ न्यायाधीश, वह दृष्टिकोण पलटा गया।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Maneka Gandhi (1978) gave fair procedure under Article 21, and did not overrule Jabalpur.", "hi": "मेनका गांधी (1978) ने अनुच्छेद 21 के अंतर्गत निष्पक्ष प्रक्रिया दी, और जबलपुर को नहीं पलटा।" } },
+          { "option_id": "c", "why": { "en": "L. Chandra Kumar (1997) is about judicial review as basic structure, not about Jabalpur.", "hi": "L. Chandra Kumar (1997) मूल संरचना के रूप में न्यायिक पुनरावलोकन से संबंधित है, जबलपुर से नहीं।" } },
+          { "option_id": "d", "why": { "en": "Indra Sawhney (1992) is about reservation, not about the Emergency.", "hi": "इंदिरा साहनी (1992) आरक्षण से संबंधित है, आपातकाल से नहीं।" } }
+        ]
+      },
+      "ideal_time_s": 90,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.fundamental-rights.writs-32-226.0014",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.fundamental-rights.writs-32-226.five-writs.mandamus", "weight": 1 }
+      ],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which act is NOT a valid target of a writ of mandamus?",
+        "hi": "परमादेश रिट का वैध लक्ष्य कौन-सा कार्य नहीं है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "an official who refuses to issue a statutory licence he is bound to issue", "hi": "एक अधिकारी जो वह अनिवार्य लाइसेंस जारी करने से इनकार करे जिसे जारी करने के लिए वह बाध्य है" } },
+        { "id": "b", "text": { "en": "a municipal body that fails to perform a statutory public duty", "hi": "एक नगर निकाय जो वैधानिक लोक कर्तव्य निभाने में विफल रहे" } },
+        { "id": "c", "text": { "en": "a direction to the President to sign a Bill", "hi": "राष्ट्रपति को विधेयक पर हस्ताक्षर करने का निर्देश" } },
+        { "id": "d", "text": { "en": "a public authority that does not perform a public duty owed to the citizen", "hi": "एक लोक प्राधिकारी जो नागरिक के प्रति लोक कर्तव्य न निभाए" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        { "en": "Mandamus does not lie against the President or a Governor.", "hi": "परमादेश राष्ट्रपति या राज्यपाल के विरुद्ध नहीं चलता।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Mandamus works on lower public officers who have a duty. It does not reach the President or a Governor.",
+          "hi": "परमादेश उन निम्न लोक अधिकारियों पर चलता है जिनका कर्तव्य है। यह राष्ट्रपति या राज्यपाल तक नहीं पहुँचता।"
+        },
+        "steps": [
+          { "en": "Mandamus does not lie against the President or a Governor.", "hi": "परमादेश राष्ट्रपति या राज्यपाल के विरुद्ध नहीं चलता।" },
+          { "en": "Options a, b and d each describe a public duty owed by a public authority.", "hi": "विकल्प a, b और d में से हर एक लोक प्राधिकारी के लोक कर्तव्य का वर्णन करता है।" }
+        ],
+        "shortcut": { "en": "President and Governor are the exception for mandamus.", "hi": "परमादेश के लिए राष्ट्रपति और राज्यपाल अपवाद हैं।" },
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "A statutory duty owed by an official is a valid mandamus target.", "hi": "अधिकारी का वैधानिक कर्तव्य वैध परमादेश लक्ष्य है।" } },
+          { "option_id": "b", "why": { "en": "A municipal body performing a statutory duty is a valid target.", "hi": "वैधानिक कर्तव्य निभाने वाला नगर निकाय वैध लक्ष्य है।" } },
+          { "option_id": "d", "why": { "en": "A public authority owing a duty to a citizen is a valid target.", "hi": "नागरिक के प्रति कर्तव्य रखने वाला लोक प्राधिकारी वैध लक्ष्य है।" } }
+        ]
+      },
+      "ideal_time_s": 75,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.fundamental-rights.writs-32-226.0015",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.fundamental-rights.writs-32-226.five-writs.five-writs-list", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "The Latin phrase 'to be certified' describes which writ?",
+        "hi": "लैटिन वाक्यांश 'to be certified' (प्रमाणित होना) किस रिट का वर्णन करता है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Habeas corpus", "hi": "बंदी प्रत्यक्षीकरण" } },
+        { "id": "b", "text": { "en": "Mandamus", "hi": "परमादेश" } },
+        { "id": "c", "text": { "en": "Prohibition", "hi": "प्रतिषेध" } },
+        { "id": "d", "text": { "en": "Certiorari", "hi": "उत्प्रेषण" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [
+        { "en": "This is the writ that quashes an order already made.", "hi": "यह वह रिट है जो पहले से बने आदेश को रद्द करती है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Certiorari means the record is sent up to be certified, and then the order can be cut down.",
+          "hi": "उत्प्रेषण का अर्थ है कि अभिलेख ऊपर भेजा जाए ताकि उसे प्रमाणित किया जा सके, और फिर आदेश को काटा जा सके।"
+        },
+        "steps": [
+          { "en": "Certiorari, 'to be certified', quashes an order already passed by a lower authority.", "hi": "उत्प्रेषण, 'प्रमाणित होना', निम्न प्राधिकारी द्वारा पारित आदेश को रद्द करता है।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "'You shall have the body' is habeas corpus.", "hi": "'शरीर को हाज़िर करो' बंदी प्रत्यक्षीकरण है।" } },
+          { "option_id": "b", "why": { "en": "'We command' is mandamus.", "hi": "'हम आदेश देते हैं' परमादेश है।" } },
+          { "option_id": "c", "why": { "en": "'To forbid' is prohibition.", "hi": "'मना करना' प्रतिषेध है।" } }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    }
+  ]
+}

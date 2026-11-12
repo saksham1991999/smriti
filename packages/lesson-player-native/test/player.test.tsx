@@ -28,7 +28,7 @@ async function renderPlayer(mode: "onboarding" | "deep_dive" | "little", topic =
   const plan = planLesson(b, { mode, bundleVersion: hash, examDepth: null, config, biteId });
   const events: EventEnvelope[] = [];
   const done: LessonState[] = [];
-  await render(
+  const tree = (more: Partial<LessonPlayerProps>) => (
     <SafeAreaProvider initialMetrics={metrics}>
       <UIProvider mode="light" locale="en" reducedMotion>
         <LessonPlayer
@@ -45,11 +45,13 @@ async function renderPlayer(mode: "onboarding" | "deep_dive" | "little", topic =
           clock={() => Date.parse("2026-10-30T04:30:00Z")}
           resumeIndex={resumeIndex}
           {...extra}
+          {...more}
         />
       </UIProvider>
-    </SafeAreaProvider>,
+    </SafeAreaProvider>
   );
-  return { plan, events, done };
+  const view = await render(tree({}));
+  return { plan, events, done, rerender: (more: Partial<LessonPlayerProps>) => view.rerender(tree(more)) };
 }
 
 function fakeAudio() {
@@ -254,6 +256,9 @@ describe("LessonPlayer", () => {
       expect(a.calls.at(-1)).toBe("pause");
       expect(screen.getByTestId("lesson-listen").props.accessibilityLabel).toBe("Listen");
       await a.emit({ type: "ended" });
+      // LES-01: narration ending never turns the card (only LRN-11 "Read to me" does).
+      expect(screen.getByTestId("card-story")).toBeTruthy();
+      expect(screen.getByTestId("lesson-listen").props.accessibilityLabel).toBe("Listen");
       await fireEvent.press(screen.getByTestId("lesson-continue"));
       expect(a.calls.at(-1)).toBe("stop");
       expect(screen.queryByTestId("lesson-listen")).toBeNull();
@@ -265,6 +270,15 @@ describe("LessonPlayer", () => {
       expect(a.calls).not.toContain(src);
       await fireEvent.press(screen.getByTestId("lesson-listen"));
       expect(a.calls).toContain(src);
+    });
+
+    it("muting stops narration that is playing", async () => {
+      const a = fakeAudio();
+      const r = await renderPlayer("little", "fx.chapter-a.topic-a", undefined, undefined, { audio: a.port, resolveAudio }, ready);
+      expect(screen.getByTestId("lesson-listen").props.accessibilityLabel).toBe("Pause");
+      await r.rerender({ muted: true });
+      expect(a.calls.at(-1)).toBe("stop");
+      expect(screen.getByTestId("lesson-listen").props.accessibilityLabel).toBe("Listen");
     });
 
     it("never auto-plays in a Deep Dive", async () => {

@@ -1386,6 +1386,23 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/v1/exports/data": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Make a machine-readable copy of your data (DPDP); ready later (export_ready) */
+    post: operations["create_data_export_v1_exports_data_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/v1/exports/pdf": {
     parameters: {
       query?: never;
@@ -2638,6 +2655,40 @@ export interface paths {
     patch?: never;
     trace?: never;
   };
+  "/v1/plan/today": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Today's plan: built on the first call of the local day, then stored */
+    get: operations["get_today_v1_plan_today_get"];
+    put?: never;
+    post?: never;
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/v1/plan/today/changes": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    get?: never;
+    put?: never;
+    /** Change today's time or swap an item (HOME-03); answers the whole plan */
+    post: operations["post_change_v1_plan_today_changes_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
   "/v1/plant": {
     parameters: {
       query?: never;
@@ -2973,6 +3024,23 @@ export interface paths {
     put?: never;
     /** [Wrap up]: end the chat now and get the summary */
     post: operations["wrap_up_v1_roleplay_chats__session_id__wrap_up_post"];
+    delete?: never;
+    options?: never;
+    head?: never;
+    patch?: never;
+    trace?: never;
+  };
+  "/v1/search": {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    /** Full-text search over published concepts, topics and PYQs */
+    get: operations["search_v1_search_get"];
+    put?: never;
+    post?: never;
     delete?: never;
     options?: never;
     head?: never;
@@ -4100,8 +4168,22 @@ export interface components {
       language_switch: "per_question" | "fixed";
       /** Marked Answer Evaluated */
       marked_answer_evaluated: boolean;
+      /**
+       * Math
+       * @description Maths in the question bodies, pre-rendered (bundle `math`)
+       */
+      math?: {
+        [key: string]: components["schemas"]["QuestionMath"];
+      };
       /** Max Score */
       max_score: number | null;
+      /**
+       * Media
+       * @description Media refs in the question bodies, resolved (bundle `media`)
+       */
+      media?: {
+        [key: string]: components["schemas"]["QuestionMedia"];
+      };
       /** Mock Id */
       mock_id: string | null;
       /** Pause Count */
@@ -4485,6 +4567,9 @@ export interface components {
      * ChildCreate
      * @description AUTH-24/AUTH-26: the parent creates a managed child, adopting the guest that did onboarding
      *     on this device (``adopt_guest`` is that guest's access token) or making a new account.
+     *
+     *     ``school_class`` is the AUTH-26 class picker (1 to 8; auth ux §AUTH-26). It must agree with
+     *     ``age_band``: classes 1 to 5 are under-10, classes 6 to 8 are the 10_12 rules.
      */
     ChildCreate: {
       /** Adopt Guest */
@@ -4505,6 +4590,8 @@ export interface components {
       locale?: ("en" | "hi") | null;
       /** Notice Version */
       notice_version: string;
+      /** School Class */
+      school_class?: number | null;
       /** Scopes */
       scopes: ("account" | "social" | "community" | "voice" | "uploads")[];
     };
@@ -5127,6 +5214,20 @@ export interface components {
        * Format: uuid
        */
       id: string;
+      /**
+       * Math
+       * @description Maths in what is shown, pre-rendered (bundle `math`)
+       */
+      math?: {
+        [key: string]: components["schemas"]["QuestionMath"];
+      };
+      /**
+       * Media
+       * @description The question's media refs, resolved (bundle `media`)
+       */
+      media?: {
+        [key: string]: components["schemas"]["QuestionMedia"];
+      };
       /**
        * Opens At
        * Format: date-time
@@ -6020,9 +6121,12 @@ export interface components {
         [key: string]: string;
       };
       /** Schedule */
-      schedule: {
-        [key: string]: unknown;
-      } | null;
+      schedule:
+        | {
+            [key: string]: unknown;
+          }
+        | unknown[]
+        | null;
     };
     /** ExamsPut */
     ExamsPut: {
@@ -7061,6 +7165,8 @@ export interface components {
       consent: components["schemas"]["ConsentOut"];
       /** First Name */
       first_name: string;
+      /** School Class */
+      school_class?: number | null;
       /**
        * User Id
        * Format: uuid
@@ -8172,6 +8278,159 @@ export interface components {
        */
       spot: number;
     };
+    /** PlanAlternative */
+    PlanAlternative: {
+      /**
+       * Alternative Id
+       * @description Send as `alternative_id` in a swap change
+       */
+      alternative_id: string;
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "review" | "learn" | "revise" | "drill" | "mock" | "daily_challenge";
+      /** Minutes */
+      minutes: number;
+      /**
+       * Name
+       * @description The topic, concept or mock named in the title; the app picks the copy key
+       */
+      name: {
+        [key: string]: string;
+      } | null;
+      /** Needs Internet */
+      needs_internet: boolean;
+      /**
+       * Questions
+       * @description Drill only: questions to start
+       */
+      questions: number | null;
+      ref: components["schemas"]["PlanItemRef"];
+      /**
+       * Route
+       * @enum {string}
+       */
+      route: "MEM-02" | "MEM-03" | "LES-01" | "LRN-07" | "PRC-03" | "MOCK-02" | "PRC-11";
+      /** Subject Id */
+      subject_id: string | null;
+      /** Subject Name */
+      subject_name: {
+        [key: string]: string;
+      } | null;
+    };
+    /** PlanExam */
+    PlanExam: {
+      /**
+       * Days Left
+       * @description null: no target date, or the date has passed
+       */
+      days_left: number | null;
+      /** Exam Name */
+      exam_name: {
+        [key: string]: string;
+      };
+      /** Exam Profile Id */
+      exam_profile_id: string;
+    };
+    /** PlanItem */
+    PlanItem: {
+      /** Alternatives */
+      alternatives: components["schemas"]["PlanAlternative"][];
+      /** Id */
+      id: string;
+      /**
+       * Kind
+       * @enum {string}
+       */
+      kind: "review" | "learn" | "revise" | "drill" | "mock" | "daily_challenge";
+      /** Minutes */
+      minutes: number;
+      /**
+       * Name
+       * @description The topic, concept or mock named in the title; the app picks the copy key
+       */
+      name: {
+        [key: string]: string;
+      } | null;
+      /** Needs Internet */
+      needs_internet: boolean;
+      /**
+       * Questions
+       * @description Drill only: questions to start
+       */
+      questions: number | null;
+      ref: components["schemas"]["PlanItemRef"];
+      /**
+       * Route
+       * @enum {string}
+       */
+      route: "MEM-02" | "MEM-03" | "LES-01" | "LRN-07" | "PRC-03" | "MOCK-02" | "PRC-11";
+      /** Subject Id */
+      subject_id: string | null;
+      /** Subject Name */
+      subject_name: {
+        [key: string]: string;
+      } | null;
+      /**
+       * Swapped
+       * @description The student swapped this item in today; a rebuild keeps it while offered
+       * @default false
+       */
+      swapped: boolean;
+    };
+    /**
+     * PlanItemRef
+     * @description app-core ``PlanItem.ref``. Keys that do not apply to the kind are left out (a TypedDict,
+     *     so the OpenAPI schema stays typed and absent keys stay absent).
+     */
+    PlanItemRef: {
+      /** Cards */
+      cards?: number;
+      /** Concept Ids */
+      concept_ids?: string[];
+      /** Mock Id */
+      mock_id?: string;
+      /**
+       * Mode
+       * @enum {string}
+       */
+      mode?: "deep_dive" | "quick_revision";
+      /** Topic Id */
+      topic_id?: string;
+    };
+    /** PlanSwapChange */
+    PlanSwapChange: {
+      /** Alternative Id */
+      alternative_id: string;
+      /**
+       * Day
+       * @description The plan day this change was made for; another day answers 409 plan_day_mismatch
+       */
+      day?: string | null;
+      /** Item Id */
+      item_id: string;
+      /**
+       * Kind
+       * @constant
+       */
+      kind: "swap";
+    };
+    /** PlanTimeChange */
+    PlanTimeChange: {
+      /**
+       * Day
+       * @description The plan day this change was made for; another day answers 409 plan_day_mismatch
+       */
+      day?: string | null;
+      /**
+       * Kind
+       * @constant
+       */
+      kind: "time";
+      /** Minutes */
+      minutes: number;
+    };
     /** PlantState */
     PlantState: {
       /**
@@ -8492,6 +8751,63 @@ export interface components {
       state_version: number;
       /** Xp */
       xp: number;
+    };
+    /**
+     * QuestionMath
+     * @description Maths in a server question body, pre-rendered by the publisher like an entry in a bundle's
+     *     ``math`` map (content-schema ``RenderedMath``). Keyed by the TeX with its delimiters.
+     */
+    QuestionMath: {
+      /** Display */
+      display: boolean;
+      /** Height Ex */
+      height_ex: number;
+      /**
+       * Svg
+       * @description Self-contained SVG, glyphs as paths, fill currentColor
+       */
+      svg: string;
+      /** Tex */
+      tex: string;
+      /** Vertical Align Ex */
+      vertical_align_ex: number;
+      /** Width Ex */
+      width_ex: number;
+    };
+    /**
+     * QuestionMedia
+     * @description A media ref in a server question body, resolved like an entry in a bundle's ``media`` map
+     *     (content-schema ``ResolvedMedia``). ``alt`` keeps both languages.
+     */
+    QuestionMedia: {
+      /** Alt */
+      alt?: {
+        [key: string]: string;
+      } | null;
+      /** Bytes */
+      bytes?: number | null;
+      /** Height */
+      height?: number | null;
+      /** Kind */
+      kind: string;
+      /** Mime */
+      mime?: string | null;
+      /** Ref */
+      ref: string;
+      /** Sha256 */
+      sha256?: string | null;
+      /**
+       * Status
+       * @enum {string}
+       */
+      status: "ready" | "unavailable";
+      /**
+       * Url
+       * @description Relative to the config's content_base_url, as in bundles
+       */
+      url?: string | null;
+      /** Width */
+      width?: number | null;
     };
     /** QuestionRow */
     QuestionRow: {
@@ -8931,6 +9247,12 @@ export interface components {
       /** Goals Total */
       goals_total: number;
       /**
+       * Locale
+       * @description The chat's language, fixed when it started
+       * @enum {string}
+       */
+      locale: "en" | "hi";
+      /**
        * Max Turns
        * @description Student turns per chat; null when no cap is set
        */
@@ -8978,6 +9300,11 @@ export interface components {
     RoleplayStart: {
       /** Card Id */
       card_id: string;
+      /**
+       * Locale
+       * @description The lesson's language, used for the whole chat; without it, the tutor language. An open chat keeps the language it started in
+       */
+      locale?: ("en" | "hi") | null;
     };
     /**
      * RoleplaySummary
@@ -9030,6 +9357,12 @@ export interface components {
       helplines?: {
         [key: string]: unknown;
       }[];
+      /**
+       * Locale
+       * @description The chat's language, fixed when it started
+       * @enum {string}
+       */
+      locale: "en" | "hi";
       /**
        * Max Turns
        * @description Student turns per chat; null when no cap is set
@@ -9151,6 +9484,38 @@ export interface components {
        * @enum {string}
        */
       status: "in_progress" | "submitted" | "auto_submitted" | "abandoned";
+    };
+    /**
+     * SearchHit
+     * @description One result. ``ref_kind`` is ``concept``, ``topic`` (the tutor's retrieval kinds) or
+     *     ``pyq``; a ``pyq`` hit carries the paper fields the PRC-08 browser needs to open it.
+     */
+    SearchHit: {
+      /** Body */
+      body: string;
+      /** Number */
+      number?: number | null;
+      /** Paper Id */
+      paper_id?: string | null;
+      /** Ref Id */
+      ref_id: string;
+      /** Ref Kind */
+      ref_kind: string;
+      /** Score */
+      score: number;
+      /** Session Label */
+      session_label?: string | null;
+      /** Title */
+      title: string;
+      /** Year */
+      year?: number | null;
+    };
+    /** SearchOut */
+    SearchOut: {
+      /** Hits */
+      hits: components["schemas"]["SearchHit"][];
+      /** Query */
+      query: string;
     };
     /** SectionRow */
     SectionRow: {
@@ -9477,6 +9842,20 @@ export interface components {
       attempt_id: string;
       /** Items */
       items: components["schemas"]["SolutionItem"][];
+      /**
+       * Math
+       * @description Maths in the questions, pre-rendered (bundle `math`)
+       */
+      math?: {
+        [key: string]: components["schemas"]["QuestionMath"];
+      };
+      /**
+       * Media
+       * @description Media refs in the questions, resolved (bundle `media`)
+       */
+      media?: {
+        [key: string]: components["schemas"]["QuestionMedia"];
+      };
     };
     /**
      * SpeedCard
@@ -9976,6 +10355,48 @@ export interface components {
        * Format: date-time
        */
       server_time: string;
+    };
+    /** TodayPlan */
+    TodayPlan: {
+      /** Comeback Active */
+      comeback_active: boolean;
+      /**
+       * Day
+       * Format: date
+       */
+      day: string;
+      /** Done Ids */
+      done_ids: string[];
+      exam: components["schemas"]["PlanExam"] | null;
+      /**
+       * Generated At
+       * Format: date-time
+       */
+      generated_at: string;
+      /**
+       * Goal Minutes
+       * @description The profile daily goal; the plan never changes it
+       */
+      goal_minutes: number;
+      /** Items */
+      items: components["schemas"]["PlanItem"][];
+      /**
+       * Minutes
+       * @description The time the plan is fitted to (HOME-03 'Time I have today')
+       */
+      minutes: number;
+      /** Rest Day */
+      rest_day: boolean;
+      /**
+       * Source
+       * @default server
+       * @constant
+       */
+      source: "server";
+      /** Time Options */
+      time_options: number[];
+      /** Total Minutes */
+      total_minutes: number;
     };
     /** TodaySummary */
     TodaySummary: {
@@ -13335,6 +13756,37 @@ export interface operations {
       };
     };
   };
+  create_data_export_v1_exports_data_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        "Idempotency-Key"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      202: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["ExportOut"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
   create_pdf_v1_exports_pdf_post: {
     parameters: {
       query?: never;
@@ -15907,6 +16359,63 @@ export interface operations {
       };
     };
   };
+  get_today_v1_plan_today_get: {
+    parameters: {
+      query?: never;
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TodayPlan"];
+        };
+      };
+    };
+  };
+  post_change_v1_plan_today_changes_post: {
+    parameters: {
+      query?: never;
+      header?: {
+        "Idempotency-Key"?: string | null;
+      };
+      path?: never;
+      cookie?: never;
+    };
+    requestBody: {
+      content: {
+        "application/json":
+          | components["schemas"]["PlanTimeChange"]
+          | components["schemas"]["PlanSwapChange"];
+      };
+    };
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["TodayPlan"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
   get_plant_v1_plant_get: {
     parameters: {
       query?: never;
@@ -16270,6 +16779,8 @@ export interface operations {
         exam?: string | null;
         limit?: number;
         offset?: number;
+        /** @description Full-text match on the question */
+        q?: string | null;
         session?: string | null;
         status?: ("not_tried" | "wrong" | "correct") | null;
         subject?: string | null;
@@ -16586,6 +17097,41 @@ export interface operations {
         };
         content: {
           "application/json": components["schemas"]["RoleplayChat"];
+        };
+      };
+      /** @description Validation Error */
+      422: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["HTTPValidationError"];
+        };
+      };
+    };
+  };
+  search_v1_search_get: {
+    parameters: {
+      query: {
+        /** @description Exam profile; default: primary */
+        exam?: string | null;
+        limit?: number;
+        locale?: ("en" | "hi") | null;
+        q: string;
+      };
+      header?: never;
+      path?: never;
+      cookie?: never;
+    };
+    requestBody?: never;
+    responses: {
+      /** @description Successful Response */
+      200: {
+        headers: {
+          [name: string]: unknown;
+        };
+        content: {
+          "application/json": components["schemas"]["SearchOut"];
         };
       };
       /** @description Validation Error */

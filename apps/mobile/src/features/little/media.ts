@@ -1,19 +1,22 @@
 import type { AudioEvent, AudioPort, GlyphMask } from '@smriti/lesson-core';
 import { Platform } from 'react-native';
 
+import { nativeAudioPort } from '../../platform/audio';
+
 /**
  * Host pieces the little learner players need (lesson-core `AudioPort`, `GlyphMask`).
  *
- * Audio: on the web an HTMLAudioElement plays song tracks, narration and prompts. The phone
- * needs a native audio module (expo-audio), which this build doesn't have yet, so there the
- * players stay silent and show their words (they never fake a sound).
+ * Audio: on the web an HTMLAudioElement plays song tracks, narration and prompts; on the phone
+ * expo-audio does (`nativeAudioPort`, one shared player).
  *
  * Trace: the glyph's ink is rasterised from the app's own font (never drawn paths). On the web a
  * 2D canvas does it; the phone needs Skia or pre-rendered masks, so there the player accepts any
  * trace (its documented fallback).
  */
 export function webAudioPort(): AudioPort | undefined {
-  if (Platform.OS !== 'web' || typeof Audio === 'undefined') return undefined;
+  // Phones: the expo-audio player (platform/audio.ts).
+  if (Platform.OS !== 'web') return nativeAudioPort();
+  if (typeof Audio === 'undefined') return undefined;
   let el: HTMLAudioElement | null = null;
   let timer: ReturnType<typeof setInterval> | null = null;
   const listeners = new Set<(e: AudioEvent) => void>();

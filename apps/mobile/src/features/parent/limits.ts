@@ -90,6 +90,13 @@ export class DeviceLimits {
     }
   }
 
+  /** AUTH-25: the next profile on this phone starts with no limits and no minutes until it refreshes. */
+  async reset(): Promise<void> {
+    for (const k of [LIMITS_KEY, USE_KEY]) await this.app.deps.stores.kv.delete(k);
+    this.loaded = null;
+    this.store.setState({ limits: null, use: null, request: null });
+  }
+
   timeLimits(): TimeLimits {
     return toTimeLimits(this.store.getState().limits);
   }

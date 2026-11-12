@@ -1,0 +1,818 @@
+{
+  "schema": "chapter@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "International Olympic Committee, olympics.com [facts.md S1]",
+      "url": "https://olympics.com",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Olympics.com: Asian Games 2026 results and medal tables [facts.md S2]",
+      "url": "https://olympics.com",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Commonwealth Sport (The Commonwealth Games Federation): Glasgow 2026 results [facts.md S3]",
+      "url": "https://thecgf.com",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "pyq",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S4]",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:syllabus-mapper",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "id": "gk.sports-games",
+  "subject": "gk",
+  "unit": "gk.core",
+  "name": {
+    "en": "Sports and Games",
+    "hi": "खेल और खिलाड़ी"
+  },
+  "notes": "Static GK chapter. It has no NCERT reference; the facts come from the official bodies and the Smriti study corpus listed in sources.",
+  "topics": [
+    {
+      "id": "gk.sports-games.olympics-asian-cwg",
+      "name": {
+        "en": "Olympics, Asian Games and Commonwealth Games",
+        "hi": "ओलंपिक, एशियाई खेल और राष्ट्रमंडल खेल"
+      },
+      "subtopics": [
+        {
+          "id": "gk.sports-games.olympics-asian-cwg.main",
+          "name": {
+            "en": "Olympics, Asian Games and Commonwealth Games",
+            "hi": "ओलंपिक, एशियाई खेल और राष्ट्रमंडल खेल"
+          },
+          "concepts": [
+            {
+              "id": "gk.sports-games.olympics-asian-cwg.main.core",
+              "name": {
+                "en": "Olympic and Asian Games basics",
+                "hi": "ओलंपिक और एशियाई खेलों की मूल बातें"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The modern Olympics, the IOC, India's recent Olympic and Asian Games results, and the next hosts.",
+                "hi": "आधुनिक ओलंपिक, IOC, भारत के हाल के ओलंपिक और एशियाई खेल परिणाम, और अगले मेज़बान।"
+              },
+              "key_points": [
+                {
+                  "en": "Modern Olympics began in Athens in 1896; IOC founded 1894, based in Lausanne.",
+                  "hi": "आधुनिक ओलंपिक 1896 में एथेंस में; IOC 1894 में बनी, लुसाने में मुख्यालय।"
+                },
+                {
+                  "en": "India won six medals at Paris 2024: one silver, five bronze.",
+                  "hi": "भारत ने पेरिस 2024 में छह पदक जीते: एक रजत, पाँच कांस्य।"
+                },
+                {
+                  "en": "Next Summer Olympics: Los Angeles 2028, Brisbane 2032.",
+                  "hi": "अगले ग्रीष्मकालीन ओलंपिक: लॉस एंजेलिस 2028, ब्रिस्बेन 2032।"
+                },
+                {
+                  "en": "India: 85 medals at the 2026 Asian Games (4th); 39 at the 2026 Commonwealth Games (4th).",
+                  "hi": "भारत: 2026 एशियाई खेलों में 85 पदक (4था स्थान); 2026 राष्ट्रमंडल खेलों में 39 पदक (4था स्थान)।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "gk.sports-games.olympics-asian-cwg.main.records",
+              "name": {
+                "en": "Firsts and records",
+                "hi": "पहली उपलब्धियाँ और रिकॉर्ड"
+              },
+              "kind": "date",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "India's Olympic firsts, the Asian Games and Commonwealth Games history, and their dates.",
+                "hi": "भारत की ओलंपिक में पहली उपलब्धियाँ, एशियाई खेलों और राष्ट्रमंडल खेलों का इतिहास और तारीखें।"
+              },
+              "key_points": [
+                {
+                  "en": "First Olympic gold: hockey, Amsterdam 1928; first individual gold: Abhinav Bindra, Beijing 2008.",
+                  "hi": "पहला ओलंपिक स्वर्ण: हॉकी, एम्स्टर्डम 1928; पहला व्यक्तिगत स्वर्ण: अभिनव बिंद्रा, बीजिंग 2008।"
+                },
+                {
+                  "en": "First individual medal: K. D. Jadhav, bronze, Helsinki 1952; first woman medallist: Karnam Malleswari, Sydney 2000.",
+                  "hi": "पहला व्यक्तिगत पदक: के. डी. जाधव, कांस्य, हेलसिंकी 1952; पहली महिला पदक विजेता: कर्णम मल्लेश्वरी, सिडनी 2000।"
+                },
+                {
+                  "en": "First Asian Games: New Delhi 1951; best Asian Games: Hangzhou 2022, 106 medals.",
+                  "hi": "पहले एशियाई खेल: नई दिल्ली 1951; सबसे अच्छे एशियाई खेल: हांगझोऊ 2022, 106 पदक।"
+                },
+                {
+                  "en": "Commonwealth Games began in Hamilton, Canada, 1930; Ahmedabad hosts 2030.",
+                  "hi": "राष्ट्रमंडल खेल 1930 में हैमिल्टन, कनाडा में शुरू हुए; 2030 में अहमदाबाद मेज़बान है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gk.sports-games.cricket-football-hockey",
+      "name": {
+        "en": "Cricket, Football and Hockey",
+        "hi": "क्रिकेट, फुटबॉल और हॉकी"
+      },
+      "subtopics": [
+        {
+          "id": "gk.sports-games.cricket-football-hockey.main",
+          "name": {
+            "en": "Cricket, Football and Hockey",
+            "hi": "क्रिकेट, फुटबॉल और हॉकी"
+          },
+          "concepts": [
+            {
+              "id": "gk.sports-games.cricket-football-hockey.main.core",
+              "name": {
+                "en": "T20 World Cup, FIFA and hockey basics",
+                "hi": "T20 विश्व कप, FIFA और हॉकी की मूल बातें"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "India's 2026 T20 World Cup win, the 2026 FIFA and hockey World Cups, and the governing bodies.",
+                "hi": "भारत की 2026 T20 विश्व कप जीत, 2026 FIFA और हॉकी विश्व कप, और शासी निकाय।"
+              },
+              "key_points": [
+                {
+                  "en": "India won the Men's T20 World Cup 2026, beating New Zealand by 96 runs in Ahmedabad on 8 March 2026.",
+                  "hi": "भारत ने 8 मार्च 2026 को अहमदाबाद में न्यूज़ीलैंड को 96 रन से हराकर पुरुष T20 विश्व कप 2026 जीता।"
+                },
+                {
+                  "en": "Spain won the FIFA World Cup 2026, beating Argentina 1-0 on 19 July 2026.",
+                  "hi": "स्पेन ने 19 जुलाई 2026 को अर्जेंटीना को 1-0 से हराकर FIFA विश्व कप 2026 जीता।"
+                },
+                {
+                  "en": "Germany won the Men's Hockey World Cup 2026; India finished eighth.",
+                  "hi": "जर्मनी ने पुरुष हॉकी विश्व कप 2026 जीता; भारत आठवें स्थान पर रहा।"
+                },
+                {
+                  "en": "India has not officially declared any sport as its national game.",
+                  "hi": "भारत ने आधिकारिक तौर पर किसी खेल को राष्ट्रीय खेल घोषित नहीं किया है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "gk.sports-games.cricket-football-hockey.main.records",
+              "name": {
+                "en": "Titles, firsts and records",
+                "hi": "खिताब, पहली उपलब्धियाँ और रिकॉर्ड"
+              },
+              "kind": "date",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Cricket titles, the first Tests, the 2026 football format and the hockey and football bodies.",
+                "hi": "क्रिकेट खिताब, पहले टेस्ट, 2026 फुटबॉल प्रारूप, और हॉकी व फुटबॉल की संस्थाएँ।"
+              },
+              "key_points": [
+                {
+                  "en": "India won the ODI World Cup in 1983 (Kapil Dev) and 2011 (M. S. Dhoni), and T20 World Cups in 2007, 2024 and 2026.",
+                  "hi": "भारत ने ODI विश्व कप 1983 (कपिल देव) और 2011 (एम. एस. धोनी) में, और T20 विश्व कप 2007, 2024 और 2026 में जीता।"
+                },
+                {
+                  "en": "The first Test was at Melbourne in 1877; India's first Test was at Lord's in 1932.",
+                  "hi": "पहला टेस्ट 1877 में मेलबर्न में था; भारत का पहला टेस्ट 1932 में लॉर्ड्स में था।"
+                },
+                {
+                  "en": "FIFA was founded in Paris in 1904 and is based in Zurich; FIH was founded in 1924 and is based in Lausanne.",
+                  "hi": "FIFA की स्थापना 1904 में पेरिस में हुई और मुख्यालय ज्यूरिख में है; FIH 1924 में बनी और मुख्यालय लुसाने में है।"
+                },
+                {
+                  "en": "The 2026 FIFA World Cup, in Canada, Mexico and the USA, had 48 teams.",
+                  "hi": "2026 FIFA विश्व कप, कनाडा, मेक्सिको और अमेरिका में, में 48 टीमें थीं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gk.sports-games.sports-terms-trophies",
+      "name": {
+        "en": "Sports Terms and Trophies",
+        "hi": "खेल शब्द और ट्रॉफ़ियाँ"
+      },
+      "subtopics": [
+        {
+          "id": "gk.sports-games.sports-terms-trophies.main",
+          "name": {
+            "en": "Sports Terms and Trophies",
+            "hi": "खेल शब्द और ट्रॉफ़ियाँ"
+          },
+          "concepts": [
+            {
+              "id": "gk.sports-games.sports-terms-trophies.main.core",
+              "name": {
+                "en": "World team cups and national trophies",
+                "hi": "विश्व टीम कप और राष्ट्रीय ट्रॉफ़ियाँ"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Which trophy belongs to which sport, gender and country.",
+                "hi": "कौन-सी ट्रॉफ़ी किस खेल, लिंग और देश की है।"
+              },
+              "key_points": [
+                {
+                  "en": "Thomas Cup is for men's badminton and Uber Cup for women's; Sudirman Cup is for mixed teams.",
+                  "hi": "थॉमस कप पुरुष बैडमिंटन और उबर कप महिला बैडमिंटन के लिए है; सुदिरमैन कप मिश्रित टीमों के लिए है।"
+                },
+                {
+                  "en": "Davis Cup is for men's tennis; Billie Jean King Cup, once the Fed Cup, is for women's.",
+                  "hi": "डेविस कप पुरुष टेनिस के लिए है; बिली जीन किंग कप, जो पहले फ़ेड कप था, महिला टेनिस के लिए है।"
+                },
+                {
+                  "en": "Ranji Trophy (1934) is named after K. S. Ranjitsinhji; Border-Gavaskar Trophy is for India-Australia Tests.",
+                  "hi": "रणजी ट्रॉफ़ी (1934) का नाम K. S. रणजीतसिंहजी पर है; बॉर्डर-गावस्कर ट्रॉफ़ी भारत-ऑस्ट्रेलिया टेस्ट के लिए है।"
+                },
+                {
+                  "en": "Durand Cup (1888) and Santosh Trophy are football events; Subroto Cup is for school football.",
+                  "hi": "ड्यूरंड कप (1888) और संतोष ट्रॉफ़ी फुटबॉल आयोजन हैं; सुब्रतो कप स्कूली फुटबॉल के लिए है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "gk.sports-games.sports-terms-trophies.main.records",
+              "name": {
+                "en": "Scoring terms and other sports terms",
+                "hi": "स्कोरिंग शब्द और अन्य खेल शब्द"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Common terms in golf, tennis, cricket and other sports.",
+                "hi": "गोल्फ़, टेनिस, क्रिकेट और अन्य खेलों के आम शब्द।"
+              },
+              "key_points": [
+                {
+                  "en": "Golf: birdie is one under par, eagle two under, bogey one over.",
+                  "hi": "गोल्फ़: बर्डी पार से एक नीचे, ईगल दो नीचे, बोगी एक ऊपर।"
+                },
+                {
+                  "en": "Tennis: love means zero, deuce is 40-all, an ace is a serve the opponent cannot touch.",
+                  "hi": "टेनिस: लव का अर्थ शून्य, ड्यूस 40-बराबर, एस वह सर्व है जिसे प्रतिद्वंद्वी छू नहीं सकता।"
+                },
+                {
+                  "en": "A period of play in polo is a chukker; hockey and football terms include penalty corner and offside.",
+                  "hi": "पोलो में खेल के एक दौर को चुक्कर कहते हैं; हॉकी और फ़ुटबॉल के शब्द पेनल्टी कॉर्नर और ऑफ़साइड हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gk.sports-games.indian-sportspersons",
+      "name": {
+        "en": "Great Indian Sportspersons",
+        "hi": "महान भारतीय खिलाड़ी"
+      },
+      "subtopics": [
+        {
+          "id": "gk.sports-games.indian-sportspersons.main",
+          "name": {
+            "en": "Great Indian Sportspersons",
+            "hi": "महान भारतीय खिलाड़ी"
+          },
+          "concepts": [
+            {
+              "id": "gk.sports-games.indian-sportspersons.main.core",
+              "name": {
+                "en": "Legends of hockey, cricket, chess and badminton",
+                "hi": "हॉकी, क्रिकेट, शतरंज और बैडमिंटन के दिग्गज"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Famous Indian sportspersons, their sports and their settled records.",
+                "hi": "प्रसिद्ध भारतीय खिलाड़ी, उनके खेल और उनके निश्चित रिकॉर्ड।"
+              },
+              "key_points": [
+                {
+                  "en": "Dhyan Chand, The Wizard, won three Olympic hockey golds: 1928, 1932 and 1936.",
+                  "hi": "जादूगर ध्यानचंद ने ओलंपिक हॉकी के तीन स्वर्ण जीते: 1928, 1932 और 1936।"
+                },
+                {
+                  "en": "Sachin Tendulkar scored 100 international centuries, and the first ODI double century, in 2010.",
+                  "hi": "सचिन तेंदुलकर ने 100 अंतरराष्ट्रीय शतक लगाए, और 2010 में पहला ODI दोहरा शतक।"
+                },
+                {
+                  "en": "P. T. Usha became the first woman President of the Indian Olympic Association in 2022.",
+                  "hi": "पी. टी. उषा 2022 में भारतीय ओलंपिक संघ की पहली महिला अध्यक्ष बनीं।"
+                },
+                {
+                  "en": "P. V. Sindhu won Olympic silver in 2016 and bronze in 2020.",
+                  "hi": "पी. वी. सिंधू ने 2016 में ओलंपिक रजत और 2020 में कांस्य जीता।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "gk.sports-games.indian-sportspersons.main.records",
+              "name": {
+                "en": "Records in other sports",
+                "hi": "अन्य खेलों में रिकॉर्ड"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Firsts and records in chess, boxing, badminton, tennis, adventure, athletics and cricket.",
+                "hi": "शतरंज, मुक्केबाज़ी, बैडमिंटन, टेनिस, साहसिक खेल, एथलेटिक्स और क्रिकेट में पहली उपलब्धियाँ और रिकॉर्ड।"
+              },
+              "key_points": [
+                {
+                  "en": "Viswanathan Anand became India's first Grandmaster in 1988; D. Gukesh was the youngest world chess champion in December 2024.",
+                  "hi": "विश्वनाथन आनंद 1988 में भारत के पहले ग्रैंडमास्टर बने; डी. गुकेश दिसंबर 2024 में सबसे कम उम्र के विश्व शतरंज चैंपियन थे।"
+                },
+                {
+                  "en": "Mary Kom is a six-time world boxing champion; Bachendri Pal was the first Indian woman to climb Everest, in 1984.",
+                  "hi": "मैरी कॉम छह बार की विश्व मुक्केबाज़ी चैंपियन हैं; बछेंद्री पाल 1984 में एवरेस्ट पर चढ़ने वाली पहली भारतीय महिला थीं।"
+                },
+                {
+                  "en": "Prakash Padukone won the All England badminton title in 1980; Mihir Sen swam the English Channel in 1958.",
+                  "hi": "प्रकाश पादुकोण ने 1980 में ऑल इंग्लैंड बैडमिंटन खिताब जीता; मिहिर सेन ने 1958 में इंग्लिश चैनल तैरकर पार किया।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gk.sports-games.womens-cricket-milestones",
+      "name": {
+        "en": "Women's Cricket Milestones",
+        "hi": "महिला क्रिकेट की उपलब्धियाँ"
+      },
+      "subtopics": [
+        {
+          "id": "gk.sports-games.womens-cricket-milestones.main",
+          "name": {
+            "en": "Women's Cricket Milestones",
+            "hi": "महिला क्रिकेट की उपलब्धियाँ"
+          },
+          "concepts": [
+            {
+              "id": "gk.sports-games.womens-cricket-milestones.main.core",
+              "name": {
+                "en": "India's 2025 Women's World Cup win",
+                "hi": "भारत की 2025 महिला विश्व कप जीत"
+              },
+              "kind": "date",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The 2025 final, its players and what India won first.",
+                "hi": "2025 फ़ाइनल, उसके खिलाड़ी और भारत ने पहली बार क्या जीता।"
+              },
+              "key_points": [
+                {
+                  "en": "India won the Women's ODI World Cup on 2 November 2025, beating South Africa by 52 runs in Navi Mumbai.",
+                  "hi": "भारत ने 2 नवंबर 2025 को नवी मुंबई में दक्षिण अफ़्रीका को 52 रन से हराकर महिला ODI विश्व कप जीता।"
+                },
+                {
+                  "en": "It was India's first Women's ODI World Cup title.",
+                  "hi": "यह भारत का पहला महिला ODI विश्व कप खिताब था।"
+                },
+                {
+                  "en": "Shafali Verma was player of the final; Deepti Sharma, with 22 wickets, was player of the tournament.",
+                  "hi": "शफाली वर्मा फ़ाइनल की खिलाड़ी थीं; दीप्ति शर्मा, 22 विकेट के साथ, टूर्नामेंट की खिलाड़ी थीं।"
+                },
+                {
+                  "en": "India was runner-up in the 2005 final, to Australia, and in 2017, to England.",
+                  "hi": "भारत 2005 फ़ाइनल में ऑस्ट्रेलिया से और 2017 में इंग्लैंड से उपविजेता रहा।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "gk.sports-games.womens-cricket-milestones.main.records",
+              "name": {
+                "en": "Records, leagues and other milestones",
+                "hi": "रिकॉर्ड, लीग और अन्य उपलब्धियाँ"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Women's cricket records, the WPL, the Under-19 title and the first World Cup.",
+                "hi": "महिला क्रिकेट के रिकॉर्ड, WPL, अंडर-19 खिताब और पहला विश्व कप।"
+              },
+              "key_points": [
+                {
+                  "en": "Mithali Raj is the highest run-scorer in women's ODIs; Jhulan Goswami took 255 ODI wickets.",
+                  "hi": "मिताली राज महिला ODI में सबसे अधिक रन बनाने वाली हैं; झूलन गोस्वामी ने 255 ODI विकेट लिए।"
+                },
+                {
+                  "en": "The Women's Premier League began in 2023; the Women's T20 World Cup was first held in 2009.",
+                  "hi": "महिला प्रीमियर लीग 2023 में शुरू हुई; महिला T20 विश्व कप पहली बार 2009 में हुआ।"
+                },
+                {
+                  "en": "The first Women's Cricket World Cup was held in England in 1973.",
+                  "hi": "पहला महिला क्रिकेट विश्व कप 1973 में इंग्लैंड में हुआ।"
+                },
+                {
+                  "en": "BCCI gave women cricketers the same match fees as men in October 2022.",
+                  "hi": "BCCI ने अक्टूबर 2022 में महिला क्रिकेटरों को पुरुषों के समान मैच फ़ीस दी।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gk.sports-games.paralympics-india",
+      "name": {
+        "en": "India at the Paralympics",
+        "hi": "पैरालंपिक में भारत"
+      },
+      "subtopics": [
+        {
+          "id": "gk.sports-games.paralympics-india.main",
+          "name": {
+            "en": "India at the Paralympics",
+            "hi": "पैरालंपिक में भारत"
+          },
+          "concepts": [
+            {
+              "id": "gk.sports-games.paralympics-india.main.core",
+              "name": {
+                "en": "Paris 2024 and recent Paralympic results",
+                "hi": "पेरिस 2024 और हाल के पैरालंपिक परिणाम"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "India's best Paralympic result, the Tokyo and Paris medal counts and the key winners.",
+                "hi": "भारत का सर्वश्रेष्ठ पैरालंपिक परिणाम, टोक्यो और पेरिस के पदक और प्रमुख विजेता।"
+              },
+              "key_points": [
+                {
+                  "en": "India won 29 medals at Paris 2024: 7 gold, 9 silver and 13 bronze, its best ever.",
+                  "hi": "भारत ने पेरिस 2024 में 29 पदक जीते: 7 स्वर्ण, 9 रजत और 13 कांस्य, अब तक का सर्वश्रेष्ठ।"
+                },
+                {
+                  "en": "At Tokyo 2020, India won 19 Paralympic medals, including 5 gold.",
+                  "hi": "टोक्यो 2020 में भारत ने 19 पैरालंपिक पदक जीते, जिनमें 5 स्वर्ण थे।"
+                },
+                {
+                  "en": "Avani Lekhara won shooting gold at Tokyo 2020 and again at Paris 2024.",
+                  "hi": "अवनी लेखरा ने टोक्यो 2020 में निशानेबाज़ी में स्वर्ण जीता और पेरिस 2024 में फिर।"
+                },
+                {
+                  "en": "Sumit Antil won javelin F64 gold at Tokyo 2020 and Paris 2024.",
+                  "hi": "सुमित अंतिल ने टोक्यो 2020 और पेरिस 2024 में भाला F64 स्वर्ण जीता।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "gk.sports-games.paralympics-india.main.records",
+              "name": {
+                "en": "First medals and firsts",
+                "hi": "पहले पदक और पहली उपलब्धियाँ"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "India's first Paralympic gold, first woman medallist, and the Games history.",
+                "hi": "भारत का पहला पैरालंपिक स्वर्ण, पहली महिला पदक विजेता, और खेलों का इतिहास।"
+              },
+              "key_points": [
+                {
+                  "en": "Murlikant Petkar won India's first Paralympic gold, in 50 m freestyle, at Heidelberg in 1972.",
+                  "hi": "मुरलीकांत पेटकर ने 1972 में हाइडलबर्ग में 50 मीटर फ़्रीस्टाइल में भारत का पहला पैरालंपिक स्वर्ण जीता।"
+                },
+                {
+                  "en": "Devendra Jhajharia won javelin gold in 2004 and 2016; Deepa Malik won the first Indian woman's Paralympic medal, a shot put silver, at Rio 2016.",
+                  "hi": "देवेंद्र झाझरिया ने 2004 और 2016 में भाला स्वर्ण जीता; दीपा मलिक ने रियो 2016 में गोला फेंक रजत के साथ भारतीय महिला का पहला पैरालंपिक पदक जीता।"
+                },
+                {
+                  "en": "India first took part in the Paralympics in 1968, at Tel Aviv; the first Paralympic Games were held in Rome in 1960.",
+                  "hi": "भारत 1968 में तेल अवीव में पहली बार पैरालंपिक में खेला; पहले पैरालंपिक खेल 1960 में रोम में हुए।"
+                },
+                {
+                  "en": "The next Summer Paralympics are in Los Angeles in 2028.",
+                  "hi": "अगले ग्रीष्मकालीन पैरालंपिक 2028 में लॉस एंजेलिस में हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gk.sports-games.stadiums-venues",
+      "name": {
+        "en": "Stadiums and Venues",
+        "hi": "स्टेडियम और मैदान"
+      },
+      "subtopics": [
+        {
+          "id": "gk.sports-games.stadiums-venues.main",
+          "name": {
+            "en": "Stadiums and Venues",
+            "hi": "स्टेडियम और मैदान"
+          },
+          "concepts": [
+            {
+              "id": "gk.sports-games.stadiums-venues.main.core",
+              "name": {
+                "en": "Indian cricket, hockey and football venues",
+                "hi": "भारतीय क्रिकेट, हॉकी और फ़ुटबॉल के मैदान"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The main Indian stadiums, their histories and their renamed venues.",
+                "hi": "भारत के प्रमुख स्टेडियम, उनका इतिहास और नाम बदले गए मैदान।"
+              },
+              "key_points": [
+                {
+                  "en": "The Narendra Modi Stadium in Ahmedabad is the world's largest cricket stadium, with about 1.3 lakh seats.",
+                  "hi": "अहमदाबाद का नरेंद्र मोदी स्टेडियम दुनिया का सबसे बड़ा क्रिकेट स्टेडियम है, जिसमें लगभग 1.3 लाख सीटें हैं।"
+                },
+                {
+                  "en": "Eden Gardens in Kolkata, founded in 1864, is India's oldest cricket stadium.",
+                  "hi": "कोलकाता का ईडन गार्डन्स, 1864 में स्थापित, भारत का सबसे पुराना क्रिकेट स्टेडियम है।"
+                },
+                {
+                  "en": "The Wankhede Stadium in Mumbai hosted the 2011 Cricket World Cup final.",
+                  "hi": "मुंबई का वानखेड़े स्टेडियम 2011 क्रिकेट विश्व कप फ़ाइनल का मेज़बान था।"
+                },
+                {
+                  "en": "Delhi's Feroz Shah Kotla was renamed the Arun Jaitley Stadium in 2019.",
+                  "hi": "दिल्ली का फ़िरोज़ शाह कोटला 2019 में अरुण जेटली स्टेडियम कहलाने लगा।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "gk.sports-games.stadiums-venues.main.records",
+              "name": {
+                "en": "Hockey, football and world Grand Slam venues",
+                "hi": "हॉकी, फ़ुटबॉल और विश्व ग्रैंड स्लैम मैदान"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Hockey and football venues, and the surfaces of the four Grand Slams.",
+                "hi": "हॉकी और फ़ुटबॉल मैदान, और चारों ग्रैंड स्लैम की सतहें।"
+              },
+              "key_points": [
+                {
+                  "en": "Birsa Munda Hockey Stadium in Rourkela, Odisha, hosted the 2023 Hockey World Cup.",
+                  "hi": "ओडिशा के राउरकेला का बिरसा मुंडा हॉकी स्टेडियम 2023 हॉकी विश्व कप का मेज़बान था।"
+                },
+                {
+                  "en": "Wimbledon is played on grass, the French Open on clay, and the US and Australian Opens on hard courts.",
+                  "hi": "विंबलडन घास पर, फ़्रेंच ओपन मिट्टी (क्ले) पर, और US व ऑस्ट्रेलियाई ओपन हार्ड कोर्ट पर खेले जाते हैं।"
+                },
+                {
+                  "en": "Wimbledon, begun in 1877, is the oldest of the four Grand Slams.",
+                  "hi": "विंबलडन, जो 1877 में शुरू हुआ, चार ग्रैंड स्लैम में सबसे पुराना है।"
+                },
+                {
+                  "en": "Ahmedabad will host the 2030 Commonwealth Games.",
+                  "hi": "अहमदाबाद 2030 राष्ट्रमंडल खेलों की मेज़बानी करेगा।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gk.sports-games.sports-dimensions-players",
+      "name": {
+        "en": "Players and Measurements",
+        "hi": "खिलाड़ी और माप"
+      },
+      "subtopics": [
+        {
+          "id": "gk.sports-games.sports-dimensions-players.main",
+          "name": {
+            "en": "Players and Measurements",
+            "hi": "खिलाड़ी और माप"
+          },
+          "concepts": [
+            {
+              "id": "gk.sports-games.sports-dimensions-players.main.core",
+              "name": {
+                "en": "Team sizes and the main measurements",
+                "hi": "टीम के आकार और मुख्य माप"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "How many players are on the field or court, and the key pitch, court and net sizes.",
+                "hi": "मैदान या कोर्ट पर कितने खिलाड़ी होते हैं, और मुख्य पिच, कोर्ट और नेट के आकार।"
+              },
+              "key_points": [
+                {
+                  "en": "Cricket, football and hockey have 11 players a side; a kho-kho team has 9 on the field.",
+                  "hi": "क्रिकेट, फ़ुटबॉल और हॉकी में प्रति टीम 11 खिलाड़ी होते हैं; खो-खो की टीम के मैदान में 9 खिलाड़ी होते हैं।"
+                },
+                {
+                  "en": "A basketball team has 5 players on court; a volleyball team has 6.",
+                  "hi": "बास्केटबॉल टीम के 5 खिलाड़ी कोर्ट पर होते हैं; वॉलीबॉल टीम के 6।"
+                },
+                {
+                  "en": "A cricket pitch is 22 yards long, about 20.12 metres.",
+                  "hi": "क्रिकेट पिच 22 गज़ लंबी होती है, लगभग 20.12 मीटर।"
+                },
+                {
+                  "en": "A football goal is 7.32 metres wide; a rugby union team has 15 players.",
+                  "hi": "फ़ुटबॉल गोल 7.32 मीटर चौड़ा होता है; रग्बी यूनियन टीम में 15 खिलाड़ी होते हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "gk.sports-games.sports-dimensions-players.main.records",
+              "name": {
+                "en": "Nets, rings, distances and other measures",
+                "hi": "नेट, रिंग, दूरियाँ और अन्य माप"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Net heights, the basketball ring, the marathon, the pool and the polo team.",
+                "hi": "नेट की ऊँचाई, बास्केटबॉल रिंग, मैराथन, स्विमिंग पूल और पोलो टीम।"
+              },
+              "key_points": [
+                {
+                  "en": "Basketball ring: 3.05 m; men's volleyball net: 2.43 m; tennis net at the centre: 0.914 m; badminton net at the centre: 1.524 m.",
+                  "hi": "बास्केटबॉल रिंग: 3.05 मीटर; पुरुष वॉलीबॉल नेट: 2.43 मीटर; टेनिस नेट केंद्र में: 0.914 मीटर; बैडमिंटन नेट केंद्र में: 1.524 मीटर।"
+                },
+                {
+                  "en": "A marathon is 42.195 km; an Olympic swimming pool is 50 m long.",
+                  "hi": "मैराथन 42.195 किमी की होती है; ओलंपिक स्विमिंग पूल 50 मीटर लंबा होता है।"
+                },
+                {
+                  "en": "A polo team has 4 players; the game traces back to Manipur, as sagol kangjei.",
+                  "hi": "पोलो टीम में 4 खिलाड़ी होते हैं; खेल की जड़ें मणिपुर में सगोल कंगजेई से जुड़ती हैं।"
+                },
+                {
+                  "en": "A chessboard has 64 squares; a standard golf course has 18 holes.",
+                  "hi": "शतरंज की बिसात में 64 खाने होते हैं; मानक गोल्फ़ कोर्स में 18 होल होते हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

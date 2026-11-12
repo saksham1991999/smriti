@@ -40,7 +40,11 @@ export default function DrillSetup() {
   const locale = useUiState((s) => s.locale);
   const scope = useQueryScope();
   const exam = app.examProfileId();
-  const p = useLocalSearchParams<{ concepts?: string; topic?: string; chapter?: string; questions?: string; paper?: string; source?: string }>();
+  const p = useLocalSearchParams<{ concepts?: string; topic?: string; chapter?: string; questions?: string; paper?: string; source?: string; count?: string }>();
+  // A size the link asks for (today's plan sends the drill's `questions`) wins over the saved choice.
+  const asked = Number(p.count);
+  const linkCount = Number.isInteger(asked) && asked > 0 ? asked : null;
+  const counts = linkCount && !COUNTS.includes(linkCount) ? [...COUNTS, linkCount].sort((a, b) => a - b) : COUNTS;
   const concepts = useMemo(() => list(p.concepts), [p.concepts]);
   const questionIds = useMemo(() => list(p.questions), [p.questions]);
   const topicId = p.topic ? String(p.topic) : null;
@@ -52,7 +56,7 @@ export default function DrillSetup() {
   const hub = useQuery({ queryKey: practiceKeys.hub(scope, exam), queryFn: () => fetchPracticeHub(app) });
   const quota = hub.data?.limits.practice_questions;
   const remaining = quota && !quota.unlimited ? (quota.remaining ?? 0) : null;
-  const [prefs, setPrefs] = useState<Prefs>(DEFAULTS);
+  const [prefs, setPrefs] = useState<Prefs>(linkCount ? { ...DEFAULTS, count: linkCount } : DEFAULTS);
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [limitOpen, setLimitOpen] = useState(false);
@@ -61,9 +65,9 @@ export default function DrillSetup() {
   useEffect(() => {
     void app.deps.stores.kv
       .get(PREFS_KEY)
-      .then((raw) => raw && setPrefs({ ...DEFAULTS, ...(JSON.parse(raw) as Partial<Prefs>) }))
+      .then((raw) => raw && setPrefs({ ...DEFAULTS, ...(JSON.parse(raw) as Partial<Prefs>), ...(linkCount ? { count: linkCount } : {}) }))
       .catch(() => undefined);
-  }, [app]);
+  }, [app, linkCount]);
   const choose = (patch: Partial<Prefs>) => {
     const next = { ...prefs, ...patch };
     setPrefs(next);
@@ -151,7 +155,7 @@ export default function DrillSetup() {
         <>
           <ChoiceChips
             label={t('practice:PRC-03.questions')}
-            options={COUNTS.map((n) => ({ value: String(n), label: String(n) }))}
+            options={counts.map((n) => ({ value: String(n), label: String(n) }))}
             value={[String(prefs.count)]}
             onChange={(v) => choose({ count: Number(v[0] ?? 10) })}
             testID="drill-count"

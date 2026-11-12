@@ -14,6 +14,11 @@ import type { Manifest } from "@smriti/content-schema";
 import { FIXTURE_EXAMS, fixtureConfig } from "./fixtures";
 import { computeState, emptyDb, validateEvent, type FakeDbData, type FakeUser } from "./state";
 import { createPhase2Handlers } from "./phase2";
+import { createPlanHandlers } from "./plan";
+import { createSocialHandlers } from "./social";
+import { createRolePlayHandlers } from "./roleplay";
+import { createPhotoDoubtHandlers } from "./photodoubt";
+import { createChildPayHandlers } from "./childPay";
 
 export interface FakeApiOptions {
   baseUrl: string;
@@ -139,6 +144,11 @@ export function createFakeApi(opts: FakeApiOptions): FakeApi {
 
   const handlers: RequestHandler[] = [
     ...createPhase2Handlers({ url, authed, unauthorized, now, loadContent: opts.loadContent, users: () => data.users }),
+    ...createPlanHandlers({ url, authed, unauthorized, now, loadContent: opts.loadContent }),
+    ...createSocialHandlers({ url, authed, unauthorized, now, loadContent: opts.loadContent, users: () => data.users }),
+    ...createRolePlayHandlers({ url, authed, unauthorized, now, loadContent: opts.loadContent }),
+    ...createPhotoDoubtHandlers({ url, authed, unauthorized, now, loadContent: opts.loadContent, contentBaseUrl: opts.contentBaseUrl }),
+    ...createChildPayHandlers({ url, now, db: () => data, save, problem }),
     http.get(url("/v1/notification-prefs"), ({ request }) => {
       const user = authed(request);
       return user ? HttpResponse.json(notificationPrefs(user)) : unauthorized();
@@ -274,6 +284,20 @@ export function createFakeApi(opts: FakeApiOptions): FakeApi {
       delete data.checkouts[body.checkout_id ?? ""];
       save();
       return HttpResponse.json({ status: "active", entitlement: u.entitlement, state_version: u.version });
+    }),
+    // PAY-03 [Send to my parent]: a 48 h PAY-17 link for a 13 to 17 year old (routes/billing.py); childPay.ts serves the parent's page.
+    http.post(url("/v1/billing/child-payment-links"), ({ request }) => {
+      const u = authed(request);
+      if (!u) return unauthorized();
+      if (computeState(u, now()).profile?.age_band !== "13_17") return problem(403, "child_link_not_for_age");
+      if (u.entitlement.plan === "pro") return problem(409, "already_pro");
+      const token = `${rid()}${rid()}`;
+      // One open link at a time, as the API: a new one cancels the old.
+      for (const l of Object.values(data.payLinks ?? {})) if (l.userId === u.id && l.status === "open") l.status = "cancelled";
+      (data.payLinks ??= {})[token] = { userId: u.id, expiresAt: now() + 48 * 3_600_000, status: "open" };
+      save();
+      const out: components["schemas"]["ChildPayLinkCreated"] = { id: crypto.randomUUID(), token, url: `${location.origin}/pay/child/${token}`, plan: "monthly", expires_at: new Date(now() + 48 * 3_600_000).toISOString() };
+      return HttpResponse.json(out, { status: 201 });
     }),
     http.post(url("/v1/billing/cancel"), ({ request }) => {
       const u = authed(request);

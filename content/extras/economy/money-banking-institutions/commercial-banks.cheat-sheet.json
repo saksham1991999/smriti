@@ -1,0 +1,120 @@
+{
+  "schema": "cheat_sheet@1",
+  "id": "cs.economy.money-banking-institutions.commercial-banks",
+  "scope": "topic",
+  "topic": "economy.money-banking-institutions.commercial-banks",
+  "title": {
+    "en": "Commercial Banks: NPA and Priority Sector, cheat sheet",
+    "hi": "वाणिज्यिक बैंक: NPA और प्राथमिकता क्षेत्र, चीट शीट"
+  },
+  "concepts": [
+    "economy.money-banking-institutions.commercial-banks.types.scheduled-bank",
+    "economy.money-banking-institutions.commercial-banks.types.bank-types",
+    "economy.money-banking-institutions.commercial-banks.role.nationalisation",
+    "economy.money-banking-institutions.commercial-banks.role.spread",
+    "economy.money-banking-institutions.commercial-banks.npa.npa-definition",
+    "economy.money-banking-institutions.commercial-banks.npa.npa-classes",
+    "economy.money-banking-institutions.commercial-banks.npa.net-npa",
+    "economy.money-banking-institutions.commercial-banks.npa.npa-trend-2026",
+    "economy.money-banking-institutions.commercial-banks.npa.resolution-laws",
+    "economy.money-banking-institutions.commercial-banks.priority.priority-target",
+    "economy.money-banking-institutions.commercial-banks.priority.priority-sectors"
+  ],
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "RBI Master Circular, Prudential norms on income recognition, asset classification and provisioning",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI Master Directions, Priority Sector Lending",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "RBI Financial Stability Report, June 2026, as summarised by RMA India",
+      "url": "https://rmaindia.org/reserve-bank-of-india-rbi-releases-financial-stability-report-june-2026/",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "textbook",
+      "ref": "Indian Economy standard texts; Smriti study corpus exams/ssc-cgl/study/questions/by-subject/ga.jsonl",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "key_ideas": [
+    {
+      "en": "NPA: principal or interest overdue more than 90 days. Classes: substandard, doubtful, loss.",
+      "hi": "NPA: मूलधन या ब्याज 90 दिन से अधिक बकाया। वर्ग: अवमानक, संदिग्ध, हानि।"
+    },
+    {
+      "en": "Priority sector: 40% of ANBC (domestic banks), 75% (RRBs and small finance banks), agriculture 18%.",
+      "hi": "प्राथमिकता क्षेत्र: ANBC का 40% (घरेलू बैंक), 75% (RRB और लघु वित्त बैंक), कृषि 18%।"
+    },
+    {
+      "en": "Gross NPA 1.8%, net NPA 0.4% at end-March 2026.",
+      "hi": "मार्च 2026 के अंत में सकल NPA 1.8%, शुद्ध NPA 0.4%।"
+    }
+  ],
+  "formulas": [
+    {
+      "name": {
+        "en": "Net NPA",
+        "hi": "शुद्ध NPA"
+      },
+      "latex": "NNPA = GNPA - \\text{Provisions}",
+      "concept": "economy.money-banking-institutions.commercial-banks.npa.net-npa"
+    }
+  ],
+  "mnemonics": [
+    {
+      "en": "m.economy.money-banking-institutions.commercial-banks.types.bank-types.1",
+      "hi": "m.economy.money-banking-institutions.commercial-banks.types.bank-types.2"
+    },
+    {
+      "en": "m.economy.money-banking-institutions.commercial-banks.role.nationalisation.1",
+      "hi": "m.economy.money-banking-institutions.commercial-banks.role.nationalisation.2"
+    },
+    {
+      "en": "m.economy.money-banking-institutions.commercial-banks.npa.npa-classes.1",
+      "hi": "m.economy.money-banking-institutions.commercial-banks.npa.npa-classes.2"
+    },
+    {
+      "en": "m.economy.money-banking-institutions.commercial-banks.npa.npa-trend-2026.1",
+      "hi": "m.economy.money-banking-institutions.commercial-banks.npa.npa-trend-2026.2"
+    },
+    {
+      "en": "m.economy.money-banking-institutions.commercial-banks.priority.priority-sectors.1",
+      "hi": "m.economy.money-banking-institutions.commercial-banks.priority.priority-sectors.2"
+    }
+  ],
+  "traps": [
+    {
+      "mistake": {
+        "en": "Net NPA equals gross NPA.",
+        "hi": "शुद्ध NPA सकल NPA के बराबर है।"
+      },
+      "correct": {
+        "en": "Net NPA = gross NPA − provisions.",
+        "hi": "शुद्ध NPA = सकल NPA − प्रावधान।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "RRBs lend 40%.",
+        "hi": "RRB 40% देते हैं।"
+      },
+      "correct": {
+        "en": "RRBs and SFBs lend 75%.",
+        "hi": "RRB और SFB 75% देते हैं।"
+      }
+    }
+  ]
+}

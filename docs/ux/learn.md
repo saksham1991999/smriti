@@ -270,6 +270,10 @@ The Pet line component (DESIGN §5): 40 px pet avatar plus a bubble on `surface`
 | Swap | Swap | बदलें |
 | Update | Update plan | योजना अपडेट करें |
 | Note | Your daily goal stays the same. | आपका रोज़ का लक्ष्य वही रहेगा। |
+| Later | Later | बाद में |
+| Minutes a11y | {n, plural, one {# minute} other {# minutes}} | {n, plural, one {# मिनट} other {# मिनट}} |
+| Options a11y | {n, plural, one {# option} other {# options}} | {n, plural, one {# विकल्प} other {# विकल्प}} |
+| Swap options a11y | {n, plural, one {# option} other {# options}} | {n} विकल्प |
 
 **Illustration slots:** none.
 
@@ -1411,6 +1415,10 @@ Shared: `prompt` at the top in `heading`, the widget, then feedback inline (the 
 - **Accessibility:** the sim's own controls are accessible (sim-builder rules); state changes announced through `state` messages; [Skip task] and [Skip lab] always available.
 - **Copy:** "Setting up the lab…" / "लैब तैयार हो रही है…", "Expand" / "बड़ा करें", "Task {n} of {total}" / "काम {n} / {total}", "Record reading" / "रीडिंग दर्ज करें", "Check task" / "काम जाँचें", "Skip task" / "यह काम छोड़ें", "Skipped" / "छोड़ा गया", "Skip lab" / "लैब छोड़ें", "Reset" / "फिर से", "Close, but outside the expected range." / "करीब है, पर सही सीमा से बाहर।", "Simulation by {attribution}" / "सिमुलेशन: {attribution}", "Back to the question" / "सवाल पर वापस".
 - **Event:** `sim_task_result` (`result`: correct, wrong, skipped).
+
+| Key | EN | HI |
+|---|---|---|
+| Close | Close, but outside the expected range. | करीब है, पर सही सीमा से बाहर। |
 
 #### LES-01.8 · 3D model card (`model3d`)
 - **Layout:** `prompt` as title; the LAB-08 viewer inline (poster first: a pre-rendered still of the model, 4:3, with a `Cube` badge "3D"); tapping the poster loads the low-LOD model inline (drag to rotate only; pinch is left to the page scroll); [Expand] (`CornersOut`) outside the top-right edge opens full-screen LAB-08 with this card's `labels[]` as pins and the `exploded_view` toggle.

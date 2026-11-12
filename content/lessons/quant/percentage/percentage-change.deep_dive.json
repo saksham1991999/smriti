@@ -1,0 +1,572 @@
+{
+ "schema": "lesson@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:lesson-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "Deep Dive from the video script (content.json) and _shared/facts.md rows F013 to F020. Rewritten as card text; facts unchanged. Images: rice stall hook and the recap celebration are reused; other cards are text, formula and worked examples.",
+ "id": "quant.percentage.percentage-change:deep_dive",
+ "topic": "quant.percentage.percentage-change",
+ "mode": "deep_dive",
+ "estimated_minutes": 17,
+ "min_depth": 1,
+ "max_depth": 2,
+ "concepts": [
+  "quant.percentage.percentage-change.change.percent-increase-decrease",
+  "quant.percentage.percentage-change.change.base-old-value",
+  "quant.percentage.percentage-change.new-value.new-value-after-change",
+  "quant.percentage.percentage-change.reverse-base.a-more-or-less-than-b",
+  "quant.percentage.percentage-change.price-consumption.price-rise-buy-less",
+  "quant.percentage.percentage-change.rise-then-fall.equal-rise-then-fall"
+ ],
+ "cards": [
+  {
+   "id": "quant.percentage.percentage-change:dd:01",
+   "type": "story",
+   "concepts": [
+    "quant.percentage.percentage-change.change.percent-increase-decrease"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Yaadu at the rice stall",
+    "hi": "यादु चावल की दुकान पर"
+   },
+   "body": {
+    "en": "Rice now costs 25% more. Yaadu wants to spend the same money. By what percent must he cut his buying? You will find the answer at the end of this lesson.",
+    "hi": "चावल अब 25% महँगा है। यादु उतना ही खर्च करना चाहता है। खरीद कितने प्रतिशत घटानी होगी? उत्तर इस पाठ के अंत में मिलेगा।"
+   },
+   "media": "img.percentage.rice-stall"
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:02",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.percentage-change.change.percent-increase-decrease"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Percent increase",
+    "hi": "प्रतिशत वृद्धि"
+   },
+   "latex": "\\text{Percent increase} = \\frac{\\text{new} - \\text{old}}{\\text{old}} \\times 100",
+   "symbols": [
+    {
+     "symbol": "new",
+     "meaning": {
+      "en": "the new value",
+      "hi": "नया मान"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "old",
+     "meaning": {
+      "en": "the old value, which is the base",
+      "hi": "पुराना मान, जो आधार है"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "The rise is new minus old. Divide by the old value.",
+    "hi": "वृद्धि = नया घटा पुराना। पुराने मान से भाग दें।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:03",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.percentage-change.change.percent-increase-decrease"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Percent decrease",
+    "hi": "प्रतिशत कमी"
+   },
+   "latex": "\\text{Percent decrease} = \\frac{\\text{old} - \\text{new}}{\\text{old}} \\times 100",
+   "symbols": [
+    {
+     "symbol": "old",
+     "meaning": {
+      "en": "the old value, which is the base",
+      "hi": "पुराना मान, जो आधार है"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "new",
+     "meaning": {
+      "en": "the new value",
+      "hi": "नया मान"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "The fall is old minus new. Divide by the old value again.",
+    "hi": "कमी = पुराना घटा नया। फिर से पुराने मान से भाग दें।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:04",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-change.change.percent-increase-decrease"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "80 rises to 100, then 100 falls to 80. Find both percents.",
+    "hi": "80 बढ़कर 100 हुआ, फिर 100 घटकर 80 हुआ। दोनों प्रतिशत निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "Rise: 100 - 80 = 20. Base is 80. So 20/80 × 100 = 25%.",
+     "hi": "वृद्धि: 100 - 80 = 20। आधार 80। अतः 20/80 × 100 = 25%।"
+    },
+    {
+     "en": "Fall: 100 - 80 = 20. Base is 100. So 20/100 × 100 = 20%.",
+     "hi": "कमी: 100 - 80 = 20। आधार 100। अतः 20/100 × 100 = 20%।"
+    }
+   ],
+   "answer": {
+    "en": "A rise of 25% and a fall of 20%. The same gap of 20 gives different percents, because the base changed.",
+    "hi": "25% वृद्धि और 20% कमी। अंतर 20 ही है, पर आधार बदलने से प्रतिशत बदल गया।"
+   },
+   "common_trap": {
+    "en": "Dividing the fall by the new value is not the rule. Use the old value as the base.",
+    "hi": "कमी को नए मान से भाग देना नियम नहीं है। आधार पुराना मान लें।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:05",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-change.change.base-old-value"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "A price goes from 50 to 60. Find the percent increase.",
+    "hi": "कीमत 50 से 60 हुई। प्रतिशत वृद्धि निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "Rise = 60 - 50 = 10.",
+     "hi": "वृद्धि = 60 - 50 = 10।"
+    },
+    {
+     "en": "Base is the old value, 50. So 10/50 × 100 = 20%.",
+     "hi": "आधार पुराना मान 50। अतः 10/50 × 100 = 20%।"
+    }
+   ],
+   "answer": {
+    "en": "20%. The base is 50, not 60.",
+    "hi": "20%। आधार 50 है, 60 नहीं।"
+   },
+   "common_trap": {
+    "en": "10/60 × 100 = 16⅔% uses the new value as base. That is wrong.",
+    "hi": "10/60 × 100 = 16⅔% में नया मान आधार लिया गया है। यह गलत है।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:06",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.percentage-change.change.base-old-value",
+    "quant.percentage.percentage-change.change.percent-increase-decrease"
+   ],
+   "depth": 1,
+   "question": "q.quant.percentage.percentage-change.0001"
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:07",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.percentage-change.new-value.new-value-after-change"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "New value after a change",
+    "hi": "बदलाव के बाद नया मान"
+   },
+   "latex": "\\text{new} = \\text{old} \\times \\left(1 \\pm \\frac{r}{100}\\right)",
+   "symbols": [
+    {
+     "symbol": "r",
+     "meaning": {
+      "en": "the percent change, without the sign",
+      "hi": "प्रतिशत परिवर्तन, चिह्न के बिना"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "+",
+     "meaning": {
+      "en": "use + for a rise",
+      "hi": "वृद्धि के लिए +"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "-",
+     "meaning": {
+      "en": "use - for a fall",
+      "hi": "कमी के लिए -"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "Multiply the old value by 1 plus the rise, or by 1 minus the fall.",
+    "hi": "पुराने मान को 1 और वृद्धि के जोड़, या 1 और कमी के अंतर से गुणा करें।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:08",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-change.new-value.new-value-after-change"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "Find 200 after a 10% rise and after a 10% fall.",
+    "hi": "200 में 10% वृद्धि और 10% कमी के बाद का मान निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "Rise: 200 × 1.1 = 220.",
+     "hi": "वृद्धि: 200 × 1.1 = 220।"
+    },
+    {
+     "en": "Fall: 200 × 0.9 = 180.",
+     "hi": "कमी: 200 × 0.9 = 180।"
+    }
+   ],
+   "answer": {
+    "en": "220 after the rise and 180 after the fall.",
+    "hi": "वृद्धि के बाद 220 और कमी के बाद 180।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:09",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.percentage-change.reverse-base.a-more-or-less-than-b"
+   ],
+   "depth": 2,
+   "title": {
+    "en": "A is x% more or less than B",
+    "hi": "A, B से x% अधिक या कम"
+   },
+   "latex": "B = \\frac{100}{100 + x} \\times 100\\%\\ \\text{of } A \\qquad \\text{(A is x\\% more than B)}",
+   "symbols": [
+    {
+     "symbol": "x",
+     "meaning": {
+      "en": "the percent by which A is more than B",
+      "hi": "वह प्रतिशत जिससे A, B से अधिक है"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "A",
+     "meaning": {
+      "en": "the bigger value in the first case",
+      "hi": "पहली स्थिति में बड़ा मान"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "If A is x% less than B, use 100 - x in the denominator instead of 100 + x.",
+    "hi": "यदि A, B से x% कम है, तो हर में 100 + x के बदले 100 - x लें।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:10",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-change.reverse-base.a-more-or-less-than-b"
+   ],
+   "depth": 2,
+   "problem": {
+    "en": "A is 25% more than B. What percent of A is B? Then find B as a percent of A when A is 5% less than B.",
+    "hi": "A, B से 25% अधिक है। B, A का कितना प्रतिशत है? फिर A, B से 5% कम हो तो B, A का कितना प्रतिशत है?"
+   },
+   "solution_steps": [
+    {
+     "en": "B = 100/125 × 100 = 80%.",
+     "hi": "B = 100/125 × 100 = 80%।"
+    },
+    {
+     "en": "A = 95% of B, so B = 100/95 of A. That is 2000/19 %, about 105.26%.",
+     "hi": "A = B का 95%, अतः B = A का 100/95। यह 2000/19 %, लगभग 105.26% है।"
+    }
+   ],
+   "answer": {
+    "en": "B is 80% of A, and B is about 105.26% of A in the second case.",
+    "hi": "पहली स्थिति में B, A का 80% है, और दूसरी स्थिति में B, A का लगभग 105.26% है।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:11",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.percentage-change.price-consumption.price-rise-buy-less"
+   ],
+   "depth": 2,
+   "title": {
+    "en": "Price up, buy less",
+    "hi": "कीमत बढ़ी, खरीद घटी"
+   },
+   "latex": "\\text{cut} = \\frac{r}{100 + r} \\times 100\\%",
+   "symbols": [
+    {
+     "symbol": "r",
+     "meaning": {
+      "en": "the percent rise in price",
+      "hi": "कीमत में प्रतिशत वृद्धि"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "This keeps the spending the same: the new price times the new quantity equals the old spending.",
+    "hi": "इससे खर्च बराबर रहता है: नई कीमत × नई मात्रा = पुराना खर्च।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:12",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-change.price-consumption.price-rise-buy-less"
+   ],
+   "depth": 2,
+   "problem": {
+    "en": "Price rises 25%. Cut buying by what percent to keep spending the same? If price falls 20%, how much can buying rise?",
+    "hi": "कीमत 25% बढ़ी। खर्च बराबर रखने के लिए खरीद कितने प्रतिशत घटाएँ? कीमत 20% घटे तो खरीद कितनी बढ़ सकती है?"
+   },
+   "solution_steps": [
+    {
+     "en": "Rise case: 25/125 × 100 = 20%. Check: 125 × 0.8 = 100.",
+     "hi": "वृद्धि: 25/125 × 100 = 20%। जाँच: 125 × 0.8 = 100।"
+    },
+    {
+     "en": "Fall case: 20/80 × 100 = 25%. Check: 0.8 × 1.25 = 1.",
+     "hi": "कमी: 20/80 × 100 = 25%। जाँच: 0.8 × 1.25 = 1।"
+    }
+   ],
+   "answer": {
+    "en": "Cut buying by 20% when price rises 25%. Buying can rise by 25% when price falls 20%.",
+    "hi": "कीमत 25% बढ़े तो खरीद 20% घटाएँ। कीमत 20% घटे तो खरीद 25% बढ़ सकती है।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:13",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.percentage-change.price-consumption.price-rise-buy-less",
+    "quant.percentage.percentage-change.change.percent-increase-decrease"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.percentage-change.0002"
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:14",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.percentage-change.rise-then-fall.equal-rise-then-fall"
+   ],
+   "depth": 2,
+   "title": {
+    "en": "An equal rise then an equal fall",
+    "hi": "बराबर वृद्धि और फिर बराबर कमी"
+   },
+   "latex": "\\text{net change} = -\\frac{x^2}{100}\\%",
+   "symbols": [
+    {
+     "symbol": "x",
+     "meaning": {
+      "en": "the same percent for the rise and the fall",
+      "hi": "वृद्धि और कमी का एक ही प्रतिशत"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "The end value is always below the start by x²/100 percent. It is never zero.",
+    "hi": "अंतिम मान सदा शुरुआत से x²/100 % कम होता है। यह कभी शून्य नहीं होता।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:15",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-change.rise-then-fall.equal-rise-then-fall"
+   ],
+   "depth": 2,
+   "problem": {
+    "en": "Start at 100. Rise 10%, then fall 10%. What is the end value?",
+    "hi": "100 से शुरू करें। 10% वृद्धि, फिर 10% कमी। अंतिम मान क्या है?"
+   },
+   "solution_steps": [
+    {
+     "en": "Rise: 100 × 1.1 = 110.",
+     "hi": "वृद्धि: 100 × 1.1 = 110।"
+    },
+    {
+     "en": "Fall: 110 × 0.9 = 99. Net loss = 1%. Formula: 10²/100 = 1%.",
+     "hi": "कमी: 110 × 0.9 = 99। शुद्ध हानि = 1%। सूत्र: 10²/100 = 1%।"
+    }
+   ],
+   "answer": {
+    "en": "99. A 10% rise and a 10% fall leave a 1% loss.",
+    "hi": "99। 10% वृद्धि और 10% कमी से 1% हानि होती है।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:16",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.percentage-change.rise-then-fall.equal-rise-then-fall"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.percentage-change.0004"
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:17",
+   "type": "summary",
+   "concepts": [
+    "quant.percentage.percentage-change.change.percent-increase-decrease",
+    "quant.percentage.percentage-change.change.base-old-value",
+    "quant.percentage.percentage-change.new-value.new-value-after-change",
+    "quant.percentage.percentage-change.reverse-base.a-more-or-less-than-b",
+    "quant.percentage.percentage-change.price-consumption.price-rise-buy-less",
+    "quant.percentage.percentage-change.rise-then-fall.equal-rise-then-fall"
+   ],
+   "depth": 2,
+   "points": [
+    {
+     "en": "Percent increase = (new - old)/old × 100. Percent decrease = (old - new)/old × 100.",
+     "hi": "प्रतिशत वृद्धि = (नया - पुराना)/पुराना × 100। प्रतिशत कमी = (पुराना - नया)/पुराना × 100।"
+    },
+    {
+     "en": "The base is always the old value.",
+     "hi": "आधार हमेशा पुराना मान होता है।"
+    },
+    {
+     "en": "New value = old × (1 ± r/100).",
+     "hi": "नया मान = पुराना × (1 ± r/100)।"
+    },
+    {
+     "en": "Price up r%: cut buying by r/(100 + r) × 100 %. Price down x%: buying can rise by x/(100 - x) × 100 %.",
+     "hi": "कीमत r% बढ़े: खरीद r/(100 + r) × 100 % घटाएँ। कीमत x% घटे: खरीद x/(100 - x) × 100 % बढ़ सकती है।"
+    },
+    {
+     "en": "An x% rise then an x% fall ends x²/100 percent lower.",
+     "hi": "x% वृद्धि और फिर x% कमी के बाद मान x²/100 % कम होता है।"
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.percentage-change:dd:18",
+   "type": "video",
+   "concepts": [
+    "quant.percentage.percentage-change.change.percent-increase-decrease",
+    "quant.percentage.percentage-change.change.base-old-value",
+    "quant.percentage.percentage-change.new-value.new-value-after-change",
+    "quant.percentage.percentage-change.reverse-base.a-more-or-less-than-b",
+    "quant.percentage.percentage-change.price-consumption.price-rise-buy-less",
+    "quant.percentage.percentage-change.rise-then-fall.equal-rise-then-fall"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Increase, Decrease and Net Change",
+    "hi": "वृद्धि, कमी और शुद्ध परिवर्तन"
+   },
+   "youtube_id": {
+    "en": "vuhjVnEoKGk",
+    "hi": "YWRUkPvXrFM"
+   },
+   "start_s": 0,
+   "end_s": 200
+  }
+ ],
+ "bites": [
+  {
+   "id": "bite-1",
+   "title": {
+    "en": "Percent increase and decrease",
+    "hi": "प्रतिशत वृद्धि और कमी"
+   },
+   "subtopic": "quant.percentage.percentage-change.change",
+   "card_ids": [
+    "quant.percentage.percentage-change:dd:01",
+    "quant.percentage.percentage-change:dd:02",
+    "quant.percentage.percentage-change:dd:03",
+    "quant.percentage.percentage-change:dd:04",
+    "quant.percentage.percentage-change:dd:05",
+    "quant.percentage.percentage-change:dd:06"
+   ],
+   "estimated_minutes": 5
+  },
+  {
+   "id": "bite-2",
+   "title": {
+    "en": "New value and the other base",
+    "hi": "नया मान और दूसरा आधार"
+   },
+   "subtopic": "quant.percentage.percentage-change.new-value",
+   "card_ids": [
+    "quant.percentage.percentage-change:dd:07",
+    "quant.percentage.percentage-change:dd:08",
+    "quant.percentage.percentage-change:dd:09",
+    "quant.percentage.percentage-change:dd:10"
+   ],
+   "estimated_minutes": 4
+  },
+  {
+   "id": "bite-3",
+   "title": {
+    "en": "Price, buying and a rise then a fall",
+    "hi": "कीमत, खरीद और वृद्धि-कमी"
+   },
+   "subtopic": "quant.percentage.percentage-change.price-consumption",
+   "card_ids": [
+    "quant.percentage.percentage-change:dd:11",
+    "quant.percentage.percentage-change:dd:12",
+    "quant.percentage.percentage-change:dd:13",
+    "quant.percentage.percentage-change:dd:14",
+    "quant.percentage.percentage-change:dd:15",
+    "quant.percentage.percentage-change:dd:16",
+    "quant.percentage.percentage-change:dd:17",
+    "quant.percentage.percentage-change:dd:18"
+   ],
+   "estimated_minutes": 8
+  }
+ ]
+}

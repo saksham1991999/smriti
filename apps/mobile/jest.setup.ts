@@ -18,3 +18,10 @@ jest.mock('expo-notifications', () => ({
   AndroidImportance: { DEFAULT: 3 },
   SchedulableTriggerInputTypes: { DATE: 'date' },
 }));
+// expo-audio and expo-screen-orientation have no native module in Node: silent stand-ins here
+// (test/lesson-media.ui.test.tsx mocks them again to check the calls).
+jest.mock('expo-audio', () => ({
+  createAudioPlayer: jest.fn(() => ({ replace: jest.fn(), play: jest.fn(), pause: jest.fn(), seekTo: jest.fn(async () => undefined), addListener: jest.fn(() => ({ remove: jest.fn() })) })),
+  setAudioModeAsync: jest.fn(async () => undefined),
+}));
+jest.mock('expo-screen-orientation', () => ({ lockAsync: jest.fn(async () => undefined), OrientationLock: { DEFAULT: 0, PORTRAIT_UP: 3 } }));

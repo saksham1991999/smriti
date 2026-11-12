@@ -1,0 +1,108 @@
+{
+ "schema": "cheat_sheet@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:lesson-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "Cheat sheet for the topic. Hindi written for this file.",
+ "id": "cs.quant.percentage.percentage-applications",
+ "scope": "topic",
+ "topic": "quant.percentage.percentage-applications",
+ "title": {
+  "en": "Salary, Tables and Pie Charts",
+  "hi": "वेतन, तालिकाएँ और पाई चार्ट"
+ },
+ "concepts": [
+  "quant.percentage.percentage-applications.salary-change.salary-change-order",
+  "quant.percentage.percentage-applications.table-base.table-base",
+  "quant.percentage.percentage-applications.pie-chart.pie-sector-value"
+ ],
+ "key_ideas": [
+  {
+   "en": "Each salary change is a percent of the salary at its step.",
+   "hi": "हर वेतन परिवर्तन उस चरण के वेतन का प्रतिशत है।"
+  },
+  {
+   "en": "Name the base of a table percent before you divide.",
+   "hi": "तालिका प्रतिशत में भाग देने से पहले आधार का नाम तय करें।"
+  },
+  {
+   "en": "Pie sector value = percent/100 × total; angle = percent × 3.6°.",
+   "hi": "पाई खंड का मान = प्रतिशत/100 × कुल; कोण = प्रतिशत × 3.6°।"
+  }
+ ],
+ "formulas": [
+  {
+   "name": {
+    "en": "Salary after a change",
+    "hi": "परिवर्तन के बाद वेतन"
+   },
+   "latex": "\\text{new} = \\text{current} \\times \\left(1 \\pm \\frac{r}{100}\\right)",
+   "concept": "quant.percentage.percentage-applications.salary-change.salary-change-order"
+  },
+  {
+   "name": {
+    "en": "Percent from a table",
+    "hi": "तालिका से प्रतिशत"
+   },
+   "latex": "\\frac{\\text{part}}{\\text{base}} \\times 100",
+   "concept": "quant.percentage.percentage-applications.table-base.table-base"
+  },
+  {
+   "name": {
+    "en": "Pie sector value",
+    "hi": "पाई खंड का मान"
+   },
+   "latex": "\\frac{\\text{percent}}{100} \\times \\text{total}",
+   "concept": "quant.percentage.percentage-applications.pie-chart.pie-sector-value"
+  }
+ ],
+ "mnemonics": [],
+ "traps": [
+  {
+   "mistake": {
+    "en": "Using the original salary for each raise.",
+    "hi": "हर वृद्धि पर मूल वेतन लेना।"
+   },
+   "correct": {
+    "en": "Use the current salary.",
+    "hi": "चालू वेतन लें।"
+   }
+  },
+  {
+   "mistake": {
+    "en": "Using the wrong base in a table.",
+    "hi": "तालिका में गलत आधार लेना।"
+   },
+   "correct": {
+    "en": "Read the question for the base.",
+    "hi": "प्रश्न से आधार पढ़ें।"
+   }
+  }
+ ]
+}

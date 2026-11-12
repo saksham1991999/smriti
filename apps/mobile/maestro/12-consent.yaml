@@ -1,0 +1,120 @@
+# Guardian consent for a 13 to 17 year old (fake API): AUTH-18, AUTH-21 (QR, then cancel), and
+# the same-phone handoff AUTH-19 to AUTH-20 to AUTH-23. Not run in this branch: no simulator was
+# used; Jest covers the same steps (test/guardian.ui.test.tsx).
+appId: ${APP_ID}
+name: Guardian consent
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: ONB-01
+    timeout: 30000
+- tapOn:
+    id: start-en
+- tapOn:
+    id: goal-school
+- tapOn:
+    id: class-9
+- tapOn:
+    id: goal-continue
+    enabled: true
+- runFlow:
+    when:
+      visible:
+        id: birth-decline
+    commands:
+      - tapOn:
+          id: birth-decline
+- tapOn:
+    id: level-starting
+- tapOn:
+    id: level-continue
+- tapOn:
+    id: buddy-continue
+- tapOn:
+    id: seed-pot
+- tapOn:
+    id: seed-start
+- extendedWaitUntil:
+    visible:
+      id: lesson-player
+    timeout: 20000
+- runFlow: subflows/play-lesson.yaml
+- extendedWaitUntil:
+    visible:
+      id: ONB-14
+    timeout: 20000
+- tapOn:
+    id: first-win-continue
+- tapOn:
+    id: goal-set
+- tapOn:
+    id: reminder-not-now
+- tapOn:
+    id: tab-bar-me
+- tapOn:
+    id: me-google
+- tapOn:
+    id: google-button
+- tapOn:
+    id: dev-email
+- inputText: teen-simulator@example.test
+- tapOn:
+    id: dev-name
+- inputText: Aarav
+- tapOn:
+    id: dev-submit
+- extendedWaitUntil:
+    visible:
+      id: AUTH-06
+    timeout: 20000
+- tapOn:
+    id: auth-done
+# Send a link: the QR shows and the request can be cancelled.
+- openLink: ${SCHEME}://consent/ask?scope=social&from=/me
+- extendedWaitUntil:
+    visible:
+      id: AUTH-18
+    timeout: 10000
+- tapOn:
+    id: auth18-link
+- extendedWaitUntil:
+    visible:
+      id: auth21-qr
+    timeout: 10000
+- assertVisible:
+    id: auth21-waiting
+- tapOn:
+    id: auth21-cancel
+# My parent is here: the guardian signs in on this phone and agrees.
+- openLink: ${SCHEME}://consent/ask?scope=social&from=/me
+- tapOn:
+    id: auth18-handoff
+- tapOn:
+    id: auth19-they-have-it
+- tapOn:
+    id: guardian-google
+- tapOn:
+    id: guardian-dev-email
+- inputText: guardian-simulator@example.test
+- tapOn:
+    id: guardian-dev-name
+- inputText: Sunita
+- tapOn:
+    id: guardian-dev-submit
+- extendedWaitUntil:
+    visible:
+      id: AUTH-20
+    timeout: 10000
+- tapOn:
+    id: auth20-declaration
+- tapOn:
+    id: auth20-agree
+- extendedWaitUntil:
+    visible:
+      id: auth20-done
+    timeout: 10000
+- tapOn:
+    id: auth20-given-back
+- assertVisible: Your guardian said yes!

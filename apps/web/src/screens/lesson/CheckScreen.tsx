@@ -69,7 +69,7 @@ function CheckRun({ prepared, subjects, loaded }: { prepared: PreparedCheck; sub
   }, [s, prepared]);
   const lastResult = useQuery({
     queryKey: ["local", "placement-result", prepared.subject.id], enabled: prepared.kind === "placement",
-    queryFn: () => s.storage.session_state.get(placementResultKey(prepared.subject.id)),
+    queryFn: async () => (await s.storage.session_state.get(placementResultKey(prepared.subject.id))) ?? null,
   });
   const back = () => {
     if (window.history.length > 1) window.history.back();

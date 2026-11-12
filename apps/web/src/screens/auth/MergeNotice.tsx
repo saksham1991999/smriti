@@ -5,7 +5,7 @@
  */
 import { useEffect } from "react";
 import { useAppStore } from "@smriti/app-core/react";
-import { Button, Dialog, Icon, Illustration, Text, type IconName } from "@smriti/ui-web";
+import { Button, Dialog, Icon, PetView, Text, type IconName } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
 import { readMerge } from "../../lib/auth";
 import { useI18n } from "../../lib/i18n";
@@ -127,12 +127,12 @@ export function MergeNotice() {
       testID="auth-08"
     >
       <div className="flex flex-col gap-4">
-        <Illustration
-          name={pet?.species === "dog" ? "dog-celebrate" : "cat-celebrate"}
-          width={160}
-          height={160}
-          className="mx-auto"
+        <PetView
+          species={pet?.species === "dog" ? "dog" : "cat"}
+          mood="excited"
+          size={160}
           decorative
+          className="mx-auto"
         />
         {done && result.stats && <Rows stats={result.stats} petName={pet?.name ?? ""} />}
         <Button label={t("auth:AUTH-08.great")} onPress={close} testID="auth-08-great" />

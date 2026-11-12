@@ -169,26 +169,43 @@ export function usePatchPrefs() {
 export const hhmm = (v: string | null | undefined) => (v ? v.slice(0, 5) : null);
 
 /**
- * A push's deep link (NTF-01, the flow doc §6.3 paths) as a route of this app. Unknown links open
- * Home; links for screens the web app doesn't have open their nearest parent.
+ * A push's deep link (the `deep_link` of each kind in apps/api services/notify.py) as a route of
+ * this app. Links for screens the web app doesn't have open their nearest parent; unknown links
+ * open Learn. Every result is a path this app routes, never another origin.
  */
 export function openedDeepLink(url: string | null | undefined): string {
-  const path = (url ?? "").split("?")[0] ?? "";
-  const m = (re: RegExp) => path.match(re);
-  if (path === "/review" || path.startsWith("/review")) return "/review";
+  const [path = "", query = ""] = (url ?? "").split("?");
+  const id = (re: RegExp) => path.match(re)?.[1];
+  // weak_area: /review?topic={topic_id} (the Review route reads `topic`).
+  if (path === "/review" || path.startsWith("/review/")) return query ? `/review?${query}` : "/review";
   if (path === "/challenge") return "/practice/challenge";
-  let x = m(/^\/mock\/([^/]+)$/);
-  if (x) return `/practice/mock/${x[1]}`;
+  if (path === "/plan") return "/plan";
+  const mock = id(/^\/mock\/([^/]+)$/);
+  if (mock) return `/practice/mock/${mock}`;
   if (path.startsWith("/mock/")) return "/practice/mocks";
-  if (path === "/friends" || path.startsWith("/social")) return "/social";
-  x = m(/^\/duel\/([^/]+)$/);
-  if (x) return `/social/duel/${x[1]}`;
+  // mock_reminder points at the live room (services/notify.py sends /live/{id}).
+  const live = id(/^\/live\/([^/]+)$/);
+  if (live) return `/practice/live/${live}`;
+  // friend_*, duo_invite, squad_quest_done, league_*: /friends.
+  if (path === "/friends" || path === "/social") return "/friends";
+  // duel_challenge, duel_result: /duel/{code}; the room is opened by its code.
+  const duel = id(/^\/duel\/([^/]+)$/);
+  if (duel) return `/social/duel/${duel}`;
+  // Share links and guardian_link_request (/guardian/link-requests/{id}) have their own routes.
+  if (/^\/(?:invite|squad|deck|guardian\/link|guardian\/link-requests)\/[^/]+$/.test(path)) return path;
   if (path === "/pro") return "/pro?source=notification";
   if (path.startsWith("/pro/")) return "/me/plan";
-  if (path === "/parent") return "/parent";
+  // parent_* kinds: /parent; the weekly email adds ?learner={id}.
+  if (path === "/parent") {
+    const learner = new URLSearchParams(query).get("learner");
+    return learner ? `/parent/${encodeURIComponent(learner)}/report` : "/parent";
+  }
   if (path.startsWith("/guardian/requests/")) return "/guardian/link";
-  if (path === "/garden" || path === "/pet" || path.startsWith("/books/")) return "/me";
+  // export_ready (/exports/{id}, formerly /books/{id}): the exports list, newest first.
+  if (/^\/(?:exports|books)\/[^/]+$/.test(path)) return "/me/exports";
+  if (path === "/garden" || path === "/pet") return "/me";
   if (path.startsWith("/privacy/")) return "/me/settings";
+  // /home and anything unknown.
   return "/learn";
 }
 

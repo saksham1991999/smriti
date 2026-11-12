@@ -70,7 +70,7 @@ function ChallengePlay({ c, onUpdate }: { c: DailyChallenge; onUpdate: (c: Daily
   const stoppedAt = useRef<number | null>(null);
   const key = useRef(s.newId());
   const q = useMemo(() => (c.question ? withEmptyKey(localizeQuestion(c.question, locale)) : null), [c.question, locale]);
-  const bundle = useMemo(() => stubBundle(locale, q ? [q] : []), [locale, q]);
+  const bundle = useMemo(() => stubBundle(locale, q ? [q] : [], c.media), [locale, q, c.media]);
   const startedAt = c.started_at ? Date.parse(c.started_at) : null;
 
   const start = async () => {
@@ -90,6 +90,7 @@ function ChallengePlay({ c, onUpdate }: { c: DailyChallenge; onUpdate: (c: Daily
     const res = await answerChallenge(s, c.id, { answer: draft, confidence, ms: stoppedAt.current - startedAt, tz: timeZone() }, key.current);
     setSending(false);
     if (!res) return toast.show(t("practice:WEB-06.answer_not_saved"), { tone: "error" });
+    void s.planStore.getState().markDoneLocal("daily_challenge");
     onUpdate(res);
   };
 
@@ -158,7 +159,7 @@ function ChallengeResult({ c }: { c: DailyChallenge }) {
     const sol = (c.solution ?? {}) as { answer?: unknown; solution?: unknown };
     return { ...base, answer: sol.answer, solution: sol.solution ? localizeQuestion(sol.solution, locale) : undefined } as unknown as ReturnType<typeof localizeQuestion>;
   }, [c, locale]);
-  const bundle = useMemo(() => stubBundle(locale, q ? [q] : []), [locale, q]);
+  const bundle = useMemo(() => stubBundle(locale, q ? [q] : [], c.media), [locale, q, c.media]);
   const ws = q ? workedSolution(q) : null;
   const nextAt = Date.parse(c.closes_at);
   const minPlayers = board.data?.min_players_for_rank ?? r.min_players_for_rank;

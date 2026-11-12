@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "The Smriti web app: React 19 + Vite SPA on the shared packages (TRD \u00a74.2).",
+  "description": "The Smriti web app: React 19 + Vite SPA on the shared packages (TRD §4.2).",
   "scripts": {
     "predev": "pnpm --filter @smriti/tokens build && pnpm run assets",
     "dev": "vite --mode fake",
@@ -45,6 +45,7 @@
     "i18next-icu": "2.4.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "toqr": "0.1.1",
     "zustand": "5.0.15"
   },
   "devDependencies": {

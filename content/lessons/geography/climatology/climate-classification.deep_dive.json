@@ -1,0 +1,665 @@
+{
+  "schema": "lesson@1",
+  "id": "geography.climatology.climate-classification:deep_dive",
+  "topic": "geography.climatology.climate-classification",
+  "mode": "deep_dive",
+  "estimated_minutes": 16,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.climatology.climate-classification.koeppen-code.empirical-classification",
+    "geography.climatology.climate-classification.koeppen-code.letter-code",
+    "geography.climatology.climate-classification.koeppen-code.five-groups",
+    "geography.climatology.climate-classification.koeppen-code.reading-a-code",
+    "geography.climatology.climate-classification.koeppen-code.scheme-limits",
+    "geography.climatology.climate-classification.group-a-and-b.a-tropical-rule",
+    "geography.climatology.climate-classification.group-a-and-b.af-am-aw",
+    "geography.climatology.climate-classification.group-a-and-b.b-dry-rule",
+    "geography.climatology.climate-classification.group-c-d-e.mediterranean-cs",
+    "geography.climatology.climate-classification.group-c-d-e.cfa-cfb",
+    "geography.climatology.climate-classification.group-c-d-e.d-cold",
+    "geography.climatology.climate-classification.group-c-d-e.e-polar"
+  ],
+  "bites": [
+    {
+      "id": "the-code",
+      "title": {
+        "en": "The code and the five groups",
+        "hi": "कोड और पाँच समूह"
+      },
+      "subtopic": "geography.climatology.climate-classification.koeppen-code",
+      "card_ids": [
+        "geography.climatology.climate-classification:dd:01",
+        "geography.climatology.climate-classification:dd:02",
+        "geography.climatology.climate-classification:dd:03",
+        "geography.climatology.climate-classification:dd:04",
+        "geography.climatology.climate-classification:dd:05",
+        "geography.climatology.climate-classification:dd:06",
+        "geography.climatology.climate-classification:dd:07",
+        "geography.climatology.climate-classification:dd:08",
+        "geography.climatology.climate-classification:dd:09"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "tropical-and-dry",
+      "title": {
+        "en": "Tropical and dry groups",
+        "hi": "उष्णकटिबंधीय और शुष्क समूह"
+      },
+      "subtopic": "geography.climatology.climate-classification.group-a-and-b",
+      "card_ids": [
+        "geography.climatology.climate-classification:dd:10",
+        "geography.climatology.climate-classification:dd:11",
+        "geography.climatology.climate-classification:dd:12",
+        "geography.climatology.climate-classification:dd:13",
+        "geography.climatology.climate-classification:dd:14",
+        "geography.climatology.climate-classification:dd:15",
+        "geography.climatology.climate-classification:dd:16"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "temperate-cold-polar",
+      "title": {
+        "en": "Temperate, cold and polar groups",
+        "hi": "शीतोष्ण, ठंडा और ध्रुवीय समूह"
+      },
+      "subtopic": "geography.climatology.climate-classification.group-c-d-e",
+      "card_ids": [
+        "geography.climatology.climate-classification:dd:17",
+        "geography.climatology.climate-classification:dd:18",
+        "geography.climatology.climate-classification:dd:19",
+        "geography.climatology.climate-classification:dd:20",
+        "geography.climatology.climate-classification:dd:21",
+        "geography.climatology.climate-classification:dd:22"
+      ],
+      "estimated_minutes": 5
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.climatology.climate-classification:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.climatology.climate-classification.koeppen-code.empirical-classification",
+        "geography.climatology.climate-classification.koeppen-code.five-groups"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A scorecard for the world's weather",
+        "hi": "दुनिया के मौसम का स्कोरकार्ड"
+      },
+      "body": {
+        "en": "A cricket scorecard turns a whole day of play into a few symbols. Once you know the symbols, one line tells you the score, the overs and the wickets. Koeppen's climate code works the same way. Every place on earth gets a few letters, and one line tells you how hot it is, when the rain stops and how hot the summer gets. This topic teaches you to read those letters.",
+        "hi": "क्रिकेट का स्कोरकार्ड पूरे दिन का खेल कुछ संकेतों में बदल देता है। संकेत जान लेने पर एक पंक्ति से स्कोर, ओवर और विकेट पता चल जाते हैं। कोपेन का जलवायु कोड भी वैसे ही काम करता है। पृथ्वी पर हर स्थान को कुछ अक्षर मिलते हैं, और एक पंक्ति बताती है कि वहाँ कितनी गर्मी है, वर्षा कब रुकती है और ग्रीष्म कितना गर्म होता है। यह विषय उन अक्षरों को पढ़ना सिखाता है।"
+      },
+      "media": "img.climatology.koeppen-group-bands"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.koeppen-code.empirical-classification"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Empirical: built from measurements",
+        "hi": "अनुभवजन्य: मापों से बनी"
+      },
+      "body": {
+        "en": "Koeppen's scheme is empirical. It is built from measured mean monthly and mean annual temperature and rainfall, and not from the winds or the pressure belts that cause a climate. Koeppen noticed that vegetation follows climate closely, so he moved his limits until they fitted the boundaries of vegetation. Each climate then got a capital letter for its group and small letters for its type.",
+        "hi": "कोपेन की योजना अनुभवजन्य (empirical) है। यह मापे गए औसत मासिक और औसत वार्षिक तापमान तथा वर्षा से बनी है, उन पवनों या दाब पेटियों से नहीं जो जलवायु बनाती हैं। कोपेन ने देखा कि वनस्पति जलवायु का निकट अनुसरण करती है, इसलिए उसने अपनी सीमाएँ तब तक खिसकाईं जब तक वे वनस्पति की सीमाओं से मेल न खाएँ। फिर हर जलवायु को समूह के लिए एक बड़ा अक्षर और प्रकार के लिए छोटे अक्षर मिले।"
+      },
+      "media": "img.climatology.pressure-belts-globe",
+      "highlights": [
+        {
+          "term": {
+            "en": "Empirical classification",
+            "hi": "अनुभवजन्य वर्गीकरण"
+          },
+          "definition": {
+            "en": "A classification built from measured data, not from the causes of the thing classified.",
+            "hi": "मापे गए आँकड़ों से बना वर्गीकरण, वर्गीकृत वस्तु के कारणों से नहीं।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.koeppen-code.letter-code"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Three letters, three questions",
+        "hi": "तीन अक्षर, तीन प्रश्न"
+      },
+      "body": {
+        "en": "Read a Koeppen code in order. The first letter is the group: how hot or how dry the place is overall. The second letter is the dry season: f means no dry season, m a monsoon with a short dry season, s a dry summer and w a dry winter. The third letter is the summer heat: a, b, c and d mark less and less warmth. Group B follows a different order: the second letter is W desert or S steppe, and the third is h hot low latitude or k cold middle latitude. Group E has only two letters, T tundra and F ice cap.",
+        "hi": "कोपेन कोड क्रम से पढ़ें। पहला अक्षर समूह है: वह स्थान कुल मिलाकर कितना गर्म या कितना शुष्क है। दूसरा अक्षर शुष्क मौसम है: f का अर्थ कोई शुष्क मौसम नहीं, m का अर्थ छोटे शुष्क मौसम वाला मानसून, s का अर्थ शुष्क ग्रीष्म और w का अर्थ शुष्क शीत। तीसरा अक्षर ग्रीष्म की गर्मी है: a, b, c और d घटती गर्मी बताते हैं। समूह B का क्रम अलग है: दूसरा अक्षर W मरुस्थल या S स्टेपी है, और तीसरा h गर्म निम्न अक्षांश या k ठंडा मध्य अक्षांश। समूह E में केवल दो अक्षर हैं, T टुंड्रा और F हिमटोप।"
+      },
+      "media": "img.climatology.koeppen-group-bands"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:04",
+      "type": "interactive",
+      "concepts": [
+        "geography.climatology.climate-classification.koeppen-code.five-groups"
+      ],
+      "depth": 1,
+      "prompt": {
+        "en": "Sort each rule into the Koeppen group it defines.",
+        "hi": "हर नियम को उसी कोपेन समूह में रखें जिसे वह परिभाषित करता है।"
+      },
+      "widget": "drag_sort",
+      "config": {
+        "items": [
+          {
+            "id": "every-month-18",
+            "text": {
+              "en": "Every month averages 18°C or more.",
+              "hi": "हर महीने का औसत 18°C या अधिक।"
+            }
+          },
+          {
+            "id": "less-rain-than-evaporation",
+            "text": {
+              "en": "Less rain falls than can evaporate.",
+              "hi": "वर्षा उतनी नहीं होती जितनी वाष्पित हो सकती है।"
+            }
+          },
+          {
+            "id": "coldest-above-minus3",
+            "text": {
+              "en": "The coldest month is above -3°C and below 18°C.",
+              "hi": "सबसे ठंडा महीना -3°C से ऊपर और 18°C से नीचे।"
+            }
+          },
+          {
+            "id": "coldest-minus3-or-below",
+            "text": {
+              "en": "The coldest month is -3°C or below.",
+              "hi": "सबसे ठंडा महीना -3°C या उससे नीचे।"
+            }
+          },
+          {
+            "id": "no-month-above-10",
+            "text": {
+              "en": "No month is above 10°C.",
+              "hi": "कोई महीना 10°C से ऊपर नहीं।"
+            }
+          }
+        ],
+        "bins": [
+          {
+            "id": "tropical-a",
+            "label": {
+              "en": "A tropical",
+              "hi": "A उष्णकटिबंधीय"
+            }
+          },
+          {
+            "id": "dry-b",
+            "label": {
+              "en": "B dry",
+              "hi": "B शुष्क"
+            }
+          },
+          {
+            "id": "warm-temperate-c",
+            "label": {
+              "en": "C warm temperate",
+              "hi": "C शीतोष्ण"
+            }
+          },
+          {
+            "id": "cold-d-or-polar-e",
+            "label": {
+              "en": "D cold or E polar",
+              "hi": "D ठंडा या E ध्रुवीय"
+            }
+          }
+        ],
+        "answer": [
+          {
+            "item": "every-month-18",
+            "bin": "tropical-a"
+          },
+          {
+            "item": "less-rain-than-evaporation",
+            "bin": "dry-b"
+          },
+          {
+            "item": "coldest-above-minus3",
+            "bin": "warm-temperate-c"
+          },
+          {
+            "item": "coldest-minus3-or-below",
+            "bin": "cold-d-or-polar-e"
+          },
+          {
+            "item": "no-month-above-10",
+            "bin": "cold-d-or-polar-e"
+          }
+        ]
+      },
+      "feedback": {
+        "correct": {
+          "en": "Right. Four groups are defined by temperature, and B alone by rainfall. D and E both lack a warm month.",
+          "hi": "सही। चार समूह तापमान से परिभाषित हैं, और अकेला B वर्षा से। D और E दोनों में गर्म महीना नहीं होता।"
+        },
+        "wrong": {
+          "en": "Check the number in the rule: 18°C, 10°C and -3°C belong to different groups.",
+          "hi": "नियम का अंक देखें: 18°C, 10°C और -3°C अलग-अलग समूहों के हैं।"
+        }
+      }
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.koeppen-code.five-groups"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Five groups, four thresholds",
+        "hi": "पाँच समूह, चार सीमाएँ"
+      },
+      "body": {
+        "en": "A tropical: the coldest month averages 18°C or more. E polar: no month is above 10°C. Between them, C warm temperate has its coldest month above -3°C and below 18°C, with at least one month above 10°C. D cold has its coldest month at -3°C or below, and still at least one month above 10°C. B dry is the only group defined by rainfall: less falls than can evaporate. A, C, D and E are humid.",
+        "hi": "A उष्णकटिबंधीय: सबसे ठंडे महीने का औसत 18°C या अधिक। E ध्रुवीय: कोई महीना 10°C से ऊपर नहीं। इनके बीच, C शीतोष्ण का सबसे ठंडा महीना -3°C से ऊपर और 18°C से नीचे है, कम से कम एक महीना 10°C से ऊपर। D ठंडे का सबसे ठंडा महीना -3°C या नीचे है, और फिर भी कम से कम एक महीना 10°C से ऊपर। B शुष्क अकेला समूह है जो वर्षा से परिभाषित है: उतनी वर्षा नहीं होती जितनी वाष्पित हो सकती है। A, C, D और E आर्द्र हैं।"
+      },
+      "media": "img.climatology.koeppen-group-bands"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.koeppen-code.reading-a-code"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Read two codes out loud",
+        "hi": "दो कोड ज़ोर से पढ़ें"
+      },
+      "body": {
+        "en": "Cwa: C warm temperate, w a dry winter, a a hot summer. This is the type of the North Indian plains, which have a hot summer, a dry winter and a warm wet season. BWh: B dry, W desert, h hot low latitude. This is the type of the Sahara and of the Thar. Read the letters as positions in a fixed order, never as the first letters of a word. Am is not Mediterranean: m is monsoon.",
+        "hi": "Cwa: C शीतोष्ण, w शुष्क शीत, a गर्म ग्रीष्म। यह उत्तर भारतीय मैदानों का प्रकार है, जहाँ गर्म ग्रीष्म, शुष्क शीत और आर्द्र गर्म मौसम होता है। BWh: B शुष्क, W मरुस्थल, h गर्म निम्न अक्षांश। यह सहारा और थार का प्रकार है। अक्षरों को निश्चित क्रम में स्थान मानकर पढ़ें, किसी शब्द के पहले अक्षर की तरह कभी नहीं। Am भूमध्यसागरीय नहीं है: m मानसून है।"
+      },
+      "media": "img.climatology.loo-plain"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:07",
+      "type": "worked_example",
+      "concepts": [
+        "geography.climatology.climate-classification.koeppen-code.reading-a-code"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "What does the code Cfb say about a place?",
+        "hi": "कोड Cfb किसी स्थान के बारे में क्या बताता है?"
+      },
+      "solution_steps": [
+        {
+          "en": "First letter C: warm temperate, so the coldest month is above -3°C and below 18°C, with at least one month above 10°C.",
+          "hi": "पहला अक्षर C: शीतोष्ण, इसलिए सबसे ठंडा महीना -3°C से ऊपर और 18°C से नीचे, कम से कम एक महीना 10°C से ऊपर।"
+        },
+        {
+          "en": "Second letter f: no dry season, so rain falls in every month.",
+          "hi": "दूसरा अक्षर f: कोई शुष्क मौसम नहीं, इसलिए हर महीने वर्षा होती है।"
+        },
+        {
+          "en": "Third letter b: a warm summer, cooler than the a type.",
+          "hi": "तीसरा अक्षर b: गर्म ग्रीष्म, a प्रकार से ठंडा।"
+        },
+        {
+          "en": "Name the type: Cfb is the marine west coast type, as in north-west Europe.",
+          "hi": "प्रकार का नाम: Cfb समुद्री पश्चिमी तट प्रकार है, जैसे उत्तर-पश्चिम यूरोप में।"
+        }
+      ],
+      "answer": {
+        "en": "Cfb: warm temperate, rain in every month, a warm summer, marine west coast.",
+        "hi": "Cfb: शीतोष्ण, हर महीने वर्षा, गर्म ग्रीष्म, समुद्री पश्चिमी तट।"
+      },
+      "common_trap": {
+        "en": "Do not stop at the first letter. C alone says only that the winters are mild.",
+        "hi": "पहले अक्षर पर न रुकें। अकेला C केवल यह बताता है कि शीत हल्की है।"
+      }
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.koeppen-code.scheme-limits"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "What the code cannot show",
+        "hi": "कोड क्या नहीं दिखा सकता"
+      },
+      "body": {
+        "en": "The code holds averages of temperature and rainfall only. Wind, cloudiness, humidity and the force of the rain are not in it. So the same type can appear in widely separated parts of the world, and the code describes a climate without saying what causes it. For the cause of a climate, look at the pressure belts and winds, which are a different topic.",
+        "hi": "कोड में केवल तापमान और वर्षा के औसत हैं। पवन, बादल, आर्द्रता और वर्षा की तीव्रता इसमें नहीं हैं। इसलिए एक ही प्रकार दुनिया के दूर-दूर के भागों में मिल सकता है, और कोड जलवायु का वर्णन करता है, उसका कारण नहीं बताता। किसी जलवायु का कारण जानने के लिए दाब पेटियाँ और पवनें देखें, जो अलग विषय है।"
+      },
+      "media": "img.climatology.sinking-dry-air"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:09",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.climate-classification.koeppen-code.empirical-classification",
+        "geography.climatology.climate-classification.koeppen-code.letter-code",
+        "geography.climatology.climate-classification.koeppen-code.five-groups",
+        "geography.climatology.climate-classification.koeppen-code.reading-a-code",
+        "geography.climatology.climate-classification.koeppen-code.scheme-limits"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Koeppen's scheme is empirical: it uses measured temperature and rainfall, with the limits fitted to vegetation.",
+          "hi": "कोपेन की योजना अनुभवजन्य है: यह मापे गए तापमान और वर्षा का उपयोग करती है, सीमाएँ वनस्पति से मिलाई गई हैं।"
+        },
+        {
+          "en": "First letter is the group: A, B, C, D or E. Second letter is the dry season: f, m, s, w; in B, W desert or S steppe. Third letter is the heat: a, b, c, d; in B, h or k.",
+          "hi": "पहला अक्षर समूह: A, B, C, D या E। दूसरा अक्षर शुष्क मौसम: f, m, s, w; B में W मरुस्थल या S स्टेपी। तीसरा अक्षर गर्मी: a, b, c, d; B में h या k।"
+        },
+        {
+          "en": "Thresholds: A every month 18°C or more; C coldest month above -3°C and below 18°C; D coldest month -3°C or below; E no month above 10°C; B less rain than can evaporate.",
+          "hi": "सीमाएँ: A हर महीना 18°C या अधिक; C सबसे ठंडा महीना -3°C से ऊपर और 18°C से नीचे; D सबसे ठंडा महीना -3°C या नीचे; E कोई महीना 10°C से ऊपर नहीं; B वर्षा वाष्पन से कम।"
+        },
+        {
+          "en": "Cwa is the North Indian plains type and BWh the Sahara and Thar type.",
+          "hi": "Cwa उत्तर भारतीय मैदानों का प्रकार है और BWh सहारा तथा थार का प्रकार।"
+        },
+        {
+          "en": "The code leaves out wind, cloud, humidity and rain intensity, so it describes a climate without explaining it.",
+          "hi": "कोड पवन, बादल, आर्द्रता और वर्षा की तीव्रता छोड़ देता है, इसलिए वह जलवायु का वर्णन करता है, व्याख्या नहीं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.group-a-and-b.a-tropical-rule"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Group A: no winter at all",
+        "hi": "समूह A: शीतकाल ही नहीं"
+      },
+      "body": {
+        "en": "A climate is tropical: every month averages 18°C or more, so there is no winter. The yearly range of temperature is small, and the rain is heavy. These places sit near the equator, between the tropics, where the sun is high all year and the rising air of the equatorial belt gives rain.",
+        "hi": "A जलवायु उष्णकटिबंधीय है: हर महीने का औसत 18°C या अधिक, इसलिए शीतकाल नहीं। वार्षिक तापान्तर छोटा है, और वर्षा भारी है। ये स्थान भूमध्य रेखा के पास, उष्णकटिबंधों के बीच हैं, जहाँ साल भर सूर्य ऊँचा रहता है और भूमध्य पेटी की ऊपर उठती हवा वर्षा देती है।"
+      },
+      "media": "img.climatology.rising-air-equator"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.group-a-and-b.af-am-aw"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Af: rain in every month",
+        "hi": "Af: हर महीने वर्षा"
+      },
+      "body": {
+        "en": "Af is tropical wet, the rainforest type. Rain falls in every month, mostly as afternoon thunder showers, and the yearly range of temperature is negligible. The Amazon basin is the standard example. Af places carry tropical evergreen forest.",
+        "hi": "Af उष्णकटिबंधीय आर्द्र है, वर्षावन प्रकार। हर महीने वर्षा होती है, मुख्यतः दोपहर की गरज-बौछारों के रूप में, और वार्षिक तापान्तर नगण्य है। अमेज़न बेसिन इसका मानक उदाहरण है। Af स्थानों पर उष्णकटिबंधीय सदाबहार वन होते हैं।"
+      },
+      "media": "img.climatology.koeppen-rainforest-af"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.group-a-and-b.af-am-aw"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Am: the monsoon type",
+        "hi": "Am: मानसून प्रकार"
+      },
+      "body": {
+        "en": "Am is tropical monsoon: heavy rain in the wet season and a short dry season. The monsoon lands of South and South-east Asia are the example. The second letter m means monsoon. It does not mean Mediterranean, which is the Cs type with a dry summer.",
+        "hi": "Am उष्णकटिबंधीय मानसून है: आर्द्र मौसम में भारी वर्षा और छोटा शुष्क मौसम। दक्षिण और दक्षिण-पूर्व एशिया के मानसून प्रदेश उदाहरण हैं। दूसरा अक्षर m मानसून है। इसका अर्थ भूमध्यसागरीय नहीं है, जो शुष्क ग्रीष्म वाला Cs प्रकार है।"
+      },
+      "media": "img.climatology.koeppen-monsoon-coast-am"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.group-a-and-b.af-am-aw"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Aw: wet and dry savanna",
+        "hi": "Aw: आर्द्र-शुष्क सवाना"
+      },
+      "body": {
+        "en": "Aw is tropical wet and dry, the savanna type. It gets less rain than Af and Am, the rain is more variable, and the dry season is long. It lies in the belts north and south of the rainforest, and it carries deciduous forest and tree-studded grassland.",
+        "hi": "Aw उष्णकटिबंधीय आर्द्र-शुष्क है, सवाना प्रकार। इसे Af और Am से कम वर्षा मिलती है, वर्षा अधिक अनियमित है, और शुष्क मौसम लंबा है। यह वर्षावन के उत्तर और दक्षिण की पेटियों में पड़ता है, और वहाँ पर्णपाती वन तथा पेड़ों वाली घासभूमि होती है।"
+      },
+      "media": "img.climatology.koeppen-savanna-aw"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.group-a-and-b.b-dry-rule"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Group B: dry, desert and steppe",
+        "hi": "समूह B: शुष्क, मरुस्थल और स्टेपी"
+      },
+      "body": {
+        "en": "B is the only dry group: too little rain falls for plant growth, and less falls than can evaporate. W is desert, S is steppe, the semi-arid grassland that gets a little more rain. B climates cover large areas between about 15° and 60° in both hemispheres. At 15° to 30° they lie under the subtropical highs, where sinking air stops the rain; at 35° to 60° they sit in continental interiors and behind mountains.",
+        "hi": "B अकेला शुष्क समूह है: पौधों के लिए वर्षा बहुत कम होती है, और वाष्पन से कम वर्षा होती है। W मरुस्थल है, S स्टेपी, अर्ध-शुष्क घासभूमि जिसे थोड़ी अधिक वर्षा मिलती है। B जलवायु दोनों गोलार्धों में लगभग 15° से 60° के बीच बड़े भागों में फैली हैं। 15° से 30° पर वे उपोष्ण उच्च दाब के नीचे हैं, जहाँ धँसती हवा वर्षा रोकती है; 35° से 60° पर वे महाद्वीपीय भीतरी भागों और पर्वतों के पीछे हैं।"
+      },
+      "media": "img.climatology.sinking-dry-air"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.group-a-and-b.b-dry-rule"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "BWh and BWk",
+        "hi": "BWh और BWk"
+      },
+      "body": {
+        "en": "In group B the third letter marks the heat. h is a hot low latitude, with a mean annual temperature above 18°C; k is a cold middle latitude, below 18°C. So BWh is a hot desert, the type of the Sahara and the Thar, and BWk is a cold desert, the type of the Gobi and of Ladakh.",
+        "hi": "समूह B में तीसरा अक्षर गर्मी बताता है। h गर्म निम्न अक्षांश है, औसत वार्षिक तापमान 18°C से ऊपर; k ठंडा मध्य अक्षांश, 18°C से नीचे। इसलिए BWh गर्म मरुस्थल है, सहारा और थार का प्रकार, और BWk ठंडा मरुस्थल, गोबी और लद्दाख का प्रकार।"
+      },
+      "media": "img.climatology.sinking-dry-air"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:16",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.climate-classification.group-a-and-b.a-tropical-rule",
+        "geography.climatology.climate-classification.group-a-and-b.af-am-aw",
+        "geography.climatology.climate-classification.group-a-and-b.b-dry-rule"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "A: every month 18°C or more, no winter, a small annual range, heavy rain.",
+          "hi": "A: हर महीना 18°C या अधिक, शीतकाल नहीं, छोटा वार्षिक तापान्तर, भारी वर्षा।"
+        },
+        {
+          "en": "Af rain every month (Amazon); Am monsoon with a short dry season (South and South-east Asia); Aw wet and dry savanna.",
+          "hi": "Af हर महीने वर्षा (अमेज़न); Am छोटे शुष्क मौसम वाला मानसून (दक्षिण और दक्षिण-पूर्व एशिया); Aw आर्द्र-शुष्क सवाना।"
+        },
+        {
+          "en": "B: dry, less rain than evaporation. W desert, S steppe. B covers about 15° to 60° in both hemispheres.",
+          "hi": "B: शुष्क, वाष्पन से कम वर्षा। W मरुस्थल, S स्टेपी। B दोनों गोलार्धों में लगभग 15° से 60° तक।"
+        },
+        {
+          "en": "h is a hot low latitude and k a cold middle latitude: BWh the Sahara and Thar, BWk the Gobi and Ladakh.",
+          "hi": "h गर्म निम्न अक्षांश और k ठंडा मध्य अक्षांश: BWh सहारा और थार, BWk गोबी और लद्दाख।"
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.group-c-d-e.mediterranean-cs"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Cs: the Mediterranean type",
+        "hi": "Cs: भूमध्यसागरीय प्रकार"
+      },
+      "body": {
+        "en": "Cs lies on the west coasts of continents at about 30° to 40°. The summer is dry and the winter is wet. In summer the subtropical high shifts over the region and its sinking air keeps the sky clear. In winter the westerlies arrive with their depressions and bring the rain. s means a dry summer, so Cs is a warm temperate type and not a cold one.",
+        "hi": "Cs महाद्वीपों के पश्चिमी तटों पर लगभग 30° से 40° पर पड़ता है। ग्रीष्म शुष्क और शीत आर्द्र होता है। गर्मियों में उपोष्ण उच्च दाब वहाँ आ जाता है और उसकी धँसती हवा आकाश साफ़ रखती है। सर्दियों में पश्चिमी पवनें अपने अवदाब के साथ आती हैं और वर्षा लाती हैं। s का अर्थ शुष्क ग्रीष्म है, इसलिए Cs शीतोष्ण प्रकार है, ठंडा नहीं।"
+      },
+      "media": "img.climatology.koeppen-mediterranean-cs"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:18",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.group-c-d-e.cfa-cfb"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Cfa and Cfb: two humid margins",
+        "hi": "Cfa और Cfb: दो आर्द्र किनारे"
+      },
+      "body": {
+        "en": "Group C warm temperate climates lie between about 30° and 50°, mainly on the eastern and western margins of continents, with warm summers and mild winters. Cfa is the humid subtropical type of the eastern margins: rain all year and a hot summer, as in eastern USA and southern China. Cfb is the marine west coast type of the western margins: rain all year and a cool summer, as in north-west Europe. f means no dry season.",
+        "hi": "समूह C की शीतोष्ण जलवायु लगभग 30° से 50° के बीच, मुख्यतः महाद्वीपों के पूर्वी और पश्चिमी किनारों पर, गर्म ग्रीष्म और हल्की शीत के साथ पड़ती हैं। Cfa पूर्वी किनारों का आर्द्र उपोष्ण प्रकार है: हर मौसम में वर्षा और गर्म ग्रीष्म, जैसे पूर्वी अमेरिका और दक्षिणी चीन में। Cfb पश्चिमी किनारों का समुद्री पश्चिमी तट प्रकार है: हर मौसम में वर्षा और शीतल ग्रीष्म, जैसे उत्तर-पश्चिम यूरोप में। f का अर्थ कोई शुष्क मौसम नहीं।"
+      },
+      "media": "img.climatology.koeppen-humid-subtropical-cfa"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:19",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.group-c-d-e.d-cold"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "D: the cold continental group",
+        "hi": "D: ठंडा महाद्वीपीय समूह"
+      },
+      "body": {
+        "en": "D climates cover large continental areas of the northern hemisphere between about 40° and 70° north. The coldest month is -3°C or below, and at least one month is above 10°C. Df has snowy winters and no dry season. Dw, mainly in north-eastern Asia, has very dry and extremely cold winters under a strong winter anticyclone.",
+        "hi": "D जलवायु उत्तरी गोलार्ध के बड़े महाद्वीपीय भागों में लगभग 40° से 70° उत्तर के बीच फैली हैं। सबसे ठंडा महीना -3°C या नीचे है, और कम से कम एक महीना 10°C से ऊपर। Df में बर्फ़ीली शीत और कोई शुष्क मौसम नहीं। Dw में, मुख्यतः उत्तर-पूर्वी एशिया में, प्रबल शीतकालीन प्रतिचक्रवात के नीचे बहुत शुष्क और अत्यधिक ठंडी शीत होती है।"
+      },
+      "media": "img.climatology.koeppen-snow-forest-df"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:20",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.group-c-d-e.e-polar"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "ET: tundra",
+        "hi": "ET: टुंड्रा"
+      },
+      "body": {
+        "en": "E climates are polar: they lie beyond about 70°, and no month is above 10°C. ET is tundra. The subsoil stays permanently frozen as permafrost, the growing season is short, and only low plants such as mosses, lichens and small flowering plants grow. E carries only two letters, so the second letter here is the temperature type T.",
+        "hi": "E जलवायु ध्रुवीय हैं: वे लगभग 70° से आगे पड़ती हैं, और कोई महीना 10°C से ऊपर नहीं। ET टुंड्रा है। उपमृदा स्थायी रूप से जमी रहती है (पर्माफ्रॉस्ट), वृद्धि का मौसम छोटा है, और केवल निम्न पौधे जैसे काई, लाइकेन और छोटे पुष्पी पौधे उगते हैं। E में केवल दो अक्षर हैं, इसलिए यहाँ दूसरा अक्षर तापमान प्रकार T है।"
+      },
+      "media": "img.climatology.koeppen-tundra-et"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:21",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.climate-classification.group-c-d-e.e-polar"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "EF: ice cap",
+        "hi": "EF: हिमटोप"
+      },
+      "body": {
+        "en": "EF is the ice cap type. Snow and ice build up year after year, and the weight deforms the ice sheets, which break and float away as icebergs. Greenland and Antarctica are the examples. F here is the temperature type, not a second letter for a dry season.",
+        "hi": "EF हिमटोप प्रकार है। बर्फ़ और हिम साल-दर-साल जमा होते रहते हैं, और भार से हिमचादरें विकृत होकर टूटती हैं और हिमशैल बनकर बह जाती हैं। ग्रीनलैंड और अंटार्कटिका उदाहरण हैं। यहाँ F तापमान प्रकार है, शुष्क मौसम का दूसरा अक्षर नहीं।"
+      },
+      "media": "img.climatology.koeppen-icecap-ef"
+    },
+    {
+      "id": "geography.climatology.climate-classification:dd:22",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.climate-classification.group-c-d-e.mediterranean-cs",
+        "geography.climatology.climate-classification.group-c-d-e.cfa-cfb",
+        "geography.climatology.climate-classification.group-c-d-e.d-cold",
+        "geography.climatology.climate-classification.group-c-d-e.e-polar"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "C: warm temperate, about 30° to 50°, on the eastern and western margins, warm summer and mild winter.",
+          "hi": "C: शीतोष्ण, लगभग 30° से 50°, पूर्वी और पश्चिमी किनारों पर, गर्म ग्रीष्म और हल्की शीत।"
+        },
+        {
+          "en": "Cs: dry summer and wet winter on west coasts at about 30° to 40°, the Mediterranean type. Cfa: eastern margins, rain all year. Cfb: marine west coast, rain all year.",
+          "hi": "Cs: पश्चिमी तटों पर लगभग 30° से 40° पर शुष्क ग्रीष्म और आर्द्र शीत, भूमध्यसागरीय प्रकार। Cfa: पूर्वी किनारे, हर मौसम में वर्षा। Cfb: समुद्री पश्चिमी तट, हर मौसम में वर्षा।"
+        },
+        {
+          "en": "D: about 40° to 70° north, coldest month -3°C or below with one month above 10°C. Df snowy, Dw dry and very severe in north-eastern Asia.",
+          "hi": "D: लगभग 40° से 70° उत्तर, सबसे ठंडा महीना -3°C या नीचे, एक महीना 10°C से ऊपर। Df बर्फ़ीला, Dw शुष्क और अत्यधिक कठोर, उत्तर-पूर्वी एशिया में।"
+        },
+        {
+          "en": "E: beyond about 70°, no month above 10°C. ET tundra with permafrost and low plants; EF ice cap in Greenland and Antarctica.",
+          "hi": "E: लगभग 70° से आगे, कोई महीना 10°C से ऊपर नहीं। ET टुंड्रा, पर्माफ्रॉस्ट और निम्न पौधे; EF हिमटोप, ग्रीनलैंड और अंटार्कटिका में।"
+        }
+      ]
+    }
+  ],
+  "status": "review",
+  "reviewed_by": null,
+  "authored_by": "skill:lesson-author",
+  "hi_source": "translation",
+  "updated": "2026-11-08",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Fundamentals of Physical Geography, Class 11, Ch 11 'World Climate and Climate Change' (Reprint 2026-27) [facts.md S1]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy211.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "BharatNotes: NCERT Ch 11 text reproduction, used to re-check the Koeppen groups, types, latitude bands and the Cwa and BWh readings [facts.md S1]",
+      "url": "https://bharatnotes.com/ncert/class-11/fundamentals-of-physical-geography/world-climate-and-climate-change/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia, 'Koppen climate classification' [facts.md S2]",
+      "url": "https://en.wikipedia.org/wiki/K%C3%B6ppen_climate_classification",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia, 'Desert climate' (BWh and BWk, the 18°C mean-annual isotherm behind h and k, the Thar and Gobi examples)",
+      "url": "https://en.wikipedia.org/wiki/Desert_climate",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia, 'Thar Desert' (desert climate; the Thar as a BWh example)",
+      "url": "https://en.wikipedia.org/wiki/Thar_Desert",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "notes": "Run A: graph topic, deep dive and quick revision. Run B adds the cheat sheet, the questions and the mnemonics this chapter needs."
+}

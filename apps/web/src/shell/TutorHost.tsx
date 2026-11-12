@@ -4,7 +4,7 @@
  */
 import { Suspense, lazy, useEffect } from "react";
 import { withNamespaces } from "../lib/i18n";
-import { useTutorUI } from "../lib/tutor";
+import { useTutorUI } from "../lib/tutorUI";
 
 const TutorPanel = lazy(
   withNamespaces(["tutor_social", "me_money"], () =>

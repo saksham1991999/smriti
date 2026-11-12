@@ -295,6 +295,24 @@ export type GuardianProblem =
   | "offline"
   | "server";
 
+/** AUTH-26: a managed child's age group from the class picked (auth.md: class 1 to 5 is under 10). */
+export const bandForClass = (classNo: number): "u10" | "10_12" => (classNo <= 5 ? "u10" : "10_12");
+
+/**
+ * AUTH-26 → AUTH-20 child variant: the parent creates the child and consents in one call. `key` is
+ * kept for the screen's life, so a retry after a lost answer never makes a second child.
+ */
+export async function createManagedChild(
+  client: ApiClient,
+  body: Schemas["ChildCreate"],
+  key: string,
+): Promise<Schemas["ManagedChildOut"]> {
+  return unwrap(
+    client.POST("/v1/guardian/children", { params: { header: { "Idempotency-Key": key } }, body }),
+    client,
+  );
+}
+
 export function guardianProblem(err: unknown): GuardianProblem {
   if (err instanceof ApiError) {
     if (err.code === "guardian_is_learner") return "is_learner";

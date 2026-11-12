@@ -1,7 +1,14 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { useAppStore } from "@smriti/app-core/react";
 import { Button, EmptyState, Spinner, Text } from "@smriti/ui-web";
 import { useT } from "../lib/i18n";
+
+/** The learner's pet species, defaulting to the cat — for the pet-drawn status screens below. */
+function usePetSpecies(): "cat" | "dog" {
+  const pet = useAppStore((x) => x.pet);
+  return pet?.species === "dog" ? "dog" : "cat";
+}
 
 /** Shown while a lazy screen or its data loads. */
 export function RouteLoading() {
@@ -16,6 +23,7 @@ export function RouteLoading() {
 export function NotFound() {
   const t = useT();
   const navigate = useNavigate();
+  const species = usePetSpecies();
   return (
     <main
       id="main"
@@ -26,7 +34,7 @@ export function NotFound() {
         {t("learn:WEB-01.not_found_title")}
       </Text>
       <EmptyState
-        illustration="ui-search-empty"
+        pet={{ species, mood: "sleepy" }}
         text={t("learn:WEB-01.not_found_body")}
         action={{
           label: t("learn:WEB-01.not_found_action"),
@@ -40,6 +48,7 @@ export function NotFound() {
 /** A friendly error with a reload; the details go to the logger as a code only, never to the screen. */
 export function ErrorView({ onRetry }: { onRetry?: () => void }) {
   const t = useT();
+  const species = usePetSpecies();
   return (
     <main
       id="main"
@@ -51,7 +60,7 @@ export function ErrorView({ onRetry }: { onRetry?: () => void }) {
         {t("learn:WEB-01.error_title")}
       </Text>
       <EmptyState
-        illustration="scene-maintenance"
+        pet={{ species, mood: "sadButHopeful" }}
         text={t("learn:WEB-01.error_body")}
         action={{
           label: t("learn:WEB-01.error_action"),

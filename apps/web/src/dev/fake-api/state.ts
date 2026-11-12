@@ -32,6 +32,7 @@ import {
 } from "@smriti/app-core";
 import type { components } from "@smriti/api-client";
 import type { Manifest } from "@smriti/content-schema";
+import type { FakePayLink } from "./childPay";
 
 export interface FakeUser {
   id: string;
@@ -55,6 +56,8 @@ export interface FakeDbData {
   mergeIntents: Record<string, { guestId: string; email: string; deviceId?: string; unsent?: boolean; mergeId?: string; key?: string; targetId?: string; include?: boolean }>;
   merges?: Record<string, { userId: string; at: number; include: boolean }>;
   checkouts: Record<string, { userId: string; intro: boolean; amount: number }>;
+  /** PAY-17 links by token (childPay.ts). */
+  payLinks?: Record<string, FakePayLink>;
 }
 
 export const emptyDb = (): FakeDbData => ({ users: {}, refresh: {}, mergeIntents: {}, checkouts: {} });

@@ -15,9 +15,11 @@ import { useIntroEligible } from "../../../lib/pro";
 import { Page } from "./Page";
 import { usePet } from "./pet";
 
-export type ProTool = "feynman" | "voice";
+export type ProTool = "feynman" | "voice" | "photo_doubt";
 
-const ART: Record<ProTool, string> = { feynman: "scene-student-laptop", voice: "scene-voice-tutor" };
+const ART: Record<ProTool, string> = { feynman: "scene-student-laptop", voice: "scene-voice-tutor", photo_doubt: "cat-camera" };
+/** PAY-01 `source` per tool (AI-07). */
+const SOURCE: Record<ProTool, string> = { feynman: "tutor_feynman", voice: "tutor_voice", photo_doubt: "tutor_photo" };
 
 export function ProTeaser({ tool, onClose }: { tool: ProTool; onClose: () => void }) {
   const { t } = useI18n();
@@ -34,9 +36,10 @@ export function ProTeaser({ tool, onClose }: { tool: ProTool; onClose: () => voi
     s.analytics.track("pro_teaser_shown", { feature: tool });
   }, [s, tool]);
 
-  const title = tool === "voice" ? t("tutor_social:AI-07.voice_title", { pet_name: petName }) : t("tutor_social:AI-07.feynman_title");
-  const body = tool === "voice" ? t("tutor_social:AI-07.voice_body") : t("tutor_social:AI-07.feynman_body");
-  const alt = tool === "voice" ? t("tutor_social:AI-07.voice_alt", { pet_name: petName }) : t("tutor_social:AI-07.feynman_alt", { pet_name: petName });
+  const title = tool === "voice" ? t("tutor_social:AI-07.voice_title", { pet_name: petName }) : tool === "photo_doubt" ? t("tutor_social:AI-07.photo_title") : t("tutor_social:AI-07.feynman_title");
+  const body = tool === "voice" ? t("tutor_social:AI-07.voice_body") : tool === "photo_doubt" ? t("tutor_social:AI-07.photo_body") : t("tutor_social:AI-07.feynman_body");
+  // The photo art's alt text comes from the illustration kit's own manifest.
+  const alt = tool === "voice" ? t("tutor_social:AI-07.voice_alt", { pet_name: petName }) : tool === "photo_doubt" ? undefined : t("tutor_social:AI-07.feynman_alt", { pet_name: petName });
   return (
     <Page onBack={onClose} backIcon="X" testID="ai-07">
       <div className="mx-auto flex w-full max-w-[520px] flex-1 flex-col justify-center gap-4 pb-8">
@@ -61,7 +64,7 @@ export function ProTeaser({ tool, onClose }: { tool: ProTool; onClose: () => voi
               disabled={!online}
               onPress={() => {
                 s.analytics.track("pro_teaser_cta_tapped", { feature: tool });
-                void navigate({ to: "/pro", search: { source: `tutor_${tool}` } });
+                void navigate({ to: "/pro", search: { source: SOURCE[tool] } });
               }}
               testID="ai-07-see-pro"
             />

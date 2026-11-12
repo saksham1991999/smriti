@@ -655,6 +655,19 @@ async def confirm(
         sub_hash = await _check_guardian(session, ints, auth, learner)
         await consent_notice.check_version(session, body.notice_version)
         granted = ({"account"} | set(body.scopes)) & set(r.scopes)
+        # A new grant adds to the active consent, never narrows it: turning a scope off is an
+        # explicit withdrawal (withdraw_scope). The superseded row stays as the earlier record.
+        prev = (
+            await session.execute(
+                text(
+                    "select id, scope from app.guardian_consents where user_id = :u"
+                    " and revoked_at is null and superseded_by is null"
+                ),
+                {"u": learner},
+            )
+        ).one_or_none()
+        carried = set(_scopes_list(prev.scope)) - granted if prev else set()
+        granted |= carried
         row = await _write_consent(
             session,
             learner=learner,
@@ -673,6 +686,7 @@ async def confirm(
                 "platform": body.platform,
                 "declaration_version": body.notice_version,
                 "declared_adult_guardian": True,
+                **({"previous": str(prev.id), "carried_over": sorted(carried)} if prev else {}),
             },
             now=now,
         )

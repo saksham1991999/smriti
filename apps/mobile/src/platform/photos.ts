@@ -17,7 +17,8 @@ export type PhotoResult = { status: 'picked'; photo: PickedPhoto } | { status: '
 export interface PhotoSource {
   takePhoto(): Promise<PhotoResult>;
   choosePhoto(): Promise<PhotoResult>;
-  prepare(photo: PickedPhoto): Promise<{ body: Blob; cleanup(): void }>;
+  /** The re-encoded JPEG (no EXIF, at most 2048 px): its bytes and its file. */
+  prepare(photo: PickedPhoto): Promise<{ body: Blob; uri: string; cleanup(): void }>;
 }
 
 const OPTIONS: ImagePicker.ImagePickerOptions = { mediaTypes: ['images'], allowsEditing: true, quality: 0.7, exif: false, base64: false };
@@ -73,7 +74,7 @@ export const expoPhotoSource: PhotoSource = {
     try {
       const body = Platform.OS === 'web' ? await (await fetch(preparedUri)).blob() : new File(preparedUri);
       if (body.size === 0 || body.size > 4 * 1024 * 1024) throw new Error('Invalid photo size');
-      return { body, cleanup };
+      return { body, uri: preparedUri, cleanup };
     } catch (error) {
       cleanup();
       throw error;
@@ -91,6 +92,6 @@ export class FakePhotoSource implements PhotoSource {
     return this.next;
   }
   async prepare() {
-    return { body: new Blob(['fake jpeg'], { type: 'image/jpeg' }), cleanup() {} };
+    return { body: new Blob(['fake jpeg'], { type: 'image/jpeg' }), uri: 'file:///fake/prepared.jpg', cleanup() {} };
   }
 }

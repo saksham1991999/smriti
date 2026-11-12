@@ -88,12 +88,17 @@ export function useWeakSpots(exam: string | null) {
   });
 }
 
-export async function startServerSession(s: Services, input: { sessionId: string; topicId: string; count: number; exam: string | null }): Promise<ServerSession | null> {
+/** The PRC-03 scope: a topic, or a fixed set of question ids (exactly one, practice §5.3); a set is AI-19's unless `source` says (PRC-07 "pyq"). */
+export function sessionScope(input: { topicId: string; questionIds?: readonly string[]; source?: string }): { topic_id: string; source: string } | { question_ids: string[]; source: string } {
+  return input.questionIds?.length ? { question_ids: [...input.questionIds], source: input.source ?? "photo_doubt" } : { topic_id: input.topicId, source: "topic" };
+}
+
+export async function startServerSession(s: Services, input: { sessionId: string; topicId: string; count: number; exam: string | null; questionIds?: readonly string[]; source?: string }): Promise<ServerSession | null> {
   if (s.fakeApi) return null;
   try {
     return await unwrap(
       s.client.POST("/v1/practice/sessions", {
-        body: { session_id: input.sessionId, topic_id: input.topicId, count: Math.max(1, Math.min(100, input.count)), exam: input.exam, mode: "drill", difficulty: "adaptive", source: "topic" },
+        body: { session_id: input.sessionId, ...sessionScope(input), count: Math.max(1, Math.min(100, input.count)), exam: input.exam, mode: "drill", difficulty: "adaptive" },
       }),
       s.client,
     );

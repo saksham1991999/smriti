@@ -1,0 +1,103 @@
+{
+ "schema": "cheat_sheet@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:lesson-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "Cheat sheet for the topic. Hindi written for this file.",
+ "id": "cs.quant.percentage.population-votes",
+ "scope": "topic",
+ "topic": "quant.percentage.population-votes",
+ "title": {
+  "en": "Population Growth and Group Shares",
+  "hi": "जनसंख्या वृद्धि और समूहों के हिस्से"
+ },
+ "concepts": [
+  "quant.percentage.population-votes.compound-growth.compound-growth",
+  "quant.percentage.population-votes.group-share.overall-from-groups"
+ ],
+ "key_ideas": [
+  {
+   "en": "Each year's change is a percent of that year's value.",
+   "hi": "हर वर्ष का परिवर्तन उसी वर्ष के मान का प्रतिशत है।"
+  },
+  {
+   "en": "Overall percent = sum of (group share × group percent).",
+   "hi": "कुल प्रतिशत = (समूह का हिस्सा × समूह का प्रतिशत) का योग।"
+  }
+ ],
+ "formulas": [
+  {
+   "name": {
+    "en": "Growth over years",
+    "hi": "वर्षों में वृद्धि"
+   },
+   "latex": "P \\times \\left(1 + \\frac{r}{100}\\right)^n",
+   "concept": "quant.percentage.population-votes.compound-growth.compound-growth"
+  },
+  {
+   "name": {
+    "en": "Decline over years",
+    "hi": "वर्षों में कमी"
+   },
+   "latex": "P \\times \\left(1 - \\frac{r}{100}\\right)^n",
+   "concept": "quant.percentage.population-votes.compound-growth.compound-growth"
+  },
+  {
+   "name": {
+    "en": "Overall percent from groups",
+    "hi": "समूहों से कुल प्रतिशत"
+   },
+   "latex": "\\sum \\text{share} \\times \\text{percent}",
+   "concept": "quant.percentage.population-votes.group-share.overall-from-groups"
+  }
+ ],
+ "mnemonics": [],
+ "traps": [
+  {
+   "mistake": {
+    "en": "Adding r% × n to the start.",
+    "hi": "P में r% × n जोड़ना।"
+   },
+   "correct": {
+    "en": "Use the power n for compounding.",
+    "hi": "संचय के लिए घात n लें।"
+   }
+  },
+  {
+   "mistake": {
+    "en": "Using the sub-group's percent as the whole's percent.",
+    "hi": "उप-समूह के प्रतिशत को पूरे का प्रतिशत मानना।"
+   },
+   "correct": {
+    "en": "Multiply by the group share.",
+    "hi": "समूह के हिस्से से गुणा करें।"
+   }
+  }
+ ]
+}

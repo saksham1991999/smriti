@@ -4,7 +4,7 @@
  */
 import type { BundleCard } from "@smriti/content-schema/runtime";
 import type { MessageKey } from "@smriti/i18n";
-import { checkInteractive, checkSimTask, type LessonAction, type WidgetResponse, type WidgetResult } from "@smriti/lesson-core";
+import { checkInteractive, simSlot, type LessonAction, type SimSlot, type WidgetResponse, type WidgetResult } from "@smriti/lesson-core";
 import { Banner, Button, Card, Chip, FormulaBox, OptionCard, Text } from "@smriti/ui-native";
 import { useState, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
@@ -16,13 +16,10 @@ import { RichText } from "./RichText";
 
 export type InteractiveCardData = Extract<BundleCard, { type: "interactive" }>;
 export type SimCardData = Extract<BundleCard, { type: "sim" }>;
+export type VideoCardData = Extract<BundleCard, { type: "video" }>;
 
-/** What a host sim renderer (a WebView with sim-bridge on mobile) reports back. */
-export interface SimHostApi {
-  /** A measurement for a task; lesson-core checks it (unit-aware). */
-  measure: (taskId: string, measurement: { value: number; unit: string | null }) => void;
-  skip: () => void;
-}
+/** @deprecated Use lesson-core's `SimSlot` (the same object; `measure` and `skip` are its old names). */
+export type SimHostApi = SimSlot;
 
 /** The renderer kinds the player knows. `cardKind` maps every card type onto one of them. */
 export type CardKind =
@@ -79,11 +76,15 @@ export interface CardViewProps {
   readOnly: boolean;
   pendingTask: boolean;
   act: (a: LessonAction) => void;
-  renderSim?: (card: SimCardData, api: SimHostApi) => ReactNode | null;
+  renderSim?: (card: SimCardData, slot: SimSlot) => ReactNode | null;
+  /** The host's video player for a video card; null keeps the "Needs internet" banner. */
+  renderVideo?: (card: VideoCardData) => ReactNode | null;
+  /** The host's AI-21 view for a role-play card; it replaces the card body. */
+  rolePlaySlot?: ReactNode;
 }
 
-export function CardView({ card, readOnly, pendingTask, act, renderSim }: CardViewProps) {
-  const { t, subject } = usePlayer();
+export function CardView({ card, readOnly, pendingTask, act, renderSim, renderVideo, rolePlaySlot }: CardViewProps) {
+  const { t, subject, online } = usePlayer();
   switch (card.type) {
     case "story":
     case "explainer":
@@ -171,14 +172,7 @@ export function CardView({ card, readOnly, pendingTask, act, renderSim }: CardVi
     case "interactive":
       return <Interactive card={card} readOnly={readOnly} pendingTask={pendingTask} act={act} />;
     case "sim": {
-      const api: SimHostApi = {
-        measure: (taskId, m) => {
-          const r = checkSimTask(card, taskId, m);
-          if (r.known) act({ type: "sim_task", taskId, correct: r.correct });
-        },
-        skip: () => act({ type: "skip_task" }),
-      };
-      const hosted = renderSim?.(card, api);
+      const hosted = renderSim?.(card, simSlot(card, online, act));
       return (
         <View style={styles.stack} testID="card-sim">
           {card.title ? <RichText text={card.title} variant="title" /> : null}
@@ -214,6 +208,24 @@ export function CardView({ card, readOnly, pendingTask, act, renderSim }: CardVi
       );
     case "video":
     case "roleplay":
+      if (card.type === "video" && online) {
+        const player = renderVideo?.(card);
+        if (player != null) {
+          return (
+            <View style={styles.stack} testID="card-video">
+              {card.title ? <RichText text={card.title} variant="title" /> : null}
+              {player}
+            </View>
+          );
+        }
+      }
+      if (card.type === "roleplay" && rolePlaySlot != null) {
+        return (
+          <View style={styles.stack} testID="card-roleplay-hosted">
+            {rolePlaySlot}
+          </View>
+        );
+      }
       return (
         <View style={styles.stack} testID="card-online-only">
           {card.type === "video" && card.title ? <RichText text={card.title} variant="title" /> : null}

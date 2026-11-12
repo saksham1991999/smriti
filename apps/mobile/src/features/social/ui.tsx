@@ -1,14 +1,16 @@
 import type { MessageKey } from '@smriti/i18n';
-import { Button, CheerButton, Illustration, Sheet, Text, Toast } from '@smriti/ui-native';
+import { Banner, Button, CheerButton, Illustration, Sheet, Spinner, Text, Toast } from '@smriti/ui-native';
 import type { IconName } from '@smriti/tokens/ui';
 import { useQuery } from '@tanstack/react-query';
 import { router, type Href } from 'expo-router';
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Platform, Share, StyleSheet, View } from 'react-native';
 
 import { useApp, useT, useUiState } from '../../services/context';
+import { askHref } from '../guardian/services';
+import { useMyConsent } from '../guardian/ui';
 import type { SmritiApp } from '../../services/app';
-import { Stack } from '../../ui/Screen';
+import { Screen, Stack } from '../../ui/Screen';
 import { CHEER_PRESETS, loadGate, NUDGE_PRESETS, sendCheer, type Gate, type Person } from './services';
 
 export const socialKeys = {
@@ -36,11 +38,16 @@ export function GatePanel({ gate }: { gate: Gate }) {
   const t = useT();
   const app = useApp();
   const [why, setWhy] = useState(false);
-  const copy: Record<string, { title: MessageKey; body: MessageKey; cta: MessageKey; go: Href; why?: { link: MessageKey; sheet: MessageKey } }> = {
+  // Teens ask a guardian (AUTH-18); a pending ask shows its QR again (AUTH-21). No social call
+  // happens before the server's gate says `ok` (AGENTS rule 8).
+  const ask = askHref('social', '/friends') as Href;
+  const pendingId = useMyConsent().data?.pending_request_id ?? null;
+  const copy: Record<string, { title: MessageKey; body: MessageKey; cta: MessageKey; go: Href; alt?: { label: MessageKey; go: Href }; why?: { link: MessageKey; sheet: MessageKey } }> = {
     guest: { title: 'tutor_social:SOC-02.guest_title', body: 'tutor_social:SOC-02.guest_body', cta: 'tutor_social:SOC-02.guest_cta', go: '/sign-in', why: { link: 'tutor_social:SOC-02.guest_why_link', sheet: 'tutor_social:SOC-02.guest_why_sheet' } },
-    minor_no_consent: { title: 'tutor_social:SOC-02.teen_title', body: 'tutor_social:SOC-02.teen_body', cta: 'tutor_social:SOC-02.teen_cta', go: '/grown-ups', why: { link: 'tutor_social:SOC-02.teen_why_link', sheet: 'tutor_social:SOC-02.teen_why_sheet' } },
-    consent_pending: { title: 'tutor_social:SOC-02.pending_title', body: 'tutor_social:SOC-02.pending_body', cta: 'tutor_social:SOC-02.pending_secondary', go: '/grown-ups' },
-    consent_revoked: { title: 'tutor_social:SOC-02.revoked_title', body: 'tutor_social:SOC-02.revoked_body', cta: 'tutor_social:SOC-02.revoked_cta', go: '/grown-ups' },
+    minor_no_consent: { title: 'tutor_social:SOC-02.teen_title', body: 'tutor_social:SOC-02.teen_body', cta: 'tutor_social:SOC-02.teen_cta', go: ask, why: { link: 'tutor_social:SOC-02.teen_why_link', sheet: 'tutor_social:SOC-02.teen_why_sheet' } },
+    // The pending request by its id, so the screen shows that request and never a new one.
+    consent_pending: { title: 'tutor_social:SOC-02.pending_title', body: 'tutor_social:SOC-02.pending_body', cta: 'tutor_social:SOC-02.pending_cta', go: (pendingId ? `/consent/wait?id=${pendingId}` : ask) as Href, alt: { label: 'tutor_social:SOC-02.pending_secondary', go: ask } },
+    consent_revoked: { title: 'tutor_social:SOC-02.revoked_title', body: 'tutor_social:SOC-02.revoked_body', cta: 'tutor_social:SOC-02.revoked_cta', go: ask },
     parent_off: { title: 'tutor_social:SOC-02.revoked_title', body: 'tutor_social:SOC-02.revoked_body', cta: 'tutor_social:SOC-02.revoked_cta', go: '/grown-ups' },
     u13_no_scope: { title: 'tutor_social:SOC-02.under_13_title', body: 'tutor_social:SOC-02.under_13_body', cta: 'tutor_social:SOC-02.under_13_cta', go: '/grown-ups' },
     little_learner: { title: 'tutor_social:SOC-02.under_13_title', body: 'tutor_social:SOC-02.under_13_body', cta: 'tutor_social:SOC-02.under_13_cta', go: '/grown-ups' },
@@ -78,6 +85,7 @@ export function GatePanel({ gate }: { gate: Gate }) {
           {t('tutor_social:SOC-02.trust_line_r40')}
         </Text>
       ) : null}
+      {c.alt ? <Button variant="ghost" label={t(c.alt.label)} onPress={() => router.push(c.alt!.go)} testID="soc02-alt" /> : null}
       {c.why ? <Button variant="ghost" label={t(c.why.link)} onPress={() => setWhy(true)} testID="soc02-why" /> : null}
       {c.why ? (
         <Sheet open={why} onOpenChange={setWhy} title={t(c.why.link)}>
@@ -86,6 +94,19 @@ export function GatePanel({ gate }: { gate: Gate }) {
       ) : null}
     </Stack>
   );
+}
+
+/**
+ * Social screens opened directly (a deep link, a push) render only after the server's gate says
+ * `ok`; until then nothing social is called (AGENTS rule 8) and a locked gate shows SOC-02.
+ */
+export function SocialGate({ children }: { children: ReactNode }) {
+  const t = useT();
+  const gate = useGate();
+  if (gate.isPending) return <Screen testID="social-gate"><Spinner label={t('tutor_social:SOC-01.title')} /></Screen>;
+  if (gate.isError || !gate.data) return <Screen testID="social-gate"><Banner tone="offline" icon="WifiSlash" text={t('tutor_social:SOC-15.offline')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void gate.refetch() }} /></Screen>;
+  if (gate.data.state !== 'ok') return <Screen testID="social-gate"><GatePanel gate={gate.data} /></Screen>;
+  return <>{children}</>;
 }
 
 const CHEER_ICONS: IconName[] = ['HandsClapping', 'Plant', 'Star', 'Lightning', 'Sparkle', 'Plant'];

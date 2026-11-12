@@ -1,0 +1,498 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {"kind": "official", "ref": "Ministry of MSME, Notification S.O. 1364(E) of 21 March 2025 (via TaxGuru) [facts.md S1]", "url": "https://taxguru.in/corporate-law/msme-classification-limits-revised-april-12025.html", "retrieved": "2026-10-24"},
+    {"kind": "official", "ref": "Ministry of MSME: MSMED Act 2006, Udyam Registration, PMEGP, CGTMSE [facts.md S2]", "url": "https://msme.gov.in", "retrieved": "2026-10-24"},
+    {"kind": "official", "ref": "Pradhan Mantri MUDRA Yojana [facts.md S3]", "url": "https://www.mudra.org.in", "retrieved": "2026-10-24"},
+    {"kind": "pyq", "ref": "Smriti SSC CGL study corpus, MSME stems (repo path exams/ssc-cgl/study/questions/by-subject/ga.jsonl, not public) [facts.md S4]", "retrieved": "2026-10-24"}
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "SSC CGL style single-answer MCQs. Every fact comes from the chapter facts.md (F33501-F33525). Correct options rotate a, b, c, d. Hindi written for this file.",
+  "topic": "economy.industry-policy.msme",
+  "questions": [
+    {
+      "id": "q.economy.industry-policy.msme.0001",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.msme.basics.msmed-act", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Under which Act are Micro, Small and Medium Enterprises defined?", "hi": "सूक्ष्म, लघु और मध्यम उद्यमों की परिभाषा किस अधिनियम में है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Companies Act, 2013", "hi": "कंपनी अधिनियम, 2013"}},
+        {"id": "b", "text": {"en": "MSMED Act, 2006", "hi": "MSMED अधिनियम, 2006"}},
+        {"id": "c", "text": {"en": "Industrial Policy Resolution, 1956", "hi": "औद्योगिक नीति प्रस्ताव, 1956"}},
+        {"id": "d", "text": {"en": "Factories Act, 1948", "hi": "कारखाना अधिनियम, 1948"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "The name has Micro, Small and Medium in it.", "hi": "नाम में सूक्ष्म, लघु और मध्यम है।"}],
+      "solution": {
+        "feynman": {"en": "The MSMED Act of 2006 is the law that defines MSMEs.", "hi": "MSMED अधिनियम, 2006 वह कानून है जो MSME को परिभाषित करता है।"},
+        "steps": [{"en": "MSME definition = MSMED Act, 2006.", "hi": "MSME की परिभाषा = MSMED अधिनियम, 2006।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "The Companies Act governs companies, not MSME classes.", "hi": "कंपनी अधिनियम कंपनियों को नियंत्रित करता है, MSME वर्गों को नहीं।"}},
+          {"option_id": "c", "why": {"en": "IPR 1956 is an industrial policy, not the MSME law.", "hi": "IPR 1956 औद्योगिक नीति है, MSME कानून नहीं।"}},
+          {"option_id": "d", "why": {"en": "The Factories Act sets factory rules, not MSME classes.", "hi": "कारखाना अधिनियम कारखाना नियम तय करता है, MSME वर्ग नहीं।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.msme.0002",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.msme.basics.msmed-act", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "From 1 July 2020, on what basis is an MSME's class decided?", "hi": "1 जुलाई 2020 से MSME का वर्ग किस आधार पर तय होता है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Number of workers only", "hi": "केवल कामगारों की संख्या"}},
+        {"id": "b", "text": {"en": "Export turnover only", "hi": "केवल निर्यात कारोबार"}},
+        {"id": "c", "text": {"en": "Investment in plant and machinery and annual turnover, together", "hi": "संयंत्र और मशीनरी में निवेश और वार्षिक कारोबार, दोनों साथ"}},
+        {"id": "d", "text": {"en": "Net worth of the owner", "hi": "मालिक की शुद्ध संपत्ति"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "A composite test: two measures together.", "hi": "संयुक्त परीक्षण: दो मापदंड एक साथ।"}],
+      "solution": {
+        "feynman": {"en": "Since July 2020, both investment and turnover decide the class.", "hi": "जुलाई 2020 से निवेश और कारोबार दोनों वर्ग तय करते हैं।"},
+        "steps": [{"en": "Composite test = investment + turnover.", "hi": "संयुक्त परीक्षण = निवेश + कारोबार।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Workers are not part of the test.", "hi": "कामगार परीक्षण का हिस्सा नहीं हैं।"}},
+          {"option_id": "b", "why": {"en": "Export turnover is not counted at all.", "hi": "निर्यात कारोबार बिल्कुल नहीं गिना जाता।"}},
+          {"option_id": "d", "why": {"en": "Net worth is not part of the test.", "hi": "शुद्ध संपत्ति परीक्षण का हिस्सा नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.msme.0003",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.msme.basics.msmed-act", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Is export turnover counted when deciding an enterprise's class?", "hi": "उद्यम का वर्ग तय करते समय क्या निर्यात कारोबार गिना जाता है?"},
+      "options": [
+        {"id": "a", "text": {"en": "No", "hi": "नहीं"}},
+        {"id": "b", "text": {"en": "Yes, for micro enterprises only", "hi": "हाँ, केवल सूक्ष्म उद्यमों के लिए"}},
+        {"id": "c", "text": {"en": "Yes, for medium enterprises only", "hi": "हाँ, केवल मध्यम उद्यमों के लिए"}},
+        {"id": "d", "text": {"en": "Yes, always", "hi": "हाँ, हमेशा"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "The rule is the same for every class.", "hi": "नियम हर वर्ग के लिए एक जैसा है।"}],
+      "solution": {
+        "feynman": {"en": "Export turnover is left out of the class decision for every class.", "hi": "हर वर्ग के लिए निर्यात कारोबार को वर्ग के निर्णय से बाहर रखा जाता है।"},
+        "steps": [{"en": "Export turnover: not counted.", "hi": "निर्यात कारोबार: नहीं गिना जाता।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "No class has an exception for export turnover.", "hi": "किसी वर्ग के लिए निर्यात कारोबार की कोई छूट नहीं है।"}},
+          {"option_id": "c", "why": {"en": "No class has an exception for export turnover.", "hi": "किसी वर्ग के लिए निर्यात कारोबार की कोई छूट नहीं है।"}},
+          {"option_id": "d", "why": {"en": "Export turnover is never counted.", "hi": "निर्यात कारोबार कभी नहीं गिना जाता।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.msme.0004",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.msme.basics.classification-2025", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "From 1 April 2025, a micro enterprise has investment (plant and machinery) up to how much?", "hi": "1 अप्रैल 2025 से सूक्ष्म उद्यम में (संयंत्र और मशीनरी का) निवेश कितना तक होता है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Rs 1 crore", "hi": "1 करोड़ रुपये"}},
+        {"id": "b", "text": {"en": "Rs 2 crore", "hi": "2 करोड़ रुपये"}},
+        {"id": "c", "text": {"en": "Rs 5 crore", "hi": "5 करोड़ रुपये"}},
+        {"id": "d", "text": {"en": "Rs 2.5 crore", "hi": "2.5 करोड़ रुपये"}}
+      ],
+      "answer": {"option_ids": ["d"]},
+      "hints": [{"en": "The 2025 limit is 2.5 times the 2020 limit.", "hi": "2025 की सीमा 2020 की सीमा से 2.5 गुना है।"}],
+      "solution": {
+        "feynman": {"en": "From April 2025, micro investment limit is Rs 2.5 crore. In 2020 it was Rs 1 crore.", "hi": "अप्रैल 2025 से सूक्ष्म निवेश सीमा 2.5 करोड़ रुपये है। 2020 में यह 1 करोड़ थी।"},
+        "steps": [{"en": "2020: 1 crore. 2025: 2.5 times, so 2.5 crore.", "hi": "2020: 1 करोड़। 2025: 2.5 गुना, यानी 2.5 करोड़।"}],
+        "shortcut": {"en": "2025 investment limits: 2.5, 25, 125 crore.", "hi": "2025 निवेश सीमाएँ: 2.5, 25, 125 करोड़।"},
+        "shortcut_fails_when": {"en": "Turnover limits are different: 10, 100, 500 crore.", "hi": "कारोबार सीमाएँ अलग हैं: 10, 100, 500 करोड़।"},
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Rs 1 crore was the 2020 micro limit.", "hi": "1 करोड़ 2020 की सूक्ष्म सीमा थी।"}},
+          {"option_id": "b", "why": {"en": "Rs 2 crore is not a limit in this unit.", "hi": "2 करोड़ इस इकाई की सीमा नहीं है।"}},
+          {"option_id": "c", "why": {"en": "Rs 5 crore was the 2020 turnover limit for micro enterprises.", "hi": "5 करोड़ 2020 में सूक्ष्म उद्यमों की कारोबार सीमा थी।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.msme.0005",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.msme.basics.classification-2025", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "From 1 April 2025, what is the turnover limit for a small enterprise?", "hi": "1 अप्रैल 2025 से लघु उद्यम की कारोबार सीमा क्या है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Rs 50 crore", "hi": "50 करोड़ रुपये"}},
+        {"id": "b", "text": {"en": "Rs 100 crore", "hi": "100 करोड़ रुपये"}},
+        {"id": "c", "text": {"en": "Rs 250 crore", "hi": "250 करोड़ रुपये"}},
+        {"id": "d", "text": {"en": "Rs 500 crore", "hi": "500 करोड़ रुपये"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "Small enterprise turnover: the number is 100.", "hi": "लघु उद्यम का कारोबार: संख्या 100 है।"}],
+      "solution": {
+        "feynman": {"en": "A small enterprise can have turnover up to Rs 100 crore from April 2025.", "hi": "अप्रैल 2025 से लघु उद्यम का कारोबार 100 करोड़ रुपये तक हो सकता है।"},
+        "steps": [{"en": "Small: investment 25 crore, turnover 100 crore.", "hi": "लघु: निवेश 25 करोड़, कारोबार 100 करोड़।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Rs 50 crore was the 2020 small turnover limit.", "hi": "50 करोड़ 2020 की लघु कारोबार सीमा थी।"}},
+          {"option_id": "c", "why": {"en": "Rs 250 crore was the 2020 medium turnover limit.", "hi": "250 करोड़ 2020 की मध्यम कारोबार सीमा थी।"}},
+          {"option_id": "d", "why": {"en": "Rs 500 crore is the 2025 medium turnover limit.", "hi": "500 करोड़ 2025 की मध्यम कारोबार सीमा है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.msme.0006",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.msme.basics.classification-2025", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Under the July 2020 limits, what was the investment ceiling for a medium enterprise?", "hi": "जुलाई 2020 की सीमाओं के अंतर्गत मध्यम उद्यम के लिए निवेश की ऊपरी सीमा क्या थी?"},
+      "options": [
+        {"id": "a", "text": {"en": "Rs 25 crore", "hi": "25 करोड़ रुपये"}},
+        {"id": "b", "text": {"en": "Rs 125 crore", "hi": "125 करोड़ रुपये"}},
+        {"id": "c", "text": {"en": "Rs 50 crore", "hi": "50 करोड़ रुपये"}},
+        {"id": "d", "text": {"en": "Rs 250 crore", "hi": "250 करोड़ रुपये"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "The 2020 medium limits: 50 and 250 crore.", "hi": "2020 की मध्यम सीमाएँ: 50 और 250 करोड़।"}],
+      "solution": {
+        "feynman": {"en": "In 2020, medium investment was up to Rs 50 crore; turnover up to Rs 250 crore.", "hi": "2020 में मध्यम निवेश 50 करोड़ तक और कारोबार 250 करोड़ तक था।"},
+        "steps": [{"en": "2020 medium: 50 (investment), 250 (turnover).", "hi": "2020 मध्यम: 50 (निवेश), 250 (कारोबार)।"}],
+        "shortcut": null,
+        "shortcut_fails_when": {"en": "2025 medium investment is 125 crore, not 50.", "hi": "2025 में मध्यम निवेश 125 करोड़ है, 50 नहीं।"},
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "25 crore is the 2025 small investment limit.", "hi": "25 करोड़ 2025 की लघु निवेश सीमा है।"}},
+          {"option_id": "b", "why": {"en": "125 crore is the 2025 medium investment limit.", "hi": "125 करोड़ 2025 की मध्यम निवेश सीमा है।"}},
+          {"option_id": "d", "why": {"en": "250 crore was the 2020 medium turnover limit.", "hi": "250 करोड़ 2020 की मध्यम कारोबार सीमा थी।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.msme.0007",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.msme.basics.classification-2025", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "By what factor did the April 2025 change raise the investment limits?", "hi": "अप्रैल 2025 के बदलाव ने निवेश सीमाएँ किस गुणक से बढ़ाईं?"},
+      "options": [
+        {"id": "a", "text": {"en": "Two times", "hi": "दो गुना"}},
+        {"id": "b", "text": {"en": "Five times", "hi": "पाँच गुना"}},
+        {"id": "c", "text": {"en": "Ten times", "hi": "दस गुना"}},
+        {"id": "d", "text": {"en": "2.5 times", "hi": "2.5 गुना"}}
+      ],
+      "answer": {"option_ids": ["d"]},
+      "hints": [{"en": "Turnover doubled; investment rose by a smaller factor.", "hi": "कारोबार दोगुना हुआ; निवेश कम गुणक से बढ़ा।"}],
+      "solution": {
+        "feynman": {"en": "Investment limits went up 2.5 times. Turnover limits doubled.", "hi": "निवेश सीमाएँ 2.5 गुना बढ़ीं। कारोबार सीमाएँ दोगुनी हुईं।"},
+        "steps": [{"en": "Investment: 2.5 times. Turnover: 2 times.", "hi": "निवेश: 2.5 गुना। कारोबार: 2 गुना।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Two times is the turnover change, not investment.", "hi": "दो गुना कारोबार का बदलाव है, निवेश का नहीं।"}},
+          {"option_id": "b", "why": {"en": "Five times is not the factor in this change.", "hi": "पाँच गुना इस बदलाव का गुणक नहीं है।"}},
+          {"option_id": "c", "why": {"en": "Ten times is not the factor in this change.", "hi": "दस गुना इस बदलाव का गुणक नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.msme.0008",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.msme.schemes.udyam-registration", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "The Udyam portal for MSME registration was launched on which date?", "hi": "MSME पंजीकरण के लिए उद्यम पोर्टल किस तिथि को शुरू हुआ?"},
+      "options": [
+        {"id": "a", "text": {"en": "1 July 2020", "hi": "1 जुलाई 2020"}},
+        {"id": "b", "text": {"en": "16 January 2016", "hi": "16 जनवरी 2016"}},
+        {"id": "c", "text": {"en": "1 April 2025", "hi": "1 अप्रैल 2025"}},
+        {"id": "d", "text": {"en": "25 September 2014", "hi": "25 सितंबर 2014"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "It came with the 2020 change to the classification.", "hi": "यह वर्गीकरण में 2020 के बदलाव के साथ आया।"}],
+      "solution": {
+        "feynman": {"en": "Udyam launched on 1 July 2020, the same day the composite test began.", "hi": "उद्यम 1 जुलाई 2020 को शुरू हुआ, उसी दिन से संयुक्त परीक्षण भी लागू हुआ।"},
+        "steps": [{"en": "Udyam = 1 July 2020.", "hi": "उद्यम = 1 जुलाई 2020।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "16 January 2016 is Startup India's launch.", "hi": "16 जनवरी 2016 स्टार्टअप इंडिया की शुरुआत है।"}},
+          {"option_id": "c", "why": {"en": "1 April 2025 is the date of the new limits, not the portal.", "hi": "1 अप्रैल 2025 नई सीमाओं की तिथि है, पोर्टल की नहीं।"}},
+          {"option_id": "d", "why": {"en": "25 September 2014 is the launch of Make in India.", "hi": "25 सितंबर 2014 मेक इन इंडिया की शुरुआत है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.msme.0009",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.msme.schemes.mudra-tiers", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "What does MUDRA stand for?", "hi": "MUDRA का पूरा नाम क्या है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Micro Urban Development and Rural Agency", "hi": "Micro Urban Development and Rural Agency"}},
+        {"id": "b", "text": {"en": "Micro Units Development and Refinance Agency", "hi": "Micro Units Development and Refinance Agency"}},
+        {"id": "c", "text": {"en": "Medium Units Development and Regional Agency", "hi": "Medium Units Development and Regional Agency"}},
+        {"id": "d", "text": {"en": "Municipal Units Development and Refinance Agency", "hi": "Municipal Units Development and Refinance Agency"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "It refinances loans to micro units.", "hi": "यह सूक्ष्म इकाइयों के ऋण का पुनर्वित्त करती है।"}],
+      "solution": {
+        "feynman": {"en": "MUDRA refinances loans given to micro units. The full name is Micro Units Development and Refinance Agency.", "hi": "MUDRA सूक्ष्म इकाइयों को दिए गए ऋण का पुनर्वित्त करती है। पूरा नाम Micro Units Development and Refinance Agency है।"},
+        "steps": [{"en": "MUDRA = Micro Units Development and Refinance Agency.", "hi": "MUDRA = Micro Units Development and Refinance Agency।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Urban and Rural are not in the name.", "hi": "नाम में Urban और Rural नहीं हैं।"}},
+          {"option_id": "c", "why": {"en": "Medium Units is not in the name; the word is Micro.", "hi": "नाम में Medium Units नहीं है; शब्द Micro है।"}},
+          {"option_id": "d", "why": {"en": "Municipal is not in the name.", "hi": "नाम में Municipal नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.msme.0010",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.msme.schemes.mudra-tiers", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Under MUDRA, which tier gives loans up to Rs 10 lakh?", "hi": "MUDRA में किस स्तर पर 10 लाख रुपये तक ऋण मिलता है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Shishu", "hi": "शिशु"}},
+        {"id": "b", "text": {"en": "Kishore", "hi": "किशोर"}},
+        {"id": "c", "text": {"en": "Tarun", "hi": "तरुण"}},
+        {"id": "d", "text": {"en": "Tarun Plus", "hi": "तरुण प्लस"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "Shishu 50,000; Kishore 5 lakh; then the next tier.", "hi": "शिशु 50,000; किशोर 5 लाख; फिर अगला स्तर।"}],
+      "solution": {
+        "feynman": {"en": "Tarun gives loans up to Rs 10 lakh. Tarun Plus goes to Rs 20 lakh.", "hi": "तरुण 10 लाख रुपये तक ऋण देता है। तरुण प्लस 20 लाख तक।"},
+        "steps": [{"en": "Shishu 50k, Kishore 5 lakh, Tarun 10 lakh, Tarun Plus 20 lakh.", "hi": "शिशु 50 हज़ार, किशोर 5 लाख, तरुण 10 लाख, तरुण प्लस 20 लाख।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Shishu goes up to Rs 50,000.", "hi": "शिशु 50,000 रुपये तक।"}},
+          {"option_id": "b", "why": {"en": "Kishore goes up to Rs 5 lakh.", "hi": "किशोर 5 लाख रुपये तक।"}},
+          {"option_id": "d", "why": {"en": "Tarun Plus goes up to Rs 20 lakh.", "hi": "तरुण प्लस 20 लाख रुपये तक।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.msme.0011",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.msme.schemes.mudra-tiers", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Which MUDRA tier, announced in Budget 2024-25, gives loans up to Rs 20 lakh?", "hi": "कौन-सा MUDRA स्तर, जिसकी घोषणा बजट 2024-25 में हुई, 20 लाख रुपये तक ऋण देता है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Tarun Plus", "hi": "तरुण प्लस"}},
+        {"id": "b", "text": {"en": "Tarun", "hi": "तरुण"}},
+        {"id": "c", "text": {"en": "Kishore", "hi": "किशोर"}},
+        {"id": "d", "text": {"en": "Shishu", "hi": "शिशु"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "It is the top tier, for those who repaid a Tarun loan.", "hi": "यह सबसे ऊँचा स्तर है, उनके लिए जिन्होंने तरुण ऋण चुकाया।"}],
+      "solution": {
+        "feynman": {"en": "Tarun Plus is the newest, highest tier: up to Rs 20 lakh.", "hi": "तरुण प्लस सबसे नया और सबसे ऊँचा स्तर है: 20 लाख रुपये तक।"},
+        "steps": [{"en": "Budget 2024-25 added Tarun Plus, up to Rs 20 lakh.", "hi": "बजट 2024-25 ने तरुण प्लस जोड़ा, 20 लाख रुपये तक।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "Tarun goes up to Rs 10 lakh.", "hi": "तरुण 10 लाख रुपये तक।"}},
+          {"option_id": "c", "why": {"en": "Kishore goes up to Rs 5 lakh.", "hi": "किशोर 5 लाख रुपये तक।"}},
+          {"option_id": "d", "why": {"en": "Shishu goes up to Rs 50,000.", "hi": "शिशु 50,000 रुपये तक।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.msme.0012",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.msme.schemes.credit-guarantee", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "In which year was CGTMSE, the credit guarantee trust for micro and small enterprises, set up?", "hi": "सूक्ष्म और लघु उद्यमों के लिए ऋण गारंटी न्यास CGTMSE किस वर्ष बना?"},
+      "options": [
+        {"id": "a", "text": {"en": "2008", "hi": "2008"}},
+        {"id": "b", "text": {"en": "1957", "hi": "1957"}},
+        {"id": "c", "text": {"en": "2015", "hi": "2015"}},
+        {"id": "d", "text": {"en": "2000", "hi": "2000"}}
+      ],
+      "answer": {"option_ids": ["d"]},
+      "hints": [{"en": "The year of the millennium.", "hi": "सहस्राब्दी का वर्ष।"}],
+      "solution": {
+        "feynman": {"en": "CGTMSE was set up in 2000 and guarantees collateral-free loans.", "hi": "CGTMSE 2000 में बना और बिना गिरवी के ऋण की गारंटी देता है।"},
+        "steps": [{"en": "CGTMSE = 2000.", "hi": "CGTMSE = 2000।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "2008 is the launch year of PMEGP.", "hi": "2008 PMEGP के शुरू होने का वर्ष है।"}},
+          {"option_id": "b", "why": {"en": "1957 is the year KVIC was set up.", "hi": "1957 KVIC के बनने का वर्ष है।"}},
+          {"option_id": "c", "why": {"en": "2015 is the year MUDRA was set up.", "hi": "2015 MUDRA के बनने का वर्ष है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.msme.0013",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.msme.schemes.credit-guarantee", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "What does PMEGP, launched in 2008 and run by KVIC, provide?", "hi": "2008 में शुरू और KVIC द्वारा चलाई जाने वाली PMEGP क्या देती है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Insurance for exports", "hi": "निर्यात के लिए बीमा"}},
+        {"id": "b", "text": {"en": "A subsidy on loans to set up new micro units", "hi": "नई सूक्ष्म इकाइयाँ लगाने के ऋण पर अनुदान"}},
+        {"id": "c", "text": {"en": "Free machinery to every shop", "hi": "हर दुकान को मुफ़्त मशीनरी"}},
+        {"id": "d", "text": {"en": "Listing on a stock exchange", "hi": "शेयर बाज़ार में सूचीकरण"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "The P in PMEGP is for Prime Minister.", "hi": "PMEGP में P प्रधानमंत्री के लिए है।"}],
+      "solution": {
+        "feynman": {"en": "PMEGP gives a subsidy on loans for new micro units. KVIC runs it.", "hi": "PMEGP नई सूक्ष्म इकाइयों के ऋण पर अनुदान देती है। इसे KVIC चलाता है।"},
+        "steps": [{"en": "PMEGP = subsidy on loans for new micro units.", "hi": "PMEGP = नई सूक्ष्म इकाइयों के ऋण पर अनुदान।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Export insurance is not part of PMEGP.", "hi": "निर्यात बीमा PMEGP का हिस्सा नहीं है।"}},
+          {"option_id": "c", "why": {"en": "PMEGP gives a loan subsidy, not free machinery.", "hi": "PMEGP ऋण पर अनुदान देती है, मुफ़्त मशीनरी नहीं।"}},
+          {"option_id": "d", "why": {"en": "Stock exchange listing is not part of PMEGP.", "hi": "शेयर बाज़ार सूचीकरण PMEGP का हिस्सा नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.msme.0014",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.msme.schemes.payments-protection", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Under the MSMED Act, within how many days must buyers pay micro and small suppliers?", "hi": "MSMED अधिनियम के अंतर्गत खरीदारों को सूक्ष्म और लघु आपूर्तिकर्ताओं को कितने दिनों में भुगतान करना होता है?"},
+      "options": [
+        {"id": "a", "text": {"en": "30 days", "hi": "30 दिन"}},
+        {"id": "b", "text": {"en": "60 days", "hi": "60 दिन"}},
+        {"id": "c", "text": {"en": "45 days", "hi": "45 दिन"}},
+        {"id": "d", "text": {"en": "90 days", "hi": "90 दिन"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "Between 30 and 60.", "hi": "30 और 60 के बीच।"}],
+      "solution": {
+        "feynman": {"en": "The MSMED Act sets 45 days for payment to micro and small suppliers.", "hi": "MSMED अधिनियम सूक्ष्म और लघु आपूर्तिकर्ताओं के भुगतान के लिए 45 दिन तय करता है।"},
+        "steps": [{"en": "MSMED payment limit = 45 days.", "hi": "MSMED भुगतान सीमा = 45 दिन।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "30 days is not the limit in this unit.", "hi": "30 दिन इस इकाई की सीमा नहीं है।"}},
+          {"option_id": "b", "why": {"en": "60 days is the notice period for a strike under the IR Code.", "hi": "60 दिन IR संहिता के तहत हड़ताल की सूचना की अवधि है।"}},
+          {"option_id": "d", "why": {"en": "90 days is not the limit in this unit.", "hi": "90 दिन इस इकाई की सीमा नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.msme.0015",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.msme.schemes.payments-protection", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Government buyers must procure at least what share of their purchases from micro and small enterprises?", "hi": "सरकारी खरीदारों को अपनी खरीद का कम से कम कितना हिस्सा सूक्ष्म और लघु उद्यमों से लेना होता है?"},
+      "options": [
+        {"id": "a", "text": {"en": "25 percent", "hi": "25 प्रतिशत"}},
+        {"id": "b", "text": {"en": "10 percent", "hi": "10 प्रतिशत"}},
+        {"id": "c", "text": {"en": "40 percent", "hi": "40 प्रतिशत"}},
+        {"id": "d", "text": {"en": "50 percent", "hi": "50 प्रतिशत"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "A quarter.", "hi": "एक चौथाई।"}],
+      "solution": {
+        "feynman": {"en": "Government buyers must buy at least a quarter of their purchases from micro and small enterprises.", "hi": "सरकारी खरीदारों को अपनी खरीद का कम से कम एक चौथाई सूक्ष्म और लघु उद्यमों से लेना होता है।"},
+        "steps": [{"en": "Government procurement from MSEs: at least 25 percent.", "hi": "MSE से सरकारी खरीद: कम से कम 25 प्रतिशत।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "10 percent is not the rule in this unit.", "hi": "10 प्रतिशत इस इकाई का नियम नहीं है।"}},
+          {"option_id": "c", "why": {"en": "40 percent is not the rule in this unit.", "hi": "40 प्रतिशत इस इकाई का नियम नहीं है।"}},
+          {"option_id": "d", "why": {"en": "50 percent is not the rule in this unit.", "hi": "50 प्रतिशत इस इकाई का नियम नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    }
+  ]
+}

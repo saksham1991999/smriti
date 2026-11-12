@@ -1,0 +1,102 @@
+{
+ "schema": "revision_sheet@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:lesson-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "Chapter revision sheet. Hindi written for this file.",
+ "id": "rs.quant.percentage",
+ "scope": "chapter",
+ "chapter": "quant.percentage",
+ "title": {
+  "en": "Percentage (Quantitative Aptitude)",
+  "hi": "प्रतिशत (परिमाणात्मक अभियोग्यता)"
+ },
+ "concepts": [
+  "quant.percentage.percentage-basics.meaning.percent-fraction",
+  "quant.percentage.percentage-basics.calculation.percent-of-number",
+  "quant.percentage.percentage-basics.equivalents.fraction-equivalents",
+  "quant.percentage.percentage-change.change.percent-increase-decrease",
+  "quant.percentage.percentage-change.change.base-old-value",
+  "quant.percentage.percentage-change.new-value.new-value-after-change",
+  "quant.percentage.percentage-change.reverse-base.a-more-or-less-than-b",
+  "quant.percentage.percentage-change.price-consumption.price-rise-buy-less",
+  "quant.percentage.percentage-change.rise-then-fall.equal-rise-then-fall",
+  "quant.percentage.successive-percentage.successive-change.successive-change",
+  "quant.percentage.successive-percentage.successive-discounts.successive-discounts",
+  "quant.percentage.population-votes.compound-growth.compound-growth",
+  "quant.percentage.population-votes.group-share.overall-from-groups",
+  "quant.percentage.percentage-applications.salary-change.salary-change-order",
+  "quant.percentage.percentage-applications.table-base.table-base",
+  "quant.percentage.percentage-applications.pie-chart.pie-sector-value",
+  "quant.percentage.election-margins.valid-votes.valid-votes-base",
+  "quant.percentage.election-margins.winning-margin.winning-margin",
+  "quant.percentage.income-expenditure-savings.savings-formula.savings-formula",
+  "quant.percentage.income-expenditure-savings.savings-change-trap.savings-percent-trap"
+ ],
+ "points": [
+  {
+   "en": "Percent means per hundred. x% of y = x/100 × y. Find the base before you divide.",
+   "hi": "प्रतिशत यानी प्रति सौ। y का x% = x/100 × y। भाग देने से पहले आधार खोजें।"
+  },
+  {
+   "en": "Percent change: (new - old)/old × 100. The base is always the old value.",
+   "hi": "प्रतिशत परिवर्तन: (नया - पुराना)/पुराना × 100। आधार हमेशा पुराना मान है।"
+  },
+  {
+   "en": "Price up r%: cut buying by r/(100 + r) × 100 %. An x% rise then an x% fall leaves x²/100 % lower.",
+   "hi": "कीमत r% बढ़े: खरीद r/(100 + r) × 100 % घटाएँ। x% वृद्धि और x% कमी के बाद मान x²/100 % कम होता है।"
+  },
+  {
+   "en": "Successive changes: a + b + ab/100 %. Successive percents do not add.",
+   "hi": "क्रमिक परिवर्तन: a + b + ab/100 %। क्रमिक प्रतिशत जोड़े नहीं जाते।"
+  },
+  {
+   "en": "Growth over n years: P × (1 ± r/100)ⁿ. Overall percent from groups: sum of share × percent.",
+   "hi": "n वर्ष में वृद्धि: P × (1 ± r/100)ⁿ। समूहों से कुल प्रतिशत: हिस्सा × प्रतिशत का योग।"
+  },
+  {
+   "en": "Votes: percents apply to valid votes. Margin = (2 × winner's % - 100)% of valid votes.",
+   "hi": "मत: प्रतिशत वैध मतों पर लगते हैं। अंतर = वैध मतों का (2 × विजेता का % - 100)%।"
+  },
+  {
+   "en": "Pie sector: value = percent/100 × total; central angle = percent × 3.6°. Savings = income - expenditure; savings can move more than income.",
+   "hi": "पाई खंड: मान = प्रतिशत/100 × कुल; केंद्रीय कोण = प्रतिशत × 3.6°। बचत = आय - व्यय; बचत आय से अधिक बदल सकती है।"
+  }
+ ],
+ "formulas": [
+  {
+   "name": {
+    "en": "Percent of a number",
+    "hi": "किसी संख्या का प्रतिशत"
+   },
+   "latex": "\\frac{x}{100} \\times y",
+   "concept": "quant.percentage.percentage-basics.calculation.percent-of-number"
+  }
+ ]
+}

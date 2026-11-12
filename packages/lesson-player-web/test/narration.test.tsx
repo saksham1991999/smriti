@@ -70,6 +70,8 @@ describe("LessonPlayer narration", () => {
     expect(audio.calls.at(-1)).toBe("resume");
     audio.emit({ type: "ended" });
     expect(screen.getByTestId("lesson-listen")).toHaveAccessibleName("Listen");
+    // LES-01: narration ending never turns the card (only LRN-11 "Read to me" does).
+    expect(screen.getByTestId("lesson-card-kind")).toHaveTextContent("Story");
     await user.click(screen.getByTestId("lesson-continue"));
     // The explainer has no ready narration: the last track stops and there is no button.
     expect(audio.calls.at(-1)).toBe("stop");

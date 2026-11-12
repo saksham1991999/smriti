@@ -1,0 +1,4055 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "NOAA Ocean Service: What is latitude?",
+      "url": "https://oceanservice.noaa.gov/facts/latitude.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NOAA Ocean Service: What is longitude?",
+      "url": "https://oceanservice.noaa.gov/facts/longitude.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Indian Standard Time (UTC+05:30, 82°30′E reference longitude near Vindhyachal, Mirzapur district, no DST)",
+      "url": "https://en.wikipedia.org/wiki/Indian_Standard_Time",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Time zone (uniform standard time, boundaries follow countries and subdivisions)",
+      "url": "https://en.wikipedia.org/wiki/Time_zone",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run B, topic lat-long-time. 39 single-answer MCQs, 3 per concept of the 13 concepts of the topic. Answer letters rotate a, b, c, d (10, 10, 10, 9). Uses facts F58101 to F58112. Distance figures (1.85 km per minute of latitude, 222 km for 2 degrees, 3 hours for 45 degrees) are derived from F58103 and F58105. No lesson-use check questions in this run.",
+  "topic": "geography.earth-universe.lat-long-time",
+  "questions": [
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0001",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.latitude.definition",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What does latitude measure?",
+        "hi": "अक्षांश (latitude) किसे मापता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Angular distance north or south of the equator",
+            "hi": "भूमध्य रेखा से उत्तर या दक्षिण की कोणीय दूरी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Angular distance east or west of Greenwich",
+            "hi": "ग्रीनिच से पूर्व या पश्चिम की कोणीय दूरी"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Local time difference between two cities",
+            "hi": "दो शहरों के बीच स्थानीय समय का अंतर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Height of a place above sea level",
+            "hi": "समुद्र तल से किसी स्थान की ऊँचाई"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Start at the equator and count towards a pole.",
+          "hi": "भूमध्य रेखा से शुरू करो और ध्रुव की ओर गिनो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Walk from the equator to the North Pole. The angle you turn through is the latitude.",
+          "hi": "भूमध्य रेखा से उत्तरी ध्रुव तक चलो। जितना कोण घूमते हो, वही अक्षांश है।"
+        },
+        "steps": [
+          {
+            "en": "Latitude runs 0 at the equator to 90 at each pole.",
+            "hi": "अक्षांश भूमध्य रेखा पर 0 और हर ध्रुव पर 90 है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is longitude, not latitude.",
+              "hi": "यह देशांतर है, अक्षांश नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Time difference comes from longitude, not latitude.",
+              "hi": "समय का अंतर देशांतर से आता है, अक्षांश से नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Height is not a grid measure. Latitude is an angle from the equator.",
+              "hi": "ऊँचाई ग्रिड का माप नहीं है। अक्षांश भूमध्य रेखा से कोण है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0002",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.latitude.definition",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What are lines of latitude called?",
+        "hi": "अक्षांश की रेखाओं को क्या कहते हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Meridians",
+            "hi": "याम्योत्तर (meridians)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Parallels",
+            "hi": "समानांतर रेखाएँ (parallels)"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Isobars",
+            "hi": "समदाब रेखाएँ (isobars)"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Contour lines",
+            "hi": "समोच्च रेखाएँ (contour lines)"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Latitude lines run east to west, parallel to the equator.",
+          "hi": "अक्षांश रेखाएँ पूर्व से पश्चिम चलती हैं, भूमध्य रेखा के समानांतर।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "They run east to west, parallel to the equator, so they are called parallels.",
+          "hi": "ये पूर्व से पश्चिम चलती हैं, भूमध्य रेखा के समानांतर, इसलिए इन्हें समानांतर कहते हैं।"
+        },
+        "steps": [
+          {
+            "en": "Parallels are the latitude lines. Meridians are the longitude lines.",
+            "hi": "समानांतर अक्षांश रेखाएँ हैं। याम्योत्तर देशांतर रेखाएँ हैं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Meridians are lines of longitude.",
+              "hi": "याम्योत्तर देशांतर की रेखाएँ हैं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Isobars join places of equal air pressure. They are not grid lines.",
+              "hi": "समदाब रेखाएँ समान वायुदाब वाले स्थानों को जोड़ती हैं। वे ग्रिड रेखाएँ नहीं हैं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Contours join points of equal height. They are not grid lines.",
+              "hi": "समोच्च रेखाएँ समान ऊँचाई वाले बिंदुओं को जोड़ती हैं। वे ग्रिड रेखाएँ नहीं हैं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0003",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.latitude.definition",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What is the latitude of the equator?",
+        "hi": "भूमध्य रेखा का अक्षांश कितना है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "90 degrees",
+            "hi": "90 डिग्री"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "23 degrees",
+            "hi": "23 डिग्री"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "0 degrees",
+            "hi": "0 डिग्री"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "180 degrees",
+            "hi": "180 डिग्री"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Latitude is counted from the equator.",
+          "hi": "अक्षांश भूमध्य रेखा से गिना जाता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The equator is the starting line for latitude. Its angle is zero.",
+          "hi": "भूमध्य रेखा अक्षांश की शुरुआती रेखा है। उसका कोण शून्य है।"
+        },
+        "steps": [
+          {
+            "en": "Latitude runs 0 at the equator to 90 at the poles.",
+            "hi": "अक्षांश भूमध्य रेखा पर 0 से ध्रुवों पर 90 तक है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "90 degrees is a pole.",
+              "hi": "90 डिग्री एक ध्रुव है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "About 23 degrees is the Tropic of Cancer or Capricorn.",
+              "hi": "लगभग 23 डिग्री कर्क या मकर रेखा है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "180 degrees is the limit of longitude, not latitude.",
+              "hi": "180 डिग्री देशांतर की सीमा है, अक्षांश की नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0004",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.latitude.special-lines",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "At about what latitude is the Tropic of Cancer?",
+        "hi": "कर्क रेखा लगभग किस अक्षांश पर है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "About 23 degrees south",
+            "hi": "लगभग 23 डिग्री दक्षिण"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "About 66 degrees north",
+            "hi": "लगभग 66 डिग्री उत्तर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "About 90 degrees north",
+            "hi": "लगभग 90 डिग्री उत्तर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "About 23 degrees north",
+            "hi": "लगभग 23 डिग्री उत्तर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The tropics are about 23 degrees from the equator.",
+          "hi": "कर्क और मकर रेखा भूमध्य रेखा से लगभग 23 डिग्री पर हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Cancer is north, Capricorn is south, both about 23 degrees from the equator.",
+          "hi": "कर्क उत्तर में है, मकर दक्षिण में, दोनों भूमध्य रेखा से लगभग 23 डिग्री पर।"
+        },
+        "steps": [
+          {
+            "en": "Tropic of Cancer: about 23 degrees north. Tropic of Capricorn: about 23 degrees south.",
+            "hi": "कर्क रेखा: लगभग 23 डिग्री उत्तर। मकर रेखा: लगभग 23 डिग्री दक्षिण।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "That is the Tropic of Capricorn.",
+              "hi": "वह मकर रेखा है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is the Arctic Circle.",
+              "hi": "वह आर्कटिक वृत्त है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "That is the North Pole.",
+              "hi": "वह उत्तरी ध्रुव है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0005",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.latitude.special-lines",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which latitude is the Arctic Circle at, approximately?",
+        "hi": "आर्कटिक वृत्त लगभग किस अक्षांश पर है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "About 66 degrees north",
+            "hi": "लगभग 66 डिग्री उत्तर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "About 23 degrees north",
+            "hi": "लगभग 23 डिग्री उत्तर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "About 66 degrees south",
+            "hi": "लगभग 66 डिग्री दक्षिण"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "About 90 degrees north",
+            "hi": "लगभग 90 डिग्री उत्तर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Polar circles are about 66 degrees from the equator.",
+          "hi": "ध्रुवीय वृत्त भूमध्य रेखा से लगभग 66 डिग्री पर हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Arctic Circle is the north polar circle, about 66 degrees north.",
+          "hi": "आर्कटिक वृत्त उत्तरी ध्रुवीय वृत्त है, लगभग 66 डिग्री उत्तर पर।"
+        },
+        "steps": [
+          {
+            "en": "Arctic Circle: about 66 degrees north. Antarctic Circle: about 66 degrees south.",
+            "hi": "आर्कटिक वृत्त: लगभग 66 डिग्री उत्तर। अंटार्कटिक वृत्त: लगभग 66 डिग्री दक्षिण।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is the Tropic of Cancer.",
+              "hi": "वह कर्क रेखा है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "That is near the Antarctic Circle, in the south.",
+              "hi": "वह दक्षिण में अंटार्कटिक वृत्त के पास है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "That is the North Pole.",
+              "hi": "वह उत्तरी ध्रुव है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0006",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.latitude.special-lines",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which latitude is the Tropic of Capricorn?",
+        "hi": "मकर रेखा किस अक्षांश पर है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "About 23 degrees north",
+            "hi": "लगभग 23 डिग्री उत्तर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "About 23 degrees south",
+            "hi": "लगभग 23 डिग्री दक्षिण"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "About 66 degrees south",
+            "hi": "लगभग 66 डिग्री दक्षिण"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The equator",
+            "hi": "भूमध्य रेखा"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Capricorn is in the southern hemisphere, near 23 degrees.",
+          "hi": "मकर रेखा दक्षिणी गोलार्ध में, लगभग 23 डिग्री पर है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Capricorn mirrors Cancer across the equator, so it is at about 23 degrees south.",
+          "hi": "मकर रेखा कर्क का भूमध्य रेखा के पार प्रतिबिंब है, इसलिए लगभग 23 डिग्री दक्षिण।"
+        },
+        "steps": [
+          {
+            "en": "Tropic of Capricorn: about 23 degrees south.",
+            "hi": "मकर रेखा: लगभग 23 डिग्री दक्षिण।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "That is the Tropic of Cancer.",
+              "hi": "वह कर्क रेखा है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "That is the Antarctic Circle.",
+              "hi": "वह अंटार्कटिक वृत्त है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The equator is 0 degrees.",
+              "hi": "भूमध्य रेखा 0 डिग्री पर है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0007",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.longitude.definition",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Longitude is measured east or west of which line?",
+        "hi": "देशांतर किस रेखा से पूर्व या पश्चिम में मापा जाता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The equator",
+            "hi": "भूमध्य रेखा"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The Tropic of Cancer",
+            "hi": "कर्क रेखा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The prime meridian at Greenwich",
+            "hi": "ग्रीनिच पर मूल याम्योत्तर (prime meridian)"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The North Pole",
+            "hi": "उत्तरी ध्रुव"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Greenwich is the zero line for the east-west count.",
+          "hi": "ग्रीनिच पूर्व-पश्चिम गिनती की शून्य रेखा है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Longitude counts east and west from one meridian, and that meridian is at Greenwich.",
+          "hi": "देशांतर एक याम्योत्तर से पूर्व और पश्चिम गिना जाता है, और वह ग्रीनिच पर है।"
+        },
+        "steps": [
+          {
+            "en": "Prime meridian at Greenwich = 0 degrees longitude.",
+            "hi": "ग्रीनिच का मूल याम्योत्तर = 0 डिग्री देशांतर।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The equator is the start of latitude.",
+              "hi": "भूमध्य रेखा अक्षांश की शुरुआत है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The tropics are latitude lines.",
+              "hi": "कर्क रेखा एक अक्षांश रेखा है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The poles are where all meridians meet, not the zero line.",
+              "hi": "ध्रुवों पर सभी याम्योत्तर मिलते हैं, वे शून्य रेखा नहीं हैं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0008",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.longitude.definition",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What is the longitude of the prime meridian?",
+        "hi": "मूल याम्योत्तर का देशांतर कितना है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "90 degrees east",
+            "hi": "90 डिग्री पूर्व"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "180 degrees",
+            "hi": "180 डिग्री"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "82 degrees 30 minutes east",
+            "hi": "82 डिग्री 30 मिनट पूर्व"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "0 degrees",
+            "hi": "0 डिग्री"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The count starts at Greenwich.",
+          "hi": "गिनती ग्रीनिच से शुरू होती है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Zero is where the count starts, so Greenwich is 0.",
+          "hi": "शून्य वहीं है जहाँ से गिनती शुरू होती है, इसलिए ग्रीनिच 0 है।"
+        },
+        "steps": [
+          {
+            "en": "Prime meridian: 0 degrees longitude.",
+            "hi": "मूल याम्योत्तर: 0 डिग्री देशांतर।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "90 degrees east is far from Greenwich.",
+              "hi": "90 डिग्री पूर्व ग्रीनिच से बहुत दूर है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "180 degrees is the far side of the Earth.",
+              "hi": "180 डिग्री पृथ्वी की दूसरी ओर की सीमा है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "That is India's standard meridian.",
+              "hi": "वह भारत का मानक याम्योत्तर है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0009",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.longitude.definition",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How far east and west does longitude run from Greenwich?",
+        "hi": "देशांतर ग्रीनिच से पूर्व और पश्चिम में कहाँ तक चलता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "180 degrees each way",
+            "hi": "दोनों ओर 180 डिग्री तक"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "90 degrees each way",
+            "hi": "दोनों ओर 90 डिग्री तक"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "66 degrees each way",
+            "hi": "दोनों ओर 66 डिग्री तक"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "360 degrees each way",
+            "hi": "दोनों ओर 360 डिग्री तक"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "East and west meet on the far side of the Earth.",
+          "hi": "पूर्व और पश्चिम पृथ्वी की दूसरी ओर मिलते हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Half the circle east and half west makes the full 360.",
+          "hi": "आधा चक्र पूर्व और आधा पश्चिम मिलकर 360 बनते हैं।"
+        },
+        "steps": [
+          {
+            "en": "East 180 + west 180 = 360 degrees around the Earth.",
+            "hi": "पूर्व 180 + पश्चिम 180 = पृथ्वी के चारों ओर 360 डिग्री।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "90 degrees is only a quarter of the full circle.",
+              "hi": "90 डिग्री पूरे चक्र का केवल चौथाई है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "66 degrees is the Arctic Circle latitude.",
+              "hi": "66 डिग्री आर्कटिक वृत्त का अक्षांश है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "360 degrees is the full circle, not one direction.",
+              "hi": "360 डिग्री पूरा चक्र है, एक दिशा का माप नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0010",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.longitude.meridians-meet",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Where do all lines of longitude meet?",
+        "hi": "देशांतर की सभी रेखाएँ कहाँ मिलती हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "At the equator",
+            "hi": "भूमध्य रेखा पर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "At the poles",
+            "hi": "ध्रुवों पर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "At the Tropic of Cancer",
+            "hi": "कर्क रेखा पर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "At Greenwich",
+            "hi": "ग्रीनिच पर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think of the lines on a peeled orange.",
+          "hi": "छिले हुए संतरे की रेखाओं के बारे में सोचो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Meridians run pole to pole, so they all pinch together at both poles.",
+          "hi": "याम्योत्तर ध्रुव से ध्रुव तक जाते हैं, इसलिए दोनों ध्रुवों पर सब मिल जाते हैं।"
+        },
+        "steps": [
+          {
+            "en": "Meridians: pole to pole, meeting at the North and South Poles.",
+            "hi": "याम्योत्तर: ध्रुव से ध्रुव तक, उत्तरी और दक्षिणी ध्रुव पर मिलते हैं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "At the equator they are farthest apart.",
+              "hi": "भूमध्य रेखा पर वे सबसे दूर होती हैं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The tropics do not gather meridians.",
+              "hi": "कर्क रेखा पर देशांतर रेखाएँ नहीं मिलतीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Greenwich is one meridian, not a meeting point.",
+              "hi": "ग्रीनिच एक याम्योत्तर है, मिलन बिंदु नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0011",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.longitude.meridians-meet",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What happens to the distance between two neighbouring parallels of latitude?",
+        "hi": "दो पास की समानांतर रेखाओं के बीच की दूरी के साथ क्या होता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It shrinks towards the poles",
+            "hi": "ध्रुवों की ओर घटती है"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It is zero at the equator",
+            "hi": "भूमध्य रेखा पर शून्य होती है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It stays the same everywhere",
+            "hi": "हर जगह एक समान रहती है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It doubles every 30 degrees",
+            "hi": "हर 30 डिग्री पर दोगुनी होती है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Parallels run side by side, like railway tracks.",
+          "hi": "समानांतर रेखाएँ साथ-साथ चलती हैं, जैसे रेल की पटरियाँ।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Parallels never meet, so the gap between them stays the same.",
+          "hi": "समानांतर रेखाएँ कभी नहीं मिलतीं, इसलिए उनके बीच का अंतर एक समान रहता है।"
+        },
+        "steps": [
+          {
+            "en": "Each degree of latitude is about 111 km, everywhere.",
+            "hi": "अक्षांश का हर डिग्री लगभग 111 किमी है, हर जगह।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "That is true of meridians, not parallels.",
+              "hi": "यह याम्योत्तरों पर लागू होता है, समानांतर रेखाओं पर नहीं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "At the equator, 1 degree is about 111 km, not zero.",
+              "hi": "भूमध्य रेखा पर अक्षांश का 1 डिग्री लगभग 111 किमी है, शून्य नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Distance per degree of latitude does not change.",
+              "hi": "अक्षांश के प्रति डिग्री की दूरी नहीं बदलती।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0012",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.longitude.meridians-meet",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which lines are the same distance apart everywhere?",
+        "hi": "कौन-सी रेखाएँ हर जगह एक समान दूरी पर हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Meridians of longitude",
+            "hi": "देशांतर की याम्योत्तर रेखाएँ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Lines drawn through the poles only",
+            "hi": "केवल ध्रुवों से होकर जाने वाली रेखाएँ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Time zone lines",
+            "hi": "समय क्षेत्र की रेखाएँ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Parallels of latitude",
+            "hi": "अक्षांश की समानांतर रेखाएँ"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Parallels never meet. Meridians do.",
+          "hi": "समानांतर कभी नहीं मिलते। याम्योत्तर मिलते हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Parallels run side by side with a fixed gap. Meridians pinch together at the poles.",
+          "hi": "समानांतर रेखाएँ एक निश्चित अंतर पर साथ-साथ चलती हैं। याम्योत्तर ध्रुवों पर मिल जाते हैं।"
+        },
+        "steps": [
+          {
+            "en": "Parallels: equally spaced. Meridians: converge at the poles.",
+            "hi": "समानांतर: समान दूरी पर। याम्योत्तर: ध्रुवों पर मिलते हैं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Meridians get closer together at the poles.",
+              "hi": "याम्योत्तर ध्रुवों पर पास आ जाते हैं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Meridians pass through the poles, but they are not equally spaced.",
+              "hi": "याम्योत्तर ध्रुवों से होकर जाते हैं, पर समान दूरी पर नहीं हैं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Time zones are not grid lines and follow borders.",
+              "hi": "समय क्षेत्र ग्रिड रेखाएँ नहीं हैं और सीमाओं के अनुसार चलते हैं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0013",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.distance.latitude-111",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "About how far is 1 degree of latitude on the surface?",
+        "hi": "सतह पर अक्षांश का 1 डिग्री कितना दूर है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "About 111 km",
+            "hi": "लगभग 111 किमी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "About 56 km",
+            "hi": "लगभग 56 किमी"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "About 1.85 km",
+            "hi": "लगभग 1.85 किमी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "About 15 km",
+            "hi": "लगभग 15 किमी"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Latitude distance per degree is the same everywhere.",
+          "hi": "अक्षांश में प्रति डिग्री दूरी हर जगह एक समान है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Latitude lines are parallel, so each degree covers the same surface distance.",
+          "hi": "अक्षांश रेखाएँ समानांतर हैं, इसलिए हर डिग्री सतह पर एक समान दूरी तय करता है।"
+        },
+        "steps": [
+          {
+            "en": "1 degree of latitude is about 111 km, the same everywhere.",
+            "hi": "अक्षांश का 1 डिग्री लगभग 111 किमी है, हर जगह एक समान।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "56 km is a longitude figure at 60 degrees.",
+              "hi": "56 किमी 60 डिग्री पर देशांतर का आंकड़ा है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "1.85 km is 1 minute of latitude, not 1 degree.",
+              "hi": "1.85 किमी अक्षांश का 1 मिनट है, 1 डिग्री नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "15 is degrees per hour, not a distance.",
+              "hi": "15 प्रति घंटा डिग्री है, दूरी नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0014",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.distance.latitude-111",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "About how far is 1 minute of latitude?",
+        "hi": "अक्षांश का 1 मिनट लगभग कितना दूर है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "About 111 km",
+            "hi": "लगभग 111 किमी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "About 1.85 km",
+            "hi": "लगभग 1.85 किमी"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "About 30.7 m",
+            "hi": "लगभग 30.7 मीटर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "About 56 km",
+            "hi": "लगभग 56 किमी"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "There are 60 minutes in a degree.",
+          "hi": "एक डिग्री में 60 मिनट होते हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Divide 111 km by 60.",
+          "hi": "111 किमी को 60 से भाग दो।"
+        },
+        "steps": [
+          {
+            "en": "111 ÷ 60 = 1.85 km.",
+            "hi": "111 ÷ 60 = 1.85 किमी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "111 km is 1 full degree.",
+              "hi": "111 किमी पूरा 1 डिग्री है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "30.7 m is 1 second of latitude.",
+              "hi": "30.7 मीटर अक्षांश का 1 सेकंड है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "56 km is a longitude figure at 60 degrees.",
+              "hi": "56 किमी 60 डिग्री पर देशांतर का आंकड़ा है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0015",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.distance.latitude-111",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A place is 2 degrees north of another. About how far apart are they on the surface?",
+        "hi": "एक स्थान दूसरे से 2 डिग्री उत्तर में है। सतह पर लगभग कितनी दूर हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "About 111 km",
+            "hi": "लगभग 111 किमी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "About 56 km",
+            "hi": "लगभग 56 किमी"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "About 222 km",
+            "hi": "लगभग 222 किमी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "About 444 km",
+            "hi": "लगभग 444 किमी"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Multiply the degrees by 111.",
+          "hi": "डिग्री को 111 से गुणा करो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "2 degrees times 111 km per degree.",
+          "hi": "2 डिग्री × प्रति डिग्री 111 किमी।"
+        },
+        "steps": [
+          {
+            "en": "2 × 111 = 222 km.",
+            "hi": "2 × 111 = 222 किमी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "That is only 1 degree.",
+              "hi": "वह केवल 1 डिग्री है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "56 km is a longitude figure at 60 degrees.",
+              "hi": "56 किमी 60 डिग्री पर देशांतर का आंकड़ा है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "That is 4 degrees, not 2.",
+              "hi": "वह 4 डिग्री है, 2 नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0016",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.distance.longitude-shrinks",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "About how far is 1 degree of longitude at the equator?",
+        "hi": "भूमध्य रेखा पर देशांतर का 1 डिग्री लगभग कितना दूर है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "About 56 km",
+            "hi": "लगभग 56 किमी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0 km",
+            "hi": "0 किमी"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "About 1.85 km",
+            "hi": "लगभग 1.85 किमी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "About 111 km",
+            "hi": "लगभग 111 किमी"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The equator is the widest part of the grid.",
+          "hi": "भूमध्य रेखा ग्रिड का सबसे चौड़ा भाग है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "At the equator, the meridians are farthest apart, so each degree is widest.",
+          "hi": "भूमध्य रेखा पर याम्योत्तर सबसे अधिक दूर होते हैं, इसलिए हर डिग्री सबसे चौड़ा होता है।"
+        },
+        "steps": [
+          {
+            "en": "Equator: 1 degree of longitude is about 111 km.",
+            "hi": "भूमध्य रेखा: देशांतर का 1 डिग्री लगभग 111 किमी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "56 km is at 60 degrees, not the equator.",
+              "hi": "56 किमी 60 डिग्री पर है, भूमध्य रेखा पर नहीं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Zero is at the poles.",
+              "hi": "शून्य ध्रुवों पर है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "1.85 km is 1 minute of latitude.",
+              "hi": "1.85 किमी अक्षांश का 1 मिनट है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0017",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.distance.longitude-shrinks",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "About how far is 1 degree of longitude at 60 degrees north?",
+        "hi": "60 डिग्री उत्तर पर देशांतर का 1 डिग्री लगभग कितना दूर है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "About 56 km",
+            "hi": "लगभग 56 किमी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "About 111 km",
+            "hi": "लगभग 111 किमी"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "About 0 km",
+            "hi": "लगभग 0 किमी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "About 30 km",
+            "hi": "लगभग 30 किमी"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Use the fact figure: about 56 km at 60 degrees.",
+          "hi": "तथ्य का आंकड़ा याद करो: 60 डिग्री पर लगभग 56 किमी।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Longitude lines close in as you go north, so each degree shrinks to about 56 km.",
+          "hi": "उत्तर की ओर देशांतर रेखाएँ पास आती हैं, इसलिए हर डिग्री लगभग 56 किमी रह जाता है।"
+        },
+        "steps": [
+          {
+            "en": "60 degrees north: about 56 km per degree of longitude.",
+            "hi": "60 डिग्री उत्तर: देशांतर का प्रति डिग्री लगभग 56 किमी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "111 km is the equator figure.",
+              "hi": "111 किमी भूमध्य रेखा का आंकड़ा है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Zero only happens at the poles.",
+              "hi": "शून्य केवल ध्रुवों पर होता है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "30 km is not the figure for 60 degrees.",
+              "hi": "60 डिग्री के लिए 30 किमी का आंकड़ा नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0018",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.distance.longitude-shrinks",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Where is 1 degree of longitude 0 km wide?",
+        "hi": "देशांतर का 1 डिग्री कहाँ 0 किमी चौड़ा है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "At the equator",
+            "hi": "भूमध्य रेखा पर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "At the North or South Pole",
+            "hi": "उत्तरी या दक्षिणी ध्रुव पर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "At 60 degrees north",
+            "hi": "60 डिग्री उत्तर पर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "At Greenwich",
+            "hi": "ग्रीनिच पर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Meridians meet at the poles.",
+          "hi": "याम्योत्तर ध्रुवों पर मिलते हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Where meridians meet, the gap between them is zero.",
+          "hi": "जहाँ याम्योत्तर मिलते हैं, वहाँ उनके बीच का अंतर शून्य होता है।"
+        },
+        "steps": [
+          {
+            "en": "Longitude shrinks from 111 km at the equator to 0 at the poles.",
+            "hi": "देशांतर भूमध्य रेखा पर 111 किमी से घटकर ध्रुवों पर 0 हो जाता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "At the equator it is widest, about 111 km.",
+              "hi": "भूमध्य रेखा पर यह सबसे चौड़ा है, लगभग 111 किमी।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "There it is about 56 km.",
+              "hi": "वहाँ यह लगभग 56 किमी है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Greenwich is at about 51 degrees north, so its width is not zero.",
+              "hi": "ग्रीनिच लगभग 51 डिग्री उत्तर पर है, वहाँ चौड़ाई शून्य नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0019",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.time.fifteen-per-hour",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How many degrees does the Earth turn in one hour?",
+        "hi": "पृथ्वी एक घंटे में कितने डिग्री घूमती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1 degree",
+            "hi": "1 डिग्री"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "4 degrees",
+            "hi": "4 डिग्री"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "15 degrees",
+            "hi": "15 डिग्री"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "60 degrees",
+            "hi": "60 डिग्री"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "360 degrees in 24 hours.",
+          "hi": "24 घंटे में 360 डिग्री।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "360 divided by 24 gives 15.",
+          "hi": "360 को 24 से भाग दो, 15 मिलता है।"
+        },
+        "steps": [
+          {
+            "en": "360 ÷ 24 = 15 degrees per hour.",
+            "hi": "360 ÷ 24 = प्रति घंटा 15 डिग्री।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "1 degree is 4 minutes of time.",
+              "hi": "1 डिग्री समय के 4 मिनट है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "4 is minutes per degree, not degrees per hour.",
+              "hi": "4 प्रति डिग्री मिनट है, प्रति घंटा डिग्री नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "60 is the number of minutes in an hour, not degrees.",
+              "hi": "60 एक घंटे के मिनट हैं, डिग्री नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0020",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.time.fifteen-per-hour",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How many degrees does the Earth turn in 24 hours?",
+        "hi": "पृथ्वी 24 घंटों में कितने डिग्री घूमती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "180 degrees",
+            "hi": "180 डिग्री"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "15 degrees",
+            "hi": "15 डिग्री"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "24 degrees",
+            "hi": "24 डिग्री"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "360 degrees",
+            "hi": "360 डिग्री"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "This is one full circle.",
+          "hi": "यह एक पूरा वृत्त है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "One full turn is 360 degrees, done in 24 hours.",
+          "hi": "एक पूरा चक्कर 360 डिग्री है, जो 24 घंटे में पूरा होता है।"
+        },
+        "steps": [
+          {
+            "en": "24 hours × 15 degrees per hour = 360 degrees.",
+            "hi": "24 घंटे × प्रति घंटा 15 डिग्री = 360 डिग्री।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "180 is only half a turn.",
+              "hi": "180 केवल आधा चक्कर है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "15 is the turn in one hour.",
+              "hi": "15 एक घंटे का घूमना है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "24 is the number of hours.",
+              "hi": "24 घंटे की संख्या है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0021",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.time.fifteen-per-hour",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The Earth turns 15 degrees of longitude an hour. What is the time difference between places 30 degrees apart?",
+        "hi": "पृथ्वी प्रति घंटा 15 डिग्री देशांतर घूमती है। 30 डिग्री दूर के स्थानों के समय में कितना अंतर है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "2 hours",
+            "hi": "2 घंटे"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "1 hour",
+            "hi": "1 घंटा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "4 hours",
+            "hi": "4 घंटे"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "30 minutes",
+            "hi": "30 मिनट"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Divide 30 by 15.",
+          "hi": "30 को 15 से भाग दो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Each hour covers 15 degrees, so 30 degrees needs 2 hours.",
+          "hi": "हर घंटा 15 डिग्री तय करता है, इसलिए 30 डिग्री के लिए 2 घंटे लगते हैं।"
+        },
+        "steps": [
+          {
+            "en": "30 ÷ 15 = 2 hours.",
+            "hi": "30 ÷ 15 = 2 घंटे।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "1 hour is 15 degrees.",
+              "hi": "1 घंटा 15 डिग्री है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "4 hours is 60 degrees.",
+              "hi": "4 घंटे 60 डिग्री है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "30 minutes is only 7.5 degrees.",
+              "hi": "30 मिनट केवल 7.5 डिग्री है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0022",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.time.four-minute-rule",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How many minutes of time does 1 degree of longitude equal?",
+        "hi": "देशांतर का 1 डिग्री कितने मिनट के समय के बराबर है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1 minute",
+            "hi": "1 मिनट"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "4 minutes",
+            "hi": "4 मिनट"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "15 minutes",
+            "hi": "15 मिनट"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "60 minutes",
+            "hi": "60 मिनट"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "1 hour = 60 minutes = 15 degrees.",
+          "hi": "1 घंटा = 60 मिनट = 15 डिग्री।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "60 minutes over 15 degrees is 4 minutes per degree.",
+          "hi": "15 डिग्री पर 60 मिनट, यानी प्रति डिग्री 4 मिनट।"
+        },
+        "steps": [
+          {
+            "en": "60 ÷ 15 = 4 minutes per degree.",
+            "hi": "60 ÷ 15 = प्रति डिग्री 4 मिनट।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "1 minute is 1/4 of a degree.",
+              "hi": "1 मिनट 1/4 डिग्री है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "15 is degrees per hour.",
+              "hi": "15 प्रति घंटा डिग्री है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "60 minutes is 15 degrees.",
+              "hi": "60 मिनट 15 डिग्री है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0023",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.time.four-minute-rule",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What is the time difference between two places 45 degrees apart in longitude?",
+        "hi": "देशांतर में 45 डिग्री दूर दो स्थानों के समय में कितना अंतर है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "45 minutes",
+            "hi": "45 मिनट"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "4 hours 30 minutes",
+            "hi": "4 घंटे 30 मिनट"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "3 hours (180 minutes)",
+            "hi": "3 घंटे (180 मिनट)"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "1 hour 30 minutes",
+            "hi": "1 घंटा 30 मिनट"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Multiply 45 by 4.",
+          "hi": "45 को 4 से गुणा करो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "45 degrees times 4 minutes gives 180 minutes, which is 3 hours.",
+          "hi": "45 डिग्री × 4 मिनट = 180 मिनट, यानी 3 घंटे।"
+        },
+        "steps": [
+          {
+            "en": "45 × 4 = 180 minutes = 3 hours.",
+            "hi": "45 × 4 = 180 मिनट = 3 घंटे।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "That is 45 × 1 minute. The rule is 4 minutes per degree.",
+              "hi": "यह 45 × 1 मिनट है। नियम प्रति डिग्री 4 मिनट का है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is 45 × 6 minutes, a wrong multiplier.",
+              "hi": "यह 45 × 6 मिनट है, गुणक गलत है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "90 minutes is 22.5 degrees.",
+              "hi": "90 मिनट 22.5 डिग्री है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0024",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.time.four-minute-rule",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Two places differ by 10 degrees of longitude. What is the time difference?",
+        "hi": "दो स्थानों के देशांतर में 10 डिग्री का अंतर है। समय का अंतर कितना है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "10 minutes",
+            "hi": "10 मिनट"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "2 hours 30 minutes",
+            "hi": "2 घंटे 30 मिनट"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "15 minutes",
+            "hi": "15 मिनट"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "40 minutes",
+            "hi": "40 मिनट"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Multiply by 4.",
+          "hi": "4 से गुणा करो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "10 degrees times 4 minutes per degree is 40 minutes.",
+          "hi": "10 डिग्री × प्रति डिग्री 4 मिनट = 40 मिनट।"
+        },
+        "steps": [
+          {
+            "en": "10 × 4 = 40 minutes.",
+            "hi": "10 × 4 = 40 मिनट।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "10 is the number of degrees, not the minutes.",
+              "hi": "10 डिग्री हैं, मिनट नहीं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is 10 × 15 minutes, the wrong rate.",
+              "hi": "यह 10 × 15 मिनट है, दर गलत है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "15 minutes is only 3.75 degrees.",
+              "hi": "15 मिनट केवल 3.75 डिग्री है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0025",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.time.east-ahead",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Place A is 20 degrees east of place B. Which place has the later local time?",
+        "hi": "स्थान A, स्थान B से 20 डिग्री पूर्व में है। किसका स्थानीय समय बाद का है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Place A",
+            "hi": "स्थान A"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Place B",
+            "hi": "स्थान B"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Both show the same time",
+            "hi": "दोनों का समय एक ही है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Neither, because time does not depend on longitude",
+            "hi": "कोई नहीं, क्योंकि समय देशांतर पर निर्भर नहीं"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "East is where the Sun rises first.",
+          "hi": "पूर्व वह है जहाँ सूर्य पहले उगता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Sun rises in the east first, so eastern places have a later clock time.",
+          "hi": "सूर्य पहले पूर्व में उगता है, इसलिए पूर्वी स्थानों पर घड़ी का समय आगे होता है।"
+        },
+        "steps": [
+          {
+            "en": "East is ahead: Place A is ahead of Place B.",
+            "hi": "पूर्व आगे है: स्थान A, स्थान B से आगे है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "West places are behind, so B is earlier.",
+              "hi": "पश्चिम के स्थान पीछे होते हैं, इसलिए B पहले है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Local time depends on longitude.",
+              "hi": "स्थानीय समय देशांतर पर निर्भर है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Time differs by 4 minutes per degree of longitude.",
+              "hi": "प्रति डिग्री देशांतर पर समय में 4 मिनट का अंतर होता है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0026",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.time.east-ahead",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In which direction does local time get ahead?",
+        "hi": "स्थानीय समय किस दिशा में आगे बढ़ता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "West",
+            "hi": "पश्चिम"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "East",
+            "hi": "पूर्व"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "North",
+            "hi": "उत्तर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "South",
+            "hi": "दक्षिण"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The Sun rises in the east.",
+          "hi": "सूर्य पूर्व में उगता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Moving east means reaching the Sun's position earlier.",
+          "hi": "पूर्व की ओर जाने का अर्थ है सूर्य की स्थिति पर पहले पहुँचना।"
+        },
+        "steps": [
+          {
+            "en": "Eastward: local time is ahead. Westward: behind.",
+            "hi": "पूर्व की ओर: स्थानीय समय आगे। पश्चिम की ओर: पीछे।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "West is behind.",
+              "hi": "पश्चिम पीछे है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Moving north changes latitude, not local time.",
+              "hi": "उत्तर की ओर जाने से अक्षांश बदलता है, स्थानीय समय नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Moving south changes latitude, not local time.",
+              "hi": "दक्षिण की ओर जाने से अक्षांश बदलता है, स्थानीय समय नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0027",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.time.east-ahead",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A traveller moves west across several meridians. What happens to local time?",
+        "hi": "एक यात्री कई याम्योत्तरों के पार पश्चिम की ओर जाता है। स्थानीय समय का क्या होता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It moves ahead",
+            "hi": "वह आगे बढ़ जाता है"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It stays the same",
+            "hi": "वह वही रहता है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It falls behind",
+            "hi": "वह पीछे हो जाता है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It doubles",
+            "hi": "वह दोगुना हो जाता है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "West is behind.",
+          "hi": "पश्चिम पीछे है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Going west, the Sun reaches each place later, so local time there is earlier.",
+          "hi": "पश्चिम जाने पर सूर्य हर स्थान पर बाद में पहुँचता है, इसलिए वहाँ का स्थानीय समय पीछे होता है।"
+        },
+        "steps": [
+          {
+            "en": "West: local time is behind, by 4 minutes per degree.",
+            "hi": "पश्चिम: स्थानीय समय पीछे, प्रति डिग्री 4 मिनट।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Moving east moves local time ahead.",
+              "hi": "पूर्व की ओर जाने से स्थानीय समय आगे बढ़ता है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Local time changes with each degree of longitude.",
+              "hi": "स्थानीय समय हर डिग्री देशांतर के साथ बदलता है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Local time does not double. It shifts by 4 minutes per degree.",
+              "hi": "स्थानीय समय दोगुना नहीं होता। यह प्रति डिग्री 4 मिनट बदलता है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0028",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.time.standard-meridian",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Why does a country adopt one standard meridian?",
+        "hi": "कोई देश एक मानक याम्योत्तर क्यों अपनाता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "So that the country sits on the equator",
+            "hi": "ताकि देश भूमध्य रेखा पर हो"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "So that each city keeps its own local time",
+            "hi": "ताकि हर शहर अपना स्थानीय समय रखे"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "So that longitude can be measured",
+            "hi": "ताकि देशांतर मापा जा सके"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "So that one clock time applies across the country",
+            "hi": "ताकि पूरे देश में एक ही घड़ी का समय लागू हो"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "One country, one clock.",
+          "hi": "एक देश, एक घड़ी।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A country is wide, so without one standard it would have many local times.",
+          "hi": "देश चौड़ा होता है, एक मानक के बिना उसके कई स्थानीय समय होते।"
+        },
+        "steps": [
+          {
+            "en": "One standard meridian gives one time for all places in the country.",
+            "hi": "एक मानक याम्योत्तर देश के सभी स्थानों के लिए एक समय देता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "A standard meridian does not move a country.",
+              "hi": "मानक याम्योत्तर देश को नहीं हिलाता।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Then the country would have many clocks, not one.",
+              "hi": "तब देश में एक नहीं, कई घड़ियाँ होतीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Longitude is measured from Greenwich, whatever the standard.",
+              "hi": "देशांतर ग्रीनिच से मापा जाता है, मानक चाहे कोई भी हो।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0029",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.time.standard-meridian",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What does a standard meridian give a country?",
+        "hi": "मानक याम्योत्तर देश को क्या देता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "One standard time for the whole country",
+            "hi": "पूरे देश के लिए एक मानक समय"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A different time for each city",
+            "hi": "हर शहर के लिए अलग समय"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Zero latitude",
+            "hi": "शून्य अक्षांश"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A shift of 15 degrees for each city",
+            "hi": "हर शहर के लिए 15 डिग्री का बदलाव"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think of one clock.",
+          "hi": "एक घड़ी के बारे में सोचो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The standard meridian sets the clock for the whole country.",
+          "hi": "मानक याम्योत्तर पूरे देश की घड़ी तय करता है।"
+        },
+        "steps": [
+          {
+            "en": "1 standard meridian = 1 clock for the country.",
+            "hi": "1 मानक याम्योत्तर = देश के लिए 1 घड़ी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is what the standard avoids.",
+              "hi": "मानक इसी से बचाता है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "A meridian is a longitude line. Latitude is a separate measure.",
+              "hi": "याम्योत्तर देशांतर रेखा है। अक्षांश एक अलग माप है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "15 degrees is the zone width, not a city shift.",
+              "hi": "15 डिग्री समय क्षेत्र की चौड़ाई है, शहर का बदलाव नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0030",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.time.standard-meridian",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "On which line is a country's standard time usually based?",
+        "hi": "किसी देश का मानक समय आम तौर पर किस रेखा पर आधारित होता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The equator",
+            "hi": "भूमध्य रेखा"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Its own standard meridian",
+            "hi": "उसका अपना मानक याम्योत्तर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Tropic of Cancer",
+            "hi": "कर्क रेखा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Greenwich for every country",
+            "hi": "हर देश के लिए ग्रीनिच"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The country picks one meridian.",
+          "hi": "देश एक याम्योत्तर चुनता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The standard meridian belongs to the country and sets its time.",
+          "hi": "मानक याम्योत्तर देश का होता है और उसका समय तय करता है।"
+        },
+        "steps": [
+          {
+            "en": "The country picks one meridian; its clock follows that meridian.",
+            "hi": "देश एक याम्योत्तर चुनता है; उसकी घड़ी उसी के अनुसार चलती है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The equator is a latitude line.",
+              "hi": "भूमध्य रेखा अक्षांश रेखा है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The tropics are latitude lines.",
+              "hi": "कर्क रेखा अक्षांश रेखा है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Greenwich is the reference for longitude, not for each country's clock.",
+              "hi": "ग्रीनिच देशांतर का संदर्भ है, हर देश की घड़ी का नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0031",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.time.zone-width",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "About how wide is a nominal time zone, in degrees of longitude?",
+        "hi": "नाममात्र समय क्षेत्र देशांतर में लगभग कितने डिग्री चौड़ा है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "About 1 degree",
+            "hi": "लगभग 1 डिग्री"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "About 60 degrees",
+            "hi": "लगभग 60 डिग्री"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "About 15 degrees",
+            "hi": "लगभग 15 डिग्री"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "About 4 degrees",
+            "hi": "लगभग 4 डिग्री"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "15 degrees = 1 hour.",
+          "hi": "15 डिग्री = 1 घंटा।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "1 hour of time corresponds to 15 degrees, so a nominal zone is 15 degrees wide.",
+          "hi": "1 घंटे का समय 15 डिग्री से मेल खाता है, इसलिए नाममात्र क्षेत्र 15 डिग्री चौड़ा है।"
+        },
+        "steps": [
+          {
+            "en": "15 degrees per hour → nominal zone 15 degrees wide.",
+            "hi": "प्रति घंटा 15 डिग्री → नाममात्र क्षेत्र 15 डिग्री चौड़ा।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "1 degree is 4 minutes.",
+              "hi": "1 डिग्री 4 मिनट है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "60 degrees is 4 hours.",
+              "hi": "60 डिग्री 4 घंटे है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "4 is minutes per degree, not zone width.",
+              "hi": "4 प्रति डिग्री मिनट हैं, क्षेत्र की चौड़ाई नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0032",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.time.zone-width",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What do real time zones tend to follow?",
+        "hi": "वास्तविक समय क्षेत्र आम तौर पर किसका अनुसरण करते हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Only exact lines of longitude",
+            "hi": "केवल देशांतर की सटीक रेखाएँ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The equator",
+            "hi": "भूमध्य रेखा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Tropic of Cancer",
+            "hi": "कर्क रेखा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Country and subdivision boundaries",
+            "hi": "देश और उप-विभाजन की सीमाएँ"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think of borders on a political map.",
+          "hi": "राजनीतिक मानचित्र की सीमाओं के बारे में सोचो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A country does not split its clocks at arbitrary lines. It keeps one zone inside its borders.",
+          "hi": "देश अपनी घड़ियों को मनमानी रेखाओं पर नहीं बाँटता। वह सीमाओं के भीतर एक क्षेत्र रखता है।"
+        },
+        "steps": [
+          {
+            "en": "Zones follow political borders, not strict meridians.",
+            "hi": "क्षेत्र राजनीतिक सीमाओं का अनुसरण करते हैं, कड़ाई से याम्योत्तरों का नहीं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Zones tend to follow borders rather than strict meridians.",
+              "hi": "क्षेत्र कड़ाई से याम्योत्तरों के बजाय सीमाओं का अनुसरण करते हैं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The equator is a latitude line and does not set time zones.",
+              "hi": "भूमध्य रेखा अक्षांश रेखा है और समय क्षेत्र तय नहीं करती।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The tropic is a latitude line.",
+              "hi": "कर्क रेखा एक अक्षांश रेखा है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0033",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.time.zone-width",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Why are real time zones not always exactly 15 degrees wide?",
+        "hi": "वास्तविक समय क्षेत्र हमेशा ठीक 15 डिग्री चौड़े क्यों नहीं होते?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "They follow political borders",
+            "hi": "वे राजनीतिक सीमाओं का अनुसरण करते हैं"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Longitude shrinks to zero at the equator",
+            "hi": "भूमध्य रेखा पर देशांतर शून्य हो जाता है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Time changes by 1 hour per degree",
+            "hi": "समय हर डिग्री पर 1 घंटा बदलता है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "They follow the equator",
+            "hi": "वे भूमध्य रेखा का अनुसरण करते हैं"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Politics matters, not just geometry.",
+          "hi": "भूगोल के साथ राजनीति भी मायने रखती है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The nominal width is 15 degrees, but the real edge follows borders.",
+          "hi": "नाममात्र चौड़ाई 15 डिग्री है, पर असली सीमा राजनीतिक सीमाओं के साथ चलती है।"
+        },
+        "steps": [
+          {
+            "en": "Nominal: 15 degrees. Real: follows country and subdivision borders.",
+            "hi": "नाममात्र: 15 डिग्री। वास्तविक: देश और उप-विभाजन की सीमाओं का अनुसरण।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Longitude is widest at the equator and zero at the poles.",
+              "hi": "देशांतर भूमध्य रेखा पर सबसे चौड़ा और ध्रुवों पर शून्य होता है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The rate is 4 minutes per degree.",
+              "hi": "दर प्रति डिग्री 4 मिनट है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The equator is a latitude line and does not set zones.",
+              "hi": "भूमध्य रेखा अक्षांश रेखा है और क्षेत्र तय नहीं करती।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0034",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.india.standard-meridian",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Indian Standard Time is based on which longitude?",
+        "hi": "भारतीय मानक समय किस देशांतर पर आधारित है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "82 degrees 30 minutes west",
+            "hi": "82 डिग्री 30 मिनट पश्चिम"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "82 degrees 30 minutes east",
+            "hi": "82 डिग्री 30 मिनट पूर्व"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "77 degrees 30 minutes east",
+            "hi": "77 डिग्री 30 मिनट पूर्व"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "90 degrees east",
+            "hi": "90 डिग्री पूर्व"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "IST is 5 hours 30 minutes ahead of Greenwich.",
+          "hi": "IST ग्रीनिच से 5 घंटे 30 मिनट आगे है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "82.5 degrees times 4 minutes per degree is 330 minutes, which is 5 hours 30 minutes.",
+          "hi": "82.5 डिग्री × प्रति डिग्री 4 मिनट = 330 मिनट, यानी 5 घंटे 30 मिनट।"
+        },
+        "steps": [
+          {
+            "en": "82° 30′ E is the reference. 82.5 × 4 min = 330 min = 5 h 30 min.",
+            "hi": "82° 30′ पूर्व संदर्भ है। 82.5 × 4 मिनट = 330 मिनट = 5 घंटे 30 मिनट।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "India lies east of Greenwich, so the reference is east.",
+              "hi": "भारत ग्रीनिच के पूर्व में है, इसलिए संदर्भ पूर्व में है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "That is not the reference longitude for IST.",
+              "hi": "यह IST का संदर्भ देशांतर नहीं है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "90 degrees east is not the IST reference.",
+              "hi": "90 डिग्री पूर्व IST का संदर्भ नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0035",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.india.standard-meridian",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Near which place does the reference meridian for Indian Standard Time pass?",
+        "hi": "भारतीय मानक समय का संदर्भ याम्योत्तर किस स्थान के पास से गुजरता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Greenwich, England",
+            "hi": "ग्रीनिच, इंग्लैंड"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Kolkata, West Bengal",
+            "hi": "कोलकाता, पश्चिम बंगाल"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Vindhyachal in Mirzapur district, Uttar Pradesh",
+            "hi": "उत्तर प्रदेश के मिर्ज़ापुर ज़िले का विंध्याचल"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Delhi",
+            "hi": "दिल्ली"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "It is in Uttar Pradesh.",
+          "hi": "यह उत्तर प्रदेश में है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The reference line passes through the Vindhyachal area of Mirzapur.",
+          "hi": "संदर्भ रेखा मिर्ज़ापुर के विंध्याचल क्षेत्र से होकर गुजरती है।"
+        },
+        "steps": [
+          {
+            "en": "Reference meridian: Vindhyachal, Mirzapur district, UP.",
+            "hi": "संदर्भ याम्योत्तर: विंध्याचल, मिर्ज़ापुर ज़िला, उत्तर प्रदेश।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Greenwich is the zero meridian, not India's.",
+              "hi": "ग्रीनिच शून्य याम्योत्तर है, भारत का नहीं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Kolkata lies farther east than the reference.",
+              "hi": "कोलकाता संदर्भ से अधिक पूर्व में है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Delhi lies near 77 degrees east, not the reference.",
+              "hi": "दिल्ली लगभग 77 डिग्री पूर्व के पास है, संदर्भ के नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0036",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.india.standard-meridian",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How far ahead of UTC is Indian Standard Time, in hours and minutes?",
+        "hi": "भारतीय मानक समय UTC से घंटे और मिनट में कितना आगे है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "5 hours 15 minutes",
+            "hi": "5 घंटे 15 मिनट"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "4 hours 30 minutes",
+            "hi": "4 घंटे 30 मिनट"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "6 hours",
+            "hi": "6 घंटे"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "5 hours 30 minutes",
+            "hi": "5 घंटे 30 मिनट"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The offset is written UTC+05:30.",
+          "hi": "अंतर UTC+05:30 लिखा जाता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "IST is 5 hours and 30 minutes ahead of UTC.",
+          "hi": "IST, UTC से 5 घंटे और 30 मिनट आगे है।"
+        },
+        "steps": [
+          {
+            "en": "UTC+05:30.",
+            "hi": "UTC+05:30।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "15 minutes is a different offset, not IST.",
+              "hi": "15 मिनट IST का अंतर नहीं है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is not IST's offset.",
+              "hi": "यह IST का अंतर नहीं है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "6 hours is not India's offset.",
+              "hi": "6 घंटे भारत का अंतर नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0037",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.india.ist-offset",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What is the UTC offset of Indian Standard Time?",
+        "hi": "भारतीय मानक समय का UTC अंतर क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "UTC+05:30",
+            "hi": "UTC+05:30"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "UTC+05:00",
+            "hi": "UTC+05:00"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "UTC+06:30",
+            "hi": "UTC+06:30"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "UTC-05:30",
+            "hi": "UTC-05:30"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "India is east of Greenwich, so the sign is plus.",
+          "hi": "भारत ग्रीनिच के पूर्व में है, इसलिए धन चिह्न।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Plus, because India is ahead of UTC: 5 hours 30 minutes from the 82.5 degree reference.",
+          "hi": "धन चिह्न, क्योंकि भारत UTC से आगे है: 82.5 डिग्री संदर्भ से 5 घंटे 30 मिनट।"
+        },
+        "steps": [
+          {
+            "en": "Offset: +05:30. Sign: plus, India is east.",
+            "hi": "अंतर: +05:30। चिह्न: धन, भारत पूर्व में है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "05:00 has no 30 minutes.",
+              "hi": "05:00 में 30 मिनट नहीं हैं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The offset is 5 hours 30 minutes, not 6 hours 30 minutes.",
+              "hi": "अंतर 5 घंटे 30 मिनट है, 6 घंटे 30 मिनट नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "India is east of Greenwich, so the sign is plus.",
+              "hi": "भारत ग्रीनिच के पूर्व में है, इसलिए चिह्न धन है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0038",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.india.ist-offset",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Does India use daylight saving time?",
+        "hi": "क्या भारत दिवालोक बचत समय (daylight saving time) का उपयोग करता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yes, every summer",
+            "hi": "हाँ, हर गर्मी में"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No",
+            "hi": "नहीं"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Yes, only in the north",
+            "hi": "हाँ, केवल उत्तर में"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Yes, only in the south",
+            "hi": "हाँ, केवल दक्षिण में"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Standard time stays fixed all year.",
+          "hi": "मानक समय पूरे वर्ष स्थिर रहता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "IST stays at UTC+05:30 all year.",
+          "hi": "IST पूरे वर्ष UTC+05:30 पर रहता है।"
+        },
+        "steps": [
+          {
+            "en": "IST: UTC+05:30, no daylight saving.",
+            "hi": "IST: UTC+05:30, दिवालोक बचत समय नहीं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "IST has no daylight saving.",
+              "hi": "IST में दिवालोक बचत समय नहीं है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "IST is one time for the whole country, with no seasonal change.",
+              "hi": "IST पूरे देश के लिए एक समय है, मौसम के साथ बदलाव नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "IST is one time for the whole country, with no seasonal change.",
+              "hi": "IST पूरे देश के लिए एक समय है, मौसम के साथ बदलाव नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.lat-long-time.0039",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.lat-long-time.india.ist-offset",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Using 82.5 degrees east and 4 minutes per degree, how far ahead of Greenwich is IST?",
+        "hi": "82.5 डिग्री पूर्व और प्रति डिग्री 4 मिनट का प्रयोग करके, IST ग्रीनिच से कितना आगे है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "5 hours",
+            "hi": "5 घंटे"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "2 hours 5 minutes",
+            "hi": "2 घंटे 5 मिनट"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "5 hours 30 minutes",
+            "hi": "5 घंटे 30 मिनट"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "1 hour 22 minutes",
+            "hi": "1 घंटा 22 मिनट"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "82.5 × 4.",
+          "hi": "82.5 × 4।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "82.5 × 4 = 330 minutes = 5 hours 30 minutes.",
+          "hi": "82.5 × 4 = 330 मिनट = 5 घंटे 30 मिनट।"
+        },
+        "steps": [
+          {
+            "en": "330 ÷ 60 = 5 remainder 30.",
+            "hi": "330 ÷ 60 = 5 शेष 30।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The 30 minutes are part of the 82.5 degrees.",
+              "hi": "30 मिनट 82.5 डिग्री का हिस्सा हैं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The degrees are multiplied by 4 minutes, not added.",
+              "hi": "डिग्री को 4 मिनट से गुणा किया जाता है, जोड़ा नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "That is 82 × 1 minute, the wrong rate.",
+              "hi": "यह 82 × 1 मिनट है, दर गलत है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    }
+  ]
+}

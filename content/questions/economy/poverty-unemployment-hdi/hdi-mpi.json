@@ -1,0 +1,1387 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "UNDP, Human Development Report 2025, released 6 May 2025 [facts.md S1]",
+      "url": "https://hdr.undp.org",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "UN in India, India's human development continues to make progress, ranks 130 out of 193 countries [facts.md S2]",
+      "url": "https://india.un.org/en/294474-india%E2%80%99s-human-development-continues-make-progress-ranks-130-out-193-countries",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "UNDP and OPHI, Global Multidimensional Poverty Index 2025 [facts.md S3]",
+      "url": "https://hdr.undp.org/content/2025-global-multidimensional-poverty-index-mpi",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: SSC CGL and UPSC CSE General Awareness and Economy question stems (not public); fact rows checked by the video pipeline [facts.md S4]",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "SSC CGL style single-answer MCQs. Every fact comes from the shared facts block for this topic. Hindi written for this file.",
+  "topic": "economy.poverty-unemployment-hdi.hdi-mpi",
+  "questions": [
+    {
+      "id": "q.economy.poverty-unemployment-hdi.hdi-mpi.0001",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.hdi-mpi.hdi-basics.hdi-dimensions",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Who publishes the Human Development Index?",
+        "hi": "मानव विकास सूचकांक कौन प्रकाशित करता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "World Bank",
+            "hi": "विश्व बैंक"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "IMF",
+            "hi": "IMF"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "UNDP",
+            "hi": "UNDP"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "OECD",
+            "hi": "OECD"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The body that publishes the Human Development Report.",
+          "hi": "वह संस्था जो मानव विकास रिपोर्ट प्रकाशित करती है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "UNDP publishes the HDI in its Human Development Report.",
+          "hi": "UNDP अपनी मानव विकास रिपोर्ट में HDI प्रकाशित करता है।"
+        },
+        "steps": [
+          {
+            "en": "Human Development Report = UNDP.",
+            "hi": "मानव विकास रिपोर्ट = UNDP।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The World Bank publishes poverty briefs, not the HDI.",
+              "hi": "विश्व बैंक गरीबी ब्रीफ़ प्रकाशित करता है, HDI नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.hdi-mpi.0002",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.hdi-mpi.hdi-basics.hdi-dimensions",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How many dimensions does the HDI have?",
+        "hi": "HDI के कितने आयाम हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Two",
+            "hi": "दो"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Three",
+            "hi": "तीन"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Four",
+            "hi": "चार"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Ten",
+            "hi": "दस"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Healthy life, knowledge, living standard.",
+          "hi": "स्वस्थ जीवन, ज्ञान, जीवन स्तर।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The HDI has three dimensions: a long and healthy life, knowledge, and a decent standard of living.",
+          "hi": "HDI के तीन आयाम हैं: लंबा और स्वस्थ जीवन, ज्ञान, और सम्मानजनक जीवन स्तर।"
+        },
+        "steps": [
+          {
+            "en": "Health, knowledge, living standard = 3.",
+            "hi": "स्वास्थ्य, ज्ञान, जीवन स्तर = 3।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Four is not the count. Ten is the number of MPI indicators.",
+              "hi": "चार गिनती नहीं है। दस MPI संकेतकों की संख्या है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.hdi-mpi.0003",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.hdi-mpi.hdi-basics.hdi-dimensions",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which of these is NOT an HDI dimension?",
+        "hi": "इनमें से कौन HDI का आयाम नहीं है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A long and healthy life",
+            "hi": "लंबा और स्वस्थ जीवन"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Knowledge",
+            "hi": "ज्ञान"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A decent standard of living",
+            "hi": "सम्मानजनक जीवन स्तर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Population growth",
+            "hi": "जनसंख्या वृद्धि"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Check the three dimensions one by one.",
+          "hi": "तीनों आयाम एक-एक करके जाँचें।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The three HDI dimensions are health (long life), knowledge and living standard.",
+          "hi": "HDI के तीन आयाम हैं: स्वास्थ्य (लंबा जीवन), ज्ञान और जीवन स्तर।"
+        },
+        "steps": [
+          {
+            "en": "Population growth is not one of the three.",
+            "hi": "जनसंख्या वृद्धि तीन में से एक नहीं है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "A long and healthy life is the first HDI dimension.",
+              "hi": "लंबा और स्वस्थ जीवन HDI का पहला आयाम है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.hdi-mpi.0004",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.hdi-mpi.hdi-basics.hdi-dimensions",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In the HDI, health is measured by:",
+        "hi": "HDI में स्वास्थ्य किससे मापा जाता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Life expectancy at birth",
+            "hi": "जन्म के समय जीवन प्रत्याशा"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Infant birth weight",
+            "hi": "शिशु का जन्म भार"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Number of hospital beds",
+            "hi": "अस्पताल के बिस्तरों की संख्या"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Number of doctors",
+            "hi": "डॉक्टरों की संख्या"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Life expectancy is the health input.",
+          "hi": "जीवन प्रत्याशा स्वास्थ्य का आधार है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Health in the HDI is measured by life expectancy at birth.",
+          "hi": "HDI में स्वास्थ्य का माप जन्म के समय जीवन प्रत्याशा है।"
+        },
+        "steps": [
+          {
+            "en": "Health = life expectancy.",
+            "hi": "स्वास्थ्य = जीवन प्रत्याशा।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Birth weight is not an HDI input.",
+              "hi": "जन्म भार HDI का आधार नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.hdi-mpi.0005",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.hdi-mpi.hdi-basics.hdi-dimensions",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In the HDI, knowledge is measured by:",
+        "hi": "HDI में ज्ञान किससे मापा जाता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Number of schools",
+            "hi": "स्कूलों की संख्या"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Exam marks",
+            "hi": "परीक्षा के अंक"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Mean and expected years of schooling",
+            "hi": "औसत और अपेक्षित स्कूली वर्ष"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Book sales",
+            "hi": "किताबों की बिक्री"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Years, not places or marks.",
+          "hi": "वर्ष, स्थान या अंक नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Knowledge in the HDI is mean and expected years of schooling.",
+          "hi": "HDI में ज्ञान का माप औसत और अपेक्षित स्कूली वर्ष हैं।"
+        },
+        "steps": [
+          {
+            "en": "Years of schooling = knowledge.",
+            "hi": "स्कूली वर्ष = ज्ञान।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The number of schools is not a schooling year count.",
+              "hi": "स्कूलों की संख्या स्कूली वर्षों की गिनती नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.hdi-mpi.0006",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.hdi-mpi.hdi-basics.hdi-dimensions",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "HDI values run from 0 to 1. Which band is 0.700 to 0.799?",
+        "hi": "HDI मान 0 से 1 तक होते हैं। 0.700 से 0.799 कौन-सी श्रेणी है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Very high",
+            "hi": "अति उच्च"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "High",
+            "hi": "उच्च"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Medium",
+            "hi": "मध्यम"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Low",
+            "hi": "निम्न"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "It sits just below very high, which starts at 0.800.",
+          "hi": "यह अति उच्च से ठीक नीचे है, जो 0.800 से शुरू होती है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "0.800 and above is very high; 0.700 to 0.799 is high; 0.550 to 0.699 is medium; below 0.550 is low.",
+          "hi": "0.800 और उससे ऊपर अति उच्च; 0.700 से 0.799 उच्च; 0.550 से 0.699 मध्यम; 0.550 से नीचे निम्न।"
+        },
+        "steps": [
+          {
+            "en": "0.700 to 0.799 = high.",
+            "hi": "0.700 से 0.799 = उच्च।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Medium is 0.550 to 0.699.",
+              "hi": "मध्यम 0.550 से 0.699 है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.hdi-mpi.0007",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.hdi-mpi.hdi-basics.hdi-dimensions",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Below which HDI value is a country in the low group?",
+        "hi": "किस HDI मान से नीचे देश निम्न श्रेणी में है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "0.700",
+            "hi": "0.700"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0.800",
+            "hi": "0.800"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "0.550",
+            "hi": "0.550"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "0.972",
+            "hi": "0.972"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The medium band starts at this value.",
+          "hi": "मध्यम श्रेणी इसी मान से शुरू होती है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Below 0.550 the HDI group is low.",
+          "hi": "0.550 से नीचे HDI श्रेणी निम्न है।"
+        },
+        "steps": [
+          {
+            "en": "Below 0.550 = low.",
+            "hi": "0.550 से नीचे = निम्न।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "0.700 is the start of the high group.",
+              "hi": "0.700 उच्च श्रेणी की शुरुआत है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.hdi-mpi.0008",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.hdi-mpi.hdi-india.hdi-india-2025",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In HDR 2025, India ranked which position out of 193 countries?",
+        "hi": "HDR 2025 में भारत 193 देशों में किस स्थान पर था?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "100th",
+            "hi": "100वाँ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "130th",
+            "hi": "130वाँ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "153rd",
+            "hi": "153वाँ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "193rd",
+            "hi": "193वाँ"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Remember the HDR 2025 list.",
+          "hi": "HDR 2025 की सूची याद करें।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "India ranked 130th of 193 countries in the Human Development Report 2025.",
+          "hi": "मानव विकास रिपोर्ट 2025 में भारत 193 देशों में 130वें स्थान पर था।"
+        },
+        "steps": [
+          {
+            "en": "2025 rank = 130.",
+            "hi": "2025 क्रम = 130।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "d",
+            "why": {
+              "en": "193 is the number of countries ranked, not India's rank.",
+              "hi": "193 रैंक किए गए देशों की संख्या है, भारत का स्थान नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.hdi-mpi.0009",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.hdi-mpi.hdi-india.hdi-india-2025",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What was India's HDI value in HDR 2025?",
+        "hi": "HDR 2025 में भारत का HDI मान क्या था?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "0.685",
+            "hi": "0.685"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0.972",
+            "hi": "0.972"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "0.700",
+            "hi": "0.700"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "0.550",
+            "hi": "0.550"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Just below 0.700.",
+          "hi": "0.700 से ठीक नीचे।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "India's HDI was 0.685, in the medium group.",
+          "hi": "भारत का HDI 0.685 था, जो मध्यम श्रेणी में है।"
+        },
+        "steps": [
+          {
+            "en": "India 2025 HDI = 0.685.",
+            "hi": "भारत 2025 HDI = 0.685।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "0.972 is Iceland's value.",
+              "hi": "0.972 आइसलैंड का मान है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.hdi-mpi.0010",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.hdi-mpi.hdi-india.hdi-india-2025",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which country ranked first in HDR 2025, with an HDI of 0.972?",
+        "hi": "HDR 2025 में 0.972 HDI के साथ कौन-सा देश पहले स्थान पर था?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Norway",
+            "hi": "नॉर्वे"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Switzerland",
+            "hi": "स्विट्ज़रलैंड"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Iceland",
+            "hi": "आइसलैंड"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "India",
+            "hi": "भारत"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Norway and Switzerland were close behind at 0.970.",
+          "hi": "नॉर्वे और स्विट्ज़रलैंड 0.970 के साथ पीछे थे।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Iceland ranked first in 2025, with an HDI of 0.972.",
+          "hi": "2025 में आइसलैंड 0.972 HDI के साथ पहले स्थान पर था।"
+        },
+        "steps": [
+          {
+            "en": "Top value 0.972 = Iceland.",
+            "hi": "सर्वोच्च मान 0.972 = आइसलैंड।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Norway was close behind at 0.970.",
+              "hi": "नॉर्वे 0.970 के साथ करीब पीछे था।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.hdi-mpi.0011",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.hdi-mpi.hdi-basics.hdi-dimensions",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The HDI was designed by Mahbub ul Haq together with which economist?",
+        "hi": "HDI को महबूब उल हक़ ने किस अर्थशास्त्री के साथ मिलकर बनाया?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Amartya Sen",
+            "hi": "अमर्त्य सेन"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Simon Kuznets",
+            "hi": "साइमन कुज़नेट्स"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Corrado Gini",
+            "hi": "कोराडो जिनी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Max Lorenz",
+            "hi": "मैक्स लॉरेंज़"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "A Nobel laureate who worked on welfare.",
+          "hi": "एक नोबेल पुरस्कार विजेता जो कल्याण पर काम करते थे।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Mahbub ul Haq designed the HDI with Amartya Sen.",
+          "hi": "महबूब उल हक़ ने अमर्त्य सेन के साथ HDI बनाया।"
+        },
+        "steps": [
+          {
+            "en": "HDI designers = ul Haq and Sen.",
+            "hi": "HDI के रचनाकार = उल हक़ और सेन।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Gini is linked to the Gini coefficient, not the HDI.",
+              "hi": "जिनी गिनी गुणांक से जुड़े हैं, HDI से नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.hdi-mpi.0012",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.hdi-mpi.mpi.global-mpi-method",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The global MPI counts a person as poor if deprived in at least what share of the weighted indicators?",
+        "hi": "वैश्विक MPI किसी व्यक्ति को तब गरीब मानता है जब वह भारित संकेतकों के कम से कम किस हिस्से में वंचित हो?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "One quarter",
+            "hi": "एक चौथाई"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "One half",
+            "hi": "आधा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "All of them",
+            "hi": "सभी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "One third",
+            "hi": "एक तिहाई"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Compare with a third, not a half.",
+          "hi": "आधे नहीं, एक तिहाई से तुलना करें।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A person is multidimensionally poor if deprived in at least one third of the weighted indicators.",
+          "hi": "कोई व्यक्ति बहुआयामी रूप से गरीब है यदि वह भारित संकेतकों के कम से कम एक तिहाई में वंचित है।"
+        },
+        "steps": [
+          {
+            "en": "Cut-off = one third.",
+            "hi": "सीमा = एक तिहाई।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "One half is not the cut-off in the MPI.",
+              "hi": "MPI में सीमा आधा नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.hdi-mpi.0013",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.hdi-mpi.mpi.mpi-indicators",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How many indicators does the global MPI use?",
+        "hi": "वैश्विक MPI कितने संकेतक इस्तेमाल करता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "6",
+            "hi": "6"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "12",
+            "hi": "12"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "3",
+            "hi": "3"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "10",
+            "hi": "10"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The national MPI adds two to the global count.",
+          "hi": "राष्ट्रीय MPI वैश्विक गिनती में दो जोड़ता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The global MPI uses 10 indicators across health, education and living standards.",
+          "hi": "वैश्विक MPI स्वास्थ्य, शिक्षा और जीवन स्तर में 10 संकेतक इस्तेमाल करता है।"
+        },
+        "steps": [
+          {
+            "en": "Global = 10. National = 12.",
+            "hi": "वैश्विक = 10। राष्ट्रीय = 12।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "12 is the national MPI count, not the global one.",
+              "hi": "12 राष्ट्रीय MPI की गिनती है, वैश्विक की नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.hdi-mpi.0014",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.hdi-mpi.mpi.global-mpi-method",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The 2025 global MPI found about how many people in multidimensional poverty?",
+        "hi": "2025 के वैश्विक MPI में बहुआयामी गरीबी में लगभग कितने लोग मिले?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1.1 billion",
+            "hi": "1.1 अरब"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "6.3 billion",
+            "hi": "6.3 अरब"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "10.9 crore",
+            "hi": "10.9 करोड़"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "2.5 billion",
+            "hi": "2.5 अरब"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "6.3 billion is the total sample population.",
+          "hi": "6.3 अरब कुल नमूना आबादी है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "About 1.1 billion people were multidimensionally poor, out of 6.3 billion across 109 countries.",
+          "hi": "109 देशों के 6.3 अरब लोगों में से लगभग 1.1 अरब बहुआयामी गरीब थे।"
+        },
+        "steps": [
+          {
+            "en": "Poor = 1.1 billion; total = 6.3 billion.",
+            "hi": "गरीब = 1.1 अरब; कुल = 6.3 अरब।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "6.3 billion is the total, not the poor.",
+              "hi": "6.3 अरब कुल है, गरीब नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.hdi-mpi.0015",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.hdi-mpi.mpi.global-mpi-method",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The MPI value equals the headcount ratio multiplied by:",
+        "hi": "MPI मान हेडकाउंट अनुपात को किससे गुणा करने पर मिलता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The HDI",
+            "hi": "HDI"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The intensity of poverty",
+            "hi": "गरीबी की तीव्रता"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The GNI per person",
+            "hi": "प्रति व्यक्ति GNI"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The literacy rate",
+            "hi": "साक्षरता दर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The MPI combines how many are poor with how poor they are.",
+          "hi": "MPI इस बात को जोड़ता है कि कितने गरीब हैं और वे कितने गरीब हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The MPI value is the headcount ratio multiplied by the intensity of poverty.",
+          "hi": "MPI मान हेडकाउंट अनुपात को गरीबी की तीव्रता से गुणा करने पर मिलता है।"
+        },
+        "steps": [
+          {
+            "en": "MPI = headcount times intensity.",
+            "hi": "MPI = हेडकाउंट × तीव्रता।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The HDI is a different index and is not part of the MPI formula.",
+              "hi": "HDI एक अलग सूचकांक है और MPI के सूत्र का हिस्सा नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    }
+  ]
+}

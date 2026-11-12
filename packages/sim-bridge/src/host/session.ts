@@ -14,6 +14,7 @@ import {
   type MeasurementPayload,
   type ReadyPayload,
   type Reading,
+  type ResizePayload,
   type SetParamsPayload,
   type SimSnapshot,
   type SimToHostMessage,
@@ -77,6 +78,11 @@ export interface HostSessionOptions {
   expectedSimId?: string;
   hintAfterTries?: number;
   onEvent?: (event: HostEvent) => void;
+  /**
+   * The sim's content height (and width, if sent) in CSS px, from its `resize` message: on load and
+   * whenever its layout changes. An iframe host sizes the frame to fit, so nothing scrolls inside it.
+   */
+  onResize?: (size: ResizePayload) => void;
   clock?: Clock;
 }
 
@@ -99,6 +105,7 @@ export class HostSession {
   private readyInfo: ReadyPayload | null = null;
   private latestReadings: Reading[] = [];
   private latestSnapshot: SimSnapshot | undefined;
+  private lastSize: ResizePayload | null = null;
   private readonly progress = new Map<string, TaskProgress>();
   private readonly measurementList: MeasurementPayload[] = [];
   private readonly listeners = new Set<(event: HostEvent) => void>();
@@ -127,6 +134,11 @@ export class HostSession {
 
   get snapshot(): SimSnapshot | undefined {
     return this.latestSnapshot;
+  }
+
+  /** The sim's last reported content size, or null before its first `resize`. */
+  get size(): ResizePayload | null {
+    return this.lastSize;
   }
 
   get measurements(): readonly MeasurementPayload[] {
@@ -398,6 +410,8 @@ export class HostSession {
         this.countError();
         return;
       case 'resize':
+        this.lastSize = message.payload;
+        this.opts.onResize?.(message.payload);
         this.emit({ kind: 'message', message });
         return;
       case 'snapshot': {

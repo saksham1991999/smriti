@@ -5,8 +5,9 @@
  *   the subscription, opens Razorpay Checkout (UPI Autopay, card, netbanking) in Razorpay's own
  *   frame, sends the handler's signature to `/verify`, then waits for the webhook to turn Pro on
  *   (PAY-08 polls `/v1/billing/entitlement`). In local mode the API runs FakeRazorpay: its key id
- *   is `rzp_test_fake`, so instead of loading Checkout the app shows a test approve step and
- *   waits for the webhook, which the e2e (or `scripts/fake-razorpay.mjs`) sends as Razorpay would.
+ *   is `rzp_test_fake`, so instead of loading Checkout the app shows a test approve step; Approve
+ *   asks the local-only `POST /v1/dev/billing/approve` to play Razorpay's activation webhook, then
+ *   polls as above. Real keys never call it.
  * - `FakeBilling` drives the in-process fake API's checkout, for unit tests and the hermetic e2e.
  *
  * Neither ever sees card or UPI details, and prices always come from the server.
@@ -68,7 +69,7 @@ function toEntitlement(e: { plan: "free" | "pro"; pro_until: string | null; stat
   };
 }
 
-interface RazorpayHandlerResponse {
+export interface RazorpayHandlerResponse {
   razorpay_payment_id: string;
   razorpay_subscription_id: string;
   razorpay_signature: string;
@@ -78,8 +79,8 @@ interface RazorpayCheckout {
 }
 type RazorpayCtor = new (opts: Record<string, unknown>) => RazorpayCheckout;
 
-/** Razorpay's script, loaded only when a real checkout opens. */
-function loadCheckout(): Promise<RazorpayCtor> {
+/** Razorpay's script, loaded only when a real checkout opens (also PAY-17's link page, lib/childPay.ts). */
+export function loadCheckout(): Promise<RazorpayCtor> {
   const w = window as unknown as { Razorpay?: RazorpayCtor };
   if (w.Razorpay) return Promise.resolve(w.Razorpay);
   return new Promise((resolve, reject) => {
@@ -94,7 +95,11 @@ function loadCheckout(): Promise<RazorpayCtor> {
 
 export class RazorpayBilling implements BillingProvider {
   readonly id = "razorpay" as const;
-  constructor(private readonly client: ApiClient) {}
+  /** `api` (JSON with the session's bearer token) reaches the dev route, which is not in OpenAPI. */
+  constructor(
+    private readonly client: ApiClient,
+    private readonly api?: Api,
+  ) {}
 
   async eligibility(): Promise<Eligibility> {
     const r = await unwrap(this.client.GET("/v1/billing/intro-eligibility", {}), this.client);
@@ -117,6 +122,8 @@ export class RazorpayBilling implements BillingProvider {
   async pay(session: CheckoutSession, opts: PayOptions = {}): Promise<CheckoutOutcome> {
     if (session.testMode) {
       if (opts.simulate === "failure") return { status: "failed", code: "declined" };
+      // Signed in as the subscription's owner; safe to repeat. If it fails, PAY-08 still waits.
+      await this.api?.post("/v1/dev/billing/approve", { subscription_id: session.id }).catch(() => undefined);
       return this.waitForPro(opts.waitMs ?? 60_000);
     }
     const Razorpay = await loadCheckout();
@@ -183,5 +190,5 @@ export class FakeBilling implements BillingProvider {
 
 /** The in-process fake API gets FakeBilling; every real API (local, staging, production) gets Razorpay. */
 export function createBillingProvider(opts: { fakeApi: boolean; api: Api; client: ApiClient }): BillingProvider {
-  return opts.fakeApi ? new FakeBilling(opts.api) : new RazorpayBilling(opts.client);
+  return opts.fakeApi ? new FakeBilling(opts.api) : new RazorpayBilling(opts.client, opts.api);
 }

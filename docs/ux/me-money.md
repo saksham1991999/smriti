@@ -1678,6 +1678,36 @@ The "Audio isn't stored" and "Photos are deleted after the answer" lines must ma
 | Older | Class 6 and up, or an exam | कक्षा 6 और ऊपर, या कोई परीक्षा |
 | Older body | Your child signs in with Google. You confirm from your phone. | बच्चा Google से साइन इन करेगा। आप अपने फ़ोन से पुष्टि करेंगे। |
 | Cancel | Cancel | रद्द करें |
+| Link title | Link your teen | अपने बच्चे को जोड़ें |
+| Link body | Your teen scans this code with their phone, or types it in the app's Settings. Then you choose what they can use. | आपका बच्चा अपने फ़ोन से यह कोड स्कैन करे, या ऐप की सेटिंग में इसे टाइप करे। फिर आप तय करेंगे कि वे क्या इस्तेमाल कर सकते हैं। |
+| Link make | Make a link code | लिंक कोड बनाएँ |
+| Link QR a11y | QR code for your teen. Share the link instead if they can't scan it. | आपके बच्चे के लिए QR कोड। स्कैन न हो पाए तो लिंक शेयर करें। |
+| Link share message | Open this link to add me as your guardian in {app_name}: {link} | {app_name} में मुझे अपने अभिभावक के रूप में जोड़ने के लिए यह लिंक खोलें: {link} |
+| Link target | How should we find your teen? | हम आपके बच्चे को कैसे ढूँढें? |
+| Target email | Their sign-in email | उनका साइन-इन ईमेल |
+| Target code | Their invite code | उनका इनवाइट कोड |
+| Target open | A link for them to open | उनके खोलने के लिए एक लिंक |
+| Code hint | Your teen finds it on their Add friends screen. | यह आपके बच्चे की 'दोस्त जोड़ें' स्क्रीन पर मिलेगा। |
+| Open hint | We make a link and a code. Your teen opens it on their own phone. | हम एक लिंक और एक कोड बनाते हैं। आपका बच्चा इसे अपने फ़ोन पर खोलेगा। |
+| Scopes label | What can they use? | वे क्या इस्तेमाल कर सकते हैं? |
+| Send | Send request | रिक्वेस्ट भेजें |
+| Privacy | If an account matches, your teen sees your request. We never say whether it matched. | अगर कोई अकाउंट मिलता है, तो आपके बच्चे को आपकी रिक्वेस्ट दिखेगी। अकाउंट मिला या नहीं, यह हम कभी नहीं बताते। |
+| Created title | Ask your teen to open this link | अपने बच्चे से यह लिंक खोलने को कहें |
+| Created code | Or they type this code: {code} | या वे यह कोड डालें: {code} |
+| Requests | Your link codes | आपके लिंक कोड |
+| Status pending | Waiting for your teen | आपके बच्चे का इंतज़ार है |
+| Status accepted | {name} said yes | {name} ने हाँ कहा |
+| Status accepted no name | Your teen said yes | आपके बच्चे ने हाँ कहा |
+| Status declined | Not linked | नहीं जुड़ा |
+| Status expired | Expired | समय खत्म |
+| Status cancelled | Cancelled | रद्द |
+| Sent on | Sent {date} | {date} को भेजी |
+| Finish | Review and agree | देखें और सहमति दें |
+| Finish elsewhere | Open the link you shared to finish. | पूरा करने के लिए शेयर किया हुआ लिंक खोलें। |
+| Review elsewhere | Review this on the phone where you made the code. | इसे उसी फ़ोन पर देखें जहाँ आपने कोड बनाया था। |
+| Cancelled toast | Request withdrawn. | रिक्वेस्ट वापस ले ली गई। |
+| Bad target | Check the email or code and try again. | ईमेल या कोड जाँचें और फिर कोशिश करें। |
+| Gone | This request isn't open any more. | यह रिक्वेस्ट अब खुली नहीं है। |
 
 **Illustration slots:** two `sunny-object` images, 1:1: a crayon box (little learners) and a school bag (older), decorative.
 **States:** offline (disabled); dark.

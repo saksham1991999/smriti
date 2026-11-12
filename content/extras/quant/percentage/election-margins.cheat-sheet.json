@@ -1,0 +1,95 @@
+{
+ "schema": "cheat_sheet@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:lesson-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "Cheat sheet for the topic. Hindi written for this file.",
+ "id": "cs.quant.percentage.election-margins",
+ "scope": "topic",
+ "topic": "quant.percentage.election-margins",
+ "title": {
+  "en": "Election Vote Margins",
+  "hi": "चुनाव में मत अंतर"
+ },
+ "concepts": [
+  "quant.percentage.election-margins.valid-votes.valid-votes-base",
+  "quant.percentage.election-margins.winning-margin.winning-margin"
+ ],
+ "key_ideas": [
+  {
+   "en": "Percents apply to valid votes.",
+   "hi": "प्रतिशत वैध मतों पर लगते हैं।"
+  },
+  {
+   "en": "Votes polled = valid + invalid.",
+   "hi": "पड़े मत = वैध + अवैध।"
+  }
+ ],
+ "formulas": [
+  {
+   "name": {
+    "en": "Winning margin",
+    "hi": "जीत का अंतर"
+   },
+   "latex": "\\text{margin} = (2 \\times \\text{winner's \\%} - 100)\\% \\text{ of valid votes}",
+   "concept": "quant.percentage.election-margins.winning-margin.winning-margin"
+  },
+  {
+   "name": {
+    "en": "Votes polled",
+    "hi": "पड़े मत"
+   },
+   "latex": "\\text{polled} = \\text{valid} + \\text{invalid}",
+   "concept": "quant.percentage.election-margins.valid-votes.valid-votes-base"
+  }
+ ],
+ "mnemonics": [],
+ "traps": [
+  {
+   "mistake": {
+    "en": "Using votes polled as base.",
+    "hi": "पड़े मतों को आधार लेना।"
+   },
+   "correct": {
+    "en": "Use valid votes.",
+    "hi": "वैध मत लें।"
+   }
+  },
+  {
+   "mistake": {
+    "en": "Margin = winner's percent.",
+    "hi": "अंतर = विजेता का प्रतिशत।"
+   },
+   "correct": {
+    "en": "Margin percent = 2 × winner's % - 100.",
+    "hi": "अंतर प्रतिशत = 2 × विजेता का % - 100।"
+   }
+  }
+ ]
+}

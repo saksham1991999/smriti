@@ -92,7 +92,9 @@ class AnswerSubmitted(_Payload):
     card_id: Id | None = None
     question_id: Id | None = None
     # ``mock`` answers are recorded by the server when an attempt is submitted (v1.3).
-    context: Literal["lesson", "check", "fix", "practice", "review", "challenge", "chapter_test", "mock"]
+    context: Literal[
+        "lesson", "check", "fix", "practice", "review", "challenge", "chapter_test", "mock"
+    ]
     response: list[ResponseKey] | ResponseKey | float | int | None = None
     correct: bool
     attempt: Literal[1, 2] = 1

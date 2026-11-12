@@ -1,0 +1,426 @@
+{
+ "schema": "inventory@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): source of the chapter fact rows S1 to S4",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:syllabus-mapper",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "One item per fact row of the chapter facts.md (_shared/facts.md, 44 rows). Titles are in English, the source language. F027 is out of syllabus: its frequency claim could not be checked against a public source.",
+ "chapter": "quant.percentage",
+ "items": [
+  {
+   "id": "quant-percentage-f001",
+   "kind": "definition",
+   "title": "Percent means per hundred. x% = x/100.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F001",
+   "concepts": [
+    "quant.percentage.percentage-basics.meaning.percent-fraction"
+   ]
+  },
+  {
+   "id": "quant-percentage-f002",
+   "kind": "formula",
+   "title": "x% of y = (x/100) * y. Example: 25% of 80 = 20.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F002",
+   "concepts": [
+    "quant.percentage.percentage-basics.calculation.percent-of-number"
+   ]
+  },
+  {
+   "id": "quant-percentage-f003",
+   "kind": "formula",
+   "title": "What percent is a of b? (a/b) * 100. Example: 20 is 25% of 80.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F003",
+   "concepts": [
+    "quant.percentage.percentage-basics.calculation.percent-of-number"
+   ]
+  },
+  {
+   "id": "quant-percentage-f004",
+   "kind": "fact",
+   "title": "Percent to fraction: divide by 100 and simplify. Fraction to percent: multiply by 100.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F004",
+   "concepts": [
+    "quant.percentage.percentage-basics.meaning.percent-fraction"
+   ]
+  },
+  {
+   "id": "quant-percentage-f005",
+   "kind": "list",
+   "title": "Equivalents to remember, part 1: 1/2 = 50%, 1/3 = 33 1/3%, 2/3 = 66 2/3%, 1/4 = 25%, 3/4 = 75%, 1/5 = 20%.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F005",
+   "concepts": [
+    "quant.percentage.percentage-basics.equivalents.fraction-equivalents"
+   ]
+  },
+  {
+   "id": "quant-percentage-f006",
+   "kind": "list",
+   "title": "Equivalents to remember, part 2: 1/6 = 16 2/3%, 1/7 = 14 2/7%, 1/8 = 12.5%, 1/9 = 11 1/9%, 1/10 = 10%, 1/11 = 9 1/11%, 1/12 = 8 1/3%.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F006",
+   "concepts": [
+    "quant.percentage.percentage-basics.equivalents.fraction-equivalents"
+   ]
+  },
+  {
+   "id": "quant-percentage-f007",
+   "kind": "fact",
+   "title": "x% of y = y% of x. Example: 8% of 50 = 50% of 8 = 4.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F007",
+   "concepts": [
+    "quant.percentage.percentage-basics.calculation.percent-of-number"
+   ]
+  },
+  {
+   "id": "quant-percentage-f008",
+   "kind": "solved_example",
+   "title": "Percent of a percent: multiply the fractions. 25% of 40% of 600 = 0.25 * 0.4 * 600 = 60.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F008",
+   "concepts": [
+    "quant.percentage.percentage-basics.calculation.percent-of-number"
+   ]
+  },
+  {
+   "id": "quant-percentage-f009",
+   "kind": "fact",
+   "title": "Always ask: percent of what base? A wrong base gives a wrong option.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F009",
+   "concepts": [
+    "quant.percentage.percentage-basics.calculation.percent-of-number"
+   ]
+  },
+  {
+   "id": "quant-percentage-f010",
+   "kind": "solved_example",
+   "title": "4.5% of 600 = 27.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F010",
+   "concepts": [
+    "quant.percentage.percentage-basics.calculation.percent-of-number"
+   ]
+  },
+  {
+   "id": "quant-percentage-f011",
+   "kind": "fact",
+   "title": "A percent can be more than 100. Example: 150% of 40 = 60.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F011",
+   "concepts": [
+    "quant.percentage.percentage-basics.meaning.percent-fraction"
+   ]
+  },
+  {
+   "id": "quant-percentage-f012",
+   "kind": "fact",
+   "title": "Shortcuts: 10% of y moves the decimal one place left. 5% is half of 10%. 1% of y is y/100.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F012",
+   "concepts": [
+    "quant.percentage.percentage-basics.calculation.percent-of-number"
+   ]
+  },
+  {
+   "id": "quant-percentage-f044",
+   "kind": "formula",
+   "title": "1/n as a percent is 100/n. Doubling the bottom halves the percent: 1/3 = 33 1/3%, 1/6 = 16 2/3%, 1/12 = 8 1/3%.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F044",
+   "concepts": [
+    "quant.percentage.percentage-basics.equivalents.fraction-equivalents"
+   ]
+  },
+  {
+   "id": "quant-percentage-f013",
+   "kind": "formula",
+   "title": "Percent increase = (new - old)/old * 100.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F013",
+   "concepts": [
+    "quant.percentage.percentage-change.change.percent-increase-decrease"
+   ]
+  },
+  {
+   "id": "quant-percentage-f014",
+   "kind": "formula",
+   "title": "Percent decrease = (old - new)/old * 100.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F014",
+   "concepts": [
+    "quant.percentage.percentage-change.change.percent-increase-decrease"
+   ]
+  },
+  {
+   "id": "quant-percentage-f015",
+   "kind": "formula",
+   "title": "New value = old * (1 + r/100) after an r% increase, and old * (1 - r/100) after an r% decrease.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F015",
+   "concepts": [
+    "quant.percentage.percentage-change.new-value.new-value-after-change"
+   ]
+  },
+  {
+   "id": "quant-percentage-f016",
+   "kind": "fact",
+   "title": "The base is always the old (original) value, never the new one.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F016",
+   "concepts": [
+    "quant.percentage.percentage-change.change.base-old-value"
+   ]
+  },
+  {
+   "id": "quant-percentage-f017",
+   "kind": "formula",
+   "title": "A is x% more than B: B is 100/(100+x) * 100 % of A. A is x% less than B: B is 100/(100-x) * 100 % of A. Example: 5% less gives 2000/19 %.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F017",
+   "concepts": [
+    "quant.percentage.percentage-change.reverse-base.a-more-or-less-than-b"
+   ]
+  },
+  {
+   "id": "quant-percentage-f018",
+   "kind": "formula",
+   "title": "Price rises r%: cut consumption by r/(100+r) * 100 % to keep spending equal. Price rise 25% gives a 20% cut.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F018",
+   "concepts": [
+    "quant.percentage.percentage-change.price-consumption.price-rise-buy-less"
+   ]
+  },
+  {
+   "id": "quant-percentage-f019",
+   "kind": "fact",
+   "title": "An x% rise followed by an x% fall always ends below the start, by x^2/100 percent. 10% up then 10% down is a 1% loss.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F019",
+   "concepts": [
+    "quant.percentage.percentage-change.rise-then-fall.equal-rise-then-fall"
+   ]
+  },
+  {
+   "id": "quant-percentage-f020",
+   "kind": "solved_example",
+   "title": "Price falls 20%: consumption can rise by 20/(100-20) * 100 = 25% for equal spending.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F020",
+   "concepts": [
+    "quant.percentage.percentage-change.price-consumption.price-rise-buy-less"
+   ]
+  },
+  {
+   "id": "quant-percentage-f021",
+   "kind": "formula",
+   "title": "Successive change a% then b%: net = a + b + ab/100 (keep the signs).",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F021",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-change.successive-change"
+   ]
+  },
+  {
+   "id": "quant-percentage-f022",
+   "kind": "solved_example",
+   "title": "Length +8% and breadth +5% give area +13.4%.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F022",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-change.successive-change"
+   ]
+  },
+  {
+   "id": "quant-percentage-f023",
+   "kind": "formula",
+   "title": "Three successive changes: multiply the factors, subtract 1, multiply by 100. 1.1 * 1.05 * 1.15 = 1.32825, so +32.825%.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F023",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-change.successive-change"
+   ]
+  },
+  {
+   "id": "quant-percentage-f024",
+   "kind": "formula",
+   "title": "Successive discounts x% and y%: single equivalent = x + y - xy/100. 15% and 5% give 19.25%.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F024",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-discounts.successive-discounts"
+   ]
+  },
+  {
+   "id": "quant-percentage-f025",
+   "kind": "fact",
+   "title": "Successive percentages are not added. 20% then 20% is 44%, not 40%.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F025",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-change.successive-change"
+   ]
+  },
+  {
+   "id": "quant-percentage-f026",
+   "kind": "solved_example",
+   "title": "30% single discount against 25% plus 5% successive on 3840: the equivalent is 28.75%, the difference is 1.25% of 3840 = 48 rupees.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F026",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-discounts.successive-discounts"
+   ]
+  },
+  {
+   "id": "quant-percentage-f027",
+   "kind": "fact",
+   "title": "Successive discounts are the most frequent percentage item in the past papers (26 of 347 tagged stems have the topic \"Successive discounts\").",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F027",
+   "concepts": [],
+   "out_of_syllabus": "Frequency claim taken from the private study corpus (exams/ssc-cgl/study). No public source was found to check it, so the claim is not taught."
+  },
+  {
+   "id": "quant-percentage-f028",
+   "kind": "formula",
+   "title": "Population or price growth: P * (1 + r/100)^n. Decline: P * (1 - r/100)^n.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F028",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth"
+   ]
+  },
+  {
+   "id": "quant-percentage-f029",
+   "kind": "fact",
+   "title": "Each year's change is a percent of that year's value, so the changes compound. 10,000 growing 10% a year for 2 years is 12,100.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F029",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth"
+   ]
+  },
+  {
+   "id": "quant-percentage-f030",
+   "kind": "fact",
+   "title": "Overall percent from groups = sum of (share * group percent).",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F030",
+   "concepts": [
+    "quant.percentage.population-votes.group-share.overall-from-groups"
+   ]
+  },
+  {
+   "id": "quant-percentage-f031",
+   "kind": "solved_example",
+   "title": "60% of a town are adults, 40% of the adults vote: 24% of the town votes.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F031",
+   "concepts": [
+    "quant.percentage.population-votes.group-share.overall-from-groups"
+   ]
+  },
+  {
+   "id": "quant-percentage-f032",
+   "kind": "fact",
+   "title": "A salary change is a percent of the current salary. Apply each change in order, on the new base.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F032",
+   "concepts": [
+    "quant.percentage.percentage-applications.salary-change.salary-change-order"
+   ]
+  },
+  {
+   "id": "quant-percentage-f033",
+   "kind": "fact",
+   "title": "Percent from a table or chart: ask the base first (row total, column total, grand total, or previous year).",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F033",
+   "concepts": [
+    "quant.percentage.percentage-applications.table-base.table-base"
+   ]
+  },
+  {
+   "id": "quant-percentage-f034",
+   "kind": "formula",
+   "title": "Pie chart: value = (sector percent/100) * total. Central angle = sector percent of 360 degrees.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F034",
+   "concepts": [
+    "quant.percentage.percentage-applications.pie-chart.pie-sector-value"
+   ]
+  },
+  {
+   "id": "quant-percentage-f035",
+   "kind": "solved_example",
+   "title": "Pie sector 23% of income 54,000 is 12,420 rupees.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F035",
+   "concepts": [
+    "quant.percentage.percentage-applications.pie-chart.pie-sector-value"
+   ]
+  },
+  {
+   "id": "quant-percentage-f036",
+   "kind": "fact",
+   "title": "Cut invalid votes first. A candidate's percent applies to valid votes only, unless the question says otherwise.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F036",
+   "concepts": [
+    "quant.percentage.election-margins.valid-votes.valid-votes-base"
+   ]
+  },
+  {
+   "id": "quant-percentage-f037",
+   "kind": "formula",
+   "title": "Margin = winner's votes - loser's votes. For two candidates the margin is (2 * winner percent - 100) percent of valid votes.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F037",
+   "concepts": [
+    "quant.percentage.election-margins.winning-margin.winning-margin"
+   ]
+  },
+  {
+   "id": "quant-percentage-f038",
+   "kind": "fact",
+   "title": "Votes polled = valid + invalid. Voters who did not vote are not in votes polled.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F038",
+   "concepts": [
+    "quant.percentage.election-margins.valid-votes.valid-votes-base"
+   ]
+  },
+  {
+   "id": "quant-percentage-f039",
+   "kind": "solved_example",
+   "title": "The winner has 55% of valid votes and wins by 3,000: valid votes are 3,000 / 10% = 30,000.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F039",
+   "concepts": [
+    "quant.percentage.election-margins.winning-margin.winning-margin"
+   ]
+  },
+  {
+   "id": "quant-percentage-f040",
+   "kind": "formula",
+   "title": "Savings = Income - Expenditure.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F040",
+   "concepts": [
+    "quant.percentage.income-expenditure-savings.savings-formula.savings-formula"
+   ]
+  },
+  {
+   "id": "quant-percentage-f041",
+   "kind": "fact",
+   "title": "Apply percent changes to income and to expenditure separately, then find the new savings.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F041",
+   "concepts": [
+    "quant.percentage.income-expenditure-savings.savings-formula.savings-formula"
+   ]
+  },
+  {
+   "id": "quant-percentage-f042",
+   "kind": "fact",
+   "title": "Savings percent can change by more than the income percent. Income 20,000 and spending 15,000: income +10% with spending +10% lifts savings 10%, but income +10% with spending +20% cuts savings 20%.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F042",
+   "concepts": [
+    "quant.percentage.income-expenditure-savings.savings-change-trap.savings-percent-trap"
+   ]
+  },
+  {
+   "id": "quant-percentage-f043",
+   "kind": "solved_example",
+   "title": "Income 20,000, expenditure 15,000, savings 5,000. Income +10% = 22,000. Expenditure +20% = 18,000. New savings = 4,000, a fall of 20%.",
+   "source_ref": "subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md F043",
+   "concepts": [
+    "quant.percentage.income-expenditure-savings.savings-change-trap.savings-percent-trap"
+   ]
+  }
+ ]
+}

@@ -9,10 +9,17 @@
 import type { HttpResponse, SyncStateResponse } from '@smriti/app-core';
 
 import { AiFakes } from './ai';
+import { ExportsFake } from './exports';
 import { InsightsFakes } from './insights';
 import { LiveFakes } from './live';
 import { NotificationPrefsFake } from './notification-prefs';
+import { AccountFakes } from './account';
+import { GuardianFakes } from './guardian';
+import { SocialMoreFakes } from './social-more';
+import { PhotoDoubtFake } from './photodoubt';
+import { RolePlayFake } from './roleplay';
 import { ParentFakes } from './parent';
+import { PlanFake } from './plan';
 import { SocialFakes } from './social';
 import type { FakeUser } from './server';
 
@@ -22,6 +29,8 @@ export interface FeatureRequest {
   url: URL;
   body: Record<string, unknown>;
   user: FakeUser;
+  /** Request headers (Idempotency-Key and friends); tests may pass a plain object. */
+  headers?: Record<string, string | undefined>;
 }
 
 export interface FeatureContext {
@@ -44,6 +53,13 @@ export class FeatureFakes {
   readonly insights: InsightsFakes;
   readonly live: LiveFakes;
   readonly notificationPrefs: NotificationPrefsFake;
+  readonly plan: PlanFake;
+  readonly guardian: GuardianFakes;
+  readonly account: AccountFakes;
+  readonly socialMore: SocialMoreFakes;
+  readonly roleplay: RolePlayFake;
+  readonly photoDoubt: PhotoDoubtFake;
+  readonly exports: ExportsFake;
   private readonly modules: FeatureModule[];
 
   constructor(readonly ctx: FeatureContext) {
@@ -54,6 +70,18 @@ export class FeatureFakes {
     this.live = new LiveFakes(ctx);
     this.notificationPrefs = new NotificationPrefsFake(ctx);
     this.modules = [this.parent, this.social, this.ai, this.insights, this.live, this.notificationPrefs];
+    // Today's plan (HOME-02, HOME-03).
+    this.plan = new PlanFake(ctx);
+    this.use(this.plan);
+    // Guardian consent and link requests, account deletion, and SOC-03/09/10/25 and the feed.
+    this.use((this.guardian = new GuardianFakes(ctx, this.parent, this.social)));
+    this.use((this.account = new AccountFakes(ctx)));
+    this.use((this.socialMore = new SocialMoreFakes(ctx, this.social)));
+    // AI-21 role play and AI-16..19 photo doubts.
+    this.use((this.roleplay = new RolePlayFake(ctx)));
+    this.use((this.photoDoubt = new PhotoDoubtFake(ctx, this.guardian)));
+    // ME-23 exports (PDF books and the DPDP data copy).
+    this.use((this.exports = new ExportsFake(ctx)));
   }
 
   /** Adds a module (later features register theirs here). */

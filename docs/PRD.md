@@ -433,7 +433,7 @@ The quality bar is that **every** syllabus item in scope has at least one Concep
 
 ### 16.1 Performance
 - Runs well on 3 GB RAM Android phones.
-- App size under 45 MB, including a small seed pack (onboarding lessons and the first chapter for the variant's exam) so the app teaches on first launch with no network. Everything else downloads on demand.
+- App size under 45 MB. The app ships only the content manifests; every lesson, question and image downloads from the CDN on demand and is cached on the device.
 - 60 fps for animations, with heavy 3D and blur effects turned off on low-end devices.
 
 ### 16.2 Offline

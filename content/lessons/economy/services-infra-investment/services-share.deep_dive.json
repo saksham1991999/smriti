@@ -1,0 +1,438 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "PIB release 2288851 on services exports 2025-26 (record USD 421.3 billion), 24 Jul 2026, via PIB Tracker",
+      "retrieved": "2026-10-24",
+      "url": "https://pibtracker.com/article/2026-07-24/india-services-exports-421-billion-fy26-2288851"
+    },
+    {
+      "kind": "other",
+      "ref": "Statistics Times, India GDP sector-wise, new series base 2022-23",
+      "retrieved": "2026-10-24",
+      "url": "https://www.statisticstimes.com/economy/country/india-gdp-sectorwise.php"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI National Accounts classification of tertiary sector; NCERT Class X Economics ch 2 (Sectors of the Indian Economy)",
+      "retrieved": "2026-10-24",
+      "url": "https://www.mospi.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (services sector stems)",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive rewritten from the video script (content.json) into card text. Facts F34001-F34025 of _shared/facts.md unchanged. Images reused from the video pipeline (content-img and work/images). No video card: the explainer has no uploaded YouTube id in work/youtube-upload-state.json. Hindi from the video script's Hindi text, edited to card text.",
+  "id": "economy.services-infra-investment.services-share:deep_dive",
+  "topic": "economy.services-infra-investment.services-share",
+  "mode": "deep_dive",
+  "estimated_minutes": 18,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.services-infra-investment.services-share.basics.sectors-definition",
+    "economy.services-infra-investment.services-share.basics.national-accounts-groups",
+    "economy.services-infra-investment.services-share.output.gva-share",
+    "economy.services-infra-investment.services-share.output.jobs-informal",
+    "economy.services-infra-investment.services-share.exports.record-exports",
+    "economy.services-infra-investment.services-share.exports.services-surplus",
+    "economy.services-infra-investment.services-share.growth.services-led-path"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "What services are",
+        "hi": "सेवाएँ क्या हैं"
+      },
+      "subtopic": "economy.services-infra-investment.services-share.basics",
+      "card_ids": [
+        "economy.services-infra-investment.services-share:dd:01",
+        "economy.services-infra-investment.services-share:dd:02",
+        "economy.services-infra-investment.services-share:dd:03",
+        "economy.services-infra-investment.services-share:dd:04",
+        "economy.services-infra-investment.services-share:dd:05",
+        "economy.services-infra-investment.services-share:dd:06"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Share of output and jobs",
+        "hi": "उत्पादन और रोज़गार में हिस्सा"
+      },
+      "subtopic": "economy.services-infra-investment.services-share.output",
+      "card_ids": [
+        "economy.services-infra-investment.services-share:dd:07",
+        "economy.services-infra-investment.services-share:dd:08",
+        "economy.services-infra-investment.services-share:dd:09",
+        "economy.services-infra-investment.services-share:dd:10",
+        "economy.services-infra-investment.services-share:dd:11",
+        "economy.services-infra-investment.services-share:dd:12"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Services exports and trade",
+        "hi": "सेवा निर्यात और व्यापार"
+      },
+      "subtopic": "economy.services-infra-investment.services-share.exports",
+      "card_ids": [
+        "economy.services-infra-investment.services-share:dd:13",
+        "economy.services-infra-investment.services-share:dd:14",
+        "economy.services-infra-investment.services-share:dd:15",
+        "economy.services-infra-investment.services-share:dd:16",
+        "economy.services-infra-investment.services-share:dd:17",
+        "economy.services-infra-investment.services-share:dd:18"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "A services-led path",
+        "hi": "सेवा-आधारित रास्ता"
+      },
+      "subtopic": "economy.services-infra-investment.services-share.growth",
+      "card_ids": [
+        "economy.services-infra-investment.services-share:dd:19",
+        "economy.services-infra-investment.services-share:dd:20",
+        "economy.services-infra-investment.services-share:dd:21"
+      ],
+      "estimated_minutes": 3
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.services-infra-investment.services-share:dd:01",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.services-share.basics.sectors-definition"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Three sectors, one idea each",
+        "hi": "तीन क्षेत्र, हर एक का अलग काम"
+      },
+      "body": {
+        "en": "The services sector, also called the tertiary sector, produces services rather than goods: trade, transport, banking, IT, health, education and government services.\n\nPrimary activities use natural resources directly, secondary activities make goods, and tertiary activities support both with services.\n\nSome books call knowledge services such as research and IT the quaternary sector.",
+        "hi": "सेवा क्षेत्र, जिसे तृतीयक क्षेत्र भी कहते हैं, वस्तुएँ नहीं, सेवाएँ देता है: व्यापार, परिवहन, बैंकिंग, IT, स्वास्थ्य, शिक्षा और सरकारी सेवाएँ।\n\nप्राथमिक गतिविधियाँ प्राकृतिक संसाधनों का सीधा उपयोग करती हैं, द्वितीयक गतिविधियाँ वस्तुएँ बनाती हैं, और तृतीयक गतिविधियाँ सेवाओं से दोनों की मदद करती हैं।\n\nकुछ किताबें शोध और IT जैसी ज्ञान सेवाओं को चतुर्थक क्षेत्र कहती हैं।"
+      },
+      "media": "img.services-infra-investment.svc-think"
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:02",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.services-share.basics.sectors-definition"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "The services sector, or tertiary sector, covers trade, transport, banking, IT, health, education and government services.",
+          "hi": "सेवा क्षेत्र, या तृतीयक क्षेत्र, में व्यापार, परिवहन, बैंकिंग, IT, स्वास्थ्य, शिक्षा और सरकारी सेवाएँ आती हैं।"
+        },
+        {
+          "en": "Primary activities use natural resources, secondary activities make goods, and tertiary activities support both with services. Knowledge services are called quaternary by some books.",
+          "hi": "प्राथमिक गतिविधियाँ प्राकृतिक संसाधन लेती हैं, द्वितीयक वस्तुएँ बनाती हैं और तृतीयक सेवाओं से दोनों को सहारा देती हैं। कुछ किताबें ज्ञान सेवाओं को चतुर्थक कहती हैं।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.services-share.basics.national-accounts-groups"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Where services sit in the accounts",
+        "hi": "लेखा में सेवाएँ कहाँ रखी जाती हैं"
+      },
+      "body": {
+        "en": "In national accounts, services are grouped in three: trade, hotels, transport and communication; finance, real estate and professional services; and public administration, defence and other services.\n\nConstruction is part of the secondary (industry) sector, not services.\n\nElectricity, gas and water supply are counted in industry, not services.",
+        "hi": "राष्ट्रीय लेखा में सेवाएँ तीन समूहों में हैं: व्यापार, होटल, परिवहन और संचार; वित्त, रियल एस्टेट और पेशेवर सेवाएँ; और लोक प्रशासन, रक्षा और अन्य सेवाएँ।\n\nनिर्माण (कंस्ट्रक्शन) द्वितीयक (उद्योग) क्षेत्र का हिस्सा है, सेवाओं का नहीं।\n\nबिजली, गैस और जल आपूर्ति उद्योग में गिनी जाती हैं, सेवाओं में नहीं।"
+      },
+      "media": "img.services-infra-investment.svc-extra"
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:04",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.services-share.basics.national-accounts-groups"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Group 1: trade, hotels, transport and communication. Group 2: finance, real estate and professional services. Group 3: public administration, defence and other services.",
+          "hi": "समूह 1: व्यापार, होटल, परिवहन और संचार। समूह 2: वित्त, रियल एस्टेट और पेशेवर सेवाएँ। समूह 3: लोक प्रशासन, रक्षा और अन्य सेवाएँ।"
+        },
+        {
+          "en": "Construction is part of industry (secondary sector). Electricity, gas and water supply are also counted in industry.",
+          "hi": "निर्माण उद्योग (द्वितीयक क्षेत्र) का हिस्सा है। बिजली, गैस और जल आपूर्ति भी उद्योग में गिनी जाती हैं।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:05",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.services-infra-investment.services-share.basics.national-accounts-groups"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.services-infra-investment.services-share.basics.national-accounts-groups.1",
+        "hi": "m.economy.services-infra-investment.services-share.basics.national-accounts-groups.2"
+      }
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:06",
+      "type": "question",
+      "concepts": [
+        "economy.services-infra-investment.services-share.basics.sectors-definition",
+        "economy.services-infra-investment.services-share.basics.national-accounts-groups"
+      ],
+      "depth": 1,
+      "question": "q.economy.services-infra-investment.services-share.0001"
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.services-share.output.gva-share"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The share of output",
+        "hi": "उत्पादन में हिस्सा"
+      },
+      "body": {
+        "en": "Services make up over half of India's GVA: about 54% at current prices in 2025-26 in the new series with base 2022-23 (as of 2026-10).\n\nIn the old 2011-12 series, the Economic Survey 2025-26 put the services share at 56.4% of GVA in 2025-26.\n\nIn the early 1950s, services made up under a third of India's output.\n\nThe services PMI is a monthly survey that shows whether services activity is growing (above 50) or shrinking (below 50).",
+        "hi": "सेवाएँ भारत के GVA का आधे से ज़्यादा हिस्सा हैं: आधार 2022-23 वाली नई शृंखला में 2025-26 में मौजूदा क़ीमतों पर लगभग 54% (2026-10 तक)।\n\nपुरानी 2011-12 शृंखला में आर्थिक सर्वेक्षण 2025-26 ने 2025-26 में सेवाओं का हिस्सा GVA का 56.4% बताया।\n\n1950 के दशक की शुरुआत में सेवाएँ भारत के उत्पादन का एक-तिहाई से कम थीं।\n\nसेवा PMI एक मासिक सर्वेक्षण है जो बताता है कि सेवा गतिविधि बढ़ रही है (50 से ऊपर) या घट रही है (50 से नीचे)।"
+      },
+      "media": "img.services-infra-investment.svc-cheer"
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:08",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.services-share.output.gva-share"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "The series matters. The new base 2022-23 gives about 54%; the old base 2011-12 gives 56.4% in the Economic Survey 2025-26.",
+          "hi": "शृंखला मायने रखती है। नए आधार 2022-23 में लगभग 54%; पुराने आधार 2011-12 में आर्थिक सर्वेक्षण 2025-26 के अनुसार 56.4%।"
+        },
+        {
+          "en": "In the early 1950s services were under a third of output. A services PMI above 50 means services activity is growing.",
+          "hi": "1950 के दशक की शुरुआत में सेवाएँ उत्पादन का एक-तिहाई से कम थीं। सेवा PMI 50 से ऊपर हो तो सेवा गतिविधि बढ़ रही है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:09",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.services-infra-investment.services-share.output.gva-share"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.services-infra-investment.services-share.output.gva-share.1",
+        "hi": "m.economy.services-infra-investment.services-share.output.gva-share.2"
+      }
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.services-share.output.jobs-informal"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Output is not jobs",
+        "hi": "उत्पादन और रोज़गार अलग हैं"
+      },
+      "body": {
+        "en": "Services are India's largest sector by output, but agriculture still employs more people.\n\nMany services jobs in India are informal, such as small shops and street vending.\n\nCritics say services-led growth creates fewer jobs for low-skilled workers than factories do.",
+        "hi": "उत्पादन के हिसाब से सेवाएँ भारत का सबसे बड़ा क्षेत्र हैं, पर कृषि अब भी ज़्यादा लोगों को रोज़गार देती है।\n\nभारत में सेवाओं की कई नौकरियाँ अनौपचारिक हैं, जैसे छोटी दुकानें और फेरी।\n\nआलोचक कहते हैं कि सेवा-आधारित वृद्धि कम कुशल श्रमिकों के लिए कारख़ानों से कम नौकरियाँ बनाती है।"
+      },
+      "media": "img.services-infra-investment.svc-scene"
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:11",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.services-share.output.jobs-informal"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Services are India's largest sector by output.",
+          "hi": "उत्पादन के हिसाब से सेवाएँ भारत का सबसे बड़ा क्षेत्र हैं।"
+        },
+        {
+          "en": "Agriculture still employs more people. Many service jobs, such as small shops and street vending, are informal. Critics say services-led growth creates fewer jobs for low-skilled workers.",
+          "hi": "कृषि अब भी ज़्यादा लोगों को रोज़गार देती है। छोटी दुकानों और फेरी जैसी कई सेवा नौकरियाँ असंगठित हैं। आलोचक कहते हैं कि सेवा-आधारित वृद्धि कम कुशल कामगारों के लिए कम नौकरियाँ बनाती है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:12",
+      "type": "question",
+      "concepts": [
+        "economy.services-infra-investment.services-share.output.gva-share",
+        "economy.services-infra-investment.services-share.output.jobs-informal"
+      ],
+      "depth": 1,
+      "question": "q.economy.services-infra-investment.services-share.0005"
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.services-share.exports.record-exports"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Services exports: a record year",
+        "hi": "सेवा निर्यात: रिकॉर्ड वर्ष"
+      },
+      "body": {
+        "en": "Services exports were USD 254.5 billion in 2021-22, so they grew by about two-thirds in four years (as of 2026-10).\n\nIndia's services exports reached a record USD 421.3 billion in 2025-26, up from USD 387.5 billion in 2024-25 (as of 2026-10).\n\nIndia has about 4.3% of world commercial services exports (WTO data for 2024).\n\nComputer, telecom and information services were USD 206.6 billion, about half of services exports in 2025-26 (as of 2026-10).\n\nBusiness services were USD 124.2 billion, about 29.5% of services exports in 2025-26 (as of 2026-10).\n\nGlobal Capability Centres, offshore offices of foreign firms, are a fast-growing part of India's business services exports.\n\nTourism earns foreign exchange as a services export when foreign visitors spend in India.",
+        "hi": "2021-22 में सेवा निर्यात USD 254.5 अरब था, यानी चार साल में लगभग दो-तिहाई बढ़ा (2026-10 तक)।\n\nभारत का सेवा निर्यात 2025-26 में रिकॉर्ड USD 421.3 अरब पहुँचा, 2024-25 के USD 387.5 अरब से अधिक (2026-10 तक)।\n\nभारत का विश्व वाणिज्यिक सेवा निर्यात में लगभग 4.3% हिस्सा है (WTO, 2024)।\n\n2025-26 में कंप्यूटर, दूरसंचार और सूचना सेवाएँ USD 206.6 अरब थीं, सेवा निर्यात का लगभग आधा (2026-10 तक)।\n\n2025-26 में व्यावसायिक सेवाएँ USD 124.2 अरब थीं, सेवा निर्यात का लगभग 29.5% (2026-10 तक)।\n\nग्लोबल कैपेबिलिटी सेंटर, विदेशी कंपनियों के भारत स्थित दफ़्तर, व्यावसायिक सेवा निर्यात का तेज़ी से बढ़ता हिस्सा हैं।\n\nजब विदेशी पर्यटक भारत में ख़र्च करते हैं, तो पर्यटन सेवा निर्यात के रूप में विदेशी मुद्रा कमाता है।"
+      },
+      "media": "img.services-infra-investment.svc-extra"
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:14",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.services-share.exports.record-exports"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Computer, telecom and information services were USD 206.6 billion, about half of exports. Business services were USD 124.2 billion, about 29.5%.",
+          "hi": "कंप्यूटर, दूरसंचार और सूचना सेवाएँ USD 206.6 अरब थीं, यानी निर्यात का लगभग आधा। व्यवसाय सेवाएँ USD 124.2 अरब, यानी लगभग 29.5% थीं।"
+        },
+        {
+          "en": "India has about 4.3% of world commercial services exports (WTO data for 2024). Global Capability Centres and tourism add to exports.",
+          "hi": "भारत का विश्व वाणिज्यिक सेवा निर्यात में लगभग 4.3% हिस्सा है (WTO, 2024)। ग्लोबल कैपेबिलिटी सेंटर (GCC) और पर्यटन भी निर्यात बढ़ाते हैं।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:15",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.services-infra-investment.services-share.exports.record-exports"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.services-infra-investment.services-share.exports.record-exports.1",
+        "hi": "m.economy.services-infra-investment.services-share.exports.record-exports.2"
+      }
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.services-share.exports.services-surplus"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Surplus on services",
+        "hi": "सेवाओं में अधिशेष"
+      },
+      "body": {
+        "en": "India's goods trade is in deficit, but its services trade is in surplus, which helps the current account.\n\nServices imports were about USD 204 billion in 2025-26, giving a services surplus of over USD 200 billion.",
+        "hi": "भारत का वस्तु व्यापार घाटे में है, पर सेवा व्यापार अधिशेष में है, जो चालू खाते की मदद करता है।\n\n2025-26 में सेवा आयात लगभग USD 204 अरब था, जिससे USD 200 अरब से अधिक का सेवा अधिशेष रहा।"
+      },
+      "media": "img.services-infra-investment.svc-think"
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:17",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.services-share.exports.services-surplus"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "India's goods trade is in deficit, but its services trade is in surplus, which helps the current account.",
+          "hi": "भारत का वस्तु व्यापार घाटे में है, पर सेवा व्यापार अधिशेष में है, जो चालू खाते को सहारा देता है।"
+        },
+        {
+          "en": "Services exports were USD 421.3 billion in 2025-26 and services imports were about USD 204 billion, so the services surplus was over USD 200 billion.",
+          "hi": "2025-26 में सेवा निर्यात USD 421.3 अरब और सेवा आयात लगभग USD 204 अरब था, इसलिए सेवा अधिशेष USD 200 अरब से ज़्यादा रहा।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:18",
+      "type": "question",
+      "concepts": [
+        "economy.services-infra-investment.services-share.exports.record-exports",
+        "economy.services-infra-investment.services-share.exports.services-surplus"
+      ],
+      "depth": 1,
+      "question": "q.economy.services-infra-investment.services-share.0009"
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:19",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.services-share.growth.services-led-path"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "A services-led path",
+        "hi": "सेवा-आधारित रास्ता"
+      },
+      "body": {
+        "en": "India's growth has been called services-led: services grew large before manufacturing did, unlike East Asian economies.\n\nSoftware Technology Parks of India, set up in 1991, helped India's IT exports grow.",
+        "hi": "भारत की वृद्धि को सेवा-आधारित कहा गया है: पूर्वी एशियाई अर्थव्यवस्थाओं के उलट, यहाँ विनिर्माण से पहले सेवाएँ बड़ी हुईं।\n\n1991 में बने सॉफ़्टवेयर टेक्नोलॉजी पार्क्स ऑफ़ इंडिया ने भारत के IT निर्यात को बढ़ाने में मदद की।"
+      },
+      "media": "img.services-infra-investment.svc-scene"
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:20",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.services-share.growth.services-led-path"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Unlike East Asian economies, India's services grew large before manufacturing did.",
+          "hi": "पूर्वी एशियाई अर्थव्यवस्थाओं के विपरीत, भारत में विनिर्माण से पहले सेवाएँ बड़ी हुईं।"
+        },
+        {
+          "en": "Software Technology Parks of India, set up in 1991, helped India's IT exports grow.",
+          "hi": "सॉफ़्टवेयर टेक्नोलॉजी पार्क्स ऑफ़ इंडिया, जो 1991 में बने, भारत के IT निर्यात को बढ़ाने में मददगार रहे।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.services-share:dd:21",
+      "type": "question",
+      "concepts": [
+        "economy.services-infra-investment.services-share.growth.services-led-path"
+      ],
+      "depth": 2,
+      "question": "q.economy.services-infra-investment.services-share.0013"
+    }
+  ]
+}

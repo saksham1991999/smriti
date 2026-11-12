@@ -104,7 +104,7 @@ describe('guest to Pro (services)', () => {
     network.set(false);
     await app.boot();
     await app.chooseLocale('hi');
-    await app.answerGoal(['neet-ug-2027'], null);
+    await app.answerGoal(['neet-ug-2026'], null);
     await app.nameBuddy('dog', 'Bholu');
     await app.plantSeed();
     const run = openLesson(app, { topicId: firstTopicId(app)!, mode: 'onboarding' })!;

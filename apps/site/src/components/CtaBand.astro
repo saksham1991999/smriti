@@ -1,5 +1,4 @@
 ---
-import Art from "./Art.astro";
 import Icon from "./Icon.astro";
 import { site, type Locale } from "../config/site";
 import { messages } from "../i18n";
@@ -33,7 +32,7 @@ const button = Astro.props.button ?? m.cta.button;
           <Icon name="arrow-right" size={20} />
         </a>
       </div>
-      <Art name="cat-celebrate" lang={lang} decorative sizes="(min-width: 1024px) 300px, 50vw" class="band-art" />
+      <mascot-view src="/mascots/miso" state="celebrate" class="band-art" aria-hidden="true"></mascot-view>
     </div>
   </div>
 </section>
@@ -68,7 +67,9 @@ const button = Astro.props.button ?? m.cta.button;
     background: var(--surface-sunken);
   }
   .band :global(.band-art) {
+    display: block;
     width: 200px;
+    aspect-ratio: 1;
     justify-self: end;
     margin-bottom: -6px;
   }

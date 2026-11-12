@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, type QueryClient } from "@tanstack/react-query";
 import { unwrap, type Schemas } from "@smriti/api-client";
 import { useAppStore } from "@smriti/app-core/react";
 import { localDate, todayActivity, type LessonProgressRow, type OutboxRow, type TopicStatusRow } from "@smriti/app-core";
@@ -15,6 +15,10 @@ export const qk = {
   outbox: ["local", "outbox"] as const,
   srs: ["local", "srs"] as const,
   placementPlan: ["local", "placement-plan"] as const,
+  /** SET-18 link requests (Parent mode's own queries live under "parent"). */
+  linkRequests: ["parent", "link-requests"] as const,
+  /** Every social query (src/lib/social.ts); removed when the gate closes. */
+  social: ["social"] as const,
 };
 
 /** Every local query, refreshed after a lesson or a sync pull. */
@@ -86,4 +90,31 @@ export function useTodayActivity() {
 export function useSrsCards() {
   const { storage } = useServices();
   return useQuery({ queryKey: qk.srs, queryFn: () => storage.srs_cards.all() });
+}
+
+// ── Account switch: another account's cached server data never shows (social, Parent mode) ──
+
+let accountQueries: QueryClient | null = null;
+
+/** Social and Parent mode screens register the app's QueryClient as they mount. */
+export function registerQueryClient(qc: QueryClient): void {
+  accountQueries = qc;
+}
+
+/** Linking codes a grown-up made on this browser (SET-18), by the grown-up's user id. */
+export const LINK_CODES_KEY = "smriti.parent.link-codes";
+
+/**
+ * Sign-in as another account and sign-out (AUTH-12, "clear this browser for the next person"):
+ * drop every social and Parent mode query and the remembered link codes.
+ */
+export function clearAccountQueries(): void {
+  accountQueries?.removeQueries({ queryKey: qk.social });
+  accountQueries?.removeQueries({ queryKey: ["parent"] });
+  accountQueries?.removeQueries({ queryKey: ["exports"] });
+  try {
+    localStorage.removeItem(LINK_CODES_KEY);
+  } catch {
+    /* storage blocked: nothing kept */
+  }
 }

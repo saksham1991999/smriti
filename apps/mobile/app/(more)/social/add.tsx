@@ -1,19 +1,24 @@
+import type { MessageKey } from '@smriti/i18n';
 import { Banner, Button, Card, FriendRow, Text } from '@smriti/ui-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Platform, StyleSheet, View } from 'react-native';
 
 import { Field } from '../../../src/features/shared/Field';
+import { QrCode } from '../../../src/features/social/QrCode';
+import { scannedInviteHref } from '../../../src/features/social/scan/parse';
+import { ScanView } from '../../../src/features/social/scan/ScanView';
+import { pk } from '../../../src/features/guardian/services';
 import { acceptInvite, inviteLink, loadInvite, personName, requestFriend, searchHandle, type Person } from '../../../src/features/social/services';
 import { avatarOf, shareOrCopy, SocialToast, socialKeys, useGate } from '../../../src/features/social/ui';
 import { useApp, useT } from '../../../src/services/context';
 import { BackHeader, Screen, Stack } from '../../../src/ui/Screen';
 
 /**
- * SOC-04, add friends: share my invite link, add a friend's code, or find a username. We never
- * read contacts. QR codes (SOC-05) need a QR library and the camera module, which this build
- * doesn't include, so the link and the short code carry the invite.
+ * SOC-04, add friends: share my invite link (also as SOC-05's "My QR"), scan a friend's QR (SOC-05
+ * Scan, phones only), add a friend's code, or find a username. We never read contacts. A scanned
+ * code opens the invite confirm (`/invite/{code}`); offline it waits in the code field.
  */
 export default function AddFriends() {
   const app = useApp();
@@ -24,11 +29,13 @@ export default function AddFriends() {
   const invite = useQuery({ queryKey: ['social', 'invite'], queryFn: () => loadInvite(app) });
   const [code, setCode] = useState(params.code ?? '');
   const [codeError, setCodeError] = useState<string | null>(null);
+  const [viaQr, setViaQr] = useState(false);
   const [handle, setHandle] = useState('');
   const [found, setFound] = useState<Person | null | 'none'>(null);
   const [requested, setRequested] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [scanning, setScanning] = useState(false);
   const minor = app.store.getState().profile?.age_band !== '18p';
   const canSearch = gate.data?.features?.includes('search') ?? false;
   const link = invite.data ? inviteLink(app, invite.data.path) : null;
@@ -44,7 +51,8 @@ export default function AddFriends() {
     const c = raw.trim().toUpperCase();
     if (!c) return;
     setCodeError(null);
-    const out = await acceptInvite(app, c).catch(() => 'invalid' as const);
+    const out = await acceptInvite(app, c, viaQr ? 'qr' : 'link').catch(() => 'invalid' as const);
+    setViaQr(false);
     if (out === 'invalid') return setCodeError(t('tutor_social:SOC-04.link_invalid'));
     if (out === 'self') return setCodeError(t('tutor_social:SOC-04.own_link'));
     if (out === 'already_friends') return setCodeError(t('tutor_social:SOC-04.already_friends'));
@@ -59,6 +67,15 @@ export default function AddFriends() {
     if (params.code) void addCode(params.code);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.code]);
+
+  const scanned = (c: string) => {
+    setScanning(false);
+    app.track('friend_add_method', { method: 'qr_scan' });
+    if (app.deps.network.isOnline()) return router.push(scannedInviteHref(c) as Href);
+    setViaQr(true);
+    setCode(c);
+    setToast(t('tutor_social:SOC-05.offline_saved' as MessageKey));
+  };
 
   const search = async () => {
     setRequested(false);
@@ -87,13 +104,22 @@ export default function AddFriends() {
               <Text variant="display" numeric align="center" testID="soc04-my-code">
                 {invite.data.code}
               </Text>
-              <Text variant="caption" tone="muted" align="center" numberOfLines={1}>
+              <Text variant="caption" tone="muted" align="center">
                 {link}
               </Text>
             </View>
           ) : null}
+          {link ? (
+            <Stack gap={8}>
+              <QrCode value={link} label={t(pk('tutor_social:SOC-05.qr_a11y'))} testID="soc05-qr" />
+              <Text variant="caption" tone="muted" align="center">
+                {t('tutor_social:SOC-05.my_qr_hint')}
+              </Text>
+            </Stack>
+          ) : null}
           <View style={styles.wrap}>
             <Button icon="PaperPlaneRight" label={copied ? t('tutor_social:SOC-04.copied') : t('tutor_social:SOC-04.share_link')} disabled={!link} onPress={() => void share()} testID="soc04-share" />
+            {Platform.OS !== 'web' ? <Button variant="secondary" icon="Camera" label={t('tutor_social:SOC-04.scan')} onPress={() => setScanning(true)} testID="soc04-scan" /> : null}
           </View>
         </Stack>
       </Card>
@@ -138,6 +164,7 @@ export default function AddFriends() {
         {t('tutor_social:SOC-04.privacy')}
       </Text>
       <SocialToast message={toast} onDismiss={() => setToast(null)} testID="soc04-toast" />
+      {Platform.OS !== 'web' ? <ScanView open={scanning} linkPrefix={app.deps.variant.deepLinkPrefix} onCode={scanned} onClose={() => setScanning(false)} /> : null}
     </Screen>
   );
 }

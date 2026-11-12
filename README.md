@@ -12,7 +12,7 @@ The platform is built around four things:
 It's freemium. The free part works without login, and Pro is ₹99/month with the first month for ₹1.
 
 ## Status
-This repo is in the planning phase. The docs, design tokens and content skills are here. Application code starts with Phase 0 of the implementation plan.
+The API, worker, web app, mobile app, marketing site and shared packages are built and tested locally. Nothing is deployed yet and no content is released. [`PROGRESS.md`](PROGRESS.md) lists what is done and what is left. To run it, see [`docs/LOCAL_DEV.md`](docs/LOCAL_DEV.md): `pnpm install`, `uv sync` in `apps/api` and `apps/worker`, `pnpm db:up` (native Postgres on port 54322 and Redis on port 56379, no Docker), then `pnpm stack`. The full command list is in [`AGENTS.md`](AGENTS.md#commands).
 
 | Doc | What it covers |
 |---|---|

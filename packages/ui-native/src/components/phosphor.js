@@ -74,6 +74,7 @@ export { SmileyIcon } from "phosphor-react-native/src/icons/Smiley";
 export { SnowflakeIcon } from "phosphor-react-native/src/icons/Snowflake";
 export { SparkleIcon } from "phosphor-react-native/src/icons/Sparkle";
 export { SpeakerHighIcon } from "phosphor-react-native/src/icons/SpeakerHigh";
+export { SpeakerSlashIcon } from "phosphor-react-native/src/icons/SpeakerSlash";
 export { StarIcon } from "phosphor-react-native/src/icons/Star";
 export { StopIcon } from "phosphor-react-native/src/icons/Stop";
 export { SunIcon } from "phosphor-react-native/src/icons/Sun";

@@ -179,8 +179,15 @@ async def test_media_pipeline(services: AppServices) -> None:
         )
 
 
+class UrlOnlyImages:
+    """A gateway stand-in whose image comes back as a URL that cannot be downloaded."""
+
+    async def generate_image(self, **kw: Any) -> ImageResult:
+        return ImageResult(images=[GeneratedImage(url="fake://image/x")], model="stub-image")
+
+
 async def test_media_without_bytes_fails_cleanly(services: AppServices) -> None:
-    assert services.integrations is not None and services.ai is not None
+    assert services.integrations is not None
     rid = await media.create_request(
         services.db,
         ref="img.test.fake",
@@ -190,7 +197,11 @@ async def test_media_without_bytes_fails_cleanly(services: AppServices) -> None:
     )
     async with httpx.AsyncClient() as http:
         res = await media.generate(
-            services.db, services.ai, services.integrations.storage, http, rid
+            services.db,
+            UrlOnlyImages(),  # type: ignore[arg-type]
+            services.integrations.storage,
+            http,
+            rid,
         )
     assert res.status == "failed" and res.error is not None
     async with services.db.admin_tx() as session:

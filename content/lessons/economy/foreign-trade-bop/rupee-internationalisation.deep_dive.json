@@ -1,0 +1,488 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "RBI circular, International Trade Settlement in Indian Rupees (INR), 11 Jul 2022 [facts.md S1]",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI, Report of the Inter-Departmental Group on Internationalisation of INR, 5 Jul 2023 [facts.md S2]",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "RBI and central bank MoUs on local currency settlement (UAE Jul 2023; Indonesia Mar 2024); NPCI International UPI linkages (Singapore PayNow, Feb 2023) [facts.md S3]",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (SRVA, masala bond stems) [facts.md S4]",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive rewritten from the video script into card text. Facts F34901-F34925 in _shared/facts.md are unchanged. Conflict kept: some books date the first masala bond to IFC in November 2014 and the first by an Indian firm to HDFC in 2016; this unit uses those dates. Hindi written for this file.",
+  "id": "economy.foreign-trade-bop.rupee-internationalisation:deep_dive",
+  "topic": "economy.foreign-trade-bop.rupee-internationalisation",
+  "mode": "deep_dive",
+  "estimated_minutes": 18,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.foreign-trade-bop.rupee-internationalisation.basics.meaning",
+    "economy.foreign-trade-bop.rupee-internationalisation.agreements.mou-links",
+    "economy.foreign-trade-bop.rupee-internationalisation.bonds.masala",
+    "economy.foreign-trade-bop.rupee-internationalisation.limits.limits",
+    "economy.foreign-trade-bop.rupee-internationalisation.limits.benefits"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "What rupee internationalisation is",
+        "hi": "रुपये का अंतरराष्ट्रीयकरण क्या है"
+      },
+      "subtopic": "economy.foreign-trade-bop.rupee-internationalisation.basics",
+      "card_ids": [
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:01",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:02",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:03",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:04",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:05",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:06"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Trade in rupees, agreements and links",
+        "hi": "रुपये में व्यापार, समझौते और कड़ियाँ"
+      },
+      "subtopic": "economy.foreign-trade-bop.rupee-internationalisation.agreements",
+      "card_ids": [
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:07",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:08",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:09",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:10",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:11"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Masala bonds",
+        "hi": "मसाला बॉन्ड"
+      },
+      "subtopic": "economy.foreign-trade-bop.rupee-internationalisation.bonds",
+      "card_ids": [
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:12",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:13",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:14",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:15"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Limits and benefits",
+        "hi": "सीमाएँ और लाभ"
+      },
+      "subtopic": "economy.foreign-trade-bop.rupee-internationalisation.limits",
+      "card_ids": [
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:16",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:17",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:18",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:19",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:20",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:21",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:22",
+        "economy.foreign-trade-bop.rupee-internationalisation:dd:23"
+      ],
+      "estimated_minutes": 6
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:01",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.basics.meaning"
+      ],
+      "depth": 1,
+      "type": "story",
+      "title": {
+        "en": "Paying in your own money",
+        "hi": "अपनी मुद्रा में भुगतान"
+      },
+      "body": {
+        "en": "An Indian importer buys goods from a foreign seller. Does the payment have to be in dollars? Since July 2022, India has allowed trade to be invoiced and settled in rupees.",
+        "hi": "एक भारतीय आयातक विदेशी विक्रेता से माल खरीदता है। क्या भुगतान डॉलर में ही होना ज़रूरी है? जुलाई 2022 से भारत में व्यापार का चालान और निपटान रुपये में करने की अनुमति है।"
+      },
+      "media": "img.foreign-trade-bop.rupee-think"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:02",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.basics.meaning"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "Rupee internationalisation",
+        "hi": "रुपये का अंतरराष्ट्रीयकरण"
+      },
+      "body": {
+        "en": "Rupee internationalisation means more use of the Indian rupee by non-residents for trade, investment and reserves. The US dollar is still the main currency of world trade and reserves; the rupee's share is small.",
+        "hi": "रुपये के अंतरराष्ट्रीयकरण का अर्थ है अनिवासियों द्वारा व्यापार, निवेश और भंडार के लिए भारतीय रुपये का अधिक उपयोग। अमेरिकी डॉलर अब भी विश्व व्यापार और भंडार की मुख्य मुद्रा है; रुपये का हिस्सा छोटा है।"
+      },
+      "media": "img.foreign-trade-bop.rupee-shelter"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:03",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.basics.meaning"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "Vostro and Nostro",
+        "hi": "Vostro और Nostro"
+      },
+      "body": {
+        "en": "Rupee trade is settled through Special Rupee Vostro Accounts (SRVAs), which foreign banks open with Indian banks. A Vostro account is held by a foreign bank with a domestic bank, in the domestic currency. A Nostro account is the reverse: a domestic bank's account abroad, in foreign currency.",
+        "hi": "रुपये का व्यापार विशेष रुपया Vostro खातों (SRVA) से निपटता है, जिन्हें विदेशी बैंक भारतीय बैंकों में खोलते हैं। Vostro खाता विदेशी बैंक का घरेलू बैंक में, घरेलू मुद्रा में खाता है। Nostro खाता उसका उल्टा है: घरेलू बैंक का विदेश में, विदेशी मुद्रा में खाता।"
+      },
+      "media": "img.foreign-trade-bop.rupee-house"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:04",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.basics.meaning"
+      ],
+      "depth": 1,
+      "type": "question",
+      "question": "q.economy.foreign-trade-bop.rupee-internationalisation.0001"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:05",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.basics.meaning"
+      ],
+      "depth": 1,
+      "type": "memory_hook",
+      "mnemonic": {
+        "en": "m.economy.foreign-trade-bop.rupee-internationalisation.basics.meaning.1",
+        "hi": "m.economy.foreign-trade-bop.rupee-internationalisation.basics.meaning.2"
+      }
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:06",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.basics.meaning"
+      ],
+      "depth": 1,
+      "type": "summary",
+      "points": [
+        {
+          "en": "Internationalisation means more use of the rupee by non-residents.",
+          "hi": "अंतरराष्ट्रीयकरण का अर्थ है अनिवासियों द्वारा रुपये का अधिक उपयोग।"
+        },
+        {
+          "en": "SRVA: a foreign bank's Vostro account with an Indian bank.",
+          "hi": "SRVA: भारतीय बैंक में विदेशी बैंक का Vostro खाता।"
+        },
+        {
+          "en": "Vostro is theirs with us; Nostro is ours with them.",
+          "hi": "Vostro उनका हमारे पास; Nostro हमारा उनके पास।"
+        }
+      ]
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:07",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.agreements.mou-links"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "Trade settlement in rupees",
+        "hi": "रुपये में व्यापार निपटान"
+      },
+      "body": {
+        "en": "On 11 July 2022, the RBI allowed invoicing and settlement of international trade in rupees. In August 2023, Indian Oil bought crude oil from ADNOC of the UAE and paid in rupees.",
+        "hi": "11 जुलाई 2022 को RBI ने अंतरराष्ट्रीय व्यापार के चालान और निपटान की रुपये में अनुमति दी। अगस्त 2023 में इंडियन ऑयल ने UAE की ADNOC से कच्चा तेल खरीदा और रुपये में भुगतान किया।"
+      },
+      "media": "img.foreign-trade-bop.rupee-cheer"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:08",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.agreements.mou-links"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Agreements and payment links",
+        "hi": "समझौते और भुगतान कड़ियाँ"
+      },
+      "body": {
+        "en": "India signed local currency settlement agreements with the UAE in July 2023 and with Indonesia in March 2024. UPI was linked with Singapore's PayNow in February 2023, the first such cross-border link. UPI has since been linked with payment systems in countries such as the UAE, Mauritius and Sri Lanka.",
+        "hi": "भारत ने जुलाई 2023 में UAE और मार्च 2024 में इंडोनेशिया के साथ स्थानीय मुद्रा निपटान समझौते किए। फ़रवरी 2023 में UPI को सिंगापुर के PayNow से जोड़ा गया, ऐसी पहली सीमा-पार कड़ी। इसके बाद UPI को UAE, मॉरिशस और श्रीलंका जैसे देशों की भुगतान प्रणालियों से जोड़ा गया है। भारतीय रुपया नेपाल और भूटान में पहले से व्यापक रूप से स्वीकार्य है।"
+      },
+      "media": "img.foreign-trade-bop.rupee-worry"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:09",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.agreements.mou-links"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "The IDG report and early SRVAs",
+        "hi": "IDG रिपोर्ट और शुरुआती SRVA"
+      },
+      "body": {
+        "en": "An RBI Inter-Departmental Group report on internationalising the rupee was released on 5 July 2023. It suggested steps such as rupee trade settlement, rupee loans to non-residents and a global rupee bond market. Russia was among the first countries whose banks opened SRVAs after the 2022 rules.",
+        "hi": "रुपये के अंतरराष्ट्रीयकरण पर RBI के अंतर-विभागीय समूह की रिपोर्ट 5 जुलाई 2023 को जारी हुई। इसने रुपये में व्यापार निपटान, अनिवासियों को रुपया ऋण और वैश्विक रुपया बॉन्ड बाज़ार जैसे कदम सुझाए। 2022 के नियमों के बाद SRVA खोलने वाले पहले देशों में रूस भी था।"
+      },
+      "media": "img.foreign-trade-bop.rupee-shelter"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:10",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.agreements.mou-links"
+      ],
+      "depth": 1,
+      "type": "question",
+      "question": "q.economy.foreign-trade-bop.rupee-internationalisation.0004"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:11",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.agreements.mou-links"
+      ],
+      "depth": 2,
+      "type": "summary",
+      "points": [
+        {
+          "en": "RBI allowed rupee trade settlement on 11 July 2022.",
+          "hi": "RBI ने 11 जुलाई 2022 को रुपये में व्यापार निपटान की अनुमति दी।"
+        },
+        {
+          "en": "Local currency agreements: UAE (July 2023) and Indonesia (March 2024).",
+          "hi": "स्थानीय मुद्रा समझौते: UAE (जुलाई 2023) और इंडोनेशिया (मार्च 2024)।"
+        },
+        {
+          "en": "UPI linked with Singapore's PayNow in February 2023.",
+          "hi": "फ़रवरी 2023 में UPI सिंगापुर के PayNow से जुड़ा।"
+        }
+      ]
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:12",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.bonds.masala"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "Masala bonds",
+        "hi": "मसाला बॉन्ड"
+      },
+      "body": {
+        "en": "Masala bonds are rupee-denominated bonds sold abroad, so the foreign investor bears the currency risk. The first masala bond was issued by the IFC in November 2014. HDFC was the first Indian company to issue one, in 2016.",
+        "hi": "मसाला बॉन्ड विदेश में बेचे गए रुपया-मूल्यांकित बॉन्ड हैं, इसलिए मुद्रा जोखिम विदेशी निवेशक पर होता है। पहला मसाला बॉन्ड IFC ने नवंबर 2014 में जारी किया। HDFC 2016 में ऐसा बॉन्ड जारी करने वाली पहली भारतीय कंपनी थी।"
+      },
+      "media": "img.foreign-trade-bop.rupee-worry"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:13",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.bonds.masala"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Where masala bonds are listed",
+        "hi": "मसाला बॉन्ड कहाँ सूचीबद्ध होते हैं"
+      },
+      "body": {
+        "en": "Masala bonds are listed abroad, for example on the London Stock Exchange.",
+        "hi": "मसाला बॉन्ड विदेश में सूचीबद्ध होते हैं, जैसे लंदन स्टॉक एक्सचेंज पर।"
+      },
+      "media": "img.foreign-trade-bop.rupee-shelter"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:14",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.bonds.masala"
+      ],
+      "depth": 1,
+      "type": "question",
+      "question": "q.economy.foreign-trade-bop.rupee-internationalisation.0007"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:15",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.bonds.masala"
+      ],
+      "depth": 2,
+      "type": "summary",
+      "points": [
+        {
+          "en": "Masala bonds are rupee-denominated; the foreign investor bears the currency risk.",
+          "hi": "मसाला बॉन्ड रुपया-मूल्यांकित हैं; मुद्रा जोखिम विदेशी निवेशक पर होता है।"
+        },
+        {
+          "en": "First masala bond: IFC, November 2014. First Indian company: HDFC, 2016.",
+          "hi": "पहला मसाला बॉन्ड: IFC, नवंबर 2014। पहली भारतीय कंपनी: HDFC, 2016।"
+        },
+        {
+          "en": "Masala bonds are listed abroad, for example in London.",
+          "hi": "मसाला बॉन्ड विदेश में, जैसे लंदन में, सूचीबद्ध होते हैं।"
+        }
+      ]
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:16",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.limits.limits"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "Full internationalisation needs full convertibility",
+        "hi": "पूर्ण अंतरराष्ट्रीयकरण के लिए पूर्ण परिवर्तनीयता चाहिए"
+      },
+      "body": {
+        "en": "Full rupee internationalisation needs fuller capital account convertibility, which India has not yet allowed. The Tarapore committees of 1997 and 2006 set conditions for full capital account convertibility.",
+        "hi": "पूर्ण रुपया अंतरराष्ट्रीयकरण के लिए अधिक पूँजी खाता परिवर्तनीयता चाहिए, जिसकी भारत ने अभी अनुमति नहीं दी है। 1997 और 2006 की तारापोर समितियों ने पूर्ण पूँजी खाता परिवर्तनीयता की शर्तें तय कीं।"
+      },
+      "media": "img.foreign-trade-bop.rupee-worry"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:17",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.limits.limits"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "The dollar and the SDR basket",
+        "hi": "डॉलर और SDR बास्केट"
+      },
+      "body": {
+        "en": "The US dollar is still the main currency of world trade and reserves. The rupee is not in the SDR basket, which holds the US dollar, euro, Chinese yuan, Japanese yen and British pound. A widely used currency can also bring volatile capital flows. The Asian Clearing Union settles trade among some South Asian central banks.",
+        "hi": "अमेरिकी डॉलर अब भी विश्व व्यापार और भंडार की मुख्य मुद्रा है। रुपया SDR बास्केट में नहीं है, जिसमें अमेरिकी डॉलर, यूरो, चीनी युआन, जापानी येन और ब्रिटिश पाउंड हैं। व्यापक रूप से प्रयुक्त मुद्रा अस्थिर पूँजी प्रवाह भी ला सकती है। एशियाई क्लियरिंग यूनियन कुछ दक्षिण एशियाई केंद्रीय बैंकों के बीच व्यापार निपटाता है।"
+      },
+      "media": "img.foreign-trade-bop.rupee-house"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:18",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.limits.limits"
+      ],
+      "depth": 3,
+      "type": "explainer",
+      "title": {
+        "en": "Going further: the Nostro side",
+        "hi": "आगे: Nostro का पक्ष"
+      },
+      "body": {
+        "en": "A Nostro account is the reverse of a Vostro: a domestic bank's account abroad, in foreign currency.",
+        "hi": "Nostro खाता Vostro का उल्टा है: घरेलू बैंक का विदेश में, विदेशी मुद्रा में खाता।"
+      },
+      "media": "img.foreign-trade-bop.rupee-think"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:19",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.limits.limits"
+      ],
+      "depth": 1,
+      "type": "question",
+      "question": "q.economy.foreign-trade-bop.rupee-internationalisation.0010"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:20",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.limits.benefits"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "Benefits for Indian firms",
+        "hi": "भारतीय फ़र्मों के लाभ"
+      },
+      "body": {
+        "en": "Trading in rupees reduces the need for dollars. It cuts currency conversion costs and currency risk for Indian firms. Balances in SRVAs can be invested in Indian government securities.",
+        "hi": "रुपये में व्यापार से डॉलर की ज़रूरत घटती है। इससे भारतीय फ़र्मों की मुद्रा-परिवर्तन लागत और मुद्रा जोखिम घटते हैं। SRVA शेष भारतीय सरकारी प्रतिभूतियों में लगाए जा सकते हैं।"
+      },
+      "media": "img.foreign-trade-bop.rupee-cheer"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:21",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.limits.benefits"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "What the IDG report suggested",
+        "hi": "IDG रिपोर्ट ने क्या सुझाया"
+      },
+      "body": {
+        "en": "The IDG report suggested steps such as rupee loans to non-residents and a global rupee bond market. Rupee trade settlement is one of these steps.",
+        "hi": "IDG रिपोर्ट ने अनिवासियों को रुपया ऋण और वैश्विक रुपया बॉन्ड बाज़ार जैसे कदम सुझाए। रुपये में व्यापार निपटान इन्हीं कदमों में से एक है।"
+      },
+      "media": "img.foreign-trade-bop.rupee-shelter"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:22",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.limits.benefits"
+      ],
+      "depth": 1,
+      "type": "question",
+      "question": "q.economy.foreign-trade-bop.rupee-internationalisation.0013"
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation:dd:23",
+      "concepts": [
+        "economy.foreign-trade-bop.rupee-internationalisation.limits.limits",
+        "economy.foreign-trade-bop.rupee-internationalisation.limits.benefits"
+      ],
+      "depth": 2,
+      "type": "summary",
+      "points": [
+        {
+          "en": "Full internationalisation needs fuller capital account convertibility.",
+          "hi": "पूर्ण अंतरराष्ट्रीयकरण के लिए अधिक पूँजी खाता परिवर्तनीयता चाहिए।"
+        },
+        {
+          "en": "The dollar is still the main currency; the rupee is not in the SDR basket.",
+          "hi": "डॉलर अब भी मुख्य मुद्रा है; रुपया SDR बास्केट में नहीं है।"
+        },
+        {
+          "en": "Rupee trade cuts dollar need, conversion costs and currency risk.",
+          "hi": "रुपये में व्यापार डॉलर की ज़रूरत, विनिमय लागत और मुद्रा जोखिम घटाता है।"
+        },
+        {
+          "en": "SRVA balances can be invested in Indian government securities.",
+          "hi": "SRVA शेष भारतीय सरकारी प्रतिभूतियों में लगाए जा सकते हैं।"
+        }
+      ]
+    }
+  ]
+}

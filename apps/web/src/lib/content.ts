@@ -4,12 +4,13 @@
  * cached by the service worker (CacheFirst: the hash is in the name) and recorded in the local
  * `bundles` table, so a lesson opened once works offline.
  */
-import { useQuery } from "@tanstack/react-query";
+import { useQueries, useQuery } from "@tanstack/react-query";
 import { ApiError, unwrap } from "@smriti/api-client";
 import type { BundleEntry, Manifest, TypedBundle } from "@smriti/content-schema";
 import { lessonConfig, type LessonConfig } from "@smriti/lesson-core";
 import type { Flags } from "@smriti/config";
 import { useServices } from "../boot/context";
+import type { Services } from "../boot/services";
 import { useI18n } from "./i18n";
 import { useProfileIds } from "./queries";
 
@@ -69,11 +70,9 @@ export function bundleEntry(m: Manifest | undefined, topicId: string, mode: Bund
   return m?.topics[topicId]?.bundles[mode] ?? null;
 }
 
-export function useBundle(topicId: string | null, mode: BundleMode) {
-  const s = useServices();
-  const loaded = useManifest().data ?? null;
-  const entry = topicId ? bundleEntry(loaded?.manifest, topicId, mode) : null;
-  return useQuery({
+/** One bundle as a query: content-addressed, so cached for good and shared by every screen. */
+function bundleQuery(s: Services, loaded: LoadedManifest | null, entry: BundleEntry | null, mode: BundleMode) {
+  return {
     queryKey: contentKeys.bundle(entry?.hash ?? "none"),
     enabled: !!entry && !!loaded,
     staleTime: Infinity,
@@ -90,7 +89,26 @@ export function useBundle(topicId: string | null, mode: BundleMode) {
         .catch(() => undefined);
       return { bundle, entry: e, baseUrl: base };
     },
-  });
+  };
+}
+
+export function useBundle(topicId: string | null, mode: BundleMode) {
+  const s = useServices();
+  const loaded = useManifest().data ?? null;
+  return useQuery(bundleQuery(s, loaded, topicId ? bundleEntry(loaded?.manifest, topicId, mode) : null, mode));
+}
+
+// Module level, so the combined result stays the same object until a query changes.
+const combineBundles = (rs: { isPending: boolean; fetchStatus: string; data?: { bundle: TypedBundle } }[]) => ({
+  pending: rs.some((r) => r.isPending && r.fetchStatus !== "idle"),
+  bundles: rs.flatMap((r) => (r.data ? [r.data.bundle] : [])),
+});
+
+/** Several topics' bundles of one mode, loaded side by side: the loaded ones, and whether any is still loading. */
+export function useBundles(topicIds: readonly string[], mode: BundleMode) {
+  const s = useServices();
+  const loaded = useManifest().data ?? null;
+  return useQueries({ queries: topicIds.map((id) => bundleQuery(s, loaded, bundleEntry(loaded?.manifest, id, mode), mode)), combine: combineBundles });
 }
 
 /** A chapter in the catalogue view (subject → chapters → topics), from the manifest. */

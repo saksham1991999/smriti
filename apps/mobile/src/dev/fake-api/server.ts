@@ -40,12 +40,16 @@ import {
   type WireEvent,
 } from '@smriti/app-core';
 
+import type { components } from '@smriti/api-client';
+
 import { CATALOGUE_SNAPSHOT, type CatalogueExam } from '../../content/catalogue';
 import { ContentRepo } from '../../content/repo';
 import { seedPacks } from '../../seed/generated';
 import { FeatureFakes } from './features';
 import { json, raw } from './http';
 export { json, raw } from './http';
+
+type S = components['schemas'];
 
 export interface FakeUser {
   id: string;
@@ -154,7 +158,10 @@ export class FakeApiServer {
     const p = u.pathname;
 
     if (method === 'POST' && p === '/v1/dev/auth/anonymous') return json(200, this.issue(this.createUser(true)));
-    if (method === 'POST' && p === '/v1/dev/auth/google') return this.google(body, bearer);
+    if (method === 'POST' && p === '/v1/dev/auth/google') return this.google(body as Partial<S['DevGoogleRequest']>, bearer);
+    // The API's local-only Sign in with Apple stand-in (not in the OpenAPI document): Google's dev
+    // flow with an Apple identity, so the iOS Apple button signs in, links and restores here too.
+    if (method === 'POST' && p === '/v1/dev/auth/apple') return this.google(body as Partial<S['DevGoogleRequest']>, bearer);
     if (method === 'POST' && p === '/v1/dev/auth/refresh') {
       const userId = this.refreshTokens.get(String(body.refresh_token ?? ''));
       const user = userId ? this.users.get(userId) : undefined;
@@ -284,7 +291,13 @@ export class FakeApiServer {
       const text = sse('delta', { text: `[fake] ${String(body.text ?? '')}` }) + sse('quota', { used: 0, limit: null, remaining: null, unlimited: true }) + sse('done', {});
       return raw(200, text, 'text/event-stream');
     }
-    const feature = await this.features.route({ method, path: p, url: u, body, user });
+    // A `/duel/{code}` link (SOC-20). The fake's duels carry no share code, so a duel's id is its code.
+    const duelCode = method === 'GET' ? /^\/v1\/duels\/code\/([^/]+)$/.exec(p) : null;
+    if (duelCode) {
+      const found = await this.features.route({ method, path: `/v1/duels/${duelCode[1]}`, url: u, body, user, headers: init.headers });
+      return found && found.status !== 404 ? found : json(404, { code: 'duel_not_found' });
+    }
+    const feature = await this.features.route({ method, path: p, url: u, body, user, headers: init.headers });
     if (feature) return feature;
     return json(404, { code: 'not_found' });
   }
@@ -310,7 +323,7 @@ export class FakeApiServer {
     return json(200, { status: 'applied' });
   }
 
-  private google(body: Record<string, unknown>, bearer: string | null): HttpResponse {
+  private google(body: Partial<S['DevGoogleRequest']>, bearer: string | null): HttpResponse {
     const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
     const name = typeof body.name === 'string' ? body.name.trim() : '';
     if (!email.includes('@')) return json(400, { code: 'invalid_credentials' });
@@ -379,14 +392,14 @@ export class FakeApiServer {
     return user;
   }
 
-  private issue(user: FakeUser) {
+  private issue(user: FakeUser): S['DevSession'] {
     const exp = Math.floor(this.clock() / 1000) + this.ttl;
     const claims = { sub: user.id, role: 'authenticated', aud: 'authenticated', is_anonymous: user.isAnonymous, exp, amr: [{ method: user.isAnonymous ? 'anonymous' : 'oauth' }] };
     const access = `fakehdr.${b64url(JSON.stringify(claims))}.fakesig${++this.seq}`;
     const refresh = `fake-refresh-${this.seq}`;
     this.tokens.set(access, { userId: user.id, expiresAt: exp });
     this.refreshTokens.set(refresh, user.id);
-    return { access_token: access, token_type: 'bearer', expires_in: this.ttl, refresh_token: refresh, user: { id: user.id, is_anonymous: user.isAnonymous } };
+    return { access_token: access, token_type: 'bearer', expires_in: this.ttl, expires_at: exp, refresh_token: refresh, user: { id: user.id, is_anonymous: user.isAnonymous, email: user.email } };
   }
 
   private events(user: FakeUser, body: Record<string, unknown>): HttpResponse {
@@ -494,6 +507,9 @@ export class FakeApiServer {
     const dailyGoal = Number(last('daily_goal') ?? 10);
     const settings = user.events.filter((e) => e.type === 'settings_changed') as WireEvent<'settings_changed'>[];
     const locale = [...settings].reverse().find((s) => s.payload.key === 'content_locale')?.payload.value;
+    // The API upserts each `settings_changed` key into `profiles.settings`; the last answer wins.
+    const prefs: Record<string, unknown> = {};
+    for (const s of settings) prefs[s.payload.key] = s.payload.value;
     return {
       id: user.id,
       display_name: user.displayName,
@@ -503,6 +519,7 @@ export class FakeApiServer {
       exam_profile_ids: goals.filter((g) => g !== 'school' && g !== 'curious'),
       daily_goal_minutes: Number.isFinite(dailyGoal) ? dailyGoal : 10,
       timezone: tz,
+      settings: prefs,
     };
   }
 

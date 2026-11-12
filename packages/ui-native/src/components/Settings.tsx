@@ -62,14 +62,14 @@ export interface SettingsGroupProps extends SettingsGroupContract {
   children: ReactNode;
 }
 
-/** Rows grouped in a surface card, radius 20, with line dividers, under an optional caption heading. */
+/** Rows grouped in a surface card, radius 20, with line dividers, under an optional heading in `label`, sentence case. */
 export function SettingsGroup({ title, children, testID, style }: SettingsGroupProps) {
   const theme = useTheme();
   const rows = Children.toArray(children).filter(Boolean);
   return (
     <View testID={testID} style={[{ gap: 8 }, style]}>
       {title && (
-        <Text variant="caption" tone="muted" heading style={{ paddingHorizontal: 4, letterSpacing: 0.6, textTransform: "uppercase" }}>
+        <Text variant="label" tone="muted" heading style={{ paddingHorizontal: 4 }}>
           {title}
         </Text>
       )}

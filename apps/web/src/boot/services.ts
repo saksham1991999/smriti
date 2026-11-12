@@ -13,7 +13,10 @@ import {
   UUID_RE,
   createAppStore,
   createIdGenerator,
+  createPlanStore,
   hydrateAppStore,
+  localDate,
+  planHttpApi,
   realScheduler,
   silentLogger,
   type AppStore,
@@ -22,6 +25,7 @@ import {
   type Fetch,
   type Logger,
   type NewOutboxRow,
+  type PlanStore,
   type StorageTables,
   type SyncEventPayloads,
   type SyncEventType,
@@ -59,6 +63,7 @@ import { createApiClient, unwrap, type ApiClient, type Schemas } from "@smriti/a
 import { createBillingProvider, type BillingProvider } from "../lib/billing";
 import { contentBase } from "../lib/content";
 import { createWebMergeAccount, type WebMergeAccount } from "../lib/mergeAccount";
+import { localPlanInput, watchPlanDay } from "../lib/plan";
 
 export interface Services {
   env: ClientEnv;
@@ -72,6 +77,8 @@ export interface Services {
   auth: AuthClient;
   merge: WebMergeAccount;
   store: AppStore;
+  /** Today's plan (HOME-02, HOME-03): the server's, else the device's (app-core planService). */
+  planStore: PlanStore;
   analytics: AnalyticsClient;
   analyticsTransport: Transport;
   /** Our small REST helper (billing and account routes not in the OpenAPI document yet). */
@@ -119,6 +126,86 @@ const devLogger: Logger = {
   warn: (m, f) => console.warn(`[smriti] ${m}`, f ?? ""),
   error: (m, f) => console.error(`[smriti] ${m}`, f ?? ""),
 };
+
+interface TurnstileApi {
+  render(
+    el: HTMLElement,
+    o: {
+      sitekey: string;
+      action: string;
+      appearance: "interaction-only";
+      callback: (token: string) => void;
+      "error-callback": () => boolean;
+      "timeout-callback": () => void;
+    },
+  ): string | undefined;
+  remove(widgetId: string): void;
+}
+let turnstileScript: Promise<TurnstileApi> | null = null;
+
+/** Cloudflare Turnstile's script, loaded once and only when VITE_TURNSTILE_SITE_KEY is set. */
+function loadTurnstile(): Promise<TurnstileApi> {
+  turnstileScript ??= new Promise<TurnstileApi>((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    const fail = () => {
+      script.remove();
+      turnstileScript = null;
+      reject(new AuthError("network", "captcha unavailable"));
+    };
+    script.onerror = fail;
+    script.onload = () => {
+      const api = (window as Window & { turnstile?: TurnstileApi }).turnstile;
+      if (api) resolve(api);
+      else fail();
+    };
+    document.head.appendChild(script);
+  });
+  return turnstileScript;
+}
+
+/**
+ * A Turnstile token for the guest sign-in (Supabase captcha, DEPLOY.md §3.6). The widget stays
+ * hidden unless Cloudflare needs a tap; then it shows at the bottom of the page.
+ */
+async function captchaToken(siteKey: string): Promise<string> {
+  const box = document.createElement("div");
+  // Above the tab bar on phones, where the toasts sit (RootLayout).
+  box.className = "fixed inset-x-0 bottom-[96px] z-50 flex justify-center px-4 md:bottom-6";
+  document.body.appendChild(box);
+  let widget: string | undefined;
+  let api: TurnstileApi | undefined;
+  try {
+    api = await loadTurnstile();
+    const turnstile = api;
+    return await new Promise<string>((resolve, reject) => {
+      const fail = () => reject(new AuthError("unknown", "captcha failed"));
+      const timer = setTimeout(fail, 120_000);
+      widget = turnstile.render(box, {
+        sitekey: siteKey,
+        action: "guest_sign_in",
+        appearance: "interaction-only",
+        callback: (token) => {
+          clearTimeout(timer);
+          resolve(token);
+        },
+        "error-callback": () => {
+          clearTimeout(timer);
+          fail();
+          return true;
+        },
+        "timeout-callback": () => {
+          clearTimeout(timer);
+          fail();
+        },
+      });
+    });
+  } finally {
+    if (api && widget) api.remove(widget);
+    box.remove();
+  }
+}
 
 export interface CreateServicesOptions {
   interceptor?: RequestInterceptor;
@@ -275,6 +362,27 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
     },
   });
 
+  const planStore = createPlanStore({
+    api: planHttpApi({
+      fetch: fetchImpl,
+      baseUrl: env.API_BASE_URL,
+      tokens: { getAccessToken: () => auth.getAccessToken() },
+      headers: () => ({ "X-App-Variant": variant.id, "X-Device-Id": installId, "X-Platform": "web" }),
+    }),
+    storage,
+    today: () => localDate(Date.now(), timeZone()),
+    clock,
+    isOnline: () => network.isOnline(),
+    newId,
+    localInput: () => localPlanInput(),
+    onChangeSent: (kind, minutes) => analytics.track("plan_changed", { change_kind: kind, minutes }),
+    logger,
+  });
+  network.subscribe((online) => {
+    if (online) void planStore.getState().flushPendingChanges();
+  });
+  if (typeof document !== "undefined") watchPlanDay(planStore);
+
   let flushTimer: ReturnType<typeof setTimeout> | null = null;
   const scheduleFlush = () => {
     if (flushTimer) clearTimeout(flushTimer);
@@ -293,6 +401,7 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
     auth,
     get merge() { return merge; },
     store,
+    planStore,
     analytics,
     analyticsTransport,
     api,
@@ -342,7 +451,9 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
         return;
       }
       try {
-        const s = await auth.signInAnonymously();
+        // Without a site key (local, e2e) nothing loads and the sign-in sends no token.
+        const key = env.TURNSTILE_SITE_KEY;
+        const s = await auth.signInAnonymously(key ? { captchaToken: await captchaToken(key) } : undefined);
         store.getState().setSession({ status: "guest", userId: s.user.id, isGuest: true });
         void sync.resume();
       } catch (err) {

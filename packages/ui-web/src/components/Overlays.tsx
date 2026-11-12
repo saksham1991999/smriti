@@ -97,18 +97,23 @@ export interface TooltipProps extends TooltipContract {
   children: ReactNode;
 }
 
-/** Hover and focus hint for icon buttons on web. Wrap the app once in <TooltipProvider>. */
+/**
+ * Hover and focus hint for icon buttons on web. It brings its own provider, so the app shell needs
+ * none (an app-wide <TooltipProvider> would pull this module and the dialog code into the first route).
+ */
 export function Tooltip({ label, children }: TooltipProps) {
   return (
-    <TooltipPrimitive.Root delayDuration={400}>
-      <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
-      <TooltipPrimitive.Portal>
-        <TooltipPrimitive.Content sideOffset={6} className="z-50 rounded-xs bg-ink px-2.5 py-1.5 text-caption text-bg shadow-raised">
-          {label}
-          <TooltipPrimitive.Arrow className="fill-ink" />
-        </TooltipPrimitive.Content>
-      </TooltipPrimitive.Portal>
-    </TooltipPrimitive.Root>
+    <TooltipPrimitive.Provider>
+      <TooltipPrimitive.Root delayDuration={400}>
+        <TooltipPrimitive.Trigger asChild>{children}</TooltipPrimitive.Trigger>
+        <TooltipPrimitive.Portal>
+          <TooltipPrimitive.Content sideOffset={6} className="z-50 rounded-xs bg-ink px-2.5 py-1.5 text-caption text-bg shadow-raised">
+            {label}
+            <TooltipPrimitive.Arrow className="fill-ink" />
+          </TooltipPrimitive.Content>
+        </TooltipPrimitive.Portal>
+      </TooltipPrimitive.Root>
+    </TooltipPrimitive.Provider>
   );
 }
 

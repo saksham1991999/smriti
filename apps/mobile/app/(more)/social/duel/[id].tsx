@@ -44,6 +44,9 @@ export default function Duel() {
   const shownAt = useRef<{ index: number; at: number }>({ index: -1, at: 0 });
   const tracked = useRef(false);
   const [now, setNow] = useState(app.deps.clock());
+  // When the last answer arrived, on the app's clock (the server-time offset needs one clock).
+  const fetchedAt = useRef({ stamp: 0, at: 0 });
+  if (q.dataUpdatedAt !== fetchedAt.current.stamp) fetchedAt.current = { stamp: q.dataUpdatedAt, at: app.deps.clock() };
 
   const me = d?.players.find((p) => p.is_me);
   const them = d?.players.find((p) => !p.is_me);
@@ -194,7 +197,27 @@ export default function Duel() {
   }
 
   // SOC-18: live.
-  const offset = Date.parse(d.server_time) - (q.dataUpdatedAt || now);
+  const offset = Date.parse(d.server_time) - (fetchedAt.current.at || now);
+  // SOC-17: "Get ready!" and the seconds until the server's start time (no animation, so reduced
+  // motion needs nothing more); questions open when it reaches zero.
+  const startIn = d.status === 'live' && d.start_at ? Math.ceil((Date.parse(d.start_at) - (now + offset)) / 1000) : 0;
+  if (startIn > 0) {
+    return (
+      <Screen testID="SOC-17">
+        <View style={styles.countdown} accessibilityLiveRegion="polite">
+          <Text variant="title" heading align="center">
+            {t('tutor_social:SOC-17.versus', { you: t('tutor_social:SOC-08.you'), opponent: themName })}
+          </Text>
+          <Text variant="display" align="center" testID="soc17-get-ready">
+            {t('tutor_social:SOC-17.get_ready')}
+          </Text>
+          <Text variant="display" numeric align="center" testID="soc17-seconds">
+            {String(startIn)}
+          </Text>
+        </View>
+      </Screen>
+    );
+  }
   const left = current ? Math.max(0, Math.ceil((Date.parse(current.closes_at) - (now + offset)) / 1000)) : 0;
   const answered = current?.answered ?? false;
   return (
@@ -219,7 +242,7 @@ export default function Duel() {
             <Text variant="body">{t('tutor_social:SOC-18.leave_confirm', { name: themName })}</Text>
             <Stack row gap={8}>
               <Button size="sm" label={t('tutor_social:SOC-18.leave_confirm_buttons.1')} onPress={() => setConfirmLeave(false)} />
-              <Button size="sm" variant="secondary" label={t('tutor_social:SOC-18.leave_confirm_buttons.2')} onPress={() => void leave()} testID="soc18-leave" />
+              <Button size="sm" variant="destructive" label={t('tutor_social:SOC-18.leave_confirm_buttons.2')} onPress={() => void leave()} testID="soc18-leave" />
             </Stack>
           </Stack>
         </Card>
@@ -278,5 +301,6 @@ function scoreSides(d: DuelState, t: ReturnType<typeof useT>): { you: DuelSide; 
 }
 
 const styles = StyleSheet.create({
+  countdown: { flex: 1, minHeight: 320, alignItems: 'center', justifyContent: 'center', gap: 16 },
   grow: { flex: 1 },
 });

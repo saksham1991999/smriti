@@ -330,7 +330,7 @@ export function LiveLeaderboard() {
               </thead>
               <tbody>
                 {rest.map((row) => (
-                  <tr key={row.rank} className={cx("border-t border-hairline", row.is_you && "bg-primary-tint")}>
+                  <tr key={row.rank} className={cx("border-t border-line", row.is_you && "bg-primary-tint")}>
                     <td className="py-2 tabular-nums">{row.rank}</td>
                     <th scope="row" className="py-2 text-start font-normal">
                       <span className="flex items-center gap-2">

@@ -113,7 +113,7 @@ export interface ShadowToken {
 export const shadow = {
   card: raw.shadow.card as ShadowToken,
   raised: raw.shadow.raised as ShadowToken,
-  /** The primary CTA glow: the primary colour at this alpha. */
+  /** The primary CTA shadow: a tight drop shadow in the primary colour at this alpha (old name kept). */
   ctaGlow: raw.shadow.ctaGlow,
 };
 

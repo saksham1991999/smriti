@@ -1,3 +1,4 @@
+import { subjectArtName } from '@smriti/tokens/ui';
 import { useAppStore } from '@smriti/app-core/react';
 import { Banner, Button, Card, Chip, ContinueCard, Icon, PetAvatar, StreakCard, StreakPill, SubjectTile, Text, useTheme } from '@smriti/ui-native';
 import { router, useFocusEffect, type Href } from 'expo-router';
@@ -11,9 +12,14 @@ import { useApp, useT, useUiState } from '../../src/services/context';
 import { placementResultKey, preparePlacement, type PreparedPlacement } from '../../src/services/checks';
 import { examName } from '../../src/services/exams';
 import { loadHome, type HomeModel } from '../../src/services/progress';
+import { PlanRow } from '../../src/features/plan/ui';
+import { usePlan } from '../../src/features/plan/usePlan';
 import { Screen } from '../../src/ui/Screen';
 
-const subjectArt = (family: string) => (bundledIllustrations[`subject-${family}`] ? `subject-${family}` : undefined);
+const subjectArt = (id: string, family: string) => {
+  const name = subjectArtName(id, family);
+  return bundledIllustrations[name] ? name : undefined;
+};
 
 /** The Learn tab: HOME-06 for little learners (`learnerExperience`), else HOME-01. */
 export default function Learn() {
@@ -36,6 +42,9 @@ function Home01() {
   const [home, setHome] = useState<HomeModel | null>(null);
   const [online, setOnline] = useState(app.deps.network.isOnline());
   const [placement, setPlacement] = useState<PreparedPlacement | null>(null);
+  // Today's plan: the plan row, and the hero follows it (loadHome reads the same store).
+  const { plan, doneIds } = usePlan();
+  const planDoneCount = plan?.items.filter((i) => doneIds.has(i.id)).length ?? 0;
 
   useFocusEffect(
     useCallback(() => {
@@ -53,7 +62,7 @@ function Home01() {
       return () => {
         alive = false;
       };
-    }, [app, locale, ob.level]),
+    }, [app, locale, ob.level, plan, doneIds]),
   );
 
   const exam = app.examProfileId();
@@ -155,6 +164,16 @@ function Home01() {
         </View>
       ) : null}
 
+      {plan && !app.isLittleLearner() && app.ageBand() !== 'u10' ? (
+        <PlanRow
+          done={planDoneCount}
+          total={plan.items.length}
+          title={t('learn:HOME-01.plan_row.1')}
+          progress={t('learn:HOME-01.plan_row.2', { done: planDoneCount, total: plan.items.length })}
+          onPress={() => router.push('/plan' as Href)}
+        />
+      ) : null}
+
       {placement ? <Card outlined testID="find-level-card">
         <View style={styles.gap6}>
           <Text variant="heading">{t('learn:HOME-01.find_my_level_card.1')}</Text>
@@ -171,7 +190,7 @@ function Home01() {
           </Text>
           <View style={styles.grid}>
             {home.subjects.map((s) => {
-              const art = subjectArt(s.colorFamily);
+              const art = subjectArt(s.id, s.colorFamily);
               return (
                 <View key={s.id} style={styles.tile}>
                   <SubjectTile
@@ -220,7 +239,7 @@ function Hero({
   home: HomeModel;
   t: ReturnType<typeof useT>;
   topicName: (id: string) => string;
-  subjectOf: (id: string) => { name: string; colorFamily: string } | null;
+  subjectOf: (id: string) => { id: string; name: string; colorFamily: string } | null;
   openLesson: (topicId: string, mode: 'deep_dive' | 'quick_revision') => void;
 }) {
   const { hero } = home;
@@ -265,7 +284,7 @@ function Hero({
       title={topicName(topicId)}
       meta={meta}
       {...(hero.kind === 'continue' ? { progress: pct / 100, progressLabel: t('learn:HOME-01.hero_continue.2', { percent: pct }) } : {})}
-      {...(subject && subjectArt(subject.colorFamily) ? { illustration: subjectArt(subject.colorFamily)! } : {})}
+      {...(subject && subjectArt(subject.id, subject.colorFamily) ? { illustration: subjectArt(subject.id, subject.colorFamily)! } : {})}
       actionLabel={copy.action}
       onPress={() => openLesson(topicId, mode)}
       testID="hero"

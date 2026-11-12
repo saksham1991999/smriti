@@ -698,6 +698,18 @@ async def _lesson_completed(ctx: BatchContext, event: s.SyncEventIn, p: BaseMode
             },
         )
         await _topic_status(ctx, p.topic_id, "learned", "lesson")
+    if p.mode == "onboarding":
+        # ONB-14 (onboarding flow §5.3 step 10): the first lesson ends onboarding. The first
+        # value stays, so a replay or a second onboarding lesson changes nothing.
+        done = await ctx.session.execute(
+            text(
+                "update app.profiles set onboarding_completed_at = :at"
+                " where user_id = :u and onboarding_completed_at is null returning 1"
+            ),
+            {"u": ctx.facts.user_id, "at": event.occurred_at},
+        )
+        if done.first() is not None:
+            ctx.sections.add("profile")
 
 
 async def _activity_completed(ctx: BatchContext, event: s.SyncEventIn, p: BaseModel) -> None:

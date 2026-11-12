@@ -141,7 +141,9 @@ NotificationsWorker = _settings(
     [jobs.notify_dispatch, jobs.parent_digest, jobs.ping],
     max_tries=1,
 )
-PdfWorker = _settings("PdfWorker", "pdf", [jobs.render_pdf, jobs.ping], max_jobs=2)
+PdfWorker = _settings(
+    "PdfWorker", "pdf", [jobs.render_pdf, jobs.render_data_export, jobs.ping], max_jobs=2
+)
 
 WORKERS: dict[str, WorkerSettings] = {
     "default": DefaultWorker,

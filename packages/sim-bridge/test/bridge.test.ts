@@ -3,10 +3,10 @@
  * as they would in a browser (source and origin checks included).
  */
 import { describe, expect, it } from 'vitest';
-import { createIframeHost } from '../src/host/iframe';
+import { createIframeHost, type IframeHostOptions } from '../src/host/iframe';
 import type { HostEvent } from '../src/host/session';
 import { createWebViewHost, injectionScript } from '../src/host/webview';
-import { hostMessage, type ParamValues, type Reading, type SimSnapshot } from '../src/protocol';
+import { hostMessage, type ParamValues, type Reading, type ResizePayload, type SimSnapshot } from '../src/protocol';
 import { SimClient, type SimWindowLike } from '../src/sim/client';
 import { FakeClock, flush, sampleTasks } from './helpers';
 
@@ -85,7 +85,7 @@ function makeSim(simWin: FakeWindow, parent: { postMessage(m: unknown, o: string
   return { client, state, set };
 }
 
-function iframePair() {
+function iframePair(extra: Partial<IframeHostOptions> = {}) {
   const clock = new FakeClock();
   const hostWin = new FakeWindow();
   const simWin = new FakeWindow();
@@ -107,6 +107,7 @@ function iframePair() {
     clock,
     onEvent: (e) => events.push(e),
     pauseWhenHidden: false,
+    ...extra,
   });
   return { clock, hostWin, simWin, parentRef, contentWindow, sim, host, events };
 }
@@ -142,6 +143,32 @@ describe('iframe host ↔ sim SDK', () => {
     p.host.session.record('t2');
     await flush();
     expect(p.host.session.measurements[0]).toMatchObject({ name: 'current', value: 1, unit: 'A', taskId: 't2' });
+  });
+
+  it('passes the content size to onResize, including a size set before ready', async () => {
+    const sizes: ResizePayload[] = [];
+    const p = iframePair({ onResize: (s) => sizes.push(s) });
+    // The kit measures the page before the handshake; that size must not be lost.
+    p.sim.client.resize(900);
+    p.sim.client.start();
+    await flush();
+    expect(p.host.session.status).toBe('running');
+    expect(sizes).toEqual([{ height: 900 }]);
+    p.sim.client.resize(1200, 360);
+    await flush();
+    expect(sizes.at(-1)).toEqual({ height: 1200, width: 360 });
+    expect(p.host.session.size).toEqual({ height: 1200, width: 360 });
+  });
+
+  it('a host without onResize takes the size message without complaint', async () => {
+    const p = iframePair();
+    p.sim.client.start();
+    await flush();
+    p.sim.client.resize(700);
+    await flush();
+    expect(p.host.session.status).toBe('running');
+    expect(p.host.session.size).toEqual({ height: 700 });
+    expect(p.events.some((e) => e.kind === 'rejected' || (e.kind === 'message' && e.message.type === 'error'))).toBe(false);
   });
 
   it('keeps sending hello until the host answers', async () => {

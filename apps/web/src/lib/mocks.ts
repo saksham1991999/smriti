@@ -71,10 +71,11 @@ export function withEmptyKey(q: AnyQuestion): AnyQuestion {
 }
 
 /**
- * The player reads maths and media from a bundle. Server bodies carry neither, so maths falls
- * back to KaTeX on the page and media refs show nothing (reported as a gap).
+ * The player reads maths and media from a bundle. Server responses carry their media refs resolved
+ * (`media`, the bundle's shape with `alt` in both languages); maths has no build-time SVG, so the
+ * player typesets it with KaTeX at runtime.
  */
-export function stubBundle(locale: Locale, questions: AnyQuestion[]): TypedBundle {
+export function stubBundle(locale: Locale, questions: AnyQuestion[], media: Record<string, Schemas["QuestionMedia"]> = {}): TypedBundle {
   return {
     id: "mock",
     locale,
@@ -87,7 +88,7 @@ export function stubBundle(locale: Locale, questions: AnyQuestion[]): TypedBundl
     bites: [],
     cards: [],
     questions: Object.fromEntries(questions.map((q) => [q.id, q])),
-    media: {},
+    media: Object.fromEntries(Object.entries(media).map(([ref, m]) => [ref, { ...m, alt: m.alt ? pickText(m.alt, locale) : null }])),
     math: {},
     mnemonics: {},
     sheets: {},

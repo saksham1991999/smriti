@@ -45,7 +45,7 @@ export default function SolutionsScreen() {
       {sols.isPending ? <Spinner label={t('practice:MOCK-22.title')} /> : null}
       {sols.isError ? <Banner tone="warning" icon="Warning" text={t('learn:LES-11.error')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void sols.refetch() }} /> : null}
       {sols.data && items.length === 0 ? <Text variant="body" tone="muted">{t('practice:MOCK-22.filter_empty')}</Text> : null}
-      <QuestionHost>
+      <QuestionHost media={sols.data?.media} math={sols.data?.math}>
         {items.map((i) => (
           <SolutionCard key={i.question_id} item={i} locale={locale} />
         ))}

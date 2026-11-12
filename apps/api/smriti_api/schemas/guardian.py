@@ -6,7 +6,7 @@ import uuid
 from datetime import datetime
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 Email = Annotated[str, Field(min_length=3, max_length=254, pattern=r"^[^@\s]+@[^@\s]+\.[^@\s]+$")]
 Scope = Literal["account", "social", "community", "voice", "uploads"]
@@ -193,7 +193,10 @@ class LinkDecision(BaseModel):
 
 class ChildCreate(BaseModel):
     """AUTH-24/AUTH-26: the parent creates a managed child, adopting the guest that did onboarding
-    on this device (``adopt_guest`` is that guest's access token) or making a new account."""
+    on this device (``adopt_guest`` is that guest's access token) or making a new account.
+
+    ``school_class`` is the AUTH-26 class picker (1 to 8; auth ux §AUTH-26). It must agree with
+    ``age_band``: classes 1 to 5 are under-10, classes 6 to 8 are the 10_12 rules."""
 
     first_name: Annotated[str, Field(min_length=1, max_length=40)]
     age_band: Literal["u10", "10_12"]
@@ -203,6 +206,17 @@ class ChildCreate(BaseModel):
     notice_version: Annotated[str, Field(min_length=1, max_length=40, pattern=r"^[A-Za-z0-9._-]+$")]
     adopt_guest: Annotated[str, Field(min_length=16, max_length=4096)] | None = None
     locale: Literal["en", "hi"] | None = None
+    school_class: Annotated[int, Field(ge=1, le=8)] | None = None
+
+    @model_validator(mode="after")
+    def _class_matches_band(self) -> ChildCreate:
+        if self.school_class is not None:
+            expected = "u10" if self.school_class <= 5 else "10_12"
+            if self.age_band != expected:
+                raise ValueError(
+                    f"class {self.school_class} needs age_band {expected!r}, not {self.age_band!r}"
+                )
+        return self
 
 
 class ManagedChildOut(BaseModel):
@@ -211,6 +225,7 @@ class ManagedChildOut(BaseModel):
     age_band: Literal["u10", "10_12"]
     adopted: bool
     consent: ConsentOut
+    school_class: int | None = None
 
 
 class ChildSessionOut(BaseModel):

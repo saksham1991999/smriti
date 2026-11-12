@@ -129,10 +129,11 @@ describe('helpers', () => {
   });
 
   test('routes server deep links to screens the app has', () => {
-    expect(routeForLink('/pro/fix')).toBe('/paywall');
+    expect(routeForLink('/pro/fix')).toBe('/me');
     expect(routeForLink('/garden')).toBe('/me');
     expect(routeForLink('smriti-jee://practice')).toBe('/learn');
     expect(routeForLink('smriti-jee:///practice')).toBe('/practice');
-    expect(routeForLink('/books/abc')).toBe('/learn');
+    expect(routeForLink('/books/abc')).toBe('/exports');
+    expect(routeForLink('/exports/abc')).toBe('/exports');
   });
 });

@@ -308,6 +308,39 @@ class PyqQuestion(BaseModel):
     bundle_ref: str | None
 
 
+# --- server question media ----------------------------------------------------------------------
+
+
+class QuestionMedia(BaseModel):
+    """A media ref in a server question body, resolved like an entry in a bundle's ``media`` map
+    (content-schema ``ResolvedMedia``). ``alt`` keeps both languages."""
+
+    ref: str
+    kind: str
+    status: Literal["ready", "unavailable"]
+    url: str | None = Field(
+        default=None, description="Relative to the config's content_base_url, as in bundles"
+    )
+    sha256: str | None = None
+    mime: str | None = None
+    bytes: int | None = None
+    width: int | None = None
+    height: int | None = None
+    alt: dict[str, str] | None = None
+
+
+class QuestionMath(BaseModel):
+    """Maths in a server question body, pre-rendered by the publisher like an entry in a bundle's
+    ``math`` map (content-schema ``RenderedMath``). Keyed by the TeX with its delimiters."""
+
+    tex: str
+    display: bool
+    svg: str = Field(description="Self-contained SVG, glyphs as paths, fill currentColor")
+    width_ex: float
+    height_ex: float
+    vertical_align_ex: float
+
+
 # --- daily challenge --------------------------------------------------------------------------
 
 
@@ -333,6 +366,12 @@ class DailyChallenge(BaseModel):
     started_at: datetime | None
     result: DailyChallengeResult | None
     solution: dict[str, Any] | None = None
+    media: dict[str, QuestionMedia] = Field(
+        default_factory=dict, description="The question's media refs, resolved (bundle `media`)"
+    )
+    math: dict[str, QuestionMath] = Field(
+        default_factory=dict, description="Maths in what is shown, pre-rendered (bundle `math`)"
+    )
 
 
 class DailyChallengeAnswer(BaseModel):

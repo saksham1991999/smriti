@@ -1,7 +1,8 @@
+import { useEffect, useMemo } from "react";
 import { Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
+import { createFlags } from "@smriti/config";
 import {
   IconButton,
-  Illustration,
   SidebarNav,
   StreakPill,
   TabBar,
@@ -9,8 +10,11 @@ import {
   type NavItem,
 } from "@smriti/ui-web";
 import { useStreak } from "@smriti/app-core/react";
+// Below 48 px the mark drops its rays: the favicon version (DESIGN.md §12, brand/logo/README.md).
+import faviconMark from "../../../../brand/logo/svg/smriti-favicon.svg?url";
 import { useServices } from "../boot/context";
-import { useI18n } from "../lib/i18n";
+import { ensureNamespaces, useI18n } from "../lib/i18n";
+import { useConfig } from "../lib/queries";
 import { resolvedDark, useTheme } from "../lib/theme";
 
 const TABS = [
@@ -19,6 +23,8 @@ const TABS = [
   { key: "practice", to: "/practice", icon: "Exam", label: "learn:WEB-01.tab_practice" },
   { key: "me", to: "/me", icon: "UserCircle", label: "learn:WEB-01.tab_me" },
 ] as const;
+/** The Friends tab (SOC-01), between Practice and Me, while `feature.friends` is on (R46, as mobile). */
+const FRIENDS_TAB = { key: "friends", to: "/friends", icon: "UsersThree", label: "tutor_social:SOC-01.title" } as const;
 
 /** EN/HI and light/Night Colour switches (WEB-01), on every shell screen. */
 export function LocaleThemeToggles({ className }: { className?: string }) {
@@ -55,15 +61,23 @@ export function LocaleThemeToggles({ className }: { className?: string }) {
 
 /** The four-tab shell (R46): bottom tabs under 768 px, a sidebar from 768 px. */
 export function AppShell() {
-  const { t, locale } = useI18n();
+  const { t, locale, translator } = useI18n();
   const navigate = useNavigate();
   const path = useRouterState({ select: (s) => s.location.pathname });
   const streak = useStreak();
   const s = useServices();
-  const active = TABS.find((x) => path.startsWith(x.to))?.key ?? "learn";
-  const items: NavItem[] = TABS.map((x) => ({ key: x.key, label: t(x.label), icon: x.icon }));
+  const config = useConfig().data;
+  const friends = useMemo(() => createFlags(config?.flags ?? {}).get("feature.friends"), [config]);
+  const tabs = friends ? [...TABS.slice(0, 3), FRIENDS_TAB, ...TABS.slice(3)] : TABS;
+  // The Friends label lives in the social catalogue, which the shell doesn't load at boot.
+  useEffect(() => {
+    if (friends) void ensureNamespaces(["tutor_social"]).catch(() => undefined);
+  }, [friends]);
+  // Social pages without the Friends tab (flag off) mark no tab rather than Learn.
+  const active = tabs.find((x) => path.startsWith(x.to))?.key ?? (path.startsWith("/friends") ? "" : "learn");
+  const items: NavItem[] = tabs.map((x) => ({ key: x.key, label: x.key === "friends" && !translator.exists(x.label) ? "" : t(x.label), icon: x.icon }));
   const go = (key: string) => {
-    const tab = TABS.find((x) => x.key === key);
+    const tab = tabs.find((x) => x.key === key);
     if (tab) void navigate({ to: tab.to });
   };
   return (
@@ -76,7 +90,7 @@ export function AppShell() {
         testID="sidebar"
         header={
           <div className="mb-3 flex items-center gap-2 px-2">
-            <Illustration name="logo-mark" width={36} height={36} decorative />
+            <img src={faviconMark} width={36} height={36} alt="" aria-hidden className="shrink-0" />
             <Text variant="heading" className="flex-1">
               {s.variant.appName[locale]}
             </Text>

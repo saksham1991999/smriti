@@ -1,0 +1,3440 @@
+{
+  "schema": "media-requests@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Fundamentals of Physical Geography (Class 11), ch 3 and 4 [facts.md S1, S2]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy103.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Plate tectonics [facts.md S3]",
+      "url": "https://en.wikipedia.org/wiki/Plate_tectonics",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Sierra Nevada, Geology section (\"upfaulted, tilted block\"; tilted westward; fault zone on the east) [Sierra Nevada tilt check, 2026-11-08]",
+      "url": "https://www.britannica.com/place/Sierra-Nevada-mountains",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "USGS Professional Paper 160, Early History of the Yosemite Valley, The Sierra Block (\"a single massive block... tilted toward the southwest\"; eastern escarpment) [Sierra Nevada tilt check, 2026-11-08]",
+      "url": "https://npshistory.com/publications/geology/pp/160/sec2a.htm",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:visual-director",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "All 23 images are reused video stills from subjects/06-geography/02-geomorphology/01-plate-tectonics/work/images (Agnes AI, flat cut-paper house style, listed in work/asset-manifest.csv). No new Agnes image was generated in Run A. Each still was checked on a contact sheet for text and letter-like marks: none found. Status generated: a person must approve each image before publish. Run A added 21 rocks requests (img.geomorphology.rocks-*): reused video stills from subjects/06-geography/02-geomorphology/02-rocks/work/images (Agnes AI, owned, checked for text on a contact sheet). Seven other rocks stills were ingested but are not used by any card and have no request. Run A (landforms-agents, 2026-11-08) added 28 requests (img.geomorphology.landforms-*): reused video stills from subjects/06-geography/02-geomorphology/03-landforms-agents/work/images, checked on contact sheets for text and features. Rejected: A106 (tokens unclear), A127 (reads as a lighthouse), A130 (reads as rolled paper), A144 (reads as a brush). Mascot stills A101, A141, A151 not used. Run A (weathering-erosion, 2026-11-08) added 7 requests: 6 new Agnes images (img.geomorphology.weathering-in-place, weathering-frost-crack, weathering-rust, differential-weathering, karst-surface, karst-cave-dripstone; flat cut-paper, agnes-image-2.1-flash, 1280x853 webp, licence owned, no text checked by eye). A creep image (img.geomorphology.mass-creep-posts) was attempted three times and rejected each time, so it is not in this file and the mass wasting cards carry no image. subject_family for these geography images is history, matching the rest of this chapter file: the SubjectFamily enum has no geography value. Run B (2026-11-08, fold-block-mountains): added img.geomorphology.block-mountain-marks (new Agnes image, flat cut-paper, agnes-image-2.1-flash, 2 candidates: run 1 rejected for wavy bedding; run 2 accepted, no text checked by eye). Renumbered used_by for the Rhine and Satpura images to dd:10 and dd:12. Run A (2026-11-08, earthquake-waves): 8 requests (img.geomorphology.earthquake-*). 7 new Agnes images, flat cut-paper, licence owned, accepted and ingested with media_ingest.py. img.geomorphology.earthquake-focus-epicentre is status requested: 3 rounds rejected (dot floating above the ground); escalated.",
+  "requests": [
+    {
+      "id": "img.geomorphology.slabs-meet",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Two thick paper slabs meeting along one joint with a small peak on the join (reused video still A102).",
+      "must_show": [
+        "two thick slabs",
+        "small peak on the join"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Two thick paper slabs meet along one joint, with a small peak rising from the join.",
+        "hi": "दो मोटी कागज़ी पट्टियाँ एक जोड़ पर मिलती हैं, और जोड़ से एक छोटी चोटी उठी है।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "180544dd597566bab642d26cd2f0bef49a46d2121c67374171ced42dc564e4ee",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 21446,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.jigsaw-fit",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "One paper sheet torn into interlocking jigsaw pieces that still sit together (reused video still A104).",
+      "must_show": [
+        "interlocking jigsaw pieces"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Interlocking jigsaw pieces cut from one paper sheet, still close together.",
+        "hi": "एक ही कागज़ से कटे आपस में जुड़े जिग्सा के टुकड़े, जो अब भी पास-पास हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "51ae421c8f2ae049f5c8c194686e6a0b8ad0b12abaa10a9273681e5d1712d36c",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 25858,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.torn-edges-fit",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Close view of two torn paper edges that fit exactly along one line (reused video still A106).",
+      "must_show": [
+        "two torn edges fitting along one line"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Close view of two torn paper edges that fit exactly along one line.",
+        "hi": "दो फटे कागज़ी किनारे, जो एक रेखा पर ठीक मेल खाते हैं, उनका निकट दृश्य।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "88481c05250337e46e54cd103eed5808d1c9ea250ac29b3e8886ab42e079b5cb",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 12674,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.jigsaw-drift",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "The same jigsaw pieces lying apart with wide dark gaps between them (reused video still A105).",
+      "must_show": [
+        "jigsaw pieces apart",
+        "wide gaps"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The same jigsaw pieces lying apart, with wide dark gaps between them.",
+        "hi": "वही जिग्सा टुकड़े एक-दूसरे से दूर पड़े हैं, बीच में चौड़े गहरे अंतराल हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "1fd83df8ba8cddd3a77e5d32eb2597c44ed070760ff6d204b86d68672ae77915",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 37822,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.ridge-stripes",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A long raised paper ridge with mirrored strips on each side (reused video still A109).",
+      "must_show": [
+        "raised ridge",
+        "mirrored strips on each side"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A long raised paper ridge with matching strips of paper on each side.",
+        "hi": "एक लंबा उभरा हुआ कागज़ी रिज, जिसके दोनों ओर एक-जैसी पट्टियाँ हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:06",
+        "geography.geomorphology.plate-tectonics:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "12c9337905e8ee1db388fdd8b0076bcc047371a0fd36762d0d66548690398287",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 29752,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.slabs-of-sizes",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Five flat paper slabs of different sizes, the largest with a coral edge (reused video still A114).",
+      "must_show": [
+        "five slabs of different sizes"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Five flat paper slabs of different sizes, the largest with a coral edge.",
+        "hi": "पाँच सपाट कागज़ी पट्टियाँ अलग-अलग आकार की, सबसे बड़ी के किनारे पर लाल-नारंगी रंग।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "adcf381d5f1109836a8b1d0b523c499a2d6b7b09b51a4b5ee592ce03842b20eb",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 21472,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.convection-ribbons",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Two curved paper ribbons rising and curling toward each other (reused video still A112).",
+      "must_show": [
+        "two curved ribbons turning toward each other"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Two curved paper ribbons rising, turning over and curling toward each other.",
+        "hi": "दो मुड़ी हुई कागज़ी पट्टियाँ ऊपर उठकर पलटती हैं और एक-दूसरे की ओर मुड़ती हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "bca974109dfe17dae593c6982e32e9acf9a972f8358bc40a2914883775e34f6c",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 18848,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.plates-cracked",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A curved paper shell cracked into irregular plates that have shifted slightly (reused video still A113).",
+      "must_show": [
+        "cracked shell in irregular plates"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A paper shell cracked into irregular plates that have shifted slightly.",
+        "hi": "एक कागज़ी खोल, जो अनियमित टुकड़ों में टूटा है और थोड़ा खिसक गया है।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "819cc1e6dc7bd6a9a18391ee485882f6cfd30612ecce5dc195d13e428c5486c8",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 18816,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.divergent-gap",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Two thick paper slabs pulled apart with a widening dark gap (reused video still A117).",
+      "must_show": [
+        "two slabs pulled apart",
+        "dark gap"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Two thick paper slabs pulled apart, with a wide dark gap opening between them.",
+        "hi": "दो मोटी कागज़ी पट्टियाँ अलग खींची गई हैं, उनके बीच चौड़ा गहरा अंतराल खुल रहा है।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0a30b0415a5ecadd15e07ca91c0e61cdc5f525f4e5bcd7da8a82a050fa6c18e4",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 21548,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rift-wedge",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A coral and mustard paper wedge rising out of the gap between two slabs (reused video still A118).",
+      "must_show": [
+        "wedge rising from the gap"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A coral and mustard paper wedge rising out of the gap between two slabs.",
+        "hi": "दो पट्टियों के बीच के अंतराल से ऊपर उठती लाल-नारंगी और सरसों रंग की कागज़ी फाँक।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:15"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "45fc8d84ddb4e96f594733622dde022702247a4e33bc9ad9330b91e4fef1d702",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 17428,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.transform-slide",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Two thick paper slabs offset along one seam, as if they slid past each other (reused video still A127).",
+      "must_show": [
+        "two slabs offset along a seam"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Two thick paper slabs offset along one seam, as if they slid past each other.",
+        "hi": "दो मोटी कागज़ी पट्टियाँ एक जोड़ के सहारे खिसकी हुई हैं, मानो एक-दूसरे के पास से निकली हों।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:16"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "092aede4948a72313642fd2751bcc93446aa71fda265b16925ac8db8fb598d19",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 18798,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.two-dark-slabs",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Two dark slabs meeting along one line, the older one bending down under the other (reused video still A123).",
+      "must_show": [
+        "two dark slabs meeting",
+        "one bending under"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Two dark slabs meet along one line, the older one bending down under the other.",
+        "hi": "दो गहरी पट्टियाँ एक रेखा पर मिलती हैं, पुरानी पट्टी दूसरी के नीचे झुकी है।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:17"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a2b62abee83f72246e5a8902adfaa5b9e58972114251ffd80c9e0bdfdcc4c457",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 11796,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.island-arc",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A curved row of five small mustard cones on a flat sheet beside a narrow dark fold (reused video still A124).",
+      "must_show": [
+        "curved row of five cones",
+        "narrow dark fold"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A curved row of five small mustard paper cones standing on a flat sheet, beside a narrow dark fold.",
+        "hi": "एक सपाट कागज़ पर पाँच छोटे सरसों रंग के शंकुओं की घुमावदार पंक्ति, पास में एक संकरी गहरी सिलवट।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "b689c5ea35bbc51ebe557e08476c652b236afa5fb79381403b69c3dc3dad8d85",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 14042,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.slab-under",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A thin dark slab angled steeply under the edge of a thick light slab (reused video still A120).",
+      "must_show": [
+        "thin dark slab under thick light slab"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A thin dark slab angles steeply under the edge of a thick light slab.",
+        "hi": "एक पतली गहरी पट्टी मोटी हल्की पट्टी के किनारे के नीचे तिरछी धँस रही है।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:19"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "6c3201be4efde539db06af26dfd054700c81b9ee973efa3df1d0026b561153ed",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 16692,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.continent-collision",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Two thick paper slabs pressed hard together, the paper between them buckling upward (reused video still A125).",
+      "must_show": [
+        "two thick slabs pressed together",
+        "buckled paper between them"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Two thick paper slabs pressed together, with the paper between them buckling upward.",
+        "hi": "दो मोटी कागज़ी पट्टियाँ कसकर दबी हैं, उनके बीच का कागज़ ऊपर की ओर मुड़ गया है।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:22"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "656ab9173568995dda7ea8a6c2f5e5076a536c411ce6464836fc0f0381efba31",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 31128,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.thick-crumpled",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "One thick crumpled paper slab with frayed edges standing above the ground (reused video still A111).",
+      "must_show": [
+        "thick crumpled slab"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "One thick crumpled paper slab with frayed edges, standing above the ground.",
+        "hi": "एक मोटी सिलवटों वाली कागज़ी पट्टी, जिसके किनारे उखड़े हुए हैं, ज़मीन से ऊपर खड़ी है।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:23"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "fbc2340a6b38cbfbb5153234388c4f1fea566ad7c9c50eae6451b7593dea561b",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 14420,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.shield-dome",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A broad, low paper dome with gently sloping sides on a flat ground (reused video still A130).",
+      "must_show": [
+        "broad low dome"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A broad, low paper dome with gently sloping sides.",
+        "hi": "एक चौड़ा, नीचा कागज़ी गुंबद, जिसकी ढलानें मंद हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:25"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "4de7e1d4d6026beb0eac2b7050255c7a7c8fde1c54bf2ca0655b22bf766331a9",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 11720,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.composite-cone",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A tall, steep paper cone built from visible thin layers (reused video still A131).",
+      "must_show": [
+        "tall steep cone",
+        "visible layers"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A tall, steep cone built from thin visible layers of paper.",
+        "hi": "पतली दिखने वाली परतों से बना एक लंबा, खड़ा कागज़ी शंकु।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:26"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "f0f57dfd7f757141f44e5d900320bdf53587b398412bddd8472df59c56314d8b",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 15038,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.caldera-cone",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A paper cone whose top has collapsed inward into a wide bowl (reused video still A132).",
+      "must_show": [
+        "cone with collapsed top"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A paper cone whose top has collapsed inward into a wide bowl.",
+        "hi": "एक कागज़ी शंकु, जिसका शिखर भीतर धँसकर चौड़ा कटोरा बन गया है।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:28"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "79c257b63aee63c62a9343975ab183f0fdf5927edb7352658bbfb44842f0ba3b",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 10606,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.flood-steps",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Wide flat layered paper sheets spread in low steps across the ground (reused video still A133).",
+      "must_show": [
+        "wide flat layers in low steps"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Wide, flat layered paper sheets spread out in low steps across the ground.",
+        "hi": "चौड़ी, सपाट, परतदार कागज़ी पट्टियाँ ज़मीन पर नीची सीढ़ियों में फैली हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:29"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "90aa0563dd6e890604537194c1e16e9c42ef7c2c43d0e7fbf3d2a06742d9da8e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 21346,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.ring-belt",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A long wavy mustard ribbon laid across a wide paper sheet (reused video still A135).",
+      "must_show": [
+        "long wavy ribbon"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A long wavy mustard ribbon laid across a wide paper sheet.",
+        "hi": "एक चौड़ी कागज़ी चादर पर बिछी लंबी लहरदार सरसों रंग की पट्टी।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:30"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c9286c5b079ba9f346208d96e0e67df8f91cf7fbf2d2546c0c9197bd4300ebb3",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 15054,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.alpine-belt",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A curved row of five small mustard cones on a flat off-white sheet (reused video still A134).",
+      "must_show": [
+        "curved row of five cones"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A curved row of five small mustard paper cones on a flat off-white sheet.",
+        "hi": "एक सपाट सफ़ेद कागज़ पर पाँच छोटे सरसों रंग के शंकुओं की घुमावदार पंक्ति।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:31"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "2478fa915c2e115d4f0940ec3764d6fd487248991863eb2013651154472efbdc",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 12816,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.island-volcano",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "One small mustard cone standing alone on a pale teal paper sheet (reused video still A136).",
+      "must_show": [
+        "one small cone alone"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "One small mustard paper cone standing alone on a pale teal paper sheet.",
+        "hi": "हल्के नीले-हरे कागज़ पर अकेला खड़ा एक छोटा सरसों रंग का शंकु।"
+      },
+      "used_by": [
+        "geography.geomorphology.plate-tectonics:dd:32"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "f46bfdb29964b0d01fcec2c6f0472ecd7dc4764225ae92fab2d89e2d1c55bfb9",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 14312,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-three-textures",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Three round stones side by side, each with a different pattern. (reused video still A106).",
+      "must_show": [
+        "three round stones with different patterns"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Three round stones side by side. One is speckled, one striped, one wavy.",
+        "hi": "तीन गोल पत्थर साथ-साथ। एक चित्तीदार, एक धारीदार, एक लहरदार।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "1127ec5d6fff2f6ef7f464a016b0fb908d4d328610a611edcc8980223507d4d3",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 32988,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-molten-lump",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A red lump that looks molten, spread on a paper sheet. (reused video still A107).",
+      "must_show": [
+        "one red lump with a molten look"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A red, molten-looking lump spreads on a paper sheet.",
+        "hi": "कागज़ पर फैला लाल, पिघला हुआ दिखने वाला पिंड।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d45bb696ffcbb5d7d930a87d8dcd79492e7bc9f1dfcbac280f2fbf785cafc30e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 14876,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-pebble-matrix",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A pale block with rounded pebbles of several colours set in it. (reused video still A122).",
+      "must_show": [
+        "pale block with embedded pebbles"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A pale block holds rounded pebbles of several colours.",
+        "hi": "हल्के रंग के एक खंड में कई रंगों के गोल टुकड़े जड़े हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c4518e24b110f235448e5b0a51d4c0cfdd2752a2b48059bbbbcb570e8ea3c782",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 20222,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-coarse-slab",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A dark slab with large angular crystals of several colours. (reused video still A111).",
+      "must_show": [
+        "slab with large angular crystals"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A dark slab holds large angular crystals of several colours.",
+        "hi": "गहरे रंग की पट्टी में कई रंगों के बड़े कोणीय क्रिस्टल हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0734c1eba6058a2f20f5c54374b837c56e347642ab4cb1039d48548e634e1dca",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 17880,
+        "width": 853,
+        "height": 707,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-fine-slab",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A smooth, pale, fine-grained slab seen at an angle. (reused video still A112).",
+      "must_show": [
+        "smooth slab with no visible grains"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A smooth, pale slab with no visible grains.",
+        "hi": "एक चिकनी, हल्की पट्टी जिसमें दाने नहीं दिखते।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "be26df912b5fd96be7f2adb387e927ee456a76a10cb97bcb2540bd817b94b1d5",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8516,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-glassy-shard",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A black, glossy shard of volcanic glass. (reused video still A114).",
+      "must_show": [
+        "black glossy shard"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A black, glossy shard with a curved edge.",
+        "hi": "एक काली, चमकीली ज्वालामुखी काँच की टुकड़ी।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "9aa980caf4f66ca762277ed62f5243826671dce40ab9dd07c2b60a371ecf96cd",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 16320,
+        "width": 1264,
+        "height": 736,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-plateau-steps",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A flat plateau cut into step-like terraces. (reused video still A116).",
+      "must_show": [
+        "flat plateau with stepped terraces"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A flat plateau with step-like terraces on its sides.",
+        "hi": "एक सपाट पठार, जिसकी ढलानों पर सीढ़ीनुमा चबूतरे हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "50fadd2f9305544accf4f4629b5c4518462f038d182ba943cc963dae33591fa0",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 20254,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-strata-stack",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A tall stack of thin, coloured layers. (reused video still A121).",
+      "must_show": [
+        "stack of thin layers"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A tall stack of thin, coloured layers, one on another.",
+        "hi": "पतली, रंगीन परतों का एक ऊँचा ढेर, एक के ऊपर एक।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d89f02132719bfeaf1de7758888ee0b876d7aa902226010d9d9a13228b9f0bc1",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 73078,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-grain-heap",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A small heap of coloured grains and pebbles. (reused video still A108).",
+      "must_show": [
+        "heap of grains and pebbles"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A small heap of coloured grains and pebbles.",
+        "hi": "रंगीन कणों और कंकड़ों का एक छोटा ढेर।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "2a284dc71039e1af3d5fb83f7a2140fac77fa78a8e791f96a8b5cfc7f7d16728",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 26126,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-shell-print",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A spiral shell on a dark surface. (reused video still A123).",
+      "must_show": [
+        "spiral shell"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A spiral shell lies on a dark surface.",
+        "hi": "गहरी सतह पर एक सर्पिल शंख पड़ा है।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "1f27894e4c74f92493e4d3fdfd79852c536a316b038e47f1df4552bc1d8e6192",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 26110,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-salt-cubes",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A small group of cubes in red and cream. (reused video still A125).",
+      "must_show": [
+        "small group of cubes"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A small group of cubes, in red and cream.",
+        "hi": "लाल और क्रीम रंग के छोटे घनों का समूह।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "98e1f43fc41b971be7c6caf091c415755239d455e4786722f68721297de97202",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 17284,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-banded-cliff",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A cliff face with bands of pale, red and dark layers. (reused video still A126).",
+      "must_show": [
+        "cliff face with horizontal bands"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A cliff face with bands of pale, red and dark layers.",
+        "hi": "एक चट्टानी दीवार, जिसमें हल्की, लाल और गहरी परतें हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "88e8c656b5c2eb2d1a9e9f5994f996ff322ad00098a4117d72fd5aae4cde7c4a",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 23148,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-foliated-slab",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A thick slab made of thin layered sheets. (reused video still A131).",
+      "must_show": [
+        "thick slab made of thin layered sheets"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A thick slab made of thin layered sheets.",
+        "hi": "पतली परतदार चादरों से बनी एक मोटी पट्टी।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:16"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d7475e2b77437334f243e1dd82014b462500dc9b4d21e297bab5407fbcce1380",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 26932,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-massive-block",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A solid block with one flat red face and no layers. (reused video still A132).",
+      "must_show": [
+        "solid block with no layers"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A solid block with one flat red face and no layers.",
+        "hi": "एक ठोस खंड, जिसकी एक सपाट लाल सतह है और कोई परत नहीं।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:17"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "4b001965667874e17705ad8f2c902d8ee61a31e6ed5084285c0b9dac48d1390a",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 14246,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-gneiss-bands",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A thin sheet with wavy coloured bands. (reused video still A138).",
+      "must_show": [
+        "thin sheet with wavy bands"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A thin sheet with wavy coloured bands.",
+        "hi": "लहरदार रंगीन धारियों वाली एक पतली चादर।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7397c7a9bdf180161859a3ca88937881544b9c2a86af51a4594e305e456a122b",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 33606,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-three-stones-cycle",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Three stones on a surface, each partly pale and partly coloured. (reused video still A142).",
+      "must_show": [
+        "three stones"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Three stones, each partly pale and partly coloured.",
+        "hi": "तीन पत्थर, हर एक आधा हल्का और आधा रंगीन।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:22",
+        "geography.geomorphology.rocks:dd:23"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c3fc662736dd4037f913c93d9eb24d19a82d6fc1a10d0e3dfd8c2931101b4a03",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 18100,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-layered-sample",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A stack of thin pale sheets seen from above. (reused video still A102).",
+      "must_show": [
+        "stack of thin sheets"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A stack of thin pale sheets, one on another.",
+        "hi": "पतली हल्की चादरों का ढेर, एक के ऊपर एक।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:24"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "fff50d0da49908440c41eaabef8d60df16cb68f5d0966a5d5519eaec2939df16",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 17514,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-fossil-print",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A layered slab with a spiral fossil print on its top. (reused video still A144).",
+      "must_show": [
+        "layered slab with spiral print"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A layered slab with a spiral fossil print on the top.",
+        "hi": "परतदार पट्टी, जिसकी ऊपरी सतह पर सर्पिल जीवाश्म की छाप है।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:25"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "2774b4f6326a11308a2b2cf8a169c514e558c2a8e6a52a1ff268e7ff70b9b4cd",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 43438,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-tor-dome",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A rounded pale dome with a red top. (reused video still A145).",
+      "must_show": [
+        "rounded dome"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A rounded dome with a pale base and a red top.",
+        "hi": "गोल गुंबद, नीचे हल्का और ऊपर लाल।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:26"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "de69b2575d3a1f363ddc7f19535b8a4935482ac1ea6a0e35f17bec1e1854798a",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 11702,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-mesa",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A flat-topped mesa with steep, layered sides. (reused video still A146).",
+      "must_show": [
+        "flat-topped mesa"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A flat-topped hill with steep, layered sides.",
+        "hi": "सपाट चोटी वाली पहाड़ी, जिसकी खड़ी ढलानों पर परतें हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:27"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "185cdc0e21de9947f7b3958844ddd6540f7399710eb6cc0e3dd48731784b562d",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 17018,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rocks-karst-face",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A broken, pitted rock face with holes. (reused video still A147).",
+      "must_show": [
+        "pitted rock face"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A broken rock face pitted with holes.",
+        "hi": "छेदों और गड्ढों वाली टूटी चट्टानी सतह।"
+      },
+      "used_by": [
+        "geography.geomorphology.rocks:dd:28"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "742120b1a2c28a1991757a198de7b595022fb3697644b147e3095dfe0240c728",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 23984,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-waterfall",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Waterfall pouring off a dark stepped cliff (reused video still A102). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "waterfall",
+        "stepped cliff"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A waterfall pours over a dark cliff with steps in its face.",
+        "hi": "एक गहरी सीढ़ीदार चट्टान से जलप्रपात गिर रहा है।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "38d9574a0cf417c9b9c6a245b6ac7a9fa5eaa78483e7e61b9ee944f076179286",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 26820,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-gorge",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A paper gorge with steep walls and a narrow floor (reused video still A104). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "steep walls",
+        "narrow gorge floor"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A gorge with steep walls and a narrow floor.",
+        "hi": "खड़ी दीवारों और संकरे तल वाली गॉर्ज।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e6b03e44512ba04414af6a7f33151b6e1788a8d1de7066b7dfea987ff48b2241",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 21012,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-v-valley",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Deep V-shaped valley with a thin stream at the bottom (reused video still A111). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "V-shaped valley",
+        "stream at the bottom"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A deep V-shaped valley with a thin stream at its base.",
+        "hi": "तल में पतली धारा वाली गहरी V आकार की घाटी।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "1539aba3a0f0e956d253cb80dd2a07aea8176a57e8bc61f4260175633327bdf8",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 29962,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-floodplain",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Broad flat floodplain with low ridges along the river (reused video still A113). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "flat floodplain",
+        "low ridges"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A broad, flat floodplain with low ridges beside the river.",
+        "hi": "नदी के साथ नीची कटकों वाला चौड़ा, सपाट बाढ़ मैदान।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "4920f9bbd8cb68f68e3b760abc8d8467a8d88d9c16cb6427f02627080a8a6ae2",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 45488,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-ox-bow",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Horseshoe ox-bow lake beside a river loop (reused video still A114). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "horseshoe lake",
+        "river loop"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A horseshoe-shaped ox-bow lake beside a river loop.",
+        "hi": "नदी के मोड़ के पास घोड़े की नाल जैसी गोखुर झील।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "267ecd49ad4a6a1acc0213397f3452789d308ab58801877693a3b54ab87778c3",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 32944,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-alluvial-fan",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Fan of sediment spreading at the foot of a hill (reused video still A115). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "fan of sediment",
+        "hill foot"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A fan of sediment spreads at the foot of a hill.",
+        "hi": "पहाड़ी के तल पर तलछट का पंखा फैला है।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "915c76f618f3625a52a5eb0e3e58eb060c1a86636b310ab464024528a72c177e",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 27186,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-youthful-gorge",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Steep V gorge with a thin stream on the floor (reused video still A136). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "steep V gorge",
+        "thin stream"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A steep V-shaped gorge with a thin stream on its floor.",
+        "hi": "तल में पतली धारा वाली तीव्र V आकार की गॉर्ज।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "687184d9c262529a4c44bfd35bb12e3726176321c5233a8c32d886999f9e2d92",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 19338,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-meanders",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Large looping meanders across a flat plain (reused video still A138). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "looping meanders",
+        "flat plain"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Large looping meanders cross a flat plain.",
+        "hi": "एक सपाट मैदान पर बड़े घुमावदार मोड़।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c4660b2763271720bd103c51b0cd79ac5d781563a7fd54956317984da1f22e57",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 26632,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-estuary-mouth",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Open funnel-shaped river mouth meeting the sea (reused video still A142). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "funnel-shaped mouth",
+        "sea"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A funnel-shaped river mouth opens into the sea.",
+        "hi": "कीप के आकार का नदी-मुहाना समुद्र में खुलता है।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "6d9a52be757514bb20d7f0ab9afa875919a267102b4df42ccc5179e2c4bf7a25",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 32556,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-u-valley",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Wide U-shaped trough valley with steep sides (reused video still A116). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "U-shaped valley",
+        "steep sides"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A wide U-shaped valley with steep sides.",
+        "hi": "खड़ी ढलानों वाली चौड़ी U आकार की घाटी।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "1d4e25c821b42b3806250f5e3b3f430c7ab6208f780c66e67ed4a5ab82c37881",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 34478,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-cirque",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Armchair-shaped cirque hollow cut into a slope (reused video still A117). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "armchair hollow",
+        "slope"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "An armchair-shaped hollow is cut into a mountain slope.",
+        "hi": "पहाड़ी ढलान में कुर्सी के आकार का गर्त कटा है।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "dd27db660310340ce89495653e1587d1eaf104e313ddf4ef4032d3bfcb5470cd",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 30980,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-moraine",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Ridge of rough moraine rubble (reused video still A119). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "rubble ridge"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A long ridge of rough rubble.",
+        "hi": "खुरदरे मलबे की लंबी कटक।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e1cbda4677a9df3d071bef1586afa5bd31360d06932c90389ffce9936466df1b",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 25282,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-esker",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Long snaking esker ridge on a plain (reused video still A120). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "snaking ridge",
+        "plain"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A long, snaking ridge lies on a plain.",
+        "hi": "मैदान पर लंबी, साँप जैसी कटक।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:15"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "62e6c8f32d4abb2e3d91acd0d699e7aa86c340be3bec99803cb8f936afa3c3a6",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 27572,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-yardang",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Yardang ridges cut by wind in bare rock (reused video still A122). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "wind-cut ridges"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Wind-cut ridges stand in bare rock.",
+        "hi": "नंगी चट्टान में पवन से कटे कटक खड़े हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:16"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "17f57be88c71c67c2d5b3f2d97c0ace4a4024e3b10a8011eb89baa2d1f60c16a",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 28918,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-barchan",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Crescent-shaped barchan dune (reused video still A123). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "crescent dune"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A crescent-shaped dune with its horns pointing away from the wind.",
+        "hi": "एक अर्धचंद्राकार टीला, जिसके सींग हवा की दिशा के विपरीत हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:17"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a309ab86383b8533c28d781c9819961092a6cc9d5365384bfceb7b0063c9a6db",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 17178,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-seif-dunes",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Long straight seif dunes (reused video still A124). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "long straight dunes"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Long, straight dunes lie side by side.",
+        "hi": "लंबे, सीधे टीले साथ-साथ पड़े हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "064e4f07c8bb666b02cdd0fbb6c821b48ba8d53f65e3cbed4ff68bc5795db09d",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 19366,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-sparse-tussocks",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Sparse dry tussocks on a bare sheet of sand (reused video still A125). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "sparse tussocks",
+        "bare sand"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A few dry tussocks grow on a bare sheet of sand.",
+        "hi": "रेत की नंगी चादर पर कुछ सूखी घास की गुच्छियाँ उगी हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:19"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "9bf3ddca0bac6e399c470c52723b30ea350b777e3893a32883fd94ef1ed64148",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 37618,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-wave-platform",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Flat wave-cut platform at the foot of a cliff (reused video still A128). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "flat platform",
+        "cliff"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A flat rock platform lies at the foot of a cliff.",
+        "hi": "भृगु के नीचे एक समतल चट्टानी मंच है।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:20"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "9c13210485f11fd3ea3cf660eae44b11891dcfec8a9dc9bea209356456cfb76d",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 25174,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-sea-arch",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Sea arch in a headland (reused video still A126). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "sea arch",
+        "headland"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A sea arch cuts through a headland.",
+        "hi": "एक सागरीय मेहराब भूशिर को काटकर बना है।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:21"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5a4c04eb457f6528d72798dec3cc278a972bccb3b69d4aef377e87557682a6cb",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 32628,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-spit-lagoon",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Curved sand spit enclosing a lagoon (reused video still A129). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "curved spit",
+        "lagoon"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A curved sand spit encloses a lagoon.",
+        "hi": "एक घुमावदार रेत की भूजिह्वा लैगून को घेरती है।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:22"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "8d6d987bdd82e14a77d3e9ad1a985dfc21cb5aed71f4cd511e0f3a5b1597e019",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 31100,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-even-rock",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Even grained rock sheet with no folds (reused video still A146). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "even rock sheet"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A plain sheet of even rock with no folds.",
+        "hi": "बिना सिलवट की एक-सी चट्टान की चादर।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:24"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "626c4ba121f76fa136b23771660e726a452a9d621b2e7c58f393ba01802a14ea",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 15852,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-folded-rock",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Folded and ridged rock sheet (reused video still A147). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "folded ridges"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A rock sheet folded into parallel ridges.",
+        "hi": "चट्टान की चादर जो समानांतर कटकों में मुड़ी है।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:25"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "6c1a655c3e9a28f69fbbd907eba542913fc5db147bf255eb9a25ea122017be97",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 16558,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-dome",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Dome-shaped rock form with gently sloping sides (reused video still A148). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "dome"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A dome-shaped rock form with gently sloping sides.",
+        "hi": "मंद ढलानों वाला गुंबद के आकार का चट्टानी रूप।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:26"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c5f0a4739f7484be42c18a1d1998c57fd083b079660323b686db08f364802e1a",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 16016,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-basin",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shallow basin bowl with rim (reused video still A149). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "shallow bowl"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A shallow basin, like a bowl with a rim.",
+        "hi": "किनारे वाला उथला द्रोणी, जैसे कटोरा।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:27"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d22aea3b0df0758c2eb8132ef2cd910b24b58c3002eaf1bf57458d3fdf698df5",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 24698,
+        "width": 1232,
+        "height": 736,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-jointed-block",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Block with straight crossing joint cracks (reused video still A150). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "straight crossing cracks"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A rock block with straight cracks that cross at angles.",
+        "hi": "चट्टानी खंड में सीधी, कोणों पर मिलने वाली दरारें।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:28"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "10b109e42e18612a688cb57a655f5fa74359990b413f42bbd5e813c7b15c63a6",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 22396,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-india-delta",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Delta with branching distributary channels (reused video still A131). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "branching channels",
+        "delta"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A delta spreads into branching distributary channels.",
+        "hi": "एक डेल्टा शाखाओं वाली वितरिकाओं में फैलता है।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:29"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d6d9a1944cc02dff04193db5c5438bd71f41757e9fd7648ffc67617ac4e058f4",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 32662,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-himalaya-gorge",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Deep gorge between high snowy walls (reused video still A133). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "deep gorge",
+        "high walls"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A deep gorge runs between high walls.",
+        "hi": "ऊँची दीवारों के बीच एक गहरी गॉर्ज।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:30"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "81d6f819989ebfa448913bf4dd3928f79c91030998539730f47b069b376fbb11",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 28194,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.landforms-thar-dunes",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Field of crescent dunes in a desert (reused video still A134). Flat cut-paper house style from the video, no text in the picture.",
+      "must_show": [
+        "field of crescent dunes"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A field of crescent-shaped dunes in a desert.",
+        "hi": "मरुस्थल में अर्धचंद्राकार टीलों का क्षेत्र।"
+      },
+      "used_by": [
+        "geography.geomorphology.landforms-agents:dd:31"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7f786d183cdf31692ec68a6fef498d8121fc2cdc36b9057494359cd0fafdff6a",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 23166,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.weathering-in-place",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A large grey boulder sits where it lies on a grassy hillside. A thin crack runs across its face, and a small heap of loose rock crumbs lies right beneath it. No water flows away and nothing is carried off. Flat cut-paper illustration, layered paper shapes with soft paper-edge shadows, simple rounded shapes, clean minimal composition, soft key light from the top left, warm earthy palette with green and sand accents, Indian landscape where scenery appears, centred with generous padding, no text, no letters, no numbers, no logos, no labels, high detail. Avoid: text, watermark, letters, numbers, labels, logos, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes.",
+      "must_show": [
+        "large grey boulder on a grassy hillside",
+        "crack across the boulder",
+        "loose rock crumbs beneath the boulder"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A cracked grey boulder standing on a grassy hillside, with loose rock crumbs heaped at its base and nothing carried away.",
+        "hi": "घास वाली पहाड़ी पर खड़ा दरारयुक्त धूसर पत्थर, उसके नीचे ढीले टुकड़ों का ढेर, और कुछ भी बहाकर नहीं ले जाया गया।"
+      },
+      "used_by": [
+        "geography.geomorphology.weathering-erosion:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "dc740231a042bde382b8ec33e751403d062ae5bc84102345e329f2c7aa05e8ec",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 37800,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.weathering-frost-crack",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A rock on a high mountain with a crack in it. Water inside the crack has frozen into ice that pushes the crack wider, and a few pale snow-capped peaks rise behind the rock. Flat cut-paper illustration, layered paper shapes with soft paper-edge shadows, simple rounded shapes, clean minimal composition, soft key light from the top left, warm earthy palette with green and sand accents, Indian landscape where scenery appears, centred with generous padding, no text, no letters, no numbers, no logos, no labels, high detail. Avoid: text, watermark, letters, numbers, labels, logos, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes.",
+      "must_show": [
+        "rock on a high mountain",
+        "ice wedge inside the crack",
+        "snow-capped peaks behind"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A rock on a mountain top split by a wedge of pale ice, with snow-capped peaks behind it.",
+        "hi": "पहाड़ की चोटी पर एक चट्टान, जिसकी दरार में हल्के रंग की बर्फ़ की कील धँसी है, और पीछे बर्फ़ से ढकी चोटियाँ।"
+      },
+      "used_by": [
+        "geography.geomorphology.weathering-erosion:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "1a0b49fb3a4d1c360b7b9cd1eafc908c85eb17a597600c39e56bc0773f731238",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 44052,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.weathering-rust",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A rock face banded with red-brown rust-coloured stripes of iron oxide. The rock is slowly crumbling into soft reddish earth at its foot, with green tropical plants around it in a warm humid setting. Flat cut-paper illustration, layered paper shapes with soft paper-edge shadows, simple rounded shapes, clean minimal composition, soft key light from the top left, warm earthy palette with green and sand accents, Indian landscape where scenery appears, centred with generous padding, no text, no letters, no numbers, no logos, no labels, high detail. Avoid: text, watermark, letters, numbers, labels, logos, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes.",
+      "must_show": [
+        "rock with red-brown iron bands",
+        "crumbling red rubble at the foot",
+        "green tropical plants"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A rock face banded with red-brown iron stripes, crumbling into loose red rubble at its foot, surrounded by green plants.",
+        "hi": "लाल-भूरी लोहे की पट्टियों वाला चट्टानी सतह, जो नीचे ढीले लाल मलबे में चूर हो रही है, चारों ओर हरे पौधे।"
+      },
+      "used_by": [
+        "geography.geomorphology.weathering-erosion:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7715523055d761ca759535a14308ce0aeaca05db3b72da08a6e3a09a44ec6e7f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 93808,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.differential-weathering",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A dry hillside where a hard pale rock layer forms a stepped ledge and a rounded crest. The softer layers below have worn into a smooth gentle slope, and a rounded boulder sits on the ledge. Flat cut-paper illustration, layered paper shapes with soft paper-edge shadows, simple rounded shapes, clean minimal composition, soft key light from the top left, warm earthy palette with green and sand accents, Indian landscape where scenery appears, centred with generous padding, no text, no letters, no numbers, no logos, no labels, high detail. Avoid: text, watermark, letters, numbers, labels, logos, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes.",
+      "must_show": [
+        "hard pale rock layer standing as a ledge",
+        "soft layers worn into a smooth slope",
+        "rounded boulder on the ledge"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A hard pale rock layer standing out as a stepped ledge over softer beds that have worn into a smooth slope.",
+        "hi": "कठोर हल्की चट्टान की परत सीढ़ीनुमा कगार बनकर उभरी है, और उसके नीचे की मुलायम परतें घिसकर चिकनी ढलान बन गई हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.weathering-erosion:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "424baf2b42db5c235e9f22f29ec81b08e5903ad743988fd199b699d98afa7638",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 48044,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.karst-surface",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A bare pale grey limestone plateau with grooved channels cut into the stone and several round hollow sinkholes. At the plateau edge a small stream runs into a dark swallow hole, with a few scattered shrubs. Flat cut-paper illustration, layered paper shapes with soft paper-edge shadows, simple rounded shapes, clean minimal composition, soft key light from the top left, warm earthy palette with green and sand accents, Indian landscape where scenery appears, centred with generous padding, no text, no letters, no numbers, no logos, no labels, high detail. Avoid: text, watermark, letters, numbers, labels, logos, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes.",
+      "must_show": [
+        "bare pale limestone plateau",
+        "grooved channels in the stone",
+        "round sinkholes",
+        "stream running into a swallow hole"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A bare pale limestone plateau with grooved channels and round sinkholes, and a stream running into a dark swallow hole at the edge.",
+        "hi": "नालियों और गोल सिंकहोल वाला नंगा हल्का चूना-पत्थर पठार, और किनारे पर एक धारा अंधेरे निगल-छिद्र में बहती हुई।"
+      },
+      "used_by": [
+        "geography.geomorphology.weathering-erosion:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "f61e9500243be0f8c74ed0aa102aa0b9bee574ca2e53045bebd262a9d1ed729d",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 49018,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.karst-cave-dripstone",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Inside a limestone cave with no people. A stalactite hangs from the roof, a stalagmite rises from the floor, and a thick column joins the two where they meet. One drop of water falls between them, lit by soft warm light from an opening above. Flat cut-paper illustration, layered paper shapes with soft paper-edge shadows, simple rounded shapes, clean minimal composition, soft key light from the top left, warm earthy palette with green and sand accents, Indian landscape where scenery appears, centred with generous padding, no text, no letters, no numbers, no logos, no labels, high detail. Avoid: text, watermark, letters, numbers, labels, logos, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes.",
+      "must_show": [
+        "stalactite hanging from the cave roof",
+        "stalagmite rising from the cave floor",
+        "single water drop between them"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Inside a limestone cave, a long stalactite hangs from the roof and a stalagmite rises from the floor, with a single water drop falling between them.",
+        "hi": "चूना-पत्थर की गुफा के भीतर छत से लंबा स्टैलैक्टाइट लटका है और फर्श से स्टैलेग्माइट उठा है, दोनों के बीच पानी की एक बूँद गिरती हुई।"
+      },
+      "used_by": [
+        "geography.geomorphology.weathering-erosion:dd:15"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "6676a2d06be6237ece7b403bd926a92160be927e8c6968c3740c06f57a51e9fa",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 47758,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.fold-folded-strata",
+      "kind": "image",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "Agnes prompt (run 2, accepted; run 1 rejected: a vertical break in the layers read as a fault): Soft cut-paper educational cross-section of one continuous fold in layered rock. Many thin horizontal rock layers in sand, ochre, grey and green tones bend smoothly into an upfold arch on the left, then down into a downfold trough, then up again on the right. One unbroken sheet of layers, no vertical cut, no break, no fault, no step. Side view on a plain pale background, space above the fold. Flat cut-paper illustration, layered paper shapes with soft paper-edge shadows, simple rounded shapes, clean minimal composition, soft key light from the top left, warm earthy palette, centred with generous padding, no text, no letters, no numbers, no logos, no labels, high detail. Avoid: text, watermark, letters, numbers, labels, logos, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes, cracks, offsets, broken layers.",
+      "must_show": [
+        "upfold arch of layered rock",
+        "downfold trough beside it",
+        "layers bent and unbroken"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "fault cracks",
+        "vertical break in the layers"
+      ],
+      "alt": {
+        "en": "Layers of rock bent into one smooth upfold arch and downfold trough, with no break in the layers.",
+        "hi": "चट्टान की परतें एक चिकने उभार और उसके साथ लगे गहरे मोड़ में झुकी हैं। परतों में कोई दरार नहीं है।"
+      },
+      "used_by": [
+        "geography.geomorphology.fold-block-mountains:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a12832c1747aa301bc39507c590b11ffdd28339f88052793a14aa0925c4ffb44",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 52832,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.fold-sequence",
+      "kind": "image",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "Agnes prompt (accepted, run 1): Soft cut-paper educational cross-section drawn in four stages from left to right, separated by thin pale gaps, same rock colours in each stage. Stage one: flat horizontal sediment layers lying in a shallow sea basin. Stage two: the same layers squeezed by side pressure into smooth folds. Stage three: the folded layers lifted into a high rounded mountain range. Stage four: the same range cut by rivers into sharp ridges and valleys. No text, no numbers, no labels, no arrows with text. Flat cut-paper illustration, layered paper shapes with soft paper-edge shadows, simple rounded shapes, clean minimal composition, soft key light from the top left, warm earthy palette, centred with generous padding, high detail. Avoid: text, watermark, letters, numbers, labels, logos, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes, cracks, faults, offsets, broken layers.",
+      "must_show": [
+        "flat layers in a basin",
+        "layers squeezed into folds",
+        "folded layers lifted into a range",
+        "range cut by river valleys"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "arrows with text",
+        "faults"
+      ],
+      "alt": {
+        "en": "Four stages side by side: flat layers in a basin, the layers squeezed into folds, the folds lifted into a range, and the range cut by a river valley.",
+        "hi": "चार चरण साथ-साथ: बेसिन में सपाट परतें, दबाव से परतों के मोड़, मोड़ों का पर्वत बनकर उठना, और नदी घाटी द्वारा उस पर्वत का कटाव।"
+      },
+      "used_by": [
+        "geography.geomorphology.fold-block-mountains:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "873176614cb00fd3103aae99b8714f644f86f6cd6a99b4d707a31694b8115b53",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 34570,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.horst-graben-block",
+      "kind": "image",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "Agnes prompt (accepted, run 1): Soft cut-paper educational 3D block diagram of the Earth's crust. A raised rectangular block stands high in the middle as a ridge with a steep fault face on each side. Beside it, a sunken flat-floored valley lies between two parallel steep faults. The crust is cut by two parallel vertical faults, with layered rock visible in the cut front face. A gentle plain surface on top of the raised block and on the valley floor. No text, no numbers, no labels, no arrows with text. Flat cut-paper illustration, layered paper shapes with soft paper-edge shadows, simple rounded shapes, clean minimal composition, soft key light from the top left, warm earthy palette with green accents, centred with generous padding, high detail. Avoid: text, watermark, letters, numbers, labels, logos, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes, folded layers, curved bends.",
+      "must_show": [
+        "raised fault block",
+        "sunken valley between two parallel faults",
+        "layered rock in the cut face"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "folded layers"
+      ],
+      "alt": {
+        "en": "A raised block stands between two faults, and a sunken valley lies beside it, with layers visible in the cut faces.",
+        "hi": "एक उठा हुआ खंड दो भ्रंशों (faults) के बीच खड़ा है, और उसके बगल में धँसी हुई घाटी है। कटी सतहों पर परतें दिखती हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.fold-block-mountains:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "b6ae95e55c1c90254ccf6c8fb86f2f830c498201ad2ed71d72acbfc958c754f6",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 29778,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.rhine-graben-scene",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Agnes prompt (accepted, run 2; run 1 rejected: smooth vector style, not the cut-paper set): Layered cut-paper diorama of a broad flat valley floor between two long forested hill ranges. Each hill is made of stacked paper layers with visible paper edges and soft paper shadows, the hills on both sides rise steeply toward the flat valley. A wide river of paper strips runs along the valley floor. A few small villages with red-tiled roofs sit on the flat plain. Green and gold paper trees, pale blue paper sky, one clear focal point, at most five distinct objects. No people, no text, no letters, no numbers, no logos, no labels. Flat cut-paper illustration, layered paper shapes with soft paper-edge shadows, simple rounded shapes, clean minimal composition, soft key light from the top left, centred with generous padding, high detail. Avoid: text, watermark, letters, numbers, labels, logos, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes, smooth vector gradients.",
+      "must_show": [
+        "flat valley floor",
+        "steep forested hills on both sides",
+        "river along the valley floor"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "people"
+      ],
+      "alt": {
+        "en": "A flat valley with a river runs between two forested hill ranges that rise steeply on both sides, with red-roofed villages on the valley floor.",
+        "hi": "एक चपटी घाटी में नदी दो वनाच्छादित पहाड़ियों के बीच बहती है। दोनों ओर पहाड़ियाँ खड़ी ढलान से उठती हैं, और घाटी के तल पर लाल छत वाले गाँव हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.fold-block-mountains:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "9f41a204392a4a5c3fe60568628221ff18e4702b6d5935e15c19c94f3066363b",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 98870,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.satpura-narmada-scene",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Agnes prompt (accepted, run 1): Layered cut-paper diorama of central India. A long forested range with a flat top stands in the middle, its steep faces on both sides cut by straight valleys. A straight river runs in a narrow valley on one side of the range, and another straight river runs in a parallel valley on the other side. Dry deciduous trees with ochre and sage paper leaves, a sandy riverbank, a low distant range on the horizon, pale warm sky. No people, no buildings, no text, no letters, no numbers, no logos, no labels. Flat cut-paper illustration, layered paper shapes with soft paper-edge shadows, simple rounded shapes, clean minimal composition, soft key light from the top left, warm earthy palette, centred with generous padding, high detail. Avoid: text, watermark, letters, numbers, labels, logos, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes, smooth vector gradients, delta, sea.",
+      "must_show": [
+        "flat-topped forested range in the middle",
+        "straight river valley on each side of the range",
+        "dry deciduous forest"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "people",
+        "delta",
+        "sea"
+      ],
+      "alt": {
+        "en": "A flat-topped forested range stands between two straight river valleys, with dry forest on its slopes.",
+        "hi": "एक सपाट शीर्ष वाला वन-आच्छादित पर्वत दो सीधी नदी घाटियों के बीच खड़ा है। उसकी ढलानों पर शुष्क पतझड़ी वन है।"
+      },
+      "used_by": [
+        "geography.geomorphology.fold-block-mountains:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "6b0a91635c864527e1cf528c34a48209286126a2be2718334916f500adf71da4",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 135154,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.block-mountain-marks",
+      "kind": "image",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "Agnes prompt (accepted, run 2; run 1 rejected: wavy bedding read as folds). Model agnes-image-2.1-flash, size 2K, ratio 3:2: Flat cut-paper educational diagram of a tilted fault block mountain, a clear educational diagram of one large block of Earth's crust tilted to one side: a long gentle dip slope rises on the left toward a crest, and a steep straight fault face drops on the right side to a flat valley floor. A narrow flat fault-line valley runs along the foot of the steep face. The cut front face shows straight, parallel, unbroken rock beds that are tilted with the block, with no bends and no waves. Accurate proportions, every part clearly separated, empty space reserved in the top left and top right corners, no labels, no arrows with text. Soft 3D illustration, rounded friendly shapes, layered paper shapes with soft paper-edge shadows, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with green accents, plain light background, centred with generous padding, high detail. No text, no letters, no numbers, no logos. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes, folded layers, curved bends, wavy layers, folded layers, rounded hump, sea. Review: no text or letter-like marks; the tilt and the steep face are clear. The fault-line valley is only implied by the fault line, so the alt text does not name it.",
+      "must_show": [
+        "tilted block with a gentle dip slope",
+        "steep fault face on one side",
+        "straight tilted rock beds in the cut face"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "folded layers",
+        "wavy layers"
+      ],
+      "alt": {
+        "en": "A tilted block rises with a gentle slope on one side and a steep fault face on the other, with straight rock layers in its cut face.",
+        "hi": "एक झुका खंड एक ओर मंद ढलान और दूसरी ओर खड़े भ्रंश-मुख के साथ उठा है। उसके कटे मुख में सीधी चट्टानी परतें हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.fold-block-mountains:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "65903898d6e4eb926b1d54e59e81e906836f9efed89f944231f55032640b3c4e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 45454,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.earthquake-focus-epicentre",
+      "kind": "image",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "Accepted by the orchestrator (file /tmp/geo-eq-run-a/png/focus-epicentre.png, no suffix). Prompt used (file p1.txt, same timestamp as the accepted file): Soft 3D illustration, rounded friendly shapes, layered paper shapes with soft paper-edge shadows, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with green accents, plain light background, centred with generous padding, high detail. Flat cut-paper educational diagram of a cross-section of the ground: a block of layered earth cut open to show a vertical slice, a bright orange dot deep underground, a straight dashed vertical line rising from that dot to a point directly above it on the surface, and soft concentric arcs spreading outward from the underground dot. Accurate proportions, every part clearly separated, empty space reserved in the top left and top right corners, no labels, no arrows with text. No text, no letters, no numbers, no logos. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes, buildings, damage, cracks. Model agnes-image-2.1-flash, size 2K, ratio 3:2. Rounds r2 and r3 were not accepted.",
+      "must_show": [
+        "underground orange dot deep in a block of ground",
+        "straight dashed vertical line from the deep dot to the surface",
+        "a dot resting ON the top surface (not above it)",
+        "flat unbent layers"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "bent or folded layers",
+        "a floating dot above the ground",
+        "buildings",
+        "damage"
+      ],
+      "alt": {
+        "en": "A cross-section of ground with a bright dot deep underground and a dashed line rising to the surface.",
+        "hi": "ज़मीन का एक कटा खंड: गहराई में एक चमकीला बिंदु और सतह तक जाती एक बिंदुकित रेखा।"
+      },
+      "used_by": [
+        "geography.geomorphology.earthquake-waves:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "599ac2ecfb34c4728d468572dbdbe5b389837f8184afa3eb1e0ecfeacb234945",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 29280,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.earthquake-p-wave-motion",
+      "kind": "image",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "Accepted on round 1. Agnes model agnes-image-2.1-flash, size 2K, ratio 3:2. Flat cut-paper house style. Soft 3D illustration, rounded friendly shapes, layered paper shapes with soft paper-edge shadows, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with green accents, plain light background, centred with generous padding, high detail. Flat cut-paper educational diagram of a row of rock blocks lined up in a straight horizontal line, showing a push and pull motion along the line: in one part the blocks are pressed together in a tight bunch, and in the next part they are spread apart, with the pattern repeating along the line. Each block moves only back and forth along the line, never up or down. A plain orange arrow above the row points along the line. Accurate proportions, every part clearly separated, empty space reserved in the top left and top right corners, no labels, no arrows with text. No text, no letters, no numbers, no logos. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes, buildings, damage, cracks, sideways shaking.",
+      "must_show": [
+        "rock blocks in one straight row",
+        "blocks bunched together in one part and spread apart in another",
+        "motion only along the line of travel",
+        "one plain orange travel arrow"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "sideways or up-down motion",
+        "water"
+      ],
+      "alt": {
+        "en": "A row of rock blocks bunches together and then spreads apart along the line of travel.",
+        "hi": "चट्टानी खंडों की एक पंक्ति, जो तरंग की दिशा में कहीं सिमटती है और कहीं फैलती है।"
+      },
+      "used_by": [
+        "geography.geomorphology.earthquake-waves:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "bfcae664b4f9c4e1617869260067e5d1dd543802538eaea91001613487d9ff3f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 23048,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.earthquake-s-wave-motion",
+      "kind": "image",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "Accepted on round 3 (rounds 1 and 2 rejected: arrow reversed and all blocks moving the same way; then a downward staircase). Agnes model agnes-image-2.1-flash, size 2K, ratio 3:2. Flat cut-paper house style. Soft 3D illustration, rounded friendly shapes, layered paper shapes with soft paper-edge shadows, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with green accents, plain light background, centred with generous padding, high detail. Flat cut-paper educational diagram of exactly three identical rounded rock blocks side by side in one flat horizontal line, all touching the same ground level. The left block is lifted straight up above the line, the middle block sits on the line, and the right block is pushed straight down below the line, creating a clear up and down displacement, with no diagonal arrangement. A plain orange arrow pointing up sits above the left block, and a plain orange arrow pointing down sits below the right block. A long plain orange arrow along the very bottom of the picture points from the left edge to the right edge, arrowhead on the right. Accurate proportions, every part clearly separated, empty space reserved in the top left and top right corners, no labels, no arrows with text. No text, no letters, no numbers, no logos. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes, buildings, damage, cracks, bunching, compression, liquid, water, a sloping staircase, diagonal arrangement.",
+      "must_show": [
+        "three identical blocks in one row",
+        "left block raised, middle level, right block lowered",
+        "plain orange travel arrow left to right",
+        "vertical displacement arrows"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "diagonal staircase",
+        "bunching or compression",
+        "liquid"
+      ],
+      "alt": {
+        "en": "Three rock blocks in a row: one raised, one level, one lowered, with the travel arrow pointing along the row.",
+        "hi": "एक पंक्ति में तीन चट्टानी खंड: एक ऊपर, एक बीच में, एक नीचे; तरंग की दिशा का तीर पंक्ति के साथ।"
+      },
+      "used_by": [
+        "geography.geomorphology.earthquake-waves:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "6c765aba7d65d1e87a3f688fbe1313cd573aa8718b296bf85156d3b99a846047",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 24476,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.earthquake-surface-waves",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Accepted on round 1. Agnes model agnes-image-2.1-flash, size 2K, ratio 3:2. Flat cut-paper house style. Soft 3D illustration, rounded friendly shapes, layered paper shapes with soft paper-edge shadows, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with green accents, plain light background, centred with generous padding, high detail. Flat cut-paper educational scene of a wide open stretch of ground seen from the side, with a long low ground surface that rises and falls in smooth broad swells, as if a wave is rolling along the top of the ground from left to right. The swells are long and gentle, the ground surface is grassy green on top with soft brown earth below, and a faint motion curve line above the surface shows the rolling movement from left to right. Empty space reserved in the top left and top right corners, no labels, no arrows with text. No text, no letters, no numbers, no logos. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes, buildings, houses, people, cracks, damage, cliffs, sea, water.",
+      "must_show": [
+        "long rolling ground surface",
+        "a low wave moving left to right along the ground",
+        "no buildings, no people, no cracks"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "buildings",
+        "people",
+        "cracks",
+        "damage",
+        "sea"
+      ],
+      "alt": {
+        "en": "Soft rolling ground surface with a low wave moving across it from left to right.",
+        "hi": "नरम लहरदार भूसतह, जिस पर एक धीमी तरंग बाईं से दाईं ओर चल रही है।"
+      },
+      "used_by": [
+        "geography.geomorphology.earthquake-waves:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c112273aa607f651eb7f66da60f64c0cfdb570d523afcdd2af2d6fce5788e443",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 29762,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.earthquake-seismograph-triangulation",
+      "kind": "image",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "Accepted on round 2 (round 1 rejected: four circles and three markers). Agnes model agnes-image-2.1-flash, size 2K, ratio 3:2. Flat cut-paper house style. Soft 3D illustration, rounded friendly shapes, layered paper shapes with soft paper-edge shadows, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with green accents, plain light background, centred with generous padding, high detail. Flat cut-paper educational diagram of a flat ground plane seen from above with exactly three identical small round station markers, one at the top, one at the lower left and one at the lower right, forming a triangle. Each marker is a small dark grey dome on a short pole. Around each of the three markers is one large thin circle drawn on the ground, so there are exactly three circles in total, and the three circles overlap and all pass through one single spot near the middle of the picture, where a small bright orange dot marks the crossing point. Every circle belongs to one marker. Accurate proportions, every part clearly separated, empty space reserved in the top left and top right corners, no labels, no arrows with text. No text, no letters, no numbers, no logos, no map labels, no compass letters. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes, buildings, damage, cracks, a fourth circle.",
+      "must_show": [
+        "exactly three station markers",
+        "exactly three circles, one around each marker",
+        "all three circles cross at one spot, marked by one orange dot"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "map labels",
+        "a fourth circle",
+        "a circle without a marker"
+      ],
+      "alt": {
+        "en": "Three station markers, each with a circle around it; the three circles cross at one point.",
+        "hi": "तीन स्टेशन चिह्न, हर एक के चारों ओर एक वृत्त; तीनों वृत्त एक बिंदु पर मिलते हैं।"
+      },
+      "used_by": [
+        "geography.geomorphology.earthquake-waves:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "fcc1a56ef768c542eeb758f5b6c409aa65e2e861419a663f2978f7194b51ecc7",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 20984,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.earthquake-shadow-zones",
+      "kind": "image",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "Accepted on round 3 (round 1: shadow band next to the source; round 2: two source dots). Agnes model agnes-image-2.1-flash, size 2K, ratio 3:2. Flat cut-paper house style. Soft 3D illustration, rounded friendly shapes, layered paper shapes with soft paper-edge shadows, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with green accents, plain light background, centred with generous padding, high detail. Flat cut-paper educational diagram of a plain globe, half of it cut open to show layers as concentric paper rings: an outer brown ring for the solid mantle, a pale blue ring for the liquid outer core, and a small solid orange centre for the inner core. There is exactly ONE small bright orange dot in the whole picture, sitting on the outer surface at the far LEFT of the globe, as the earthquake source. The far RIGHT side of the globe has NO orange dot; instead a wide pale grey-blue shaded band covers the outer surface along the right edge of the globe, marking a region where no waves arrive. The rest of the outer surface is a plain soft green. Accurate proportions, every part clearly separated, empty space reserved in the top left and top right corners, no labels, no arrows with text. No text, no letters, no numbers, no degree marks, no logos, no labels, no continents, no maps. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes, buildings, damage, cracks, a second orange dot.",
+      "must_show": [
+        "one source dot on the left edge",
+        "one pale grey-blue shaded band on the far right",
+        "layers: brown mantle ring, pale blue liquid outer core, orange inner core"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "degree marks",
+        "labels",
+        "a second source dot",
+        "continents"
+      ],
+      "alt": {
+        "en": "A cut-open Earth shows a liquid outer core, a source dot on the left and a grey shaded band on the far right.",
+        "hi": "कटी हुई पृथ्वी में द्रव बाह्य क्रोड, बाईं ओर एक स्रोत बिंदु और दाईं ओर दूर एक छायांकित पट्टी।"
+      },
+      "used_by": [
+        "geography.geomorphology.earthquake-waves:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "8d37d9b1b0d287e98399b76bad8bb1077da1613795ef08b964e1aa2907b7afd0",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 25848,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.earthquake-seismogram-amplitude",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Accepted on round 1. Agnes model agnes-image-2.1-flash, size 2K, ratio 3:2. Flat cut-paper house style. Soft 3D illustration, rounded friendly shapes, layered paper shapes with soft paper-edge shadows, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with green accents, plain light background, centred with generous padding, high detail. Flat cut-paper educational diagram of a seismograph recording: a paper strip in a flat roll, a thin dark pen trace drawn across the paper showing a flat quiet section on the left, then one small wiggle, then a much taller and wider wiggle further right, with the same pen line thickness throughout. The pen arm rests on the strip and points to the tallest wiggle. The paper strip is plain with no printed grid or numbers. Accurate proportions, every part clearly separated, empty space reserved in the top left and top right corners, no labels, no arrows with text. No text, no letters, no numbers, no printed grid numbers, no logos, no labels. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes, buildings, damage, cracks.",
+      "must_show": [
+        "seismograph paper strip",
+        "quiet start, then a small wiggle, then a much taller wiggle",
+        "pen touching the paper"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "printed grid numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A seismograph paper strip with a quiet start, then a small wiggle and then a much taller trace.",
+        "hi": "भूकंपलेखी की कागज़ी पट्टी: पहले शांत रेखा, फिर छोटी लहर, फिर बहुत ऊँची रेखा।"
+      },
+      "used_by": [
+        "geography.geomorphology.earthquake-waves:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a8f9896af6e53069c760556717f569fdca39593487a076297c331ee014f58d0c",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 23060,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.geomorphology.earthquake-intensity-rings",
+      "kind": "image",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "Accepted on round 1. Agnes model agnes-image-2.1-flash, size 2K, ratio 3:2. Flat cut-paper house style. Soft 3D illustration, rounded friendly shapes, layered paper shapes with soft paper-edge shadows, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with green accents, plain light background, centred with generous padding, high detail. Flat cut-paper educational diagram of a top-down view of flat land drawn as a single square paper tile, with one small bright orange star-shaped point at the centre marking the source. Around it are three concentric rings of paper in graded tints: a deep orange inner ring close to the source, a medium amber ring around it, and a pale yellow outer ring at the edge of the tile. The rings get lighter with distance from the centre. Each ring is a clean, unbroken shape. Accurate proportions, every part clearly separated, empty space reserved in the top left and top right corners, no labels, no arrows with text. No text, no letters, no numbers, no logos, no labels, no buildings, no people. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes, damage, cracks.",
+      "must_show": [
+        "one star-marked source at the centre",
+        "concentric rings getting lighter with distance",
+        "plain tile"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "buildings",
+        "people"
+      ],
+      "alt": {
+        "en": "Concentric rings of tint around a star-marked source, lighter with distance.",
+        "hi": "तारे से चिह्नित स्रोत के चारों ओर एकाग्र छाया-वलय, दूरी के साथ हल्के होते हुए।"
+      },
+      "used_by": [
+        "geography.geomorphology.earthquake-waves:dd:15"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "794aedab2d8d0acdb9da049b1d44dd9eea931daff912ebb984891de5a4686afa",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 13708,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    }
+  ]
+}

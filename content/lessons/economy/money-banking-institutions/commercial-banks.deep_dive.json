@@ -1,0 +1,494 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "RBI Master Circular, Prudential norms on income recognition, asset classification and provisioning",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI Master Directions, Priority Sector Lending",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "RBI Financial Stability Report, June 2026, as summarised by RMA India",
+      "url": "https://rmaindia.org/reserve-bank-of-india-rbi-releases-financial-stability-report-june-2026/",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "textbook",
+      "ref": "Indian Economy standard texts; Smriti study corpus exams/ssc-cgl/study/questions/by-subject/ga.jsonl",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "id": "economy.money-banking-institutions.commercial-banks:deep_dive",
+  "topic": "economy.money-banking-institutions.commercial-banks",
+  "mode": "deep_dive",
+  "estimated_minutes": 50,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.money-banking-institutions.commercial-banks.types.scheduled-bank",
+    "economy.money-banking-institutions.commercial-banks.types.bank-types",
+    "economy.money-banking-institutions.commercial-banks.role.nationalisation",
+    "economy.money-banking-institutions.commercial-banks.role.spread",
+    "economy.money-banking-institutions.commercial-banks.npa.npa-definition",
+    "economy.money-banking-institutions.commercial-banks.npa.npa-classes",
+    "economy.money-banking-institutions.commercial-banks.npa.net-npa",
+    "economy.money-banking-institutions.commercial-banks.npa.npa-trend-2026",
+    "economy.money-banking-institutions.commercial-banks.npa.resolution-laws",
+    "economy.money-banking-institutions.commercial-banks.priority.priority-target",
+    "economy.money-banking-institutions.commercial-banks.priority.priority-sectors"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "How banks earn and were nationalised",
+        "hi": "बैंक कैसे कमाते हैं और राष्ट्रीयकरण"
+      },
+      "subtopic": "economy.money-banking-institutions.commercial-banks.role",
+      "card_ids": [
+        "economy.money-banking-institutions.commercial-banks:dd:01"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Types of banks",
+        "hi": "बैंकों के प्रकार"
+      },
+      "subtopic": "economy.money-banking-institutions.commercial-banks.types",
+      "card_ids": [
+        "economy.money-banking-institutions.commercial-banks:dd:02",
+        "economy.money-banking-institutions.commercial-banks:dd:03",
+        "economy.money-banking-institutions.commercial-banks:dd:04"
+      ],
+      "estimated_minutes": 8
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "How banks earn and were nationalised",
+        "hi": "बैंक कैसे कमाते हैं और राष्ट्रीयकरण"
+      },
+      "subtopic": "economy.money-banking-institutions.commercial-banks.role",
+      "card_ids": [
+        "economy.money-banking-institutions.commercial-banks:dd:05",
+        "economy.money-banking-institutions.commercial-banks:dd:06",
+        "economy.money-banking-institutions.commercial-banks:dd:07"
+      ],
+      "estimated_minutes": 8
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Non-performing assets",
+        "hi": "अनुत्पादक परिसंपत्तियाँ (NPA)"
+      },
+      "subtopic": "economy.money-banking-institutions.commercial-banks.npa",
+      "card_ids": [
+        "economy.money-banking-institutions.commercial-banks:dd:08",
+        "economy.money-banking-institutions.commercial-banks:dd:09",
+        "economy.money-banking-institutions.commercial-banks:dd:10",
+        "economy.money-banking-institutions.commercial-banks:dd:11",
+        "economy.money-banking-institutions.commercial-banks:dd:12"
+      ],
+      "estimated_minutes": 13
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "Non-performing assets",
+        "hi": "अनुत्पादक परिसंपत्तियाँ (NPA)"
+      },
+      "subtopic": "economy.money-banking-institutions.commercial-banks.npa",
+      "card_ids": [
+        "economy.money-banking-institutions.commercial-banks:dd:13",
+        "economy.money-banking-institutions.commercial-banks:dd:14",
+        "economy.money-banking-institutions.commercial-banks:dd:15"
+      ],
+      "estimated_minutes": 8
+    },
+    {
+      "id": "bite-6",
+      "title": {
+        "en": "Priority sector lending",
+        "hi": "प्राथमिकता क्षेत्र ऋण"
+      },
+      "subtopic": "economy.money-banking-institutions.commercial-banks.priority",
+      "card_ids": [
+        "economy.money-banking-institutions.commercial-banks:dd:16",
+        "economy.money-banking-institutions.commercial-banks:dd:17",
+        "economy.money-banking-institutions.commercial-banks:dd:18"
+      ],
+      "estimated_minutes": 8
+    },
+    {
+      "id": "bite-7",
+      "title": {
+        "en": "Non-performing assets",
+        "hi": "अनुत्पादक परिसंपत्तियाँ (NPA)"
+      },
+      "subtopic": "economy.money-banking-institutions.commercial-banks.npa",
+      "card_ids": [
+        "economy.money-banking-institutions.commercial-banks:dd:19"
+      ],
+      "estimated_minutes": 2
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:01",
+      "type": "story",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.role.nationalisation"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A loan for the village shop",
+        "hi": "गाँव की दुकान के लिए ऋण"
+      },
+      "body": {
+        "en": "Before 1969 most bank credit went to big business in cities. Farmers and small shops in villages had little access. After nationalisation, banks were asked to reach these people.\n\nThe priority sector rule is the modern form of that aim.",
+        "hi": "1969 से पहले अधिकतर बैंक ऋण शहरों के बड़े व्यवसायों को जाता था। गाँवों के किसानों और छोटी दुकानों की पहुँच कम थी। राष्ट्रीयकरण के बाद बैंकों से इन लोगों तक पहुँचने को कहा गया।\n\nप्राथमिकता क्षेत्र का नियम उसी उद्देश्य का आधुनिक रूप है।"
+      },
+      "media": "img.money-banking-institutions.cb-counter"
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.types.scheduled-bank"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Scheduled and non-scheduled",
+        "hi": "अनुसूचित और गैर-अनुसूचित"
+      },
+      "body": {
+        "en": "A scheduled bank is in the Second Schedule of the RBI Act, 1934. It can borrow from the RBI and it follows the CRR rules. Banks outside the schedule have fewer links to the RBI.",
+        "hi": "अनुसूचित बैंक RBI अधिनियम, 1934 की द्वितीय अनुसूची में होता है। वह RBI से उधार ले सकता है और CRR नियम मानता है। अनुसूची के बाहर के बैंकों के RBI से संबंध कम होते हैं।"
+      },
+      "media": "img.money-banking-institutions.cb-window",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.types.bank-types"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Six kinds of commercial banks",
+        "hi": "वाणिज्यिक बैंकों के छह प्रकार"
+      },
+      "body": {
+        "en": "Public sector banks are owned by the government. Private sector banks are owned privately. Foreign banks are based abroad. Regional rural banks serve rural areas. Small finance banks and payments banks have narrow, special roles.",
+        "hi": "सार्वजनिक क्षेत्र के बैंकों का स्वामित्व सरकार के पास है। निजी क्षेत्र के बैंक निजी स्वामित्व में हैं। विदेशी बैंकों का मुख्यालय विदेश में है। क्षेत्रीय ग्रामीण बैंक ग्रामीण क्षेत्रों में काम करते हैं। लघु वित्त और भुगतान बैंकों की भूमिका सीमित और विशेष है।"
+      },
+      "media": "img.money-banking-institutions.cb-counter",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:04",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.types.bank-types"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.money-banking-institutions.commercial-banks.types.bank-types.1",
+        "hi": "m.economy.money-banking-institutions.commercial-banks.types.bank-types.2"
+      }
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.role.spread"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Where the bank's profit comes from",
+        "hi": "बैंक का लाभ कहाँ से आता है"
+      },
+      "body": {
+        "en": "A bank pays a depositor a rate and charges a borrower a higher rate. The gap is the spread. A wide spread with few bad loans gives good profit.",
+        "hi": "बैंक जमाकर्ता को एक दर देता है और उधारकर्ता से अधिक दर लेता है। इस अंतर को स्प्रेड कहते हैं। कम खराब ऋण और अधिक स्प्रेड से अच्छा लाभ मिलता है।"
+      },
+      "media": "img.money-banking-institutions.cb-think",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.role.nationalisation"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Two waves of nationalisation",
+        "hi": "राष्ट्रीयकरण की दो लहरें"
+      },
+      "body": {
+        "en": "On 19 July 1969, 14 banks with deposits over Rs 50 crore were nationalised. On 15 April 1980, six more banks with deposits over Rs 200 crore were nationalised. The aim was to spread banking to villages and direct credit to agriculture and small industry.",
+        "hi": "19 जुलाई 1969 को 50 करोड़ रुपये से अधिक जमा वाले 14 बैंक राष्ट्रीयकृत हुए। 15 अप्रैल 1980 को 200 करोड़ रुपये से अधिक जमा वाले छह और बैंक राष्ट्रीयकृत हुए। उद्देश्य बैंकिंग को गाँवों तक ले जाना और कृषि व छोटे उद्योग को ऋण दिलाना था।"
+      },
+      "media": "img.money-banking-institutions.cb-clock",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:07",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.role.nationalisation"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.money-banking-institutions.commercial-banks.role.nationalisation.1",
+        "hi": "m.economy.money-banking-institutions.commercial-banks.role.nationalisation.2"
+      }
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.npa.npa-definition"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "90 days late is an NPA",
+        "hi": "90 दिन देर से हो तो NPA"
+      },
+      "body": {
+        "en": "A loan becomes a non-performing asset when interest or principal is overdue for more than 90 days. Banks then classify it as substandard, doubtful or loss, and set aside provisions.",
+        "hi": "जब ब्याज या मूलधन 90 दिन से अधिक बकाया हो, तो ऋण अनुत्पादक परिसंपत्ति बन जाता है। बैंक उसे अवमानक, संदिग्ध या हानि में वर्गीकृत करते हैं और प्रावधान रखते हैं।"
+      },
+      "media": "img.money-banking-institutions.cb-worried",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.npa.npa-classes"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Substandard, doubtful, loss",
+        "hi": "अवमानक, संदिग्ध, हानि"
+      },
+      "body": {
+        "en": "Substandard: an NPA for up to 12 months. Doubtful: substandard for 12 months. Loss: found to be uncollectible. Each step needs bigger provisions.",
+        "hi": "अवमानक: 12 महीने तक NPA। संदिग्ध: 12 महीने अवमानक। हानि: वसूल न होने योग्य। हर चरण पर अधिक प्रावधान चाहिए।"
+      },
+      "media": "img.money-banking-institutions.cb-think",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:10",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.npa.npa-classes"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.money-banking-institutions.commercial-banks.npa.npa-classes.1",
+        "hi": "m.economy.money-banking-institutions.commercial-banks.npa.npa-classes.2"
+      }
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:11",
+      "type": "formula",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.npa.net-npa"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Gross NPA and net NPA",
+        "hi": "सकल NPA और शुद्ध NPA"
+      },
+      "latex": "Net\\ NPA = Gross\\ NPA - Provisions",
+      "symbols": [
+        {
+          "symbol": "Gross NPA",
+          "meaning": {
+            "en": "full value of bad loans",
+            "hi": "खराब ऋणों का पूरा मूल्य"
+          },
+          "unit": null
+        },
+        {
+          "symbol": "Provisions",
+          "meaning": {
+            "en": "amount set aside for those loans",
+            "hi": "उन ऋणों के लिए अलग रखी राशि"
+          },
+          "unit": null
+        }
+      ],
+      "media": "img.money-banking-institutions.cb-happy"
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:12",
+      "type": "worked_example",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.npa.net-npa"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "Assume gross NPA is Rs 100 crore and provisions are Rs 60 crore. Find net NPA.",
+        "hi": "मान लीजिए सकल NPA 100 करोड़ रुपये और प्रावधान 60 करोड़ रुपये हैं। शुद्ध NPA निकालिए।"
+      },
+      "solution_steps": [
+        {
+          "en": "Net NPA = 100 − 60 = 40.",
+          "hi": "शुद्ध NPA = 100 − 60 = 40।"
+        },
+        {
+          "en": "Net NPA is Rs 40 crore.",
+          "hi": "शुद्ध NPA 40 करोड़ रुपये है।"
+        }
+      ],
+      "answer": {
+        "en": "Rs 40 crore",
+        "hi": "40 करोड़ रुपये"
+      },
+      "hints": [],
+      "common_trap": {
+        "en": "Do not subtract provisions from net NPA; net is what remains.",
+        "hi": "शुद्ध NPA से प्रावधान न घटाएँ; शुद्ध वह है जो बचता है।"
+      }
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.npa.npa-trend-2026"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "NPA fell in two years",
+        "hi": "दो वर्षों में NPA घटा"
+      },
+      "body": {
+        "en": "Gross NPA of scheduled commercial banks was 2.8% in March 2024, 2.3% in March 2025 and 1.8% in March 2026. Net NPA was 0.4%. Agriculture had the highest gross NPA, 5.1%.",
+        "hi": "अनुसूचित वाणिज्यिक बैंकों का सकल NPA मार्च 2024 में 2.8%, मार्च 2025 में 2.3% और मार्च 2026 में 1.8% था। शुद्ध NPA 0.4% था। कृषि का सकल NPA सबसे अधिक, 5.1%, था।"
+      },
+      "media": "img.money-banking-institutions.cb-happy",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:14",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.npa.npa-trend-2026"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.money-banking-institutions.commercial-banks.npa.npa-trend-2026.1",
+        "hi": "m.economy.money-banking-institutions.commercial-banks.npa.npa-trend-2026.2"
+      }
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.npa.resolution-laws"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Three laws for bad loans",
+        "hi": "खराब ऋण के तीन कानून"
+      },
+      "body": {
+        "en": "SARFAESI, 2002 lets banks take secured assets without a court. The IBC, 2016 gives a time-bound process. NARCL, set up in 2021, buys large bad loans.",
+        "hi": "SARFAESI, 2002 बैंकों को न्यायालय के बिना प्रतिभूत परिसंपत्तियाँ लेने देता है। IBC, 2016 समय-सीमा वाली प्रक्रिया देता है। 2021 में बनी NARCL बड़े खराब ऋण खरीदती है।"
+      },
+      "media": "img.money-banking-institutions.cb-think",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.priority.priority-target"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The 40 percent rule",
+        "hi": "40 प्रतिशत का नियम"
+      },
+      "body": {
+        "en": "Domestic commercial banks must lend 40% of ANBC to the priority sector. RRBs and small finance banks must lend 75%. Agriculture is an 18% sub-target inside the 40%. A shortfall can be placed in RIDF, or met by buying PSLCs.",
+        "hi": "घरेलू वाणिज्यिक बैंकों को ANBC का 40% प्राथमिकता क्षेत्र को देना होता है। क्षेत्रीय ग्रामीण और लघु वित्त बैंकों के लिए 75%। 40% के भीतर कृषि का उप-लक्ष्य 18% है। कमी RIDF में रखी जा सकती है या PSLC खरीदकर पूरी की जा सकती है।"
+      },
+      "media": "img.money-banking-institutions.cb-clock",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.priority.priority-sectors"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "What counts as priority",
+        "hi": "प्राथमिकता में क्या गिना जाता है"
+      },
+      "body": {
+        "en": "Priority sectors are agriculture, MSMEs, export credit, education, housing, social infrastructure, renewable energy, and loans to weaker sections.",
+        "hi": "प्राथमिकता क्षेत्र हैं: कृषि, MSME, निर्यात ऋण, शिक्षा, आवास, सामाजिक अवसंरचना, नवीकरणीय ऊर्जा और कमज़ोर वर्गों को ऋण।"
+      },
+      "media": "img.money-banking-institutions.cb-happy",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:18",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.priority.priority-sectors"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.money-banking-institutions.commercial-banks.priority.priority-sectors.1",
+        "hi": "m.economy.money-banking-institutions.commercial-banks.priority.priority-sectors.2"
+      }
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:dd:19",
+      "type": "summary",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.npa.npa-definition"
+      ],
+      "depth": 3,
+      "points": [
+        {
+          "en": "NPA: overdue more than 90 days. Then S, D, L.",
+          "hi": "NPA: 90 दिन से अधिक बकाया। फिर S, D, L।"
+        },
+        {
+          "en": "Net NPA = gross NPA − provisions.",
+          "hi": "शुद्ध NPA = सकल NPA − प्रावधान।"
+        },
+        {
+          "en": "Domestic banks: 40% of ANBC; RRBs and SFBs: 75%.",
+          "hi": "घरेलू बैंक: ANBC का 40%; RRB और SFB: 75%।"
+        }
+      ]
+    }
+  ]
+}

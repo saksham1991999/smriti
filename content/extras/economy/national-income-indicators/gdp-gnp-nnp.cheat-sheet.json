@@ -1,0 +1,119 @@
+{
+  "schema": "cheat_sheet@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 2 National Income Accounting [facts.md S1]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S2]",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI, National Accounts Statistics: concepts and definitions; new GDP series with base year 2022-23, 27 Feb 2026 [facts.md S3]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Cheat sheet for this topic. Hindi written for this file.",
+  "id": "cs.economy.national-income-indicators.gdp-gnp-nnp",
+  "scope": "topic",
+  "topic": "economy.national-income-indicators.gdp-gnp-nnp",
+  "title": {
+    "en": "GDP, GNP, NNP, NDP",
+    "hi": "GDP, GNP, NNP, NDP (सकल और शुद्ध माप)"
+  },
+  "concepts": [
+    "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition",
+    "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia",
+    "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp",
+    "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income"
+  ],
+  "key_ideas": [
+    {
+      "en": "GDP counts final goods and services, produced inside the domestic territory, in one period.",
+      "hi": "GDP एक अवधि में घरेलू सीमा में बनी अंतिम वस्तुएँ और सेवाएँ गिनता है।"
+    },
+    {
+      "en": "GNP follows residence. GDP follows place.",
+      "hi": "GNP निवास के पीछे चलता है। GDP स्थान के पीछे चलता है।"
+    },
+    {
+      "en": "Gross to net: subtract depreciation. Market price to factor cost: subtract net indirect taxes.",
+      "hi": "सकल से शुद्ध: मूल्यह्रास घटाएँ। बाज़ार मूल्य से कारक लागत: शुद्ध अप्रत्यक्ष कर घटाएँ।"
+    }
+  ],
+  "formulas": [
+    {
+      "name": {
+        "en": "GNP",
+        "hi": "GNP"
+      },
+      "latex": "GNP = GDP + NFIA",
+      "concept": "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia"
+    },
+    {
+      "name": {
+        "en": "NDP and NNP",
+        "hi": "NDP और NNP"
+      },
+      "latex": "NDP = GDP - D;  NNP = GNP - D = NDP + NFIA",
+      "concept": "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp"
+    },
+    {
+      "name": {
+        "en": "National income",
+        "hi": "राष्ट्रीय आय"
+      },
+      "latex": "NI = NNP_{mp} - (IT - S)",
+      "concept": "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income"
+    }
+  ],
+  "mnemonics": [
+    {
+      "en": "m.economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income.1",
+      "hi": "m.economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income.2"
+    }
+  ],
+  "traps": [
+    {
+      "mistake": {
+        "en": "Count intermediate goods in GDP.",
+        "hi": "GDP में मध्यवर्ती वस्तुएँ गिनना।"
+      },
+      "correct": {
+        "en": "Count final goods only.",
+        "hi": "केवल अंतिम वस्तुएँ गिनें।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "Add depreciation to get net figures.",
+        "hi": "शुद्ध आँकड़े के लिए मूल्यह्रास जोड़ना।"
+      },
+      "correct": {
+        "en": "Subtract depreciation.",
+        "hi": "मूल्यह्रास घटाएँ।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "Treat negative NFIA as a plus.",
+        "hi": "ऋणात्मक NFIA को धन मानना।"
+      },
+      "correct": {
+        "en": "A negative NFIA lowers GNP below GDP.",
+        "hi": "ऋणात्मक NFIA GNP को GDP से नीचे ले जाता है।"
+      }
+    }
+  ]
+}

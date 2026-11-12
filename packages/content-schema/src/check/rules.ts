@@ -1335,6 +1335,8 @@ function checkBilingual(set: ContentSet, findings: Findings): void {
       const texts = map as Record<string, string>;
       // Localised references (mnemonic or audio ids per locale) are ids, not prose.
       if (Object.values(texts).every((v) => /^[a-z0-9]+(?:[.:-][a-z0-9]+)*$/.test(v))) return;
+      // A per-locale YouTube id map holds one upload per language, not translated text.
+      if (path.endsWith("/youtube_id")) return;
       const base = texts.en;
       if (base === undefined) return;
       for (const [l, text] of Object.entries(texts)) {

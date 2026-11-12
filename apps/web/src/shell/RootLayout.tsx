@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { Suspense, lazy, useEffect, useRef } from "react";
 import { Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { Banner, Toast } from "@smriti/ui-web";
 import { useServices } from "../boot/context";
@@ -11,6 +11,12 @@ import { DeviceRegistration } from "./DeviceRegistration";
 import { MergeHost } from "./MergeHost";
 import { TutorHost } from "./TutorHost";
 import { SearchHost } from "./SearchHost";
+import { useAppStore } from "@smriti/app-core/react";
+
+/** SOC-20 duel invite banner: its own chunk, loaded after sign-in; it checks the flag and the screen itself. */
+const DuelInvite = lazy(() => import("../screens/social/DuelInvite"));
+/** SET-19: opens "Time's up" when a parent's limit ends study time. Its own chunk, loaded only for a child. */
+const TimeLimitGuard = lazy(() => import("../screens/phase2/parent/TimesUp").then((m) => ({ default: m.TimeLimitGuard })));
 
 /** Skip link, offline banner, the one toast, and an error boundary around every screen. */
 export function RootLayout() {
@@ -22,6 +28,9 @@ export function RootLayout() {
   const wasOffline = useRef(false);
   const navigate = useNavigate();
   const pathname = useRouterState({ select: (state) => state.location.pathname });
+  const signedIn = useAppStore((x) => !x.session.isGuest && !!x.session.userId);
+  // A managed child (AUTH-26 makes them for under-13s only): a signed-in account the server places under 13.
+  const child = useAppStore((x) => !x.session.isGuest && x.profile?.id === x.session.userId && (x.profile.age_band === "u10" || x.profile.age_band === "10_12"));
   useConfig();
 
   useEffect(() => {
@@ -79,6 +88,16 @@ export function RootLayout() {
       </ErrorBoundary>
       <TutorHost />
       <SearchHost />
+      {signedIn && (
+        <Suspense fallback={null}>
+          <DuelInvite />
+        </Suspense>
+      )}
+      {child && (
+        <Suspense fallback={null}>
+          <TimeLimitGuard />
+        </Suspense>
+      )}
       <MergeHost />
       <DeviceRegistration />
       <div className="pointer-events-none fixed inset-x-0 bottom-[96px] z-50 flex justify-center px-4 md:bottom-6">

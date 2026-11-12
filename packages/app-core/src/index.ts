@@ -34,6 +34,9 @@ export * from './rules/optimistic';
 export * from './rules/pet';
 export * from './rules/gems';
 export * from './rules/quests';
+export * from './pet/room';
+export * from './shop/shelf';
+export * from './quests/board';
 
 export * from './fsrs/scheduler';
 export * from './fsrs/queue';
@@ -43,6 +46,9 @@ export * from './fsrs/config';
 
 export * from './home/hero';
 export * from './home/plan';
+export * from './home/planService';
+
+export * from './tutor/photoDoubt';
 
 export * from './entitlements/entitlement';
 export * from './entitlements/limits';

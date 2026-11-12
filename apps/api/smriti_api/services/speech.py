@@ -1,9 +1,11 @@
 """Read-aloud (Deepgram TTS) and dictation (Deepgram STT) through the AI gateway (TRD §9.4).
 
 Read-aloud is not a Pro tool (R35): free users get ``free.tutor_read_aloud_per_day``, Pro has no
-cap. Audio is cached by ``sha256(text, voice, locale)`` in private storage, so a repeated answer
-costs nothing and needs no provider call; every read-aloud, cached or not, is one
-``ai.generations`` row (``kind = 'tts'``), which is what the daily count reads.
+cap. Audio is cached by ``sha256(text, model, locale)`` in private storage, where ``model`` is the
+Deepgram voice the config gives that locale, so a repeated answer costs nothing and needs no
+provider call, and a new voice in config never serves the old voice's audio. Every read-aloud,
+cached or not, is one ``ai.generations`` row (``kind = 'tts'``), which is what the daily count
+reads.
 
 Dictation (voice answers, spoken Feynman explanations) sends audio to a third-party processor, so
 it follows the voice gates: Pro, no little learners, and the guardian's ``voice`` scope for
@@ -23,6 +25,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from smriti_api.ai.gateway import AIGateway
 from smriti_api.ai.interfaces import AIConfigError, AIError, BudgetExceeded
+from smriti_api.ai.speech import DeepgramTTSProvider
 from smriti_api.core.auth import AuthContext
 from smriti_api.core.db import Database
 from smriti_api.core.errors import ApiError
@@ -48,7 +51,6 @@ AUDIO_TYPES = (
     "audio/x-m4a",
     "audio/flac",
 )
-TTS_VOICE = "default"  # the provider's configured voice (DEEPGRAM_TTS_MODEL); never a name here
 
 
 def speech_unavailable(exc: Exception) -> ApiError:
@@ -79,9 +81,18 @@ async def _count_today(session: AsyncSession, learner: Learner, kind: str, now: 
     return int(value)
 
 
-def cache_key(text_in: str, locale: str, voice_name: str = TTS_VOICE) -> str:
+def tts_model(ai: AIGateway, locale: str) -> str:
+    """The voice that speaks ``locale``: DEEPGRAM_TTS_MODEL_<LANG>, else DEEPGRAM_TTS_MODEL.
+    Raises AIConfigError when neither is set. The fakes (local and test) have one voice."""
+    provider = ai.tts_provider
+    if isinstance(provider, DeepgramTTSProvider):
+        return provider.model_for(locale)
+    return provider.name
+
+
+def cache_key(text_in: str, locale: str, model: str) -> str:
     normalized = " ".join(unicodedata.normalize("NFC", text_in).split())
-    return hashlib.sha256(f"{normalized}\x1f{voice_name}\x1f{locale}".encode()).hexdigest()
+    return hashlib.sha256(f"{normalized}\x1f{model}\x1f{locale}".encode()).hexdigest()
 
 
 async def read_aloud(
@@ -93,7 +104,10 @@ async def read_aloud(
     url_ttl_s: int,
 ) -> v.ReadAloudOut:
     now = datetime.now(UTC)
-    digest = cache_key(body.text, body.locale)
+    try:
+        digest = cache_key(body.text, body.locale, tts_model(ai, body.locale))
+    except AIConfigError as exc:
+        raise speech_unavailable(exc) from exc
     async with db.system_tx() as session:
         learner = await load_learner(session, auth.user_id, auth.is_anonymous)
         flags = await load_flags(session)

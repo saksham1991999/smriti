@@ -9,14 +9,6 @@ from pydantic import ConfigDict, Field
 from . import common_schema
 from .common_schema import FileMeta
 
-type Chapters = Annotated[
-    list[common_schema.DottedId],
-    Field(
-        description="first: the first chapter (by sort) of the first subject of each profile. Or an explicit list of chapter ids.",
-        min_length=1,
-    ),
-]
-
 
 class SeedPackSpecFile(FileMeta):
     """
@@ -39,9 +31,9 @@ class SeedPackSpecFile(FileMeta):
     ]
     locales: Annotated[list[common_schema.Locale], Field(min_length=1)]
     chapters: Annotated[
-        Literal["first"] | Chapters,
+        Literal["first"] | list[common_schema.DottedId],
         Field(
-            description="first: the first chapter (by sort) of the first subject of each profile. Or an explicit list of chapter ids."
+            description="first: the first chapter (by sort) of the first subject of each profile. Or an explicit list of chapter ids. An empty list ships manifests only: the app fetches every lesson from the CDN."
         ),
     ]
     include_placement: Annotated[

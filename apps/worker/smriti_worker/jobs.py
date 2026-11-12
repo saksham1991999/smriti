@@ -500,6 +500,12 @@ async def render_pdf(ctx: Ctx, export_id: str) -> dict[str, Any]:
     return await exports.render_export(_deps(ctx), export_id)
 
 
+async def render_data_export(ctx: Ctx, export_id: str) -> dict[str, Any]:
+    """A DPDP data export (PRD §16.4): JSON, not PDF, but the same ``app.exports`` row and
+    ``export_ready`` push (services/exports.py branches on the row's kind)."""
+    return await exports.render_export(_deps(ctx), export_id)
+
+
 async def media_generate(ctx: Ctx, request_id: str) -> dict[str, str | None]:
     return await media.generate_job(_deps(ctx), request_id)
 

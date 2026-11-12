@@ -7,8 +7,8 @@
  *   (`Access-Control-Allow-Origin: *`), and `Cross-Origin-Resource-Policy: cross-origin` lets the
  *   web app and sandboxed sims embed it even under cross-origin isolation.
  * - Cache-Control comes from the object's own metadata, which the publisher sets on upload
- *   (immutable for content-addressed files, 5 minutes for manifests). Without metadata the path
- *   decides: content-addressed names are immutable, everything else gets 5 minutes.
+ *   (immutable for content-addressed files, 5 minutes for manifests and sims). Without metadata the
+ *   path decides: content-addressed names are immutable, everything else (sims too) gets 5 minutes.
  * - Conditional and range requests go to R2 (`onlyIf`, `range`), so a 304 or 206 costs no body.
  *
  * The types below are the minimal parts of the Workers R2 API this uses, so the logic runs and is
@@ -59,7 +59,8 @@ export function route(pathname: string): { bucket: "content" | "assets"; key: st
 
 export function cacheControl(key: string, fromObject?: string): string {
   if (fromObject) return fromObject;
-  return HASHED.test(key) ? IMMUTABLE : SHORT;
+  // Sim files keep their names across builds (`sims/{id}/{version}/assets/sim.js`): never immutable.
+  return HASHED.test(key) && !key.startsWith("sims/") ? IMMUTABLE : SHORT;
 }
 
 function baseHeaders(): Headers {

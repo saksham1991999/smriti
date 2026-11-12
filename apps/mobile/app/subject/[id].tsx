@@ -1,3 +1,4 @@
+import { subjectArtName } from '@smriti/tokens/ui';
 import { Button, Card, Chip, ChoiceChips, EmptyState, IconButton, Illustration, ProChip, ProgressBar, ProgressRing, Text } from '@smriti/ui-native';
 import { useQuery } from '@tanstack/react-query';
 import { router, useFocusEffect, useLocalSearchParams, type Href } from 'expo-router';
@@ -52,7 +53,8 @@ export default function Subject() {
       </Screen>
     );
   }
-  const art = bundledIllustrations[`subject-${subject.colorFamily}`] ? `subject-${subject.colorFamily}` : null;
+  const artName = subjectArtName(subject.id, subject.colorFamily);
+  const art = bundledIllustrations[artName] ? artName : null;
   const weak = weakChapters(subject, weakQuery.data, minAttempts);
   const active: ChapterFilter = filter === 'weak' && !weak.offered ? 'all' : filter;
   const shown = filterChapters(subject, progress, active, weak);

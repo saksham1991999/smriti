@@ -100,7 +100,7 @@ export default function Duos() {
       {list.map((d) => {
         const name = personName(d.partner, t);
         return (
-          <Card key={d.id} testID={`soc12-duo-${d.id}`}>
+          <Card key={d.id} onPress={d.status === 'active' ? () => router.push(`/social/duo/${d.id}` as Href) : undefined} accessibilityLabel={t('tutor_social:SOC-25.title', { name })} testID={`soc12-duo-${d.id}`}>
             <Stack gap={12}>
               <Stack row gap={12}>
                 <PetAvatar species={avatarOf(d.partner).species} size={48} />
@@ -155,7 +155,7 @@ function Today({ who, done }: { who: string; done: boolean }) {
   return (
     <View style={styles.side} accessible accessibilityLabel={`${who}, ${done ? t('tutor_social:SOC-12.done') : t('tutor_social:SOC-12.not_yet')}`}>
       <Icon name={done ? 'CheckCircle' : 'Circle'} size={20} weight={done ? 'fill' : 'bold'} color={done ? 'successText' : 'inkMuted'} />
-      <Text variant="label" numberOfLines={1} style={styles.grow}>
+      <Text variant="label" style={styles.grow}>
         {who}
       </Text>
       <Text variant="caption" tone={done ? 'success' : 'muted'}>

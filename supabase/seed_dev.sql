@@ -24,3 +24,15 @@ insert into game.quests (id, period, spec, reward, active_from) values
    '{"counter": "minutes", "target": 70, "title_key": "me_money:ME-20.template_minutes"}',
    '{"gems": 50}', '2026-01-01')
 on conflict (id) do nothing;
+
+-- Feature flags on for the local database, so every feature can be tried end to end. Their
+-- defaults stay off (packages/config/flag-defaults.json), release never reads this file, and the
+-- *_test databases keep the defaults that the API tests expect.
+insert into ops.flags (key, value, description)
+select key, 'true'::jsonb, 'local only: seed_dev.sql'
+from unnest(array[
+  'feature.voice_tutor', 'feature.feynman', 'feature.photo_doubt', 'feature.ai_notes',
+  'feature.live_mocks', 'feature.friends', 'feature.pdf_export', 'feature.little_learner'
+]) as key
+where current_database() not like '%\_test'
+on conflict (key) do update set value = excluded.value;

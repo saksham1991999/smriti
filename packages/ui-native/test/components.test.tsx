@@ -571,7 +571,7 @@ describe("tutor chat", () => {
     );
     expect(screen.getByText("Chat started")).toBeTruthy();
     expect(screen.getByLabelText("You said: Why is the sky blue?")).toBeTruthy();
-    expect(screen.getByText("AI")).toBeTruthy();
+    expect(screen.getByLabelText("Mishti, AI")).toBeTruthy();
     expect(screen.getByText("Made by AI. It can make mistakes.")).toBeTruthy();
   });
 

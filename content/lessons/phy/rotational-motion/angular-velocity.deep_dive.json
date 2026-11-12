@@ -7,11 +7,18 @@
       "ref": "NCERT Class 11 Physics Part I, Ch 6 Systems of Particles and Rotational Motion (2026-27 reprint)",
       "url": "https://ncert.nic.in/textbook/pdf/keph106.pdf",
       "retrieved": "2026-10-31"
+    },
+    {
+      "kind": "openstax",
+      "ref": "OpenStax University Physics Volume 1, §10.3 Relating Angular and Translational Quantities (tangential acceleration)",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/10-3-relating-angular-and-translational-quantities",
+      "retrieved": "2026-11-01",
+      "pages": "Table 10.3, Example 10.7, Eq. 10.14"
     }
   ],
   "authored_by": "skill:lesson-author",
   "reviewed_by": null,
-  "updated": "2026-10-31",
+  "updated": "2026-11-01",
   "notes": "Deep Dive for this topic. Every fact is cited per card. Hindi written for this file. Technical terms were checked against the NCERT Hindi-medium chapter khph106 (text, summary and tables, pp. 94-129): कणों का निकाय, दृढ़ पिंड, स्थानांतरण गति, घूर्णी गति, घूर्णन अक्ष, लट्टू, पुरस्सरण, द्रव्यमान केन्द्र, सदिश (क्रॉस) गुणन, दक्षिणावर्त पेंच का नियम, दाएँ हाथ का नियम, कोणीय वेग, कोणीय त्वरण, रेखीय वेग, बल आघूर्ण (ऐंठन), कोणीय संवेग, यांत्रिक संतुलन, स्थानांतरीय संतुलन, घूर्णी संतुलन, बलयुग्म, आघूर्णों का सिद्धांत, उत्तोलक, आलंब, भार भुजा, प्रयास भुजा, यांत्रिक लाभ, तुलादंड, गुरुत्व केन्द्र, जड़त्व आघूर्ण, परिभ्रमण त्रिज्या, वलय, चकती, छड़, खोखला बेलन, ठोस बेलन, ठोस गोला, व्यास, गतिपालक पहिया, घुमाऊ कुर्सी, कलाबाज. The current khph106 reprint does not cover the axes theorems; समांतर अक्षों का प्रमेय and लंबवत् अक्षों का प्रमेय follow standard Hindi-medium usage and should be checked by a reviewer. Other wording is ours.",
   "id": "phy.rotational-motion.angular-velocity:deep_dive",
   "topic": "phy.rotational-motion.angular-velocity",
@@ -36,6 +43,7 @@
         "phy.rotational-motion.angular-velocity:dd:03",
         "phy.rotational-motion.angular-velocity:dd:04",
         "phy.rotational-motion.angular-velocity:dd:05",
+        "phy.rotational-motion.angular-velocity:dd:09",
         "phy.rotational-motion.angular-velocity:dd:06",
         "phy.rotational-motion.angular-velocity:dd:07",
         "phy.rotational-motion.angular-velocity:dd:08"
@@ -274,6 +282,57 @@
       }
     },
     {
+      "id": "phy.rotational-motion.angular-velocity:dd:09",
+      "type": "derivation",
+      "concepts": [
+        "phy.rotational-motion.angular-velocity.core.rotation-basics"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Tangential acceleration",
+        "hi": "स्पर्शरेखीय त्वरण"
+      },
+      "steps": [
+        {
+          "latex": "v = \\omega r",
+          "say": {
+            "en": "A particle at distance r from the axis moves round its circle at speed $v = \\omega r$.",
+            "hi": "अक्ष से r दूरी पर स्थित कण अपने वृत्त पर $v = \\omega r$ चाल से चलता है।"
+          },
+          "why": {
+            "en": "In a rigid body turning about a fixed axis, r does not change.",
+            "hi": "स्थिर अक्ष के परितः घूमते दृढ़ पिंड में r नहीं बदलता।"
+          }
+        },
+        {
+          "latex": "a_t = \\frac{dv}{dt} = r\\frac{d\\omega}{dt}",
+          "say": {
+            "en": "The tangential acceleration $a_t$ is the rate at which this speed changes along the circle. Only $\\omega$ changes, so r stays outside the derivative.",
+            "hi": "स्पर्शरेखीय त्वरण (tangential acceleration) $a_t$ वृत्त के अनुदिश इस चाल के बदलने की दर है। केवल $\\omega$ बदलता है, अतः r अवकलज के बाहर रहता है।"
+          },
+          "why": null
+        },
+        {
+          "latex": "a_t = r\\alpha",
+          "say": {
+            "en": "Since $\\alpha = d\\omega/dt$, the tangential acceleration is r times the angular acceleration. Every particle has the same $\\alpha$, but $a_t$ grows with r.",
+            "hi": "चूँकि $\\alpha = d\\omega/dt$, स्पर्शरेखीय त्वरण कोणीय त्वरण का r गुना है। हर कण का $\\alpha$ समान है, पर $a_t$ दूरी r के साथ बढ़ता है।"
+          },
+          "why": {
+            "en": "$a_t$ changes the speed. The particle also has a centripetal acceleration $\\omega^2 r$ towards the axis, which changes only the direction of motion.",
+            "hi": "$a_t$ चाल बदलता है। कण का अक्ष की ओर अभिकेंद्र त्वरण $\\omega^2 r$ भी होता है, जो केवल गति की दिशा बदलता है।"
+          }
+        }
+      ],
+      "source": {
+        "kind": "openstax",
+        "ref": "OpenStax University Physics Volume 1, §10.3 Relating Angular and Translational Quantities (tangential acceleration)",
+        "url": "https://openstax.org/books/university-physics-volume-1/pages/10-3-relating-angular-and-translational-quantities",
+        "retrieved": "2026-11-01",
+        "pages": "Table 10.3, Example 10.7, Eq. 10.14"
+      }
+    },
+    {
       "id": "phy.rotational-motion.angular-velocity:dd:06",
       "type": "question",
       "concepts": [
@@ -306,6 +365,10 @@
         {
           "en": "$\\vec{\\omega}$ points along the axis by the right-hand rule; $\\alpha = d\\omega/dt$.",
           "hi": "$\\vec{\\omega}$ दाएँ हाथ के नियम से अक्ष के अनुदिश है; $\\alpha = d\\omega/dt$।"
+        },
+        {
+          "en": "Tangential acceleration $a_t = r\\alpha$: all particles share one $\\alpha$, and $a_t$ is larger farther from the axis.",
+          "hi": "स्पर्शरेखीय त्वरण $a_t = r\\alpha$: सभी कणों का $\\alpha$ एक ही है, और अक्ष से दूर $a_t$ अधिक है।"
         }
       ]
     }

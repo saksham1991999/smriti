@@ -106,7 +106,11 @@ KINDS: dict[str, KindSpec] = {
     "billing_issue": KindSpec("transactional", ("NTF-01.billing_issue",), deep_link="/pro/fix"),
     "trial_ending": KindSpec("transactional", ("NTF-01.trial_ending",), deep_link="/pro/manage"),
     "export_ready": KindSpec(
-        "transactional", ("NTF-01.export_ready",), deep_link="/books/{export_id}"
+        "transactional", ("NTF-01.export_ready",), deep_link="/exports/{export_id}"
+    ),
+    # A DPDP data copy (services/exports.py); the same screen, its own line of copy.
+    "data_export_ready": KindSpec(
+        "transactional", ("NTF-01.data_export_ready",), deep_link="/exports/{export_id}"
     ),
     "consent_decided": KindSpec(
         "transactional",
@@ -136,7 +140,7 @@ KINDS: dict[str, KindSpec] = {
     ),
     # Live mocks the student registered for (practice §6.11, me-money §6.3).
     "mock_reminder": KindSpec(
-        "exam_alert", ("NTF-01.mock_reminder",), deep_link="/mock/{mock_id}", ttl=timedelta(hours=2)
+        "exam_alert", ("NTF-01.mock_reminder",), deep_link="/live/{mock_id}", ttl=timedelta(hours=2)
     ),
     # Parent mode (me-money §4.7): the SET-15 weekly report and the SET-19 time request.
     "parent_weekly_report": KindSpec(

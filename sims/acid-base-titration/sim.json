@@ -1,0 +1,110 @@
+{
+  "schema": "sim@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "sims/acid-base-titration/manifest.json (the bundle's own manifest, version 1.0.0)",
+      "url": null
+    }
+  ],
+  "authored_by": "skill:sim-builder",
+  "reviewed_by": null,
+  "updated": "2026-11-01",
+  "notes": "Content-side manifest backfilled for the existing bundle; params and measurements copied from manifest.json (version 1.0.0). The bundle's manifest.json listed concept ids that are not in the graph; both files now use the existing concepts; the old ids map to existing concepts as follows: chem.equilibrium.acid-base-titration and chem.equilibrium.indicators -> chem.practical-chemistry.titrimetry.core.titrations (its summary covers the choice of indicator), chem.equilibrium.ph-scale -> chem.equilibrium.acid-base-ionisation.core.water-ionisation-ph. Awaiting review.",
+  "id": "acid-base-titration",
+  "version": "1.0.0",
+  "title": {
+    "en": "Acid–base titration",
+    "hi": "अम्ल-क्षार अनुमापन"
+  },
+  "origin": "own",
+  "licence": "owned",
+  "attribution": null,
+  "entry": "index.html",
+  "bridge_version": 1,
+  "locales": [
+    "en",
+    "hi"
+  ],
+  "params_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "analyte": {
+        "type": "string",
+        "enum": [
+          "strong",
+          "weak"
+        ],
+        "default": "strong"
+      },
+      "indicator": {
+        "type": "string",
+        "enum": [
+          "phenolphthalein",
+          "methyl_orange",
+          "bromothymol_blue"
+        ],
+        "default": "phenolphthalein"
+      },
+      "acidConc": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 1,
+        "default": 0.1
+      },
+      "acidVolume": {
+        "type": "number",
+        "minimum": 5,
+        "maximum": 50,
+        "default": 25
+      },
+      "baseConc": {
+        "type": "number",
+        "minimum": 0.01,
+        "maximum": 1,
+        "default": 0.1
+      },
+      "buretteCapacity": {
+        "type": "number",
+        "minimum": 10,
+        "maximum": 100,
+        "default": 50
+      }
+    }
+  },
+  "measurements": [
+    {
+      "name": "volume_added",
+      "unit": "mL",
+      "label": {
+        "en": "Base added",
+        "hi": "मिलाया गया क्षार"
+      }
+    },
+    {
+      "name": "burette_reading",
+      "unit": "mL",
+      "label": {
+        "en": "Burette reading",
+        "hi": "ब्यूरेट रीडिंग"
+      }
+    },
+    {
+      "name": "ph",
+      "unit": null,
+      "label": {
+        "en": "pH",
+        "hi": "pH"
+      }
+    }
+  ],
+  "aspect": "4:3",
+  "size_bytes": 366181,
+  "supports_low_power": true,
+  "concepts": [
+    "chem.practical-chemistry.titrimetry.core.titrations",
+    "chem.equilibrium.acid-base-ionisation.core.water-ionisation-ph"
+  ]
+}

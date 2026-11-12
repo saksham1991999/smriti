@@ -128,13 +128,22 @@ function walk(value: unknown, field: string | null, into: Map<string, { tex: str
   }
 }
 
-/** Render every key collected from a value into the bundle's math map (sorted by key). */
-export function buildMathMap(value: unknown): Record<string, RenderedMath> {
+/**
+ * Render every key collected from a value into the bundle's math map (sorted by key). With
+ * `onError`, a formula that does not render is left out and reported instead of failing the
+ * build; the player then shows its TeX source.
+ */
+export function buildMathMap(value: unknown, onError?: (e: MathError) => void): Record<string, RenderedMath> {
   const found = collectMath(value);
   const out: Record<string, RenderedMath> = {};
   for (const key of [...found.keys()].sort()) {
     const { tex, display } = found.get(key) as { tex: string; display: boolean };
-    out[key] = renderMath(tex, display);
+    try {
+      out[key] = renderMath(tex, display);
+    } catch (e) {
+      if (!onError || !(e instanceof MathError)) throw e;
+      onError(e);
+    }
   }
   return out;
 }

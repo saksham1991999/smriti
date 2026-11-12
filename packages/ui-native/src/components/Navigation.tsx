@@ -39,7 +39,7 @@ export function TabBar({ items, activeKey, onSelect, testID, style }: TabBarProp
             style={{ flex: 1, minHeight: 48, alignItems: "center", gap: 3 }}
           >
             <View style={{ width: 44, height: 28, borderRadius: 14, alignItems: "center", justifyContent: "center", backgroundColor: on ? c.primaryTint : "transparent" }}>
-              <Icon name={it.icon} weight={on ? "fill" : "bold"} color={on ? "primary" : "inkMuted"} />
+              <Icon name={it.icon} weight={on ? "fill" : "bold"} color={on ? "primary" : "inkMuted"} still={!on} />
             </View>
             <Text variant="caption" numberOfLines={1} tone={on ? "primary" : "muted"} style={[bold, { fontSize: 11, lineHeight: 14 }]}>
               {it.label}
@@ -84,7 +84,7 @@ export function SidebarNav({ items, activeKey, onSelect, header, footer, testID,
             onPress={() => onSelect(it.key)}
             style={{ height: 48, flexDirection: "row", alignItems: "center", gap: 12, borderRadius: 14, paddingHorizontal: 12, backgroundColor: on ? c.primaryTint : "transparent" }}
           >
-            <Icon name={it.icon} weight={on ? "fill" : "bold"} color={on ? "primaryText" : "inkMuted"} />
+            <Icon name={it.icon} weight={on ? "fill" : "bold"} color={on ? "primaryText" : "inkMuted"} still={!on} />
             <Text variant="label" tone={on ? "primary" : "muted"} style={[bold, { flex: 1 }]}>
               {it.label}
             </Text>
@@ -113,10 +113,11 @@ export interface TopBarProps extends TopBarContract {
 export function TopBar({ title, onBack, backIcon = "CaretLeft", actions, leading, trailing, testID, style }: TopBarProps) {
   const { t } = useUI();
   return (
-    <View testID={testID} style={[{ height: 56, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 12 }, style]}>
+    <View testID={testID} style={[{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 12, paddingVertical: 4 }, style]}>
       {leading ?? (onBack ? <IconButton icon={backIcon} label={backIcon === "X" ? t("common.close") : t("common.back")} onPress={onBack} size={48} /> : null)}
       {title ? (
-        <Text variant="title" heading numberOfLines={1} style={{ flex: 1 }}>
+        // Two lines so a longer Hindi title wraps instead of being cut; the bar grows to fit.
+        <Text variant="title" heading numberOfLines={2} style={{ flex: 1 }}>
           {title}
         </Text>
       ) : (

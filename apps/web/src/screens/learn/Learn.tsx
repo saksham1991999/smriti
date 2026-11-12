@@ -26,7 +26,6 @@ export function SubjectScreen() {
   const { t } = useI18n();
   const navigate = useNavigate();
   const catalog = useCatalog();
-  const placement = usePreparedCheck("placement", subjectId);
   const statuses = useTopicStatuses().data;
   const [filter, setFilter] = useState("all");
   const back = useBack(() => void navigate({ to: "/learn" }));
@@ -44,7 +43,8 @@ export function SubjectScreen() {
     <div className="flex flex-col gap-4 pb-6" data-subject={subject.family} data-testid="lrn-01">
       <TopBar title={subject.name} onBack={back} />
       <div className="flex flex-col gap-4 px-4 md:px-8">
-        {(placement.data || placement.isError) && <Button variant="ghost" label={t("learn:LRN-01.overflow.3")} onPress={() => void navigate({ to: "/check/$kind/$scopeId", params: { kind: "placement", scopeId: subjectId } })} testID="subject-find-level" />}
+        {/* From the manifest: the check loads its practice bundles only when opened (CheckScreen). */}
+        {subject.chapters.some((c) => c.topics.some((x) => x.practiceCount > 0)) && <Button variant="ghost" label={t("learn:LRN-01.overflow.3")} onPress={() => void navigate({ to: "/check/$kind/$scopeId", params: { kind: "placement", scopeId: subjectId } })} testID="subject-find-level" />}
         <ProgressBar value={total ? done / total : 0} label={t("learn:LRN-01.progress", { done, total, percent: Math.round(total ? (done / total) * 100 : 0) })} valueText={t("learn:LRN-01.progress", { done, total, percent: Math.round(total ? (done / total) * 100 : 0) })} />
         <Text variant="caption" tone="muted">
           {t("learn:LRN-01.progress", { done, total, percent: Math.round(total ? (done / total) * 100 : 0) })}

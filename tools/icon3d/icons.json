@@ -1,0 +1,571 @@
+{
+ "$description": "Smriti 3D icons (DESIGN.md §5 Icons). One entry per icon: the object Agnes draws, its main colour (from packages/tokens/tokens.json), the motion strategy and words for tools/icon3d/icon3d/motion.py, and the Phosphor name it replaces (feature icons) or the subject id (subject-{id}). Assets: icon3d-{name}.webp (static, bundled in the app) and icon3d-{name}.anim.webp (loop, CDN).",
+ "icons": [
+  {
+   "name": "xp",
+   "object": "chunky lightning bolt",
+   "colour": "warm amber yellow (#F5A300) with a lighter golden highlight",
+   "strategy": "surface",
+   "motion": "a bright glint of light runs down the bolt from its top point to its bottom point, and two tiny sparks flick off the tip and fade",
+   "energy": "calm",
+   "emit": true,
+   "phosphor": "Lightning",
+   "alt": {
+    "en": "A shining yellow lightning bolt",
+    "hi": "चमकता पीला बिजली का निशान"
+   }
+  },
+  {
+   "name": "gems",
+   "object": "faceted gemstone cut like a rounded diamond",
+   "colour": "sky blue (#2BB5E8) with white highlights",
+   "strategy": "surface",
+   "motion": "a sharp sparkle of light travels across the facets one after another and a tiny star glint winks at the top corner",
+   "emit": true,
+   "phosphor": "Diamond",
+   "alt": {
+    "en": "A sparkling blue gem",
+    "hi": "चमकता नीला रत्न"
+   }
+  },
+  {
+   "name": "streak",
+   "object": "small sprouting plant with three rounded leaves in a terracotta pot",
+   "colour": "fresh leaf green (#2FB463) leaves and a warm terracotta pot",
+   "strategy": "part",
+   "motion": "the leaves sway gently one after another as if in a light breeze, each slightly out of step, while the pot stays still",
+   "phosphor": "Plant",
+   "alt": {
+    "en": "A young plant in a pot",
+    "hi": "गमले में छोटा पौधा"
+   }
+  },
+  {
+   "name": "star",
+   "object": "plump rounded five-pointed star",
+   "colour": "golden yellow (#F5A300)",
+   "strategy": "native",
+   "motion": "it twinkles: the points brighten in turn and a glint travels across the surface",
+   "phosphor": "Star",
+   "alt": {
+    "en": "A golden star",
+    "hi": "सुनहरा तारा"
+   }
+  },
+  {
+   "name": "gift",
+   "object": "gift box with a ribbon bow on the lid",
+   "colour": "cobalt blue (#3557E8) box with a golden yellow ribbon",
+   "strategy": "event",
+   "motion": "the lid pops up a little, a few tiny sparkles twinkle out of the gap, and the lid settles back down",
+   "emit": true,
+   "phosphor": "Gift",
+   "alt": {
+    "en": "A wrapped gift box",
+    "hi": "सजा हुआ उपहार का डिब्बा"
+   }
+  },
+  {
+   "name": "timer",
+   "object": "round stopwatch with a button on top and a single clock hand pointing straight up on a plain face, no numbers or tick marks",
+   "colour": "warm orange (#F08C00) case with a cream face and no numbers",
+   "strategy": "part",
+   "motion": "the single hand sweeps steadily once around the face while the case stays still",
+   "phosphor": "Timer",
+   "alt": {
+    "en": "A stopwatch",
+    "hi": "स्टॉपवॉच"
+   }
+  },
+  {
+   "name": "freeze",
+   "object": "rounded snowflake crystal",
+   "colour": "ice blue (#2BB5E8) and white",
+   "strategy": "event",
+   "motion": "a bright frosty shimmer sweeps across the whole snowflake, the snowflake turns a quarter turn, and sparkling frost glints pop at each tip and fade",
+   "emit": true,
+   "phosphor": "Snowflake",
+   "alt": {
+    "en": "An ice-blue snowflake",
+    "hi": "बर्फ़-नीला हिमकण"
+   },
+   "energy": "calm"
+  },
+  {
+   "name": "goal",
+   "object": "small flag on a short pole planted in a round base",
+   "colour": "warm red-orange (#E8590C) flag and a cream pole",
+   "strategy": "part",
+   "motion": "the flag cloth ripples gently in a breeze while the pole and base stay still",
+   "phosphor": "Flag",
+   "alt": {
+    "en": "A small flag on a pole",
+    "hi": "डंडे पर छोटा झंडा"
+   }
+  },
+  {
+   "name": "target",
+   "object": "round archery target with three rings and a dart in the centre",
+   "colour": "cobalt blue (#3557E8) and white rings with a red-orange dart",
+   "strategy": "event",
+   "motion": "the dart wobbles quickly from a fresh hit and settles, and the rings flash once",
+   "phosphor": "Target",
+   "alt": {
+    "en": "A target with a dart in the centre",
+    "hi": "बीच में तीर लगा निशाना"
+   }
+  },
+  {
+   "name": "rocket",
+   "object": "small rounded toy rocket pointing up",
+   "colour": "white body with cobalt blue (#3557E8) fins and a round window",
+   "strategy": "part",
+   "motion": "the small flame under the rocket flickers and licks while the rocket body holds still",
+   "phosphor": "Rocket",
+   "alt": {
+    "en": "A small rocket",
+    "hi": "छोटा रॉकेट"
+   }
+  },
+  {
+   "name": "flashcards",
+   "object": "small fanned stack of three blank rounded flashcards",
+   "colour": "cobalt blue (#3557E8), golden yellow and leaf green cards",
+   "strategy": "event",
+   "motion": "the top card lifts and flips over once and settles back on the stack",
+   "phosphor": "Cards",
+   "alt": {
+    "en": "A stack of flashcards",
+    "hi": "फ़्लैशकार्ड की गड्डी"
+   }
+  },
+  {
+   "name": "revision",
+   "object": "closed hardback book with a ribbon bookmark hanging out",
+   "colour": "rose pink (#C2255C) cover with a golden ribbon",
+   "strategy": "part",
+   "motion": "the book opens a little and its pages flutter, the ribbon bookmark swings out and back, and the book closes to rest",
+   "phosphor": "BookBookmark",
+   "alt": {
+    "en": "A book with a ribbon bookmark",
+    "hi": "रिबन वाले बुकमार्क के साथ किताब"
+   },
+   "energy": "calm"
+  },
+  {
+   "name": "book",
+   "object": "open book with blank pages",
+   "colour": "cobalt blue (#3557E8) cover and cream pages",
+   "strategy": "part",
+   "motion": "one page lifts, turns over and settles while the covers stay still",
+   "phosphor": "BookOpen",
+   "alt": {
+    "en": "An open book",
+    "hi": "खुली किताब"
+   }
+  },
+  {
+   "name": "brain",
+   "object": "soft rounded brain",
+   "colour": "soft coral pink (#FF8FA3)",
+   "strategy": "surface",
+   "motion": "a gentle wave of light travels across the folds from front to back, and two tiny sparks wink above it",
+   "emit": true,
+   "phosphor": "Brain",
+   "alt": {
+    "en": "A brain",
+    "hi": "दिमाग"
+   }
+  },
+  {
+   "name": "mic",
+   "object": "rounded studio microphone on a small stand",
+   "colour": "cobalt blue (#3557E8) head and a white stand",
+   "strategy": "surface",
+   "motion": "soft rings of light pulse outward on the mesh head one after another and fade",
+   "phosphor": "Microphone",
+   "alt": {
+    "en": "A microphone",
+    "hi": "माइक्रोफ़ोन"
+   }
+  },
+  {
+   "name": "plan",
+   "object": "desk calendar page with a big green tick",
+   "colour": "white page, cobalt blue (#3557E8) binding rings and a leaf green tick, no numbers or letters",
+   "strategy": "event",
+   "motion": "the green tick pops in with a small squash, holds, and shrinks back",
+   "phosphor": "CalendarCheck",
+   "alt": {
+    "en": "A calendar page with a tick",
+    "hi": "सही के निशान वाला कैलेंडर पन्ना"
+   }
+  },
+  {
+   "name": "chat",
+   "object": "rounded speech bubble with three dots inside",
+   "colour": "cobalt blue (#3557E8) bubble with white dots",
+   "strategy": "part",
+   "motion": "the three dots inside bounce up one after another in a wave while the bubble stays still",
+   "phosphor": "ChatCircleText",
+   "alt": {
+    "en": "A speech bubble",
+    "hi": "बातचीत का बुलबुला"
+   }
+  },
+  {
+   "name": "idea",
+   "object": "rounded light bulb",
+   "colour": "warm golden yellow (#FFC53D) glass with a grey base",
+   "strategy": "event",
+   "motion": "the bulb switches on with a soft warm glow from inside, holds, and dims again",
+   "phosphor": "Lightbulb",
+   "alt": {
+    "en": "A light bulb",
+    "hi": "बल्ब"
+   }
+  },
+  {
+   "name": "bell",
+   "object": "rounded notification bell",
+   "colour": "golden yellow (#F5A300)",
+   "strategy": "event",
+   "motion": "the bell rings: the body tilts and the clapper swings inside it, the swing decaying, then rest",
+   "phosphor": "Bell",
+   "alt": {
+    "en": "A notification bell",
+    "hi": "सूचना की घंटी"
+   }
+  },
+  {
+   "name": "clap",
+   "object": "two cartoon hands clapping, medium brown skin, no arms",
+   "colour": "warm medium brown skin",
+   "strategy": "event",
+   "motion": "the hands clap together twice quickly with a tiny burst of sparkle between them, then rest apart",
+   "emit": true,
+   "phosphor": "HandsClapping",
+   "alt": {
+    "en": "Two hands clapping",
+    "hi": "ताली बजाते दो हाथ"
+   }
+  },
+  {
+   "name": "home",
+   "object": "small rounded cottage house with a pitched roof, a front door and one square window",
+   "colour": "cobalt blue (#3557E8) roof and cream walls",
+   "strategy": "event",
+   "motion": "the round window lights up bright warm yellow, the door swings open a little and closes, and the light fades again",
+   "phosphor": "House",
+   "alt": {
+    "en": "A small house",
+    "hi": "छोटा घर"
+   },
+   "energy": "calm"
+  },
+  {
+   "name": "labs",
+   "object": "rounded microscope",
+   "colour": "cobalt blue (#3557E8) body with white details",
+   "strategy": "part",
+   "motion": "the focus knob turns a little and the small lens light blinks on and off",
+   "phosphor": "Flask",
+   "alt": {
+    "en": "A microscope",
+    "hi": "सूक्ष्मदर्शी"
+   }
+  },
+  {
+   "name": "practice",
+   "object": "exam sheet clipped to a clipboard with a pencil, blank lines, no writing",
+   "colour": "white sheet, leaf green (#1F9D55) clipboard and a yellow pencil",
+   "strategy": "event",
+   "motion": "the pencil taps the sheet and a green tick mark pops onto it, then fades",
+   "phosphor": "Exam",
+   "alt": {
+    "en": "A clipboard with an exam sheet and a pencil",
+    "hi": "परीक्षा पत्र और पेंसिल वाला क्लिपबोर्ड"
+   }
+  },
+  {
+   "name": "friends",
+   "object": "three rounded friendly toy figures standing together, no faces",
+   "colour": "cobalt blue (#3557E8), leaf green and warm orange figures",
+   "strategy": "event",
+   "motion": "the three figures hop slightly one after another and settle",
+   "phosphor": "UsersThree",
+   "alt": {
+    "en": "Three friends standing together",
+    "hi": "साथ खड़े तीन दोस्त"
+   }
+  },
+  {
+   "name": "me",
+   "object": "rounded head-and-shoulders profile bust, no face",
+   "colour": "cobalt blue (#3557E8)",
+   "strategy": "surface",
+   "motion": "a soft highlight sweeps across the bust from left to right",
+   "phosphor": "UserCircle",
+   "alt": {
+    "en": "A profile figure",
+    "hi": "प्रोफ़ाइल आकृति"
+   }
+  },
+  {
+   "name": "subject-phy",
+   "object": "atom with three orbits and a round nucleus",
+   "colour": "cobalt blue (#3557E8)",
+   "strategy": "native",
+   "motion": "the small electrons travel along their orbits at different speeds while the nucleus stays put",
+   "alt": {
+    "en": "An atom",
+    "hi": "परमाणु"
+   }
+  },
+  {
+   "name": "subject-chem",
+   "object": "round-bottom glass flask with bubbling liquid",
+   "colour": "violet purple (#7B4DDB)",
+   "strategy": "native",
+   "motion": "small bubbles rise through the liquid and pop at the surface, each one out of step",
+   "alt": {
+    "en": "A flask with bubbling liquid",
+    "hi": "बुलबुले वाले द्रव का फ़्लास्क"
+   }
+  },
+  {
+   "name": "subject-bio",
+   "object": "DNA double helix",
+   "colour": "leaf green (#1F9D55)",
+   "strategy": "surface",
+   "motion": "a band of light travels up the helix along the rungs",
+   "alt": {
+    "en": "A DNA double helix",
+    "hi": "डीएनए दोहरी कुंडली"
+   }
+  },
+  {
+   "name": "subject-math",
+   "object": "drawing compass standing open",
+   "colour": "warm orange (#E8590C)",
+   "strategy": "event",
+   "motion": "the compass leg swings a short arc and back",
+   "alt": {
+    "en": "A drawing compass",
+    "hi": "परकार"
+   }
+  },
+  {
+   "name": "subject-history",
+   "object": "ancient clay pot with a rolled scroll leaning on it",
+   "colour": "ochre amber (#B7791F)",
+   "strategy": "surface",
+   "motion": "a warm sheen travels across the pot and the scroll's edge lifts a little and settles",
+   "alt": {
+    "en": "An ancient clay pot and a scroll",
+    "hi": "प्राचीन मिट्टी का घड़ा और पांडुलिपि"
+   }
+  },
+  {
+   "name": "subject-geography",
+   "object": "globe on a small stand, oceans and land as simple shapes",
+   "colour": "ochre amber (#B7791F) stand with soft blue oceans and green land",
+   "strategy": "part",
+   "motion": "the globe turns slowly on its axis while the stand stays still",
+   "alt": {
+    "en": "A globe on a stand",
+    "hi": "स्टैंड पर ग्लोब"
+   }
+  },
+  {
+   "name": "subject-social",
+   "object": "folded paper map with a round pin standing in it, no text",
+   "colour": "ochre amber (#B7791F)",
+   "strategy": "event",
+   "motion": "the pin bounces in place once and settles",
+   "alt": {
+    "en": "A folded map with a pin",
+    "hi": "पिन लगा मुड़ा हुआ नक्शा"
+   }
+  },
+  {
+   "name": "subject-art-culture",
+   "object": "traditional Indian clay oil lamp (diya) with a small flame",
+   "colour": "ochre amber (#B7791F)",
+   "strategy": "native",
+   "motion": "the small flame flickers and licks upward while the lamp stays still",
+   "alt": {
+    "en": "A clay oil lamp (diya)",
+    "hi": "मिट्टी का दीया"
+   }
+  },
+  {
+   "name": "subject-polity",
+   "object": "domed government building with columns and wide steps",
+   "colour": "deep teal (#0E7C93)",
+   "strategy": "surface",
+   "motion": "a soft sunlight sheen travels across the dome and the columns",
+   "alt": {
+    "en": "A domed government building",
+    "hi": "गुंबद वाला सरकारी भवन"
+   }
+  },
+  {
+   "name": "subject-economy",
+   "object": "rounded piggy bank with a plain gold coin going into the slot, the coin completely blank with no symbol or marking",
+   "colour": "deep teal (#0E7C93) piggy bank and a gold coin",
+   "strategy": "event",
+   "motion": "the coin drops into the slot, the piggy bank squashes slightly and springs back",
+   "alt": {
+    "en": "A piggy bank with a coin",
+    "hi": "सिक्के के साथ गुल्लक"
+   }
+  },
+  {
+   "name": "subject-environment",
+   "object": "small Earth globe with a green leaf curling around it",
+   "colour": "leaf green (#1F9D55)",
+   "strategy": "part",
+   "motion": "the globe turns slowly on its axis while the leaf sways and flexes clearly back and forth",
+   "alt": {
+    "en": "The Earth with a green leaf",
+    "hi": "हरी पत्ती के साथ पृथ्वी"
+   },
+   "energy": "calm"
+  },
+  {
+   "name": "subject-science-tech",
+   "object": "small satellite with two solar panels",
+   "colour": "cobalt blue (#3557E8)",
+   "strategy": "part",
+   "motion": "the solar panels catch a glint of light and the antenna light blinks",
+   "alt": {
+    "en": "A satellite",
+    "hi": "उपग्रह"
+   }
+  },
+  {
+   "name": "subject-english",
+   "object": "feather quill pen standing in a round inkpot",
+   "colour": "rose pink (#C2255C)",
+   "strategy": "part",
+   "motion": "the feather tip sways gently while the inkpot stays still",
+   "alt": {
+    "en": "A quill pen in an inkpot",
+    "hi": "दवात में पंख वाली क़लम"
+   }
+  },
+  {
+   "name": "subject-hindi",
+   "object": "traditional reed pen (kalam) resting in a small brass inkpot",
+   "colour": "rose pink (#C2255C) inkpot with a natural reed pen",
+   "strategy": "surface",
+   "motion": "a warm sheen travels along the reed pen and the ink surface ripples once",
+   "alt": {
+    "en": "A reed pen in a brass inkpot",
+    "hi": "पीतल की दवात में सरकंडे की क़लम"
+   }
+  },
+  {
+   "name": "subject-reasoning",
+   "object": "single rounded jigsaw puzzle piece",
+   "colour": "rose pink (#C2255C)",
+   "strategy": "surface",
+   "motion": "a band of light sweeps across the piece and its edges shimmer",
+   "alt": {
+    "en": "A jigsaw puzzle piece",
+    "hi": "पहेली का टुकड़ा"
+   }
+  },
+  {
+   "name": "subject-quant",
+   "object": "small wooden abacus with rows of beads",
+   "colour": "warm orange (#E8590C) beads on a wooden frame",
+   "strategy": "part",
+   "motion": "a few beads slide along their rods one after another, out of step, and slide back",
+   "alt": {
+    "en": "An abacus",
+    "hi": "गिनतारा (अबेकस)"
+   }
+  },
+  {
+   "name": "subject-gk",
+   "object": "rounded magnifying glass",
+   "colour": "deep teal (#0E7C93) handle with a clear glass lens",
+   "strategy": "surface",
+   "motion": "a glint of light slides across the lens",
+   "alt": {
+    "en": "A magnifying glass",
+    "hi": "आवर्धक लेंस"
+   }
+  },
+  {
+   "name": "subject-computer",
+   "object": "small rounded laptop with a blank glowing screen",
+   "colour": "cobalt blue (#3557E8)",
+   "strategy": "surface",
+   "motion": "the blank screen glows a little brighter and dims, and a highlight slides across the lid edge",
+   "alt": {
+    "en": "A laptop",
+    "hi": "लैपटॉप"
+   }
+  },
+  {
+   "name": "subject-current-affairs",
+   "object": "rolled newspaper with blank columns and no letters",
+   "colour": "deep teal (#0E7C93) band around white paper",
+   "strategy": "event",
+   "motion": "the paper unrolls a little and rolls back up",
+   "alt": {
+    "en": "A rolled newspaper",
+    "hi": "लिपटा हुआ अख़बार"
+   }
+  },
+  {
+   "name": "subject-international-relations",
+   "object": "dove carrying a small olive branch",
+   "colour": "deep teal (#0E7C93) tinted white dove with a green olive branch",
+   "strategy": "part",
+   "motion": "the dove's wings lift and settle once while its body stays in place",
+   "alt": {
+    "en": "A dove with an olive branch",
+    "hi": "जैतून की टहनी लिए कबूतर"
+   }
+  },
+  {
+   "name": "subject-society",
+   "object": "cluster of three small rounded houses side by side",
+   "colour": "ochre amber (#B7791F)",
+   "strategy": "event",
+   "motion": "the windows light up bright warm yellow one after another, the buildings bounce gently, and the lights fade again",
+   "alt": {
+    "en": "Three small houses",
+    "hi": "तीन छोटे घर"
+   },
+   "energy": "calm"
+  },
+  {
+   "name": "subject-ethics",
+   "object": "balanced weighing scale with two pans",
+   "colour": "deep teal (#0E7C93)",
+   "strategy": "part",
+   "motion": "the two pans dip and rise gently, out of step, and come to rest level",
+   "alt": {
+    "en": "A balanced weighing scale",
+    "hi": "संतुलित तराज़ू"
+   }
+  },
+  {
+   "name": "subject-state",
+   "object": "Indian Rajput-style fort gateway with a pointed arch and two small domed chhatri pavilions on top, sandstone",
+   "colour": "ochre amber (#B7791F)",
+   "strategy": "event",
+   "motion": "a bright warm sunlight sheen sweeps across the whole fort, the small flags on the chhatris flutter, and the light settles back",
+   "alt": {
+    "en": "An old fort gateway",
+    "hi": "पुराने क़िले का द्वार"
+   },
+   "energy": "calm"
+  }
+ ]
+}

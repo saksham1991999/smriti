@@ -1,0 +1,727 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Preamble to the Constitution of India (Berubari Union reference 1960; Kesavananda; LIC of India 1995; Bommai holdings) [facts.md S4]",
+      "url": "https://en.wikipedia.org/wiki/Preamble_to_the_Constitution_of_India",
+      "retrieved": "2026-10-25"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Kesavananda Bharati v. State of Kerala (bench of thirteen, majority 7 to 6, judgment 24 April 1973) [facts.md S5]",
+      "url": "https://en.wikipedia.org/wiki/Kesavananda_Bharati_v._State_of_Kerala",
+      "retrieved": "2026-10-25"
+    },
+    {
+      "kind": "other",
+      "ref": "Vajiram and Ravi: Salient Features of Indian Constitution (Minerva Mills; judicial review in basic structure) [facts.md S6]",
+      "url": "https://vajiramandravi.com/current-affairs/salient-features-of-indian-constitution/",
+      "retrieved": "2026-10-25"
+    },
+    {
+      "kind": "other",
+      "ref": "LIC of India v. Consumer Education and Research Centre (1995), judgment dated 10 May 1995 (Preamble integral part, not enforceable)",
+      "url": "https://indiankanoon.org/doc/1513693/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/formulas/ga-static-core.md, not public) [facts.md S1]",
+      "retrieved": "2026-10-25"
+    },
+    {
+      "kind": "pyq",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/questions/by-subject/ga.jsonl, not public): 2025 PYQ chronology Golaknath, Kesavananda, Minerva Mills [facts.md S3]",
+      "retrieved": "2026-10-25"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run B of 2 (questions) for preamble-cases. Every fact comes from facts.md F46501 to F46512 and is re-derived per question. Ids 0001 to 0003 are referenced by deep dive cards dd:08 (0001), dd:12 (0002) and dd:15 (0003). Ids 0004 and 0005 are referenced by quick revision cards qr:03 (0004) and qr:04 (0005). Concept lic-and-rule.descriptions (F46511) has no question: its attribution is not verified, see the run report. Answer letters: a 4, b 4, c 4, d 3.",
+  "topic": "polity.preamble-features-sources.preamble-cases",
+  "questions": [
+    {
+      "id": "q.polity.preamble-features-sources.preamble-cases.0001",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-cases.kesavananda.overrule", "weight": 1 }
+      ],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which case overruled the 1960 Berubari opinion and held that the Preamble is part of the Constitution?",
+        "hi": "किस मामले में सर्वोच्च न्यायालय ने 1960 की बेरुबाड़ी राय को पलटकर कहा कि उद्देशिका संविधान का हिस्सा है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Kesavananda Bharati (1973)", "hi": "केशवानंद भारती (1973)" } },
+        { "id": "b", "text": { "en": "Golaknath (1967)", "hi": "गोलकनाथ (1967)" } },
+        { "id": "c", "text": { "en": "LIC of India (1995)", "hi": "एलआईसी ऑफ इंडिया (1995)" } },
+        { "id": "d", "text": { "en": "Minerva Mills (1980)", "hi": "मिनर्वा मिल्स (1980)" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [
+        { "en": "Find the case that reversed Berubari, and check its year.", "hi": "वह मामला खोजें जिसने बेरुबाड़ी को पलटा, और उसका वर्ष देखें।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Berubari (1960) said the Preamble is not part of the Constitution. Kesavananda Bharati (1973) reversed that and said it is part of the Constitution.",
+          "hi": "बेरुबाड़ी (1960) ने कहा कि उद्देशिका संविधान का हिस्सा नहीं है। केशवानंद भारती (1973) ने उसे पलटकर कहा कि वह हिस्सा है।"
+        },
+        "steps": [
+          { "en": "Berubari (1960): the Preamble is not part of the Constitution.", "hi": "बेरुबाड़ी (1960): उद्देशिका संविधान का हिस्सा नहीं है।" },
+          { "en": "Kesavananda Bharati (1973): overruled Berubari; the Preamble is part of the Constitution.", "hi": "केशवानंद भारती (1973): बेरुबाड़ी को पलटा; उद्देशिका संविधान का हिस्सा है।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "b", "why": { "en": "Golaknath (1967) dealt with amending fundamental rights, not with whether the Preamble is part of the Constitution.", "hi": "गोलकनाथ (1967) मौलिक अधिकारों में संशोधन से जुड़ा था, इस प्रश्न से नहीं कि उद्देशिका संविधान का हिस्सा है या नहीं।" } },
+          { "option_id": "c", "why": { "en": "LIC (1995) repeated the Kesavananda view. It did not overrule Berubari.", "hi": "एलआईसी (1995) ने केशवानंद वाला मत दोहराया। उसने बेरुबाड़ी को नहीं पलटा।" } },
+          { "option_id": "d", "why": { "en": "Minerva Mills (1980) dealt with judicial review and the basic structure, not with the Preamble's status.", "hi": "मिनर्वा मिल्स (1980) न्यायिक पुनरावलोकन और मूल ढाँचे से जुड़ा था, उद्देशिका की स्थिति से नहीं।" } }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-cases.0002",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-cases.basic-structure.golaknath", "weight": 0.5 },
+        { "id": "polity.preamble-features-sources.preamble-cases.basic-structure.minerva", "weight": 0.5 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "What is the correct order, oldest first, of the Golaknath, Kesavananda and Minerva Mills cases?",
+        "hi": "गोलकनाथ, केशवानंद और मिनर्वा मिल्स मामलों का सही क्रम, सबसे पुराने से, कौन-सा है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Kesavananda (1973), Golaknath (1967), Minerva Mills (1980)", "hi": "केशवानंद (1973), गोलकनाथ (1967), मिनर्वा मिल्स (1980)" } },
+        { "id": "b", "text": { "en": "Golaknath (1967), Kesavananda (1973), Minerva Mills (1980)", "hi": "गोलकनाथ (1967), केशवानंद (1973), मिनर्वा मिल्स (1980)" } },
+        { "id": "c", "text": { "en": "Minerva Mills (1980), Golaknath (1967), Kesavananda (1973)", "hi": "मिनर्वा मिल्स (1980), गोलकनाथ (1967), केशवानंद (1973)" } },
+        { "id": "d", "text": { "en": "Golaknath (1967), Minerva Mills (1980), Kesavananda (1973)", "hi": "गोलकनाथ (1967), मिनर्वा मिल्स (1980), केशवानंद (1973)" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        { "en": "Sort the three years first. Then match the names.", "hi": "पहले तीनों वर्ष छाँटें। फिर नाम मिलाएँ।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Golaknath came in 1967, Kesavananda in 1973 and Minerva Mills in 1980. Sort by year and the order is clear.",
+          "hi": "गोलकनाथ 1967 में आया, केशवानंद 1973 में और मिनर्वा मिल्स 1980 में। वर्ष से छाँटने पर क्रम स्पष्ट हो जाता है।"
+        },
+        "steps": [
+          { "en": "Golaknath 1967, Kesavananda 1973, Minerva Mills 1980.", "hi": "गोलकनाथ 1967, केशवानंद 1973, मिनर्वा मिल्स 1980।" },
+          { "en": "Oldest first: Golaknath, Kesavananda, Minerva Mills.", "hi": "सबसे पुराने से: गोलकनाथ, केशवानंद, मिनर्वा मिल्स।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Kesavananda (1973) came after Golaknath (1967), not before it.", "hi": "केशवानंद (1973) गोलकनाथ (1967) के बाद आया, पहले नहीं।" } },
+          { "option_id": "c", "why": { "en": "Minerva Mills (1980) came last, not first.", "hi": "मिनर्वा मिल्स (1980) सबसे बाद में आया, सबसे पहले नहीं।" } },
+          { "option_id": "d", "why": { "en": "Kesavananda (1973) came before Minerva Mills (1980), not after.", "hi": "केशवानंद (1973) मिनर्वा मिल्स (1980) से पहले आया, बाद में नहीं।" } }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-cases.0003",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-cases.lic-and-rule.integral", "weight": 0.5 },
+        { "id": "polity.preamble-features-sources.preamble-cases.lic-and-rule.settled-rule", "weight": 0.5 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "The LIC of India case (1995) said the Preamble is an integral part of the Constitution. What did the same judgment say about enforcing it?",
+        "hi": "एलआईसी ऑफ इंडिया मामले (1995) ने कहा कि उद्देशिका संविधान का अभिन्न अंग है। उसी निर्णय ने उसे लागू कराने के बारे में क्या कहा?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "It can be enforced in any court, like a fundamental right.", "hi": "उसे किसी भी न्यायालय में मौलिक अधिकार की तरह लागू कराया जा सकता है।" } },
+        { "id": "b", "text": { "en": "Parliament cannot amend it.", "hi": "संसद उसमें संशोधन नहीं कर सकती।" } },
+        { "id": "c", "text": { "en": "It is still not enforceable in a court.", "hi": "फिर भी उसे न्यायालय में लागू नहीं कराया जा सकता।" } },
+        { "id": "d", "text": { "en": "It is a source of power for Parliament to make laws.", "hi": "वह संसद को क़ानून बनाने की शक्ति का स्रोत है।" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        { "en": "Part of the Constitution and enforceable are two separate tests.", "hi": "संविधान का हिस्सा होना और लागू होना दो अलग कसौटियाँ हैं।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The 1995 judgment said two things. The Preamble is part of the Constitution, but a court still cannot enforce it.",
+          "hi": "1995 के निर्णय ने दो बातें कहीं। उद्देशिका संविधान का हिस्सा है, पर न्यायालय फिर भी उसे लागू नहीं करा सकता।"
+        },
+        "steps": [
+          { "en": "Test 1, part of the Constitution: yes (LIC 1995).", "hi": "कसौटी 1, संविधान का हिस्सा: हाँ (एलआईसी 1995)।" },
+          { "en": "Test 2, enforceable in a court: no (LIC 1995).", "hi": "कसौटी 2, न्यायालय में लागू: नहीं (एलआईसी 1995)।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "The judgment said the opposite: the Preamble is not enforceable in a court.", "hi": "निर्णय ने उलटा कहा: उद्देशिका न्यायालय में लागू नहीं कराई जा सकती।" } },
+          { "option_id": "b", "why": { "en": "The Kesavananda ruling (1973) allows amendment of the Preamble, as long as the basic structure is not destroyed.", "hi": "केशवानंद निर्णय (1973) उद्देशिका में संशोधन की अनुमति देता है, जब तक मूल ढाँचा नष्ट न हो।" } },
+          { "option_id": "d", "why": { "en": "The settled rule is that the Preamble is neither a source of power nor a restriction on Parliament.", "hi": "स्थापित नियम है कि उद्देशिका न शक्ति का स्रोत है, न संसद पर प्रतिबंध।" } }
+        ]
+      },
+      "ideal_time_s": 50,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-cases.0004",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-cases.berubari.reference", "weight": 0.5 },
+        { "id": "polity.preamble-features-sources.preamble-cases.kesavananda.overrule", "weight": 0.5 }
+      ],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "The Berubari opinion (1960) and the Kesavananda ruling (1973) gave opposite answers on one question. What was that question?",
+        "hi": "बेरुबाड़ी राय (1960) और केशवानंद निर्णय (1973) ने एक प्रश्न पर उल्टे उत्तर दिए। वह प्रश्न क्या था?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Can Parliament amend fundamental rights?", "hi": "क्या संसद मौलिक अधिकारों में संशोधन कर सकती है?" } },
+        { "id": "b", "text": { "en": "Can the Supreme Court give an opinion on a presidential reference?", "hi": "क्या सर्वोच्च न्यायालय राष्ट्रपति के संदर्भ पर राय दे सकता है?" } },
+        { "id": "c", "text": { "en": "Can Parliament give territory by ordinary law?", "hi": "क्या संसद साधारण क़ानून से क्षेत्र दे सकती है?" } },
+        { "id": "d", "text": { "en": "Is the Preamble part of the Constitution?", "hi": "क्या उद्देशिका संविधान का हिस्सा है?" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [
+        { "en": "Berubari said no. Kesavananda said yes. What did they disagree about?", "hi": "बेरुबाड़ी ने ना कहा, केशवानंद ने हाँ। वे किस बात पर उल्टे थे?" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Both cases asked whether the Preamble is part of the Constitution. Berubari said no and Kesavananda said yes.",
+          "hi": "दोनों मामलों में प्रश्न यह था कि उद्देशिका संविधान का हिस्सा है या नहीं। बेरुबाड़ी ने ना कहा और केशवानंद ने हाँ।"
+        },
+        "steps": [
+          { "en": "Berubari (1960): the Preamble is not part of the Constitution.", "hi": "बेरुबाड़ी (1960): उद्देशिका संविधान का हिस्सा नहीं है।" },
+          { "en": "Kesavananda (1973): the Preamble is part of the Constitution.", "hi": "केशवानंद (1973): उद्देशिका संविधान का हिस्सा है।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Berubari did not decide this question. The Kesavananda basic structure rule is a different point.", "hi": "बेरुबाड़ी ने यह प्रश्न तय नहीं किया था। केशवानंद का मूल ढाँचा नियम एक अलग बिंदु है।" } },
+          { "option_id": "b", "why": { "en": "Both cases did not disagree on this point. Berubari was a reference; Kesavananda was not.", "hi": "इस बिंदु पर दोनों में उल्टे उत्तर नहीं थे। बेरुबाड़ी संदर्भ था; केशवानंद वैसा संदर्भ नहीं था।" } },
+          { "option_id": "c", "why": { "en": "Berubari said no to this, but Kesavananda did not decide it. There was no opposite answer on this point.", "hi": "बेरुबाड़ी ने इससे मना किया, पर केशवानंद ने इसे तय नहीं किया। इस बिंदु पर उल्टा उत्तर नहीं था।" } }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-cases.0005",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-cases.basic-structure.golaknath", "weight": 0.34 },
+        { "id": "polity.preamble-features-sources.preamble-cases.basic-structure.minerva", "weight": 0.33 },
+        { "id": "polity.preamble-features-sources.preamble-cases.basic-structure.bommai", "weight": 0.33 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which set matches each case with its holding correctly?",
+        "hi": "कौन-सा समूह हर मामले को उसके निर्णय से सही ढंग से जोड़ता है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Golaknath: fundamental rights cannot be amended. Minerva Mills: judicial review is part of the basic structure. Bommai: secularism is part of the basic structure.", "hi": "गोलकनाथ: मौलिक अधिकारों में संशोधन नहीं हो सकता। मिनर्वा मिल्स: न्यायिक पुनरावलोकन मूल ढाँचे का भाग है। बोम्मई: पंथनिरपेक्षता मूल ढाँचे का भाग है।" } },
+        { "id": "b", "text": { "en": "Golaknath: secularism is part of the basic structure. Minerva Mills: fundamental rights cannot be amended. Bommai: judicial review is part of the basic structure.", "hi": "गोलकनाथ: पंथनिरपेक्षता मूल ढाँचे का भाग है। मिनर्वा मिल्स: मौलिक अधिकारों में संशोधन नहीं हो सकता। बोम्मई: न्यायिक पुनरावलोकन मूल ढाँचे का भाग है।" } },
+        { "id": "c", "text": { "en": "Golaknath: the Preamble is not part of the Constitution. Minerva Mills: territory can pass by ordinary law. Bommai: Parliament has unlimited power.", "hi": "गोलकनाथ: उद्देशिका संविधान का हिस्सा नहीं है। मिनर्वा मिल्स: क्षेत्र साधारण क़ानून से दिया जा सकता है। बोम्मई: संसद की शक्ति असीमित है।" } },
+        { "id": "d", "text": { "en": "Golaknath: rights can be amended without limit. Minerva Mills: the Preamble is enforceable. Bommai: only the Preamble is basic structure.", "hi": "गोलकनाथ: अधिकारों में असीमित संशोधन हो सकता है। मिनर्वा मिल्स: उद्देशिका लागू हो सकती है। बोम्मई: केवल उद्देशिका मूल ढाँचा है।" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [
+        { "en": "Check each case's holding one at a time. One wrong pair eliminates the option.", "hi": "हर मामले का निर्णय एक-एक करके जाँचें। एक भी ग़लत जोड़ी से विकल्प बाहर हो जाता है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Golaknath said rights cannot be amended. Minerva Mills said judicial review and the balance of rights and directive principles are basic structure. Bommai said secularism is basic structure.",
+          "hi": "गोलकनाथ ने कहा कि अधिकारों में संशोधन नहीं हो सकता। मिनर्वा मिल्स ने कहा कि न्यायिक पुनरावलोकन और अधिकारों तथा नीति निदेशक तत्वों का संतुलन मूल ढाँचा है। बोम्मई ने कहा कि पंथनिरपेक्षता मूल ढाँचा है।"
+        },
+        "steps": [
+          { "en": "Golaknath (1967): fundamental rights cannot be amended.", "hi": "गोलकनाथ (1967): मौलिक अधिकारों में संशोधन नहीं हो सकता।" },
+          { "en": "Minerva Mills (1980): judicial review and the balance of rights and directive principles are basic structure.", "hi": "मिनर्वा मिल्स (1980): न्यायिक पुनरावलोकन और अधिकारों तथा नीति निदेशक तत्वों का संतुलन मूल ढाँचा है।" },
+          { "en": "S.R. Bommai (1994): secularism is basic structure.", "hi": "एस.आर. बोम्मई (1994): पंथनिरपेक्षता मूल ढाँचा है।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "b", "why": { "en": "The first and second holdings are swapped. Secularism is Bommai's holding, not Golaknath's.", "hi": "पहला और दूसरा निर्णय उलट दिए गए हैं। पंथनिरपेक्षता बोम्मई का निर्णय है, गोलकनाथ का नहीं।" } },
+          { "option_id": "c", "why": { "en": "The Preamble is part of the Constitution (Kesavananda 1973). Minerva Mills did not hold a territory rule, and Bommai did not hold that Parliament is unlimited.", "hi": "उद्देशिका संविधान का हिस्सा है (केशवानंद 1973)। मिनर्वा मिल्स ने क्षेत्र का कोई नियम नहीं दिया, और बोम्मई ने संसद को असीमित नहीं कहा।" } },
+          { "option_id": "d", "why": { "en": "Golaknath did not allow unlimited amendment; that is the opposite of its holding. Bommai did not say only the Preamble is basic structure.", "hi": "गोलकनाथ ने असीमित संशोधन की अनुमति नहीं दी थी; यह उसके निर्णय के उलट है। बोम्मई ने केवल उद्देशिका को मूल ढाँचा नहीं कहा।" } }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-cases.0006",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-cases.kesavananda.bench", "weight": 1 }
+      ],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "How many judges sat on the Kesavananda Bharati bench, and what was the vote?",
+        "hi": "केशवानंद भारती पीठ में कितने न्यायाधीश थे, और मत कितने थे?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "7 judges; 7 to 6", "hi": "7 न्यायाधीश; 7 बनाम 6" } },
+        { "id": "b", "text": { "en": "13 judges; 7 to 6", "hi": "13 न्यायाधीश; 7 बनाम 6" } },
+        { "id": "c", "text": { "en": "13 judges; unanimous", "hi": "13 न्यायाधीश; सर्वसम्मत" } },
+        { "id": "d", "text": { "en": "6 judges; 4 to 2", "hi": "6 न्यायाधीश; 4 बनाम 2" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        { "en": "The bench was the largest ever. Count it before you look at the vote.", "hi": "पीठ अब तक की सबसे बड़ी थी। मत देखने से पहले उसकी संख्या गिनें।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Kesavananda bench had 13 judges, the largest ever. The ruling came by a narrow vote of 7 to 6.",
+          "hi": "केशवानंद पीठ में 13 न्यायाधीश थे, जो अब तक की सबसे बड़ी पीठ थी। निर्णय 7 बनाम 6 के संकीर्ण मत से आया।"
+        },
+        "steps": [
+          { "en": "Bench: 13 judges.", "hi": "पीठ: 13 न्यायाधीश।" },
+          { "en": "Vote: 7 to 6.", "hi": "मत: 7 बनाम 6।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "The bench had 13 judges, not 7. The vote was 7 to 6.", "hi": "पीठ में 13 न्यायाधीश थे, 7 नहीं। मत 7 बनाम 6 था।" } },
+          { "option_id": "c", "why": { "en": "The ruling was not unanimous. It was 7 to 6.", "hi": "निर्णय सर्वसम्मत नहीं था। वह 7 बनाम 6 था।" } },
+          { "option_id": "d", "why": { "en": "The bench had 13 judges, not 6. The vote was 7 to 6.", "hi": "पीठ में 13 न्यायाधीश थे, 6 नहीं। मत 7 बनाम 6 था।" } }
+        ]
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-cases.0007",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-cases.kesavananda.bench", "weight": 1 }
+      ],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "On which date did the Supreme Court deliver the Kesavananda Bharati judgment?",
+        "hi": "सर्वोच्च न्यायालय ने केशवानंद भारती निर्णय किस तिथि को सुनाया?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "26 November 1949", "hi": "26 नवंबर 1949" } },
+        { "id": "b", "text": { "en": "10 May 1995", "hi": "10 मई 1995" } },
+        { "id": "c", "text": { "en": "24 April 1973", "hi": "24 अप्रैल 1973" } },
+        { "id": "d", "text": { "en": "18 December 1976", "hi": "18 दिसंबर 1976" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        { "en": "The year is the same as the year of the basic structure ruling.", "hi": "वर्ष वही है जो मूल ढाँचे के निर्णय का वर्ष है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Kesavananda judgment was delivered on 24 April 1973. The other dates in the list belong to other events.",
+          "hi": "केशवानंद निर्णय 24 अप्रैल 1973 को सुनाया गया। सूची की बाक़ी तिथियाँ दूसरी घटनाओं की हैं।"
+        },
+        "steps": [
+          { "en": "Kesavananda Bharati: judgment dated 24 April 1973.", "hi": "केशवानंद भारती: निर्णय की तिथि 24 अप्रैल 1973।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "26 November 1949 is the date the Constitution was adopted.", "hi": "26 नवंबर 1949 संविधान के अंगीकरण की तिथि है।" } },
+          { "option_id": "b", "why": { "en": "10 May 1995 is the date of the LIC of India judgment.", "hi": "10 मई 1995 एलआईसी ऑफ इंडिया निर्णय की तिथि है।" } },
+          { "option_id": "d", "why": { "en": "18 December 1976 is the date of the 42nd Amendment.", "hi": "18 दिसंबर 1976 42वें संशोधन की तिथि है।" } }
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-cases.0008",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-cases.kesavananda.origin", "weight": 1 }
+      ],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Kerala land reform laws were challenged in the Kesavananda case. Which amendment's power to amend fundamental rights was tested?",
+        "hi": "केरल के भूमि सुधार क़ानूनों को केशवानंद मामले में चुनौती दी गई। किस संशोधन के अंतर्गत मौलिक अधिकारों में संशोधन की शक्ति की परख हुई?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "9th Amendment", "hi": "9वाँ संशोधन" } },
+        { "id": "b", "text": { "en": "42nd Amendment", "hi": "42वाँ संशोधन" } },
+        { "id": "c", "text": { "en": "44th Amendment", "hi": "44वाँ संशोधन" } },
+        { "id": "d", "text": { "en": "24th Amendment", "hi": "24वाँ संशोधन" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [
+        { "en": "Look for the amendment whose power to amend fundamental rights was challenged in this case.", "hi": "वह संशोधन खोजें जिसके अंतर्गत मौलिक अधिकारों में संशोधन की शक्ति को इस मामले में चुनौती दी गई।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The case was about whether Parliament could amend fundamental rights under the 24th Amendment. The answer became the basic structure rule.",
+          "hi": "मामला इस पर था कि 24वें संशोधन के अंतर्गत संसद मौलिक अधिकारों में संशोधन कर सकती है या नहीं। इसी उत्तर से मूल ढाँचे का नियम बना।"
+        },
+        "steps": [
+          { "en": "Kesavananda: the 24th Amendment's power to amend fundamental rights was tested.", "hi": "केशवानंद: 24वें संशोधन की मौलिक अधिकारों में संशोधन की शक्ति की परख हुई।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "The 9th Amendment (1960) was about territory. It was not the amendment tested in Kesavananda.", "hi": "9वाँ संशोधन (1960) क्षेत्र से जुड़ा था। केशवानंद में उसकी परख नहीं हुई।" } },
+          { "option_id": "b", "why": { "en": "The 42nd Amendment (1976) came after the case. It added Socialist and Secular.", "hi": "42वाँ संशोधन (1976) मामले के बाद आया। उसने समाजवादी और पंथनिरपेक्ष शब्द जोड़े।" } },
+          { "option_id": "c", "why": { "en": "The 44th Amendment (1978) came after the case, so it could not be the one tested.", "hi": "44वाँ संशोधन (1978) मामले के बाद आया, इसलिए उसकी परख नहीं हो सकती थी।" } }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-cases.0009",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-cases.basic-structure.doctrine", "weight": 1 }
+      ],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which statement best gives the basic structure doctrine from Kesavananda?",
+        "hi": "केशवानंद निर्णय से निकला मूल ढाँचे का सिद्धांत कौन-सा कथन सबसे सही ढंग से बताता है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Parliament may amend any provision, including the Preamble, but may not destroy the basic structure.", "hi": "संसद उद्देशिका सहित किसी भी उपबंध में संशोधन कर सकती है, पर मूल ढाँचे को नष्ट नहीं कर सकती।" } },
+        { "id": "b", "text": { "en": "Parliament may amend any provision except the Preamble.", "hi": "संसद उद्देशिका को छोड़कर किसी भी उपबंध में संशोधन कर सकती है।" } },
+        { "id": "c", "text": { "en": "The Preamble is outside the Constitution and cannot be amended.", "hi": "उद्देशिका संविधान से बाहर है और उसमें संशोधन नहीं हो सकता।" } },
+        { "id": "d", "text": { "en": "Fundamental rights cannot be amended at all.", "hi": "मौलिक अधिकारों में बिल्कुल संशोधन नहीं हो सकता।" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [
+        { "en": "Two halves: amend yes, destroy no.", "hi": "दो भाग: संशोधन हाँ, नाश नहीं।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Parliament can change almost anything, including the Preamble. It cannot destroy the basic structure of the Constitution.",
+          "hi": "संसद लगभग किसी भी चीज़ को बदल सकती है, उद्देशिका को भी। वह संविधान के मूल ढाँचे को नष्ट नहीं कर सकती।"
+        },
+        "steps": [
+          { "en": "Amend: any provision, including the Preamble.", "hi": "संशोधन: किसी भी उपबंध में, उद्देशिका सहित।" },
+          { "en": "Limit: may not destroy the basic structure.", "hi": "सीमा: मूल ढाँचे को नष्ट नहीं कर सकती।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "b", "why": { "en": "The Preamble can be amended. Kesavananda said so.", "hi": "उद्देशिका में संशोधन हो सकता है। केशवानंद ने यही कहा।" } },
+          { "option_id": "c", "why": { "en": "The Preamble is part of the Constitution (Kesavananda 1973).", "hi": "उद्देशिका संविधान का हिस्सा है (केशवानंद 1973)।" } },
+          { "option_id": "d", "why": { "en": "Golaknath (1967) said that. Kesavananda overruled it.", "hi": "यह गोलकनाथ (1967) ने कहा था। केशवानंद ने उसे पलटा।" } }
+        ]
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-cases.0010",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-cases.basic-structure.golaknath", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which case held that fundamental rights cannot be amended at all?",
+        "hi": "किस मामले ने कहा कि मौलिक अधिकारों में बिल्कुल संशोधन नहीं हो सकता?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Kesavananda Bharati (1973)", "hi": "केशवानंद भारती (1973)" } },
+        { "id": "b", "text": { "en": "Golaknath (1967)", "hi": "गोलकनाथ (1967)" } },
+        { "id": "c", "text": { "en": "Minerva Mills (1980)", "hi": "मिनर्वा मिल्स (1980)" } },
+        { "id": "d", "text": { "en": "S.R. Bommai (1994)", "hi": "एस.आर. बोम्मई (1994)" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        { "en": "This is the case that Kesavananda later overruled.", "hi": "यह वह मामला है जिसे केशवानंद ने बाद में पलटा।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Golaknath (1967) closed the door on amending fundamental rights. Kesavananda (1973) reopened it, with the basic structure limit.",
+          "hi": "गोलकनाथ (1967) ने मौलिक अधिकारों में संशोधन का द्वार बंद किया। केशवानंद (1973) ने मूल ढाँचे की सीमा के साथ उसे फिर खोला।"
+        },
+        "steps": [
+          { "en": "Golaknath (1967): fundamental rights cannot be amended.", "hi": "गोलकनाथ (1967): मौलिक अधिकारों में संशोधन नहीं हो सकता।" },
+          { "en": "Kesavananda (1973) overruled Golaknath.", "hi": "केशवानंद (1973) ने गोलकनाथ को पलटा।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Kesavananda overruled this view. It did not hold that rights are unamendable.", "hi": "केशवानंद ने इस मत को पलटा। उसने नहीं कहा कि अधिकार संशोधन से परे हैं।" } },
+          { "option_id": "c", "why": { "en": "Minerva Mills (1980) dealt with judicial review and the balance of rights and directive principles.", "hi": "मिनर्वा मिल्स (1980) न्यायिक पुनरावलोकन और अधिकारों तथा नीति निदेशक तत्वों के संतुलन से जुड़ा था।" } },
+          { "option_id": "d", "why": { "en": "Bommai (1994) held that secularism is part of the basic structure.", "hi": "बोम्मई (1994) ने कहा कि पंथनिरपेक्षता मूल ढाँचे का भाग है।" } }
+        ]
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-cases.0011",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-cases.basic-structure.minerva", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "The Minerva Mills case (1980) held that which two things are part of the basic structure?",
+        "hi": "मिनर्वा मिल्स मामले (1980) ने किन दो बातों को मूल ढाँचे का भाग माना?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Single citizenship and universal franchise", "hi": "एकल नागरिकता और सार्वभौमिक मताधिकार" } },
+        { "id": "b", "text": { "en": "The Preamble's enforceability and Parliament's sovereignty", "hi": "उद्देशिका की लागू होने की क्षमता और संसद की संप्रभुता" } },
+        { "id": "c", "text": { "en": "Judicial review and the balance between fundamental rights and directive principles", "hi": "न्यायिक पुनरावलोकन और मौलिक अधिकारों तथा नीति निदेशक तत्वों के बीच संतुलन" } },
+        { "id": "d", "text": { "en": "Secularism and the words of the Preamble", "hi": "पंथनिरपेक्षता और उद्देशिका के शब्द" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        { "en": "The two holdings are about courts reviewing laws and about the balance between two parts of the Constitution.", "hi": "दो निर्णय न्यायालय की समीक्षा और संविधान के दो भागों के संतुलन से जुड़े हैं।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Minerva Mills said that courts can review laws, and that the Constitution must keep rights and directive principles in balance. Both are basic structure.",
+          "hi": "मिनर्वा मिल्स ने कहा कि न्यायालय क़ानूनों की समीक्षा कर सकते हैं, और संविधान को अधिकारों तथा नीति निदेशक तत्वों में संतुलन रखना चाहिए। दोनों मूल ढाँचे का भाग हैं।"
+        },
+        "steps": [
+          { "en": "Minerva Mills (1980): judicial review is part of the basic structure.", "hi": "मिनर्वा मिल्स (1980): न्यायिक पुनरावलोकन मूल ढाँचे का भाग है।" },
+          { "en": "Minerva Mills (1980): the balance of fundamental rights and directive principles is part of the basic structure.", "hi": "मिनर्वा मिल्स (1980): मौलिक अधिकारों और नीति निदेशक तत्वों का संतुलन मूल ढाँचे का भाग है।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "These are features of the Constitution, not the two holdings of Minerva Mills (1980).", "hi": "ये संविधान की विशेषताएँ हैं, मिनर्वा मिल्स (1980) के दो निर्णय नहीं।" } },
+          { "option_id": "b", "why": { "en": "Enforceability of the Preamble is the LIC (1995) point, not Minerva Mills.", "hi": "उद्देशिका की लागू होने की क्षमता एलआईसी (1995) का बिंदु है, मिनर्वा मिल्स का नहीं।" } },
+          { "option_id": "d", "why": { "en": "Secularism as basic structure is the Bommai (1994) holding.", "hi": "पंथनिरपेक्षता का मूल ढाँचा होना बोम्मई (1994) का निर्णय है।" } }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-cases.0012",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-cases.basic-structure.bommai", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "S.R. Bommai (1994) held that which feature is part of the basic structure?",
+        "hi": "एस.आर. बोम्मई (1994) ने किस विशेषता को मूल ढाँचे का भाग माना?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "The independence of the Election Commission", "hi": "निर्वाचन आयोग की स्वतंत्रता" } },
+        { "id": "b", "text": { "en": "The right to property", "hi": "संपत्ति का अधिकार" } },
+        { "id": "c", "text": { "en": "The changes made by the 44th Amendment", "hi": "44वें संशोधन के परिवर्तन" } },
+        { "id": "d", "text": { "en": "Secularism", "hi": "पंथनिरपेक्षता" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [
+        { "en": "Look for the feature that appears in the Preamble's word list.", "hi": "वह विशेषता खोजें जो उद्देशिका के शब्दों की सूची में है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Bommai (1994) said secularism is part of the basic structure. So a law that attacks secularism cannot be justified by amendment alone.",
+          "hi": "बोम्मई (1994) ने कहा कि पंथनिरपेक्षता मूल ढाँचे का भाग है। इसलिए केवल संशोधन से पंथनिरपेक्षता पर हमला उचित नहीं ठहराया जा सकता।"
+        },
+        "steps": [
+          { "en": "S.R. Bommai (1994): secularism is part of the basic structure.", "hi": "एस.आर. बोम्मई (1994): पंथनिरपेक्षता मूल ढाँचे का भाग है।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Bommai is known for secularism as basic structure, not for the Election Commission.", "hi": "बोम्मई निर्णय पंथनिरपेक्षता को मूल ढाँचा मानने के लिए जाना जाता है, निर्वाचन आयोग के लिए नहीं।" } },
+          { "option_id": "b", "why": { "en": "Secularism is the Bommai holding, not property.", "hi": "बोम्मई का निर्णय पंथनिरपेक्षता है, संपत्ति नहीं।" } },
+          { "option_id": "c", "why": { "en": "The 44th Amendment (1978) is not the Bommai holding. Secularism is.", "hi": "44वाँ संशोधन (1978) बोम्मई का निर्णय नहीं है। पंथनिरपेक्षता है।" } }
+        ]
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-cases.0013",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-cases.lic-and-rule.integral", "weight": 1 }
+      ],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "A student writes: 'The Preamble is part of the Constitution, so a court can enforce it.' Which correction is correct?",
+        "hi": "एक छात्र लिखता है: 'उद्देशिका संविधान का हिस्सा है, इसलिए न्यायालय उसे लागू कर सकता है।' कौन-सा सुधार सही है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Part is correct. Enforceable is wrong: the Preamble is not enforceable in a court (LIC, 1995).", "hi": "हिस्सा होना सही है। लागू होना ग़लत है: उद्देशिका न्यायालय में लागू नहीं कराई जा सकती (एलआईसी, 1995)।" } },
+        { "id": "b", "text": { "en": "Both parts are correct; the Preamble is enforceable as a fundamental right.", "hi": "दोनों बातें सही हैं; उद्देशिका मौलिक अधिकार के रूप में लागू होती है।" } },
+        { "id": "c", "text": { "en": "Both parts are wrong; the Preamble is not part of the Constitution.", "hi": "दोनों बातें ग़लत हैं; उद्देशिका संविधान का हिस्सा नहीं है।" } },
+        { "id": "d", "text": { "en": "The Preamble is enforceable, but only by Parliament.", "hi": "उद्देशिका लागू हो सकती है, पर केवल संसद द्वारा।" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [
+        { "en": "Test each claim separately: part of the Constitution, then enforceable.", "hi": "हर दावे को अलग से जाँचें: संविधान का हिस्सा, फिर लागू।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Being part of the Constitution and being enforceable in court are different tests. The Preamble passes the first and fails the second.",
+          "hi": "संविधान का हिस्सा होना और न्यायालय में लागू होना अलग कसौटियाँ हैं। उद्देशिका पहली पर खरी उतरती है, दूसरी पर नहीं।"
+        },
+        "steps": [
+          { "en": "Part of the Constitution: true (Kesavananda 1973; LIC 1995).", "hi": "संविधान का हिस्सा: सही (केशवानंद 1973; एलआईसी 1995)।" },
+          { "en": "Enforceable in a court: false (LIC 1995).", "hi": "न्यायालय में लागू: ग़लत (एलआईसी 1995)।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "b", "why": { "en": "The Preamble is not enforceable in a court. LIC (1995) said so.", "hi": "उद्देशिका न्यायालय में लागू नहीं कराई जा सकती। एलआईसी (1995) ने यही कहा।" } },
+          { "option_id": "c", "why": { "en": "The Preamble has been part of the Constitution since Kesavananda (1973).", "hi": "केशवानंद (1973) से उद्देशिका संविधान का हिस्सा है।" } },
+          { "option_id": "d", "why": { "en": "Parliament does not enforce the Preamble. The settled rule is that it is not enforceable in a court at all.", "hi": "संसद उद्देशिका को लागू नहीं करती। स्थापित नियम है कि वह न्यायालय में लागू नहीं कराई जा सकती।" } }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-cases.0014",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-cases.lic-and-rule.settled-rule", "weight": 1 }
+      ],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "What is the settled position on the Preamble's role?",
+        "hi": "उद्देशिका की भूमिका के बारे में स्थापित स्थिति क्या है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "It is a source of legislative power for Parliament.", "hi": "यह संसद के लिए विधायी शक्ति का स्रोत है।" } },
+        { "id": "b", "text": { "en": "It is a guide to interpreting the Constitution when its words are unclear.", "hi": "जब संविधान के शब्द अस्पष्ट हों, तब यह उसकी व्याख्या का मार्गदर्शक है।" } },
+        { "id": "c", "text": { "en": "It is a restriction on what Parliament may pass.", "hi": "यह संसद द्वारा पारित किए जा सकने वाले क़ानूनों पर प्रतिबंध है।" } },
+        { "id": "d", "text": { "en": "It creates rights that a court can enforce.", "hi": "यह ऐसे अधिकार बनाती है जिन्हें न्यायालय लागू कर सकता है।" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        { "en": "It is a guide, not a power and not a limit.", "hi": "यह मार्गदर्शक है, शक्ति नहीं और सीमा नहीं।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Preamble does not give Parliament power, and it does not stop Parliament. Courts read it to understand unclear words in the Constitution.",
+          "hi": "उद्देशिका संसद को शक्ति नहीं देती, और उसे रोकती भी नहीं। न्यायालय संविधान के अस्पष्ट शब्दों को समझने के लिए उसे पढ़ते हैं।"
+        },
+        "steps": [
+          { "en": "Not a source of power for Parliament.", "hi": "संसद के लिए शक्ति का स्रोत नहीं।" },
+          { "en": "Not a restriction on Parliament.", "hi": "संसद पर प्रतिबंध नहीं।" },
+          { "en": "Used to interpret the Constitution when its words are ambiguous.", "hi": "संविधान के शब्द अस्पष्ट हों, तो उसकी व्याख्या में उपयोग।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "The Preamble is not a source of power. This is the settled rule.", "hi": "उद्देशिका शक्ति का स्रोत नहीं है। यही स्थापित नियम है।" } },
+          { "option_id": "c", "why": { "en": "The Preamble is neither a source of power nor a restriction on Parliament.", "hi": "उद्देशिका न शक्ति का स्रोत है, न संसद पर प्रतिबंध।" } },
+          { "option_id": "d", "why": { "en": "The Preamble is not enforceable in a court (LIC 1995).", "hi": "उद्देशिका न्यायालय में लागू नहीं कराई जा सकती (एलआईसी 1995)।" } }
+        ]
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-cases.0015",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-cases.berubari.territory", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "According to the 1960 Berubari opinion, how can Indian territory be given to a foreign country?",
+        "hi": "1960 की बेरुबाड़ी राय के अनुसार भारतीय क्षेत्र किसी विदेशी देश को कैसे दिया जा सकता है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "By an ordinary law under Article 3", "hi": "अनुच्छेद 3 के अंतर्गत साधारण क़ानून से" } },
+        { "id": "b", "text": { "en": "By a presidential order alone", "hi": "केवल राष्ट्रपति के आदेश से" } },
+        { "id": "c", "text": { "en": "By a constitutional amendment under Article 368", "hi": "अनुच्छेद 368 के अंतर्गत संवैधानिक संशोधन से" } },
+        { "id": "d", "text": { "en": "By a judgment of the Supreme Court", "hi": "सर्वोच्च न्यायालय के निर्णय से" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        { "en": "Article 3 is the wrong route for this. Which article covers amendments?", "hi": "इसके लिए अनुच्छेद 3 ग़लत मार्ग है। संशोधन किस अनुच्छेद में है?" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Article 3 lets Parliament move states and boundaries by ordinary law. The 1960 opinion said that route does not cover giving Indian territory to a foreign country. That needs a constitutional amendment.",
+          "hi": "अनुच्छेद 3 संसद को साधारण क़ानून से राज्यों और सीमाओं में बदलाव की अनुमति देता है। 1960 की राय ने कहा कि यह मार्ग किसी विदेशी देश को भारतीय क्षेत्र देने पर लागू नहीं होता। इसके लिए संवैधानिक संशोधन चाहिए।"
+        },
+        "steps": [
+          { "en": "Article 3: ordinary law, for states and boundaries only.", "hi": "अनुच्छेद 3: साधारण क़ानून, केवल राज्यों और सीमाओं के लिए।" },
+          { "en": "Giving territory to a foreign country: a constitutional amendment under Article 368.", "hi": "विदेशी देश को क्षेत्र देना: अनुच्छेद 368 के अंतर्गत संवैधानिक संशोधन।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Article 3 covers changes of states and boundaries. The 1960 opinion said it does not cover giving territory to a foreign country.", "hi": "अनुच्छेद 3 राज्यों और सीमाओं में बदलाव से जुड़ा है। 1960 की राय ने कहा कि वह विदेशी देश को क्षेत्र देने पर लागू नहीं होता।" } },
+          { "option_id": "b", "why": { "en": "A presidential order cannot do this under the 1960 opinion.", "hi": "1960 की राय के अनुसार राष्ट्रपति का आदेश यह नहीं कर सकता।" } },
+          { "option_id": "d", "why": { "en": "The Court gave an opinion. It did not transfer territory.", "hi": "न्यायालय ने राय दी थी। उसने क्षेत्र का हस्तांतरण नहीं किया।" } }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    }
+  ]
+}

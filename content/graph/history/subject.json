@@ -1,0 +1,54 @@
+{
+  "schema": "subject@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Smriti video curriculum: subjects/_meta/curriculum/05-history.json (chapter and topic list)"
+    },
+    {
+      "kind": "official",
+      "ref": "SSC CGL 2026 notice, para 13.10.2 and 13.11.4 (General Awareness names History)",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2025.pdf",
+      "retrieved": "2026-10-30"
+    }
+  ],
+  "authored_by": "skill:syllabus-mapper",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Only the pilot chapter for now. The video curriculum (subjects/_meta/curriculum/05-history.json) has no unit layer, so one unit holds this chapter until the units are decided.",
+  "id": "history",
+  "name": {
+    "en": "History",
+    "hi": "इतिहास"
+  },
+  "color_family": "history",
+  "sort": 9,
+  "units": [
+    {
+      "id": "history.core",
+      "name": {
+        "en": "History",
+        "hi": "इतिहास"
+      }
+    }
+  ],
+  "chapters": [
+    "history.sources-historiography",
+    "history.prehistoric-indus",
+    "history.vedic-age",
+    "history.buddhism-jainism",
+    "history.ancient-india",
+    "history.early-medieval-sultanate",
+    "history.mughal-later-medieval",
+    "history.art-culture-architecture",
+    "history.modern-europeans-british",
+    "history.socio-religious-reforms",
+    "history.national-movement",
+    "history.post-independence",
+    "history.world-history",
+    "history.indian-heritage-culture",
+    "history.post-independence-consolidation"
+  ]
+}

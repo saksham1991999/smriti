@@ -130,7 +130,9 @@ async def test_question_review_cards_include_their_unambiguous_topic(
     guest = await new_guest(client)
     async with services.db.admin_tx() as session:
         await session.execute(
-            text("insert into learn.srs_cards (user_id, card_ref, state, due_at, stability, difficulty) values (:u, :r, 0, now(), 0, 0)"),
+            text(
+                "insert into learn.srs_cards (user_id, card_ref, state, due_at, stability, difficulty) values (:u, :r, 0, now(), 0, 0)"
+            ),
             {"u": guest.user_id, "r": "q:q.fx.chapter-a.topic-a.0001"},
         )
     cards = (await get_state(client, guest))["srs"]["cards"]

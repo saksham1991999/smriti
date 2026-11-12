@@ -251,7 +251,9 @@ async def test_prefs_minor_rules(client: httpx.AsyncClient, services: AppService
     async with services.db.admin_tx() as session:
         saved_teen = await notify.load_prefs(session, teen.user_id)
     assert ctx("teen", prefs=saved_teen).quiet() == (time(19), time(8))
-    assert decide("consent_decided", ctx("teen", prefs=saved_teen), at_ist(20)).reason == "quiet_hours"
+    assert (
+        decide("consent_decided", ctx("teen", prefs=saved_teen), at_ist(20)).reason == "quiet_hours"
+    )
     r = await client.patch(
         "/v1/notification-prefs",
         json={"quiet_start": "23:00", "quiet_end": "06:00"},

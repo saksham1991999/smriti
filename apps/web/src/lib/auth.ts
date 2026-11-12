@@ -11,6 +11,8 @@ import { prefs } from "../platform/web";
 import type { MergeResult } from "./merge";
 import { googleCredential, type GoogleIdentity } from "./googleIdentity";
 import { withWebMergeLock } from "./mergeAccount";
+import { resetPlan } from "./plan";
+import { clearAccountQueries } from "./queries";
 
 export type ConnectOutcome =
   | { path: "link"; consentNeeded: boolean }
@@ -26,6 +28,11 @@ export const savedEmail = {
 };
 
 async function finishSignIn(s: Services, userId: string) {
+  // Another account than the one on screen: drop its plan, done ids and queued offline plan changes.
+  if (s.store.getState().session.userId !== userId) {
+    await resetPlan(s);
+    clearAccountQueries();
+  }
   s.store.getState().setSession({ status: "signed_in", userId, isGuest: false });
   await s.softPrompt.clear();
   void s.sync.resume();
@@ -88,6 +95,8 @@ async function signOutLocked(s: Services) {
   s.sync.stop();
   await s.auth.signOut();
   await s.storage.wipe();
+  await resetPlan(s);
+  clearAccountQueries();
   await s.storage.session_state.put({ key: "device.id", data: s.deviceId, updated_at: new Date().toISOString() });
   s.kv.clearAll();
   savedEmail.set(null);

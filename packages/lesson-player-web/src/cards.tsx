@@ -3,7 +3,8 @@ import { useState, type ReactNode } from "react";
 import type { BundleCard, BundleSheet } from "@smriti/content-schema";
 import { mathKey } from "@smriti/content-schema";
 import { FormulaBox, Icon, Text, cx, focusRing } from "@smriti/ui-web";
-import type { WidgetResponse } from "@smriti/lesson-core";
+import type { SimSlot, WidgetResponse } from "@smriti/lesson-core";
+import { youtubeEmbedUrl } from "@smriti/lesson-core";
 import { usePlayer } from "./context";
 import { Media } from "./Media";
 import { DisplayMath, InlineMath, RichText, safeSvg } from "./RichText";
@@ -11,19 +12,23 @@ import { InteractiveCardView } from "./widgets";
 
 export type SimCardData = Extract<BundleCard, { type: "sim" }>;
 
-/** What a host-rendered sim can do: report a task result (lesson-core checks the measurement). */
-export interface SimHostApi {
-  reportTask: (taskId: string, measurement: { value: number; unit: string | null }) => void;
-}
+/** @deprecated Use lesson-core's `SimSlot` (the same object; `reportTask` is its old name for `onMeasurement`). */
+export type SimHostApi = SimSlot;
 
 export interface CardViewProps {
   card: BundleCard;
   locked: boolean;
   onWidget: (r: WidgetResponse) => void;
   /** Renders a live sim, or null when the sim cannot run here (the card then shows its fallback). */
-  renderSim?: (card: SimCardData, api: SimHostApi) => ReactNode | null;
-  simApi: SimHostApi;
+  renderSim?: (card: SimCardData, slot: SimSlot) => ReactNode | null;
+  /**
+   * The sim card's slot (lesson-core `simSlot`). The live sim renders only with a full slot; the
+   * old `{ reportTask }` object (a locked card with no sim) still type-checks and shows the fallback.
+   */
+  simApi?: SimSlot | Pick<SimSlot, "reportTask">;
   taskDone: boolean;
+  /** The host's AI-21 view for a role-play card; it replaces the card body. */
+  rolePlaySlot?: ReactNode;
 }
 
 export const Title = ({ children }: { children: ReactNode }) => <h2 className="m-0 text-heading font-bold text-ink">{children}</h2>;
@@ -186,6 +191,13 @@ export function CardView(props: CardViewProps) {
       );
     }
     case "roleplay":
+      if (props.rolePlaySlot != null) {
+        return (
+          <div className="flex flex-col gap-3" data-testid="roleplay-hosted">
+            {props.rolePlaySlot}
+          </div>
+        );
+      }
       return (
         <div className="flex flex-col gap-3">
           <Media refId={card.character.portrait} />
@@ -341,7 +353,7 @@ function Fallback({ title, prompt, fallback, children }: { title: string; prompt
 
 function SimCardView({ card, renderSim, simApi, taskDone }: CardViewProps & { card: SimCardData }) {
   const { t } = usePlayer();
-  const live = renderSim?.(card, simApi) ?? null;
+  const live = simApi && "onMeasurement" in simApi ? (renderSim?.(card, simApi) ?? null) : null;
   return (
     <div className="flex flex-col gap-3">
       {card.title && <Title>{card.title}</Title>}
@@ -390,7 +402,7 @@ function OnlineOnlyNote({ extra }: { extra?: string }) {
 function VideoCard({ card }: { card: Extract<BundleCard, { type: "video" }> }) {
   const { t, online } = usePlayer();
   const [play, setPlay] = useState(false);
-  const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(card.youtube_id)}?start=${card.start_s}&end=${card.end_s}&rel=0&modestbranding=1`;
+  const src = youtubeEmbedUrl(card);
   return (
     <div className="flex flex-col gap-3">
       {card.title && <Title>{card.title}</Title>}

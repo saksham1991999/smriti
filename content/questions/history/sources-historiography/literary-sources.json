@@ -1,0 +1,1606 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/formulas/ga-static-core.md, not public); fact rows checked by the video pipeline [facts.md S1]",
+      "retrieved": "2026-10-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/concepts/ga/index.md, not public); fact rows checked by the video pipeline [facts.md S2]",
+      "retrieved": "2026-10-08"
+    },
+    {
+      "kind": "pyq",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/questions/by-subject/ga.jsonl, not public); fact rows checked by the video pipeline [facts.md S3]",
+      "retrieved": "2026-10-08"
+    },
+    {
+      "kind": "other",
+      "ref": "IASPOINT: Literary Sources of Ancient Indian History (2024-11-21); Testbook and Edukemy notes [facts.md S4]",
+      "retrieved": "2026-10-08"
+    },
+    {
+      "kind": "official",
+      "ref": "Vedic Heritage Portal, Ministry of Culture (IGNCA): Upaveda, citing Shaunaka's Charanavyuha",
+      "url": "https://vedicheritage.gov.in/upaveda/",
+      "retrieved": "2026-11-05"
+    },
+    {
+      "kind": "other",
+      "ref": "TemplePurohit: Upaveda (second check on the Upaveda pairing)",
+      "url": "https://www.templepurohit.com/upaveda/",
+      "retrieved": "2026-11-05"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-05",
+  "hi_source": "translation",
+  "notes": "SSC CGL style single-answer MCQs. Every fact comes from the topic's facts.md; Hindi written for this file.",
+  "topic": "history.sources-historiography.literary-sources",
+  "questions": [
+    {
+      "id": "q.history.sources-historiography.literary-sources.0001",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.literary-sources.vedic.vedic-corpus",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How many Vedangas are there?",
+        "hi": "वेदांग कितने हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Four",
+            "hi": "चार"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Eight",
+            "hi": "आठ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Eighteen",
+            "hi": "अठारह"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Six",
+            "hi": "छह"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Count: Shiksha, Kalpa, Vyakarana, Nirukta, Chandas, Jyotisha.",
+          "hi": "गिनिए: शिक्षा, कल्प, व्याकरण, निरुक्त, छंद, ज्योतिष।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Vedangas are the six helping subjects for studying the Vedas: Shiksha, Kalpa, Vyakarana, Nirukta, Chandas and Jyotisha.",
+          "hi": "वेदांग वेदों के अध्ययन में सहायक छह विषय हैं: शिक्षा, कल्प, व्याकरण, निरुक्त, छंद और ज्योतिष।"
+        },
+        "steps": [
+          {
+            "en": "Vedangas = six.",
+            "hi": "वेदांग = छह।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Four is the number of Vedas and of Upavedas.",
+              "hi": "चार वेदों और उपवेदों की संख्या है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Eight is not a count used for the Vedangas.",
+              "hi": "आठ वेदांगों की गिनती नहीं है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Eighteen is the number of Puranas.",
+              "hi": "अठारह पुराणों की संख्या है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.literary-sources.0002",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.literary-sources.vedic.vedic-corpus",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which of the following is NOT a Vedanga?",
+        "hi": "इनमें से कौन वेदांग नहीं है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Nirukta",
+            "hi": "निरुक्त"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Chandas",
+            "hi": "छंद"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Vaisheshika",
+            "hi": "वैशेषिक"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Jyotisha",
+            "hi": "ज्योतिष"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "One option is a darshana.",
+          "hi": "एक विकल्प दर्शन है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Vaisheshika is a school of philosophy. The other three are among the six Vedangas.",
+          "hi": "वैशेषिक एक दर्शन संप्रदाय है। बाकी तीन छह वेदांगों में हैं।"
+        },
+        "steps": [
+          {
+            "en": "Vaisheshika = philosophy school, not a Vedanga.",
+            "hi": "वैशेषिक = दर्शन, वेदांग नहीं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Nirukta is one of the six Vedangas.",
+              "hi": "निरुक्त छह वेदांगों में है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Chandas is one of the six Vedangas.",
+              "hi": "छंद छह वेदांगों में है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Jyotisha is one of the six Vedangas.",
+              "hi": "ज्योतिष छह वेदांगों में है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.literary-sources.0003",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.literary-sources.vedic.vedic-corpus",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What is the correct order of the layers of Vedic literature?",
+        "hi": "वैदिक साहित्य की परतों का सही क्रम क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Brahmana, Samhita, Upanishad, Aranyaka",
+            "hi": "ब्राह्मण, संहिता, उपनिषद, आरण्यक"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Samhita, Brahmana, Aranyaka, Upanishad",
+            "hi": "संहिता, ब्राह्मण, आरण्यक, उपनिषद"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Samhita, Aranyaka, Brahmana, Upanishad",
+            "hi": "संहिता, आरण्यक, ब्राह्मण, उपनिषद"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Upanishad, Aranyaka, Brahmana, Samhita",
+            "hi": "उपनिषद, आरण्यक, ब्राह्मण, संहिता"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Ritual before forest, philosophy last.",
+          "hi": "कर्मकांड वन से पहले, दर्शन अंत में।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "First comes the collected hymns (Samhita), then ritual texts (Brahmana), then forest texts (Aranyaka), and last the philosophy (Upanishad).",
+          "hi": "पहले संकलित मंत्र (संहिता), फिर कर्मकांड ग्रंथ (ब्राह्मण), फिर वन-ग्रंथ (आरण्यक), और अंत में दर्शन (उपनिषद)।"
+        },
+        "steps": [
+          {
+            "en": "Samhita, Brahmana, Aranyaka, Upanishad.",
+            "hi": "संहिता, ब्राह्मण, आरण्यक, उपनिषद।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The Samhita, the collection itself, comes first.",
+              "hi": "संग्रह स्वयं, यानी संहिता, सबसे पहले आती है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Brahmana (ritual) comes before Aranyaka (forest).",
+              "hi": "ब्राह्मण (कर्मकांड) आरण्यक (वन) से पहले आता है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "This is the reverse order.",
+              "hi": "यह उलटा क्रम है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.literary-sources.0004",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.literary-sources.religious.epics-puranas",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How many Puranas are there?",
+        "hi": "पुराण कितने हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "18",
+            "hi": "18"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "4",
+            "hi": "4"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "6",
+            "hi": "6"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "108",
+            "hi": "108"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The same number as the parvas of the Mahabharata.",
+          "hi": "महाभारत के पर्वों जितनी संख्या।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "There are 18 Puranas. They list royal genealogies, which makes them a source for dynasties.",
+          "hi": "पुराण 18 हैं। इनमें राजवंशों की वंशावलियाँ हैं, इसलिए ये राजवंशीय इतिहास का स्रोत हैं।"
+        },
+        "steps": [
+          {
+            "en": "Puranas = 18.",
+            "hi": "पुराण = 18।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "4 is the number of Vedas.",
+              "hi": "4 वेदों की संख्या है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "6 is the number of Vedangas.",
+              "hi": "6 वेदांगों की संख्या है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "108 is the number of Upanishads.",
+              "hi": "108 उपनिषदों की संख्या है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.literary-sources.0005",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.literary-sources.religious.epics-puranas",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In which parva of the Mahabharata is the Bhagavad Gita found?",
+        "hi": "भगवद्गीता महाभारत के किस पर्व में है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Adi Parva",
+            "hi": "आदि पर्व"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Shanti Parva",
+            "hi": "शांति पर्व"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Vana Parva",
+            "hi": "वन पर्व"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Bhishma Parva",
+            "hi": "भीष्म पर्व"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "It is named after the grand old warrior of the Kurus.",
+          "hi": "इसका नाम कुरुओं के वयोवृद्ध योद्धा पर है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Gita sits in the Bhishma Parva, one of the 18 parvas of Vyasa's Mahabharata.",
+          "hi": "गीता भीष्म पर्व में है, जो व्यास के महाभारत के 18 पर्वों में से एक है।"
+        },
+        "steps": [
+          {
+            "en": "Gita = Bhishma Parva.",
+            "hi": "गीता = भीष्म पर्व।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The sources place the Gita in the Bhishma Parva, not the Adi Parva.",
+              "hi": "स्रोत गीता को भीष्म पर्व में रखते हैं, आदि पर्व में नहीं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The sources place the Gita in the Bhishma Parva, not the Shanti Parva.",
+              "hi": "स्रोत गीता को भीष्म पर्व में रखते हैं, शांति पर्व में नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The sources place the Gita in the Bhishma Parva, not the Vana Parva.",
+              "hi": "स्रोत गीता को भीष्म पर्व में रखते हैं, वन पर्व में नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.literary-sources.0006",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.literary-sources.religious.epics-puranas",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which pair is correctly matched?",
+        "hi": "कौन-सा युग्म सही सुमेलित है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Ramayana: Vyasa, 18 kandas",
+            "hi": "रामायण: व्यास, 18 कांड"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Mahabharata: Valmiki, 7 parvas",
+            "hi": "महाभारत: वाल्मीकि, 7 पर्व"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Ramayana: Valmiki, 7 kandas",
+            "hi": "रामायण: वाल्मीकि, 7 कांड"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Mahabharata: Vyasa, 7 kandas",
+            "hi": "महाभारत: व्यास, 7 कांड"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Kandas go with the shorter epic.",
+          "hi": "कांड छोटे महाकाव्य के साथ हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Valmiki's Ramayana has 7 kandas. Vyasa's Mahabharata has 18 parvas.",
+          "hi": "वाल्मीकि की रामायण में 7 कांड हैं। व्यास के महाभारत में 18 पर्व हैं।"
+        },
+        "steps": [
+          {
+            "en": "Ramayana = Valmiki, 7 kandas; Mahabharata = Vyasa, 18 parvas.",
+            "hi": "रामायण = वाल्मीकि, 7 कांड; महाभारत = व्यास, 18 पर्व।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Vyasa and 18 belong to the Mahabharata.",
+              "hi": "व्यास और 18 महाभारत के हैं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Valmiki and 7 belong to the Ramayana.",
+              "hi": "वाल्मीकि और 7 रामायण के हैं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The Mahabharata is divided into parvas, 18 of them.",
+              "hi": "महाभारत पर्वों में बँटा है, 18 पर्व।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.literary-sources.0007",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.literary-sources.religious.buddhist-jain-texts",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The Tripitaka, the three 'baskets' of Buddhist texts, is written in:",
+        "hi": "बौद्ध ग्रंथों का त्रिपिटक, यानी तीन 'टोकरियाँ', किस भाषा में है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Sanskrit",
+            "hi": "संस्कृत"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Pali",
+            "hi": "पालि"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Persian",
+            "hi": "फ़ारसी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Tamil",
+            "hi": "तमिल"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Not Sanskrit.",
+          "hi": "संस्कृत नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Tripitaka is in Pali: Vinaya, Sutta and Abhidhamma. Later Mahayana texts were written in Sanskrit.",
+          "hi": "त्रिपिटक पालि में है: विनय, सुत्त और अभिधम्म। बाद के महायान ग्रंथ संस्कृत में लिखे गए।"
+        },
+        "steps": [
+          {
+            "en": "Tripitaka = Pali.",
+            "hi": "त्रिपिटक = पालि।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Sanskrit is the language of Mahayana texts like the Buddhacharita.",
+              "hi": "संस्कृत बुद्धचरित जैसे महायान ग्रंथों की भाषा है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Persian belongs to medieval court chronicles such as the Akbarnama.",
+              "hi": "फ़ारसी अकबरनामा जैसे मध्यकालीन दरबारी इतिवृत्तों की भाषा है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Tamil is the language of Sangam literature.",
+              "hi": "तमिल संगम साहित्य की भाषा है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.literary-sources.0008",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.literary-sources.religious.buddhist-jain-texts",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which part of the Tripitaka deals with the rules of discipline for monks?",
+        "hi": "त्रिपिटक का कौन-सा भाग भिक्षुओं के अनुशासन के नियमों से जुड़ा है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Vinaya Pitaka",
+            "hi": "विनय पिटक"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Sutta Pitaka",
+            "hi": "सुत्त पिटक"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Abhidhamma Pitaka",
+            "hi": "अभिधम्म पिटक"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Jataka",
+            "hi": "जातक"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Discipline begins with V.",
+          "hi": "अनुशासन वाला पिटक 'वि' से शुरू होता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Vinaya is discipline, Sutta is sermons, Abhidhamma is philosophy.",
+          "hi": "विनय अनुशासन है, सुत्त उपदेश, अभिधम्म दर्शन।"
+        },
+        "steps": [
+          {
+            "en": "Vinaya = discipline.",
+            "hi": "विनय = अनुशासन।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Sutta holds the sermons.",
+              "hi": "सुत्त में उपदेश हैं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Abhidhamma holds the philosophy.",
+              "hi": "अभिधम्म में दर्शन है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Jatakas are birth stories of the Buddha, not discipline rules.",
+              "hi": "जातक बुद्ध की जन्म कथाएँ हैं, अनुशासन के नियम नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.literary-sources.0009",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.literary-sources.religious.buddhist-jain-texts",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The Kalpa Sutra, a Jain text, is attributed to:",
+        "hi": "जैन ग्रंथ कल्पसूत्र किसकी रचना माना जाता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Umasvati",
+            "hi": "उमास्वाति"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Ashvaghosha",
+            "hi": "अश्वघोष"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Hemachandra",
+            "hi": "हेमचंद्र"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Bhadrabahu",
+            "hi": "भद्रबाहु"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Two Jain sutras, two authors: Kalpa and Tattvartha.",
+          "hi": "दो जैन सूत्र, दो लेखक: कल्प और तत्त्वार्थ।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Bhadrabahu wrote the Kalpa Sutra. Umasvati wrote the Tattvartha Sutra.",
+          "hi": "कल्पसूत्र भद्रबाहु ने लिखा। तत्त्वार्थसूत्र उमास्वाति ने।"
+        },
+        "steps": [
+          {
+            "en": "Kalpa Sutra = Bhadrabahu.",
+            "hi": "कल्पसूत्र = भद्रबाहु।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Umasvati wrote the Tattvartha Sutra.",
+              "hi": "उमास्वाति ने तत्त्वार्थसूत्र लिखा।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Ashvaghosha wrote the Buddhacharita, a Buddhist text.",
+              "hi": "अश्वघोष ने बौद्ध ग्रंथ बुद्धचरित लिखा।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The sources for this topic name Bhadrabahu, not Hemachandra.",
+              "hi": "इस विषय के स्रोत भद्रबाहु का नाम देते हैं, हेमचंद्र का नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.literary-sources.0010",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.literary-sources.secular.secular-texts",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which text is the most reliable literary source for Mauryan administration?",
+        "hi": "मौर्य प्रशासन का सबसे विश्वसनीय साहित्यिक स्रोत कौन-सा है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Rajatarangini",
+            "hi": "राजतरंगिणी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Harshacharita",
+            "hi": "हर्षचरित"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Arthashastra",
+            "hi": "अर्थशास्त्र"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Prithviraj Raso",
+            "hi": "पृथ्वीराज रासो"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Written by Kautilya.",
+          "hi": "कौटिल्य की रचना।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Kautilya's Arthashastra is a manual of statecraft and the key literary source for how the Mauryan state was run.",
+          "hi": "कौटिल्य का अर्थशास्त्र शासन-कला का ग्रंथ है और मौर्य राज्य के संचालन का मुख्य साहित्यिक स्रोत है।"
+        },
+        "steps": [
+          {
+            "en": "Mauryan administration = Arthashastra (Kautilya).",
+            "hi": "मौर्य प्रशासन = अर्थशास्त्र (कौटिल्य)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Rajatarangini is Kalhana's history of Kashmir.",
+              "hi": "राजतरंगिणी कल्हण का कश्मीर का इतिहास है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Harshacharita is Banabhatta's biography of Harsha.",
+              "hi": "हर्षचरित बाणभट्ट की हर्ष की जीवनी है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Prithviraj Raso is Chand Bardai's poem on Prithviraj Chauhan.",
+              "hi": "पृथ्वीराज रासो चंदबरदाई का पृथ्वीराज चौहान पर काव्य है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.literary-sources.0011",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.literary-sources.secular.secular-texts",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Who wrote the Rajatarangini, the first true historical chronicle of India?",
+        "hi": "भारत का पहला सच्चा ऐतिहासिक इतिवृत्त राजतरंगिणी किसने लिखा?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Bilhana",
+            "hi": "बिल्हण"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Kalhana",
+            "hi": "कल्हण"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Banabhatta",
+            "hi": "बाणभट्ट"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Vakpati",
+            "hi": "वाक्पति"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "A Kashmir chronicler of the 12th century.",
+          "hi": "12वीं सदी के कश्मीर के इतिवृत्तकार।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Kalhana wrote the Rajatarangini in the 12th century: a history of Kashmir in 8 books.",
+          "hi": "कल्हण ने 12वीं सदी में राजतरंगिणी लिखी: 8 तरंगों में कश्मीर का इतिहास।"
+        },
+        "steps": [
+          {
+            "en": "Rajatarangini = Kalhana, 12th century, Kashmir.",
+            "hi": "राजतरंगिणी = कल्हण, 12वीं सदी, कश्मीर।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Bilhana wrote the Vikramankadevacharita.",
+              "hi": "बिल्हण ने विक्रमांकदेवचरित लिखा।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Banabhatta wrote the Harshacharita.",
+              "hi": "बाणभट्ट ने हर्षचरित लिखा।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Vakpati wrote the Gaudavaho.",
+              "hi": "वाक्पति ने गौडवहो लिखा।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.literary-sources.0012",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.literary-sources.secular.secular-texts",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which play was NOT written by Harsha?",
+        "hi": "कौन-सा नाटक हर्ष ने नहीं लिखा?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Vikramorvashiyam",
+            "hi": "विक्रमोर्वशीयम्"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Ratnavali",
+            "hi": "रत्नावली"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Priyadarshika",
+            "hi": "प्रियदर्शिका"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nagananda",
+            "hi": "नागानंद"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "One play belongs to Kalidasa.",
+          "hi": "एक नाटक कालिदास का है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Harsha wrote three plays: Ratnavali, Priyadarshika and Nagananda. Vikramorvashiyam is Kalidasa's.",
+          "hi": "हर्ष ने तीन नाटक लिखे: रत्नावली, प्रियदर्शिका और नागानंद। विक्रमोर्वशीयम् कालिदास का है।"
+        },
+        "steps": [
+          {
+            "en": "Vikramorvashiyam = Kalidasa.",
+            "hi": "विक्रमोर्वशीयम् = कालिदास।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Ratnavali is Harsha's.",
+              "hi": "रत्नावली हर्ष का है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Priyadarshika is Harsha's.",
+              "hi": "प्रियदर्शिका हर्ष का है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Nagananda is Harsha's.",
+              "hi": "नागानंद हर्ष का है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.literary-sources.0013",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.literary-sources.secular.classification-limits",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which is a known limit of ancient literary sources?",
+        "hi": "प्राचीन साहित्यिक स्रोतों की एक ज्ञात सीमा कौन-सी है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "They are always precisely dated",
+            "hi": "उनकी तिथि हमेशा सटीक होती है"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "They contain no religious content",
+            "hi": "उनमें धार्मिक विषय नहीं होता"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "They were never changed after first writing",
+            "hi": "पहली बार लिखने के बाद उनमें कभी बदलाव नहीं हुआ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "They may exaggerate in praise of a king",
+            "hi": "वे राजा की प्रशंसा में बढ़ा-चढ़ाकर लिख सकते हैं"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think of a court poet.",
+          "hi": "दरबारी कवि के बारे में सोचिए।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A court poet writes to please the king, so praise can grow larger than the facts. Dates are often missing and later hands added verses.",
+          "hi": "दरबारी कवि राजा को खुश करने के लिए लिखता है, इसलिए प्रशंसा तथ्यों से बड़ी हो सकती है। तिथियाँ अक्सर नहीं मिलतीं और बाद में श्लोक जोड़े गए।"
+        },
+        "steps": [
+          {
+            "en": "Limits: religious bias, eulogy, missing dates, later interpolation.",
+            "hi": "सीमाएँ: धार्मिक पक्षपात, प्रशस्ति, तिथियों का अभाव, बाद के प्रक्षेप।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Missing dates are one of the limits.",
+              "hi": "तिथियों का अभाव ही एक सीमा है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Many are religious, and bias is a limit.",
+              "hi": "कई धार्मिक हैं, और पक्षपात एक सीमा है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Later interpolation is a limit.",
+              "hi": "बाद के प्रक्षेप एक सीमा हैं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.literary-sources.0014",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.literary-sources.secular.classification-limits",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Literary sources are usually divided into:",
+        "hi": "साहित्यिक स्रोतों को आम तौर पर किनमें बाँटा जाता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Inscriptions and coins",
+            "hi": "अभिलेख और सिक्के"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Relative and absolute",
+            "hi": "सापेक्ष और निरपेक्ष"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Indigenous (religious and secular) and foreign accounts",
+            "hi": "देशी (धार्मिक और लौकिक) और विदेशी विवरण"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Brahmi and Kharoshthi",
+            "hi": "ब्राह्मी और खरोष्ठी"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "One group was written by visitors.",
+          "hi": "एक वर्ग यात्रियों ने लिखा।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Written sources are either Indian, religious or secular, or written by foreign visitors.",
+          "hi": "लिखित स्रोत या तो भारतीय होते हैं, धार्मिक या लौकिक, या विदेशी यात्रियों के लिखे।"
+        },
+        "steps": [
+          {
+            "en": "Indigenous (religious, secular) + foreign.",
+            "hi": "देशी (धार्मिक, लौकिक) + विदेशी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Inscriptions and coins are archaeological sources.",
+              "hi": "अभिलेख और सिक्के पुरातात्विक स्रोत हैं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Relative and absolute are kinds of dating.",
+              "hi": "सापेक्ष और निरपेक्ष काल-निर्धारण के प्रकार हैं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "These are scripts, not kinds of literary source.",
+              "hi": "ये लिपियाँ हैं, साहित्यिक स्रोत के प्रकार नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.literary-sources.0015",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.literary-sources.secular.classification-limits",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The Ain-i-Akbari and Akbarnama belong to which group of sources?",
+        "hi": "आइन-ए-अकबरी और अकबरनामा किस वर्ग के स्रोत हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Vedic literature",
+            "hi": "वैदिक साहित्य"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Medieval Persian court chronicles",
+            "hi": "मध्यकालीन फ़ारसी दरबारी इतिवृत्त"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Buddhist canon",
+            "hi": "बौद्ध धर्मग्रंथ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Sangam poetry",
+            "hi": "संगम काव्य"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Named after the emperor Akbar.",
+          "hi": "सम्राट अकबर के नाम पर।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "These are Persian court chronicles of the medieval period, studied with the medieval sources.",
+          "hi": "ये मध्यकाल के फ़ारसी दरबारी इतिवृत्त हैं, जो मध्यकालीन स्रोतों के साथ पढ़े जाते हैं।"
+        },
+        "steps": [
+          {
+            "en": "Akbarnama, Ain-i-Akbari = medieval Persian chronicles.",
+            "hi": "अकबरनामा, आइन-ए-अकबरी = मध्यकालीन फ़ारसी इतिवृत्त।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Vedic literature is far older and in Sanskrit.",
+              "hi": "वैदिक साहित्य बहुत पुराना और संस्कृत में है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The Buddhist canon is the Pali Tripitaka.",
+              "hi": "बौद्ध धर्मग्रंथ पालि त्रिपिटक है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Sangam poetry is early Tamil literature.",
+              "hi": "संगम काव्य प्रारंभिक तमिल साहित्य है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    }
+  ]
+}

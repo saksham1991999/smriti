@@ -14,6 +14,7 @@ the same erasure as an account deletion (auth flow §6.8), run by the purge job.
 
 from __future__ import annotations
 
+import json
 import uuid
 from datetime import UTC, datetime, timedelta
 
@@ -73,10 +74,31 @@ async def create_child(
         raise ApiError(403, "guardian_is_learner", "A guardian must use their own account")
     email = internal_email(settings, child_id)
     now = datetime.now(UTC)
-    # The guardian checks first (adult, own identity), so nothing changes for a refused caller.
+    # The guardian checks first (adult, own identity, child limit), so nothing changes for a
+    # refused caller. The limit flag is owner-set; unset (null) means no limit (auth flow §6.11).
     async with db.system_tx() as session:
         await guardian._check_guardian(session, ints, parent, child_id)
         await consent_notice.check_version(session, body.notice_version)
+        max_children = (await flag_service.server_flags(session)).get(
+            "auth.max_children_per_guardian"
+        )
+        if max_children is not None:
+            children = (
+                await session.execute(
+                    text(
+                        "select count(*) from app.guardian_links"
+                        " where guardian_user_id = :g and kind = 'managed' and revoked_at is null"
+                    ),
+                    {"g": parent.user_id},
+                )
+            ).scalar_one()
+            if int(children) >= int(max_children):
+                raise ApiError(
+                    403,
+                    "child_limit_reached",
+                    f"You can add up to {int(max_children)} children.",
+                    limit=int(max_children),
+                )
     try:
         await auth_admin.make_managed(child_id, email, adopt=adopted)
     except AuthAdminError as exc:
@@ -92,9 +114,21 @@ async def create_child(
         )
         if body.locale is not None:
             sets += ", locale = :locale"
+        if body.school_class is not None:
+            # The AUTH-26 class picker value lives in the profile's settings blob; the age band
+            # stays the authoritative age field (auth ux §AUTH-26).
+            sets += ", settings = coalesce(settings, '{}'::jsonb) || cast(:school_class as jsonb)"
+        params: dict[str, object] = {
+            "u": child_id,
+            "band": body.age_band,
+            "name": body.first_name,
+            "locale": body.locale,
+        }
+        if body.school_class is not None:
+            params["school_class"] = json.dumps({"school_class": body.school_class})
         await session.execute(
             text(f"update app.profiles set {sets} where user_id = :u"),  # noqa: S608
-            {"u": child_id, "band": body.age_band, "name": body.first_name, "locale": body.locale},
+            params,
         )
         await session.execute(
             text(
@@ -134,6 +168,7 @@ async def create_child(
         age_band=body.age_band,
         adopted=adopted,
         consent=guardian._consent_out(row),
+        school_class=body.school_class,
     )
 
 

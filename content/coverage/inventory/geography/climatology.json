@@ -1,0 +1,904 @@
+{
+  "schema": "inventory@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Fundamentals of Physical Geography, Class 11, Ch 7 'Composition and Structure of Atmosphere' (Reprint 2026-27) [facts.md S1]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy207.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Fundamentals of Physical Geography, Class 11, Ch 8 'Solar Radiation, Heat Balance and Temperature' (Reprint 2026-27) [facts.md S3]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy208.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "official",
+      "ref": "NOAA JetStream, 'Layers of the Atmosphere' [facts.md S2]",
+      "url": "https://www.noaa.gov/jetstream/atmosphere/layers-of-atmosphere",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "BharatNotes: NCERT Ch 7 text reproduction, used to re-check layer heights, pause temperatures and composition",
+      "url": "https://bharatnotes.com/ncert/class-11/fundamentals-of-physical-geography/composition-and-structure-of-atmosphere/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "BharatNotes: NCERT Ch 8 text reproduction, used to re-check the heat budget, lapse rate and inversion text",
+      "url": "https://bharatnotes.com/ncert/class-11/fundamentals-of-physical-geography/solar-radiation-heat-balance/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Fundamentals of Physical Geography, Class 11, Ch 10 'Water in the Atmosphere' (2026-27 reprint) [facts.md S1]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy210.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "official",
+      "ref": "India Meteorological Department, RSMC New Delhi, 'Terminology on Cyclonic disturbances over the North Indian Ocean' [facts.md S3]",
+      "url": "https://rsmcnewdelhi.imd.gov.in/images/pdf/terminology.pdf",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "World Meteorological Organization, International Cloud Atlas, cloud classification summary [facts.md S2]",
+      "url": "https://cloudatlas.wmo.int/en/cloud-classification-summary.html",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:syllabus-mapper",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "One item per facts.md row of atmosphere-layers (F59101 to F59112) and pressure-winds (F59201 to F59212). Titles are English, the source language. Run B added clouds-precipitation (facts F59301 to F59312 of subjects/06-geography/03-climatology/03-clouds-precipitation/facts.md). Other climatology topics are added by later runs. Run B added cyclones (facts F59401 to F59412). Run B (jet-streams-elnino): 12 items, one per facts.md row F59601 to F59612 (titles en and hi). F59604 is mapped to the definition concept for coverage only; it has no card or question. Run B (fronts-airmasses): twelve items, one per facts.md row F59701 to F59712, en and hi titles.",
+  "chapter": "geography.climatology",
+  "items": [
+    {
+      "id": "atmosphere-layers-f59101",
+      "kind": "fact",
+      "title": "Dry air: nitrogen about 78 per cent, oxygen about 21 per cent, argon about 0.9 per cent by volume; carbon dioxide and trace gases make up the rest; water vapour and dust are variable.",
+      "source_ref": "subjects/06-geography/03-climatology/01-atmosphere-layers/facts.md F59101",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.composition.dry-air-gases"
+      ]
+    },
+    {
+      "id": "atmosphere-layers-f59102",
+      "kind": "fact",
+      "title": "Water vapour falls with height and from equator to poles; it condenses only on hygroscopic nuclei such as dust, smoke and sea salt.",
+      "source_ref": "subjects/06-geography/03-climatology/01-atmosphere-layers/facts.md F59102",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.composition.water-vapour-dust"
+      ]
+    },
+    {
+      "id": "atmosphere-layers-f59103",
+      "kind": "fact",
+      "title": "Troposphere: lowest layer, about 13 km on average, about 8 km over the poles and 18 km over the equator; holds nearly all water vapour and dust.",
+      "source_ref": "subjects/06-geography/03-climatology/01-atmosphere-layers/facts.md F59103",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.layers.troposphere",
+        "geography.climatology.atmosphere-layers.composition.water-vapour-dust"
+      ]
+    },
+    {
+      "id": "atmosphere-layers-f59104",
+      "kind": "fact",
+      "title": "Temperature falls about 1°C per 165 m through the troposphere; tropopause about 13 km, about -80°C over the equator and -45°C over the poles (first inversion point).",
+      "source_ref": "subjects/06-geography/03-climatology/01-atmosphere-layers/facts.md F59104",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.layers.troposphere",
+        "geography.climatology.atmosphere-layers.layers.three-pauses",
+        "geography.climatology.atmosphere-layers.energy.lapse-rate"
+      ]
+    },
+    {
+      "id": "atmosphere-layers-f59105",
+      "kind": "constant",
+      "title": "Normal lapse rate is 6.5°C per 1,000 m, an average for the troposphere, not a fixed constant.",
+      "source_ref": "subjects/06-geography/03-climatology/01-atmosphere-layers/facts.md F59105",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.energy.lapse-rate"
+      ]
+    },
+    {
+      "id": "atmosphere-layers-f59106",
+      "kind": "fact",
+      "title": "Stratosphere to about 50 km; temperature rises through it because ozone (about 10 to 50 km) absorbs ultraviolet radiation; stratopause about 50 km (second inversion point).",
+      "source_ref": "subjects/06-geography/03-climatology/01-atmosphere-layers/facts.md F59106",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.layers.stratosphere-ozone",
+        "geography.climatology.atmosphere-layers.layers.three-pauses"
+      ]
+    },
+    {
+      "id": "atmosphere-layers-f59107",
+      "kind": "fact",
+      "title": "Mesosphere about 50 to 80 km; temperature falls; meteors burn up; mesopause about 80 km is the coldest level (third inversion point).",
+      "source_ref": "subjects/06-geography/03-climatology/01-atmosphere-layers/facts.md F59107",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.layers.mesosphere-meteors",
+        "geography.climatology.atmosphere-layers.layers.three-pauses"
+      ]
+    },
+    {
+      "id": "atmosphere-layers-f59108",
+      "kind": "fact",
+      "title": "Thermosphere (NCERT: ionosphere) about 80 to 400 km; charged particles reflect radio waves; temperature rises; exosphere is the outermost rarefied fringe merging with space.",
+      "source_ref": "subjects/06-geography/03-climatology/01-atmosphere-layers/facts.md F59108",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.layers.thermosphere-ionosphere",
+        "geography.climatology.atmosphere-layers.layers.exosphere"
+      ]
+    },
+    {
+      "id": "atmosphere-layers-f59109",
+      "kind": "fact",
+      "title": "Air is heated from below: short-wave insolation passes through, ground absorbs and re-radiates long waves, greenhouse gases absorb them.",
+      "source_ref": "subjects/06-geography/03-climatology/01-atmosphere-layers/facts.md F59109",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.energy.ground-heats-air"
+      ]
+    },
+    {
+      "id": "atmosphere-layers-f59110",
+      "kind": "list",
+      "title": "Three heat transfer modes: conduction (thin air at the ground), convection (confined to the troposphere), advection (sideways; main cause of day-to-day change in middle latitudes).",
+      "source_ref": "subjects/06-geography/03-climatology/01-atmosphere-layers/facts.md F59110",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.energy.heat-transfer-modes"
+      ]
+    },
+    {
+      "id": "atmosphere-layers-f59111",
+      "kind": "fact",
+      "title": "Albedo: 35 of 100 units of insolation reflected in NCERT's budget, 27 from cloud tops and 2 from snow and ice covered areas; albedo about 35 per cent.",
+      "source_ref": "subjects/06-geography/03-climatology/01-atmosphere-layers/facts.md F59111",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.energy.albedo-heat-budget"
+      ]
+    },
+    {
+      "id": "atmosphere-layers-f59112",
+      "kind": "list",
+      "title": "Six controls of temperature: latitude, altitude, distance from the sea, air masses, ocean currents and local aspect.",
+      "source_ref": "subjects/06-geography/03-climatology/01-atmosphere-layers/facts.md F59112",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.energy.temperature-controls"
+      ]
+    },
+    {
+      "id": "pressure-winds-f59201",
+      "kind": "definition",
+      "title": "Atmospheric pressure is the weight of a column of air of unit area; sea-level average about 1,013 mb; falls about 1 mb per 10 m near the surface; isobars join equal pressure.",
+      "source_ref": "subjects/06-geography/03-climatology/02-pressure-winds/facts.md F59201",
+      "concepts": [
+        "geography.climatology.pressure-winds.doldrums-horse-latitudes.pressure-isobars"
+      ]
+    },
+    {
+      "id": "pressure-winds-f59202",
+      "kind": "list",
+      "title": "The four pressure belts: equatorial low (ITCZ) near 0, subtropical highs near 30 north and south, subpolar lows near 60 north and south, polar highs over the poles; the set shifts with the apparent movement of the sun.",
+      "source_ref": "subjects/06-geography/03-climatology/02-pressure-winds/facts.md F59202",
+      "concepts": [
+        "geography.climatology.pressure-winds.doldrums-horse-latitudes.four-belts"
+      ]
+    },
+    {
+      "id": "pressure-winds-f59203",
+      "kind": "definition",
+      "title": "The doldrums: equatorial low where the trade winds of both hemispheres converge and air rises; light variable winds and heavy convectional rain.",
+      "source_ref": "subjects/06-geography/03-climatology/02-pressure-winds/facts.md F59203",
+      "concepts": [
+        "geography.climatology.pressure-winds.doldrums-horse-latitudes.doldrums"
+      ]
+    },
+    {
+      "id": "pressure-winds-f59204",
+      "kind": "definition",
+      "title": "The horse latitudes: subtropical high-pressure belts near 30 to 35 north and south; air sinks, skies clear, conditions dry, winds weak.",
+      "source_ref": "subjects/06-geography/03-climatology/02-pressure-winds/facts.md F59204",
+      "concepts": [
+        "geography.climatology.pressure-winds.doldrums-horse-latitudes.horse-latitudes"
+      ]
+    },
+    {
+      "id": "pressure-winds-f59205",
+      "kind": "fact",
+      "title": "Trade winds blow from the subtropical highs towards the equatorial low between about 0 and 30 degrees, from the north-east (north) and south-east (south); they steer tropical cyclones westward.",
+      "source_ref": "subjects/06-geography/03-climatology/02-pressure-winds/facts.md F59205",
+      "concepts": [
+        "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.trade-winds"
+      ]
+    },
+    {
+      "id": "pressure-winds-f59206",
+      "kind": "fact",
+      "title": "Westerlies blow between about 30 and 60 degrees, from the south-west (north) and north-west (south); the Roaring Forties lie between 40 and 50 degrees south.",
+      "source_ref": "subjects/06-geography/03-climatology/02-pressure-winds/facts.md F59206",
+      "concepts": [
+        "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.westerlies"
+      ]
+    },
+    {
+      "id": "pressure-winds-f59207",
+      "kind": "fact",
+      "title": "Polar easterlies blow out of the polar highs between about 60 and 90 degrees, from the north-east (north) and south-east (south).",
+      "source_ref": "subjects/06-geography/03-climatology/02-pressure-winds/facts.md F59207",
+      "concepts": [
+        "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.polar-easterlies"
+      ]
+    },
+    {
+      "id": "pressure-winds-f59208",
+      "kind": "definition",
+      "title": "The Coriolis force is the apparent deflection of moving air caused by the earth's rotation: right in the northern hemisphere, left in the southern hemisphere.",
+      "source_ref": "subjects/06-geography/03-climatology/02-pressure-winds/facts.md F59208",
+      "concepts": [
+        "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.coriolis-force",
+        "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.coriolis-direction"
+      ]
+    },
+    {
+      "id": "pressure-winds-f59209",
+      "kind": "fact",
+      "title": "The Coriolis force is zero at the equator, greatest at the poles, grows with wind speed, and acts at right angles to motion, so air spirals around a low.",
+      "source_ref": "subjects/06-geography/03-climatology/02-pressure-winds/facts.md F59209",
+      "concepts": [
+        "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.coriolis-strength"
+      ]
+    },
+    {
+      "id": "pressure-winds-f59210",
+      "kind": "law",
+      "title": "Ferrel's law: moving air is deflected right in the northern hemisphere and left in the southern hemisphere.",
+      "source_ref": "subjects/06-geography/03-climatology/02-pressure-winds/facts.md F59210",
+      "concepts": [
+        "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.ferrel-law",
+        "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.coriolis-direction"
+      ]
+    },
+    {
+      "id": "pressure-winds-f59211",
+      "kind": "fact",
+      "title": "Wind is set moving by the pressure gradient force from high to low pressure, is faster where isobars are closer, is slowed by friction so it crosses isobars towards the low near the surface, and is named after the direction it blows from.",
+      "source_ref": "subjects/06-geography/03-climatology/02-pressure-winds/facts.md F59211",
+      "concepts": [
+        "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.pressure-gradient-wind"
+      ]
+    },
+    {
+      "id": "pressure-winds-f59212",
+      "kind": "list",
+      "title": "Named local winds: loo (hot dry summer, north Indian plains), chinook (Rocky Mountains) and foehn (Alps), warm dry on the lee side; sirocco (Sahara to Mediterranean); harmattan (West Africa, dry dusty); mistral (southern France) and bora (Adriatic), cold.",
+      "source_ref": "subjects/06-geography/03-climatology/02-pressure-winds/facts.md F59212",
+      "concepts": [
+        "geography.climatology.pressure-winds.local-winds.named-local-winds",
+        "geography.climatology.pressure-winds.local-winds.loo",
+        "geography.climatology.pressure-winds.local-winds.foehn-chinook",
+        "geography.climatology.pressure-winds.local-winds.cold-local-winds"
+      ]
+    },
+    {
+      "id": "clouds-precipitation-f59301",
+      "kind": "definition",
+      "title": "Absolute humidity is the actual amount of water vapour in a unit volume of air; relative humidity is that amount as a percentage of what the air can hold at that temperature; the dew point is the temperature at which the air becomes saturated.",
+      "source_ref": "subjects/06-geography/03-climatology/03-clouds-precipitation/facts.md F59301",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.humidity-condensation.humidity-measures"
+      ]
+    },
+    {
+      "id": "clouds-precipitation-f59302",
+      "kind": "fact",
+      "title": "Relative humidity changes when air warms or cools even if the vapour content stays the same; highest over oceans, lowest over continents.",
+      "source_ref": "subjects/06-geography/03-climatology/03-clouds-precipitation/facts.md F59302",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.humidity-condensation.relative-humidity-temperature"
+      ]
+    },
+    {
+      "id": "clouds-precipitation-f59303",
+      "kind": "fact",
+      "title": "Condensation needs cooling to the dew point and hygroscopic nuclei (dust, smoke, sea salt); water vapour does not condense readily on its own.",
+      "source_ref": "subjects/06-geography/03-climatology/03-clouds-precipitation/facts.md F59303",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.humidity-condensation.condensation-nuclei"
+      ]
+    },
+    {
+      "id": "clouds-precipitation-f59304",
+      "kind": "list",
+      "title": "Dew when the dew point is above freezing; frost when at or below freezing; fog or mist near the ground.",
+      "source_ref": "subjects/06-geography/03-climatology/03-clouds-precipitation/facts.md F59304",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.ground-forms.dew-frost-fog-mist"
+      ]
+    },
+    {
+      "id": "clouds-precipitation-f59305",
+      "kind": "definition",
+      "title": "Fog: cloud at or near the ground with visibility below 1 km; mist: visibility reduced less.",
+      "source_ref": "subjects/06-geography/03-climatology/03-clouds-precipitation/facts.md F59305",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.ground-forms.dew-frost-fog-mist"
+      ]
+    },
+    {
+      "id": "clouds-precipitation-f59306",
+      "kind": "list",
+      "title": "Clouds by height: high (cirrus, cirrostratus, cirrocumulus), middle (altostratus, altocumulus), low (stratocumulus, nimbostratus); cumulus and cumulonimbus form vertical development.",
+      "source_ref": "subjects/06-geography/03-climatology/03-clouds-precipitation/facts.md F59306",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.cloud-families.cloud-heights"
+      ]
+    },
+    {
+      "id": "clouds-precipitation-f59307",
+      "kind": "definition",
+      "title": "Cloud forms: cirrus (thin, detached, feathery, high ice cloud), cumulus (heap-like, flat base), stratus (layered sheet), nimbus (dark, dense, rain-bearing). Heights NOT carried into cards (conflict, see report).",
+      "source_ref": "subjects/06-geography/03-climatology/03-clouds-precipitation/facts.md F59307",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.cloud-families.cloud-forms"
+      ]
+    },
+    {
+      "id": "clouds-precipitation-f59308",
+      "kind": "list",
+      "title": "Precipitation: rain, snow, sleet, hail; hail forms in cumulonimbus with strong updraughts.",
+      "source_ref": "subjects/06-geography/03-climatology/03-clouds-precipitation/facts.md F59308",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.precipitation-types.precipitation-forms"
+      ]
+    },
+    {
+      "id": "clouds-precipitation-f59309",
+      "kind": "fact",
+      "title": "Convectional rain: surface heating, moist air rises, cumulonimbus, short heavy showers with thunder.",
+      "source_ref": "subjects/06-geography/03-climatology/03-clouds-precipitation/facts.md F59309",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.precipitation-types.convectional-rain"
+      ]
+    },
+    {
+      "id": "clouds-precipitation-f59310",
+      "kind": "fact",
+      "title": "Orographic rain: mountain barrier, windward rain, leeward rain shadow.",
+      "source_ref": "subjects/06-geography/03-climatology/03-clouds-precipitation/facts.md F59310",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.precipitation-types.orographic-rain"
+      ]
+    },
+    {
+      "id": "clouds-precipitation-f59311",
+      "kind": "fact",
+      "title": "Cyclonic or frontal rain: warm air rising over cold air along a front; gentle widespread rain.",
+      "source_ref": "subjects/06-geography/03-climatology/03-clouds-precipitation/facts.md F59311",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.precipitation-types.cyclonic-frontal-rain"
+      ]
+    },
+    {
+      "id": "clouds-precipitation-f59312",
+      "kind": "list",
+      "title": "IMD 24-hour station rainfall: light 2.5 to 15.5 mm, moderate 15.6 to 64.4 mm, heavy 64.5 to 115.5 mm, extremely heavy above 204.5 mm; area terms isolated, scattered, fairly widespread, widespread.",
+      "source_ref": "subjects/06-geography/03-climatology/03-clouds-precipitation/facts.md F59312",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.precipitation-types.imd-rainfall-categories"
+      ]
+    },
+    {
+      "id": "cyclones-f59401",
+      "kind": "definition",
+      "title": "Tropical cyclone: rapidly rotating low pressure system with closed circulation and organised thunderstorms, no fronts, spiral inward anticlockwise (north) and clockwise (south), forms over warm tropical seas.",
+      "source_ref": "subjects/06-geography/03-climatology/04-cyclones/facts.md F59401",
+      "concepts": [
+        "geography.climatology.cyclones.tropical-cyclone-formation-and-structure.formation-conditions"
+      ]
+    },
+    {
+      "id": "cyclones-f59402",
+      "kind": "list",
+      "title": "Formation conditions: sea surface above 27°C, Coriolis force, small vertical wind shear, pre-existing weak low-level circulation, upper-level divergence.",
+      "source_ref": "subjects/06-geography/03-climatology/04-cyclones/facts.md F59402",
+      "concepts": [
+        "geography.climatology.cyclones.tropical-cyclone-formation-and-structure.formation-conditions"
+      ]
+    },
+    {
+      "id": "cyclones-f59403",
+      "kind": "fact",
+      "title": "No tropical cyclone at or close to the equator: Coriolis too weak, low fills instead of deepening.",
+      "source_ref": "subjects/06-geography/03-climatology/04-cyclones/facts.md F59403",
+      "concepts": [
+        "geography.climatology.cyclones.tropical-cyclone-formation-and-structure.equator-no-cyclone"
+      ]
+    },
+    {
+      "id": "cyclones-f59404",
+      "kind": "fact",
+      "title": "Energy from latent heat of condensation in cumulonimbus clouds; weakens after landfall; landfall is when the centre crosses the coast.",
+      "source_ref": "subjects/06-geography/03-climatology/04-cyclones/facts.md F59404",
+      "concepts": [
+        "geography.climatology.cyclones.tropical-cyclone-formation-and-structure.energy-and-landfall"
+      ]
+    },
+    {
+      "id": "cyclones-f59405",
+      "kind": "diagram",
+      "title": "Mature tropical cyclone: calm subsiding eye, eye wall of strongest winds and torrential rain, spiral rain bands; 150 to 250 km across; eye wall winds up to about 250 km per hour.",
+      "source_ref": "subjects/06-geography/03-climatology/04-cyclones/facts.md F59405",
+      "concepts": [
+        "geography.climatology.cyclones.tropical-cyclone-formation-and-structure.eye-eyewall-rain-bands"
+      ]
+    },
+    {
+      "id": "cyclones-f59406",
+      "kind": "fact",
+      "title": "Regional names: cyclone (Indian Ocean), hurricane (Atlantic), typhoon (western Pacific and South China Sea), willy-willy (western Australia).",
+      "source_ref": "subjects/06-geography/03-climatology/04-cyclones/facts.md F59406",
+      "concepts": [
+        "geography.climatology.cyclones.tropical-cyclone-formation-and-structure.regional-names"
+      ]
+    },
+    {
+      "id": "cyclones-f59407",
+      "kind": "definition",
+      "title": "Temperate or extra-tropical cyclone: middle and high latitudes along the polar front, clear warm and cold fronts, larger area, lower winds, west to east.",
+      "source_ref": "subjects/06-geography/03-climatology/04-cyclones/facts.md F59407",
+      "concepts": [
+        "geography.climatology.cyclones.temperate-cyclone-and-fronts.temperate-cyclone"
+      ]
+    },
+    {
+      "id": "cyclones-f59408",
+      "kind": "fact",
+      "title": "Tropical against temperate: no fronts, sea only, smaller and far more intense, east to west (NCERT simplification), recurves poleward after about 20 degrees north.",
+      "source_ref": "subjects/06-geography/03-climatology/04-cyclones/facts.md F59408",
+      "concepts": [
+        "geography.climatology.cyclones.temperate-cyclone-and-fronts.tropical-vs-temperate"
+      ]
+    },
+    {
+      "id": "cyclones-f59409",
+      "kind": "definition",
+      "title": "Anticyclone: high pressure, subsiding air, diverging surface winds (clockwise north, anticlockwise south), clear settled dry weather.",
+      "source_ref": "subjects/06-geography/03-climatology/04-cyclones/facts.md F59409",
+      "concepts": [
+        "geography.climatology.cyclones.temperate-cyclone-and-fronts.anticyclone"
+      ]
+    },
+    {
+      "id": "cyclones-f59410",
+      "kind": "list",
+      "title": "IMD categories by maximum sustained surface wind (km per hour): low pressure area below 31; depression 31-49; deep depression 50-61; cyclonic storm 62-88; severe 89-117; very severe 118-166; extremely severe 167-221; super 222 and above.",
+      "source_ref": "subjects/06-geography/03-climatology/04-cyclones/facts.md F59410",
+      "concepts": [
+        "geography.climatology.cyclones.cyclone-naming-and-imd-classification.imd-wind-categories"
+      ]
+    },
+    {
+      "id": "cyclones-f59411",
+      "kind": "date",
+      "title": "North Indian Ocean cyclonic storm windows: April to May, and October to December.",
+      "source_ref": "subjects/06-geography/03-climatology/04-cyclones/facts.md F59411",
+      "concepts": [
+        "geography.climatology.cyclones.cyclone-naming-and-imd-classification.storm-seasons"
+      ]
+    },
+    {
+      "id": "cyclones-f59412",
+      "kind": "fact",
+      "title": "Naming at 34 knots, from a list by WMO and ESCAP Panel member countries, issued for the region by RSMC New Delhi.",
+      "source_ref": "subjects/06-geography/03-climatology/04-cyclones/facts.md F59412",
+      "concepts": [
+        "geography.climatology.cyclones.cyclone-naming-and-imd-classification.naming-threshold"
+      ]
+    },
+    {
+      "id": "climate-classification-f59501",
+      "kind": "fact",
+      "title": "Koppen scheme: empirical classification from mean monthly and mean annual temperature and precipitation, boundaries fitted to vegetation; capital letter group, small letters type.",
+      "source_ref": "subjects/06-geography/03-climatology/05-climate-classification/facts.md F59501",
+      "concepts": [
+        "geography.climatology.climate-classification.koeppen-code.empirical-classification"
+      ]
+    },
+    {
+      "id": "climate-classification-f59502",
+      "kind": "list",
+      "title": "Five main groups: A tropical, B dry, C warm temperate, D cold, E polar.",
+      "source_ref": "subjects/06-geography/03-climatology/05-climate-classification/facts.md F59502",
+      "concepts": [
+        "geography.climatology.climate-classification.koeppen-code.five-groups"
+      ]
+    },
+    {
+      "id": "climate-classification-f59503",
+      "kind": "list",
+      "title": "A climates and subtypes: every month 18°C or more; Af rainforest, Am monsoon with short dry season, Aw savanna.",
+      "source_ref": "subjects/06-geography/03-climatology/05-climate-classification/facts.md F59503",
+      "concepts": [
+        "geography.climatology.climate-classification.group-a-and-b.a-tropical-rule",
+        "geography.climatology.climate-classification.group-a-and-b.af-am-aw"
+      ]
+    },
+    {
+      "id": "climate-classification-f59504",
+      "kind": "fact",
+      "title": "A type locations: Af Amazon basin, Am monsoon lands of South and South-east Asia, Aw savanna belts of Africa and South America.",
+      "source_ref": "subjects/06-geography/03-climatology/05-climate-classification/facts.md F59504",
+      "concepts": [
+        "geography.climatology.climate-classification.group-a-and-b.af-am-aw"
+      ]
+    },
+    {
+      "id": "climate-classification-f59505",
+      "kind": "list",
+      "title": "B subtypes: BW desert, BS steppe; third letter h hot low latitude, k cold middle latitude; BWh Sahara and Thar.",
+      "source_ref": "subjects/06-geography/03-climatology/05-climate-classification/facts.md F59505",
+      "concepts": [
+        "geography.climatology.climate-classification.group-a-and-b.b-dry-rule"
+      ]
+    },
+    {
+      "id": "climate-classification-f59506",
+      "kind": "fact",
+      "title": "B latitude bands: 15° to 60°; 15° to 30° under subtropical highs (subsidence), 35° to 60° continental interiors and mountain rain-shadows.",
+      "source_ref": "subjects/06-geography/03-climatology/05-climate-classification/facts.md F59506",
+      "concepts": [
+        "geography.climatology.climate-classification.group-a-and-b.b-dry-rule"
+      ]
+    },
+    {
+      "id": "climate-classification-f59507",
+      "kind": "list",
+      "title": "C climates and subtypes: 30° to 50° on eastern and western margins; Cs Mediterranean, Cfa humid subtropical, Cfb marine west coast.",
+      "source_ref": "subjects/06-geography/03-climatology/05-climate-classification/facts.md F59507",
+      "concepts": [
+        "geography.climatology.climate-classification.group-c-d-e.cfa-cfb",
+        "geography.climatology.climate-classification.group-c-d-e.mediterranean-cs"
+      ]
+    },
+    {
+      "id": "climate-classification-f59508",
+      "kind": "definition",
+      "title": "Mediterranean type Cs: west coasts at about 30° to 40°, dry in summer (subtropical high shifts over it), wet in winter (westerlies bring depressions).",
+      "source_ref": "subjects/06-geography/03-climatology/05-climate-classification/facts.md F59508",
+      "concepts": [
+        "geography.climatology.climate-classification.group-c-d-e.mediterranean-cs"
+      ]
+    },
+    {
+      "id": "climate-classification-f59509",
+      "kind": "fact",
+      "title": "D climates: large northern-hemisphere continental areas, about 40° to 70° north; coldest month below -3°C, one month above 10°C; Df snowy winters, Dw very dry extremely cold winters of north-eastern Asia.",
+      "source_ref": "subjects/06-geography/03-climatology/05-climate-classification/facts.md F59509",
+      "concepts": [
+        "geography.climatology.climate-classification.group-c-d-e.d-cold"
+      ]
+    },
+    {
+      "id": "climate-classification-f59510",
+      "kind": "list",
+      "title": "E climates: beyond about 70°, no month above 10°C; ET tundra, EF ice cap (Greenland, Antarctica).",
+      "source_ref": "subjects/06-geography/03-climatology/05-climate-classification/facts.md F59510",
+      "concepts": [
+        "geography.climatology.climate-classification.group-c-d-e.e-polar"
+      ]
+    },
+    {
+      "id": "climate-classification-f59511",
+      "kind": "list",
+      "title": "Letter meanings: second letters f, m, s, w; third letters a to d decreasing summer warmth; h and k in group B.",
+      "source_ref": "subjects/06-geography/03-climatology/05-climate-classification/facts.md F59511",
+      "concepts": [
+        "geography.climatology.climate-classification.koeppen-code.letter-code"
+      ]
+    },
+    {
+      "id": "climate-classification-f59512",
+      "kind": "fact",
+      "title": "Scheme limits: temperature and rainfall averages only; ignores wind, cloudiness, humidity, rainfall intensity; same type in widely separated regions.",
+      "source_ref": "subjects/06-geography/03-climatology/05-climate-classification/facts.md F59512",
+      "concepts": [
+        "geography.climatology.climate-classification.koeppen-code.scheme-limits"
+      ]
+    },
+    {
+      "id": "jet-streams-elnino-f59601",
+      "kind": "definition",
+      "title": {
+        "en": "Jet stream: a narrow band of very high speed wind in the upper troposphere near the tropopause, at 20,000 to 40,000 feet or more, generally west to east; core winds usually 100 to 150 knots, sometimes 250 knots.",
+        "hi": "जेट धारा: ऊपरी क्षोभमंडल में, क्षोभसीमा के पास, 20,000 से 40,000 फ़ीट या अधिक ऊँचाई पर बहुत तेज़ पवन की संकरी पट्टी, आम तौर पर पश्चिम से पूर्व; केंद्रीय पवन सामान्यतः 100 से 150 नॉट, कभी-कभी 250 नॉट।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/06-jet-streams-elnino/facts.md F59601",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.jet-streams.definition"
+      ]
+    },
+    {
+      "id": "jet-streams-elnino-f59602",
+      "kind": "fact",
+      "title": {
+        "en": "The polar front jet follows the polar front in middle latitudes; the subtropical jet lies near 30 degrees, is not tied to fronts, forms from the poleward turn of rising tropical air, and is strongest in winter.",
+        "hi": "ध्रुवीय वाताग्र जेट मध्य अक्षांशों में ध्रुवीय वाताग्र के साथ चलती है; उपोष्ण जेट लगभग 30° पर रहती है, वाताग्रों से बंधी नहीं होती, उठती उष्णकटिबंधीय हवा के ध्रुव की ओर मुड़ने से बनती है, और सर्दियों में सबसे प्रबल होती है।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/06-jet-streams-elnino/facts.md F59602",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.jet-streams.polar-front-jet",
+        "geography.climatology.jet-streams-elnino.jet-streams.subtropical-jet"
+      ]
+    },
+    {
+      "id": "jet-streams-elnino-f59603",
+      "kind": "fact",
+      "title": {
+        "en": "The tropical easterly jet is the exception that blows from the east over southern Asia in summer; it is linked to the burst of the Indian monsoon.",
+        "hi": "उष्णकटिबंधीय पूर्वी जेट अपवाद है जो गर्मियों में दक्षिण एशिया के ऊपर पूर्व से बहती है; यह भारतीय मानसून के आरंभ से जुड़ी है।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/06-jet-streams-elnino/facts.md F59603",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.jet-streams.tropical-easterly-jet"
+      ]
+    },
+    {
+      "id": "jet-streams-elnino-f59604",
+      "kind": "fact",
+      "title": {
+        "en": "Jet streams sit where surface lows and fronts develop, steer the tracks of temperate cyclones, are stronger in winter than in summer, and carry clear air turbulence above and below the core, so aircraft use them eastbound and avoid them westbound.",
+        "hi": "जेट धाराएँ वहाँ रहती हैं जहाँ सतही निम्न दाब और वाताग्र बनते हैं, शीतोष्ण चक्रवातों के मार्ग तय करती हैं, सर्दियों में गर्मियों से अधिक प्रबल होती हैं, और केंद्र के ऊपर और नीचे साफ़-हवा अशांति (clear air turbulence) लाती हैं। इसलिए विमान इन्हें पूर्व की ओर जाते समय उपयोग करते हैं और पश्चिम की ओर जाते समय टालते हैं।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/06-jet-streams-elnino/facts.md F59604",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.jet-streams.definition"
+      ]
+    },
+    {
+      "id": "jet-streams-elnino-f59605",
+      "kind": "definition",
+      "title": {
+        "en": "The Walker circulation is the east-west overturning of the tropical atmosphere: surface trade winds blow east to west, warm water and moist air pile up over the western Pacific, air rises there and returns east at height, and the eastern Pacific stays cool and dry.",
+        "hi": "वॉकर परिसंचरण उष्णकटिबंधीय वायुमंडल का पूर्व-पश्चिम उलटाव है: सतही व्यापारिक पवनें पूर्व से पश्चिम बहती हैं, पश्चिमी प्रशांत पर गर्म जल और नम हवा जमा होती है, वहाँ हवा ऊपर उठती है और ऊँचाई पर पूर्व की ओर लौटती है, और पूर्वी प्रशांत ठंडा और शुष्क रहता है।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/06-jet-streams-elnino/facts.md F59605",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.walker-enso.walker-circulation"
+      ]
+    },
+    {
+      "id": "jet-streams-elnino-f59606",
+      "kind": "fact",
+      "title": {
+        "en": "In a normal year the trade winds push warm surface water west, cold water upwells off the Peruvian coast, and heavy convection and rain sit over Indonesia.",
+        "hi": "सामान्य वर्ष में व्यापारिक पवनें गर्म सतही जल को पश्चिम की ओर धकेलती हैं, पेरू के तट से ठंडा जल ऊपर आता है, और इंडोनेशिया पर भारी संवहन और वर्षा रहती है।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/06-jet-streams-elnino/facts.md F59606",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.walker-enso.walker-circulation"
+      ]
+    },
+    {
+      "id": "jet-streams-elnino-f59607",
+      "kind": "definition",
+      "title": {
+        "en": "El Nino is the appearance of unusually warm water in the central and eastern equatorial Pacific, off Peru, replacing the cold Peruvian current, with the trade winds weakening or reversing.",
+        "hi": "एल नीनो मध्य और पूर्वी भूमध्यरेखीय प्रशांत में, पेरू के पास, असामान्य रूप से गर्म जल का प्रकट होना है, जो ठंडी पेरू धारा की जगह लेता है, और जिसमें व्यापारिक पवनें कमज़ोर होती हैं या उलट जाती हैं।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/06-jet-streams-elnino/facts.md F59607",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.walker-enso.el-nino"
+      ]
+    },
+    {
+      "id": "jet-streams-elnino-f59608",
+      "kind": "fact",
+      "title": {
+        "en": "El Nino shifts the convection eastward, so the normally arid Peruvian coast gets heavy rain, Indonesia and Australia get drought, and the Indian monsoon is often weak.",
+        "hi": "एल नीनो संवहन को पूर्व की ओर खिसकाता है, इसलिए सामान्यतः शुष्क पेरू के तट पर भारी वर्षा होती है, इंडोनेशिया और ऑस्ट्रेलिया में सूखा पड़ता है, और भारतीय मानसून अक्सर कमज़ोर रहता है।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/06-jet-streams-elnino/facts.md F59608",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.walker-enso.el-nino"
+      ]
+    },
+    {
+      "id": "jet-streams-elnino-f59609",
+      "kind": "definition",
+      "title": {
+        "en": "La Nina is the opposite phase, with colder than normal water in the central and eastern equatorial Pacific.",
+        "hi": "ला नीना विपरीत चरण है, जिसमें मध्य और पूर्वी भूमध्यरेखीय प्रशांत में सामान्य से ठंडा जल होता है।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/06-jet-streams-elnino/facts.md F59609",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.walker-enso.la-nina"
+      ]
+    },
+    {
+      "id": "jet-streams-elnino-f59610",
+      "kind": "definition",
+      "title": {
+        "en": "The Southern Oscillation is the see-saw of air pressure across the tropical Pacific, measured as the pressure difference between Tahiti and Darwin; El Nino together with the Southern Oscillation is called ENSO.",
+        "hi": "दक्षिणी दोलन उष्णकटिबंधीय प्रशांत के आर-पार वायुदाब का झूला है, जिसे टाहिती और डार्विन के बीच वायुदाब के अंतर से मापा जाता है; एल नीनो और दक्षिणी दोलन मिलकर ENSO कहलाते हैं।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/06-jet-streams-elnino/facts.md F59610",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.walker-enso.southern-oscillation"
+      ]
+    },
+    {
+      "id": "jet-streams-elnino-f59611",
+      "kind": "fact",
+      "title": {
+        "en": "The name El Nino, 'the child', comes from the warm current that appears off Peru around Christmas.",
+        "hi": "एल नीनो नाम, जिसका अर्थ है 'छोटा लड़का', उस गर्म धारा से आया है जो क्रिसमस के आसपास पेरू के पास प्रकट होती है।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/06-jet-streams-elnino/facts.md F59611",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.walker-enso.el-nino"
+      ]
+    },
+    {
+      "id": "jet-streams-elnino-f59612",
+      "kind": "definition",
+      "title": {
+        "en": "The Indian Ocean Dipole is a see-saw of sea surface temperature between the western and eastern tropical Indian Ocean, with a positive phase of warmer water in the west and cooler water in the east; it is watched alongside ENSO because it affects the strength of the Indian monsoon.",
+        "hi": "हिंद महासागर द्विध्रुव उष्णकटिबंधीय हिंद महासागर के पश्चिमी और पूर्वी भागों के बीच समुद्री सतह तापमान का झूला है, जिसके सकारात्मक चरण में पश्चिम गर्म और पूर्व ठंडा होता है; इसे ENSO के साथ देखा जाता है क्योंकि यह भारतीय मानसून की प्रबलता को प्रभावित करता है।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/06-jet-streams-elnino/facts.md F59612",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.indian-ocean-dipole.iod"
+      ]
+    },
+    {
+      "id": "fronts-airmasses-f59701",
+      "kind": "definition",
+      "title": {
+        "en": "An air mass is a large body of air with little horizontal variation in temperature and humidity, and it takes those properties from the uniform surface it has stayed over.",
+        "hi": "वायुराशि वायु का एक विशाल पिंड है, जिसमें क्षैतिज दिशा में तापमान और आर्द्रता में कम बदलाव होता है, और वह ये गुण उस एक समान सतह से लेती है जिस पर वह ठहरी रहती है।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/07-fronts-airmasses/facts.md F59701",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.air-masses.air-mass-definition"
+      ]
+    },
+    {
+      "id": "fronts-airmasses-f59702",
+      "kind": "list",
+      "title": {
+        "en": "Air masses are classified by source region as maritime tropical (warm and moist), continental tropical (hot and dry), maritime polar (cool and moist), continental polar (cold and dry) and continental arctic (very cold and very dry).",
+        "hi": "वायुराशियों का वर्गीकरण उद्गम क्षेत्र से होता है: समुद्री उष्णकटिबंधीय (गर्म और आर्द्र), महाद्वीपीय उष्णकटिबंधीय (बहुत गर्म और शुष्क), समुद्री ध्रुवीय (ठंडी और आर्द्र), महाद्वीपीय ध्रुवीय (ठंडी और शुष्क) और महाद्वीपीय आर्कटिक (अत्यंत ठंडी और अत्यंत शुष्क)।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/07-fronts-airmasses/facts.md F59702",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.air-masses.five-air-mass-types"
+      ]
+    },
+    {
+      "id": "fronts-airmasses-f59703",
+      "kind": "definition",
+      "title": {
+        "en": "A source region must be a vast uniform surface, such as an ocean, a large plain, a desert or an ice sheet; mountains and dissected plateaus are not source regions.",
+        "hi": "उद्गम क्षेत्र एक विशाल और एक समान सतह होना चाहिए, जैसे महासागर, विस्तृत मैदान, मरुस्थल या बर्फ़ की चादर; पर्वत और खंडित पठार उद्गम क्षेत्र नहीं होते।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/07-fronts-airmasses/facts.md F59703",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.air-masses.source-region"
+      ]
+    },
+    {
+      "id": "fronts-airmasses-f59704",
+      "kind": "definition",
+      "title": {
+        "en": "A front is the boundary zone between two air masses of different temperature and humidity, frontogenesis is the process that forms one, and fronts occur in the middle latitudes where unlike air masses meet.",
+        "hi": "वाताग्र भिन्न तापमान और आर्द्रता वाली दो वायुराशियों के बीच की सीमा-पट्टी है, वाताग्रजनन (frontogenesis) वह प्रक्रिया है जो इसे बनाती है, और वाताग्र मध्य अक्षांशों में होते हैं, जहाँ भिन्न वायुराशियाँ मिलती हैं।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/07-fronts-airmasses/facts.md F59704",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.fronts.front-and-frontogenesis"
+      ]
+    },
+    {
+      "id": "fronts-airmasses-f59705",
+      "kind": "fact",
+      "title": {
+        "en": "Along a front the warmer and lighter air is forced to rise, so a front brings cloud and precipitation and an abrupt change of temperature as it passes.",
+        "hi": "वाताग्र के साथ गर्म और हल्की हवा ऊपर उठने को विवश होती है, इसलिए वाताग्र गुज़रते समय बादल, वर्षण और तापमान में अचानक बदलाव लाता है।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/07-fronts-airmasses/facts.md F59705",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.fronts.front-and-frontogenesis"
+      ]
+    },
+    {
+      "id": "fronts-airmasses-f59706",
+      "kind": "fact",
+      "title": {
+        "en": "At a cold front the colder, denser air advances and pushes under the warm air along a steep surface, so the passage brings short heavy rain or thunder, a sharp fall in temperature and rapid clearing.",
+        "hi": "शीत वाताग्र पर ठंडी और घनी हवा आगे बढ़ती है और खड़ी सतह के साथ गर्म हवा के नीचे घुसती है, इसलिए उसके गुज़रने पर छोटी, तेज़ वर्षा या गरज, तापमान में तेज़ गिरावट और जल्दी साफ़ आकाश आता है।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/07-fronts-airmasses/facts.md F59706",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.fronts.cold-front"
+      ]
+    },
+    {
+      "id": "fronts-airmasses-f59707",
+      "kind": "fact",
+      "title": {
+        "en": "At a warm front the warm air rides up over the cold air along a gentle surface, so cloud builds ahead of it and it brings a long spell of steady, light to moderate rain and a gradual rise in temperature.",
+        "hi": "उष्ण वाताग्र पर गर्म हवा मंद सतह के सहारे ठंडी हवा के ऊपर चढ़ती है, इसलिए उसके आगे बादल बनते हैं और वह लंबे समय तक स्थिर, हल्की से मध्यम वर्षा और तापमान में धीरे-धीरे वृद्धि लाता है।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/07-fronts-airmasses/facts.md F59707",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.fronts.warm-front"
+      ]
+    },
+    {
+      "id": "fronts-airmasses-f59708",
+      "kind": "fact",
+      "title": {
+        "en": "At a stationary front neither air mass advances, and cloud and rain persist along the boundary.",
+        "hi": "स्थिर वाताग्र पर कोई भी वायुराशि आगे नहीं बढ़ती, और सीमा के साथ बादल और वर्षा बने रहते हैं।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/07-fronts-airmasses/facts.md F59708",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.fronts.stationary-front"
+      ]
+    },
+    {
+      "id": "fronts-airmasses-f59709",
+      "kind": "fact",
+      "title": {
+        "en": "At an occluded front the faster cold front overtakes the warm front and lifts the warm air completely off the ground, which is the stage at which a temperate cyclone decays.",
+        "hi": "अधिविष्ट वाताग्र पर तेज़ चलने वाला शीत वाताग्र उष्ण वाताग्र को पीछे छोड़ता है और गर्म हवा को ज़मीन से पूरी तरह ऊपर उठा देता है, और यही वह अवस्था है जिसमें शीतोष्ण चक्रवात क्षीण होता है।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/07-fronts-airmasses/facts.md F59709",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.fronts.occluded-front"
+      ]
+    },
+    {
+      "id": "fronts-airmasses-f59710",
+      "kind": "definition",
+      "title": {
+        "en": "The polar front is the boundary between the polar easterlies and the westerlies near 60 degrees latitude, and temperate cyclones form along it.",
+        "hi": "ध्रुवीय वाताग्र 60 अंश अक्षांश के पास ध्रुवीय पूर्वी पवनों और पछुआ पवनों के बीच की सीमा है, और शीतोष्ण चक्रवात इसी के साथ बनते हैं।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/07-fronts-airmasses/facts.md F59710",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.polar-front-and-cyclone.polar-front"
+      ]
+    },
+    {
+      "id": "fronts-airmasses-f59711",
+      "kind": "list",
+      "title": {
+        "en": "A temperate cyclone goes through a life cycle: a stationary front, then a wave that develops a warm sector between a warm front ahead and a cold front behind, then maturity with its cloud and rain sequence, then occlusion and decay.",
+        "hi": "शीतोष्ण चक्रवात का जीवन-चक्र होता है: स्थिर वाताग्र, फिर एक लहर जो आगे के उष्ण वाताग्र और पीछे के शीत वाताग्र के बीच उष्ण क्षेत्र विकसित करती है, फिर परिपक्वता जिसमें बादल और वर्षा का क्रम होता है, फिर अधिविष्टन और क्षय।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/07-fronts-airmasses/facts.md F59711",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.polar-front-and-cyclone.temperate-cyclone-life-cycle"
+      ]
+    },
+    {
+      "id": "fronts-airmasses-f59712",
+      "kind": "fact",
+      "title": {
+        "en": "Once an air mass leaves its source region it is modified by the surface beneath it, so a continental polar air mass becomes milder and moister after a long crossing of a warm sea.",
+        "hi": "वायुराशि उद्गम क्षेत्र से निकलने के बाद नीचे की सतह से बदली जाती है, इसलिए गर्म समुद्र को लंबे समय तक पार करने के बाद महाद्वीपीय ध्रुवीय वायुराशि अधिक सौम्य और आर्द्र हो जाती है।"
+      },
+      "source_ref": "subjects/06-geography/03-climatology/07-fronts-airmasses/facts.md F59712",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.air-masses.air-mass-modification"
+      ]
+    }
+  ]
+}

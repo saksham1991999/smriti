@@ -1,0 +1,701 @@
+{
+  "schema": "mnemonics@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Indian Economic Development (Class 11), chapter on Indian economy 1950-1990 (land reforms); NCERT History (Class 8 and 12) on colonial revenue settlements",
+      "retrieved": "2026-10-24",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "kind": "other",
+      "ref": "Constitution of India: First Amendment Act, 1951 (Ninth Schedule); Seventh Schedule, State List Entry 18 (land)",
+      "retrieved": "2026-10-24",
+      "url": "https://legislative.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "NITI Aayog, Model Agricultural Land Leasing Act, 2016 (T. Haque Committee)",
+      "retrieved": "2026-10-24",
+      "url": "https://www.niti.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/upsc-cse/study/questions/by-subject/economy.jsonl and ssc-cgl ga.jsonl (land reform stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Land Resources, Ministry of Rural Development: DILRMP guidelines; ULPIN (Bhu-Aadhaar); NGDRS, https://dolr.gov.in, fetched 2026-10-24",
+      "retrieved": "2026-10-24",
+      "url": "https://dolr.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "Ministry of Panchayati Raj: SVAMITVA scheme, launched 24 April 2020, https://svamitva.nic.in, fetched 2026-10-24",
+      "retrieved": "2026-10-24",
+      "url": "https://svamitva.nic.in"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Land Resources: NAKSHA pilot for urban land survey, launched 18 February 2025",
+      "retrieved": "2026-10-24",
+      "url": "https://dolr.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/upsc-cse/study/questions/by-subject/economy.jsonl (land records, SVAMITVA stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Ministry of Agriculture and Farmers Welfare: Model APMC Act 2003; Model Agricultural Produce and Livestock Marketing (Promotion and Facilitation) Act 2017, https://agriwelfare.gov.in, fetched 2026-10-24",
+      "retrieved": "2026-10-24",
+      "url": "https://agriwelfare.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "e-NAM portal (https://enam.gov.in), launched 14 April 2016, implemented by SFAC, fetched 2026-10-24",
+      "retrieved": "2026-10-24",
+      "url": "https://enam.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Directorate of Marketing and Inspection: Agricultural Produce (Grading and Marking) Act, 1937 (AGMARK); Farm Laws Repeal Act, 2021",
+      "retrieved": "2026-10-24",
+      "url": "https://dmi.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/upsc-cse/study/questions/by-subject/economy.jsonl (APMC, e-NAM stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Food Corporation of India (fci.gov.in); Central Warehousing Corporation (cewacor.nic.in); Warehousing Development and Regulatory Authority (wdra.gov.in), fetched 2026-10-24",
+      "retrieved": "2026-10-24",
+      "url": "https://fci.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "Ministry of Food Processing Industries: Operation Greens (Budget 2018-19; extended to TOTAL in 2020), https://mofpi.gov.in",
+      "retrieved": "2026-10-24",
+      "url": "https://mofpi.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "Cabinet decisions: Agriculture Infrastructure Fund (July 2020); World's Largest Grain Storage Plan in the Cooperative Sector (May 2023); Kisan Rail (August 2020)",
+      "retrieved": "2026-10-24",
+      "url": "https://pib.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/upsc-cse/study/questions/by-subject/economy.jsonl (FCI, WDRA, Operation Greens stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Ministry of Agriculture and Farmers Welfare: Formation and Promotion of 10,000 FPOs scheme guidelines (launched 29 February 2020), https://agriwelfare.gov.in, fetched 2026-10-24",
+      "retrieved": "2026-10-24",
+      "url": "https://agriwelfare.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "PIB: 10,000th FPO launched at Bhagalpur, Bihar, 24 February 2025",
+      "retrieved": "2026-10-24",
+      "url": "https://pib.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "Ministry of Cooperation (cooperation.gov.in), set up 6 July 2021; Constitution (97th Amendment) Act, 2011; National Cooperative Policy 2025",
+      "retrieved": "2026-10-24",
+      "url": "https://cooperation.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Model Agricultural Produce and Livestock Contract Farming and Services Act, 2018; Smriti study corpus: exams/upsc-cse/study/questions/by-subject/economy.jsonl (FPO, cooperative stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Commission for Agricultural Costs and Prices (cacp.dacnet.nic.in): price policy reports; cost concepts A2, A2+FL, C2, fetched 2026-10-24",
+      "retrieved": "2026-10-24",
+      "url": "https://cacp.dacnet.nic.in"
+    },
+    {
+      "kind": "official",
+      "ref": "Cabinet decisions: PM-AASHA (September 2018) with PSS, PDPS and PPSS; continuation of PM-AASHA (September 2024)",
+      "retrieved": "2026-10-24",
+      "url": "https://pib.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "National Commission on Farmers (M. S. Swaminathan), reports 2004-2006; Department of Consumer Affairs: Price Stabilisation Fund (2014-15)",
+      "retrieved": "2026-10-24",
+      "url": "https://consumeraffairs.nic.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/upsc-cse/study/questions/by-subject/economy.jsonl (MSP, CACP, PM-AASHA stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Ministry of Jal Shakti and Ministry of Agriculture: Pradhan Mantri Krishi Sinchayee Yojana (launched 1 July 2015), https://pmksy.gov.in, fetched 2026-10-24",
+      "retrieved": "2026-10-24",
+      "url": "https://pmksy.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Soil Health Card scheme (launched 19 February 2015 at Suratgarh, Rajasthan), https://soilhealth.dac.gov.in",
+      "retrieved": "2026-10-24",
+      "url": "https://soilhealth.dac.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Fertilizers: Nutrient Based Subsidy (2010); 100% neem-coated urea (2015); One Nation One Fertiliser (August 2022); PM-PRANAM (2023); IFFCO Nano Urea (June 2021)",
+      "retrieved": "2026-10-24",
+      "url": "https://fert.nic.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Ministry of New and Renewable Energy: PM-KUSUM (2019); Smriti study corpus: exams/upsc-cse/study/questions/by-subject/economy.jsonl (irrigation and fertiliser stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Ministry of Food Processing Industries (mofpi.gov.in): PM Kisan SAMPADA Yojana (2017); PLISFPI (2021); PMFME (2020); World Food India, fetched 2026-10-24",
+      "retrieved": "2026-10-24",
+      "url": "https://mofpi.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "DPIIT FDI Policy: 100% FDI under the automatic route in food processing; 100% under the government route for trading of food products made in India",
+      "retrieved": "2026-10-24",
+      "url": "https://dpiit.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "FSSAI (fssai.gov.in), under the Food Safety and Standards Act, 2006; NIFTEM Act, 2021",
+      "retrieved": "2026-10-24",
+      "url": "https://fssai.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/upsc-cse/study/questions/by-subject/economy.jsonl (food processing stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Ministry of Agriculture and Farmers Welfare: Digital Agriculture Mission (Cabinet, September 2024); National Mission on Natural Farming (November 2024); NMEO-Oil Palm (August 2021); NMEO-Oilseeds (October 2024), https://agriwelfare.gov.in, fetched 2026-10-24",
+      "retrieved": "2026-10-24",
+      "url": "https://agriwelfare.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "Namo Drone Didi scheme (Cabinet, November 2023); Kisan drones (February 2022)",
+      "retrieved": "2026-10-24",
+      "url": "https://pib.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Union Budget 2025-26 speech: Mission for Aatmanirbharta in Pulses (six years)",
+      "retrieved": "2026-10-24",
+      "url": "https://www.indiabudget.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "ICAR (icar.org.in, founded 1929); Smriti study corpus: exams/upsc-cse/study/questions/by-subject/economy.jsonl (mission stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "IMPRI Impact and Policy Research Institute, Targeted Public Distribution System (https://www.impriindia.com/insights/policy-update/public-distribution/), and Vajiram and Ravi, Antyodaya Anna Yojana (https://vajiramandravi.com/current-affairs/antyodaya-anna-yojana/), checked 2026-11-06",
+      "retrieved": "2026-11-06",
+      "url": "https://www.impriindia.com/insights/policy-update/public-distribution/"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia, Public Distribution System (India) (https://en.wikipedia.org/wiki/Public_Distribution_System_(India)), checked 2026-11-06",
+      "retrieved": "2026-11-06",
+      "url": "https://en.wikipedia.org/wiki/Public_Distribution_System_(India"
+    },
+    {
+      "kind": "official",
+      "ref": "PIB, National Food Security Act coverage, 10 February 2023 (https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1897933&reg=48&lang=2), checked 2026-11-06",
+      "retrieved": "2026-11-06",
+      "url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=1897933&reg=48&lang=2"
+    },
+    {
+      "kind": "other",
+      "ref": "ThePrint, National Food Security Act coverage (https://theprint.in/india/nation-food-security-act-provides-coverage-of-75-pc-rural-50-pc-urban-population/1366046/), checked 2026-11-06",
+      "retrieved": "2026-11-06",
+      "url": "https://theprint.in/india/nation-food-security-act-provides-coverage-of-75-pc-rural-50-pc-urban-population/1366046/"
+    },
+    {
+      "kind": "official",
+      "ref": "PIB factsheet, One Nation One Ration Card (https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/aug/doc202283198301.pdf), checked 2026-11-06",
+      "retrieved": "2026-11-06",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/aug/doc202283198301.pdf"
+    },
+    {
+      "kind": "other",
+      "ref": "IMPRI, One Nation One Ration Card (https://www.impriindia.com/centres/center-for-human-dignity-and-development/one-nation-one-ration-card-portability-inclusion-and-food-security/), checked 2026-11-06",
+      "retrieved": "2026-11-06",
+      "url": "https://www.impriindia.com/centres/center-for-human-dignity-and-development/one-nation-one-ration-card-portability-inclusion-and-food-security/"
+    },
+    {
+      "kind": "official",
+      "ref": "PIB, Recommendations of the High Level Committee on restructuring of FCI, 22 January 2015 (https://www.pib.gov.in/newsite/PrintRelease.aspx?relid=114860&reg=48&lang=2), checked 2026-11-06",
+      "retrieved": "2026-11-06",
+      "url": "https://www.pib.gov.in/newsite/PrintRelease.aspx?relid=114860&reg=48&lang=2"
+    },
+    {
+      "kind": "other",
+      "ref": "Down To Earth, Reduce food security benefits from 67% to 40% population (https://www.downtoearth.org.in/environment/reduce-food-security-benefits-from-67-to-40-population-says-panel-on-restructuring-fci--48344), checked 2026-11-06",
+      "retrieved": "2026-11-06",
+      "url": "https://www.downtoearth.org.in/environment/reduce-food-security-benefits-from-67-to-40-population-says-panel-on-restructuring-fci--48344"
+    }
+  ],
+  "authored_by": "skill:mnemonic-maker",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "System mnemonics written for SSC static GK; each locale written separately. decodes_to checked against the topic facts.md rows.",
+  "chapter": "economy.land-reforms-agri-marketing",
+  "items": [
+    {
+      "id": "m.economy.land-reforms-agri-marketing.land-reforms-india.abolition-of-intermediaries.four-parts-and-slogan.1",
+      "concept": "economy.land-reforms-agri-marketing.land-reforms-india.abolition-of-intermediaries.four-parts-and-slogan",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Cornwallis 1793 zamindar, Munro ryot, Mackenzie mahal; then abolish, tenancy, ceiling, consolidate.",
+      "decodes_to": [
+        "Cornwallis 1793: zamindar",
+        "Munro: ryot",
+        "Mackenzie: mahal",
+        "abolish",
+        "tenancy",
+        "ceiling",
+        "consolidate"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F38525."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.land-reforms-india.abolition-of-intermediaries.four-parts-and-slogan.2",
+      "concept": "economy.land-reforms-agri-marketing.land-reforms-india.abolition-of-intermediaries.four-parts-and-slogan",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "कॉर्नवालिस 1793 ज़मींदार, मुनरो रैयत, मैकेंज़ी महाल; फिर उन्मूलन, काश्तकारी, सीमा, चकबंदी।",
+      "decodes_to": [
+        "कॉर्नवालिस 1793: ज़मींदार",
+        "मुनरो: रैयत",
+        "मैकेंज़ी: महाल",
+        "उन्मूलन",
+        "काश्तकारी",
+        "सीमा",
+        "चकबंदी"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F38525."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.land-records-digitisation.programme-history.nlrmp-and-dilrmp.1",
+      "concept": "economy.land-reforms-agri-marketing.land-records-digitisation.programme-history.nlrmp-and-dilrmp",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "1988 computer, 2008 NLRMP, 2016 DILRMP, 2020 SVAMITVA drones, 2025 NAKSHA towns; Bhu-Aadhaar 14 characters.",
+      "decodes_to": [
+        "1988: computerisation of land records",
+        "2008: NLRMP",
+        "2016: DILRMP",
+        "2020: SVAMITVA drones",
+        "2025: NAKSHA towns",
+        "Bhu-Aadhaar: 14 characters"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F38625."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.land-records-digitisation.programme-history.nlrmp-and-dilrmp.2",
+      "concept": "economy.land-reforms-agri-marketing.land-records-digitisation.programme-history.nlrmp-and-dilrmp",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "1988 कंप्यूटर, 2008 NLRMP, 2016 DILRMP, 2020 SVAMITVA ड्रोन, 2025 NAKSHA शहर; भू-आधार 14 अक्षर।",
+      "decodes_to": [
+        "1988: भूमि अभिलेखों का कंप्यूटरीकरण",
+        "2008: NLRMP",
+        "2016: DILRMP",
+        "2020: SVAMITVA ड्रोन",
+        "2025: NAKSHA शहर",
+        "भू-आधार: 14 अक्षर"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F38625."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.agri-marketing-apmc.model-apmc-act-and-2020-farm-laws-context.farm-laws-2020.1",
+      "concept": "economy.land-reforms-agri-marketing.agri-marketing-apmc.model-apmc-act-and-2020-farm-laws-context.farm-laws-2020",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "1937 AGMARK, 2003 model APMC, 2016 e-NAM on Ambedkar Jayanti, 2017 APLM, 2020 laws, 2021 repeal.",
+      "decodes_to": [
+        "1937: AGMARK",
+        "2003: model APMC Act",
+        "2016: e-NAM on Ambedkar Jayanti",
+        "2017: model APLM Act",
+        "2020: three farm laws",
+        "2021: repeal"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F38725."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.agri-marketing-apmc.model-apmc-act-and-2020-farm-laws-context.farm-laws-2020.2",
+      "concept": "economy.land-reforms-agri-marketing.agri-marketing-apmc.model-apmc-act-and-2020-farm-laws-context.farm-laws-2020",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "1937 एगमार्क, 2003 आदर्श APMC, 2016 e-NAM आंबेडकर जयंती पर, 2017 APLM, 2020 कानून, 2021 निरसन।",
+      "decodes_to": [
+        "1937: एगमार्क",
+        "2003: आदर्श APMC अधिनियम",
+        "2016: e-NAM, आंबेडकर जयंती पर",
+        "2017: आदर्श APLM अधिनियम",
+        "2020: तीन कृषि कानून",
+        "2021: निरसन"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F38725."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.farm-produce-storage-warehousing.warehousing-development-regulatory-authority.storage-bodies.1",
+      "concept": "economy.land-reforms-agri-marketing.farm-produce-storage-warehousing.warehousing-development-regulatory-authority.storage-bodies",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "CWC 1957, FCI 1965, WDRA 2010, TOP 2018 to TOTAL 2020, AIF and Kisan Rail 2020, co-op storage 2023.",
+      "decodes_to": [
+        "CWC: 1957",
+        "FCI: 1965",
+        "WDRA: 2010",
+        "Operation Greens: TOP 2018 to TOTAL 2020",
+        "AIF and Kisan Rail: 2020",
+        "Co-operative storage plan: 2023"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F38825."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.farm-produce-storage-warehousing.warehousing-development-regulatory-authority.storage-bodies.2",
+      "concept": "economy.land-reforms-agri-marketing.farm-produce-storage-warehousing.warehousing-development-regulatory-authority.storage-bodies",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "CWC 1957, FCI 1965, WDRA 2010, TOP 2018 से TOTAL 2020, AIF और किसान रेल 2020, सहकारी भंडारण 2023।",
+      "decodes_to": [
+        "CWC: 1957",
+        "FCI: 1965",
+        "WDRA: 2010",
+        "ऑपरेशन ग्रीन्स: TOP 2018 से TOTAL 2020",
+        "AIF और किसान रेल: 2020",
+        "सहकारी भंडारण योजना: 2023"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F38825."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.farmer-producer-organisations.fpo-basics.fpo-scheme-10000.1",
+      "concept": "economy.land-reforms-agri-marketing.farmer-producer-organisations.fpo-basics.fpo-scheme-10000",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Amul 1946, Flood 1970, producer companies 2002, 97th Amendment 2011, 10,000 FPOs from Chitrakoot 2020 to Bhagalpur 2025, Ministry 2021.",
+      "decodes_to": [
+        "Amul: 1946",
+        "Operation Flood: 1970",
+        "Producer companies: 2002",
+        "97th Amendment: 2011",
+        "10,000 FPOs: Chitrakoot 2020 to Bhagalpur 2025",
+        "Ministry of Cooperation: 2021"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F38925."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.farmer-producer-organisations.fpo-basics.fpo-scheme-10000.2",
+      "concept": "economy.land-reforms-agri-marketing.farmer-producer-organisations.fpo-basics.fpo-scheme-10000",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "अमूल 1946, फ़्लड 1970, उत्पादक कंपनियाँ 2002, 97वाँ संशोधन 2011, 10,000 FPO चित्रकूट 2020 से भागलपुर 2025, मंत्रालय 2021।",
+      "decodes_to": [
+        "अमूल: 1946",
+        "ऑपरेशन फ़्लड: 1970",
+        "उत्पादक कंपनियाँ: 2002",
+        "97वाँ संशोधन: 2011",
+        "10,000 FPO: चित्रकूट 2020 से भागलपुर 2025",
+        "सहकारिता मंत्रालय: 2021"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F38925."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.agri-pricing-support.msp-and-cacp.crops-under-msp.1",
+      "concept": "economy.land-reforms-agri-marketing.agri-pricing-support.msp-and-cacp.crops-under-msp",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "22 crops: 14 kharif, 6 rabi, 2 commercial; MSP at 1.5 times A2+FL; Swaminathan wanted C2; AASHA is PSS, PDPS, PPSS.",
+      "decodes_to": [
+        "22 crops",
+        "14 kharif",
+        "6 rabi",
+        "2 commercial",
+        "MSP: 1.5 times A2+FL",
+        "Swaminathan: C2",
+        "AASHA: PSS, PDPS, PPSS"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F39025."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.agri-pricing-support.msp-and-cacp.crops-under-msp.2",
+      "concept": "economy.land-reforms-agri-marketing.agri-pricing-support.msp-and-cacp.crops-under-msp",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "22 फसलें: 14 खरीफ़, 6 रबी, 2 वाणिज्यिक; MSP A2+FL का 1.5 गुना; स्वामीनाथन ने C2 माँगा; AASHA: PSS, PDPS, PPSS।",
+      "decodes_to": [
+        "22 फसलें",
+        "14 खरीफ़",
+        "6 रबी",
+        "2 वाणिज्यिक",
+        "MSP: A2+FL का 1.5 गुना",
+        "स्वामीनाथन: C2",
+        "AASHA: PSS, PDPS, PPSS"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F39025."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.irrigation-agri-inputs.pmksy.pmksy-irrigation.1",
+      "concept": "economy.land-reforms-agri-marketing.irrigation-agri-inputs.pmksy.pmksy-irrigation",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "PMKSY 1 July 2015; soil cards Suratgarh Feb 2015; NBS 2010, neem 2015, nano 2021, Bharat 2022, PRANAM 2023; KUSUM 2019 sun pumps.",
+      "decodes_to": [
+        "PMKSY: 1 July 2015",
+        "Soil cards: Suratgarh, February 2015",
+        "NBS: 2010",
+        "Neem-coated urea: 2015",
+        "Nano urea: 2021",
+        "Brand Bharat: 2022",
+        "PM-PRANAM: 2023",
+        "PM-KUSUM: 2019 solar pumps"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F39125."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.irrigation-agri-inputs.pmksy.pmksy-irrigation.2",
+      "concept": "economy.land-reforms-agri-marketing.irrigation-agri-inputs.pmksy.pmksy-irrigation",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "PMKSY 1 जुलाई 2015; मृदा कार्ड सूरतगढ़ फ़रवरी 2015; NBS 2010, नीम 2015, नैनो 2021, भारत 2022, PRANAM 2023; KUSUM 2019 सौर पंप।",
+      "decodes_to": [
+        "PMKSY: 1 जुलाई 2015",
+        "मृदा कार्ड: सूरतगढ़, फ़रवरी 2015",
+        "NBS: 2010",
+        "नीम-लेपित यूरिया: 2015",
+        "नैनो यूरिया: 2021",
+        "ब्रांड भारत: 2022",
+        "PM-PRANAM: 2023",
+        "PM-KUSUM: 2019 सौर पंप"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F39125."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.food-processing-industry.pmksy-food-parks-and-pli-food-processing.mofpi-and-sampada.1",
+      "concept": "economy.land-reforms-agri-marketing.food-processing-industry.pmksy-food-parks-and-pli-food-processing.mofpi-and-sampada",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "MoFPI 1988; parks 2008; SAMPADA 2017; PMFME 2020, 10,000 crore, 35%; PLI 2021, 10,900 crore; FSSAI under Health.",
+      "decodes_to": [
+        "MoFPI: 1988",
+        "Food parks: 2008",
+        "SAMPADA: 2017",
+        "PMFME: 2020, 10,000 crore, 35%",
+        "PLISFPI: 2021, 10,900 crore",
+        "FSSAI: under Health"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F39225."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.food-processing-industry.pmksy-food-parks-and-pli-food-processing.mofpi-and-sampada.2",
+      "concept": "economy.land-reforms-agri-marketing.food-processing-industry.pmksy-food-parks-and-pli-food-processing.mofpi-and-sampada",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "MoFPI 1988; पार्क 2008; SAMPADA 2017; PMFME 2020, 10,000 करोड़, 35%; PLI 2021, 10,900 करोड़; FSSAI स्वास्थ्य के अधीन।",
+      "decodes_to": [
+        "MoFPI: 1988",
+        "फ़ूड पार्क: 2008",
+        "SAMPADA: 2017",
+        "PMFME: 2020, 10,000 करोड़, 35%",
+        "PLISFPI: 2021, 10,900 करोड़",
+        "FSSAI: स्वास्थ्य के अधीन"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F39225."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.technology-mission-agri.crop-missions.oilseeds-and-oil-palm.1",
+      "concept": "economy.land-reforms-agri-marketing.technology-mission-agri.crop-missions.oilseeds-and-oil-palm",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Oilseeds 1986 yellow, NFSM and RKVY 2007, MIDH 2014, oil palm 2021, drones 2022 and 2023, digital and natural 2024, pulses 2025.",
+      "decodes_to": [
+        "Oilseeds mission: 1986, yellow revolution",
+        "NFSM and RKVY: 2007",
+        "MIDH: 2014",
+        "Oil palm mission: 2021",
+        "Kisan drones 2022, Namo Drone Didi 2023",
+        "Digital Agriculture and natural farming: 2024",
+        "Pulses mission: 2025"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F39325."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.technology-mission-agri.crop-missions.oilseeds-and-oil-palm.2",
+      "concept": "economy.land-reforms-agri-marketing.technology-mission-agri.crop-missions.oilseeds-and-oil-palm",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "तिलहन 1986 पीला, NFSM और RKVY 2007, MIDH 2014, ऑयल पाम 2021, ड्रोन 2022 और 2023, डिजिटल और प्राकृतिक 2024, दलहन 2025।",
+      "decodes_to": [
+        "तिलहन मिशन: 1986, पीली क्रांति",
+        "NFSM और RKVY: 2007",
+        "MIDH: 2014",
+        "ऑयल पाम मिशन: 2021",
+        "किसान ड्रोन 2022, नमो ड्रोन दीदी 2023",
+        "डिजिटल कृषि और प्राकृतिक खेती: 2024",
+        "दलहन मिशन: 2025"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F39325."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.pds-buffer-stock-issues.tpds-and-aay.tpds-origins.1",
+      "concept": "economy.land-reforms-agri-marketing.pds-buffer-stock-issues.tpds-and-aay.tpds-origins",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "TPDS 1997, AAY 2000, NFSA 2013, ONORC 2019 pilot, full coverage 2022, Shanta Kumar 2015; 75 rural, 50 urban.",
+      "decodes_to": [
+        "TPDS: 1997",
+        "AAY: 2000",
+        "NFSA: 2013",
+        "ONORC: 2019 pilot",
+        "Full ONORC coverage: 2022",
+        "Shanta Kumar committee: 2015 report",
+        "NFSA: 75% rural, 50% urban"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F39422."
+    },
+    {
+      "id": "m.economy.land-reforms-agri-marketing.pds-buffer-stock-issues.tpds-and-aay.tpds-origins.2",
+      "concept": "economy.land-reforms-agri-marketing.pds-buffer-stock-issues.tpds-and-aay.tpds-origins",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "TPDS 1997, AAY 2000, NFSA 2013, ONORC 2019 पायलट, पूरा कवरेज 2022, शांता कुमार 2015; 75 ग्रामीण, 50 शहरी।",
+      "decodes_to": [
+        "TPDS: 1997",
+        "AAY: 2000",
+        "NFSA: 2013",
+        "ONORC: 2019 पायलट",
+        "ONORC पूरा कवरेज: 2022",
+        "शांता कुमार समिति: 2015 रिपोर्ट",
+        "NFSA: 75% ग्रामीण, 50% शहरी"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Facts F39422."
+    }
+  ]
+}

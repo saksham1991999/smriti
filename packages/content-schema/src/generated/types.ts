@@ -800,7 +800,14 @@ export type RoleplayCard = CardBase & {
 export type VideoCard = CardBase & {
   type: "video";
   title?: I18NText;
-  youtube_id: YoutubeId;
+  /**
+   * One id, or one per locale when each language has its own upload. The bundle keeps only the bundle locale's id.
+   */
+  youtube_id:
+    | YoutubeId
+    | {
+        [k: string]: YoutubeId;
+      };
   start_s: number;
   end_s: number;
   concept_timestamps?: {
@@ -1703,7 +1710,7 @@ export type SeedPackSpecFile = FileMeta & {
    */
   locales: Locale[];
   /**
-   * first: the first chapter (by sort) of the first subject of each profile. Or an explicit list of chapter ids.
+   * first: the first chapter (by sort) of the first subject of each profile. Or an explicit list of chapter ids. An empty list ships manifests only: the app fetches every lesson from the CDN.
    */
   chapters: "first" | DottedId[];
   /**

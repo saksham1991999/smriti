@@ -1,0 +1,618 @@
+{
+  "schema": "lesson@1",
+  "id": "geography.climatology.atmosphere-layers:deep_dive",
+  "topic": "geography.climatology.atmosphere-layers",
+  "mode": "deep_dive",
+  "estimated_minutes": 16,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.climatology.atmosphere-layers.composition.dry-air-gases",
+    "geography.climatology.atmosphere-layers.composition.water-vapour-dust",
+    "geography.climatology.atmosphere-layers.energy.albedo-heat-budget",
+    "geography.climatology.atmosphere-layers.energy.ground-heats-air",
+    "geography.climatology.atmosphere-layers.energy.heat-transfer-modes",
+    "geography.climatology.atmosphere-layers.energy.lapse-rate",
+    "geography.climatology.atmosphere-layers.energy.surface-inversion",
+    "geography.climatology.atmosphere-layers.energy.temperature-controls",
+    "geography.climatology.atmosphere-layers.layers.exosphere",
+    "geography.climatology.atmosphere-layers.layers.five-layers-order",
+    "geography.climatology.atmosphere-layers.layers.mesosphere-meteors",
+    "geography.climatology.atmosphere-layers.layers.stratosphere-ozone",
+    "geography.climatology.atmosphere-layers.layers.thermosphere-ionosphere",
+    "geography.climatology.atmosphere-layers.layers.three-pauses",
+    "geography.climatology.atmosphere-layers.layers.troposphere"
+  ],
+  "bites": [
+    {
+      "id": "air-is-a-mix",
+      "title": {
+        "en": "What air is made of",
+        "hi": "हवा किससे बनी है"
+      },
+      "subtopic": "geography.climatology.atmosphere-layers.composition",
+      "card_ids": [
+        "geography.climatology.atmosphere-layers:dd:01",
+        "geography.climatology.atmosphere-layers:dd:02",
+        "geography.climatology.atmosphere-layers:dd:03",
+        "geography.climatology.atmosphere-layers:dd:04"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "five-layers",
+      "title": {
+        "en": "The five layers and their temperature rule",
+        "hi": "पाँच परतें और तापमान का नियम"
+      },
+      "subtopic": "geography.climatology.atmosphere-layers.layers",
+      "card_ids": [
+        "geography.climatology.atmosphere-layers:dd:05",
+        "geography.climatology.atmosphere-layers:dd:06",
+        "geography.climatology.atmosphere-layers:dd:07",
+        "geography.climatology.atmosphere-layers:dd:08",
+        "geography.climatology.atmosphere-layers:dd:09"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "above-troposphere",
+      "title": {
+        "en": "Above the troposphere",
+        "hi": "क्षोभमंडल के ऊपर"
+      },
+      "subtopic": "geography.climatology.atmosphere-layers.layers",
+      "card_ids": [
+        "geography.climatology.atmosphere-layers:dd:10",
+        "geography.climatology.atmosphere-layers:dd:11",
+        "geography.climatology.atmosphere-layers:dd:12",
+        "geography.climatology.atmosphere-layers:dd:13",
+        "geography.climatology.atmosphere-layers:dd:14"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "heat-from-ground",
+      "title": {
+        "en": "How the air gets its heat",
+        "hi": "हवा को ऊष्मा कहाँ से मिलती है"
+      },
+      "subtopic": "geography.climatology.atmosphere-layers.energy",
+      "card_ids": [
+        "geography.climatology.atmosphere-layers:dd:15",
+        "geography.climatology.atmosphere-layers:dd:16",
+        "geography.climatology.atmosphere-layers:dd:17",
+        "geography.climatology.atmosphere-layers:dd:18",
+        "geography.climatology.atmosphere-layers:dd:19",
+        "geography.climatology.atmosphere-layers:dd:20",
+        "geography.climatology.atmosphere-layers:dd:21"
+      ],
+      "estimated_minutes": 5
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.energy.ground-heats-air"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A mountain colder than the plain",
+        "hi": "पहाड़ की चोटी, मैदान से ठंडी"
+      },
+      "body": {
+        "en": "Sunlight is strong at the top of a mountain, yet the air there is colder than the plain below. Why? The sunlight passes through the air almost without warming it. The ground does the heating. Keep this clue. The whole chapter explains it.",
+        "hi": "पहाड़ की चोटी पर धूप तेज़ होती है, फिर भी वहाँ की हवा नीचे के मैदान से ठंडी होती है। क्यों? सूर्य का प्रकाश हवा को लगभग बिना गर्म किए निकल जाता है। हवा को धरती गर्म करती है। यह सुराग याद रखें; पूरा अध्याय इसी को समझाता है।"
+      },
+      "media": "img.climatology.ground-heats-air"
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.composition.dry-air-gases"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Dry air: three big gases",
+        "hi": "शुष्क हवा: तीन मुख्य गैसें"
+      },
+      "body": {
+        "en": "Dry air is mostly nitrogen, about 78 per cent by volume. Oxygen is about 21 per cent and argon about 0.9 per cent. Carbon dioxide and other trace gases make up the rest.",
+        "hi": "शुष्क हवा मुख्य रूप से नाइट्रोजन है, आयतन के हिसाब से लगभग 78 प्रतिशत। ऑक्सीजन लगभग 21 प्रतिशत और आर्गन लगभग 0.9 प्रतिशत है। बाकी भाग कार्बन डाइऑक्साइड और अन्य अल्पमात्रा की गैसों का है।"
+      },
+      "media": "img.climatology.layer-stack",
+      "highlights": [
+        {
+          "term": {
+            "en": "Trace gas",
+            "hi": "अल्पमात्रा की गैस"
+          },
+          "definition": {
+            "en": "A gas present in a very small amount.",
+            "hi": "बहुत कम मात्रा में मौजूद गैस।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.composition.water-vapour-dust"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Water vapour and dust change, the gases do not",
+        "hi": "जलवाष्प और धूल बदलते हैं, गैसें नहीं"
+      },
+      "body": {
+        "en": "Water vapour is the variable part. In warm wet tropics it is up to about 4 per cent by volume. Over deserts and polar regions it is under 1 per cent. Dust and sea salt act as nuclei on which water vapour condenses into clouds.",
+        "hi": "जलवाष्प परिवर्तनशील भाग है। गर्म, नम उष्ण कटिबंध में यह आयतन के हिसाब से लगभग 4 प्रतिशत तक है। मरुस्थलों और ध्रुवीय क्षेत्रों में यह 1 प्रतिशत से कम है। धूल और समुद्री नमक वे नाभिक हैं जिन पर जलवाष्प संघनित होकर बादल बनाती है।"
+      },
+      "media": "img.climatology.ground-heats-air"
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:04",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.composition.dry-air-gases",
+        "geography.climatology.atmosphere-layers.composition.water-vapour-dust"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Nitrogen about 78 per cent, oxygen about 21 per cent, argon about 0.9 per cent.",
+          "hi": "नाइट्रोजन लगभग 78 प्रतिशत, ऑक्सीजन लगभग 21 प्रतिशत, आर्गन लगभग 0.9 प्रतिशत।"
+        },
+        {
+          "en": "Water vapour: up to about 4 per cent in wet tropics; under 1 per cent in deserts and polar regions.",
+          "hi": "जलवाष्प: नम उष्ण कटिबंध में 4 प्रतिशत तक; मरुस्थलों और ध्रुवीय क्षेत्रों में 1 प्रतिशत से कम।"
+        },
+        {
+          "en": "Dust and sea salt give water vapour a surface to condense on.",
+          "hi": "धूल और समुद्री नमक जलवाष्प को संघनित होने की सतह देते हैं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.layers.five-layers-order"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Five layers, one temperature rule",
+        "hi": "पाँच परतें, एक तापमान नियम"
+      },
+      "body": {
+        "en": "Temperature changes with height in a set pattern: it falls, rises, falls and rises. That pattern sets the five layers, from the ground up: troposphere, stratosphere, mesosphere, thermosphere (NCERT calls it the ionosphere) and exosphere.",
+        "hi": "ऊँचाई के साथ तापमान एक तय ढंग से बदलता है: गिरता है, बढ़ता है, फिर गिरता है और फिर बढ़ता है। इसी से भूतल से ऊपर की ओर पाँच परतें बनती हैं: क्षोभमंडल, समताप मंडल, मध्यमंडल, तापमंडल (NCERT इसे आयनमंडल कहता है) और बहिर्मंडल।"
+      },
+      "media": "img.climatology.layer-stack"
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:06",
+      "type": "interactive",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.layers.five-layers-order"
+      ],
+      "depth": 1,
+      "prompt": {
+        "en": "Tap a layer to read what happens there.",
+        "hi": "किसी परत पर टैप करें और जानें कि वहाँ क्या होता है।"
+      },
+      "widget": "tap_reveal",
+      "config": {
+        "tiles": [
+          {
+            "id": "troposphere",
+            "label": {
+              "en": "Troposphere",
+              "hi": "क्षोभमंडल"
+            },
+            "text": {
+              "en": "Temperature falls with height. All weather happens here.",
+              "hi": "ऊँचाई के साथ तापमान गिरता है। सारा मौसम यहीं बनता है।"
+            }
+          },
+          {
+            "id": "stratosphere",
+            "label": {
+              "en": "Stratosphere",
+              "hi": "समताप मंडल"
+            },
+            "text": {
+              "en": "Temperature rises with height. The ozone layer, 10 to 50 km, absorbs ultraviolet radiation.",
+              "hi": "ऊँचाई के साथ तापमान बढ़ता है। लगभग 10 से 50 km की ओज़ोन परत पराबैंगनी विकिरण सोखती है।"
+            }
+          },
+          {
+            "id": "mesosphere",
+            "label": {
+              "en": "Mesosphere",
+              "hi": "मध्यमंडल"
+            },
+            "text": {
+              "en": "Temperature falls again. Meteors burn up here.",
+              "hi": "तापमान फिर गिरता है। उल्काएँ यहीं जल जाती हैं।"
+            }
+          },
+          {
+            "id": "thermosphere",
+            "label": {
+              "en": "Thermosphere",
+              "hi": "तापमंडल"
+            },
+            "text": {
+              "en": "Temperature rises again. Charged particles here reflect radio waves.",
+              "hi": "तापमान फिर बढ़ता है। यहाँ के आवेशित कण रेडियो तरंगों को परावर्तित करते हैं।"
+            }
+          },
+          {
+            "id": "exosphere",
+            "label": {
+              "en": "Exosphere",
+              "hi": "बहिर्मंडल"
+            },
+            "text": {
+              "en": "The outermost thin layer. It merges into outer space.",
+              "hi": "सबसे बाहरी विरल परत। यह बाह्य अंतरिक्ष में मिल जाती है।"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.layers.troposphere"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The troposphere",
+        "hi": "क्षोभमंडल"
+      },
+      "body": {
+        "en": "The lowest layer is about 13 km thick on average, about 8 km over the poles and about 18 km over the equator. It holds nearly all the water vapour and dust. Temperature falls about 1°C for every 165 m of height.",
+        "hi": "सबसे निचली परत की औसत मोटाई लगभग 13 km है, ध्रुवों पर लगभग 8 km और विषुवत रेखा पर लगभग 18 km। इसमें लगभग सारी जलवाष्प और धूल रहती है। ऊँचाई पर हर 165 m पर तापमान लगभग 1°C गिरता है।"
+      },
+      "media": "img.climatology.layer-stack"
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.layers.three-pauses"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Three pauses: the turning points",
+        "hi": "तीन विराम-सीमाएँ: मोड़ बिंदु"
+      },
+      "body": {
+        "en": "Each boundary is a pause. The tropopause is at about 13 km, where temperature is about −80°C over the equator and −45°C over the poles. The stratopause is at about 50 km. The mesopause is at about 80 km, the coldest level, at about −100°C. At each pause the trend of temperature turns.",
+        "hi": "हर सीमा को पॉज़ कहते हैं। क्षोभसीमा लगभग 13 km पर है, जहाँ तापमान विषुवत रेखा पर लगभग −80°C और ध्रुवों पर लगभग −45°C होता है। समतापसीमा लगभग 50 km पर है। मध्यमंडल सीमा लगभग 80 km पर है, जो सबसे ठंडा स्तर है, लगभग −100°C। हर विराम-सीमा पर तापमान का रुझान पलट जाता है।"
+      },
+      "media": "img.climatology.layer-stack"
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:09",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.layers.five-layers-order",
+        "geography.climatology.atmosphere-layers.layers.troposphere",
+        "geography.climatology.atmosphere-layers.layers.three-pauses"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Order from the ground up: troposphere, stratosphere, mesosphere, thermosphere or ionosphere, exosphere.",
+          "hi": "भूतल से ऊपर का क्रम: क्षोभमंडल, समताप मंडल, मध्यमंडल, तापमंडल या आयनमंडल, बहिर्मंडल।"
+        },
+        {
+          "en": "Troposphere: about 13 km on average; temperature falls 1°C per 165 m.",
+          "hi": "क्षोभमंडल: औसत लगभग 13 km; तापमान 165 m पर 1°C गिरता है।"
+        },
+        {
+          "en": "Tropopause about 13 km, stratopause about 50 km, mesopause about 80 km.",
+          "hi": "क्षोभसीमा लगभग 13 km, समतापसीमा लगभग 50 km, मध्यमंडल सीमा लगभग 80 km।"
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:10",
+      "type": "story",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.layers.mesosphere-meteors"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A meteor's last second",
+        "hi": "उल्का का आखिरी पल"
+      },
+      "body": {
+        "en": "A rock from space enters the sky at high speed. The air slows it, and it burns up in a bright streak. This happens in the mesosphere, about 50 to 80 km above the ground.",
+        "hi": "अंतरिक्ष से आई एक चट्टान बहुत तेज़ी से वायुमंडल में आती है। हवा उसे धीमा करती है, और वह चमकती लकीर बनाकर जल जाती है। यह मध्यमंडल में होता है, धरती से लगभग 50 से 80 km ऊपर।"
+      },
+      "media": "img.climatology.meteor-mesosphere"
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.layers.stratosphere-ozone"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Stratosphere: the ozone shield",
+        "hi": "समताप मंडल: ओज़ोन की ढाल"
+      },
+      "body": {
+        "en": "The stratosphere runs from the tropopause to about 50 km. Temperature rises with height here, because ozone between about 10 and 50 km absorbs ultraviolet radiation. Warm air above cool air means no convection, so this layer stays stable.",
+        "hi": "समताप मंडल क्षोभसीमा से लगभग 50 km तक है। यहाँ ऊँचाई के साथ तापमान बढ़ता है, क्योंकि लगभग 10 से 50 km के बीच की ओज़ोन पराबैंगनी विकिरण सोखती है। ठंडी हवा के ऊपर गर्म हवा होने से संवहन नहीं होता, इसलिए यह परत स्थिर रहती है।"
+      },
+      "media": "img.climatology.ozone-shield"
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.layers.thermosphere-ionosphere"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Thermosphere and the ionosphere",
+        "hi": "तापमंडल और आयनमंडल"
+      },
+      "body": {
+        "en": "Above the mesopause, from about 80 to 400 km, NCERT calls the layer the ionosphere. It holds electrically charged particles. They reflect radio waves sent from the earth back to the earth, and temperature rises with height here.",
+        "hi": "मध्यमंडल सीमा के ऊपर लगभग 80 से 400 km तक की परत को NCERT आयनमंडल कहता है। इसमें विद्युत आवेशित कण रहते हैं। ये धरती से भेजी गई रेडियो तरंगों को वापस धरती की ओर परावर्तित करते हैं, और यहाँ ऊँचाई के साथ तापमान बढ़ता है।"
+      },
+      "media": "img.climatology.layer-stack"
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.layers.exosphere"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Exosphere: where air meets space",
+        "hi": "बहिर्मंडल: जहाँ हवा अंतरिक्ष से मिलती है"
+      },
+      "body": {
+        "en": "The exosphere is the outermost layer. It is extremely thin, and it gradually merges into outer space. Little is known about it.",
+        "hi": "बहिर्मंडल सबसे बाहरी परत है। यह बेहद विरल है और धीरे-धीरे बाह्य अंतरिक्ष में मिल जाती है। इसके बारे में बहुत कम जानकारी है।"
+      },
+      "media": "img.climatology.layer-stack"
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:14",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.layers.stratosphere-ozone",
+        "geography.climatology.atmosphere-layers.layers.mesosphere-meteors",
+        "geography.climatology.atmosphere-layers.layers.thermosphere-ionosphere"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Stratosphere: temperature rises with height, because ozone (10 to 50 km) absorbs ultraviolet radiation.",
+          "hi": "समताप मंडल: ऊँचाई के साथ तापमान बढ़ता है, क्योंकि ओज़ोन (10 से 50 km) पराबैंगनी विकिरण सोखती है।"
+        },
+        {
+          "en": "Mesosphere: temperature falls to about −100°C at 80 km; meteors burn up here.",
+          "hi": "मध्यमंडल: 80 km पर तापमान लगभग −100°C तक गिरता है; उल्काएँ यहीं जलती हैं।"
+        },
+        {
+          "en": "Thermosphere or ionosphere: about 80 to 400 km (NCERT); reflects radio waves.",
+          "hi": "तापमंडल या आयनमंडल: लगभग 80 से 400 km (NCERT); रेडियो तरंगों को परावर्तित करता है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.energy.ground-heats-air"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The ground is the heater",
+        "hi": "धरती ही हीटर है"
+      },
+      "body": {
+        "en": "Sunlight is short-wave. The air absorbs little of it, so the sunlight passes through and warms the ground. The ground sends heat back as long waves. Carbon dioxide and water vapour absorb those long waves, so the air is heated from below.",
+        "hi": "सूर्य का प्रकाश लघु-तरंग है। हवा इसका बहुत कम भाग सोखती है, इसलिए प्रकाश धरती तक पहुँचकर उसे गर्म करता है। धरती ऊष्मा को लंबी तरंगों के रूप में लौटाती है। कार्बन डाइऑक्साइड और जलवाष्प इन लंबी तरंगों को सोखते हैं, इसलिए हवा नीचे से गर्म होती है।"
+      },
+      "media": "img.climatology.ground-heats-air"
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.energy.heat-transfer-modes"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Conduction, convection, advection",
+        "hi": "चालन, संवहन, अभिवहन"
+      },
+      "body": {
+        "en": "Conduction heats the thin air touching the ground. Convection lifts heated air in rising currents, and it stays in the troposphere. Advection carries heat sideways with moving air. In middle latitudes, advection causes most of the day-and-night variation in weather.",
+        "hi": "चालन धरती से सटी पतली हवा को गर्म करता है। संवहन गर्म हवा को ऊपर उठती धाराओं में ले जाता है, और यह क्षोभमंडल में ही रहता है। अभिवहन चलती हवा के साथ ऊष्मा को क्षैतिज दिशा में ले जाता है। मध्य अक्षांशों में मौसम में दिन और रात के बदलाव का अधिकांश भाग अभिवहन से होता है।"
+      },
+      "media": "img.climatology.ground-heats-air"
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.energy.lapse-rate"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Normal lapse rate",
+        "hi": "सामान्य तापीय ह्रास दर"
+      },
+      "body": {
+        "en": "Temperature falls by 6.5°C for every 1,000 m of ascent. That is the normal lapse rate, an average for the troposphere. NCERT Chapter 7 gives the fall as 1°C per 165 m, which is close to 6.1°C per 1,000 m.",
+        "hi": "1,000 m ऊपर चढ़ने पर तापमान 6.5°C गिरता है। यह सामान्य तापीय ह्रास दर है, जो क्षोभमंडल के लिए औसत है। NCERT के अध्याय 7 में गिरावट 1°C प्रति 165 m दी गई है, जो लगभग 6.1°C प्रति 1,000 m के बराबर है।"
+      },
+      "media": "img.climatology.ground-heats-air"
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:18",
+      "type": "derivation",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.energy.albedo-heat-budget"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Heat budget: 100 units in, 100 out",
+        "hi": "ऊष्मा बजट: 100 इकाइयाँ आईं, 100 गईं"
+      },
+      "steps": [
+        {
+          "latex": "35 + 14 + 51 = 100",
+          "say": {
+            "en": "Insolation splits three ways: 35 units reflected, 14 absorbed by the air, 51 absorbed by the surface.",
+            "hi": "सौर विकिरण तीन भागों में बँटता है: 35 इकाइयाँ परावर्तित, 14 हवा ने सोखीं, 51 धरती ने सोखीं।"
+          },
+          "why": null
+        },
+        {
+          "latex": "17 + 48 = 65 = 14 + 51",
+          "say": {
+            "en": "The earth sends 17 units straight to space, and the atmosphere sends 48. Together they make 65 units, equal to the 65 units absorbed, so the earth neither warms nor cools overall.",
+            "hi": "धरती 17 इकाइयाँ सीधे अंतरिक्ष में भेजती है और वायुमंडल 48। दोनों मिलकर 65 होते हैं, जो सोखी गई 65 इकाइयों के बराबर है, इसलिए धरती कुल मिलाकर न गर्म होती है न ठंडी।"
+          },
+          "why": {
+            "en": "Balance: what goes out equals what comes in.",
+            "hi": "संतुलन: जितनी ऊष्मा निकलती है, उतनी ही आती है।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:19",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.energy.temperature-controls"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "What controls temperature",
+        "hi": "तापमान को क्या नियंत्रित करता है"
+      },
+      "body": {
+        "en": "Six things control temperature: latitude, altitude, distance from the sea, air masses, ocean currents and local aspect. Land heats and cools quickly, the sea slowly. So two places on the same latitude can have very different temperatures.",
+        "hi": "छह चीज़ें तापमान को नियंत्रित करती हैं: अक्षांश, ऊँचाई, समुद्र से दूरी, वायु-राशियाँ, महासागरीय धाराएँ और स्थानीय ढलान की दिशा। भूमि जल्दी गर्म और ठंडी होती है, समुद्र धीरे। इसलिए एक ही अक्षांश पर स्थित दो स्थानों के तापमान बहुत अलग हो सकते हैं।"
+      },
+      "media": "img.climatology.ground-heats-air"
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:20",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.energy.surface-inversion"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Surface inversion on winter nights",
+        "hi": "सर्दी की रातों का सतही प्रतिलोमन"
+      },
+      "body": {
+        "en": "On a long, clear winter night with weak winds, the ground loses heat fast. By early morning the ground is cooler than the air above it, so temperature rises with height. This surface inversion traps smoke and dust below it, and fog often forms near its base. It normally weakens or disappears once the sun warms the ground.",
+        "hi": "लंबी, साफ़ सर्दी की रात में, जब हवा कम चलती हो, धरती जल्दी ऊष्मा खोती है। सुबह तड़के भूमि ऊपर की हवा से ठंडी होती है, इसलिए ऊँचाई के साथ तापमान बढ़ता है। यह सतही प्रतिलोमन नीचे धुएँ और धूल को रोकता है, और इसके निचले भाग के पास अक्सर कोहरा बनता है। सूर्य धरती को गर्म करने लगता है, तो यह आम तौर पर कमज़ोर पड़ जाता है या खत्म हो जाता है।"
+      },
+      "media": "img.climatology.ground-heats-air"
+    },
+    {
+      "id": "geography.climatology.atmosphere-layers:dd:21",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.atmosphere-layers.energy.ground-heats-air",
+        "geography.climatology.atmosphere-layers.energy.heat-transfer-modes",
+        "geography.climatology.atmosphere-layers.energy.albedo-heat-budget"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Sunlight warms the ground; the ground heats the air from below.",
+          "hi": "सूर्य का प्रकाश धरती को गर्म करता है; धरती हवा को नीचे से गर्म करती है।"
+        },
+        {
+          "en": "Conduction, convection and advection carry heat; convection stays in the troposphere.",
+          "hi": "चालन, संवहन और अभिवहन ऊष्मा ले जाते हैं; संवहन क्षोभमंडल में ही रहता है।"
+        },
+        {
+          "en": "Heat budget: 35 units reflected, 65 absorbed; 17 + 48 = 65 units return to space.",
+          "hi": "ऊष्मा बजट: 35 इकाइयाँ परावर्तित, 65 सोखी; 17 + 48 = 65 इकाइयाँ अंतरिक्ष में लौटती हैं।"
+        }
+      ]
+    }
+  ],
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Fundamentals of Physical Geography, Class 11, Ch 7 'Composition and Structure of Atmosphere' (Reprint 2026-27) [facts.md S1]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy207.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Fundamentals of Physical Geography, Class 11, Ch 8 'Solar Radiation, Heat Balance and Temperature' (Reprint 2026-27) [facts.md S3]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy208.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "official",
+      "ref": "NOAA JetStream, 'Layers of the Atmosphere' [facts.md S2]",
+      "url": "https://www.noaa.gov/jetstream/atmosphere/layers-of-atmosphere",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "BharatNotes: NCERT Ch 7 text reproduction, used to re-check layer heights, pause temperatures and composition",
+      "url": "https://bharatnotes.com/ncert/class-11/fundamentals-of-physical-geography/composition-and-structure-of-atmosphere/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "BharatNotes: NCERT Ch 8 text reproduction, used to re-check the heat budget, lapse rate and inversion text",
+      "url": "https://bharatnotes.com/ncert/class-11/fundamentals-of-physical-geography/solar-radiation-heat-balance/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "Finnish Meteorological Institute, 'Temperature inversions' (surface inversion forms after long clear nights with weak winds; traps pollutants near the ground; weakens when the sun warms the ground)",
+      "url": "https://en.ilmatieteenlaitos.fi/temperature-inversions",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica, 'Temperature inversion' (ground inversion on clear nights; dust and smoke accumulate below it; fog often present near its base)",
+      "url": "https://www.britannica.com/science/temperature-inversion",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "UCAR Center for Science Education, 'The Exosphere' (uppermost region; gradually fades into the vacuum of space; no clear upper boundary)",
+      "url": "https://scied.ucar.edu/learning-zone/atmosphere/exosphere",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Deep Dive written from facts F59101 to F59112 (facts.md) and checked against the NCERT Ch 7 and Ch 8 text and NOAA. Run A: no question, memory_hook or video cards yet (Run B adds questions and mnemonics). Coverage fix: surface inversion wording sourced to FMI and Britannica; the loo-advection sentence removed (no source found); the exosphere and mesopause (-100 C) wording kept as NCERT Ch 7 states it."
+}

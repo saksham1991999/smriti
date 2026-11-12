@@ -11,6 +11,7 @@ jest.mock('../src/platform/network', () => ({
 }));
 jest.mock('../src/content/downloads', () => ({
   ContentDownloads: class { setLimitBytes() {} async hydrate() {} },
+  onExamChange: () => () => undefined,
 }));
 jest.mock('../src/services/app', () => ({
   SmritiApp: jest.fn((mockDeps: unknown) => ({ deps: mockDeps, flags: { get: () => 1 }, boot: async () => undefined, examProfileId: () => null })),

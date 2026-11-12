@@ -36,6 +36,7 @@ from smriti_api.core.auth import AuthContext
 from smriti_api.core.db import Database
 from smriti_api.core.errors import ApiError
 from smriti_api.schemas import mocks as m
+from smriti_api.schemas.practice import QuestionMath, QuestionMedia
 from smriti_api.schemas.sync import MAX_EVENTS_PER_BATCH
 from smriti_api.services import game_ops
 from smriti_api.services import mock_paper as mp
@@ -529,9 +530,12 @@ async def _view(
     clock = a.paused_at or (a.row.last_saved_at or a.row.started_at if interrupted else now)
     remaining = max(0, int((a.deadline - clock).total_seconds() * 1000))
     questions = None
+    media: dict[str, QuestionMedia] = {}
+    math: dict[str, QuestionMath] = {}
     if with_questions:
         items = mp.paper_items(a.paper)
         bodies = await bank.bodies(session, [str(i["id"]) for _, i, _ in items])
+        media = await bank.resolve_media(session, bodies.values())
         locale = a.row.language if a.paper.get("language_switch") == "fixed" else None
         questions = [
             m.AttemptQuestion(
@@ -545,6 +549,7 @@ async def _view(
             )
             for sec, item, pos in items
         ]
+        math = await bank.resolve_math(session, bodies, [q.body for q in questions])
     active = a.row.active_device_id
     return m.Attempt(
         id=a.id,
@@ -579,6 +584,8 @@ async def _view(
         max_score=float(a.row.max_score) if a.row.max_score is not None else None,
         sections=_section_view(a, _answered_counts(answers)),
         questions=questions,
+        media=media,
+        math=math,
     )
 
 
@@ -1488,9 +1495,14 @@ async def solutions(
         answers = await _answers(session, a.id)
         ids = [str(i["id"]) for _, i, _ in mp.paper_items(a.paper)]
         bodies = await bank.bodies(session, ids)
+        items = mr.solution_items(a.paper, answers, bodies, dict(stored), locale)
         return m.Solutions(
             attempt_id=a.id,
-            items=mr.solution_items(a.paper, answers, bodies, dict(stored), locale),
+            items=items,
+            media=await bank.resolve_media(session, bodies.values()),
+            math=await bank.resolve_math(
+                session, bodies, [(i.question, i.solution) for i in items]
+            ),
         )
 
 

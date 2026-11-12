@@ -190,7 +190,7 @@ export interface SwitchProps extends SwitchContract {
   hideLabel?: boolean;
 }
 
-/** 46 x 28 track with a check in the thumb when on (never colour alone). */
+/** 46 x 28 track with a check in the thumb when on (never colour alone), in a target at least 48 x 48. */
 export function Switch({ checked, onCheckedChange, label, disabled, hideLabel, testID, style }: SwitchProps) {
   const theme = useTheme();
   const { reducedMotion } = useUI();
@@ -205,7 +205,7 @@ export function Switch({ checked, onCheckedChange, label, disabled, hideLabel, t
       accessibilityState={{ checked, disabled: Boolean(disabled) }}
       disabled={disabled}
       onPress={() => onCheckedChange(!checked)}
-      style={[{ minHeight: 48, flexDirection: "row", alignItems: "center", gap: 12, opacity: disabled ? 0.6 : 1 }, style]}
+      style={[{ minHeight: 48, minWidth: 48, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 12, opacity: disabled ? 0.6 : 1 }, style]}
     >
       {!hideLabel && (
         <Text variant="label" style={{ flex: 1 }} importantForAccessibility="no">

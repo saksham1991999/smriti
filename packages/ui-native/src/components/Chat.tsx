@@ -33,7 +33,7 @@ export interface ChatBubbleProps extends ChatBubbleContract {
 
 /**
  * One message in the tutor chat (AI-02). Student: right, primaryTint, 6 px corner bottom right.
- * Tutor: left, nearly full width, surfaceRaised, the pet avatar and an "AI" label above, the AI line under
+ * Tutor: left, nearly full width, surfaceRaised, the pet avatar and name above, the AI line under
  * a finished answer. System: a centred caption. A streamed answer is announced once, when it completes.
  */
 export function ChatBubble({ role, text, authorName, avatar, streaming, stopped, showAiLabel, live = true, children, citations, actions, testID, style }: ChatBubbleProps) {
@@ -78,19 +78,16 @@ export function ChatBubble({ role, text, authorName, avatar, streaming, stopped,
   const aiLine = (showAiLabel ?? true) && !streaming && hasBody;
   return (
     <View testID={testID} style={[{ width: "100%", paddingRight: 16, gap: 6 }, style]}>
+      {/* No "AI" pill on every message: the AI line under a finished answer says it once, and
+          screen readers hear "AI" with the author's name. */}
       {(avatar || authorName) && (
-        <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+        <View accessible accessibilityLabel={[authorName, t("chat.ai")].filter(Boolean).join(", ")} style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
           {avatar && <PetAvatar species={avatar.species} mood={avatar.mood} size={24} />}
           {authorName && (
             <Text variant="label" style={bold}>
               {authorName}
             </Text>
           )}
-          <View accessible accessibilityLabel={t("chat.aiLabel")} style={{ borderRadius: 999, backgroundColor: c.surfaceSunken, paddingHorizontal: 8 }}>
-            <Text variant="caption" tone="muted" style={bold}>
-              {t("chat.ai")}
-            </Text>
-          </View>
         </View>
       )}
       <View
@@ -158,7 +155,8 @@ export function ChatInput({ value, onChange, onSend, label, placeholder, maxLeng
   const showCounter = remaining !== null && maxLength !== undefined && remaining <= Math.ceil(maxLength * 0.2);
   const canSend = !disabled && value.trim().length > 0 && (remaining === null || remaining >= 0);
   return (
-    <View testID={testID} style={[{ gap: 4, borderTopWidth: 1, borderTopColor: c.line, backgroundColor: c.surface, paddingHorizontal: 12, paddingVertical: 8 }, style]}>
+    // The row is set apart by its surface tone, not a hairline above it.
+    <View testID={testID} style={[{ gap: 4, backgroundColor: c.surface, paddingHorizontal: 12, paddingVertical: 8 }, style]}>
       <View style={{ flexDirection: "row", alignItems: "flex-end", gap: 8 }}>
         {attach}
         <TextInput

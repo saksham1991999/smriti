@@ -4,15 +4,18 @@
  * SET-16 (time limits and the per-child switches) and SET-17 (consents and the child's friends).
  * Everything here reads `/v1/guardian/*`; nothing about the child is kept on this device.
  */
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { unwrap, type Schemas } from "@smriti/api-client";
 import { useAppStore } from "@smriti/app-core/react";
-import { Banner, Button, Chip, ChoiceChips, Dialog, EmptyState, Icon, IconButton, Illustration, PetLine, SettingsGroup, SettingsRow, StatTile, Switch, cx, useUI } from "@smriti/ui-web";
+import { Banner, Button, Chip, ChoiceChips, Dialog, EmptyState, Icon, IconButton, Illustration, PetLine, SettingsGroup, SettingsRow, StatTile, Switch, Toast, cx, focusRing, useUI } from "@smriti/ui-web";
 import { useServices } from "../../../boot/context";
 import { GoogleIdentityStep } from "../../../components/SignIn";
+import { useF2Text } from "../../../lib/f2";
+import { parentLock, useParentLock, useW3 } from "../../../lib/parent";
 import { newParentSession, useParentClient, useParentGate, useParentSession } from "../../../lib/parentSession";
+import { linkCodes } from "../../../lib/linkTeen";
 import { useI18n } from "../../../lib/i18n";
 import { useOnline } from "../../../lib/network";
 import { toast } from "../../../lib/toast";
@@ -80,10 +83,24 @@ function NotLinked() {
 
 // ── SET-13 and SET-14 ───────────────────────────────────────────────────────
 
+/**
+ * What shows before Parent mode: the first-time gate, the returning gate (a kept session asks for
+ * the PIN or a Google re-confirm in each new tab and after [Exit]), "Choose a PIN", or Parent mode.
+ */
+function useParentStep(): "checking" | "gate" | "returning" | "choose_pin" | "open" {
+  const gate = useParentGate();
+  const persisted = useParentSession((x) => x.persisted);
+  const open = useParentLock((x) => x.open);
+  const choosingPin = useParentLock((x) => x.choosingPin);
+  if (gate !== "ready") return gate;
+  if (persisted && !open) return "returning";
+  return choosingPin ? "choose_pin" : "open";
+}
+
 export function ParentHome() {
   const s = useServices();
-  const gate = useParentGate();
-  const dash = useDashboard(gate === "ready");
+  const step = useParentStep();
+  const dash = useDashboard(step === "open");
   const opened = useRef(false);
   useEffect(() => {
     if (dash.data && !opened.current) {
@@ -91,18 +108,20 @@ export function ParentHome() {
       s.analytics.track("parent_mode_opened", { entry: "own_account" });
     }
   }, [dash.data, s]);
-  if (gate === "checking") return <RouteLoading />;
-  if (gate === "gate") return <Gate />;
+  if (step === "checking") return <RouteLoading />;
+  if (step === "gate" || step === "returning") return <Gate returning={step === "returning"} />;
+  if (step === "choose_pin") return <ChoosePin />;
   if (dash.isPending) return <RouteLoading />;
   if (dash.isError) return errorCode(dash.error) === "login_required" ? <Gate /> : <LoadError onRetry={() => void dash.refetch()} />;
   return <Dashboard cards={dash.data.learners} />;
 }
 
 /** The SET-14 to SET-17 screens show the gate until Parent mode has an account to use. */
-function Guarded({ children }: { children: React.ReactNode }) {
-  const gate = useParentGate();
-  if (gate === "checking") return <RouteLoading />;
-  if (gate === "gate") return <Gate />;
+export function Guarded({ children }: { children: React.ReactNode }) {
+  const step = useParentStep();
+  if (step === "checking") return <RouteLoading />;
+  if (step === "gate" || step === "returning") return <Gate returning={step === "returning"} />;
+  if (step === "choose_pin") return <ChoosePin />;
   return <>{children}</>;
 }
 export const WeekReport = () => (
@@ -124,29 +143,38 @@ export const Consents = () => (
 /**
  * SET-13 gate with the AUTH-24 sign-in: the grown-up signs in with their own Google account on a
  * separate session, so the learner on this device stays signed in. "Stay signed in" remembers it.
+ * `returning`: a kept session in a new tab or after [Exit] opens with the parent PIN (when set) or
+ * a Google re-confirm ([Continue as {parent}]).
  */
-function Gate() {
+function Gate({ returning = false }: { returning?: boolean }) {
   const s = useServices();
   const { t } = useI18n();
+  const w3 = useW3();
   const { altFor } = useUI();
   const navigate = useNavigate();
   const online = useOnline();
   const pet = useAppStore((x) => x.pet);
+  const pinSet = useParentLock((x) => x.pinSet);
+  const parentName = useParentLock((x) => x.name);
   const [stay, setStay] = useState(false);
+  const kept = useParentSession((x) => (x.persisted ? x.session : null));
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-surface px-4 py-8 min-[600px]:bg-bg" data-testid="set-13">
+    <div className="flex min-h-dvh items-center justify-center bg-surface px-4 py-8 min-[600px]:bg-bg" data-testid="set-13" data-returning={returning || undefined}>
       <main id="main" className="flex w-full max-w-[560px] flex-col gap-4 min-[600px]:rounded-card-large min-[600px]:bg-surface min-[600px]:p-8 min-[600px]:shadow-card">
-        <div className="overflow-hidden rounded-card-large bg-primary-tint">
+        <div className="flex overflow-hidden rounded-card-large bg-primary-tint">
           <Illustration name="scene-grown-up-first" alt={altFor("scene-grown-up-first")} fit="cover" className="aspect-[3/2] w-full" />
         </div>
         <h1 className="m-0 text-display">{t("me_money:SET-13.title")}</h1>
         <p className="m-0 text-body text-ink">{t("me_money:SET-13.body")}</p>
-        {!online && <Banner tone="offline" icon="WifiSlash" text={t("me_money:SET-14.offline")} />}
+        {!online && <Banner tone="offline" icon="WifiSlash" text={returning ? t("me_money:SET-13.needs_internet") : t("me_money:SET-14.offline")} />}
+        {returning && pinSet && <PinUnlock />}
+        {returning && <h2 className="m-0 text-label font-bold text-ink">{parentName ? t("me_money:SET-13.continue_as", { parent: parentName }) : w3("SET-13.or_google")}</h2>}
         <GoogleIdentityStep
           guardian
           disabled={!online}
           onIdentity={async (identity) => {
-            const session = newParentSession(s, stay);
+            const keep = returning || stay;
+            const session = returning && kept ? kept : newParentSession(s, stay);
             const { userId } = await session.signIn(identity);
             let learner;
             try { learner = await s.auth.getSession(); }
@@ -155,15 +183,118 @@ function Gate() {
               await session.signOut();
               return t("auth:WEB-07.is_learner_no_name");
             }
-            useParentSession.getState().set(session, stay);
-            s.analytics.track("parent_signed_in", { entry: "set_gate", stay_signed_in: stay });
+            useParentSession.getState().set(session, keep);
+            if (keep) parentLock.rememberName(identity.name);
+            parentLock.unlock();
+            // A kept sign-in offers the PIN once, so next time opens without Google (SET-13).
+            if (stay && !useParentLock.getState().pinSet) parentLock.choosePin(true);
+            s.analytics.track("parent_signed_in", { entry: "set_gate", stay_signed_in: keep });
             return null;
           }}
         />
-        <Switch checked={stay} onCheckedChange={setStay} label={t("auth:AUTH-24.stay_signed_in")} testID="parent-stay" />
-        <p className="m-0 text-caption text-ink-muted">{t("auth:AUTH-24.child_note")}</p>
+        {!returning && <Switch checked={stay} onCheckedChange={setStay} label={t("auth:AUTH-24.stay_signed_in")} testID="parent-stay" />}
+        {!returning && <p className="m-0 text-caption text-ink-muted">{t("auth:AUTH-24.child_note")}</p>}
         <p className="m-0 text-center text-caption text-ink-muted">{t("me_money:SET-13.trust_line_r40")}</p>
         <Button label={pet?.name ? t("me_money:SET-13.back", { pet: pet.name }) : t("me_money:SET-14.exit")} variant="ghost" onPress={() => void navigate({ to: "/learn" })} testID="set-13-back" />
+      </main>
+    </div>
+  );
+}
+
+/** A secure 4-digit field (SET-13 accessibility: a numeric secure input with a label). */
+function PinField({ label, value, onChange, onSubmit, error, testID }: { label: string; value: string; onChange: (v: string) => void; onSubmit?: () => void; error?: boolean; testID: string }) {
+  return (
+    <label className="flex flex-col gap-1.5 text-label text-ink-muted">
+      {label}
+      <input
+        type="password"
+        inputMode="numeric"
+        autoComplete="off"
+        pattern="[0-9]*"
+        maxLength={4}
+        value={value}
+        aria-invalid={error || undefined}
+        onChange={(e) => onChange(e.target.value.replace(/\D/g, "").slice(0, 4))}
+        onKeyDown={(e) => e.key === "Enter" && onSubmit?.()}
+        data-testid={testID}
+        className={cx(
+          // 56 tall like the button beside it; the indent balances the tracking after the last dot so the dots sit centred.
+          "h-button-height w-40 rounded-md border-2 bg-surface-sunken px-4 py-0 text-center indent-[0.5em] text-title tracking-[0.5em] text-ink tabular-nums",
+          error ? "border-error" : "border-track focus:border-primary",
+          focusRing,
+        )}
+      />
+    </label>
+  );
+}
+
+/** SET-13 returning: [Use parent PIN]. Five wrong tries lock it for five minutes (app-core). */
+function PinUnlock() {
+  const { t } = useI18n();
+  const [pin, setPin] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState<string | null>(null);
+  const unlock = async () => {
+    if (pin.length !== 4 || busy) return;
+    setBusy(true);
+    const r = await parentLock.checkPin(pin);
+    setBusy(false);
+    setPin("");
+    setProblem(r.kind === "ok" ? null : r.kind === "locked" ? t("me_money:SET-13.pin_locked", { n: r.minutes }) : t("me_money:SET-13.pin_wrong"));
+  };
+  return (
+    <section className="flex flex-col gap-3" aria-labelledby="set-13-pin" data-testid="set-13-pin">
+      <h2 id="set-13-pin" className="m-0 text-heading">
+        {t("me_money:SET-13.pin")}
+      </h2>
+      <div className="flex flex-wrap items-end gap-3">
+        <PinField label={t("me_money:SET-13.pin_label")} value={pin} onChange={setPin} onSubmit={() => void unlock()} error={problem !== null} testID="set-13-pin-input" />
+        <Button label={t("me_money:SET-13.unlock")} fullWidth={false} disabled={pin.length !== 4} loading={busy} onPress={() => void unlock()} testID="set-13-unlock" />
+      </div>
+      {problem && (
+        <p role="alert" className="m-0 flex items-center gap-2 text-caption text-error-text" data-testid="set-13-pin-problem">
+          <Icon name="WarningCircle" size={16} />
+          {problem}
+        </p>
+      )}
+    </section>
+  );
+}
+
+/** SET-13 "Choose a 4-digit parent PIN": after a kept sign-in, and from SET-14 [Parent PIN]. */
+function ChoosePin() {
+  const { t } = useI18n();
+  const w3 = useW3();
+  const [pin, setPin] = useState("");
+  const [again, setAgain] = useState("");
+  const [problem, setProblem] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const save = async () => {
+    if (pin.length !== 4) return setProblem(w3("SET-13.pin_format"));
+    if (pin !== again) return setProblem(w3("SET-13.pin_mismatch"));
+    setBusy(true);
+    await parentLock.setPin(pin);
+    toast.show(t("me_money:SET-13.pin_saved"), { icon: "LockSimple" });
+  };
+  return (
+    <div className="flex min-h-dvh items-center justify-center bg-surface px-4 py-8 min-[600px]:bg-bg" data-testid="set-13-choose-pin">
+      <main id="main" className="flex w-full max-w-[560px] flex-col gap-4 min-[600px]:rounded-card-large min-[600px]:bg-surface min-[600px]:p-8 min-[600px]:shadow-card">
+        <Icon name="LockSimple" size={32} color="primary" />
+        <h1 className="m-0 text-title">{t("me_money:SET-13.set_pin_title")}</h1>
+        <p className="m-0 text-body text-ink">{w3("SET-13.set_pin_body")}</p>
+        <div className="flex flex-wrap gap-4">
+          <PinField label={t("me_money:SET-13.pin_label")} value={pin} onChange={(v) => { setPin(v); setProblem(null); }} error={problem !== null} testID="set-13-new-pin" />
+          <PinField label={w3("SET-13.confirm_pin_label")} value={again} onChange={(v) => { setAgain(v); setProblem(null); }} onSubmit={() => void save()} error={problem !== null} testID="set-13-new-pin-again" />
+        </div>
+        {problem && (
+          <p role="alert" className="m-0 flex items-center gap-2 text-caption text-error-text" data-testid="set-13-new-pin-problem">
+            <Icon name="WarningCircle" size={16} />
+            {problem}
+          </p>
+        )}
+        <p className="m-0 text-caption text-ink-muted">{w3("SET-14.pin_browser")}</p>
+        <Button label={w3("SET-13.save_pin")} loading={busy} disabled={pin.length !== 4 || again.length !== 4} onPress={() => void save()} testID="set-13-save-pin" />
+        <Button label={t("me_money:SET-13.skip_pin")} variant="ghost" onPress={() => parentLock.choosePin(false)} testID="set-13-skip-pin" />
       </main>
     </div>
   );
@@ -179,6 +310,9 @@ function Dashboard({ cards }: { cards: ChildCard[] }) {
   const online = useOnline();
   const nameOf = useChildName();
   const queryClient = useQueryClient();
+  const w3 = useW3();
+  const pinSet = useParentLock((x) => x.pinSet);
+  const [adding, setAdding] = useState(false);
   const waiting = needs(cards);
   const decide = useMutation({
     mutationFn: ({ requestId, allow }: { requestId: string; allow: boolean; child: string }) =>
@@ -192,30 +326,19 @@ function Dashboard({ cards }: { cards: ChildCard[] }) {
   });
 
   return (
-    <Page title={t("me_money:SET-14.title")} width="lg" trailing={
+    // One child: the 640 px column (DESIGN.md §4 caps content at 720), so nothing is flung to the edges
+    // at 1280. Two or more: the wide page for the two-column grid of child cards.
+    <Page title={t("me_money:SET-14.title")} width={cards.length > 1 ? "lg" : "md"} trailing={
         <span className="flex gap-2">
-          {session && (
-            <Button
-              label={t("auth:WEB-07.parent_sign_out")}
-              variant="ghost"
-              size="sm"
-              onPress={() =>
-                void session.signOut().finally(() => {
-                  useParentSession.getState().clear();
-                  queryClient.removeQueries({ queryKey: ["parent"] });
-                })
-              }
-              testID="parent-sign-out"
-            />
-          )}
           <Button
             label={t("me_money:SET-14.exit")}
             variant="ghost"
             size="sm"
             icon="SignOut"
             onPress={() => {
-              // A session that wasn't kept ends when the grown-up leaves Parent mode.
+              // A session that wasn't kept ends when the grown-up leaves Parent mode; a kept one locks.
               if (session && !persisted) void session.signOut().finally(() => useParentSession.getState().clear());
+              parentLock.lock();
               queryClient.removeQueries({ queryKey: ["parent"] });
               void navigate({ to: "/learn" });
             }}
@@ -234,7 +357,7 @@ function Dashboard({ cards }: { cards: ChildCard[] }) {
             {waiting.map((n) => {
               const child = nameOf(n.child);
               return (
-                <li key={n.kind === "time" ? n.requestId : `consent-${n.child.user_id}`} className="flex flex-col gap-2 rounded-card bg-surface p-3 min-[600px]:flex-row min-[600px]:items-center">
+                <li key={n.kind === "time" ? n.requestId : `consent-${n.child.user_id}`} className="flex flex-col gap-2 rounded-card bg-surface p-3">
                   <span className="flex flex-1 items-center gap-2 text-body text-ink">
                     <Icon name={n.kind === "time" ? "Timer" : "UsersThree"} size={24} className="text-primary-text" />
                     {n.kind === "time" ? t("me_money:SET-14.time_request", { child }) : t("me_money:SET-14.consent_request", { child })}
@@ -243,7 +366,7 @@ function Dashboard({ cards }: { cards: ChildCard[] }) {
                     {n.kind === "time" ? (
                       <>
                         <Button label={t("me_money:SET-14.allow")} size="sm" disabled={!online || decide.isPending} onPress={() => decide.mutate({ requestId: n.requestId, allow: true, child })} testID={`set-14-allow-${n.child.user_id}`} />
-                        <Button label={t("me_money:SET-14.not_today")} size="sm" variant="secondary" disabled={!online || decide.isPending} onPress={() => decide.mutate({ requestId: n.requestId, allow: false, child })} testID={`set-14-decline-${n.child.user_id}`} />
+                        <Button label={t("me_money:SET-14.not_today")} size="sm" variant="ghost" disabled={!online || decide.isPending} onPress={() => decide.mutate({ requestId: n.requestId, allow: false, child })} testID={`set-14-decline-${n.child.user_id}`} />
                       </>
                     ) : (
                       <Button label={t("me_money:SET-14.review")} size="sm" variant="secondary" onPress={() => void navigate({ to: "/parent/$learnerId/consents", params: { learnerId: n.child.user_id } })} testID={`set-14-review-${n.child.user_id}`} />
@@ -264,7 +387,69 @@ function Dashboard({ cards }: { cards: ChildCard[] }) {
           ))}
         </ul>
       )}
+      {/* SET-18: a managed child (AUTH-26) or a teen with their own sign-in (screens/social/LinkTeen.tsx). */}
+      <Button label={t("me_money:SET-14.add_child")} variant="secondary" icon="UserPlus" disabled={!online} onPress={() => setAdding(true)} className="min-[600px]:w-auto min-[600px]:self-center min-[600px]:px-8" testID="set-14-add-child" />
+      {/* The PIN guards a kept session on this browser, so it shows only for one (SET-14 row 6). */}
+      {persisted && (
+        <div className={cx("flex flex-col gap-2", cards.length > 1 && "min-[600px]:max-w-[calc(50%-8px)]")}>
+          <SettingsGroup testID="set-14-settings">
+            <SettingsRow title={t("me_money:SET-14.pin")} icon="LockSimple" value={pinSet ? t("ui:common.on") : t("ui:common.off")} onPress={() => parentLock.choosePin(true)} testID="set-14-pin" />
+          </SettingsGroup>
+          <p className="m-0 px-1 text-caption text-ink-muted">{w3("SET-14.pin_browser")}</p>
+        </div>
+      )}
+      {/* Sign out of Parent mode sits at the end, so the title keeps its room at 360 px (V3). */}
+      {session && (
+        <Button
+          label={t("auth:WEB-07.parent_sign_out")}
+          variant="ghost"
+          size="sm"
+          className="self-center"
+          onPress={() =>
+            void session.signOut().finally(() => {
+              useParentSession.getState().clear();
+              parentLock.forget();
+              linkCodes.forget();
+              queryClient.removeQueries({ queryKey: ["parent"] });
+            })
+          }
+          testID="parent-sign-out"
+        />
+      )}
+      <AddChildChoice open={adding} onClose={() => setAdding(false)} />
     </Page>
+  );
+}
+
+/** SET-18 (web: a dialog): a managed account for a child under 13 (AUTH-26), or link a teen (AUTH-27). */
+function AddChildChoice({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t } = useI18n();
+  const w3 = useW3();
+  const navigate = useNavigate();
+  const go = (to: "/parent/children/new" | "/parent/link") => {
+    onClose();
+    void navigate({ to });
+  };
+  return (
+    <Dialog open={open} onOpenChange={(o) => !o && onClose()} title={t("me_money:SET-18.title")} cancel={{ label: t("me_money:SET-18.cancel"), onPress: onClose }} testID="set-18">
+      <div className="flex flex-col gap-3">
+        <ChoiceRow title={w3("SET-18.under_13")} body={t("me_money:SET-18.little_body")} onPress={() => go("/parent/children/new")} testID="set-18-managed" />
+        <ChoiceRow title={w3("SET-18.teen")} body={t("me_money:SET-18.older_body")} onPress={() => go("/parent/link")} testID="set-18-teen" />
+      </div>
+    </Dialog>
+  );
+}
+
+/** A big card that goes somewhere: the title and its line are the button's name. */
+function ChoiceRow({ title, body, onPress, testID }: { title: string; body: string; onPress: () => void; testID: string }) {
+  return (
+    <button type="button" onClick={onPress} data-testid={testID} className={cx("flex min-h-16 w-full items-center gap-3 rounded-card bg-surface-sunken p-4 text-start transition-colors duration-fast hover:bg-primary-tint", focusRing)}>
+      <span className="flex min-w-0 flex-1 flex-col gap-1">
+        <span className="text-label font-bold text-ink">{title}</span>
+        <span className="text-label font-medium text-ink-muted">{body}</span>
+      </span>
+      <Icon name="CaretRight" size={20} className="shrink-0 text-ink-muted" />
+    </button>
   );
 }
 
@@ -283,7 +468,8 @@ function ChildCardView({ card }: { card: ChildCard }) {
           <h2 id={`child-${card.user_id}`} className="m-0 truncate text-heading">
             {name}
           </h2>
-          <span className="text-caption text-ink-muted">{t("me_money:SET-14.streak", { n: card.streak })}</span>
+          {/* A zero streak is not shown as an achievement. */}
+          {card.streak > 0 && <span className="text-caption text-ink-muted" data-testid={`set-14-streak-${card.user_id}`}>{t("me_money:SET-14.streak", { n: card.streak })}</span>}
         </div>
         {card.is_pro && <Chip kind="status" tone="primary" label={t("me_money:SET-14.pro")} />}
       </div>
@@ -293,8 +479,8 @@ function ChildCardView({ card }: { card: ChildCard }) {
       </p>
       <div className="flex flex-wrap gap-2">
         <Button label={t("me_money:SET-14.weekly_report")} size="sm" icon="TrendUp" onPress={() => go("/parent/$learnerId/report")} testID={`set-14-report-${card.user_id}`} />
-        <Button label={t("me_money:SET-14.time_limits")} size="sm" variant="secondary" icon="Timer" onPress={() => go("/parent/$learnerId/limits")} testID={`set-14-limits-${card.user_id}`} />
-        <Button label={t("me_money:SET-14.consents")} size="sm" variant="secondary" icon="ShieldCheck" onPress={() => go("/parent/$learnerId/consents")} testID={`set-14-consents-${card.user_id}`} />
+        <Button label={t("me_money:SET-14.time_limits")} size="sm" variant="ghost" icon="Timer" onPress={() => go("/parent/$learnerId/limits")} testID={`set-14-limits-${card.user_id}`} />
+        <Button label={t("me_money:SET-14.consents")} size="sm" variant="ghost" icon="ShieldCheck" onPress={() => go("/parent/$learnerId/consents")} testID={`set-14-consents-${card.user_id}`} />
       </div>
     </li>
   );
@@ -346,7 +532,7 @@ function WeekReportScreen() {
           </thead>
           <tbody>
             {r.days.map((d) => (
-              <tr key={d.day} className="border-t border-hairline">
+              <tr key={d.day} className="border-t border-line">
                 <th scope="row" className="py-2 text-start font-normal">{f.weekdayLong(d.day)}</th>
                 <td className="py-2 text-end tabular-nums">{d.minutes}</td>
               </tr>
@@ -471,14 +657,17 @@ function LimitsForm({ learnerId, base, child }: { learnerId: string; base: Schem
   const [form, setForm] = useState<ControlsForm>(initial);
   const set = <K extends keyof ControlsForm>(k: K, v: ControlsForm[K]) => setForm((f) => ({ ...f, [k]: v }));
   const valid = hoursValid(form);
+  // The save result shows above the pinned Save button, never over it.
+  const [note, setNote] = useState<{ id: number; message: string; error?: boolean } | null>(null);
+  const hideNote = useCallback(() => setNote(null), []);
   const save = useMutation({
     mutationFn: () => unwrap(pc.PUT("/v1/guardian/learners/{learner_id}/controls", { params: { path: { learner_id: learnerId } }, body: toControls(form, base) }), pc),
     onSuccess: (out) => {
       for (const c of changes(initial, form)) s.analytics.track("parent_limit_changed", c);
       queryClient.setQueryData(keys.controls(learnerId), out);
-      toast.show(t("me_money:SET-16.saved", { child: name }));
+      setNote({ id: Date.now(), message: t("me_money:SET-16.saved", { child: name }) });
     },
-    onError: () => toast.show(t("me_money:SET-16.save_failed")),
+    onError: () => setNote({ id: Date.now(), message: t("me_money:SET-16.save_failed"), error: true }),
   });
   const little = isLittle(child?.age_band);
 
@@ -487,7 +676,14 @@ function LimitsForm({ learnerId, base, child }: { learnerId: string; base: Schem
       title={t("me_money:SET-16.title", { child: name })}
       onBack={close}
       testID="set-16"
-      footer={<Button label={t("me_money:SET-16.save")} disabled={!online || !valid} loading={save.isPending} onPress={() => save.mutate()} testID="set-16-save" />}
+      footer={
+        <>
+          <div className="pointer-events-none absolute inset-x-0 bottom-full flex justify-center pb-2">
+            <Toast key={note?.id} open={!!note} message={note?.message ?? ""} tone={note?.error ? "error" : "default"} onDismiss={hideNote} className="pointer-events-auto w-full max-w-[420px]" testID="set-16-toast" />
+          </div>
+          <Button label={t("me_money:SET-16.save")} disabled={!online || !valid} loading={save.isPending} onPress={() => save.mutate()} testID="set-16-save" />
+        </>
+      }
     >
       <h1 className="sr-only">{t("me_money:SET-16.title", { child: name })}</h1>
       {!online && <Banner tone="offline" icon="WifiSlash" text={t("me_money:SET-14.offline")} testID="set-16-offline" />}
@@ -534,7 +730,7 @@ function TimeField({ label, value, onChange, testID }: { label: string; value: s
   return (
     <label className="flex flex-col gap-1 text-label text-ink-muted">
       {label}
-      <input type="time" value={value} onChange={(e) => onChange(e.target.value)} data-testid={testID} className="min-h-12 rounded-md border border-hairline bg-surface px-3 text-body text-ink tabular-nums outline-none focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary" />
+      <input type="time" value={value} onChange={(e) => onChange(e.target.value)} data-testid={testID} className="min-h-12 rounded-md border-2 border-track bg-surface-sunken px-3 text-body text-ink tabular-nums outline-none focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary" />
     </label>
   );
 }
@@ -562,6 +758,8 @@ function ConsentsScreen() {
   const s = useServices();
   const pc = useParentClient();
   const { t } = useI18n();
+  const f2 = useF2Text();
+  const navigate = useNavigate();
   const f = useFormat();
   const close = useClose("/parent");
   const online = useOnline();
@@ -613,7 +811,14 @@ function ConsentsScreen() {
             </div>
             <p className="m-0 text-body text-ink-muted">{t(EFFECT_KEY[r.scope], { child: name })}</p>
             {r.canTurnOff && <Button label={t("me_money:SET-17.turn_off")} variant="secondary" size="sm" disabled={!online} onPress={() => setConfirm({ kind: "scope", scope: r.scope })} className="self-start" testID={`set-17-off-${r.scope}`} />}
-            {!r.allowed && <p className="m-0 text-caption text-ink-muted">{t("me_money:SET-17.allow_in_app")}</p>}
+            {/* A linked teen agrees first: SET-18 asks them, then the parent agrees on AUTH-20 (the API merges the new scope). The API has no grant route for a managed child after sign-up. */}
+            {!r.allowed && learner.kind === "consent" && (
+              <>
+                <Button label={t("me_money:SET-17.allow")} size="sm" disabled={!online} onPress={() => void navigate({ to: "/parent/link" })} className="self-start" testID={`set-17-allow-${r.scope}`} />
+                <p className="m-0 text-caption text-ink-muted">{f2("SET-17.allow_teen", { child: name })}</p>
+              </>
+            )}
+            {!r.allowed && learner.kind === "managed" && <p className="m-0 text-caption text-ink-muted">{f2("SET-17.allow_managed", { child: name })}</p>}
           </li>
         ))}
       </ul>
@@ -625,7 +830,7 @@ function ConsentsScreen() {
           ) : friends.data.length === 0 ? (
             <p className="m-0 text-body text-ink-muted">{t("me_money:SET-17.friends_empty", { child: name })}</p>
           ) : (
-            <ul className="m-0 flex list-none flex-col divide-y divide-hairline rounded-card bg-surface p-0 shadow-card">
+            <ul className="m-0 flex list-none flex-col divide-y divide-line rounded-card bg-surface p-0 shadow-card">
               {friends.data.map((fr) => {
                 const shown = friendName(fr.person) ?? t("me_money:SET-17.a_friend");
                 const id = fr.person.user_id;

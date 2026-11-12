@@ -21,9 +21,13 @@ test('pendulum: reduced motion steps instead of playing; mass readings', async (
   await expect(sim.frame.locator('#play')).toHaveCount(0);
   expect(await sim.frame.locator('.ghost').count()).toBeGreaterThan(3);
   await page.getByTestId('activate-mass-readings').click();
-  for (const m of ['0.2', '0.8']) {
+  // Recorded rows (the empty table has a placeholder row without "=").
+  const rows = page.getByTestId('measurements').locator('tbody tr', { hasText: '=' });
+  for (const [i, m] of ['0.2', '0.8'].entries()) {
     await sim.frame.locator('#mass').fill(m);
     await page.getByTestId('act-record').click();
+    // Record is an async message: wait for its row before the next slider change.
+    await expect(rows).toHaveCount(i + 1);
   }
   await sim.check('mass-readings');
   await expectTask(page, 'mass-readings', 'correct');

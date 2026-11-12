@@ -8,7 +8,7 @@ from typing import Annotated, Any, Literal
 
 from pydantic import BaseModel, Field, model_validator
 
-from smriti_api.schemas.practice import AnswerIn, ConfidenceIn, Id
+from smriti_api.schemas.practice import AnswerIn, ConfidenceIn, Id, QuestionMath, QuestionMedia
 
 MockKind = Literal["full", "sectional", "chapter", "pyq_paper", "live", "custom"]
 TimePolicy = Literal["practice", "strict", "live"]
@@ -216,6 +216,14 @@ class Attempt(BaseModel):
     max_score: float | None
     sections: list[AttemptSection]
     questions: list[AttemptQuestion] | None = None
+    media: dict[str, QuestionMedia] = Field(
+        default_factory=dict,
+        description="Media refs in the question bodies, resolved (bundle `media`)",
+    )
+    math: dict[str, QuestionMath] = Field(
+        default_factory=dict,
+        description="Maths in the question bodies, pre-rendered (bundle `math`)",
+    )
 
 
 class AnswerSave(BaseModel):
@@ -395,6 +403,12 @@ class SolutionItem(BaseModel):
 class Solutions(BaseModel):
     attempt_id: uuid.UUID
     items: list[SolutionItem]
+    media: dict[str, QuestionMedia] = Field(
+        default_factory=dict, description="Media refs in the questions, resolved (bundle `media`)"
+    )
+    math: dict[str, QuestionMath] = Field(
+        default_factory=dict, description="Maths in the questions, pre-rendered (bundle `math`)"
+    )
 
 
 SectionCode = Annotated[str, Field(min_length=1, max_length=64)]

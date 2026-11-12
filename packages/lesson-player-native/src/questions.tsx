@@ -9,6 +9,7 @@ import type { OptionState } from "@smriti/tokens/ui";
 import { StyleSheet, TextInput, View } from "react-native";
 
 import { sharedKey, usePlayer } from "./context";
+import { Media } from "./Media";
 import { RichText } from "./RichText";
 
 const KEYS = ["A", "B", "C", "D", "E", "F", "G", "H"];
@@ -98,6 +99,7 @@ export function QuestionView({ question: q, passage, draft, onChange, result, st
           <RichText text={passage} />
         </View>
       ) : null}
+      {q.media ? <Media mediaRef={q.media} testID="question-media" /> : null}
       {q.type !== "fill_blank" ? <RichText text={q.stem} variant="heading" testID="question-stem" /> : null}
       <QuestionBody q={q} draft={draft} onChange={onChange} result={result} struck={struck} disabled={disabled} shown={shown} />
     </View>

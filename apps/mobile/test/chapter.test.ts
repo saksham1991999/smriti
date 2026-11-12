@@ -1,5 +1,5 @@
 /** LRN-02 / LRN-06 / LES-12 / LES-13 / LRN-15: test out, reset and chapter downloads on the device. */
-import { InMemoryStorage, type Fetch, type FileStore } from '@smriti/app-core';
+import { InMemoryStorage, MemoryKeyValueStore, type Fetch, type FileStore } from '@smriti/app-core';
 import { LessonSession, uuidv7, currentCard, type LessonState } from '@smriti/lesson-core';
 
 import { ContentDownloads } from '../src/content/downloads';
@@ -294,7 +294,7 @@ function rigWithoutPractice(tamper = false) {
   const storage = new InMemoryStorage();
   const files = memoryFiles();
   const make = (repo: ContentRepo) =>
-    new ContentDownloads({ repo, storage, files, fetch, crypto: nodeCrypto, clock: () => Date.parse('2026-10-31T05:00:00Z'), contentBaseUrl: 'https://cdn.test/c', limitBytes: 500 * 1024 * 1024, isOnline: () => true });
+    new ContentDownloads({ repo, storage, files, kv: new MemoryKeyValueStore(), fetch, crypto: nodeCrypto, clock: () => Date.parse('2026-10-31T05:00:00Z'), contentBaseUrl: 'https://cdn.test/c', limitBytes: 500 * 1024 * 1024, isOnline: () => true });
   return { packs, practice, requested, storage, files, make };
 }
 

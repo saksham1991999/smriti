@@ -123,6 +123,8 @@ export function openLesson(
 export async function finishLesson(app: SmritiApp, prepared: Pick<PreparedLesson, 'plan' | 'bundle' | 'topicTitle'>, summary: LessonSummary, sink: { drain: () => Promise<void> }): Promise<LessonEnd> {
   await sink.drain();
   await saveLessonResult(app, prepared.plan, summary);
+  // Today's plan: a finished lesson of the topic marks its learn or revise item done (HOME-02).
+  for (const id of [`learn:${prepared.plan.topicId}`, `revise:${prepared.plan.topicId}`]) void app.planStore.getState().markDoneLocal(id);
   const onboarding = prepared.plan.mode === 'onboarding';
   const r = await app.completeLesson(summary, { onboarding });
   const states = await loadTopicStates(app);

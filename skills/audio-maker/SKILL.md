@@ -19,6 +19,7 @@ Audio supports audio-first learners and visually impaired students (PRD §5.4), 
 - The Hindi voices were checked on 31 Oct 2026 by reading samples back with Deepgram speech-to-text in Hindi (samples and notes in the project files, `smriti/voice-samples/flux/`). No separate Hindi provider is needed.
 - One narrator voice per locale, picked by the owner (TRD decision D3) and recorded in `skills/audio-maker/voices.json`. That file doesn't exist yet: until the owner picks, stop and say so rather than choosing a voice.
 - Use whatever `voices.json` says. Never hard-code a voice or model id in a skill, script or code; the gateway takes the voice id as data and its own model settings from config.
+- Nothing reads `voices.json` today: the gateway ignores a caller's voice and speaks each locale with the voice set in the API config (`DEEPGRAM_TTS_MODEL_HI`, `DEEPGRAM_TTS_MODEL_EN`, else `DEEPGRAM_TTS_MODEL`), which is also the in-app read-aloud voice, so the owner's pick takes effect only when it is set there.
 
 ## Steps
 

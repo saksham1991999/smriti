@@ -1,0 +1,376 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "IMF: IMF Quotas factsheet; 14th, 15th and 16th General Reviews of Quotas; quota formula [facts.md S1]",
+      "url": "https://www.imf.org",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "IMF: Members' quotas and voting power; IMF Board of Governors [facts.md S2]",
+      "url": "https://www.imf.org",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "IMF policy paper: extension of the consent period for the 16th General Review of Quotas (13 May 2026); IMFC Chair's statement (17 Oct 2026), replaces facts.md S3 (G-24 communiqué, not opened) [facts.md S3]",
+      "url": "https://www.imf.org/en/publications/policy-papers/issues/2026/05/13/extension-of-the-period-for-consent-to-increase-quotas-under-the-sixteenth-general-review-576053",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/upsc-cse/study/questions/by-subject/economy.jsonl [facts.md S4]",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "id": "economy.international-eco-institutions.imf-quota-reforms:deep_dive",
+  "topic": "economy.international-eco-institutions.imf-quota-reforms",
+  "mode": "deep_dive",
+  "estimated_minutes": 14,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.international-eco-institutions.imf-quota-reforms.quota-basics.quota-meaning",
+    "economy.international-eco-institutions.imf-quota-reforms.quota-basics.review-cycle",
+    "economy.international-eco-institutions.imf-quota-reforms.quota-basics.consent-access",
+    "economy.international-eco-institutions.imf-quota-reforms.quota-basics.basic-votes",
+    "economy.international-eco-institutions.imf-quota-reforms.reviews.review-14th",
+    "economy.international-eco-institutions.imf-quota-reforms.reviews.review-15th",
+    "economy.international-eco-institutions.imf-quota-reforms.reviews.review-16th",
+    "economy.international-eco-institutions.imf-quota-reforms.reviews.review-17th",
+    "economy.international-eco-institutions.imf-quota-reforms.reviews.review-timeline",
+    "economy.international-eco-institutions.imf-quota-reforms.votes-formula.quota-formula",
+    "economy.international-eco-institutions.imf-quota-reforms.votes-formula.us-veto-cap",
+    "economy.international-eco-institutions.imf-quota-reforms.votes-formula.india-votes",
+    "economy.international-eco-institutions.imf-quota-reforms.sdr-link.sdr-basket-link"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "What a quota is",
+        "hi": "कोटा क्या है"
+      },
+      "subtopic": "economy.international-eco-institutions.imf-quota-reforms.quota-basics",
+      "card_ids": [
+        "economy.international-eco-institutions.imf-quota-reforms:dd:01",
+        "economy.international-eco-institutions.imf-quota-reforms:dd:02",
+        "economy.international-eco-institutions.imf-quota-reforms:dd:03",
+        "economy.international-eco-institutions.imf-quota-reforms:dd:04"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "The reviews",
+        "hi": "समीक्षाएँ"
+      },
+      "subtopic": "economy.international-eco-institutions.imf-quota-reforms.reviews",
+      "card_ids": [
+        "economy.international-eco-institutions.imf-quota-reforms:dd:05",
+        "economy.international-eco-institutions.imf-quota-reforms:dd:06",
+        "economy.international-eco-institutions.imf-quota-reforms:dd:07",
+        "economy.international-eco-institutions.imf-quota-reforms:dd:08"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Votes and the formula",
+        "hi": "वोट और सूत्र"
+      },
+      "subtopic": "economy.international-eco-institutions.imf-quota-reforms.votes-formula",
+      "card_ids": [
+        "economy.international-eco-institutions.imf-quota-reforms:dd:09",
+        "economy.international-eco-institutions.imf-quota-reforms:dd:10",
+        "economy.international-eco-institutions.imf-quota-reforms:dd:11",
+        "economy.international-eco-institutions.imf-quota-reforms:dd:12",
+        "economy.international-eco-institutions.imf-quota-reforms:dd:13"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Checks and the SDR",
+        "hi": "जाँच और SDR"
+      },
+      "subtopic": "economy.international-eco-institutions.imf-quota-reforms.sdr-link",
+      "card_ids": [
+        "economy.international-eco-institutions.imf-quota-reforms:dd:14",
+        "economy.international-eco-institutions.imf-quota-reforms:dd:15",
+        "economy.international-eco-institutions.imf-quota-reforms:dd:16"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:01",
+      "type": "story",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.quota-basics.quota-meaning"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "What is your share?",
+        "hi": "आपका हिस्सा क्या है?"
+      },
+      "body": {
+        "en": "Every IMF member has a number called a quota. That number decides how much it pays in, how many votes it has, and how much it can borrow.\n\nWhat would you change if your share was too small?",
+        "hi": "IMF के हर सदस्य के पास कोटा नाम की एक संख्या है। वह तय करती है कि कितना जमा करना है, कितने वोट हैं, और कितना उधार लिया जा सकता है।\n\nअगर आपका हिस्सा बहुत छोटा होता, तो आप क्या बदलते?"
+      },
+      "media": "img.international-eco-institutions.imf-quota-reforms-thinking"
+    },
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.quota-basics.quota-meaning"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A quota is a share",
+        "hi": "कोटा एक हिस्सा है"
+      },
+      "body": {
+        "en": "A quota is a member's share of the IMF, set in Special Drawing Rights (SDR). It decides four things: how much a member pays in, its votes, its borrowing and its share of SDR allocations.",
+        "hi": "कोटा IMF में सदस्य का हिस्सा है, जो विशेष आहरण अधिकार (SDR) में तय होता है। यह चार बातें तय करता है: कितना जमा करना है, वोट, उधारी, और SDR आवंटन में हिस्सा।"
+      },
+      "media": "img.international-eco-institutions.imf-quota-reforms-scene"
+    },
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.quota-basics.consent-access"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "85% must agree",
+        "hi": "85% को सहमत होना होगा"
+      },
+      "body": {
+        "en": "A quota increase takes effect only after members holding 85% of total quotas consent. A bigger quota also lets a member borrow more, because IMF access limits are a share of quota.",
+        "hi": "कोटा वृद्धि तभी लागू होती है जब कुल कोटा के 85% धारक सहमत हों। बड़ा कोटा सदस्य को अधिक उधार लेने देता है, क्योंकि IMF की उधारी सीमा कोटा का हिस्सा है।"
+      },
+      "media": "img.international-eco-institutions.imf-quota-reforms-caution"
+    },
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:04",
+      "type": "summary",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.quota-basics.basic-votes"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Quota: payment, votes, borrowing and SDR share.",
+          "hi": "कोटा: जमा, वोट, उधारी और SDR हिस्सा।"
+        },
+        {
+          "en": "Every member gets the same basic votes.",
+          "hi": "हर सदस्य को समान मूल वोट मिलते हैं।"
+        },
+        {
+          "en": "Quota reviews come at least every five years.",
+          "hi": "कोटा समीक्षा कम-से-कम हर पाँच साल में होती है।"
+        }
+      ],
+      "media": "img.international-eco-institutions.imf-quota-reforms-celebrate"
+    },
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.reviews.review-14th"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The 14th review",
+        "hi": "14वीं समीक्षा"
+      },
+      "body": {
+        "en": "The 14th review was approved in December 2010 but took effect only in January 2016. The US Congress approved it in December 2015. It doubled total quotas and moved more than 6% of shares to emerging and developing economies.",
+        "hi": "14वीं समीक्षा दिसंबर 2010 में मंज़ूर हुई, पर जनवरी 2016 में लागू हुई। अमेरिकी कांग्रेस ने दिसंबर 2015 में मंज़ूरी दी। इसने कुल कोटा दोगुना किया और 6% से अधिक हिस्सा उभरती और विकासशील अर्थव्यवस्थाओं को दिया।"
+      },
+      "media": "img.international-eco-institutions.imf-quota-reforms-scene"
+    },
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.reviews.review-15th"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The 15th review gave nothing",
+        "hi": "15वीं समीक्षा ने कुछ नहीं दिया"
+      },
+      "body": {
+        "en": "The 15th review ended in 2020 with no quota increase. The IMF doubled its New Arrangements to Borrow instead.",
+        "hi": "15वीं समीक्षा 2020 में बिना कोटा वृद्धि के समाप्त हुई। इसके बजाय IMF ने न्यू अरेंजमेंट्स टू बॉरो को दोगुना किया।"
+      },
+      "media": "img.international-eco-institutions.imf-quota-reforms-caution"
+    },
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.reviews.review-16th"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The 16th review: 50% for all",
+        "hi": "16वीं समीक्षा: सभी के लिए 50%"
+      },
+      "body": {
+        "en": "The 16th review, approved in December 2023, gives a 50% increase in the same proportion for all members. Shares stay the same. As of October 2026 it had not yet taken effect.",
+        "hi": "16वीं समीक्षा, दिसंबर 2023 में मंज़ूर, सभी सदस्यों के लिए समान अनुपात में 50% वृद्धि देती है। हिस्से वही रहते हैं। अक्तूबर 2026 तक यह लागू नहीं हुई थी।"
+      },
+      "media": "img.international-eco-institutions.imf-quota-reforms-prop"
+    },
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:08",
+      "type": "summary",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.reviews.review-16th"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "14th: doubled and shifted. 15th: no increase.",
+          "hi": "14वीं: दोगुना और बदला। 15वीं: कोई वृद्धि नहीं।"
+        },
+        {
+          "en": "16th: 50% for all, not in effect in October 2026.",
+          "hi": "16वीं: सभी के लिए 50%, अक्तूबर 2026 में लागू नहीं।"
+        }
+      ],
+      "media": "img.international-eco-institutions.imf-quota-reforms-celebrate"
+    },
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.votes-formula.quota-formula"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The formula",
+        "hi": "सूत्र"
+      },
+      "body": {
+        "en": "The quota formula weighs GDP at 50%, openness at 30%, variability at 15% and reserves at 5%. The 17th review is meant to agree a new formula.",
+        "hi": "कोटा सूत्र में GDP को 50%, खुलेपन को 30%, परिवर्तनशीलता को 15% और आरक्षित संपत्ति को 5% भार मिलता है। 17वीं समीक्षा से नया सूत्र तय होने की उम्मीद है।"
+      },
+      "media": "img.international-eco-institutions.imf-quota-reforms-scene"
+    },
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.votes-formula.us-veto-cap"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Why the US can block",
+        "hi": "अमेरिका क्यों रोक सकता है"
+      },
+      "body": {
+        "en": "Major decisions need 85%. The US holds about 16.5% of votes, so it can block a major decision alone. Japan and China are the second and third largest quota holders.",
+        "hi": "बड़े फ़ैसलों के लिए 85% चाहिए। अमेरिका के लगभग 16.5% वोट हैं, इसलिए वह अकेले बड़ा फ़ैसला रोक सकता है। जापान और चीन दूसरे और तीसरे सबसे बड़े कोटा धारक हैं।"
+      },
+      "media": "img.international-eco-institutions.imf-quota-reforms-caution"
+    },
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.votes-formula.india-votes"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "India's seat",
+        "hi": "भारत की सीट"
+      },
+      "body": {
+        "en": "India's vote share is about 2.6%, a little below its quota share. India shares a four-country constituency on the IMF Executive Board with Bangladesh, Bhutan and Sri Lanka.",
+        "hi": "भारत का वोट हिस्सा लगभग 2.6% है, कोटा हिस्से से थोड़ा कम। IMF कार्यकारी बोर्ड में भारत बांग्लादेश, भूटान और श्रीलंका के साथ चार-देशीय क्षेत्र साझा करता है।"
+      },
+      "media": "img.international-eco-institutions.imf-quota-reforms-prop"
+    },
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:12",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.reviews.review-timeline"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.international-eco-institutions.imf-quota-reforms.reviews.review-timeline.1",
+        "hi": "m.economy.international-eco-institutions.imf-quota-reforms.reviews.review-timeline.2"
+      },
+      "media": "img.international-eco-institutions.imf-quota-reforms-thinking"
+    },
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.sdr-link.sdr-basket-link"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Five currencies, one basket",
+        "hi": "पाँच मुद्राएँ, एक टोकरी"
+      },
+      "body": {
+        "en": "The SDR basket has five currencies: the US dollar, euro, Chinese yuan, Japanese yen and British pound. The yuan joined in October 2016.",
+        "hi": "SDR टोकरी में पाँच मुद्राएँ हैं: अमेरिकी डॉलर, यूरो, चीनी युआन, जापानी येन और ब्रिटिश पाउंड। युआन अक्तूबर 2016 में जुड़ा।"
+      },
+      "media": "img.international-eco-institutions.imf-quota-reforms-scene"
+    },
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:14",
+      "type": "question",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.reviews.review-14th"
+      ],
+      "depth": 2,
+      "question": "q.economy.international-eco-institutions.imf-quota-reforms.0001"
+    },
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:15",
+      "type": "question",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.reviews.review-15th"
+      ],
+      "depth": 2,
+      "question": "q.economy.international-eco-institutions.imf-quota-reforms.0002"
+    },
+    {
+      "id": "economy.international-eco-institutions.imf-quota-reforms:dd:16",
+      "type": "summary",
+      "concepts": [
+        "economy.international-eco-institutions.imf-quota-reforms.reviews.review-timeline"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "14 doubled and shifted; 15 nothing; 16 plus half for all; 17 the new formula.",
+          "hi": "14 दोगुना और बदला; 15 कुछ नहीं; 16 सभी को आधा अधिक; 17 नया सूत्र।"
+        }
+      ],
+      "media": "img.international-eco-institutions.imf-quota-reforms-celebrate"
+    }
+  ]
+}

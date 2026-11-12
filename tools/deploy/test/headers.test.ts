@@ -52,9 +52,12 @@ test("web cache rules: hashed assets immutable, everything else no-cache", () =>
   assert.match(h, /\/assets\/\*\n\s+! Cache-Control\n\s+Cache-Control: public, max-age=31536000, immutable/);
 });
 
-test("sims get CORS, CORP and their own CSP", () => {
+test("sims get CORS, CORP and their own CSP, and are never cached as immutable", () => {
   const h = webHeaders(ENV);
-  const sims = h.slice(h.indexOf("/sims/*\n"), h.indexOf("/sims/*/assets/*"));
+  const sims = h.slice(h.indexOf("/sims/*\n"));
+  // Sim file names are not hashed (sims/{id}/{version}/assets/sim.js): they keep the app's no-cache.
+  assert.ok(!sims.includes("immutable"));
+  assert.ok(!sims.includes("Cache-Control"));
   assert.ok(sims.includes("! Content-Security-Policy"));
   assert.ok(sims.includes("Cross-Origin-Resource-Policy: cross-origin"));
   assert.ok(sims.includes("Access-Control-Allow-Origin: *"));

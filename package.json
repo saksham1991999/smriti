@@ -16,7 +16,8 @@
     "db:reset": "bash scripts/dev/db.sh reset",
     "db:down": "bash scripts/dev/db.sh down",
     "stack": "bash scripts/dev/stack.sh",
-    "stack:smoke": "bash scripts/dev/stack.sh --smoke"
+    "stack:smoke": "bash scripts/dev/stack.sh --smoke",
+    "stack:mobile": "bash scripts/dev/stack.sh --mobile"
   },
   "devDependencies": {
     "prettier": "3.3.3",

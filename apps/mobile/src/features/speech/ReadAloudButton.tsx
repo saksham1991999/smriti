@@ -1,5 +1,6 @@
 import { IconButton, Toast } from '@smriti/ui-native';
-import { useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { useApp, useT } from '../../services/context';
 import { readAloud, speechFor, type SpeakResult } from './speech';
@@ -14,10 +15,19 @@ export function ReadAloudButton({ text, label, size = 44, source = 'chat', testI
   const t = useT();
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<SpeakResult | null>(null);
+  // The phone has one audio player: stop what this button started when it goes away or the screen blurs.
+  const playing = useRef(false);
+  const stop = useCallback(() => {
+    if (playing.current) speechFor(app).out.stop();
+    playing.current = false;
+  }, [app]);
+  useEffect(() => stop, [stop]);
+  useFocusEffect(useCallback(() => stop, [stop]));
   if (!speechFor(app).out.available) return null;
   const play = async () => {
     setBusy(true);
     const r = await readAloud(app, text);
+    playing.current = r === 'played';
     setBusy(false);
     if (r === 'played') app.track('tutor_read_aloud_played', { source });
     else setNote(r);

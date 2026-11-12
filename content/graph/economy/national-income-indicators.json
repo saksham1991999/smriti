@@ -1,0 +1,1104 @@
+{
+  "schema": "chapter@1",
+  "id": "economy.national-income-indicators",
+  "subject": "economy",
+  "unit": "economy.core",
+  "name": {
+    "en": "National Income and Indicators",
+    "hi": "राष्ट्रीय आय और संकेतक"
+  },
+  "ncert_ref": "NCERT Class XII Introductory Macroeconomics, ch 2 (National Income Accounting)",
+  "topics": [
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp",
+      "name": {
+        "en": "GDP, GNP, NNP, NDP",
+        "hi": "GDP, GNP, NNP, NDP (सकल और शुद्ध माप)"
+      },
+      "subtopics": [
+        {
+          "id": "economy.national-income-indicators.gdp-gnp-nnp.gdp",
+          "name": {
+            "en": "GDP: what counts",
+            "hi": "GDP: क्या गिना जाता है"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition",
+              "name": {
+                "en": "GDP: final goods inside the domestic territory",
+                "hi": "GDP: घरेलू सीमा में अंतिम वस्तुएँ"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "GDP is the market value of all final goods and services produced inside a country's domestic territory in one period. Intermediate goods are not counted again.",
+                "hi": "GDP किसी देश की घरेलू सीमा में एक अवधि में बनी सभी अंतिम वस्तुओं और सेवाओं का बाज़ार मूल्य है। मध्यवर्ती वस्तुएँ दोबारा नहीं गिनी जातीं।"
+              },
+              "key_points": [
+                {
+                  "en": "Counts final goods and services only, to avoid double counting.",
+                  "hi": "केवल अंतिम वस्तुएँ और सेवाएँ गिनी जाती हैं, ताकि दोहरी गणना न हो।"
+                },
+                {
+                  "en": "Counts output produced inside the domestic territory, whoever owns it.",
+                  "hi": "घरेलू सीमा में बना उत्पादन गिना जाता है, चाहे मालिक कोई भी हो।"
+                },
+                {
+                  "en": "A flow over one period, usually a financial year.",
+                  "hi": "एक अवधि (आमतौर पर वित्त वर्ष) में मापा गया प्रवाह।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.gdp-gnp-nnp.national",
+          "name": {
+            "en": "From domestic to national",
+            "hi": "घरेलू से राष्ट्रीय"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia",
+              "name": {
+                "en": "GNP: GDP plus net factor income from abroad",
+                "hi": "GNP: GDP और विदेश से शुद्ध कारक आय"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "GNP = GDP + NFIA. NFIA is the factor income that residents earn abroad, minus the factor income that non-residents earn here.",
+                "hi": "GNP = GDP + NFIA। NFIA वह कारक आय है जो निवासी विदेश से कमाते हैं, घटाकर वह आय जो अनिवासी यहाँ से कमाते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "NFIA = factor income earned abroad minus factor income paid to non-residents.",
+                  "hi": "NFIA = विदेश में अर्जित कारक आय घटाकर अनिवासियों को दी गई कारक आय।"
+                },
+                {
+                  "en": "NFIA is negative for India, so GNP is smaller than GDP.",
+                  "hi": "भारत के लिए NFIA ऋणात्मक है, इसलिए GNP, GDP से छोटा है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.gdp-gnp-nnp.net",
+          "name": {
+            "en": "Gross to net",
+            "hi": "सकल से शुद्ध"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp",
+              "name": {
+                "en": "NDP and NNP: net of depreciation",
+                "hi": "NDP और NNP: मूल्यह्रास घटाकर"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "NDP = GDP minus depreciation. NNP = GNP minus depreciation, which equals NDP plus NFIA. Depreciation is the wear and tear of capital.",
+                "hi": "NDP = GDP घटाकर मूल्यह्रास। NNP = GNP घटाकर मूल्यह्रास, जो NDP + NFIA के बराबर है। मूल्यह्रास पूँजी की टूट-फूट है।"
+              },
+              "key_points": [
+                {
+                  "en": "Gross keeps depreciation in; net takes it out.",
+                  "hi": "सकल में मूल्यह्रास शामिल रहता है; शुद्ध में उसे घटाया जाता है।"
+                },
+                {
+                  "en": "Depreciation is also called consumption of fixed capital.",
+                  "hi": "मूल्यह्रास को स्थिर पूँजी का उपभोग (consumption of fixed capital) भी कहते हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.gdp-gnp-nnp.factor-cost",
+          "name": {
+            "en": "Market price to factor cost",
+            "hi": "बाज़ार मूल्य से कारक लागत"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income",
+              "name": {
+                "en": "Market price to factor cost (national income)",
+                "hi": "बाज़ार मूल्य से कारक लागत (राष्ट्रीय आय)"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "National income is NNP at factor cost: NNP at market price minus net indirect taxes. Net indirect taxes are indirect taxes minus subsidies.",
+                "hi": "राष्ट्रीय आय = बाज़ार मूल्य पर NNP घटाकर शुद्ध अप्रत्यक्ष कर। शुद्ध अप्रत्यक्ष कर = अप्रत्यक्ष कर घटाकर सब्सिडी।"
+              },
+              "key_points": [
+                {
+                  "en": "Indirect taxes such as GST raise the market price, so they are removed.",
+                  "hi": "GST जैसे अप्रत्यक्ष कर बाज़ार मूल्य बढ़ाते हैं, इसलिए उन्हें घटाया जाता है।"
+                },
+                {
+                  "en": "Subsidies lower the market price, so they are added back.",
+                  "hi": "सब्सिडी बाज़ार मूल्य घटाती है, इसलिए उसे वापस जोड़ा जाता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.nominal-vs-real",
+      "name": {
+        "en": "Nominal vs Real (base year)",
+        "hi": "नॉमिनल बनाम वास्तविक (आधार वर्ष)"
+      },
+      "subtopics": [
+        {
+          "id": "economy.national-income-indicators.nominal-vs-real.values",
+          "name": {
+            "en": "Two ways to value output",
+            "hi": "उत्पादन का मूल्य आँकने के दो तरीके"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real",
+              "name": {
+                "en": "Nominal and real GDP",
+                "hi": "नॉमिनल और वास्तविक GDP"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Nominal GDP values a year's output at that year's prices. Real GDP values every year's output at the constant prices of one base year.",
+                "hi": "नॉमिनल GDP किसी वर्ष का उत्पादन उसी वर्ष की कीमतों पर आँकता है। वास्तविक GDP हर वर्ष का उत्पादन एक आधार वर्ष की स्थिर कीमतों पर आँकता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Nominal GDP can rise only because prices rise, with output the same.",
+                  "hi": "नॉमिनल GDP केवल कीमतें बढ़ने से बढ़ सकता है, उत्पादन वही रहते हुए।"
+                },
+                {
+                  "en": "Real GDP rises only when output rises. It is the right measure for growth over time.",
+                  "hi": "वास्तविक GDP केवल उत्पादन बढ़ने पर बढ़ता है। समय के साथ वृद्धि मापने का सही माप यही है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.nominal-vs-real.base-year",
+          "name": {
+            "en": "The base year",
+            "hi": "आधार वर्ष"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.nominal-vs-real.base-year.base-year-reference",
+              "name": {
+                "en": "Base year: the reference prices",
+                "hi": "आधार वर्ष: संदर्भ कीमतें"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The base year is the reference year whose prices value the output of every other year. In the base year, nominal and real GDP are equal.",
+                "hi": "आधार वर्ष वह संदर्भ वर्ष है जिसकी कीमतें हर दूसरे वर्ष के उत्पादन को आँकती हैं। आधार वर्ष में नॉमिनल और वास्तविक GDP बराबर होते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "A base year should be a normal year, with no drought, war or big price shock.",
+                  "hi": "आधार वर्ष सामान्य होना चाहिए, जिसमें सूखा, युद्ध या बड़ा मूल्य झटका न हो।"
+                },
+                {
+                  "en": "A base year should be recent enough to match today's economy.",
+                  "hi": "आधार वर्ष इतना हाल का हो कि आज की अर्थव्यवस्था से मेल खाए।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.nominal-vs-real.real-growth",
+          "name": {
+            "en": "The growth shortcut",
+            "hi": "वृद्धि का शॉर्टकट"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule",
+              "name": {
+                "en": "Real growth: nominal growth minus inflation",
+                "hi": "वास्तविक वृद्धि: नॉमिनल वृद्धि घटाकर मुद्रास्फीति"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Real growth is about nominal growth minus inflation. The exact rule is (1 + nominal growth) divided by (1 + inflation), minus 1. Real GDP = nominal GDP divided by the deflator, times 100.",
+                "hi": "वास्तविक वृद्धि लगभग नॉमिनल वृद्धि घटाकर मुद्रास्फीति है। सटीक नियम है (1 + नॉमिनल वृद्धि) ÷ (1 + मुद्रास्फीति) − 1। वास्तविक GDP = नॉमिनल GDP ÷ अवमूल्यक × 100।"
+              },
+              "key_points": [
+                {
+                  "en": "The subtraction rule is an approximation for small rates.",
+                  "hi": "घटाने का नियम छोटी दरों के लिए अनुमान है।"
+                },
+                {
+                  "en": "For big rates, use the division rule.",
+                  "hi": "बड़ी दरों के लिए भाग वाला नियम लें।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.nominal-vs-real.india-series",
+          "name": {
+            "en": "India's numbers",
+            "hi": "भारत के आँकड़े"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.nominal-vs-real.india-series.india-2022-23-series",
+              "name": {
+                "en": "India's 2022-23 GDP series",
+                "hi": "भारत की 2022-23 GDP शृंखला"
+              },
+              "kind": "date",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "India moved its GDP to base year 2022-23 on 27 February 2026. Provisional estimates for 2025-26 give real and nominal GDP at the new base.",
+                "hi": "भारत ने 27 फ़रवरी 2026 को GDP का आधार वर्ष 2022-23 किया। 2025-26 के अनंतिम अनुमान नए आधार पर वास्तविक और नॉमिनल GDP देते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "The series replaced the 2011-12 base series.",
+                  "hi": "इस शृंखला ने 2011-12 आधार वाली शृंखला की जगह ली।"
+                },
+                {
+                  "en": "GDP estimates are revised in stages: advance, provisional, then revised.",
+                  "hi": "GDP अनुमान चरणों में संशोधित होते हैं: अग्रिम, अनंतिम, फिर संशोधित।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods",
+      "name": {
+        "en": "Value-added, Income, Expenditure Methods",
+        "hi": "मूल्य वर्धन, आय और व्यय विधियाँ"
+      },
+      "subtopics": [
+        {
+          "id": "economy.national-income-indicators.measurement-methods.overview",
+          "name": {
+            "en": "Three methods, one total",
+            "hi": "तीन विधियाँ, एक कुल"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.measurement-methods.overview.three-methods",
+              "name": {
+                "en": "Three methods of measuring national income",
+                "hi": "राष्ट्रीय आय मापने की तीन विधियाँ"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "National income can be measured by three methods: value added (product), income and expenditure. In principle all three give the same total.",
+                "hi": "राष्ट्रीय आय तीन विधियों से मापी जा सकती है: मूल्य वर्धन (उत्पाद), आय और व्यय। सिद्धांततः तीनों एक ही कुल देती हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "The three methods are value added (product), income and expenditure.",
+                  "hi": "तीन विधियाँ हैं: मूल्य वर्धन (उत्पाद), आय और व्यय।"
+                },
+                {
+                  "en": "All three agree because of the circular flow of income and output.",
+                  "hi": "तीनों इसलिए मिलती हैं क्योंकि आय और उत्पादन का चक्रीय प्रवाह है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.measurement-methods.product",
+          "name": {
+            "en": "Value added, the product method",
+            "hi": "मूल्य वर्धन, उत्पाद विधि"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.measurement-methods.product.value-added-method",
+              "name": {
+                "en": "Value added (product) method",
+                "hi": "मूल्य वर्धन (उत्पाद) विधि"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Value added is the value of output minus intermediate consumption. GDP at market price = gross value added of all sectors + product taxes − product subsidies.",
+                "hi": "मूल्य वर्धन = उत्पादन का मूल्य घटाकर मध्यवर्ती उपभोग। बाज़ार मूल्य पर GDP = सभी क्षेत्रों का सकल मूल्य वर्धन + उत्पाद कर − उत्पाद सब्सिडी।"
+              },
+              "key_points": [
+                {
+                  "en": "Each producer adds only the value it created, which avoids double counting.",
+                  "hi": "हर उत्पादक केवल अपना बनाया मूल्य जोड़ता है, इसलिए दोहरी गणना नहीं होती।"
+                },
+                {
+                  "en": "India's NSO estimates GVA mainly by the production approach.",
+                  "hi": "भारत का NSO मुख्यतः उत्पादन विधि से GVA का अनुमान लगाता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.measurement-methods.income",
+          "name": {
+            "en": "The income method",
+            "hi": "आय विधि"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.measurement-methods.income.income-method",
+              "name": {
+                "en": "Income method: factor incomes",
+                "hi": "आय विधि: कारक आय"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "NDP at factor cost = compensation of employees + operating surplus + mixed income. Transfer payments and capital gains are left out.",
+                "hi": "कारक लागत पर NDP = कर्मचारियों का मुआवज़ा + परिचालन अधिशेष + मिश्रित आय। हस्तांतरण भुगतान और पूँजीगत लाभ बाहर रहते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Operating surplus = rent + interest + profit.",
+                  "hi": "परिचालन अधिशेष = किराया + ब्याज + लाभ।"
+                },
+                {
+                  "en": "Mixed income is the income of the self-employed, where wage and profit cannot be separated.",
+                  "hi": "मिश्रित आय स्व-नियोजित लोगों की आय है, जिसमें मज़दूरी और लाभ अलग नहीं किए जा सकते।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.measurement-methods.expenditure",
+          "name": {
+            "en": "The expenditure method",
+            "hi": "व्यय विधि"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method",
+              "name": {
+                "en": "Expenditure method: C + I + G + (X − M)",
+                "hi": "व्यय विधि: C + I + G + (X − M)"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "GDP at market price = private consumption + investment + government consumption + net exports. Spending on intermediate goods, second-hand goods and financial assets is left out.",
+                "hi": "बाज़ार मूल्य पर GDP = निजी उपभोग + निवेश + सरकारी उपभोग + शुद्ध निर्यात। मध्यवर्ती वस्तुओं, पुरानी वस्तुओं और वित्तीय परिसंपत्तियों पर खर्च बाहर रहता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Net exports (X − M) can be negative, as India usually imports more.",
+                  "hi": "शुद्ध निर्यात (X − M) ऋणात्मक हो सकता है, क्योंकि भारत आम तौर पर अधिक आयात करता है।"
+                },
+                {
+                  "en": "Investment (I) = gross fixed capital formation + change in stocks.",
+                  "hi": "निवेश (I) = सकल स्थिर पूँजी निर्माण + स्टॉक में बदलाव।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita",
+      "name": {
+        "en": "Growth Rate and Per-Capita Income",
+        "hi": "वृद्धि दर और प्रति व्यक्ति आय"
+      },
+      "subtopics": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.growth",
+          "name": {
+            "en": "Growth rate",
+            "hi": "वृद्धि दर"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.growth-per-capita.growth.growth-rate",
+              "name": {
+                "en": "Growth rate of real GDP",
+                "hi": "वास्तविक GDP की वृद्धि दर"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Growth rate = (this year minus last year) divided by last year, times 100, measured on real GDP so that price rises are not counted as growth.",
+                "hi": "वृद्धि दर = (इस वर्ष घटाकर पिछला वर्ष) ÷ पिछला वर्ष × 100, वास्तविक GDP पर मापी जाती है, ताकि कीमत-वृद्धि वृद्धि न गिनी जाए।"
+              },
+              "key_points": [
+                {
+                  "en": "Real GDP is used so that price rises are not counted as growth.",
+                  "hi": "वास्तविक GDP लिया जाता है, ताकि कीमत-वृद्धि को वृद्धि न गिना जाए।"
+                },
+                {
+                  "en": "Rule of 70: years to double is about 70 divided by the growth rate.",
+                  "hi": "रूल ऑफ़ 70: दोगुना होने में लगभग वर्ष = 70 ÷ वृद्धि दर।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.per-capita",
+          "name": {
+            "en": "Per capita income",
+            "hi": "प्रति व्यक्ति आय"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income",
+              "name": {
+                "en": "Per capita income",
+                "hi": "प्रति व्यक्ति आय"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Per capita income = national income divided by population. India reports per capita net national income (NNI). It is an average and says nothing about how income is shared.",
+                "hi": "प्रति व्यक्ति आय = राष्ट्रीय आय ÷ जनसंख्या। भारत प्रति व्यक्ति शुद्ध राष्ट्रीय आय (NNI) जारी करता है। यह एक औसत है और बताता नहीं कि आय कैसे बँटी है।"
+              },
+              "key_points": [
+                {
+                  "en": "An average can rise while most people stay poor.",
+                  "hi": "औसत बढ़ सकता है, फिर भी अधिकतर लोग गरीब रह सकते हैं।"
+                },
+                {
+                  "en": "Use only new-series (2022-23 base) per capita figures for comparison.",
+                  "hi": "तुलना के लिए केवल नई शृंखला (2022-23 आधार) के प्रति व्यक्ति आँकड़े लें।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.population-link",
+          "name": {
+            "en": "The population trap",
+            "hi": "जनसंख्या का जाल"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.growth-per-capita.population-link.population-trap",
+              "name": {
+                "en": "Population and per capita growth",
+                "hi": "जनसंख्या और प्रति व्यक्ति वृद्धि"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Per capita income growth is about national income growth minus population growth. National income can rise while per capita income falls if population grows faster.",
+                "hi": "प्रति व्यक्ति आय की वृद्धि लगभग राष्ट्रीय आय की वृद्धि घटाकर जनसंख्या वृद्धि है। जनसंख्या आय से तेज़ बढ़े तो राष्ट्रीय आय बढ़ते हुए भी प्रति व्यक्ति आय घट सकती है।"
+              },
+              "key_points": [
+                {
+                  "en": "Per capita growth ≈ national income growth minus population growth.",
+                  "hi": "प्रति व्यक्ति वृद्धि ≈ राष्ट्रीय आय वृद्धि घटाकर जनसंख्या वृद्धि।"
+                },
+                {
+                  "en": "In 2025-26 real GDP grew 7.7% and real per capita NNI grew 6.8%, because population grew about 0.9%.",
+                  "hi": "2025-26 में वास्तविक GDP 7.7% और वास्तविक प्रति व्यक्ति NNI 6.8% बढ़ा, क्योंकि जनसंख्या लगभग 0.9% बढ़ी।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.development",
+          "name": {
+            "en": "Growth and development",
+            "hi": "वृद्धि और विकास"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.growth-per-capita.development.growth-vs-development",
+              "name": {
+                "en": "Growth versus development",
+                "hi": "वृद्धि बनाम विकास"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Growth is a rise in output, a quantity. Development is a wider rise in living standards: health, education and choices, measured by indices such as the HDI.",
+                "hi": "वृद्धि उत्पादन में वृद्धि है, एक मात्रा। विकास जीवन स्तर में व्यापक वृद्धि है: स्वास्थ्य, शिक्षा और विकल्प, जो HDI जैसे सूचकांकों से मापे जाते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Growth measures output; development measures living standards.",
+                  "hi": "वृद्धि उत्पादन मापती है; विकास जीवन स्तर मापता है।"
+                },
+                {
+                  "en": "The World Bank groups countries by GNI per capita into four income groups.",
+                  "hi": "विश्व बैंक देशों को प्रति व्यक्ति GNI के आधार पर चार आय समूहों में रखता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.base-year-revisions",
+      "name": {
+        "en": "Base Year Revisions",
+        "hi": "आधार वर्ष संशोधन"
+      },
+      "subtopics": [
+        {
+          "id": "economy.national-income-indicators.base-year-revisions.history",
+          "name": {
+            "en": "History of base years",
+            "hi": "आधार वर्षों का इतिहास"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.base-year-revisions.history.base-year-list",
+              "name": {
+                "en": "India's GDP base years",
+                "hi": "भारत के GDP आधार वर्ष"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "India has had nine GDP base years, from 1948-49 to 2022-23. The current base year is 2022-23.",
+                "hi": "भारत के GDP के नौ आधार वर्ष रहे हैं, 1948-49 से 2022-23 तक। वर्तमान आधार वर्ष 2022-23 है।"
+              },
+              "key_points": [
+                {
+                  "en": "The base years are 1948-49, 1960-61, 1970-71, 1980-81, 1993-94, 1999-2000, 2004-05, 2011-12 and 2022-23.",
+                  "hi": "आधार वर्ष हैं: 1948-49, 1960-61, 1970-71, 1980-81, 1993-94, 1999-2000, 2004-05, 2011-12 और 2022-23।"
+                },
+                {
+                  "en": "Early estimates were made by Dadabhai Naoroji (1867-68) and V. K. R. V. Rao (1931-32).",
+                  "hi": "शुरुआती अनुमान दादाभाई नौरोजी (1867-68) और V. K. R. V. Rao (1931-32) ने लगाए।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.base-year-revisions.revision",
+          "name": {
+            "en": "Why and when to revise",
+            "hi": "कब और क्यों संशोधन"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.base-year-revisions.revision.why-revise",
+              "name": {
+                "en": "Why and when the base year is revised",
+                "hi": "आधार वर्ष कब और क्यों बदला जाता है"
+              },
+              "kind": "process",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "A base year is revised because the structure of the economy changes. It must be a normal year, and it is revised about once a decade.",
+                "hi": "आधार वर्ष इसलिए बदला जाता है क्योंकि अर्थव्यवस्था की संरचना बदलती है। वह सामान्य वर्ष होना चाहिए, और लगभग दशक में एक बार बदला जाता है।"
+              },
+              "key_points": [
+                {
+                  "en": "New goods, services and data sources change the weights.",
+                  "hi": "नई वस्तुएँ, सेवाएँ और डेटा स्रोत भार बदलते हैं।"
+                },
+                {
+                  "en": "2022-23 was chosen after the COVID-19 disruption of 2020-21 and 2021-22.",
+                  "hi": "2022-23 को 2020-21 और 2021-22 में COVID-19 बाधा के बाद चुना गया।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.base-year-revisions.series",
+          "name": {
+            "en": "The 2022-23 series",
+            "hi": "2022-23 शृंखला"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.base-year-revisions.series.series-2022-23",
+              "name": {
+                "en": "The new series, 27 February 2026",
+                "hi": "नई शृंखला, 27 फ़रवरी 2026"
+              },
+              "kind": "date",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "MoSPI released the new GDP series with base year 2022-23 on 27 February 2026. It uses GST data and new surveys, and follows SNA 2008 more closely.",
+                "hi": "MoSPI ने 27 फ़रवरी 2026 को 2022-23 आधार वाली नई GDP शृंखला जारी की। इसमें GST डेटा और नए सर्वेक्षण हैं, और यह SNA 2008 का अधिक पालन करती है।"
+              },
+              "key_points": [
+                {
+                  "en": "The 2011-12 series, released in January 2015, made GVA at basic prices the main measure of sector output.",
+                  "hi": "जनवरी 2015 में जारी 2011-12 शृंखला ने बेसिक कीमतों पर GVA को क्षेत्रीय उत्पादन का मुख्य माप बनाया।"
+                },
+                {
+                  "en": "The 2022-23 series uses double deflation for manufacturing and agriculture.",
+                  "hi": "2022-23 शृंखला विनिर्माण और कृषि के लिए दोहरा अवमूल्यन लेती है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.base-year-revisions.effects",
+          "name": {
+            "en": "What the revision changed",
+            "hi": "संशोधन ने क्या बदला"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.base-year-revisions.effects.revision-effects",
+              "name": {
+                "en": "Effects on past growth and levels",
+                "hi": "पिछली वृद्धि और स्तरों पर असर"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "A revision changes the levels and the growth rates of past years. Old-series and new-series numbers must not be mixed.",
+                "hi": "संशोधन पिछले वर्षों के स्तर और वृद्धि दरें दोनों बदलता है। पुरानी और नई शृंखला के आँकड़े नहीं मिलाने चाहिए।"
+              },
+              "key_points": [
+                {
+                  "en": "Real growth for 2023-24 fell from 9.2% to 7.2% after the revision.",
+                  "hi": "संशोधन के बाद 2023-24 की वास्तविक वृद्धि 9.2% से घटकर 7.2% हुई।"
+                },
+                {
+                  "en": "New-series nominal GDP for 2023-24 and 2024-25 is about 3 to 4% smaller than the old series.",
+                  "hi": "नई शृंखला में 2023-24 और 2024-25 का नॉमिनल GDP पुरानी शृंखला से लगभग 3 से 4% छोटा है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator",
+      "name": {
+        "en": "GDP Deflator",
+        "hi": "GDP अवमूल्यक"
+      },
+      "subtopics": [
+        {
+          "id": "economy.national-income-indicators.gdp-deflator.deflator",
+          "name": {
+            "en": "What the deflator is",
+            "hi": "अवमूल्यक क्या है"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula",
+              "name": {
+                "en": "GDP deflator: nominal over real, times 100",
+                "hi": "GDP अवमूल्यक: नॉमिनल ÷ वास्तविक × 100"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The GDP deflator is nominal GDP divided by real GDP, times 100. It measures the prices of all domestic output and is 100 in the base year.",
+                "hi": "GDP अवमूल्यक नॉमिनल GDP को वास्तविक GDP से भाग देकर 100 से गुणा करने पर मिलता है। यह घरेलू उत्पादन की सभी वस्तुओं की कीमतें मापता है और आधार वर्ष में 100 होता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Above 100 means prices are higher than in the base year; below 100 means lower.",
+                  "hi": "100 से ऊपर का अर्थ है कीमतें आधार वर्ष से ऊँची; 100 से नीचे का अर्थ है कम।"
+                },
+                {
+                  "en": "It is the broadest price measure, because it covers the whole economy's output.",
+                  "hi": "यह सबसे व्यापक मूल्य माप है, क्योंकि यह पूरी अर्थव्यवस्था के उत्पादन को लेता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.gdp-deflator.cpi-compare",
+          "name": {
+            "en": "Deflator and CPI",
+            "hi": "अवमूल्यक और CPI"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi",
+              "name": {
+                "en": "Deflator versus CPI",
+                "hi": "अवमूल्यक बनाम CPI"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The CPI follows a fixed basket of consumer goods, imports included. The deflator's basket changes each year with what is produced, and it leaves imports out.",
+                "hi": "CPI उपभोक्ता वस्तुओं की एक तय टोकरी लेता है, आयात सहित। अवमूल्यक की टोकरी हर वर्ष उत्पादन के साथ बदलती है, और उसमें आयात नहीं होते।"
+              },
+              "key_points": [
+                {
+                  "en": "The CPI uses base-year quantities (Laspeyres type); the deflator uses current-year quantities (Paasche type).",
+                  "hi": "CPI आधार वर्ष की मात्राएँ लेता है (Laspeyres प्रकार); अवमूल्यक वर्तमान वर्ष की मात्राएँ लेता है (Paasche प्रकार)।"
+                },
+                {
+                  "en": "The RBI sets its inflation target in terms of CPI, not the GDP deflator.",
+                  "hi": "RBI अपना मुद्रास्फीति लक्ष्य अवमूल्यक से नहीं, CPI के आधार पर तय करता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.gdp-deflator.inflation",
+          "name": {
+            "en": "Inflation from the deflator",
+            "hi": "अवमूल्यक से मुद्रास्फीति"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation",
+              "name": {
+                "en": "Inflation measured by the deflator",
+                "hi": "अवमूल्यक से मापी गई मुद्रास्फीति"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Deflator inflation = (this year's deflator minus last year's) divided by last year's, times 100. Nominal growth is about real growth plus deflator growth.",
+                "hi": "अवमूल्यक मुद्रास्फीति = (इस वर्ष का अवमूल्यक घटाकर पिछले वर्ष का) ÷ पिछले वर्ष का × 100। नॉमिनल वृद्धि लगभग वास्तविक वृद्धि और अवमूल्यक वृद्धि का योग है।"
+              },
+              "key_points": [
+                {
+                  "en": "Low deflator growth keeps nominal GDP growth close to real growth.",
+                  "hi": "कम अवमूल्यक वृद्धि नॉमिनल GDP वृद्धि को वास्तविक वृद्धि के करीब रखती है।"
+                },
+                {
+                  "en": "For 2025-26 the deflator rose by only about 1.1%.",
+                  "hi": "2025-26 में अवमूल्यक केवल लगभग 1.1% बढ़ा।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.national-income-indicators.gdp-deflator.india",
+          "name": {
+            "en": "India's deflator",
+            "hi": "भारत का अवमूल्यक"
+          },
+          "concepts": [
+            {
+              "id": "economy.national-income-indicators.gdp-deflator.india.implicit-deflator",
+              "name": {
+                "en": "The implicit deflator in India",
+                "hi": "भारत का अंतर्निहित अवमूल्यक"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The deflator comes with the GDP estimates, quarterly and yearly. It is implicit because it is derived from GDP totals, not collected from a price survey.",
+                "hi": "अवमूल्यक GDP अनुमानों के साथ, त्रैमासिक और वार्षिक, आता है। यह अंतर्निहित है क्योंकि यह GDP कुलों से निकाला जाता है, मूल्य सर्वेक्षण से नहीं।"
+              },
+              "key_points": [
+                {
+                  "en": "The RBI targets CPI inflation at 4%, with a band of 2% to 6%.",
+                  "hi": "RBI CPI मुद्रास्फीति का लक्ष्य 4% रखता है, 2% से 6% की सीमा के साथ।"
+                },
+                {
+                  "en": "The CPI is compiled by the NSO of MoSPI; the WPI by the Office of the Economic Adviser, DPIIT.",
+                  "hi": "CPI MoSPI के NSO द्वारा तैयार होता है; WPI DPIIT के आर्थिक सलाहकार कार्यालय द्वारा।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1",
+                "ssc-cgl-2026:tier-2-paper-3:unit-2:item-8"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 2 National Income Accounting [facts.md S1]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S2]",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI, National Accounts Statistics: concepts and definitions; new GDP series with base year 2022-23, 27 Feb 2026 [facts.md S3]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:syllabus-mapper",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Chapter 02 of the Economy subject (video curriculum 08-economy/02-national-income-indicators). Six topics; concepts mapped to SSC CGL 2026 lines."
+}

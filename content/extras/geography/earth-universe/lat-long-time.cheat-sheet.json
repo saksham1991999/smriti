@@ -1,0 +1,155 @@
+{
+  "schema": "cheat_sheet@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "NOAA Ocean Service: What is latitude?",
+      "url": "https://oceanservice.noaa.gov/facts/latitude.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NOAA Ocean Service: What is longitude?",
+      "url": "https://oceanservice.noaa.gov/facts/longitude.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Indian Standard Time (UTC+05:30, 82°30′E reference longitude near Vindhyachal, Mirzapur district, no DST)",
+      "url": "https://en.wikipedia.org/wiki/Indian_Standard_Time",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Longitude (angular measure east or west of the prime meridian at Greenwich)",
+      "url": "https://en.wikipedia.org/wiki/Longitude",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Time zone (uniform standard time, boundaries follow countries and subdivisions)",
+      "url": "https://en.wikipedia.org/wiki/Time_zone",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Cheat sheet for the Latitudes, Longitudes and Time Zones topic. Hindi written for this file. Facts F58101 to F58112. The 4 minute rule and 111 km per minute of latitude are derived (24 × 60 = 1440 minutes over 360 degrees; 111 ÷ 60). The 5 hours 30 minutes for IST is derived from 82.5 × 4 minutes. Left out: a second Indian time zone proposal, daylight saving arguments, the 1884 conference politics, Mirzapur local history, any live count of time zones.",
+  "id": "cs.geography.earth-universe.lat-long-time",
+  "scope": "topic",
+  "topic": "geography.earth-universe.lat-long-time",
+  "title": {
+    "en": "Latitude, longitude and time",
+    "hi": "अक्षांश, देशांतर और समय"
+  },
+  "concepts": [
+    "geography.earth-universe.lat-long-time.latitude.definition",
+    "geography.earth-universe.lat-long-time.latitude.special-lines",
+    "geography.earth-universe.lat-long-time.longitude.definition",
+    "geography.earth-universe.lat-long-time.longitude.meridians-meet",
+    "geography.earth-universe.lat-long-time.distance.latitude-111",
+    "geography.earth-universe.lat-long-time.distance.longitude-shrinks",
+    "geography.earth-universe.lat-long-time.time.fifteen-per-hour",
+    "geography.earth-universe.lat-long-time.time.four-minute-rule",
+    "geography.earth-universe.lat-long-time.time.east-ahead",
+    "geography.earth-universe.lat-long-time.time.standard-meridian",
+    "geography.earth-universe.lat-long-time.time.zone-width",
+    "geography.earth-universe.lat-long-time.india.standard-meridian",
+    "geography.earth-universe.lat-long-time.india.ist-offset"
+  ],
+  "key_ideas": [
+    {
+      "en": "Latitude: 0 at the equator to 90 at the poles. Its lines are parallels.",
+      "hi": "अक्षांश: भूमध्य रेखा पर 0 से ध्रुवों पर 90 तक। इसकी रेखाएँ समानांतर हैं।"
+    },
+    {
+      "en": "Longitude: 0 at Greenwich, 180 east and 180 west. Its lines are meridians, and they meet at the poles.",
+      "hi": "देशांतर: ग्रीनिच पर 0, पूर्व में 180 और पश्चिम में 180। इसकी रेखाएँ याम्योत्तर हैं, जो ध्रुवों पर मिलती हैं।"
+    },
+    {
+      "en": "Latitude: 1 degree is about 111 km everywhere. 1 minute is about 1.85 km.",
+      "hi": "अक्षांश: 1 डिग्री हर जगह लगभग 111 किमी। 1 मिनट लगभग 1.85 किमी।"
+    },
+    {
+      "en": "Longitude: 1 degree is about 111 km at the equator, about 56 km at 60 degrees, and 0 at the poles.",
+      "hi": "देशांतर: 1 डिग्री भूमध्य रेखा पर लगभग 111 किमी, 60 डिग्री पर लगभग 56 किमी, और ध्रुवों पर 0।"
+    },
+    {
+      "en": "Time: 15 degrees = 1 hour. 1 degree of longitude = 4 minutes. East is ahead, west is behind.",
+      "hi": "समय: 15 डिग्री = 1 घंटा। देशांतर का 1 डिग्री = 4 मिनट। पूर्व आगे, पश्चिम पीछे।"
+    },
+    {
+      "en": "A standard meridian gives the country one clock. Time zones are about 15 degrees wide and follow borders.",
+      "hi": "मानक याम्योत्तर देश को एक घड़ी देता है। समय क्षेत्र लगभग 15 डिग्री चौड़े हैं और सीमाओं का अनुसरण करते हैं।"
+    },
+    {
+      "en": "India: reference 82°30′ E, IST = UTC+05:30, no daylight saving. The reference line passes near Vindhyachal, Mirzapur district, Uttar Pradesh.",
+      "hi": "भारत: संदर्भ 82°30′ पूर्व, IST = UTC+05:30, दिवालोक बचत समय नहीं। संदर्भ रेखा उत्तर प्रदेश के मिर्ज़ापुर ज़िले में विंध्याचल के पास से गुजरती है।"
+    }
+  ],
+  "formulas": [
+    {
+      "name": {
+        "en": "Time difference from longitude",
+        "hi": "देशांतर से समय का अंतर"
+      },
+      "latex": "\\Delta t = 4 \\times \\Delta\\lambda",
+      "concept": "geography.earth-universe.lat-long-time.time.four-minute-rule"
+    }
+  ],
+  "mnemonics": [
+    {
+      "en": "m.geography.earth-universe.lat-long-time.latitude.special-lines.1",
+      "hi": "m.geography.earth-universe.lat-long-time.latitude.special-lines.2"
+    },
+    {
+      "en": "m.geography.earth-universe.lat-long-time.time.east-ahead.1",
+      "hi": "m.geography.earth-universe.lat-long-time.time.east-ahead.2"
+    }
+  ],
+  "traps": [
+    {
+      "mistake": {
+        "en": "111 km for every degree of longitude.",
+        "hi": "देशांतर के हर डिग्री के लिए 111 किमी।"
+      },
+      "correct": {
+        "en": "Only latitude is 111 km per degree. Longitude shrinks to 0 at the poles.",
+        "hi": "केवल अक्षांश 111 किमी प्रति डिग्री है। देशांतर ध्रुवों पर 0 हो जाता है।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "West is ahead in time.",
+        "hi": "पश्चिम समय में आगे है।"
+      },
+      "correct": {
+        "en": "East is ahead. West is behind.",
+        "hi": "पूर्व आगे है। पश्चिम पीछे है।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "Time zones are exactly 15 degrees wide everywhere.",
+        "hi": "समय क्षेत्र हर जगह ठीक 15 डिग्री चौड़े हैं।"
+      },
+      "correct": {
+        "en": "15 degrees is the nominal width. Real zones follow borders.",
+        "hi": "15 डिग्री नाममात्र चौड़ाई है। वास्तविक क्षेत्र सीमाओं का अनुसरण करते हैं।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "IST is set by Greenwich.",
+        "hi": "IST ग्रीनिच से तय होता है।"
+      },
+      "correct": {
+        "en": "IST is UTC+05:30, from the reference longitude 82°30′ E.",
+        "hi": "IST UTC+05:30 है, जो संदर्भ देशांतर 82°30′ पूर्व से तय होता है।"
+      }
+    }
+  ]
+}

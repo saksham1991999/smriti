@@ -1,6 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { checkSimPackage, type SimManifest } from '@smriti/sim-kit';
 import manifest from '../manifest.json';
+import sim from '../sim.json';
 import en from '../strings.en.json';
 import hi from '../strings.hi.json';
 import { isSharpOnScreen, solveLens } from '../src/model';
@@ -23,5 +25,15 @@ describe('convex-lens-bench package', () => {
 
   it('the same-size task is reachable: object at 2F gives m = −1', () => {
     expect(solveLens(10, 20, 3).m).toBeCloseTo(-1, 12);
+  });
+
+  it('manifest.json and sim.json give the same aspect, which is the drawn scene and one sim@1 allows', () => {
+    expect(manifest.aspect).toBe(sim.aspect);
+    expect(['4:3', '1:1', '16:9', '3:4']).toContain(sim.aspect);
+    const src = readFileSync(new URL('../src/main.ts', import.meta.url), 'utf8');
+    const w = Number(/const W = (\d+);/.exec(src)?.[1]);
+    const h = Number(/const H = (\d+);/.exec(src)?.[1]);
+    const [aw, ah] = sim.aspect.split(':').map(Number);
+    expect(w / h).toBeCloseTo((aw ?? 0) / (ah ?? 1), 6);
   });
 });

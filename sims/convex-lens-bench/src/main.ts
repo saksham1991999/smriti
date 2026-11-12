@@ -33,13 +33,13 @@ const manifest = manifestJson as unknown as SimManifest;
 const schema = manifest.params as ParamsSchema;
 const reading = readingMaker(manifest);
 
-/* Scene: 480 × 300 viewBox, lens at the centre. Heights use a larger scale than
+/* Scene: 480 × 270 viewBox (16:9, the manifest aspect), lens at the centre. Heights use a larger scale than
    distances (as ray diagrams do); straight lines stay straight, so the rays
    still meet exactly at the image. */
 const W = 480;
-const H = 300;
+const H = 270;
 const X0 = 240;
-const Y0 = 160;
+const Y0 = 145;
 const SX = 5; // px per cm along the axis
 const SY = 14; // px per cm for heights
 const X_END = (W - X0) / SX + 2;

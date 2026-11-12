@@ -367,6 +367,8 @@ export class DrillRunner {
       // The summary still shows what the device knows; the server closes stale sessions itself.
     }
     await this.app.deps.stores.kv.set(DrillRunner.summaryKey(this.session.id), JSON.stringify(this.summary()));
+    // Today's plan: a drill with at least one answer marks the drill item done (HOME-02).
+    if ((this.session.kind === 'drill' || this.session.kind === 'weak_spots') && this.rows.some((r) => r.first !== null)) void this.app.planStore.getState().markDoneLocal('drill');
     this.emit();
   }
 

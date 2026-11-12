@@ -73,6 +73,7 @@ import {
   SnowflakeIcon,
   SparkleIcon,
   SpeakerHighIcon,
+  SpeakerSlashIcon,
   StarIcon,
   StopIcon,
   SunIcon,
@@ -95,8 +96,9 @@ import {
 } from "./phosphor";
 import type { Icon as PhosphorIcon } from "phosphor-react-native";
 import { View } from "react-native";
-import type { IconContract, IconName } from "@smriti/tokens/ui";
+import { icon3dFor, type IconContract, type IconName } from "@smriti/tokens/ui";
 import { useSubject, useTheme } from "../theme";
+import { Icon3D } from "./Icon3D";
 
 /** Phosphor (MIT) components for every name in @smriti/tokens/ui iconNames, the same set as ui-web. */
 export const iconMap: Record<IconName, PhosphorIcon> = {
@@ -174,6 +176,7 @@ export const iconMap: Record<IconName, PhosphorIcon> = {
   Snowflake: SnowflakeIcon,
   Sparkle: SparkleIcon,
   SpeakerHigh: SpeakerHighIcon,
+  SpeakerSlash: SpeakerSlashIcon,
   Star: StarIcon,
   Stop: StopIcon,
   Sun: SunIcon,
@@ -201,14 +204,16 @@ export interface IconProps extends IconContract {
   subject?: string;
 }
 
-/** A Phosphor icon. Hidden from screen readers unless it has a `label`. */
-export function Icon({ name, size = 24, weight = "bold", color, tint, label, subject, testID }: IconProps) {
+/** A Phosphor icon, or its 3D icon where it is a feature icon (`icon3dFor`). Hidden from screen readers unless it has a `label`. */
+export function Icon({ name, size = 24, weight = "bold", color, tint, label, subject, look, still, testID }: IconProps) {
   const theme = useTheme();
+  const three = icon3dFor({ name, size, color, look });
   const s = useSubject(subject);
   const C = iconMap[name];
   const c = theme.colors;
   const resolved =
     tint ?? (color === "subjectStrong" ? s.strong : color === "subjectText" ? s.text : color === "subjectOnStrong" ? s.onStrong : color ? c[color] : c.ink);
+  if (three) return <Icon3D name={three} size={size} still={still} label={label} testID={testID} />;
   const icon = <C size={size} weight={weight} color={resolved} testID={testID} />;
   if (!label) return icon;
   return (

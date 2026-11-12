@@ -1,0 +1,672 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 2 National Income Accounting [facts.md S1]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S2]",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI press note, Provisional Estimates of GDP for 2025-26, 5 Jun 2026 [facts.md S3]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "dataset",
+      "ref": "World Bank country income classifications, FY2026 [facts.md S4]",
+      "url": "https://datahelpdesk.worldbank.org",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive rewritten from the video script into card text; facts F30001-F30025 of the chapter facts.md unchanged. Images reused from this topic video pipeline (flat cut-paper style). Only new-series (2022-23) per capita figures are used. Hindi written for this file.",
+  "id": "economy.national-income-indicators.growth-per-capita:deep_dive",
+  "topic": "economy.national-income-indicators.growth-per-capita",
+  "mode": "deep_dive",
+  "estimated_minutes": 26,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.national-income-indicators.growth-per-capita.growth.growth-rate",
+    "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income",
+    "economy.national-income-indicators.growth-per-capita.population-link.population-trap",
+    "economy.national-income-indicators.growth-per-capita.development.growth-vs-development"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Growth rate",
+        "hi": "वृद्धि दर"
+      },
+      "subtopic": "economy.national-income-indicators.growth-per-capita.growth",
+      "card_ids": [
+        "economy.national-income-indicators.growth-per-capita:dd:01",
+        "economy.national-income-indicators.growth-per-capita:dd:02",
+        "economy.national-income-indicators.growth-per-capita:dd:03",
+        "economy.national-income-indicators.growth-per-capita:dd:04",
+        "economy.national-income-indicators.growth-per-capita:dd:05",
+        "economy.national-income-indicators.growth-per-capita:dd:06",
+        "economy.national-income-indicators.growth-per-capita:dd:07",
+        "economy.national-income-indicators.growth-per-capita:dd:08"
+      ],
+      "estimated_minutes": 7
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Per capita income",
+        "hi": "प्रति व्यक्ति आय"
+      },
+      "subtopic": "economy.national-income-indicators.growth-per-capita.per-capita",
+      "card_ids": [
+        "economy.national-income-indicators.growth-per-capita:dd:09",
+        "economy.national-income-indicators.growth-per-capita:dd:10",
+        "economy.national-income-indicators.growth-per-capita:dd:11",
+        "economy.national-income-indicators.growth-per-capita:dd:12",
+        "economy.national-income-indicators.growth-per-capita:dd:13",
+        "economy.national-income-indicators.growth-per-capita:dd:14",
+        "economy.national-income-indicators.growth-per-capita:dd:15",
+        "economy.national-income-indicators.growth-per-capita:dd:16",
+        "economy.national-income-indicators.growth-per-capita:dd:17",
+        "economy.national-income-indicators.growth-per-capita:dd:18"
+      ],
+      "estimated_minutes": 9
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "The population trap",
+        "hi": "जनसंख्या का जाल"
+      },
+      "subtopic": "economy.national-income-indicators.growth-per-capita.population-link",
+      "card_ids": [
+        "economy.national-income-indicators.growth-per-capita:dd:19",
+        "economy.national-income-indicators.growth-per-capita:dd:20",
+        "economy.national-income-indicators.growth-per-capita:dd:21",
+        "economy.national-income-indicators.growth-per-capita:dd:22",
+        "economy.national-income-indicators.growth-per-capita:dd:23",
+        "economy.national-income-indicators.growth-per-capita:dd:24",
+        "economy.national-income-indicators.growth-per-capita:dd:25"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Growth and development",
+        "hi": "वृद्धि और विकास"
+      },
+      "subtopic": "economy.national-income-indicators.growth-per-capita.development",
+      "card_ids": [
+        "economy.national-income-indicators.growth-per-capita:dd:26",
+        "economy.national-income-indicators.growth-per-capita:dd:27",
+        "economy.national-income-indicators.growth-per-capita:dd:28",
+        "economy.national-income-indicators.growth-per-capita:dd:29",
+        "economy.national-income-indicators.growth-per-capita:dd:30"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:01",
+      "type": "story",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Did the economy grow?",
+        "hi": "क्या अर्थव्यवस्था बढ़ी?"
+      },
+      "body": {
+        "en": "Last year the economy made output worth 200 units. This year it made output worth 214 units. Prices stayed the same.\n\nHas the economy grown? And by how much? To answer, we need a rate, not just a difference.",
+        "hi": "पिछले वर्ष अर्थव्यवस्था ने 200 इकाई मूल्य का उत्पादन किया। इस वर्ष उसने 214 इकाई मूल्य का उत्पादन किया। कीमतें वही रहीं।\n\nक्या अर्थव्यवस्था बढ़ी? और कितनी? उत्तर के लिए हमें अंतर नहीं, एक दर चाहिए।"
+      },
+      "media": "img.national-income-indicators.growth-per-capita-think"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:02",
+      "type": "formula",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Growth rate",
+        "hi": "वृद्धि दर"
+      },
+      "latex": "g = \\frac{Y_t - Y_{t-1}}{Y_{t-1}} \\times 100",
+      "symbols": [
+        {
+          "symbol": "g",
+          "meaning": {
+            "en": "Growth rate",
+            "hi": "वृद्धि दर"
+          },
+          "unit": "%"
+        },
+        {
+          "symbol": "Y_t",
+          "meaning": {
+            "en": "Real GDP this year",
+            "hi": "इस वर्ष का वास्तविक GDP"
+          },
+          "unit": "Rs lakh crore"
+        },
+        {
+          "symbol": "Y_{t-1}",
+          "meaning": {
+            "en": "Real GDP last year",
+            "hi": "पिछले वर्ष का वास्तविक GDP"
+          },
+          "unit": "Rs lakh crore"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:03",
+      "type": "worked_example",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "Real GDP rises from Rs 200 lakh crore to Rs 214 lakh crore. What is the growth rate?",
+        "hi": "वास्तविक GDP Rs 200 लाख करोड़ से बढ़कर Rs 214 लाख करोड़ हो गया। वृद्धि दर क्या है?"
+      },
+      "solution_steps": [
+        {
+          "en": "Change = 214 - 200 = 14.",
+          "hi": "बदलाव = 214 - 200 = 14।"
+        },
+        {
+          "en": "Growth = 14 ÷ 200 × 100 = 7%.",
+          "hi": "वृद्धि = 14 ÷ 200 × 100 = 7%।"
+        }
+      ],
+      "answer": {
+        "en": "7%",
+        "hi": "7%"
+      },
+      "answer_value": {
+        "value": 7,
+        "unit": "%",
+        "tolerance": {
+          "abs": 0.1
+        }
+      },
+      "common_trap": {
+        "en": "Divide by last year's value, not this year's.",
+        "hi": "पिछले वर्ष के मान से भाग दें, इस वर्ष के मान से नहीं।"
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:04",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ],
+      "depth": 1,
+      "question": "q.economy.national-income-indicators.growth-per-capita.0001"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:05",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.national-income-indicators.growth-per-capita.growth.growth-rate.1",
+        "hi": "m.economy.national-income-indicators.growth-per-capita.growth.growth-rate.2"
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:06",
+      "type": "formula",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Doubling time",
+        "hi": "दोगुना होने का समय"
+      },
+      "latex": "Years\\ to\\ double \\approx \\frac{70}{g}",
+      "symbols": [
+        {
+          "symbol": "g",
+          "meaning": {
+            "en": "Growth rate in per cent",
+            "hi": "प्रतिशत में वृद्धि दर"
+          },
+          "unit": "%"
+        }
+      ],
+      "conditions": {
+        "en": "Rule of 70. An approximation for steady growth.",
+        "hi": "रूल ऑफ़ 70। स्थिर वृद्धि के लिए अनुमान।"
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:07",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ],
+      "depth": 3,
+      "question": "q.economy.national-income-indicators.growth-per-capita.0004"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:08",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Growth = change divided by last year, times 100, on real GDP.",
+          "hi": "वृद्धि = बदलाव ÷ पिछला वर्ष × 100, वास्तविक GDP पर।"
+        },
+        {
+          "en": "Rule of 70: years to double ≈ 70 ÷ growth rate.",
+          "hi": "रूल ऑफ़ 70: दोगुना होने में वर्ष ≈ 70 ÷ वृद्धि दर।"
+        },
+        {
+          "en": "CAGR is the steady yearly rate that links a start value to an end value.",
+          "hi": "CAGR वह स्थिर वार्षिक दर है जो शुरुआती मान को अंतिम मान से जोड़ती है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Income per head",
+        "hi": "प्रति व्यक्ति आय"
+      },
+      "body": {
+        "en": "Per capita income is national income divided by population. India reports per capita net national income (NNI). It is an average, so it hides how income is shared.",
+        "hi": "प्रति व्यक्ति आय राष्ट्रीय आय को जनसंख्या से भाग देने पर मिलती है। भारत प्रति व्यक्ति शुद्ध राष्ट्रीय आय (NNI) जारी करता है। यह एक औसत है, इसलिए यह नहीं बताती कि आय कैसे बँटी है।"
+      },
+      "media": "img.national-income-indicators.growth-per-capita-family"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:10",
+      "type": "formula",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Per capita income",
+        "hi": "प्रति व्यक्ति आय"
+      },
+      "latex": "Per\\ capita\\ income = \\frac{NNI}{Population}",
+      "symbols": [
+        {
+          "symbol": "NNI",
+          "meaning": {
+            "en": "Net national income",
+            "hi": "शुद्ध राष्ट्रीय आय"
+          },
+          "unit": "Rs"
+        },
+        {
+          "symbol": "Population",
+          "meaning": {
+            "en": "Population",
+            "hi": "जनसंख्या"
+          },
+          "unit": "persons"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:11",
+      "type": "worked_example",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "National income is Rs 9,000 crore and population is 3 crore people. Find per capita income in rupees.",
+        "hi": "राष्ट्रीय आय Rs 9,000 करोड़ है और जनसंख्या 3 करोड़ लोग हैं। प्रति व्यक्ति आय रुपयों में ज्ञात कीजिए।"
+      },
+      "solution_steps": [
+        {
+          "en": "Per capita income = 9,000 crore ÷ 3 crore = 3,000 rupees.",
+          "hi": "प्रति व्यक्ति आय = 9,000 करोड़ ÷ 3 करोड़ = 3,000 रुपये।"
+        }
+      ],
+      "answer": {
+        "en": "Rs 3,000 per person",
+        "hi": "प्रति व्यक्ति Rs 3,000"
+      },
+      "answer_value": {
+        "value": 3000,
+        "unit": "Rs",
+        "tolerance": {
+          "abs": 0
+        }
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:12",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.growth-per-capita.0005"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "An average hides the spread",
+        "hi": "औसत बँटवारा छिपा देता है"
+      },
+      "body": {
+        "en": "A few very rich people can lift the average while most people stay poor. Per capita income also leaves out unpaid work and the quality of life, such as clean air and safety.",
+        "hi": "कुछ बहुत अमीर लोग औसत बढ़ा सकते हैं, जबकि अधिकतर लोग गरीब रहते हैं। प्रति व्यक्ति आय में अवैतनिक काम और जीवन की गुणवत्ता, जैसे स्वच्छ हवा और सुरक्षा, भी शामिल नहीं होते।"
+      },
+      "media": "img.national-income-indicators.growth-per-capita-worried"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:14",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.growth-per-capita.0006"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "India's numbers, new series",
+        "hi": "भारत के आँकड़े, नई शृंखला"
+      },
+      "body": {
+        "en": "Per capita NNI for 2025-26 at current prices is Rs 2,08,090, up 7.9% from Rs 1,92,774. At 2022-23 prices it is Rs 1,93,480, a real growth of 6.8%.",
+        "hi": "2025-26 के लिए वर्तमान कीमतों पर प्रति व्यक्ति NNI Rs 2,08,090 है, जो Rs 1,92,774 से 7.9% ऊपर है। 2022-23 की कीमतों पर यह Rs 1,93,480 है, वास्तविक वृद्धि 6.8%।"
+      },
+      "media": "img.national-income-indicators.growth-per-capita-family"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:16",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.growth-per-capita.0008"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:17",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income.1",
+        "hi": "m.economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income.2"
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:18",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Per capita income = national income divided by population.",
+          "hi": "प्रति व्यक्ति आय = राष्ट्रीय आय ÷ जनसंख्या।"
+        },
+        {
+          "en": "An average says nothing about how income is shared.",
+          "hi": "औसत यह नहीं बताता कि आय कैसे बँटी है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:19",
+      "type": "formula",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.population-link.population-trap"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Per capita growth",
+        "hi": "प्रति व्यक्ति वृद्धि"
+      },
+      "latex": "g_{pc} \\approx g_{NI} - g_{pop}",
+      "symbols": [
+        {
+          "symbol": "g_pc",
+          "meaning": {
+            "en": "Per capita income growth",
+            "hi": "प्रति व्यक्ति आय वृद्धि"
+          },
+          "unit": "%"
+        },
+        {
+          "symbol": "g_NI",
+          "meaning": {
+            "en": "National income growth",
+            "hi": "राष्ट्रीय आय वृद्धि"
+          },
+          "unit": "%"
+        },
+        {
+          "symbol": "g_pop",
+          "meaning": {
+            "en": "Population growth",
+            "hi": "जनसंख्या वृद्धि"
+          },
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:20",
+      "type": "worked_example",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.population-link.population-trap"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "National income grows 9% and population grows 4%. What is the approximate growth of per capita income?",
+        "hi": "राष्ट्रीय आय 9% बढ़ी और जनसंख्या 4%। प्रति व्यक्ति आय की लगभग वृद्धि क्या है?"
+      },
+      "solution_steps": [
+        {
+          "en": "Per capita growth ≈ 9 - 4 = 5%.",
+          "hi": "प्रति व्यक्ति वृद्धि ≈ 9 - 4 = 5%।"
+        }
+      ],
+      "answer": {
+        "en": "About 5%",
+        "hi": "लगभग 5%"
+      },
+      "answer_value": {
+        "value": 5,
+        "unit": "%",
+        "tolerance": {
+          "abs": 0.1
+        }
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:21",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.population-link.population-trap"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.growth-per-capita.0010"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:22",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.population-link.population-trap"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Income up, income per head down",
+        "hi": "आय ऊपर, प्रति व्यक्ति आय नीचे"
+      },
+      "body": {
+        "en": "National income can rise while per capita income falls. This happens if population grows faster than income. The total is bigger, but it is shared by more people.",
+        "hi": "राष्ट्रीय आय बढ़ते हुए भी प्रति व्यक्ति आय घट सकती है। ऐसा तब होता है जब जनसंख्या आय से तेज़ बढ़े। कुल बड़ा होता है, पर उसे अधिक लोग बाँटते हैं।"
+      },
+      "media": "img.national-income-indicators.growth-per-capita-worried"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:23",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.population-link.population-trap"
+      ],
+      "depth": 3,
+      "question": "q.economy.national-income-indicators.growth-per-capita.0012"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:24",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.population-link.population-trap"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Why 7.7 and 6.8 differ",
+        "hi": "7.7 और 6.8 में अंतर क्यों है"
+      },
+      "body": {
+        "en": "In 2025-26 real GDP grew 7.7% and real per capita NNI grew 6.8%. The gap is population growth, about 0.9%.",
+        "hi": "2025-26 में वास्तविक GDP 7.7% और वास्तविक प्रति व्यक्ति NNI 6.8% बढ़ा। अंतर जनसंख्या वृद्धि का है, लगभग 0.9%।"
+      },
+      "media": "img.national-income-indicators.growth-per-capita-surprised"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:25",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.population-link.population-trap"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Per capita growth ≈ national income growth minus population growth.",
+          "hi": "प्रति व्यक्ति वृद्धि ≈ राष्ट्रीय आय वृद्धि घटाकर जनसंख्या वृद्धि।"
+        },
+        {
+          "en": "National income can rise while per capita income falls.",
+          "hi": "राष्ट्रीय आय बढ़ते हुए भी प्रति व्यक्ति आय घट सकती है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:26",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.development.growth-vs-development"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Output versus living",
+        "hi": "उत्पादन बनाम जीवन"
+      },
+      "body": {
+        "en": "Growth is a rise in output, which is a quantity. Development is a wider rise in living standards: health, education and choices.",
+        "hi": "वृद्धि उत्पादन में वृद्धि है, जो एक मात्रा है। विकास जीवन स्तर में व्यापक वृद्धि है: स्वास्थ्य, शिक्षा और विकल्प।"
+      },
+      "media": "img.national-income-indicators.growth-per-capita-celebrate"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:27",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.development.growth-vs-development"
+      ],
+      "depth": 1,
+      "question": "q.economy.national-income-indicators.growth-per-capita.0013"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:28",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.development.growth-vs-development"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Income groups",
+        "hi": "आय समूह"
+      },
+      "body": {
+        "en": "The World Bank groups countries by GNI per capita into low, lower-middle, upper-middle and high income. India is a lower-middle income country in the FY2026 classification.",
+        "hi": "विश्व बैंक देशों को प्रति व्यक्ति GNI के आधार पर निम्न, निम्न-मध्य, उच्च-मध्य और उच्च आय समूहों में रखता है। FY2026 वर्गीकरण में भारत निम्न-मध्य आय वाला देश है।"
+      },
+      "media": "img.national-income-indicators.growth-per-capita-think"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:29",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.development.growth-vs-development"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.growth-per-capita.0014"
+    },
+    {
+      "id": "economy.national-income-indicators.growth-per-capita:dd:30",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.development.growth-vs-development"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Growth is about output. Development is about living standards.",
+          "hi": "वृद्धि उत्पादन के बारे में है। विकास जीवन स्तर के बारे में है।"
+        },
+        {
+          "en": "The HDI measures development beyond income.",
+          "hi": "HDI आय से आगे विकास मापता है।"
+        }
+      ]
+    }
+  ]
+}

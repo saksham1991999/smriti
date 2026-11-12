@@ -1,4 +1,4 @@
-import { lessonProgressKey, selectHero, selectSecondary, type Hero, type HeroInput, type LessonProgressRow, type SecondaryRow, type TopicRef } from '@smriti/app-core';
+import { lessonProgressKey, planHeroInputs, selectHero, selectSecondary, type Hero, type HeroInput, type LessonProgressRow, type SecondaryRow, type TopicRef } from '@smriti/app-core';
 import { nextBite } from '@smriti/lesson-core';
 import type { LessonPlan, LessonSummary } from '@smriti/lesson-core';
 
@@ -94,6 +94,7 @@ export async function loadHome(app: SmritiApp): Promise<HomeModel> {
   const toRef = (s: TopicState | null): TopicRef | null => (s ? { topicId: s.topic.id, mode: 'deep_dive', ...(s.topic.minutes ? { minutes: s.topic.minutes } : {}) } : null);
   const st = app.store.getState();
   const flags = app.flags;
+  const { plan, doneIds } = app.planStore.getState();
   const learned = ordered.find((s) => s.status === 'learned' && s.topic.hasQuickRevision) ?? null;
   const input: HeroInput = {
     today: app.today(),
@@ -113,8 +114,8 @@ export async function loadHome(app: SmritiApp): Promise<HomeModel> {
     biteInProgress: inProgress ? { topicId: inProgress.topic.id, mode: 'deep_dive', openedOn: app.today(), minutesLeft: inProgress.topic.minutes ?? 5 } : null,
     continueMaxAgeDays: flags.get('home.continue_max_age_days') ?? null,
     goalRingFull: st.streak?.today_qualified ?? false,
-    planDone: false,
-    planTopic: toRef(firstOpen),
+    // The hero follows today's plan (HOME-02): its unfinished topic, and "plan done" (never waits for the network).
+    ...planHeroInputs(plan && plan.day >= app.today() ? plan : null, doneIds),
     nextTopicInChapter: toRef(firstOpen),
     learnedTopicForRevision: learned ? { topicId: learned.topic.id, mode: 'quick_revision' } : null,
     shortestFreeBite: toRef(ordered.find((s) => s.topic.freeDeepDive) ?? null),

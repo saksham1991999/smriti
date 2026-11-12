@@ -6,7 +6,7 @@
 // Tailwind v3:  presets: [smritiPreset] in tailwind.config.ts
 // Always import "@smriti/tokens/tokens.css" once, before your own CSS.
 import { cssVarRef, kebab } from "./src/css";
-import { colors, mockPaletteStates, motion, periodicBlocks, radius, size, space, subjectFamilies, typeStyleNames } from "./src/tokens";
+import { colors, mockPaletteStates, motion, periodicBlocks, radius, shadow, size, space, subjectFamilies, typeStyleNames } from "./src/tokens";
 
 const v = cssVarRef;
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -88,7 +88,8 @@ export const smritiPreset = {
       boxShadow: {
         card: v("shadowCard"),
         raised: v("shadowRaised"),
-        cta: `0 10px 24px color-mix(in srgb, ${v("primary")} ${v("ctaGlowAlpha")}, transparent)`,
+        // Tight drop shadow in the button's own fill colour (light only; ctaGlowAlpha is 0% in dark).
+        cta: `${shadow.ctaGlow.x}px ${shadow.ctaGlow.y}px ${shadow.ctaGlow.blur}px color-mix(in srgb, ${v("primary")} ${v("ctaGlowAlpha")}, transparent)`,
       },
       transitionDuration,
       transitionTimingFunction,

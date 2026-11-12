@@ -217,6 +217,12 @@ export class ParentSession {
     this.app.track('parent_mode_opened', { entry });
   }
 
+  /** The parent's account id on this phone (their own session, or the separate one), when known. */
+  async parentUserId(): Promise<string | null> {
+    const auth = this.mode() === 'own' ? this.app.auth : this.separateAuth;
+    return (await auth.getSession().catch(() => null))?.user.id ?? null;
+  }
+
   /** SET-14 [Exit]: back to the child's view. The parent stays signed in for next time. */
   exit(): void {
     this.store.setState({ unlocked: false });

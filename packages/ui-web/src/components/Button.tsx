@@ -26,7 +26,7 @@ export interface ButtonProps extends ButtonContract {
   buttonProps?: Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onClick" | "disabled" | "type" | "className">;
 }
 
-/** DESIGN.md §5 Button: primary (filled, glow), secondary, ghost, destructive; 56 or 40 tall. */
+/** DESIGN.md §5 Button: primary (filled, tight fill-tinted shadow), secondary, ghost, destructive; 56 or 40 tall. */
 export function Button({
   label,
   variant = "primary",
@@ -71,7 +71,8 @@ export function Button({
     >
       <span className={cx("inline-flex items-center gap-2.5", loading && "invisible")}>
         {iconPosition === "start" && iconEl}
-        <span>{label}</span>
+        {/* Devanagari sits high in a Latin line box: 1.15x line height (DESIGN.md §3) and a top pad, measured per size, centre its ink. */}
+        <span className={cx("[&:lang(hi)]:leading-[23px]", size === "lg" ? "[&:lang(hi)]:pt-1.5" : "[&:lang(hi)]:pt-1")}>{label}</span>
         {iconPosition === "end" && iconEl}
       </span>
       {loading && <Spinner className="absolute" />}
@@ -102,7 +103,7 @@ export function IconButton({ icon, label, variant = "plain", weight = "bold", di
         pressable,
         variant === "plain" && "bg-transparent text-ink active:bg-surface-sunken",
         variant === "filled" && "bg-surface text-ink shadow-card",
-        variant === "primary" && "bg-primary text-on-primary shadow-raised",
+        variant === "primary" && "bg-primary text-on-primary shadow-cta",
         disabled && "text-ink-disabled",
         className,
       )}

@@ -30,6 +30,7 @@ import { ApiError as ClientApiError } from "@smriti/api-client";
 import { useManifest } from "../../lib/content";
 import { eraseGuest, requestDeletion, savedEmail, signOut } from "../../lib/auth";
 import { formatDate, parts, useI18n } from "../../lib/i18n";
+import { useSound } from "../../lib/narration";
 import { usePriceValues } from "../../lib/pricing";
 import { useIsPro } from "../../lib/pro";
 import { useTheme, type ThemeMode } from "../../lib/theme";
@@ -137,6 +138,8 @@ export function Settings() {
   const [prompt, setPrompt] = useState(false);
   const [busy, setBusy] = useState(false);
   const [analyticsOn, setAnalyticsOn] = useState(prefs.get("analytics_opt_in") !== "0");
+  const soundMuted = useSound((x) => x.muted);
+  const setSoundMuted = useSound((x) => x.setMuted);
   const adult = band === "18p";
   const email = guest ? null : savedEmail.get();
   const goal = profile?.daily_goal_minutes ?? null;
@@ -286,6 +289,14 @@ export function Settings() {
               testID="set-language"
             />
           </div>
+          <SettingsRow
+            title={t("me_money:SET-08.sounds")}
+            icon="SpeakerHigh"
+            trailing="switch"
+            checked={!soundMuted}
+            onCheckedChange={(on) => setSoundMuted(!on)}
+            testID="set-sounds"
+          />
           <div className="flex flex-col gap-2 p-4">
             <Text variant="label">{t("me_money:SET-07.title")}</Text>
             <ChoiceChips

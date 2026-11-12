@@ -4,7 +4,9 @@ These complement `pnpm content:check` (schemas, references, locales, maths parit
 editorial checks it does not make: plain-text formulas, invented statistics, source URLs, number parity
 in every localised field, and blueprint arithmetic.
 
-Usage:  python3 -I tools/content-research/qa.py
+Usage:  python3 -I tools/content-research/qa.py [--chapter <subject>/<chapter>]...
+--chapter keeps only findings in that chapter's files (and judges the exit status on them), so a
+chapter agent is not failed by syllabus lines or files of other chapters.
 Prints one finding per line as: severity | check | file | id | problem, then a summary.
 Reads only files under content/ (no network). Exit status 1 when there is a blocker.
 """
@@ -324,6 +326,10 @@ for p in files("blueprints/*/*.json"):
         for t in types:
             if t not in s.get("marking", {}):
                 add("blocker", 13, p, s["code"], f"question type {t} has no marking rule")
+
+SCOPE = [a for i, a in enumerate(sys.argv) if i and sys.argv[i - 1] == "--chapter"]
+if SCOPE:
+    findings = [x for x in findings if any(f"{c}/" in x[2] or x[2].endswith(f"{c}.json") for c in SCOPE)]
 
 sev_order = {"blocker": 0, "major": 1, "minor": 2}
 findings.sort(key=lambda x: (sev_order[x[0]], x[1], x[2], x[3]))

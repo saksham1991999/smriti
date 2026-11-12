@@ -1,0 +1,621 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 2 National Income Accounting [facts.md S1]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S2]",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI, National Accounts Statistics: concepts and definitions; new GDP series with base year 2022-23, 27 Feb 2026 [facts.md S3]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive rewritten from the video script into card text; facts F29901-F29925 of the chapter facts.md unchanged. Images reused from this topic video pipeline (flat cut-paper style). Hindi written for this file.",
+  "id": "economy.national-income-indicators.measurement-methods:deep_dive",
+  "topic": "economy.national-income-indicators.measurement-methods",
+  "mode": "deep_dive",
+  "estimated_minutes": 18,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.national-income-indicators.measurement-methods.overview.three-methods",
+    "economy.national-income-indicators.measurement-methods.product.value-added-method",
+    "economy.national-income-indicators.measurement-methods.income.income-method",
+    "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Three methods, one total",
+        "hi": "तीन विधियाँ, एक कुल"
+      },
+      "subtopic": "economy.national-income-indicators.measurement-methods.overview",
+      "card_ids": [
+        "economy.national-income-indicators.measurement-methods:dd:01",
+        "economy.national-income-indicators.measurement-methods:dd:02",
+        "economy.national-income-indicators.measurement-methods:dd:03",
+        "economy.national-income-indicators.measurement-methods:dd:04",
+        "economy.national-income-indicators.measurement-methods:dd:05"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Value added, the product method",
+        "hi": "मूल्य वर्धन, उत्पाद विधि"
+      },
+      "subtopic": "economy.national-income-indicators.measurement-methods.product",
+      "card_ids": [
+        "economy.national-income-indicators.measurement-methods:dd:06",
+        "economy.national-income-indicators.measurement-methods:dd:07",
+        "economy.national-income-indicators.measurement-methods:dd:08",
+        "economy.national-income-indicators.measurement-methods:dd:09",
+        "economy.national-income-indicators.measurement-methods:dd:10"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "The income method",
+        "hi": "आय विधि"
+      },
+      "subtopic": "economy.national-income-indicators.measurement-methods.income",
+      "card_ids": [
+        "economy.national-income-indicators.measurement-methods:dd:11",
+        "economy.national-income-indicators.measurement-methods:dd:12",
+        "economy.national-income-indicators.measurement-methods:dd:13",
+        "economy.national-income-indicators.measurement-methods:dd:14",
+        "economy.national-income-indicators.measurement-methods:dd:15",
+        "economy.national-income-indicators.measurement-methods:dd:16"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "The expenditure method",
+        "hi": "व्यय विधि"
+      },
+      "subtopic": "economy.national-income-indicators.measurement-methods.expenditure",
+      "card_ids": [
+        "economy.national-income-indicators.measurement-methods:dd:17",
+        "economy.national-income-indicators.measurement-methods:dd:18",
+        "economy.national-income-indicators.measurement-methods:dd:19",
+        "economy.national-income-indicators.measurement-methods:dd:20",
+        "economy.national-income-indicators.measurement-methods:dd:21",
+        "economy.national-income-indicators.measurement-methods:dd:22"
+      ],
+      "estimated_minutes": 5
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:01",
+      "type": "story",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.overview.three-methods"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Three ways to count one total",
+        "hi": "एक कुल गिनने के तीन तरीके"
+      },
+      "body": {
+        "en": "A farm, a tailor and a shop all add to the economy. The government wants one national total. It can count what is made, what is earned, or what is spent.\n\nA careful count gives the same answer by all three ways.",
+        "hi": "एक खेत, एक दर्ज़ी और एक दुकान, सब अर्थव्यवस्था में जुड़ते हैं। सरकार को एक राष्ट्रीय कुल चाहिए। वह गिन सकती है कि क्या बना, क्या कमाया गया, या क्या खर्च हुआ।\n\nसावधानी से गिनने पर तीनों तरीकों से एक ही उत्तर मिलता है।"
+      },
+      "media": "img.national-income-indicators.measurement-methods-farm"
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.overview.three-methods"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The three methods",
+        "hi": "तीन विधियाँ"
+      },
+      "body": {
+        "en": "The three methods are the value added (product) method, the income method and the expenditure method. In principle all three give the same total, because value made is paid out as income, and that income is spent on the output.",
+        "hi": "तीन विधियाँ हैं: मूल्य वर्धन (उत्पाद) विधि, आय विधि और व्यय विधि। सिद्धांततः तीनों एक ही कुल देती हैं, क्योंकि बनाए गए मूल्य का भुगतान आय के रूप में होता है, और वह आय उसी उत्पादन पर खर्च होती है।"
+      },
+      "media": "img.national-income-indicators.measurement-methods-farm",
+      "highlights": [
+        {
+          "term": {
+            "en": "Value added method",
+            "hi": "मूल्य वर्धन विधि"
+          },
+          "definition": {
+            "en": "Also called the product or output method. MoSPI calls it the production approach.",
+            "hi": "इसे उत्पाद या उत्पादन विधि भी कहते हैं। MoSPI इसे उत्पादन दृष्टिकोण कहता है।"
+          }
+        },
+        {
+          "term": {
+            "en": "Income method",
+            "hi": "आय विधि"
+          },
+          "definition": {
+            "en": "Adds up the factor incomes earned in production.",
+            "hi": "उत्पादन में अर्जित कारक आय जोड़ती है।"
+          }
+        },
+        {
+          "term": {
+            "en": "Expenditure method",
+            "hi": "व्यय विधि"
+          },
+          "definition": {
+            "en": "C + I + G + (X − M).",
+            "hi": "C + I + G + (X − M)।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:03",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.overview.three-methods"
+      ],
+      "depth": 1,
+      "question": "q.economy.national-income-indicators.measurement-methods.0001"
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:04",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.overview.three-methods"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.national-income-indicators.measurement-methods.overview.three-methods.1",
+        "hi": "m.economy.national-income-indicators.measurement-methods.overview.three-methods.2"
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:05",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.overview.three-methods"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Three methods: value added (product), income, expenditure.",
+          "hi": "तीन विधियाँ: मूल्य वर्धन (उत्पाद), आय, व्यय।"
+        },
+        {
+          "en": "In principle all three give the same total.",
+          "hi": "सिद्धांततः तीनों एक ही कुल देती हैं।"
+        },
+        {
+          "en": "Saving is not a method. It is the part of income not consumed.",
+          "hi": "बचत कोई विधि नहीं है। वह आय का वह भाग है जो उपभोग में नहीं जाता।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.product.value-added-method"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "A chain: wheat to bread",
+        "hi": "एक शृंखला: गेहूँ से ब्रेड तक"
+      },
+      "body": {
+        "en": "Value added is the value of output minus the value of intermediate consumption. A farmer sells wheat for Rs 50, a miller sells flour for Rs 80 and a baker sells bread for Rs 120. Value added at each step is 50, then 80 minus 50 = 30, then 120 minus 80 = 40. The total is 50 + 30 + 40 = Rs 120, which is the value of the final bread.",
+        "hi": "मूल्य वर्धन = उत्पादन का मूल्य घटाकर मध्यवर्ती उपभोग का मूल्य। एक किसान गेहूँ Rs 50 में बेचता है, एक चक्की वाला आटा Rs 80 में, और एक बेकर ब्रेड Rs 120 में। हर चरण का मूल्य वर्धन है 50, फिर 80 - 50 = 30, फिर 120 - 80 = 40। कुल 50 + 30 + 40 = Rs 120 है, जो अंतिम ब्रेड का मूल्य है।"
+      },
+      "media": "img.national-income-indicators.measurement-methods-bread"
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:07",
+      "type": "formula",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.product.value-added-method"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "GDP by the product method",
+        "hi": "उत्पाद विधि से GDP"
+      },
+      "latex": "GDP_{mp} = GVA + PT - PS",
+      "symbols": [
+        {
+          "symbol": "GVA",
+          "meaning": {
+            "en": "Gross value added of all sectors",
+            "hi": "सभी क्षेत्रों का सकल मूल्य वर्धन"
+          },
+          "unit": "Rs crore"
+        },
+        {
+          "symbol": "PT",
+          "meaning": {
+            "en": "Product taxes",
+            "hi": "उत्पाद कर"
+          },
+          "unit": "Rs crore"
+        },
+        {
+          "symbol": "PS",
+          "meaning": {
+            "en": "Product subsidies",
+            "hi": "उत्पाद सब्सिडी"
+          },
+          "unit": "Rs crore"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:08",
+      "type": "worked_example",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.product.value-added-method"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "Gross value added of all sectors is Rs 2,400 crore, product taxes are Rs 300 crore and product subsidies are Rs 100 crore. Find GDP at market price.",
+        "hi": "सभी क्षेत्रों का सकल मूल्य वर्धन Rs 2,400 करोड़ है, उत्पाद कर Rs 300 करोड़ और उत्पाद सब्सिडी Rs 100 करोड़ है। बाज़ार मूल्य पर GDP ज्ञात कीजिए।"
+      },
+      "solution_steps": [
+        {
+          "en": "GDP at market price = GVA + product taxes - product subsidies.",
+          "hi": "बाज़ार मूल्य पर GDP = GVA + उत्पाद कर - उत्पाद सब्सिडी।"
+        },
+        {
+          "en": "= 2,400 + 300 - 100 = 2,600.",
+          "hi": "= 2,400 + 300 - 100 = 2,600।"
+        }
+      ],
+      "answer": {
+        "en": "Rs 2,600 crore",
+        "hi": "Rs 2,600 करोड़"
+      },
+      "answer_value": {
+        "value": 2600,
+        "unit": "Rs crore",
+        "tolerance": {
+          "abs": 0
+        }
+      },
+      "common_trap": {
+        "en": "Subsidies lower the price, so they are subtracted here, not added.",
+        "hi": "सब्सिडी कीमत घटाती है, इसलिए यहाँ उसे घटाया जाता है, जोड़ा नहीं जाता।"
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:09",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.product.value-added-method"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.measurement-methods.0004"
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:10",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.product.value-added-method"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Value added = output minus intermediate consumption.",
+          "hi": "मूल्य वर्धन = उत्पादन घटाकर मध्यवर्ती उपभोग।"
+        },
+        {
+          "en": "GDP at market price = GVA + product taxes - product subsidies.",
+          "hi": "बाज़ार मूल्य पर GDP = GVA + उत्पाद कर - उत्पाद सब्सिडी।"
+        },
+        {
+          "en": "India estimates GVA mainly by the production approach.",
+          "hi": "भारत मुख्यतः उत्पादन विधि से GVA का अनुमान लगाता है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.income.income-method"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Who gets the income",
+        "hi": "आय किसे मिलती है"
+      },
+      "body": {
+        "en": "The income method adds up what producers pay out: compensation of employees (wages, salaries in cash and in kind, and the employer's social security contribution), operating surplus (rent, interest and profit) and mixed income of the self-employed.",
+        "hi": "आय विधि वह जोड़ती है जो उत्पादक भुगतान करते हैं: कर्मचारियों का मुआवज़ा (नकद और वस्तु में वेतन, तथा नियोक्ता का सामाजिक सुरक्षा अंशदान), परिचालन अधिशेष (किराया, ब्याज और लाभ) और स्व-नियोजित लोगों की मिश्रित आय।"
+      },
+      "media": "img.national-income-indicators.measurement-methods-worried"
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:12",
+      "type": "formula",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.income.income-method"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "NDP at factor cost",
+        "hi": "कारक लागत पर NDP"
+      },
+      "latex": "NDP_{fc} = CE + OS + MI",
+      "symbols": [
+        {
+          "symbol": "CE",
+          "meaning": {
+            "en": "Compensation of employees",
+            "hi": "कर्मचारियों का मुआवज़ा"
+          },
+          "unit": "Rs crore"
+        },
+        {
+          "symbol": "OS",
+          "meaning": {
+            "en": "Operating surplus",
+            "hi": "परिचालन अधिशेष"
+          },
+          "unit": "Rs crore"
+        },
+        {
+          "symbol": "MI",
+          "meaning": {
+            "en": "Mixed income",
+            "hi": "मिश्रित आय"
+          },
+          "unit": "Rs crore"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:13",
+      "type": "worked_example",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.income.income-method"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "Compensation of employees is Rs 500 crore, operating surplus is Rs 300 crore and mixed income is Rs 200 crore. Find NDP at factor cost.",
+        "hi": "कर्मचारियों का मुआवज़ा Rs 500 करोड़, परिचालन अधिशेष Rs 300 करोड़ और मिश्रित आय Rs 200 करोड़ है। कारक लागत पर NDP ज्ञात कीजिए।"
+      },
+      "solution_steps": [
+        {
+          "en": "NDP at factor cost = 500 + 300 + 200.",
+          "hi": "कारक लागत पर NDP = 500 + 300 + 200।"
+        },
+        {
+          "en": "= 1,000.",
+          "hi": "= 1,000।"
+        }
+      ],
+      "answer": {
+        "en": "Rs 1,000 crore",
+        "hi": "Rs 1,000 करोड़"
+      },
+      "answer_value": {
+        "value": 1000,
+        "unit": "Rs crore",
+        "tolerance": {
+          "abs": 0
+        }
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:14",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.income.income-method"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.measurement-methods.0008"
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.income.income-method"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Going further: what is left out",
+        "hi": "आगे: क्या बाहर रहता है"
+      },
+      "body": {
+        "en": "Transfer payments, such as old-age pensions and scholarships, are left out. Capital gains are also left out. They are not payments for production.",
+        "hi": "हस्तांतरण भुगतान, जैसे वृद्धावस्था पेंशन और छात्रवृत्ति, बाहर रहते हैं। पूँजीगत लाभ भी बाहर रहते हैं। ये उत्पादन के भुगतान नहीं हैं।"
+      },
+      "media": "img.national-income-indicators.measurement-methods-worried2"
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:16",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.income.income-method"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "NDP at factor cost = compensation + operating surplus + mixed income.",
+          "hi": "कारक लागत पर NDP = मुआवज़ा + परिचालन अधिशेष + मिश्रित आय।"
+        },
+        {
+          "en": "Operating surplus = rent + interest + profit.",
+          "hi": "परिचालन अधिशेष = किराया + ब्याज + लाभ।"
+        },
+        {
+          "en": "Pensions and capital gains are not in the income method.",
+          "hi": "पेंशन और पूँजीगत लाभ आय विधि में नहीं आते।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "C + I + G + (X - M)",
+        "hi": "C + I + G + (X - M)"
+      },
+      "body": {
+        "en": "The expenditure method adds up final spending. C is private consumption, I is investment, G is government consumption and (X - M) is net exports. Net exports can be negative, because India usually imports more than it exports.",
+        "hi": "व्यय विधि अंतिम खर्च जोड़ती है। C निजी उपभोग है, I निवेश है, G सरकारी उपभोग है और (X - M) शुद्ध निर्यात है। शुद्ध निर्यात ऋणात्मक हो सकता है, क्योंकि भारत आम तौर पर निर्यात से अधिक आयात करता है।"
+      },
+      "media": "img.national-income-indicators.measurement-methods-celebrate"
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:18",
+      "type": "formula",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "GDP by the expenditure method",
+        "hi": "व्यय विधि से GDP"
+      },
+      "latex": "GDP_{mp} = C + I + G + (X - M)",
+      "symbols": [
+        {
+          "symbol": "C",
+          "meaning": {
+            "en": "Private final consumption",
+            "hi": "निजी अंतिम उपभोग"
+          },
+          "unit": "Rs crore"
+        },
+        {
+          "symbol": "I",
+          "meaning": {
+            "en": "Investment",
+            "hi": "निवेश"
+          },
+          "unit": "Rs crore"
+        },
+        {
+          "symbol": "G",
+          "meaning": {
+            "en": "Government final consumption",
+            "hi": "सरकारी अंतिम उपभोग"
+          },
+          "unit": "Rs crore"
+        },
+        {
+          "symbol": "X - M",
+          "meaning": {
+            "en": "Net exports",
+            "hi": "शुद्ध निर्यात"
+          },
+          "unit": "Rs crore"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:19",
+      "type": "worked_example",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "Private consumption is Rs 600 crore, investment Rs 200 crore, government consumption Rs 150 crore, exports Rs 100 crore and imports Rs 120 crore. Find GDP at market price.",
+        "hi": "निजी उपभोग Rs 600 करोड़, निवेश Rs 200 करोड़, सरकारी उपभोग Rs 150 करोड़, निर्यात Rs 100 करोड़ और आयात Rs 120 करोड़ है। बाज़ार मूल्य पर GDP ज्ञात कीजिए।"
+      },
+      "solution_steps": [
+        {
+          "en": "Net exports = X - M = 100 - 120 = -20.",
+          "hi": "शुद्ध निर्यात = X - M = 100 - 120 = -20।"
+        },
+        {
+          "en": "GDP = 600 + 200 + 150 + (-20) = 930.",
+          "hi": "GDP = 600 + 200 + 150 + (-20) = 930।"
+        }
+      ],
+      "answer": {
+        "en": "Rs 930 crore",
+        "hi": "Rs 930 करोड़"
+      },
+      "answer_value": {
+        "value": 930,
+        "unit": "Rs crore",
+        "tolerance": {
+          "abs": 0
+        }
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:20",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.measurement-methods.0012"
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:21",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Going further: what the method skips",
+        "hi": "आगे: यह विधि क्या छोड़ती है"
+      },
+      "body": {
+        "en": "The method leaves out spending on intermediate goods, second-hand goods and financial assets. Buying a share only changes who owns an asset. No new good or service is made.",
+        "hi": "यह विधि मध्यवर्ती वस्तुओं, पुरानी वस्तुओं और वित्तीय परिसंपत्तियों पर खर्च छोड़ती है। शेयर खरीदने से केवल संपत्ति का मालिक बदलता है। कोई नई वस्तु या सेवा नहीं बनती।"
+      },
+      "media": "img.national-income-indicators.measurement-methods-worried2"
+    },
+    {
+      "id": "economy.national-income-indicators.measurement-methods:dd:22",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "GDP at market price = C + I + G + (X - M).",
+          "hi": "बाज़ार मूल्य पर GDP = C + I + G + (X - M)।"
+        },
+        {
+          "en": "Net exports are often negative for India.",
+          "hi": "भारत के लिए शुद्ध निर्यात अक्सर ऋणात्मक होता है।"
+        }
+      ]
+    }
+  ]
+}

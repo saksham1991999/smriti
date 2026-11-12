@@ -1,0 +1,532 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Fundamentals of Physical Geography (Class 11), Unit III Landforms, Geomorphic Processes",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy205.pdf",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Karst",
+      "url": "https://en.wikipedia.org/wiki/Karst",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Borra Caves",
+      "url": "https://en.wikipedia.org/wiki/Borra_Caves",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Belum Caves",
+      "url": "https://en.wikipedia.org/wiki/Belum_Caves",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Weathering",
+      "url": "https://en.wikipedia.org/wiki/Weathering",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Mass wasting",
+      "url": "https://en.wikipedia.org/wiki/Mass_wasting",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Deep Dive for 04-weathering-erosion, written from facts.md F58801 to F58812. Run A: 20 cards, 6 images (all new Agnes images, flat cut-paper). Mass wasting has no image: the creep image was rejected three times (posts upright, tree trunks not clearly bent), so those cards are story or summary cards. No common_traps card: content-schema keeps traps in Quick Revision (qr:05). Belum caves are placed in Nandyal district (Kurnool district before the 2022 split), checked on the Wikipedia Belum Caves page 2026-11-08. No question or memory_hook cards yet (Run B). No video card: youtube-upload-state.json has no row for this folder.",
+  "id": "geography.geomorphology.weathering-erosion:deep_dive",
+  "topic": "geography.geomorphology.weathering-erosion",
+  "mode": "deep_dive",
+  "estimated_minutes": 19,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.geomorphology.weathering-erosion.weathering-vs-erosion.weathering-definition",
+    "geography.geomorphology.weathering-erosion.weathering-vs-erosion.erosion-vs-weathering",
+    "geography.geomorphology.weathering-erosion.weathering-vs-erosion.weathering-aids-erosion",
+    "geography.geomorphology.weathering-erosion.weathering-vs-erosion.denudation",
+    "geography.geomorphology.weathering-erosion.three-weathering-types.physical-weathering",
+    "geography.geomorphology.weathering-erosion.three-weathering-types.chemical-weathering",
+    "geography.geomorphology.weathering-erosion.three-weathering-types.biological-weathering",
+    "geography.geomorphology.weathering-erosion.three-weathering-types.climate-controls-weathering",
+    "geography.geomorphology.weathering-erosion.differential-weathering.uneven-rock",
+    "geography.geomorphology.weathering-erosion.karst.karst-process",
+    "geography.geomorphology.weathering-erosion.karst.karst-surface-forms",
+    "geography.geomorphology.weathering-erosion.karst.karst-caves",
+    "geography.geomorphology.weathering-erosion.karst.indian-karst",
+    "geography.geomorphology.weathering-erosion.mass-wasting.mass-wasting-definition",
+    "geography.geomorphology.weathering-erosion.mass-wasting.mass-movement-types"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Same rock, two verbs",
+        "hi": "एक चट्टान, दो क्रियाएँ"
+      },
+      "subtopic": "geography.geomorphology.weathering-erosion.weathering-vs-erosion",
+      "card_ids": [
+        "geography.geomorphology.weathering-erosion:dd:01",
+        "geography.geomorphology.weathering-erosion:dd:02",
+        "geography.geomorphology.weathering-erosion:dd:03",
+        "geography.geomorphology.weathering-erosion:dd:04",
+        "geography.geomorphology.weathering-erosion:dd:05"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Three ways to break rock",
+        "hi": "चट्टान तोड़ने के तीन तरीके"
+      },
+      "subtopic": "geography.geomorphology.weathering-erosion.three-weathering-types",
+      "card_ids": [
+        "geography.geomorphology.weathering-erosion:dd:06",
+        "geography.geomorphology.weathering-erosion:dd:07",
+        "geography.geomorphology.weathering-erosion:dd:08",
+        "geography.geomorphology.weathering-erosion:dd:09",
+        "geography.geomorphology.weathering-erosion:dd:10"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Hard layer, soft layer",
+        "hi": "कठोर परत, मुलायम परत"
+      },
+      "subtopic": "geography.geomorphology.weathering-erosion.differential-weathering",
+      "card_ids": [
+        "geography.geomorphology.weathering-erosion:dd:11",
+        "geography.geomorphology.weathering-erosion:dd:12"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Limestone that dissolves",
+        "hi": "घुलने वाला चूना-पत्थर"
+      },
+      "subtopic": "geography.geomorphology.weathering-erosion.karst",
+      "card_ids": [
+        "geography.geomorphology.weathering-erosion:dd:13",
+        "geography.geomorphology.weathering-erosion:dd:14",
+        "geography.geomorphology.weathering-erosion:dd:15",
+        "geography.geomorphology.weathering-erosion:dd:16",
+        "geography.geomorphology.weathering-erosion:dd:17"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "Gravity moves the rest",
+        "hi": "बाकी काम गुरुत्व करता है"
+      },
+      "subtopic": "geography.geomorphology.weathering-erosion.mass-wasting",
+      "card_ids": [
+        "geography.geomorphology.weathering-erosion:dd:18",
+        "geography.geomorphology.weathering-erosion:dd:19",
+        "geography.geomorphology.weathering-erosion:dd:20"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.weathering-vs-erosion.weathering-definition"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Who moves the rock?",
+        "hi": "चट्टान कौन खिसकाता है?"
+      },
+      "body": {
+        "en": "Picture a boulder on a hill. Rain falls on it, the sun heats it, and cracks open. Its pieces still lie at the foot of the same boulder.\n\nNothing has been carried away yet. This is the first half of the story, and it is about weathering.",
+        "hi": "पहाड़ी पर एक बड़ा पत्थर सोचिए। उस पर बारिश गिरती है, धूप उसे गरम करती है, और उसमें दरारें खुल जाती हैं। उसके टुकड़े अब भी उसी पत्थर के नीचे पड़े हैं।\n\nअभी तक कुछ भी बहाकर नहीं ले जाया गया है। कहानी का यह पहला हिस्सा अपक्षय के बारे में है।"
+      }
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.weathering-vs-erosion.weathering-definition"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Weathering stays put",
+        "hi": "अपक्षय अपनी जगह रहता है"
+      },
+      "body": {
+        "en": "Weathering is the breakdown of rock where it stands. Little or no material moves. The rock crumbles, cracks or changes in place.\n\nThat is why weathering is called an in-situ process.",
+        "hi": "अपक्षय चट्टान की वह टूटन है जो उसी जगह होती है। पदार्थ लगभग नहीं खिसकता। चट्टान अपनी जगह पर ही चूर होती है, दरकती है या बदलती है।\n\nइसलिए अपक्षय को स्व-स्थाने (in-situ) प्रक्रिया कहते हैं।"
+      },
+      "media": "img.geomorphology.weathering-in-place"
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:03",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.weathering-vs-erosion.erosion-vs-weathering"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Weathering prepares, erosion carries",
+        "hi": "अपक्षय तैयार करता है, अपरदन ढोता है"
+      },
+      "body": {
+        "en": "Now wind or a stream picks up those pieces and carries them downhill. That movement is erosion.\n\nWeathering makes the load. Erosion moves it. Mix the two up in an exam and you lose the mark.",
+        "hi": "अब हवा या धारा उन टुकड़ों को उठाकर ढलान से नीचे ले जाती है। वह गति अपरदन है।\n\nअपक्षय भार तैयार करता है। अपरदन उसे ढोता है। परीक्षा में इन दोनों को मिलाने पर अंक खो जाता है।"
+      }
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:04",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.weathering-vs-erosion.weathering-aids-erosion"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Weathering helps, but is not required",
+        "hi": "अपक्षय मदद करता है, पर ज़रूरी नहीं"
+      },
+      "body": {
+        "en": "Weathering loosens rock, so erosion can remove it more easily. But erosion can also work on rock that has not weathered at all.\n\nSo weathering aids erosion. It is not a pre-condition for it.",
+        "hi": "अपक्षय चट्टान को ढीला करता है, ताकि अपरदन उसे आसानी से हटा सके। पर अपरदन उस चट्टान पर भी हो सकता है जो बिल्कुल नहीं टूटी।\n\nतो अपक्षय अपरदन में सहायक है। वह उसकी पूर्व-शर्त नहीं है।"
+      }
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:05",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.weathering-vs-erosion.weathering-definition",
+        "geography.geomorphology.weathering-erosion.weathering-vs-erosion.erosion-vs-weathering",
+        "geography.geomorphology.weathering-erosion.weathering-vs-erosion.weathering-aids-erosion",
+        "geography.geomorphology.weathering-erosion.weathering-vs-erosion.denudation"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Weathering breaks rock in place. Erosion removes it and carries it away.",
+          "hi": "अपक्षय चट्टान को उसी जगह तोड़ता है। अपरदन उसे हटाकर ढोता है।"
+        },
+        {
+          "en": "Weathering aids erosion, but is not its pre-condition.",
+          "hi": "अपक्षय अपरदन में सहायक है, पर उसकी पूर्व-शर्त नहीं।"
+        },
+        {
+          "en": "Weathering, mass wasting, erosion and transport together are denudation.",
+          "hi": "अपक्षय, द्रव्यमान संचलन, अपरदन और परिवहन मिलकर अनाच्छादन (denudation) हैं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.three-weathering-types.physical-weathering"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Force breaks, chemistry stays",
+        "hi": "बल तोड़ता है, रसायन नहीं बदलता"
+      },
+      "body": {
+        "en": "Physical weathering breaks rock with force and leaves the minerals unchanged. Water freezes in a crack and pushes it wider. Sheets of rock peel off when the pressure above is released. Heat and cold make the rock expand and shrink.\n\nFrost action, exfoliation and thermal stress are the main examples.",
+        "hi": "भौतिक अपक्षय बल से चट्टान तोड़ता है और खनिजों को अपरिवर्तित छोड़ता है। दरार में पानी जमता है और उसे और चौड़ा कर देता है। ऊपर का दबाव हटने पर चट्टान की परतें उखड़ जाती हैं। गर्मी और ठंड से चट्टान फैलती और सिकुड़ती है।\n\nपाला क्रिया (frost action), परत-उतरना (exfoliation) और ताप का तनाव इसके मुख्य उदाहरण हैं।"
+      },
+      "media": "img.geomorphology.weathering-frost-crack"
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.three-weathering-types.chemical-weathering"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Water changes the mineral",
+        "hi": "पानी खनिज को बदल देता है"
+      },
+      "body": {
+        "en": "Chemical weathering changes what the rock is made of. Rain water with carbon dioxide dissolves limestone. Oxygen rusts iron-bearing minerals, so the rock turns red-brown. Hydrolysis turns feldspar into clay.",
+        "hi": "रासायनिक अपक्षय बदलता है कि चट्टान किस चीज़ से बनी है। कार्बन डाइऑक्साइड वाला वर्षा-जल चूना-पत्थर को घोलता है। ऑक्सीजन लोहे वाले खनिजों में जंग लगाती है, इसलिए चट्टान लाल-भूरी हो जाती है। जलअपघटन (hydrolysis) से फेल्डस्पार मृत्तिका (clay) में बदल जाता है।"
+      },
+      "media": "img.geomorphology.weathering-rust"
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:08",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.three-weathering-types.biological-weathering"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Roots and burrows",
+        "hi": "जड़ें और बिल"
+      },
+      "body": {
+        "en": "A plant root slips into a crack, grows, and pushes the crack apart. Earthworms, termites and rodents dig and expose fresh rock to air and water. Decaying leaves and animals release acids that speed up the breakdown.\n\nThis is the third group: biological weathering.",
+        "hi": "पौधे की जड़ दरार में घुसती है, बढ़ती है, और दरार को अलग धकेल देती है। केंचुए, दीमक और कृंतक खोदकर ताज़ी चट्टान को हवा और पानी के संपर्क में लाते हैं। सड़ते पत्तों और जीवों से निकले अम्ल टूटन को तेज़ करते हैं।\n\nयह तीसरा वर्ग है: जैविक अपक्षय।"
+      }
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:09",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.three-weathering-types.climate-controls-weathering"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Climate picks the winner",
+        "hi": "जलवायु विजेता चुनती है"
+      },
+      "body": {
+        "en": "Heat and moisture speed up chemical reactions. So in the hot, wet tropics, chemical weathering dominates.\n\nCold and dryness favour physical breakdown. So on high mountains, frost shattering dominates. The same rock can weather in different ways in different climates.",
+        "hi": "ताप और नमी रासायनिक अभिक्रियाओं को तेज़ करते हैं। इसलिए गर्म-आर्द्र उष्णकटिबंधीय क्षेत्रों में रासायनिक अपक्षय प्रबल है।\n\nठंड और शुष्कता भौतिक टूटन के अनुकूल हैं। इसलिए ऊँचे पर्वतों पर पाले से टूटन (frost shattering) प्रबल है। एक ही चट्टान अलग जलवायु में अलग ढंग से टूट सकती है।"
+      }
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:10",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.three-weathering-types.physical-weathering",
+        "geography.geomorphology.weathering-erosion.three-weathering-types.chemical-weathering",
+        "geography.geomorphology.weathering-erosion.three-weathering-types.biological-weathering",
+        "geography.geomorphology.weathering-erosion.three-weathering-types.climate-controls-weathering"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Physical: force, no change in chemistry (frost, exfoliation, thermal stress).",
+          "hi": "भौतिक: बल से टूटन, रसायन नहीं बदलता (पाला, परत-उतरना, ताप का तनाव)।"
+        },
+        {
+          "en": "Chemical: minerals change (carbonation, solution, oxidation, hydrolysis, hydration).",
+          "hi": "रासायनिक: खनिज बदलते हैं (कार्बनीकरण, विलयन, ऑक्सीकरण, जलअपघटन, जलयोजन)।"
+        },
+        {
+          "en": "Biological: roots, burrowing animals, acids from decay.",
+          "hi": "जैविक: जड़ें, बिल खोदने वाले जीव, और सड़न से बने अम्ल।"
+        },
+        {
+          "en": "Climate decides: hot and wet favours chemical, cold and dry favours physical.",
+          "hi": "जलवायु तय करती है: गर्म-आर्द्र में रासायनिक, ठंडे-शुष्क में भौतिक।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.differential-weathering.uneven-rock"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "A hard layer, a soft layer",
+        "hi": "एक कठोर परत, एक मुलायम परत"
+      },
+      "body": {
+        "en": "Take a hard rock and a soft rock side by side in the same climate. The soft one wears down into a smooth slope. The hard one resists and stands out as a ledge, a scarp or a tor.\n\nOne weathering process can leave stepped and ribbed country instead of a flat plain.",
+        "hi": "एक ही जलवायु में कठोर और मुलायम चट्टान साथ-साथ रखिए। मुलायम चट्टान घिसकर चिकनी ढलान बन जाती है। कठोर चट्टान विरोध करती है और कगार, ढाल या टोर (tor) बनकर उभरती है।\n\nएक ही प्रक्रिया सपाट मैदान के बजाय सीढ़ीनुमा और धारीदार भूमि छोड़ सकती है।"
+      },
+      "media": "img.geomorphology.differential-weathering"
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:12",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.differential-weathering.uneven-rock"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Hard beds stand up as ledges, scarps and tors.",
+          "hi": "कठोर परतें कगार, ढाल और टोर बनकर खड़ी रहती हैं।"
+        },
+        {
+          "en": "Soft beds wear down into smooth slopes.",
+          "hi": "मुलायम परतें चिकनी ढलान में घिसती हैं।"
+        },
+        {
+          "en": "The rock type, as well as the process, sets the shape.",
+          "hi": "आकार केवल प्रक्रिया से नहीं, चट्टान के प्रकार से भी तय होता है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:13",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.karst.karst-process"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A stream that goes missing",
+        "hi": "वह धारा जो गायब हो जाती है"
+      },
+      "body": {
+        "en": "On a limestone plateau, a stream runs across the surface and then vanishes into a hole. Later the water comes out again, further away, at a spring.\n\nRain carrying carbon dioxide forms a weak acid. The acid dissolves the limestone, and the drainage moves underground.",
+        "hi": "चूना-पत्थर के पठार पर एक धारा सतह पर बहती है, फिर एक छेद में लुप्त हो जाती है। बाद में वही पानी दूर किसी स्रोत (spring) पर फिर निकलता है।\n\nकार्बन डाइऑक्साइड वाली वर्षा दुर्बल अम्ल बनाती है। यह अम्ल चूना-पत्थर को घोलता है, और जल-निकास भूमिगत हो जाता है।"
+      }
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.karst.karst-surface-forms"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Dissolved surface, holes and grooves",
+        "hi": "घुली सतह, गड्ढे और नालियाँ"
+      },
+      "body": {
+        "en": "Limestone that dissolves leaves sinkholes, also called dolines, a bare grooved surface called lapies, and dry valleys. A swallow hole marks the place where a stream drops out of sight.\n\nIn the same karst country, a polje is a large basin with a flat floor.",
+        "hi": "घुलता हुआ चूना-पत्थर सिंकहोल या डोलाइन (doline), नालीदार नंगी सतह जिसे लैपीज़ (lapies) कहते हैं, और शुष्क घाटी छोड़ता है। निगल-छिद्र (swallow hole) वह जगह है जहाँ धारा नज़रों से ओझल हो जाती है।\n\nउसी कार्स्ट क्षेत्र में पोल्जे (polje) एक बड़ा, समतल तल वाला गर्त है।"
+      },
+      "media": "img.geomorphology.karst-surface"
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.karst.karst-caves"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Cave water drips and builds",
+        "hi": "गुफा का पानी टपकता है और निर्माण करता है"
+      },
+      "body": {
+        "en": "Solution makes caves underground. Water that drips from the roof leaves calcium carbonate behind.\n\nA stalactite grows down from the roof and a stalagmite grows up from the floor. Where they meet, they form a pillar.",
+        "hi": "भूमिगत विलयन से गुफाएँ बनती हैं। छत से टपकता पानी कैल्शियम कार्बोनेट पीछे छोड़ता है।\n\nछत से स्टैलैक्टाइट (stalactite) नीचे बढ़ता है और फर्श से स्टैलेग्माइट (stalagmite) ऊपर बढ़ता है। जहाँ दोनों मिलते हैं, वहाँ स्तंभ (pillar) बनता है।"
+      },
+      "media": "img.geomorphology.karst-cave-dripstone"
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:16",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.karst.indian-karst"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Limestone caves in India",
+        "hi": "भारत की चूना-पत्थर की गुफाएँ"
+      },
+      "body": {
+        "en": "The Borra caves in the Ananthagiri hills of Andhra Pradesh are cut in limestone. The Belum caves, near Belum village in Nandyal district of Andhra Pradesh, are limestone caves too.\n\nThe limestone belts of the Vindhyan and Cuddapah basins make up a wider karst country.",
+        "hi": "आंध्र प्रदेश की अनंतगिरि पहाड़ियों में बोरा गुफाएँ चूना-पत्थर में बनी हैं। आंध्र प्रदेश के नंदयाल ज़िले में बेलम गाँव के पास की बेलम गुफाएँ भी चूना-पत्थर की गुफाएँ हैं।\n\nविंध्य और कडप्पा द्रोणियों की चूना-पत्थर पट्टियाँ एक व्यापक कार्स्ट क्षेत्र बनाती हैं।"
+      }
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:17",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.karst.karst-process",
+        "geography.geomorphology.weathering-erosion.karst.karst-surface-forms",
+        "geography.geomorphology.weathering-erosion.karst.karst-caves",
+        "geography.geomorphology.weathering-erosion.karst.indian-karst"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Karst forms where groundwater dissolves limestone or dolomite.",
+          "hi": "कार्स्ट तब बनता है जब भूजल चूना-पत्थर या डोलोमाइट को घोलता है।"
+        },
+        {
+          "en": "Surface forms: sinkholes, swallow holes, lapies, poljes and dry valleys.",
+          "hi": "सतही स्थलरूप: सिंकहोल, निगल-छिद्र, लैपीज़, पोल्जे और शुष्क घाटी।"
+        },
+        {
+          "en": "Underground forms: caves, stalactites, stalagmites and pillars.",
+          "hi": "भूमिगत स्थलरूप: गुफाएँ, स्टैलैक्टाइट, स्टैलेग्माइट और स्तंभ।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:18",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.mass-wasting.mass-wasting-definition"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Gravity with no carrier",
+        "hi": "गुरुत्व, बिना वाहक के"
+      },
+      "body": {
+        "en": "A slope of loose debris slowly loses its hold. Gravity pulls the material down the hill. No river, wind or ice carries it.\n\nThis downhill movement is mass wasting. Mass wasting is most active on weathered slopes.",
+        "hi": "ढीले मलबे वाली ढलान धीरे-धीरे अपनी पकड़ खोती है। गुरुत्व पदार्थ को पहाड़ी से नीचे खींचता है। उसे कोई नदी, हवा या बर्फ़ नहीं ढोती।\n\nढलान पर नीचे की यह गति द्रव्यमान संचलन (mass wasting) है। द्रव्यमान संचलन अपक्षय से कमज़ोर हुई ढलानों पर सबसे सक्रिय होता है।"
+      }
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:19",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.mass-wasting.mass-movement-types"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Four kinds, one pull",
+        "hi": "चार प्रकार, एक ही खिंचाव"
+      },
+      "body": {
+        "en": "Creep is the slowest. Soil and rock move so gently that the movement cannot be seen as it happens. Flow moves like a thick fluid. Slide moves along a surface of weakness. Fall is rock blocks dropping freely down a steep face.\n\nAll four are gravity at work.",
+        "hi": "क्रीप (creep) सबसे धीमा है: मिट्टी और चट्टान इतनी नरमी से खिसकती हैं कि उनकी गति होते हुए देखी नहीं जा सकती। प्रवाह (flow) गाढ़े द्रव की तरह बहता है। सरकन (slide) कमज़ोर सतह के सहारे होता है। पतन (fall) में खड़ी ढलान से चट्टान के खंड मुक्त रूप से गिरते हैं।\n\nचारों में काम गुरुत्व का है।"
+      }
+    },
+    {
+      "id": "geography.geomorphology.weathering-erosion:dd:20",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.weathering-erosion.weathering-vs-erosion.weathering-definition",
+        "geography.geomorphology.weathering-erosion.weathering-vs-erosion.erosion-vs-weathering",
+        "geography.geomorphology.weathering-erosion.weathering-vs-erosion.weathering-aids-erosion",
+        "geography.geomorphology.weathering-erosion.weathering-vs-erosion.denudation",
+        "geography.geomorphology.weathering-erosion.three-weathering-types.physical-weathering",
+        "geography.geomorphology.weathering-erosion.three-weathering-types.chemical-weathering",
+        "geography.geomorphology.weathering-erosion.three-weathering-types.biological-weathering",
+        "geography.geomorphology.weathering-erosion.three-weathering-types.climate-controls-weathering",
+        "geography.geomorphology.weathering-erosion.differential-weathering.uneven-rock",
+        "geography.geomorphology.weathering-erosion.karst.karst-process",
+        "geography.geomorphology.weathering-erosion.karst.karst-surface-forms",
+        "geography.geomorphology.weathering-erosion.karst.karst-caves",
+        "geography.geomorphology.weathering-erosion.karst.indian-karst",
+        "geography.geomorphology.weathering-erosion.mass-wasting.mass-wasting-definition",
+        "geography.geomorphology.weathering-erosion.mass-wasting.mass-movement-types"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Weathering works in place. Erosion moves material. Mass wasting is gravity moving debris down a slope.",
+          "hi": "अपक्षय उसी जगह काम करता है। अपरदन पदार्थ को हटाता है। द्रव्यमान संचलन गुरुत्व से मलबे का ढलान पर नीचे खिसकना है।"
+        },
+        {
+          "en": "Mass wasting has four kinds: creep, flow, slide and fall.",
+          "hi": "द्रव्यमान संचलन के चार प्रकार हैं: क्रीप, प्रवाह, सरकन और पतन।"
+        },
+        {
+          "en": "Karst forms where groundwater dissolves limestone, and it has caves, sinkholes and pillars.",
+          "hi": "कार्स्ट वहाँ बनता है जहाँ भूजल चूना-पत्थर को घोलता है; इसमें गुफाएँ, सिंकहोल और स्तंभ मिलते हैं।"
+        }
+      ]
+    }
+  ]
+}

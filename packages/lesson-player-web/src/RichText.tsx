@@ -1,4 +1,6 @@
 import { Fragment, type ReactNode } from "react";
+import katex from "katex";
+import "katex/contrib/mhchem";
 import { mathKey, splitMath, type RenderedMath } from "@smriti/content-schema";
 import { cx } from "@smriti/ui-web";
 import { usePlayer } from "./context";
@@ -15,10 +17,22 @@ export function safeSvg(svg: string | undefined): string | null {
   return s;
 }
 
+/** KaTeX's HTML (it escapes input; `trust` stays off), or null when the TeX does not parse. */
+function katexHtml(tex: string, display: boolean): string | null {
+  try {
+    return katex.renderToString(tex, { displayMode: display, throwOnError: true, strict: "ignore", output: "html" });
+  } catch {
+    return null;
+  }
+}
+
 function MathSvg({ math, tex, display }: { math: RenderedMath | undefined; tex: string; display: boolean }) {
   const svg = safeSvg(math?.svg);
   if (!svg) {
-    // No rendered SVG: show the TeX source plainly rather than guessing a rendering.
+    // No build-time SVG (server questions, tutor text): KaTeX at runtime (TRD §4), as FormulaBox.
+    const html = katexHtml(tex, display);
+    if (html) return <span role="img" aria-label={tex} className={display ? "my-2 block overflow-x-auto text-center" : undefined} dangerouslySetInnerHTML={{ __html: html }} />;
+    // Not valid TeX: show the source plainly rather than guessing a rendering.
     return <code className="rounded-xs bg-surface-sunken px-1 text-ink">{tex}</code>;
   }
   return (

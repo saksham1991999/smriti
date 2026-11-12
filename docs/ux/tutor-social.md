@@ -908,6 +908,10 @@ Denied variant: same layout, title and body change, primary becomes [Open settin
 | Shutter label | Take photo | फ़ोटो लें |
 | Tip after 2 blurry tries | Hold steady and use good light. | फ़ोन स्थिर रखें और अच्छी रोशनी में फ़ोटो लें। |
 | Tips sheet lines | One question at a time · Good light, no shadow · Flat page, straight on | एक बार में एक सवाल · अच्छी रोशनी, परछाई नहीं · पन्ना सीधा और सामने से |
+| Drop | Drop a photo of one question, paste a screenshot, or choose a file | एक सवाल की फ़ोटो यहाँ छोड़ें, स्क्रीनशॉट पेस्ट करें या फ़ाइल चुनें |
+| Choose file | Choose file | फ़ाइल चुनें |
+| Too large | This photo is too big. Try a smaller one. | यह फ़ोटो बहुत बड़ी है। छोटी फ़ोटो आज़माएँ। |
+| Not image | This file isn't a photo. Choose a JPEG, PNG or WebP image. | यह फ़ाइल फ़ोटो नहीं है। JPEG, PNG या WebP फ़ोटो चुनें। |
 
 **Illustration slots:** Tips sheet: `sunny-object`, 1:1, a phone held flat above an open notebook (blank pages). Alt: "Hold the phone flat above the page".
 
@@ -994,6 +998,9 @@ Edit mode: the card becomes a text area with a maths-friendly keyboard row (`(`,
 | Not study | We only need the question. | हमें सिर्फ़ सवाल चाहिए। |
 | Queued (offline) | We'll solve it when you're back online. | इंटरनेट आते ही हल करेंगे। |
 | Queued done banner | Your photo doubt is ready. | आपका फ़ोटो डाउट तैयार है। |
+| Photo alt | Your photo of the question | सवाल की आपकी फ़ोटो |
+| Question label | Question text | सवाल का टेक्स्ट |
+| Queued row | Waiting for internet | इंटरनेट का इंतज़ार |
 
 **Illustration slots:** Reading: `pet-*`, 1:1, the pet with a magnifying glass, 120 px. Errors: `empty-state`, 4:3, the pet squinting at a blurry page. Alt: "{pet_name} reading your question" / "{pet_name} can't read the photo".
 
@@ -1044,6 +1051,7 @@ Edit mode: the card becomes a text area with a maths-friendly keyboard row (`(`,
 | Similar | Similar questions | ऐसे ही और सवाल |
 | Follow-up | Ask a follow-up | आगे पूछें |
 | AI label | Made by AI. It can make mistakes. | AI ने बनाया है। इसमें गलती हो सकती है। |
+| Similar n | Similar questions ({n}) | ऐसे ही और सवाल ({n}) |
 
 **Illustration slots:** Hint pet line avatar only (`pet-*` "thinking", 40 px). Optional generated diagram inside a step (Pro, from the tutor's `generate_image`), with alt text.
 
@@ -1152,6 +1160,11 @@ Edit mode: the card becomes a text area with a maths-friendly keyboard row (`(`,
 | Daily cap (free, 13+) | That's today's free role plays. You can read the opening and carry on with the lesson. | आज के मुफ़्त रोल प्ले पूरे हुए। शुरुआत पढ़ें और पाठ जारी रखें। |
 | Daily cap (under 13) | That's today's role plays. More tomorrow! | आज के रोल प्ले पूरे हुए। कल और मिलेंगे! |
 | Demo title | How role play works | रोल प्ले कैसे काम करता है |
+| Error | Couldn't reply. | जवाब नहीं आ पाया। |
+| Typing | {name} is typing… | {name} लिख रहे हैं… |
+| Says | {name} says | {name} कहते हैं |
+| Goals progress | {met} of {total} goals | {total} में से {met} लक्ष्य |
+| Unavailable | Role play isn't available right now. Carry on with the lesson. | रोल प्ले अभी उपलब्ध नहीं है। पाठ जारी रखें। |
 
 **Illustration slots:** Character portrait from the content bundle, made with the `roleplay-portrait` preset (1:1, 1024 × 1024) through `visual-director` at authoring time; the alt text comes from the media request. No runtime generation for portraits.
 
@@ -1386,6 +1399,15 @@ Every SOC screen except SOC-02 assumes the social gate has passed (flow doc §B4
 | Continue | Continue | आगे बढ़ें |
 | Shuffle (minor) | Shuffle | बदलें |
 | Nickname row (minor) | Nickname {public_nickname} | निकनेम {public_nickname} |
+| Username label | Username | यूज़रनेम |
+| Username row | Username @{handle} | यूज़रनेम @{handle} |
+| Minor line | Friends you add by link or QR see {pet_name}. Everyone else sees your nickname {public_nickname}. Your real name and this username are never shown in leagues or duels. | लिंक या QR से जुड़े दोस्त {pet_name} देखेंगे। बाकी सब आपका निकनेम {public_nickname} देखेंगे। लीग और मुकाबलों में आपका असली नाम और यह यूज़रनेम कभी नहीं दिखता। |
+| Parent can change | Your parent can change this in parent mode. | माता-पिता इसे पैरेंट मोड में बदल सकते हैं। |
+| Change after | You can change it again on {date}. | आप इसे {date} को फिर बदल सकते हैं। |
+| Blocked header | People you blocked | आपने जिन्हें ब्लॉक किया है |
+| Unblock | Unblock | अनब्लॉक करें |
+| Unblocked toast | {name} is unblocked. | {name} अब अनब्लॉक हैं। |
+| Open | Username and privacy | यूज़रनेम और प्राइवेसी |
 
 **Illustration slots:** `pet-*`, 1:1, the pet wearing a small name badge (blank, no letters). Alt: "{pet_name} with a name badge".
 
@@ -1447,6 +1469,7 @@ Invite-confirm variant (opened by an invite link): a sheet with the inviter's pe
 | Code field | Friend's invite code | दोस्त का इनवाइट कोड |
 | Code add | Add | जोड़ें |
 | Added toast | {name} is your friend now | {name} अब आपके दोस्त हैं |
+| Share WhatsApp | Share on WhatsApp | WhatsApp पर भेजें |
 
 **Illustration slots:** Invite card: `sunny-object`, 1:1, a paper plane carrying a small gift box, transparent. Alt: "An invite with a gift".
 
@@ -1485,6 +1508,8 @@ Invite-confirm variant (opened by an invite link): a sheet with the inviter's pe
 | Wrong code | This isn't a Smriti code. | यह Smriti का कोड नहीं है। |
 | Desktop scan | Scan with your phone | अपने फ़ोन से स्कैन करें |
 | Camera permission body | To scan a friend's code. Nothing else is recorded. | दोस्त का कोड स्कैन करने के लिए। और कुछ रिकॉर्ड नहीं होता। |
+| QR label | QR code for your link. Code: {code} | आपके लिंक का QR कोड। कोड: {code} |
+| QR a11y | QR code with your invite link. Use Share link to send it instead. | आपके इनवाइट लिंक का QR कोड। भेजने के लिए लिंक शेयर करें। |
 
 **Illustration slots:** None (the QR and pet avatar).
 
@@ -1531,6 +1556,7 @@ Invite-confirm variant (opened by an invite link): a sheet with the inviter's pe
 | Cheer line | {name}: {preset_message} | {name}: {preset_message} |
 | Cheer back | Cheer back | बदले में शाबाशी दें |
 | Empty | All quiet here. | यहाँ अभी सब शांत है। |
+| Accepted toast | You're now friends with {name} | अब आप और {name} दोस्त हैं |
 
 **Illustration slots:** Empty: `empty-state`, 4:3, the pet napping on a mailbox. Alt: "{pet_name} napping, nothing new".
 
@@ -1585,6 +1611,7 @@ Mini profile (non-friends, from a league, leaderboard or duel row): a 40% sheet 
 | Deleted account | Deleted account | हटाया गया अकाउंट |
 | Mini: in your league | In your league | आपकी लीग में |
 | Mini: random opponent | Duel opponent | मुकाबले का खिलाड़ी |
+| More | More options for {name} | {name} के लिए और विकल्प |
 
 **Illustration slots:** The friend's pet (`pet-cat` / `pet-dog` in their mood, with their outfits) and their plant (`plant-stage` at their stage and health). Alt: adults "{friend_pet_name}, {name}'s pet"; minors "{name}'s pet" (`{name}` is the pet name or the nickname). Plant: "{name}'s plant, day {n}".
 
@@ -1685,6 +1712,8 @@ Mini profile (non-friends, from a league, leaderboard or duel row): a 40% sheet 
 | Pet line, demoted | We'll climb back together. | हम मिलकर फिर ऊपर चढ़ेंगे। |
 | Continue | Continue | आगे बढ़ें |
 | Share | Share | शेयर करें |
+| Top kept | You stayed at the top! | आप सबसे ऊपर की लीग में ही हैं! |
+| None | No result from last week yet. | पिछले हफ़्ते का नतीजा अभी नहीं आया है। |
 
 **Illustration slots:** The `league-tier` crest of the new tier (1:1) and the pet: `pet-*`, "proud" (promoted), "happy" (stayed), "curious and hopeful" (demoted; never sad). Alt: "{pet_name} next to the {tier_name} crest".
 
@@ -1729,6 +1758,7 @@ Mini profile (non-friends, from a league, leaderboard or duel row): a 40% sheet 
 | Show me toggle | Show me on this board | मुझे इस बोर्ड पर दिखाएँ |
 | Empty friends | Add friends to start a friends board. | दोस्त जोड़ें, फिर दोस्तों का बोर्ड बनेगा। |
 | Not in a squad | Join a squad to see a squad board. | स्क्वॉड से जुड़ें, फिर स्क्वॉड बोर्ड दिखेगा। |
+| Unavailable | This board isn't ready yet. | यह बोर्ड अभी तैयार नहीं है। |
 
 **Illustration slots:** Empty boards: `empty-state`, 4:3, the pet standing on a small empty podium. Alt: "{pet_name} on an empty podium".
 
@@ -1915,6 +1945,7 @@ Receiver variant: the friend's pet avatar, "{name} wants to start a Duo", the ru
 | End Duo | End Duo | Duo खत्म करें |
 | End confirm | End your Duo with {name}? Your own streak stays. | {name} के साथ Duo खत्म करें? आपकी अपनी स्ट्रीक बनी रहेगी। |
 | Ended by partner | {name} ended this Duo. | {name} ने यह Duo खत्म कर दिया। |
+| Missing | This Duo has ended. | यह डुओ खत्म हो गया है। |
 
 **Illustration slots:**
 - The shared plant: a `sunny-object`. It grows through 3 sizes with the streak, reusing approved assets.
@@ -1978,6 +2009,7 @@ Receiver variant: the friend's pet avatar, "{name} wants to start a Duo", the ru
 | Created | {squad_name} is ready! Invite your friends. | {squad_name} तैयार है! दोस्तों को बुलाएँ। |
 | Share invite | Share invite | इनवाइट भेजें |
 | Minor join note | Join only squads of people you know. | सिर्फ़ उन्हीं के स्क्वॉड में जुड़ें जिन्हें आप जानते हैं। |
+| Minor code note | Ask your friend for the squad link or QR. | दोस्त से स्क्वॉड का लिंक या QR माँगें। |
 
 **Illustration slots:** Crests: `badge` preset, 1:1, a set of 9 squad crests (animals and objects in soft 3D, no text). Alt: "{crest_name} crest" (crest names in config, EN and HI).
 
@@ -2028,6 +2060,10 @@ Receiver variant: the friend's pet avatar, "{name} wants to start a Duo", the ru
 | Hidden member | Hidden member | छिपा सदस्य |
 | Group mock | Take a mock together | साथ में मॉक दें |
 | Owner left | {name} is now the squad owner. | अब {name} स्क्वॉड के मालिक हैं। |
+| Paused | Your squad is paused. | आपका स्क्वॉड अभी रुका हुआ है। |
+| New code | New invite code | नया इनवाइट कोड |
+| Remove member | Remove | हटाएँ |
+| Remove title | Remove {name} from the squad? | {name} को स्क्वॉड से हटाएँ? |
 
 **Illustration slots:** The squad crest (`badge`). Quest card: `sunny-object`, 1:1, a treasure chest slightly open with soft light (no text). Alt: "Squad quest reward".
 
@@ -2080,6 +2116,7 @@ Receiver variant: the friend's pet avatar, "{name} wants to start a Duo", the ru
 | Under-13 random | Random duels open when you're 13. | कोई भी खिलाड़ी वाले मुकाबले 13 साल के बाद खुलेंगे। |
 | Demo title | How duels work | मुकाबले कैसे होते हैं |
 | Demo lines | Same questions for both · Faster right answers score more · Leaving gives the win to the other player | दोनों को एक जैसे सवाल · सही और जल्दी जवाब पर ज़्यादा स्कोर · बीच में छोड़ने पर जीत दूसरे खिलाड़ी की |
+| Random paused | Random duels are paused for {m} min. | कोई भी खिलाड़ी वाले मुकाबले {m} मिनट के लिए रुके हैं। |
 
 **Illustration slots:** `pet-*`, 1:1, the pet in a playful "ready" crouch holding a pencil like a sword. Alt: "{pet_name} ready for a duel".
 
@@ -2267,6 +2304,7 @@ Timeout variants: the status line becomes a question, with up to 3 Buttons stack
 | Opponent dropped result | {name}'s connection dropped. Your score counts. | {name} का कनेक्शन टूट गया। आपका स्कोर गिना गया। |
 | Expired | The duel couldn't finish. No XP was lost. | मुकाबला पूरा नहीं हो सका। कोई XP नहीं कटा। |
 | Async waiting | Your score is in. We'll tell you when {name} plays. | आपका स्कोर दर्ज है। {name} के खेलते ही बताएँगे। |
+| Question row | Question {n} | सवाल {n} |
 
 **Illustration slots:** Both pets: `pet-cat` / `pet-dog` in "celebrate" and "cheering" poses (Rive `celebrate` and `hop`), with each player's own outfits. Never a sad pose. Alt: "{pet_name} celebrating, {opponent_pet_name} cheering".
 
@@ -2430,6 +2468,7 @@ Preview mode (a row tap or the deep link):
 | Sent | Sent! | भेज दिया! |
 | Limit | You've cheered {name} enough for today. | आज के लिए {name} को काफ़ी शाबाशी मिल गई। |
 | Push (recipient) | {name} says: {preset_message} | {name} का संदेश: {preset_message} |
+| Later | They'll see it later. | वे बाद में देखेंगे। |
 
 The message lists are config (`social.preset_messages` and `social.duo_nudges`, EN and HI), so they can change without an app release. "Duel me?" opens SOC-15 with this friend instead of sending text. Nudges are limited to `duo_nudges_per_day` per pair and only offered when the partner hasn't studied today.
 

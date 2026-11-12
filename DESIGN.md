@@ -14,7 +14,7 @@ The source of truth for how Smriti looks, moves and sounds. Values live in [`pac
 2. **Colour carries meaning.** Each subject owns one colour family and uses it everywhere. Status colours (success, error, streak) are never reused for decoration.
 3. **An illustration on every key screen.** It explains, rewards or sets the mood. It is never filler, and never a stock photo.
 4. **The pet is the voice.** Tips, nudges and empty states speak in the pet's short, warm lines.
-5. **Fast on a ₹10,000 phone.** Flat fills and one soft shadow level. Blur, 3D and heavy motion only inside labs.
+5. **Fast on a ₹10,000 phone.** Flat fills and one tight shadow level. Blur, 3D and heavy motion only inside labs.
 6. **Bilingual by default.** Every component fits Hindi strings that are 20–30% longer, with no truncation and no text baked into images.
 7. **Accessible by default.** WCAG 2.2 AA is the floor, not a goal (§10).
 
@@ -113,7 +113,7 @@ Body text in lessons is at most about 60 characters a line on tablets and web. S
 - **Grid:** 4 px base. Spacing steps: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64.
 - **Screen padding:** 18–20 px on phones, 24 px on tablets. Cards in a grid are 12 px apart.
 - **Radius:** cards 20 (large hero cards 24), sheets 28, buttons 20, chips fully round, inputs 16.
-- **Depth:** one card shadow (`0 2 10` at 6% ink), one raised shadow for sheets and floating buttons (`0 8 24` at 10%), and a coloured glow under the primary CTA (`0 10 24` in the primary colour at 35%). Dark mode drops shadows and uses `surfaceRaised` instead.
+- **Depth:** one tight card shadow (`0 1 3` at 10% ink), one raised shadow for sheets (`0 8 24` at 10%), and a tight shadow under the primary CTA tinted to its own fill (`0 3 3` at 6%). There is no glow and no blur wider than 4 px on buttons and cards. Dark mode drops shadows and uses `surfaceRaised` instead.
 - **Touch targets:** at least 48 × 48. Primary buttons are 56 tall, full width, pinned in the bottom third.
 - **Breakpoints:** phone (< 600), tablet (600–1023), desktop web (≥ 1024). Tablet and desktop use a two-pane layout (list on the left, detail on the right) and cap lesson content at 720 px wide.
 
@@ -125,7 +125,7 @@ Built twice from the same tokens and this spec: `packages/ui-native` for the mob
 
 | Component | Spec |
 |---|---|
-| **Button** | Variants: primary (filled, glow), secondary (surface with `line` border), ghost (text only), destructive (`error`). Sizes 56 and 40. Pressed state scales to 0.97. Loading state keeps the width and shows a spinner. |
+| **Button** | Variants: primary (filled, tight tinted shadow), secondary (surface with `line` border), ghost (text only), destructive (`error`). Sizes 56 and 40. Pressed state scales to 0.97. Loading state keeps the width and shows a spinner. |
 | **Subject tile** | Tint background, radius 20, illustration top-right (overlapping the edge is allowed), subject name in `heading`, a progress bar in `strong`, chapter count in `caption`. |
 | **Continue card** | Subject `strong` fill, `onStrong` text, large illustration overlapping the right edge, progress bar, [Resume]. Only one per screen. |
 | **Streak card** | `streakTint` background, plant illustration on the right, one-line state copy, daily-goal progress, and the freeze slots row (up to 2 slots, `Snowflake` for a ready freeze, a dashed ring for an empty one). Turns `warningTint` when the streak is at risk. The streak pill and every streak icon is Phosphor `Plant` (fill) in `streak`, never a flame: the streak is the plant. |
@@ -173,7 +173,12 @@ Built twice from the same tokens and this spec: `packages/ui-native` for the mob
 
 **Pet avatars:** the pet portrait sits in a `primaryTint` circle for both the cat and the dog. Gold (`streak`) stays reserved for the streak, plant, gems and the ₹1 tag, so it is never used as a pet colour. Profiles are told apart by the pet art and the name, not by colour.
 
-**Icons:** Phosphor Icons (MIT; `phosphor-react-native` on mobile, `@phosphor-icons/react` on web), "bold" weight for outlines and "fill" for active states, at 20, 24 and 32 px. Icons that carry meaning always have a text label or an accessibility label.
+**Icons:** two kinds (owner decision, 2026-11-08).
+
+- **3D icons** for feature icons: the tab bar, rewards and stats (XP, gems, streak, freeze, star), feature tiles and the subject icons. Each is Agnes art in the house style (§6.1), with a looping animated WebP served from the content CDN (`assets/{sha256}.webp`) over a still bundled in the app. The still shows while the loop loads, offline, for inactive tabs and when reduced motion is on. `tools/icon3d` makes them (a port of samyost1/3dicon, MIT); `tools/icon3d/icons.json` lists each icon, its motion and the Phosphor icon it replaces. `Icon` swaps automatically at 20 px and up, never on a filled control (`onPrimary`, `subjectOnStrong`); `look="line"` keeps Phosphor.
+- **Phosphor Icons** (MIT; `phosphor-react-native` on mobile, `@phosphor-icons/react` on web) for controls and small marks: check, close, carets, arrows, warnings, play and pause, and anything at 16 px. "bold" weight for outlines and "fill" for active states, at 16, 20, 24 and 32 px.
+
+Icons that carry meaning always have a text label or an accessibility label.
 
 ---
 
@@ -191,6 +196,7 @@ The design canvas uses Microsoft Fluent 3D emoji (MIT) as stand-ins. They may al
 - **Background:** transparent for objects and characters. Scenes use a soft gradient in the subject tint.
 - **Context:** Indian students, homes, schools, cities and landscapes. Diverse skin tones, regions and genders. Modest, everyday clothing.
 - **Never:** text, letters, numbers or labels inside the image (the app overlays them, so they can be translated); brand logos; photorealistic people; gore; anything frightening for young children.
+- **Exception, exam-subject video stills (owner decision, 5 Nov 2026):** lessons for exam subjects (SSC, UPSC, State PSC and similar) may reuse the flat cut-paper Agnes stills from the Exam Atlas explainer videos (`subjects/**/content-img/`, `subjects/**/work/images/`), so a lesson and its video look alike. They pass the same review: no baked-in text, the period and setting right, no distorted people. New images for those lessons may follow either style, but one lesson keeps to one style.
 
 ### 6.2 Presets
 

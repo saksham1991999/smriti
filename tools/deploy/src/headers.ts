@@ -7,7 +7,8 @@
  *   (TRD §11). Hashed `/assets/*` are immutable. Everything else, including `index.html`, the SPA
  *   fallback and the service worker, is `no-cache`, so a deploy is picked up on the next load.
  *   `/sims/*` run in a sandboxed iframe (opaque origin), so they get CORS and
- *   `Cross-Origin-Resource-Policy: cross-origin` and a CSP of their own.
+ *   `Cross-Origin-Resource-Policy: cross-origin` and a CSP of their own. Sim files are `no-cache`
+ *   too: their names are not hashed (`sims/{id}/{version}/assets/sim.js`).
  * - Site: static Astro. Inline island scripts are allowed by their sha256 hashes, computed from the
  *   built HTML, never by 'unsafe-inline'.
  */
@@ -158,7 +159,6 @@ export function webHeaders(env: Env, indexHtml = ""): string {
       "Access-Control-Allow-Origin: *",
       "Cross-Origin-Resource-Policy: cross-origin",
     ]),
-    block("/sims/*/assets/*", ["! Cache-Control", `Cache-Control: ${IMMUTABLE}`]),
     "",
   ].join("\n\n");
 }

@@ -1,0 +1,174 @@
+{
+  "schema": "sim@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class 11 Physics Part I, Ch 6 Systems of Particles and Rotational Motion, Example 6.12 and Table 6.1 (2026-27 reprint)",
+      "url": "https://ncert.nic.in/textbook/pdf/keph106.pdf",
+      "retrieved": "2026-10-31"
+    },
+    {
+      "kind": "other",
+      "ref": "sims/flywheel-cord/manifest.json (the bundle's own manifest, version 1.0.0)",
+      "url": null
+    }
+  ],
+  "authored_by": "skill:sim-builder",
+  "reviewed_by": null,
+  "updated": "2026-11-01",
+  "notes": "New own sim for media request sim.rotational-motion.flywheel-cord (PhET sims are CC BY-NC 4.0, so nothing of them is used). Model: I = M R^2 / 2 (disc) or M R^2 (ring), tau = F R, alpha = tau / I, theta = s / R, omega = alpha t, K = I omega^2 / 2, W = F s; frictionless axle, so K = W. The run stops when the set cord length has unwound. The drawn wheel radius is 14 px + 136 px per metre, not to scale for small wheels. Awaiting review.",
+  "id": "flywheel-cord",
+  "version": "1.0.1",
+  "title": {
+    "en": "Flywheel and cord",
+    "hi": "गतिपालक पहिया और डोरी"
+  },
+  "origin": "own",
+  "licence": "owned",
+  "attribution": null,
+  "entry": "index.html",
+  "bridge_version": 1,
+  "locales": [
+    "en",
+    "hi"
+  ],
+  "params_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mass": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 40,
+        "default": 20
+      },
+      "radius": {
+        "type": "number",
+        "minimum": 0.05,
+        "maximum": 0.5,
+        "default": 0.2
+      },
+      "pull": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 50,
+        "default": 25
+      },
+      "ring": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0,
+        "enum": [
+          0,
+          1
+        ]
+      },
+      "cord_length": {
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 4,
+        "default": 2
+      }
+    }
+  },
+  "measurements": [
+    {
+      "name": "torque",
+      "unit": "N m",
+      "label": {
+        "en": "Torque τ = FR",
+        "hi": "बल आघूर्ण τ = FR"
+      }
+    },
+    {
+      "name": "moment_of_inertia",
+      "unit": "kg m²",
+      "label": {
+        "en": "Moment of inertia I",
+        "hi": "जड़त्व आघूर्ण I"
+      }
+    },
+    {
+      "name": "alpha",
+      "unit": "rad/s²",
+      "label": {
+        "en": "Angular acceleration α",
+        "hi": "कोणीय त्वरण α"
+      }
+    },
+    {
+      "name": "unwound",
+      "unit": "m",
+      "label": {
+        "en": "Cord unwound s",
+        "hi": "खुली डोरी s"
+      }
+    },
+    {
+      "name": "omega",
+      "unit": "rad/s",
+      "label": {
+        "en": "Angular speed ω",
+        "hi": "कोणीय चाल ω"
+      }
+    },
+    {
+      "name": "work",
+      "unit": "J",
+      "label": {
+        "en": "Work done W = Fs",
+        "hi": "किया गया कार्य W = Fs"
+      }
+    },
+    {
+      "name": "kinetic_energy",
+      "unit": "J",
+      "label": {
+        "en": "Kinetic energy K = Iω²/2",
+        "hi": "गतिज ऊर्जा K = Iω²/2"
+      }
+    },
+    {
+      "name": "mass",
+      "unit": "kg",
+      "label": {
+        "en": "Mass M",
+        "hi": "द्रव्यमान M"
+      }
+    },
+    {
+      "name": "radius",
+      "unit": "m",
+      "label": {
+        "en": "Radius R",
+        "hi": "त्रिज्या R"
+      }
+    },
+    {
+      "name": "pull",
+      "unit": "N",
+      "label": {
+        "en": "Pull F",
+        "hi": "खिंचाव F"
+      }
+    },
+    {
+      "name": "ring",
+      "unit": "",
+      "label": {
+        "en": "Ring (1) or disc (0)",
+        "hi": "वलय (1) या चकती (0)"
+      }
+    }
+  ],
+  "aspect": "4:3",
+  "size_bytes": 371066,
+  "supports_low_power": true,
+  "concepts": [
+    "phy.rotational-motion.rotational-dynamics.core.rotational-equations",
+    "phy.rotational-motion.torque-angular-momentum.core.torque",
+    "phy.rotational-motion.moment-of-inertia-topic.core.standard-moments-of-inertia"
+  ]
+}

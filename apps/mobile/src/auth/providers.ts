@@ -16,7 +16,8 @@ export interface GoogleSignInProvider {
 
 export interface AppleSignInProvider {
   isAvailable(): Promise<boolean>;
-  signIn(nonce: Nonce): Promise<(IdTokenCredential & { fullName: string | null }) | null>;
+  /** `authorizationCode` is single-use; AUTH-15 sends it so the server can revoke Apple's tokens. */
+  signIn(nonce: Nonce): Promise<(IdTokenCredential & { fullName: string | null; authorizationCode?: string | null }) | null>;
 }
 
 /**
@@ -62,11 +63,27 @@ export class ExpoAppleSignIn implements AppleSignInProvider {
       if (!c.identityToken) throw new AuthError('unknown', 'apple_no_token');
       // Apple sends the name only on the first authorisation, so it is kept straight away (TRD §6).
       const fullName = [c.fullName?.givenName, c.fullName?.familyName].filter(Boolean).join(' ') || null;
-      return { provider: 'apple' as const, idToken: c.identityToken, nonce: nonce.raw, fullName };
+      return { provider: 'apple' as const, idToken: c.identityToken, nonce: nonce.raw, fullName, authorizationCode: c.authorizationCode ?? null };
     } catch (err) {
       if ((err as { code?: string }).code === 'ERR_REQUEST_CANCELED') return null;
       throw err;
     }
+  }
+}
+
+/**
+ * Local and test (dev auth) on iOS: no Apple. One fixed test identity stands in for the
+ * simulator's Apple ID, and the dev API (`POST /v1/dev/auth/apple`, local only) mints a
+ * Supabase-shaped session for it, so the Apple button links, restores and merges like the real one.
+ */
+export class DevAppleSignIn implements AppleSignInProvider {
+  constructor(private readonly identity: DevIdentity = { email: 'apple.dev@smriti.test', name: 'Apple Dev' }) {}
+  async isAvailable() {
+    return Platform.OS === 'ios';
+  }
+  async signIn(nonce: Nonce) {
+    const { email, name } = this.identity;
+    return { provider: 'apple' as const, idToken: devIdToken({ email, name }), nonce: nonce.raw, fullName: name };
   }
 }
 

@@ -1,4 +1,4 @@
-# Content CI: runs when content or the content tooling changes.
+# Content CI: runs when content, the content tooling or a sim changes.
 #   - the content check (schemas, links, coverage) on content/ and the fixture course
 #   - the generated Pydantic models against every fixture
 #   - publisher dry runs (everything built in memory): real content with production rules (only
@@ -16,6 +16,9 @@ on:
       - "packages/content-schema/**"
       - "tools/content-publish/**"
       - "apps/site/src/content-index/**"
+      # Sims deploy through deploy-content.yml, which runs after this workflow on main.
+      - "sims/**"
+      - "apps/web/scripts/copy-sims.mjs"
       - ".github/workflows/content.yml"
   pull_request:
     paths:
@@ -23,6 +26,9 @@ on:
       - "packages/content-schema/**"
       - "tools/content-publish/**"
       - "apps/site/src/content-index/**"
+      # Sims deploy through deploy-content.yml, which runs after this workflow on main.
+      - "sims/**"
+      - "apps/web/scripts/copy-sims.mjs"
       - ".github/workflows/content.yml"
 
 permissions:

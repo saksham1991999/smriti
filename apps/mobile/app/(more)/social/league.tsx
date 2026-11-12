@@ -1,10 +1,10 @@
-import { Button, LeaderboardRow, LeagueTierBadge, PetLine, Spinner, Text } from '@smriti/ui-native';
+import { Button, Card, LeaderboardRow, LeagueTierBadge, PetLine, Spinner, Text } from '@smriti/ui-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router, type Href } from 'expo-router';
 import { Fragment, useEffect, useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { joinLeague, loadLeague, personName } from '../../../src/features/social/services';
+import { joinLeague, loadLeague, loadLeagueResult, personName } from '../../../src/features/social/services';
 import { crestFor, socialKeys, useLocale } from '../../../src/features/social/ui';
 import { useApp, useT } from '../../../src/services/context';
 import { BackHeader, Screen, Stack } from '../../../src/ui/Screen';
@@ -16,6 +16,7 @@ export default function League() {
   const locale = useLocale();
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ['social', 'league'], queryFn: () => loadLeague(app) });
+  const result = useQuery({ queryKey: ['social', 'league', 'result'], queryFn: () => loadLeagueResult(app) });
   const l = q.data;
   const tracked = useRef(false);
   const me = l?.rows?.find((r) => r.person.is_self);
@@ -52,6 +53,15 @@ export default function League() {
               {t('tutor_social:SOC-08.updated', { n: updated })}
             </Text>
           </View>
+          <Stack row gap={8}>
+            <Button size="sm" variant="ghost" label={t('tutor_social:SOC-01.leaderboards')} onPress={() => router.push('/social/leaderboards' as Href)} testID="soc08-boards" />
+            <Button size="sm" variant="ghost" label={t('tutor_social:SOC-24.title')} onPress={() => router.push('/social/league-rules' as Href)} testID="soc08-rules" />
+          </Stack>
+          {result.data ? (
+            <Card onPress={() => router.push('/social/league-result' as Href)} accessibilityLabel={t(`tutor_social:SOC-09.${result.data.result}_title`, { tier_name: result.data.tier_name[locale] })} testID="soc08-result">
+              <Text variant="label">{t(`tutor_social:SOC-09.${result.data.result}_title`, { tier_name: result.data.tier_name[locale] })}</Text>
+            </Card>
+          ) : null}
           {l.state === 'join_available' ? (
             <Stack gap={8}>
               <Text variant="body">{t('tutor_social:SOC-08.teen_join.1')}</Text>

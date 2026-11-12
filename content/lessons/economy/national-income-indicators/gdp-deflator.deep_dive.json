@@ -1,0 +1,562 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 2 National Income Accounting [facts.md S1]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S2]",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI press note, Provisional Estimates of GDP for 2025-26, 5 Jun 2026 [facts.md S3]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI, Monetary Policy Framework [facts.md S4]",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive rewritten from the video script into card text; facts F30201-F30225 of the chapter facts.md unchanged. The 2025-26 deflator growth is computed from MoSPI nominal and real growth, not a separately published figure. Images reused from this topic video pipeline (flat cut-paper style). Hindi written for this file.",
+  "id": "economy.national-income-indicators.gdp-deflator:deep_dive",
+  "topic": "economy.national-income-indicators.gdp-deflator",
+  "mode": "deep_dive",
+  "estimated_minutes": 20,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula",
+    "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi",
+    "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation",
+    "economy.national-income-indicators.gdp-deflator.india.implicit-deflator"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "What the deflator is",
+        "hi": "अवमूल्यक क्या है"
+      },
+      "subtopic": "economy.national-income-indicators.gdp-deflator.deflator",
+      "card_ids": [
+        "economy.national-income-indicators.gdp-deflator:dd:01",
+        "economy.national-income-indicators.gdp-deflator:dd:02",
+        "economy.national-income-indicators.gdp-deflator:dd:03",
+        "economy.national-income-indicators.gdp-deflator:dd:04",
+        "economy.national-income-indicators.gdp-deflator:dd:05",
+        "economy.national-income-indicators.gdp-deflator:dd:06"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Deflator and CPI",
+        "hi": "अवमूल्यक और CPI"
+      },
+      "subtopic": "economy.national-income-indicators.gdp-deflator.cpi-compare",
+      "card_ids": [
+        "economy.national-income-indicators.gdp-deflator:dd:07",
+        "economy.national-income-indicators.gdp-deflator:dd:08",
+        "economy.national-income-indicators.gdp-deflator:dd:09",
+        "economy.national-income-indicators.gdp-deflator:dd:10",
+        "economy.national-income-indicators.gdp-deflator:dd:11",
+        "economy.national-income-indicators.gdp-deflator:dd:12"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Inflation from the deflator",
+        "hi": "अवमूल्यक से मुद्रास्फीति"
+      },
+      "subtopic": "economy.national-income-indicators.gdp-deflator.inflation",
+      "card_ids": [
+        "economy.national-income-indicators.gdp-deflator:dd:13",
+        "economy.national-income-indicators.gdp-deflator:dd:14",
+        "economy.national-income-indicators.gdp-deflator:dd:15",
+        "economy.national-income-indicators.gdp-deflator:dd:16",
+        "economy.national-income-indicators.gdp-deflator:dd:17",
+        "economy.national-income-indicators.gdp-deflator:dd:18",
+        "economy.national-income-indicators.gdp-deflator:dd:19"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "India's numbers",
+        "hi": "भारत के आँकड़े"
+      },
+      "subtopic": "economy.national-income-indicators.gdp-deflator.india",
+      "card_ids": [
+        "economy.national-income-indicators.gdp-deflator:dd:20",
+        "economy.national-income-indicators.gdp-deflator:dd:21",
+        "economy.national-income-indicators.gdp-deflator:dd:22",
+        "economy.national-income-indicators.gdp-deflator:dd:23",
+        "economy.national-income-indicators.gdp-deflator:dd:24"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:01",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A price index for everything made",
+        "hi": "बनी हुई हर चीज़ का मूल्य सूचकांक"
+      },
+      "body": {
+        "en": "The GDP deflator measures the price level of everything produced in the economy, compared with the base year. It is nominal GDP divided by real GDP, times 100.",
+        "hi": "GDP अवमूल्यक अर्थव्यवस्था में बने सभी उत्पादन के मूल्य स्तर को आधार वर्ष की तुलना में मापता है। यह नॉमिनल GDP को वास्तविक GDP से भाग देकर 100 से गुणा करने पर मिलता है।"
+      },
+      "media": "img.national-income-indicators.gdp-deflator-grocer"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:02",
+      "type": "formula",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The deflator",
+        "hi": "अवमूल्यक"
+      },
+      "latex": "Deflator = \\frac{Nominal\\ GDP}{Real\\ GDP} \\times 100",
+      "symbols": [
+        {
+          "symbol": "Nominal GDP",
+          "meaning": {
+            "en": "GDP at current prices",
+            "hi": "वर्तमान कीमतों पर GDP"
+          },
+          "unit": "Rs crore"
+        },
+        {
+          "symbol": "Real GDP",
+          "meaning": {
+            "en": "GDP at base-year (constant) prices",
+            "hi": "आधार वर्ष की (स्थिर) कीमतों पर GDP"
+          },
+          "unit": "Rs crore"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:03",
+      "type": "worked_example",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "Nominal GDP is Rs 2,750 crore and real GDP is Rs 2,200 crore. Find the deflator.",
+        "hi": "नॉमिनल GDP Rs 2,750 करोड़ है और वास्तविक GDP Rs 2,200 करोड़। अवमूल्यक ज्ञात कीजिए।"
+      },
+      "solution_steps": [
+        {
+          "en": "Deflator = 2,750 ÷ 2,200 × 100.",
+          "hi": "अवमूल्यक = 2,750 ÷ 2,200 × 100।"
+        },
+        {
+          "en": "= 125. Prices are 25% above the base year.",
+          "hi": "= 125। कीमतें आधार वर्ष से 25% ऊपर हैं।"
+        }
+      ],
+      "answer": {
+        "en": "125",
+        "hi": "125"
+      },
+      "answer_value": {
+        "value": 125,
+        "unit": "index",
+        "tolerance": {
+          "abs": 0
+        }
+      },
+      "common_trap": {
+        "en": "Put nominal on top. Real on the bottom gives 80, which is wrong.",
+        "hi": "नॉमिनल को ऊपर रखें। वास्तविक ऊपर रखने पर 80 आता है, जो गलत है।"
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:04",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+      ],
+      "depth": 1,
+      "question": "q.economy.national-income-indicators.gdp-deflator.0001"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:05",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.national-income-indicators.gdp-deflator.deflator.deflator-formula.1",
+        "hi": "m.economy.national-income-indicators.gdp-deflator.deflator.deflator-formula.2"
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:06",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Deflator = nominal GDP ÷ real GDP × 100.",
+          "hi": "अवमूल्यक = नॉमिनल GDP ÷ वास्तविक GDP × 100।"
+        },
+        {
+          "en": "In the base year the deflator is 100.",
+          "hi": "आधार वर्ष में अवमूल्यक 100 होता है।"
+        },
+        {
+          "en": "Above 100 means prices are higher than in the base year.",
+          "hi": "100 से ऊपर का अर्थ है कीमतें आधार वर्ष से ऊँची।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Two baskets",
+        "hi": "दो टोकरियाँ"
+      },
+      "body": {
+        "en": "The CPI follows a fixed basket of goods that consumers buy, and imports are included. The deflator's basket changes each year with what is produced, and it leaves imports out.",
+        "hi": "CPI उन वस्तुओं की तय टोकरी लेता है जो उपभोक्ता खरीदते हैं, और उसमें आयात शामिल होते हैं। अवमूल्यक की टोकरी हर वर्ष उत्पादन के साथ बदलती है, और उसमें आयात नहीं होते।"
+      },
+      "media": "img.national-income-indicators.gdp-deflator-worried2"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:08",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.gdp-deflator.0005"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Going further: how each is built",
+        "hi": "आगे: हर एक कैसे बनता है"
+      },
+      "body": {
+        "en": "The CPI uses base-year quantities, a Laspeyres-type index. The deflator uses current-year quantities, a Paasche-type index. The deflator also picks up new products as they enter the economy.",
+        "hi": "CPI आधार वर्ष की मात्राएँ लेता है, जो Laspeyres प्रकार का सूचकांक है। अवमूल्यक वर्तमान वर्ष की मात्राएँ लेता है, जो Paasche प्रकार का सूचकांक है। नए उत्पाद अर्थव्यवस्था में आते ही अवमूल्यक उन्हें भी पकड़ता है।"
+      },
+      "media": "img.national-income-indicators.gdp-deflator-magnify"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:10",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi"
+      ],
+      "depth": 3,
+      "question": "q.economy.national-income-indicators.gdp-deflator.0008"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:11",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi.1",
+        "hi": "m.economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi.2"
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:12",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "CPI: fixed consumer basket, imports included.",
+          "hi": "CPI: तय उपभोक्ता टोकरी, आयात सहित।"
+        },
+        {
+          "en": "Deflator: basket of domestic output, changes each year, no imports.",
+          "hi": "अवमूल्यक: घरेलू उत्पादन की टोकरी, हर वर्ष बदलती, आयात नहीं।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:13",
+      "type": "formula",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Deflator inflation",
+        "hi": "अवमूल्यक मुद्रास्फीति"
+      },
+      "latex": "\\pi_D = \\frac{D_t - D_{t-1}}{D_{t-1}} \\times 100",
+      "symbols": [
+        {
+          "symbol": "π_D",
+          "meaning": {
+            "en": "Inflation by the deflator",
+            "hi": "अवमूल्यक से मुद्रास्फीति"
+          },
+          "unit": "%"
+        },
+        {
+          "symbol": "D_t",
+          "meaning": {
+            "en": "Deflator this year",
+            "hi": "इस वर्ष का अवमूल्यक"
+          },
+          "unit": "index"
+        },
+        {
+          "symbol": "D_{t-1}",
+          "meaning": {
+            "en": "Deflator last year",
+            "hi": "पिछले वर्ष का अवमूल्यक"
+          },
+          "unit": "index"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:14",
+      "type": "worked_example",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "The deflator rises from 120 to 132. What is the inflation by the deflator?",
+        "hi": "अवमूल्यक 120 से बढ़कर 132 हो गया। अवमूल्यक से मुद्रास्फीति क्या है?"
+      },
+      "solution_steps": [
+        {
+          "en": "Change = 132 - 120 = 12.",
+          "hi": "बदलाव = 132 - 120 = 12।"
+        },
+        {
+          "en": "Inflation = 12 ÷ 120 × 100 = 10%.",
+          "hi": "मुद्रास्फीति = 12 ÷ 120 × 100 = 10%।"
+        }
+      ],
+      "answer": {
+        "en": "10%",
+        "hi": "10%"
+      },
+      "answer_value": {
+        "value": 10,
+        "unit": "%",
+        "tolerance": {
+          "abs": 0.1
+        }
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:15",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.gdp-deflator.0009"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:16",
+      "type": "formula",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Nominal growth",
+        "hi": "नॉमिनल वृद्धि"
+      },
+      "latex": "g_{nominal} \\approx g_{real} + g_{deflator}",
+      "symbols": [
+        {
+          "symbol": "g_nominal",
+          "meaning": {
+            "en": "Nominal GDP growth",
+            "hi": "नॉमिनल GDP वृद्धि"
+          },
+          "unit": "%"
+        },
+        {
+          "symbol": "g_real",
+          "meaning": {
+            "en": "Real GDP growth",
+            "hi": "वास्तविक GDP वृद्धि"
+          },
+          "unit": "%"
+        },
+        {
+          "symbol": "g_deflator",
+          "meaning": {
+            "en": "Deflator growth",
+            "hi": "अवमूल्यक वृद्धि"
+          },
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "India in 2025-26",
+        "hi": "2025-26 में भारत"
+      },
+      "body": {
+        "en": "For 2025-26, nominal GDP grew 8.9% and real GDP grew 7.7%. So the deflator rose by only about 1.1%. Low deflator growth keeps nominal growth close to real growth.",
+        "hi": "2025-26 में नॉमिनल GDP 8.9% और वास्तविक GDP 7.7% बढ़ा। इसलिए अवमूल्यक केवल लगभग 1.1% बढ़ा। कम अवमूल्यक वृद्धि नॉमिनल वृद्धि को वास्तविक वृद्धि के करीब रखती है।"
+      },
+      "media": "img.national-income-indicators.gdp-deflator-celebrate"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:18",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ],
+      "depth": 3,
+      "question": "q.economy.national-income-indicators.gdp-deflator.0011"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:19",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Deflator inflation = change in deflator ÷ last deflator × 100.",
+          "hi": "अवमूल्यक मुद्रास्फीति = अवमूल्यक में बदलाव ÷ पिछला अवमूल्यक × 100।"
+        },
+        {
+          "en": "Nominal growth ≈ real growth + deflator growth.",
+          "hi": "नॉमिनल वृद्धि ≈ वास्तविक वृद्धि + अवमूल्यक वृद्धि।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:20",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.india.implicit-deflator"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Implicit and derived",
+        "hi": "अंतर्निहित और निकाला हुआ"
+      },
+      "body": {
+        "en": "The deflator comes only with the GDP estimates, quarterly and yearly, not every month. It is called implicit because it is derived from GDP totals, not collected from a price survey.",
+        "hi": "अवमूल्यक केवल GDP अनुमानों के साथ, त्रैमासिक और वार्षिक, आता है, हर महीने नहीं। इसे अंतर्निहित कहते हैं क्योंकि यह GDP कुलों से निकाला जाता है, मूल्य सर्वेक्षण से इकट्ठा नहीं किया जाता।"
+      },
+      "media": "img.national-income-indicators.gdp-deflator-worried"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:21",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.india.implicit-deflator"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.gdp-deflator.0013"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:22",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.india.implicit-deflator"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The RBI's target",
+        "hi": "RBI का लक्ष्य"
+      },
+      "body": {
+        "en": "The RBI sets its inflation target in terms of CPI inflation, not the GDP deflator: 4%, with a band of 2% to 6%. It uses the monthly CPI because it is quick and reflects the prices households pay.",
+        "hi": "RBI अपना मुद्रास्फीति लक्ष्य अवमूल्यक से नहीं, CPI मुद्रास्फीति के आधार पर तय करता है: 4%, 2% से 6% की सीमा के साथ। वह मासिक CPI इसलिए लेता है क्योंकि वह जल्दी मिलता है और परिवारों की कीमतें दिखाता है।"
+      },
+      "media": "img.national-income-indicators.gdp-deflator-magnify"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:23",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.india.implicit-deflator"
+      ],
+      "depth": 3,
+      "question": "q.economy.national-income-indicators.gdp-deflator.0015"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:dd:24",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.india.implicit-deflator"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "The deflator is implicit: derived from GDP totals.",
+          "hi": "अवमूल्यक अंतर्निहित है: GDP कुलों से निकाला गया।"
+        },
+        {
+          "en": "The RBI targets CPI at 4%, with a band of 2% to 6%.",
+          "hi": "RBI CPI को 4% पर लक्षित करता है, 2% से 6% की सीमा के साथ।"
+        }
+      ]
+    }
+  ]
+}

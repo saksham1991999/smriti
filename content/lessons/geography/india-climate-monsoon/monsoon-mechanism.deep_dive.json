@@ -1,0 +1,481 @@
+{
+  "schema": "lesson@1",
+  "id": "geography.india-climate-monsoon.monsoon-mechanism:deep_dive",
+  "topic": "geography.india-climate-monsoon.monsoon-mechanism",
+  "mode": "deep_dive",
+  "estimated_minutes": 16,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.land-sea-heating",
+    "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.heat-low-northwest-india",
+    "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.cross-equator-trades",
+    "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.coriolis-sw-monsoon",
+    "geography.india-climate-monsoon.monsoon-mechanism.itcz-shift-and-tibetan-heating.itcz-monsoon-trough",
+    "geography.india-climate-monsoon.monsoon-mechanism.itcz-shift-and-tibetan-heating.tibetan-heat-source",
+    "geography.india-climate-monsoon.monsoon-mechanism.jet-stream-and-somali-jet.westerly-jet-withdrawal-tej",
+    "geography.india-climate-monsoon.monsoon-mechanism.jet-stream-and-somali-jet.somali-jet-moisture",
+    "geography.india-climate-monsoon.monsoon-mechanism.el-nino-iod-and-monsoon.el-nino-weak-monsoon",
+    "geography.india-climate-monsoon.monsoon-mechanism.el-nino-iod-and-monsoon.indian-ocean-dipole",
+    "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.kerala-onset-criteria",
+    "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.advance-northern-limit",
+    "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.two-branches",
+    "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.withdrawal-north-west",
+    "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.withdrawal-country",
+    "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.northeast-monsoon-winter"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Heat, pressure and the first wind",
+        "hi": "ताप, दाब और पहली हवा"
+      },
+      "subtopic": "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts",
+      "card_ids": [
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:01",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:02",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:03",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:04",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:05"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "The trough, Tibet and the jets",
+        "hi": "द्रोणिका, तिब्बत और जेट"
+      },
+      "subtopic": "geography.india-climate-monsoon.monsoon-mechanism.itcz-shift-and-tibetan-heating",
+      "card_ids": [
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:06",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:07",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:08",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:09",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:10"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Ocean drivers, onset and retreat",
+        "hi": "महासागरीय कारक, आरंभ और लौटना"
+      },
+      "subtopic": "geography.india-climate-monsoon.monsoon-mechanism.el-nino-iod-and-monsoon",
+      "card_ids": [
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:11",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:12",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:13",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:14",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:15",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:16"
+      ],
+      "estimated_minutes": 6
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.land-sea-heating"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Why does the summer wind come from the sea?",
+        "hi": "गर्मियों की हवा समुद्र से क्यों आती है?"
+      },
+      "body": {
+        "en": "In June, moist winds reach India from the sea and bring the monsoon rain. Why does the wind blow from the sea to the land in summer? The answer starts with one fact: land and sea do not heat in the same way.",
+        "hi": "जून में नम हवाएँ समुद्र से भारत तक आती हैं और मानसूनी वर्षा लाती हैं। गर्मियों में हवा समुद्र से भूमि की ओर क्यों चलती है? उत्तर एक तथ्य से शुरू होता है: भूमि और समुद्र एक जैसे गरम नहीं होते।"
+      }
+    },
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.land-sea-heating"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Land heats fast, the sea heats slowly",
+        "hi": "भूमि जल्दी गरम होती है, समुद्र धीरे"
+      },
+      "body": {
+        "en": "Land heats and cools faster than the sea. Temperature changes a lot over land through the year, and very little over the ocean. Air over the warm land has lower pressure, so the wind blows towards the land from the cooler sea, which has higher pressure.",
+        "hi": "भूमि समुद्र की तुलना में तेज़ी से गरम और ठंडी होती है। भूमि का तापमान साल भर में बहुत बदलता है, जबकि महासागर का तापमान बहुत कम बदलता है। गरम भूमि पर की हवा का दाब कम होता है, इसलिए हवा ठंडे समुद्र से, जहाँ दाब अधिक है, भूमि की ओर चलती है।"
+      },
+      "media": "img.india-climate-monsoon.land-sea-heating",
+      "highlights": [
+        {
+          "term": {
+            "en": "Low pressure",
+            "hi": "निम्न दाब"
+          },
+          "definition": {
+            "en": "Air pressure lower than the surroundings. Winds blow towards it.",
+            "hi": "आसपास के वायु-दाब से कम दाब। हवाएँ इसकी ओर चलती हैं।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.heat-low-northwest-india"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The heat low over the north-west plains",
+        "hi": "उत्तर-पश्चिमी मैदानों पर ताप-निम्न"
+      },
+      "body": {
+        "en": "In May the north-west plains heat rapidly, and the low pressure there deepens. By early June this heat low is strong enough to pull moist winds from the south. IMD says the heat low is shallow, reaching about 850 hPa (about 1.5 km).",
+        "hi": "मई में उत्तर-पश्चिमी मैदान तेज़ी से गरम होते हैं और वहाँ का निम्न दाब गहरा होता है। जून के आरंभ तक यह ताप-निम्न दक्षिण से नम हवाएँ खींचने जितना प्रबल हो जाता है। IMD के अनुसार ताप-निम्न उथला है, लगभग 850 hPa (लगभग 1.5 km) तक।"
+      },
+      "media": "img.india-climate-monsoon.heat-low-plain",
+      "highlights": [
+        {
+          "term": {
+            "en": "Heat low",
+            "hi": "ताप-निम्न (heat low)"
+          },
+          "definition": {
+            "en": "A shallow low-pressure area made by strong surface heating. IMD calls it a semi-permanent feature of the monsoon.",
+            "hi": "तीव्र सतही तापन से बना उथला निम्न-दाब क्षेत्र। IMD इसे मानसून की अर्ध-स्थायी विशेषता कहता है।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.cross-equator-trades",
+        "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.coriolis-sw-monsoon"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Across the equator, then round to the south-west",
+        "hi": "विषुवत रेखा पार, फिर दक्षिण-पश्चिम की ओर"
+      },
+      "body": {
+        "en": "The south-east trade winds of the Southern Hemisphere cross the equator, mostly between 40°E and 60°E. The Mascarene High, over the south Indian Ocean, supports this flow. After crossing, the Coriolis force bends the winds, and they blow from the south-west. That is the south-west monsoon.",
+        "hi": "दक्षिणी गोलार्ध की दक्षिण-पूर्वी व्यापारिक हवाएँ विषुवत रेखा पार करती हैं, मुख्यतः 40° पूर्व और 60° पूर्व के बीच। दक्षिण हिंद महासागर का मैस्करीन उच्च (Mascarene High) इस प्रवाह को सहारा देता है। पार करने के बाद कोरिऑलिस बल हवाओं को मोड़ता है, और वे दक्षिण-पश्चिम से बहती हैं। यही दक्षिण-पश्चिमी मानसून है।"
+      },
+      "media": "img.india-climate-monsoon.arabian-sea-winds"
+    },
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:05",
+      "type": "summary",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.land-sea-heating",
+        "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.heat-low-northwest-india",
+        "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.cross-equator-trades",
+        "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.coriolis-sw-monsoon"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Land heats and cools faster than the sea, so the air over land has lower pressure.",
+          "hi": "भूमि समुद्र से तेज़ गरम और ठंडी होती है, इसलिए भूमि पर की हवा का दाब कम रहता है।"
+        },
+        {
+          "en": "The heat low over the north-west plains deepens in May and pulls moist winds in by early June.",
+          "hi": "उत्तर-पश्चिमी मैदानों का ताप-निम्न मई में गहरा होता है और जून के आरंभ तक नम हवाएँ खींचता है।"
+        },
+        {
+          "en": "The south-east trades cross the equator between 40°E and 60°E and turn into the south-west monsoon.",
+          "hi": "दक्षिण-पूर्वी व्यापारिक हवाएँ 40° पूर्व और 60° पूर्व के बीच विषुवत रेखा पार करती हैं और दक्षिण-पश्चिमी मानसून बन जाती हैं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.itcz-shift-and-tibetan-heating.itcz-monsoon-trough"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The ITCZ moves north: the monsoon trough",
+        "hi": "ITCZ उत्तर खिसकता है: मानसून द्रोणिका"
+      },
+      "body": {
+        "en": "In July the Intertropical Convergence Zone (ITCZ) lies over the Gangetic plain, near 20°N to 25°N. This shifted zone is the monsoon trough. When the trough moves south, most of India gets active monsoon rain. When it moves north, a break follows.",
+        "hi": "जुलाई में अंतर-उष्णकटिबंधीय अभिसरण क्षेत्र (ITCZ) गंगा के मैदान पर, लगभग 20° उत्तर से 25° उत्तर अक्षांश पर होता है। यह खिसका हुआ क्षेत्र मानसून द्रोणिका है। जब द्रोणिका दक्षिण खिसकती है, तो भारत के अधिकांश भाग में सक्रिय मानसून वर्षा होती है। उत्तर खिसकने पर विराम (break) आता है।"
+      },
+      "media": "img.india-climate-monsoon.heat-low-plain",
+      "highlights": [
+        {
+          "term": {
+            "en": "Monsoon trough",
+            "hi": "मानसून द्रोणिका"
+          },
+          "definition": {
+            "en": "An elongated low from the heat low over Pakistan to the head of the Bay of Bengal (IMD).",
+            "hi": "पाकिस्तान के ताप-निम्न से बंगाल की खाड़ी के शीर्ष तक फैला लंबा निम्न-दाब क्षेत्र (IMD)।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.itcz-shift-and-tibetan-heating.tibetan-heat-source"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "A hot plateau builds a high in the sky",
+        "hi": "गरम पठार आकाश में एक उच्च बनाता है"
+      },
+      "body": {
+        "en": "The Tibetan Plateau heats strongly in summer. Above it, in the middle and upper air, a warm anticyclone forms: the Tibetan High. Britannica names the Plateau of Tibet and the eastern Himalayan foothills as the heat source of the Indian summer monsoon.",
+        "hi": "गर्मियों में तिब्बती पठार बहुत गरम होता है। उसके ऊपर मध्य और ऊपरी वायु में एक गर्म प्रतिचक्रवात बनता है: तिब्बती उच्च। Britannica के अनुसार भारतीय ग्रीष्म मानसून का ऊष्मा स्रोत तिब्बती पठार और पूर्वी हिमालय की तलहटी है।"
+      },
+      "media": "img.india-climate-monsoon.tibetan-plateau",
+      "highlights": [
+        {
+          "term": {
+            "en": "Tibetan High",
+            "hi": "तिब्बती उच्च (Tibetan High)"
+          },
+          "definition": {
+            "en": "A warm anticyclone in the middle and upper troposphere over the plateau during the monsoon (IMD).",
+            "hi": "मानसून काल में पठार के ऊपर मध्य और ऊपरी क्षोभमंडल में एक गर्म प्रतिचक्रवात (IMD)।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.jet-stream-and-somali-jet.westerly-jet-withdrawal-tej"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "One jet leaves, another arrives",
+        "hi": "एक जेट जाता है, दूसरा आता है"
+      },
+      "body": {
+        "en": "The westerly jet leaves the north Indian plain. Then the tropical easterly jet sets in near 15°N. NCERT says this easterly jet is held responsible for the burst of the monsoon. In July, IMD places it at 150 hPa, centred near Chennai's latitude.",
+        "hi": "पछुआ जेट उत्तरी भारतीय मैदान से हट जाता है। फिर लगभग 15° उत्तर पर ऊष्णकटिबंधीय पूर्वी जेट शुरू होता है। NCERT के अनुसार भारत में मानसून के फूट पड़ने के लिए इसी पूर्वी जेट को ज़िम्मेदार माना जाता है। जुलाई में IMD इसे 150 hPa पर चेन्नई के अक्षांश के आसपास केंद्रित बताता है।"
+      },
+      "media": "img.india-climate-monsoon.jet-streams"
+    },
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.jet-stream-and-somali-jet.somali-jet-moisture"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The Somali jet carries moisture",
+        "hi": "सोमाली जेट नमी लाता है"
+      },
+      "body": {
+        "en": "The Somali jet is a low-level flow about 1 to 1.5 km above sea level. It starts near Mauritius and northern Madagascar, reaches India's west coast in June, and is strongest in July. A 2023 study calls it the primary moisture carrier for the South Asian monsoon.",
+        "hi": "सोमाली जेट समुद्र तल से लगभग 1 से 1.5 km ऊपर एक निम्न-स्तरीय प्रवाह है। यह मॉरिशस और मेडागास्कर के उत्तरी भाग के पास से शुरू होता है, जून में भारत के पश्चिमी तट पर पहुँचता है और जुलाई में सबसे प्रबल होता है। 2023 के एक अध्ययन में इसे दक्षिण एशियाई मानसून का प्रमुख नमी-वाहक कहा गया है।"
+      },
+      "media": "img.india-climate-monsoon.arabian-sea-winds"
+    },
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:10",
+      "type": "summary",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.itcz-shift-and-tibetan-heating.itcz-monsoon-trough",
+        "geography.india-climate-monsoon.monsoon-mechanism.itcz-shift-and-tibetan-heating.tibetan-heat-source",
+        "geography.india-climate-monsoon.monsoon-mechanism.jet-stream-and-somali-jet.westerly-jet-withdrawal-tej",
+        "geography.india-climate-monsoon.monsoon-mechanism.jet-stream-and-somali-jet.somali-jet-moisture"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "In July the ITCZ lies near 20°N to 25°N over the Gangetic plain. This is the monsoon trough.",
+          "hi": "जुलाई में ITCZ गंगा के मैदान पर लगभग 20° उत्तर से 25° उत्तर अक्षांश पर होता है। यही मानसून द्रोणिका है।"
+        },
+        {
+          "en": "The Tibetan Plateau heats up and forms the warm Tibetan High above it.",
+          "hi": "तिब्बती पठार गरम होता है और उसके ऊपर गर्म तिब्बती उच्च बनाता है।"
+        },
+        {
+          "en": "The tropical easterly jet sets in near 15°N after the westerly jet leaves. The Somali jet brings moisture and peaks in July.",
+          "hi": "पछुआ जेट हटने के बाद लगभग 15° उत्तर पर ऊष्णकटिबंधीय पूर्वी जेट शुरू होता है। सोमाली जेट नमी लाता है और जुलाई में सबसे प्रबल होता है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:11",
+      "type": "story",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.el-nino-iod-and-monsoon.el-nino-weak-monsoon",
+        "geography.india-climate-monsoon.monsoon-mechanism.el-nino-iod-and-monsoon.indian-ocean-dipole"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "A weak year: two ocean drivers",
+        "hi": "कमज़ोर वर्ष: दो महासागरीय कारक"
+      },
+      "body": {
+        "en": "Some years the monsoon is weak and rain falls well short. Two ocean patterns drive most of this year-to-year change. El Nino can make the monsoon erratic and reduce summer rain. The Indian Ocean Dipole (IOD) is the second main driver, with ENSO. IMD also names the North Atlantic Oscillation and the Pacific Decadal Oscillation as smaller factors.",
+        "hi": "कुछ वर्षों में मानसून कमज़ोर रहता है और वर्षा बहुत कम होती है। वर्ष-दर-वर्ष के अधिकांश बदलाव दो महासागरीय पैटर्न से आते हैं। एल नीनो मानसून को अनियमित बना सकता है और ग्रीष्म वर्षा घटा सकता है। भारतीय महासागर द्विध्रुव (IOD) ENSO के साथ दूसरा मुख्य कारक है। IMD उत्तर अटलांटिक दोलन और प्रशांत दशकीय दोलन को छोटे कारक बताता है।"
+      }
+    },
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.kerala-onset-criteria"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Onset over Kerala, around 1 June",
+        "hi": "केरल पर आरंभ, लगभग 1 जून"
+      },
+      "body": {
+        "en": "The south-west monsoon sets in over Kerala by around 1 June. IMD's rainfall test: if, after 10 May, 60% of 14 stations report 2.5 mm or more for two consecutive days, onset is declared on the second day. The wind test and the outgoing longwave radiation (OLR) test must also agree.",
+        "hi": "दक्षिण-पश्चिमी मानसून लगभग 1 जून तक केरल तट पर आ जाता है। IMD का वर्षा परीक्षण: 10 मई के बाद यदि 14 में से 60% केंद्र लगातार दो दिन 2.5 mm या अधिक वर्षा दर्ज करें, तो आरंभ की घोषणा दूसरे दिन होती है। पवन और बाहर जाती दीर्घतरंग विकिरण (OLR) के परीक्षण भी सहमत होने चाहिए।"
+      },
+      "media": "img.india-climate-monsoon.kerala-onset"
+    },
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.advance-northern-limit",
+        "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.two-branches"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Advance in surges, two branches",
+        "hi": "झटकों में प्रसार, दो शाखाएँ"
+      },
+      "body": {
+        "en": "After onset, the monsoon moves north in surges. The northern limit of monsoon (NLM) marks how far it has reached on a given day. NCERT says it covers the whole subcontinent by mid-July. Two branches reach India: the Arabian Sea branch, which splits three ways, and the Bay of Bengal branch, which the Arakan Hills turn towards India.",
+        "hi": "आरंभ के बाद मानसून झटकों में उत्तर की ओर बढ़ता है। मानसून की उत्तरी सीमा (NLM) बताती है कि किसी दिन वह कहाँ तक पहुँचा है। NCERT के अनुसार यह जुलाई के मध्य तक पूरे उपमहाद्वीप को घेर लेता है। भारत तक दो शाखाएँ पहुँचती हैं: अरब सागर की शाखा, जो तीन दिशाओं में बँटती है, और बंगाल की खाड़ी की शाखा, जिसे अराकान पहाड़ियाँ भारत की ओर मोड़ देती हैं।"
+      },
+      "media": "img.india-climate-monsoon.arabian-sea-winds"
+    },
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.withdrawal-north-west",
+        "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.withdrawal-country"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Withdrawal: north-west first, south last",
+        "hi": "निवर्तन: पहले उत्तर-पश्चिम, अंत में दक्षिण"
+      },
+      "body": {
+        "en": "IMD does not start withdrawal from the extreme north-west before 1 September. It is declared after 5 days without rain, an anticyclone at 850 hPa, and falling moisture. The monsoon leaves the southern peninsula last, only after 1 October, when the wind pattern changes from the south-west.",
+        "hi": "IMD अत्यंत उत्तर-पश्चिमी भागों से निवर्तन 1 सितंबर से पहले शुरू नहीं करता। यह तब घोषित होता है जब 5 दिन तक वर्षा न हो, 850 hPa पर प्रतिचक्रवात बने और नमी घटे। मानसून दक्षिणी प्रायद्वीप से सबसे बाद में लौटता है, केवल 1 अक्तूबर के बाद, जब हवा का रूप दक्षिण-पश्चिमी से बदलता है।"
+      },
+      "media": "img.india-climate-monsoon.heat-low-plain"
+    },
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.northeast-monsoon-winter"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Winter reverses the wind: the north-east monsoon",
+        "hi": "शीत ऋतु में हवा उलटती है: उत्तर-पूर्वी मानसून"
+      },
+      "body": {
+        "en": "In winter the ITCZ moves south and the winds reverse. They blow from the north-east, and these are the north-east monsoons. In October and November, cyclonic depressions that form over the Andaman Sea bring rain to the eastern peninsula, which gets its wettest months then (NCERT).",
+        "hi": "शीत ऋतु में ITCZ दक्षिण खिसकता है और हवाएँ उलट जाती हैं। वे उत्तर-पूर्व से बहती हैं, और इन्हें उत्तर-पूर्वी मानसून कहते हैं। अक्तूबर और नवंबर में अंडमान सागर पर बनने वाले चक्रवाती अवदाब प्रायद्वीप के पूर्वी भाग में वर्षा लाते हैं, जहाँ इन्हीं महीनों में सबसे अधिक वर्षा होती है (NCERT)।"
+      },
+      "media": "img.india-climate-monsoon.northeast-monsoon"
+    },
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism:dd:16",
+      "type": "summary",
+      "concepts": [
+        "geography.india-climate-monsoon.monsoon-mechanism.el-nino-iod-and-monsoon.el-nino-weak-monsoon",
+        "geography.india-climate-monsoon.monsoon-mechanism.el-nino-iod-and-monsoon.indian-ocean-dipole",
+        "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.kerala-onset-criteria",
+        "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.advance-northern-limit",
+        "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.two-branches",
+        "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.withdrawal-north-west",
+        "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.withdrawal-country",
+        "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.northeast-monsoon-winter"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "ENSO and the Indian Ocean Dipole are the main drivers of year-to-year change in the monsoon.",
+          "hi": "ENSO और भारतीय महासागर द्विध्रुव (IOD) मानसून में वर्ष-दर-वर्ष बदलाव के मुख्य कारक हैं।"
+        },
+        {
+          "en": "Onset over Kerala is around 1 June, after IMD's rainfall, wind and OLR tests.",
+          "hi": "केरल पर आरंभ लगभग 1 जून को होता है, IMD के वर्षा, पवन और OLR परीक्षणों के बाद।"
+        },
+        {
+          "en": "The monsoon advances in surges and covers the whole subcontinent by mid-July.",
+          "hi": "मानसून झटकों में आगे बढ़ता है और जुलाई के मध्य तक पूरे उपमहाद्वीप को घेर लेता है।"
+        },
+        {
+          "en": "Withdrawal starts in the north-west after 1 September. The south is left last, after 1 October.",
+          "hi": "निवर्तन उत्तर-पश्चिम से 1 सितंबर के बाद शुरू होता है। दक्षिण से यह 1 अक्तूबर के बाद ही पूरा होता है।"
+        },
+        {
+          "en": "In winter the ITCZ moves south, the winds reverse, and October and November rain falls on the eastern peninsula.",
+          "hi": "शीत ऋतु में ITCZ दक्षिण खिसकता है, हवाएँ उलटती हैं, और अक्तूबर और नवंबर में पूर्वी प्रायद्वीप पर वर्षा होती है।"
+        }
+      ]
+    }
+  ],
+  "status": "review",
+  "reviewed_by": null,
+  "authored_by": "skill:lesson-author",
+  "hi_source": "translation",
+  "updated": "2026-11-08",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT, India: Physical Environment, Class 11, Ch 4 'Climate' (Reprint 2026-27)",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy104.pdf",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "IMD, 'Onset & Advance of Monsoon'",
+      "url": "https://mausam.imd.gov.in/imd_latest/contents/onset.php",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "IMD Climate Research & Services, Pune, 'Frequently Asked Questions on Monsoon'",
+      "url": "https://www.imdpune.gov.in/faq_monsoon.php",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "IMD, 'Withdrawal of SW Monsoon'",
+      "url": "https://mausam.imd.gov.in/imd_latest/contents/withdrawal.php",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Krishnamurti, T.N., 'monsoon', Encyclopaedia Britannica",
+      "url": "https://www.britannica.com/science/monsoon",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Journal of the Atmospheric Sciences, 80(3), 2023 (Somali jet; read from search abstract)",
+      "url": "https://journals.ametsoc.org/view/journals/atsc/80/3/JAS-D-22-0160.1.xml",
+      "retrieved": "2026-11-08"
+    }
+  ]
+}

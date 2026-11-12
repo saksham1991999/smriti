@@ -3,6 +3,11 @@
  * entry page and only the relative files it names, writes a marker last, and never runs a
  * half-finished download.
  */
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, relative } from 'node:path';
+
 import { LABS } from '../src/content/labs';
 import { labLessonText, labProgress, nextLab, sameSim, SimCache, simAssetRefs, simFolderUrl, saveLabProgress, type SimFiles } from '../src/services/labs';
 import { createTestApp } from './harness';
@@ -76,6 +81,45 @@ test('a sim downloads once, then runs offline from the device', async () => {
 
   cache.remove(lab);
   expect(cache.isCached(lab)).toBe(false);
+});
+
+test('the URL builder finds a sim where staging and the deploy copy put it: {id}/{version}/', async () => {
+  const root = mkdtempSync(join(tmpdir(), 'smriti-sims-'));
+  try {
+    // One built sim, version 2.1.0, as sims/<id>/{manifest.json,dist/}.
+    const src = join(root, 'sims', 'demo-sim');
+    mkdirSync(join(src, 'dist', 'assets'), { recursive: true });
+    const readings = [{ name: 'mass2', unit: 'kg', label: { en: 'Mass of cart 2', hi: 'गाड़ी 2 का द्रव्यमान' } }];
+    writeFileSync(join(src, 'manifest.json'), JSON.stringify({ id: 'demo-sim', version: '2.1.0', entry: 'index.html', licence: 'owned', title: { en: 'Demo', hi: 'डेमो' }, readings }));
+    writeFileSync(join(src, 'dist', 'index.html'), '<script defer src="./assets/sim.js"></script>');
+    writeFileSync(join(src, 'dist', 'assets', 'sim.js'), 'js');
+    const scripts = { staged: join(__dirname, '..', 'scripts', 'stage-sims.mjs'), deployed: join(__dirname, '..', '..', 'web', 'scripts', 'copy-sims.mjs') };
+    for (const [name, script] of Object.entries(scripts)) {
+      const out = join(root, name);
+      execFileSync(process.execPath, [script, out, join(root, 'sims')], { stdio: 'pipe' });
+      // Serve the output folder as the sim base URL.
+      const base = `https://cdn.example.test/${name}`;
+      const remote: Record<string, string> = {};
+      const walk = (dir: string): void => {
+        for (const f of readdirSync(dir)) {
+          const p = join(dir, f);
+          if (statSync(p).isDirectory()) walk(p);
+          else remote[`${base}/${relative(out, p)}`] = readFileSync(p, 'utf8');
+        }
+      };
+      walk(out);
+      const demo = { ...lab, id: 'demo-sim', version: '2.1.0', entry: 'index.html' };
+      const files = new MemoryFiles(remote);
+      expect(await new SimCache(files, base).prepare(demo, true)).toMatchObject({ cached: true });
+      expect(files.fetched).toEqual([`${base}/demo-sim/2.1.0/index.html`, `${base}/demo-sim/2.1.0/assets/sim.js`]);
+    }
+    // The web app finds the version, and the reading labels for task feedback, in the deploy copy's index.
+    expect(JSON.parse(readFileSync(join(root, 'deployed', 'index.json'), 'utf8')).sims).toMatchObject([
+      { id: 'demo-sim', version: '2.1.0', entry: 'index.html', readings: [{ id: 'mass2', label: { en: 'Mass of cart 2', hi: 'गाड़ी 2 का द्रव्यमान' } }] },
+    ]);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
 });
 
 test('a broken download leaves nothing behind', async () => {

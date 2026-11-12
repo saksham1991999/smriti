@@ -8,8 +8,11 @@ import { createTestApp, type TestRig } from './harness';
 
 const appDir = path.join(__dirname, '..', 'app');
 let rig: TestRig;
+/** Extra fake answers by path (GET bodies), checked before the fake API. */
+let routes: Record<string, unknown> = {};
 
 beforeEach(() => {
+  routes = {};
   rig = createTestApp({ variant: 'all' });
   provideAppForTests(rig.app);
 });
@@ -25,8 +28,9 @@ async function makePro(consent: { age_band: string; state: string; scopes: strin
   await rig.app.syncNow();
   const handle = rig.fake.handle.bind(rig.fake);
   jest.spyOn(rig.fake, 'handle').mockImplementation(async (url, init) => {
-    if (new URL(url).pathname === '/v1/guardian/consent') {
-      const body = consent;
+    const path = new URL(url).pathname;
+    if (path === '/v1/guardian/consent' || routes[path]) {
+      const body = routes[path] ?? consent;
       return { status: 200, ok: true, json: async () => body, text: async () => JSON.stringify(body), headers: { get: () => 'application/json' } };
     }
     return handle(url, init);
@@ -45,7 +49,7 @@ test('reads an edited photo question and streams a hint and full solution', asyn
   const source = new FakePhotoSource();
   rig.app.deps.photos = source;
   const cleanup = jest.fn();
-  jest.spyOn(source, 'prepare').mockResolvedValue({ body: new Blob(['image']), cleanup });
+  jest.spyOn(source, 'prepare').mockResolvedValue({ body: new Blob(['image']), uri: 'file:///fake/prepared.jpg', cleanup });
   const uploads: RequestInit[] = [];
   rig.app.deps.photoUploadFetch = async (_url, init) => {
     uploads.push(init);
@@ -64,7 +68,7 @@ test('reads an edited photo question and streams a hint and full solution', asyn
   expect(cleanup).toHaveBeenCalledTimes(1);
   expect(uploads[0]?.headers).toMatchObject({ 'Content-Type': 'image/jpeg', 'Idempotency-Key': expect.any(String), Authorization: expect.stringMatching(/^Bearer /) });
   await fireEvent.press(screen.getByTestId('photo-edit'));
-  await fireEvent.changeText(screen.getByTestId('photo-question'), 'Corrected question');
+  await fireEvent.changeText(screen.getByTestId('photo-question-input'), 'Corrected question');
   await fireEvent.press(screen.getByTestId('photo-solve'));
   await waitFor(() => expect(screen.getByTestId('photo-answer')).toHaveTextContent(/A hint/));
   await fireEvent.press(await screen.findByTestId('photo-reveal'));
@@ -80,7 +84,7 @@ test('denied uploads do not send a solution and prepared data is cleaned up', as
   await makePro();
   const source = new FakePhotoSource();
   const cleanup = jest.fn();
-  jest.spyOn(source, 'prepare').mockResolvedValue({ body: new Blob(['image']), cleanup });
+  jest.spyOn(source, 'prepare').mockResolvedValue({ body: new Blob(['image']), uri: 'file:///fake/prepared.jpg', cleanup });
   rig.app.deps.photos = source;
   rig.app.deps.photoUploadFetch = async () => new Response(JSON.stringify({ status: 403, code: 'guardian_consent_required', title: 'Consent required' }), { status: 403, headers: { 'Content-Type': 'application/problem+json' } });
   await renderRouter(appDir, { initialUrl: '/photo-doubt' });
@@ -91,26 +95,26 @@ test('denied uploads do not send a solution and prepared data is cleaned up', as
   expect(cleanup).toHaveBeenCalledTimes(1);
 });
 
-test('a minor without upload consent does not prepare or upload the image', async () => {
+test('a minor without upload consent is sent to AUTH-18 before any photo is taken', async () => {
   await makePro({ age_band: '13_17', state: 'granted', scopes: ['account'], needs_consent: false });
   const source = new FakePhotoSource();
-  const prepare = jest.spyOn(source, 'prepare');
-  const upload = jest.fn();
+  const take = jest.spyOn(source, 'takePhoto');
   rig.app.deps.photos = source;
-  rig.app.deps.photoUploadFetch = upload;
-  await renderRouter(appDir, { initialUrl: '/photo-doubt' });
-  await fireEvent.press(await screen.findByTestId('photo-camera'));
-  await fireEvent.press(await screen.findByTestId('photo-use'));
+  const r = renderRouter(appDir, { initialUrl: '/photo-doubt' });
+  await r;
   expect(await screen.findByTestId('photo-upload-error')).toHaveTextContent(/parent or guardian/);
-  expect(prepare).not.toHaveBeenCalled();
-  expect(upload).not.toHaveBeenCalled();
+  expect(screen.queryByTestId('photo-camera')).toBeNull();
+  await fireEvent.press(screen.getByTestId('photo-ask-grown-up'));
+  await waitFor(() => expect(r.getPathname()).toBe('/consent/ask'));
+  expect(r.getSearchParams()).toMatchObject({ scope: 'uploads', from: '/photo-doubt' });
+  expect(take).not.toHaveBeenCalled();
 });
 
 test('a failed upload retries with the same idempotency key', async () => {
   await makePro();
   const source = new FakePhotoSource();
   const cleanup = jest.fn();
-  jest.spyOn(source, 'prepare').mockResolvedValue({ body: new Blob(['same image']), cleanup });
+  jest.spyOn(source, 'prepare').mockResolvedValue({ body: new Blob(['same image']), uri: 'file:///fake/prepared.jpg', cleanup });
   rig.app.deps.photos = source;
   const keys: string[] = [];
   rig.app.deps.photoUploadFetch = async (_url, init) => {
@@ -157,7 +161,7 @@ test('a failed solution retries the same message without creating a duplicate', 
   await fireEvent.press(await screen.findByTestId('photo-use'));
   await fireEvent.press(await screen.findByTestId('photo-solve'));
   await screen.findByTestId('photo-solve-error');
-  await fireEvent.press(screen.getByTestId('photo-solve'));
+  await fireEvent.press(screen.getByTestId('photo-retry'));
   await waitFor(() => expect(screen.getByTestId('photo-answer')).toHaveTextContent(/Hint/));
   expect(ids).toHaveLength(2);
   expect(ids[1]).toBe(ids[0]);

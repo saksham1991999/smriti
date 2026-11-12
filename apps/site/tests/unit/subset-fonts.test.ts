@@ -3,6 +3,7 @@ import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, statSy
 import { createRequire } from "node:module";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import { pathToFileURL } from "node:url";
 import { describe, expect, it } from "vitest";
 
 const script = join(__dirname, "..", "..", "scripts", "subset-fonts.mjs");
@@ -44,7 +45,37 @@ describe("subset-fonts", () => {
     expect(html).not.toContain(LATIN);
     expect(html).toContain(`<link rel="preload" href="/_astro/${deva}"`);
     expect(html.match(/font-weight:500 800/g)).toHaveLength(2);
-    expect(r.stdout).toMatch(/noto-sans-devanagari-site: \d+ characters/);
+    // Devanagari: cut to the glyphs shaping uses (the conjuncts above still shape the same, or
+    // the script falls back and says so), and no late swap. Latin keeps swap.
+    expect(r.stdout).toMatch(/noto-sans-devanagari-site: \d+ characters, glyphs used by shaping/);
+    expect(r.stderr).not.toContain("shaped some text differently");
+    expect(html).toMatch(/@font-face\{[^}]*font-display:optional[^}]*noto-sans-devanagari-site/);
+    expect(html).toMatch(/@font-face\{[^}]*font-display:swap[^}]*plus-jakarta-sans-site/);
+  });
+
+  it("gives every face of the subset's family the same weight range, so Chrome can pick it", async () => {
+    const { fixFaces } = await import(pathToFileURL(script).href);
+    const face = (family: string, file: string, weight: string) =>
+      `@font-face{font-family:${family};font-display:swap;font-weight:${weight};src:url(/_astro/${file})format("woff2")}`;
+    const css =
+      face("Plus Jakarta Sans Variable", "plus-jakarta-sans-latin-ext-wght-normal.a.woff2", "200 800") +
+      face("Plus Jakarta Sans Variable", "plus-jakarta-sans-site.b.woff2", "200 800") +
+      face("Noto Sans Devanagari Variable", "noto-sans-devanagari-latin-wght-normal.c.woff2", "100 900") +
+      face("Noto Sans Devanagari Variable", "noto-sans-devanagari-site.d.woff2", "100 900");
+    const latin = fixFaces(css, { name: "plus-jakarta-sans-site.b.woff2" });
+    expect(latin.match(/font-family:Plus Jakarta Sans Variable;font-display:swap;font-weight:500 800/g)).toHaveLength(2);
+    expect(latin).toContain("font-weight:100 900"); // another family is left alone
+    const deva = fixFaces(latin, { name: "noto-sans-devanagari-site.d.woff2", display: "optional", drop: /noto-sans-devanagari-latin-/ });
+    expect(deva).not.toContain("noto-sans-devanagari-latin-");
+    expect(deva).toContain("font-display:optional;font-weight:500 800;src:url(/_astro/noto-sans-devanagari-site.d.woff2)");
+    expect(deva).not.toContain("font-weight:100 900");
+    expect(deva.match(/font-display:optional/g)).toHaveLength(1);
+  });
+
+  it("finds the runs a browser shapes with one font", async () => {
+    const { shapingRuns } = await import(pathToFileURL(script).href);
+    const runs = shapingRuns(["क्विक रिविज़न. Hi स्मृति", "<p>क्विक</p>"], [[0x900, 0x97f]]);
+    expect(runs).toEqual(["क्विक", "रिविज़न", "स्मृति"]);
   });
 
   it("is a no-op when the build has no such fonts", () => {

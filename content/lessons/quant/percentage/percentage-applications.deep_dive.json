@@ -1,0 +1,394 @@
+{
+ "schema": "lesson@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:lesson-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "Deep Dive from _shared/facts.md rows F032 to F035. The table examples are arithmetic illustrations built on the facts; no source table is quoted. Rewritten as card text. Images: none yet.",
+ "id": "quant.percentage.percentage-applications:deep_dive",
+ "topic": "quant.percentage.percentage-applications",
+ "mode": "deep_dive",
+ "estimated_minutes": 12,
+ "min_depth": 1,
+ "max_depth": 2,
+ "concepts": [
+  "quant.percentage.percentage-applications.salary-change.salary-change-order",
+  "quant.percentage.percentage-applications.table-base.table-base",
+  "quant.percentage.percentage-applications.pie-chart.pie-sector-value"
+ ],
+ "cards": [
+  {
+   "id": "quant.percentage.percentage-applications:dd:01",
+   "type": "story",
+   "concepts": [
+    "quant.percentage.percentage-applications.salary-change.salary-change-order"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Two raises for Yaadu",
+    "hi": "यादु की दो वेतन-वृद्धियाँ"
+   },
+   "body": {
+    "en": "Yaadu's salary is 20,000. It rises 10%, and then rises 10% again on the new salary. Is his salary now 24,000? Work it out, then read on.",
+    "hi": "यादु का वेतन 20,000 है। यह 10% बढ़ता है, और फिर नए वेतन पर 10% और बढ़ता है। क्या अब वेतन 24,000 है? हल करें, फिर आगे पढ़ें।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-applications:dd:02",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.percentage-applications.salary-change.salary-change-order"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "A salary change",
+    "hi": "वेतन में परिवर्तन"
+   },
+   "latex": "\\text{new salary} = \\text{current salary} \\times \\left(1 \\pm \\frac{r}{100}\\right)",
+   "symbols": [
+    {
+     "symbol": "r",
+     "meaning": {
+      "en": "the percent change to the current salary",
+      "hi": "चालू वेतन पर प्रतिशत परिवर्तन"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "Each change is a percent of the salary that is current at that step.",
+    "hi": "हर परिवर्तन उस चरण पर चालू वेतन का प्रतिशत है।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-applications:dd:03",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-applications.salary-change.salary-change-order"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "A salary of 20,000 rises 10%, then 10% again. Find the final salary.",
+    "hi": "20,000 का वेतन 10% बढ़ता है, फिर 10% और। अंतिम वेतन निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "First raise: 20,000 × 1.1 = 22,000.",
+     "hi": "पहली वृद्धि: 20,000 × 1.1 = 22,000।"
+    },
+    {
+     "en": "Second raise on 22,000: 22,000 × 1.1 = 24,200.",
+     "hi": "दूसरी वृद्धि 22,000 पर: 22,000 × 1.1 = 24,200।"
+    }
+   ],
+   "answer": {
+    "en": "24,200. Not 24,000.",
+    "hi": "24,200। 24,000 नहीं।"
+   },
+   "common_trap": {
+    "en": "24,000 adds 10% of 20,000 twice. The second raise must use the new salary as its base.",
+    "hi": "24,000 में 20,000 का 10% दो बार जोड़ा गया है। दूसरी वृद्धि का आधार नया वेतन है।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-applications:dd:04",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-applications.salary-change.salary-change-order"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "A salary of 40,000 is cut 10%, then raised 10%. Find the final salary.",
+    "hi": "40,000 के वेतन में 10% कटौती होती है, फिर 10% वृद्धि। अंतिम वेतन निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "After the cut: 40,000 × 0.9 = 36,000.",
+     "hi": "कटौती के बाद: 40,000 × 0.9 = 36,000।"
+    },
+    {
+     "en": "After the raise: 36,000 × 1.1 = 39,600.",
+     "hi": "वृद्धि के बाद: 36,000 × 1.1 = 39,600।"
+    }
+   ],
+   "answer": {
+    "en": "39,600, which is still below 40,000.",
+    "hi": "39,600, जो अब भी 40,000 से कम है।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-applications:dd:05",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.percentage-applications.salary-change.salary-change-order"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.percentage-applications.0003"
+  },
+  {
+   "id": "quant.percentage.percentage-applications:dd:06",
+   "type": "summary",
+   "concepts": [
+    "quant.percentage.percentage-applications.salary-change.salary-change-order"
+   ],
+   "depth": 1,
+   "points": [
+    {
+     "en": "Each salary change is a percent of the salary at that step.",
+     "hi": "हर वेतन परिवर्तन उस चरण के वेतन का प्रतिशत है।"
+    },
+    {
+     "en": "Apply the changes in order, on the new base.",
+     "hi": "परिवर्तन क्रम से, नए आधार पर लगाएँ।"
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.percentage-applications:dd:07",
+   "type": "story",
+   "concepts": [
+    "quant.percentage.percentage-applications.table-base.table-base"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Find the base first",
+    "hi": "पहले आधार खोजें"
+   },
+   "body": {
+    "en": "A school has 200 boys and 300 girls. 150 girls and 60 boys passed. Two questions look alike, but they use different bases. Which base is which?",
+    "hi": "एक स्कूल में 200 लड़के और 300 लड़कियाँ हैं। 150 लड़कियाँ और 60 लड़के पास हुए। दो प्रश्न एक-से दिखते हैं, पर उनके आधार अलग हैं। कौन-सा आधार कौन-सा है?"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-applications:dd:08",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.percentage-applications.table-base.table-base"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Name the base",
+    "hi": "आधार का नाम तय करें"
+   },
+   "latex": "\\text{percent} = \\frac{\\text{part}}{\\text{base}} \\times 100",
+   "symbols": [
+    {
+     "symbol": "part",
+     "meaning": {
+      "en": "the group you count, such as those who passed",
+      "hi": "जिसे आप गिनते हैं, जैसे पास हुए लोग"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "base",
+     "meaning": {
+      "en": "the total the part belongs to: a row, a column or the grand total",
+      "hi": "वह कुल जिसका भाग है: पंक्ति, स्तंभ या कुल योग"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "Read the question to find the base. Do not divide by the first total you see.",
+    "hi": "प्रश्न पढ़कर आधार खोजें। जो पहला योग दिखे, उससे भाग न दें।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-applications:dd:09",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-applications.table-base.table-base"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "Using the school data: what percent of girls passed? What percent of all students passed?",
+    "hi": "स्कूल के आंकड़ों से: लड़कियों में कितने प्रतिशत पास हुए? सभी छात्रों में कितने प्रतिशत पास हुए?"
+   },
+   "solution_steps": [
+    {
+     "en": "Girls passed as a percent of girls: 150/300 × 100 = 50%.",
+     "hi": "लड़कियों के प्रतिशत के रूप में पास लड़कियाँ: 150/300 × 100 = 50%।"
+    },
+    {
+     "en": "All passed: 210 of 500 students. 210/500 × 100 = 42%.",
+     "hi": "कुल पास: 500 में से 210। 210/500 × 100 = 42%।"
+    }
+   ],
+   "answer": {
+    "en": "50% of girls and 42% of all students passed.",
+    "hi": "50% लड़कियाँ और सभी छात्रों का 42% पास हुए।"
+   },
+   "common_trap": {
+    "en": "Using the girls' total (300) for the all-students question. The base for all students is 500.",
+    "hi": "सभी छात्रों वाले प्रश्न में लड़कियों का कुल (300) लेना। सभी छात्रों का आधार 500 है।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-applications:dd:10",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.percentage-applications.table-base.table-base"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.percentage-applications.0005"
+  },
+  {
+   "id": "quant.percentage.percentage-applications:dd:11",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.percentage-applications.pie-chart.pie-sector-value"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Value from a pie sector",
+    "hi": "पाई खंड से मान"
+   },
+   "latex": "\\text{value} = \\frac{\\text{sector percent}}{100} \\times \\text{total}",
+   "symbols": [
+    {
+     "symbol": "sector percent",
+     "meaning": {
+      "en": "the percent that the sector shows",
+      "hi": "खंड जो प्रतिशत दिखाता है"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "total",
+     "meaning": {
+      "en": "the whole the pie stands for",
+      "hi": "वह कुल जिसे पाई दर्शाता है"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "The sector takes that share of the whole.",
+    "hi": "खंड पूरे का इतना हिस्सा लेता है।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-applications:dd:12",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-applications.pie-chart.pie-sector-value"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "A pie chart shows total income of 54,000. One sector is 23%. Find its value and its central angle.",
+    "hi": "एक पाई चार्ट में कुल आय 54,000 है। एक खंड 23% है। उसका मान और केंद्रीय कोण निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "Value: 0.23 × 54,000 = 12,420.",
+     "hi": "मान: 0.23 × 54,000 = 12,420।"
+    },
+    {
+     "en": "Central angle: 0.23 × 360° = 82.8°.",
+     "hi": "केंद्रीय कोण: 0.23 × 360° = 82.8°।"
+    }
+   ],
+   "answer": {
+    "en": "12,420 rupees, and a central angle of 82.8 degrees.",
+    "hi": "12,420 रुपये, और केंद्रीय कोण 82.8 डिग्री।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-applications:dd:13",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.percentage-applications.pie-chart.pie-sector-value"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.percentage-applications.0007"
+  },
+  {
+   "id": "quant.percentage.percentage-applications:dd:14",
+   "type": "summary",
+   "concepts": [
+    "quant.percentage.percentage-applications.salary-change.salary-change-order",
+    "quant.percentage.percentage-applications.table-base.table-base",
+    "quant.percentage.percentage-applications.pie-chart.pie-sector-value"
+   ],
+   "depth": 2,
+   "points": [
+    {
+     "en": "Salary: each change is a percent of the salary at its step.",
+     "hi": "वेतन: हर परिवर्तन उस चरण के वेतन का प्रतिशत है।"
+    },
+    {
+     "en": "Table or chart: name the base before you divide.",
+     "hi": "तालिका या चार्ट: भाग देने से पहले आधार का नाम तय करें।"
+    },
+    {
+     "en": "Pie sector: value = (percent/100) × total; angle = percent of 360°.",
+     "hi": "पाई खंड: मान = (प्रतिशत/100) × कुल; कोण = 360° का प्रतिशत।"
+    }
+   ]
+  }
+ ],
+ "bites": [
+  {
+   "id": "bite-1",
+   "title": {
+    "en": "Salary changes",
+    "hi": "वेतन परिवर्तन"
+   },
+   "subtopic": "quant.percentage.percentage-applications.salary-change",
+   "card_ids": [
+    "quant.percentage.percentage-applications:dd:01",
+    "quant.percentage.percentage-applications:dd:02",
+    "quant.percentage.percentage-applications:dd:03",
+    "quant.percentage.percentage-applications:dd:04",
+    "quant.percentage.percentage-applications:dd:05",
+    "quant.percentage.percentage-applications:dd:06"
+   ],
+   "estimated_minutes": 5
+  },
+  {
+   "id": "bite-2",
+   "title": {
+    "en": "Tables and pie charts",
+    "hi": "तालिका और पाई चार्ट"
+   },
+   "subtopic": "quant.percentage.percentage-applications.table-base",
+   "card_ids": [
+    "quant.percentage.percentage-applications:dd:07",
+    "quant.percentage.percentage-applications:dd:08",
+    "quant.percentage.percentage-applications:dd:09",
+    "quant.percentage.percentage-applications:dd:10",
+    "quant.percentage.percentage-applications:dd:11",
+    "quant.percentage.percentage-applications:dd:12",
+    "quant.percentage.percentage-applications:dd:13",
+    "quant.percentage.percentage-applications:dd:14"
+   ],
+   "estimated_minutes": 7
+  }
+ ]
+}

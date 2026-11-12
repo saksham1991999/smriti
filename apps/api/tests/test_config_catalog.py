@@ -126,7 +126,7 @@ async def test_catalogue(client: httpx.AsyncClient, catalogue: None) -> None:
     subjects = (await client.get("/v1/catalog/subjects", params={"exam": "jee-main-2027"})).json()
     assert [s["id"] for s in subjects] == ["test-subj"]
     assert subjects[0]["chapter_count"] == 1
-    assert (await client.get("/v1/catalog/subjects", params={"exam": "neet-ug-2027"})).json() == []
+    assert (await client.get("/v1/catalog/subjects", params={"exam": "neet-ug-2026"})).json() == []
     assert (await client.get("/v1/catalog/subjects", params={"exam": "nope"})).status_code == 404
 
     chapter = (await client.get("/v1/catalog/chapters/test-ch")).json()
@@ -155,8 +155,8 @@ async def test_manifest(client: httpx.AsyncClient, catalogue: None) -> None:
 async def test_local_content_files(tmp_path: Path, services: AppServices) -> None:
     (tmp_path / "bundles").mkdir()
     (tmp_path / "bundles" / "abc.json").write_text('{"cards": []}')
-    (tmp_path / "manifests" / "neet-ug-2027").mkdir(parents=True)
-    (tmp_path / "manifests" / "neet-ug-2027" / "en.json").write_text(
+    (tmp_path / "manifests").mkdir()
+    (tmp_path / "manifests" / "neet-ug-2026.en.json").write_text(
         '{"version": 3, "hash": "h3", "bundles": []}'
     )
     (tmp_path.parent / "secret.txt").write_text("no")
@@ -171,7 +171,7 @@ async def test_local_content_files(tmp_path: Path, services: AppServices) -> Non
         assert (
             await c.get("/v1/content/files/bundles/%2e%2e/%2e%2e/secret.txt")
         ).status_code == 404
-        m = (await c.get("/v1/content/manifest", params={"exam": "neet-ug-2027"})).json()
+        m = (await c.get("/v1/content/manifest", params={"exam": "neet-ug-2026"})).json()
         assert m["manifest"]["hash"] == "h3"
         assert m["version"] == 3
         assert m["base_url"] == "http://t/v1/content/files"

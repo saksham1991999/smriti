@@ -11,6 +11,7 @@ import { parentSession } from '../../../src/features/parent/session';
 import { MinuteBars, ParentOnly } from '../../../src/features/parent/ui';
 import { useApp, useT } from '../../../src/services/context';
 import { Screen, Stack } from '../../../src/ui/Screen';
+import { useOnline } from '../../../src/ui/hooks';
 
 /** SET-14, the parent dashboard: Needs you, one card per child, and the settings rows. */
 export default function ParentDashboard() {
@@ -27,7 +28,7 @@ function Dashboard() {
   const qc = useQueryClient();
   const session = parentSession(app);
   const pinSet = useStoreSelector(session.store, (s) => s.pinSet);
-  const online = app.deps.network.isOnline();
+  const online = useOnline();
   const dash = useQuery({ queryKey: ['parent', 'dashboard'], queryFn: () => loadDashboard(app) });
   const [toast, setToast] = useState<string | null>(null);
   const learners = dash.data?.learners ?? [];

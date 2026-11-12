@@ -9,13 +9,12 @@ import { Redirect, router, type Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { useOnline } from '../src/features/guardian/ui';
 import { useExperience } from '../src/features/little/experience';
 import { careForPet, useGame, useGameRefresh } from '../src/features/pet/game';
 import { backToMe, GameLoading, SavedCopyBanner } from '../src/features/pet/ui';
 import { Reviews } from '../src/services/reviews';
 import { useApp, useQueryScope, useT } from '../src/services/context';
-import { useHaptics } from '../src/ui/hooks';
+import { useHaptics, useOnline } from '../src/ui/hooks';
 import { Screen } from '../src/ui/Screen';
 
 const CARE: { action: PetCareAction; icon: IconName }[] = [

@@ -6,12 +6,11 @@ import { router, type Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { useOnline } from '../src/features/guardian/ui';
 import { useExperience } from '../src/features/little/experience';
 import { buyItem, useGame, useGameRefresh, type ShopItem } from '../src/features/pet/game';
 import { backToMe, GameLoading, SavedCopyBanner } from '../src/features/pet/ui';
 import { useApp, useT } from '../src/services/context';
-import { useHaptics } from '../src/ui/hooks';
+import { useHaptics, useOnline } from '../src/ui/hooks';
 import { Screen } from '../src/ui/Screen';
 
 const ITEM_ICON: Record<string, IconName> = { freeze: 'Snowflake', treat: 'Gift' };

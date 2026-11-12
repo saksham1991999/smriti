@@ -11,7 +11,7 @@ import { checkMinutes, placementResultKey, preparePlacement, savePlacement, sugg
 import { useApp, useT, useUiState } from '../../src/services/context';
 import { eventSink } from '../../src/services/lessons';
 import { PLACEMENT_PLAN_KEY } from '../../src/services/progress';
-import { useHaptics } from '../../src/ui/hooks';
+import { useHaptics, useOnline } from '../../src/ui/hooks';
 import { Screen } from '../../src/ui/Screen';
 
 /** HOME-08 and LES-12/13: a reversible placement check for one subject. */
@@ -22,7 +22,7 @@ export default function Placement() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const locale = useUiState((s) => s.locale);
-  const online = useUiState(() => app.deps.network.isOnline());
+  const online = useOnline();
   const pet = useAppStore((s) => s.pet);
   const onboardingPet = useUiState((s) => s.onboarding.pet);
   const { subjectId } = useLocalSearchParams<{ subjectId: string }>();

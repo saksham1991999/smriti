@@ -8,9 +8,10 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { createConsentRequest, dateText, heldRequest, isScope, problemOf, problemText, retryAtOf, scopeAllowed, type Problem, type Scope } from '../../src/features/guardian/services';
-import { guardianKeys, useMyConsent, useOnline } from '../../src/features/guardian/ui';
+import { guardianKeys, useMyConsent } from '../../src/features/guardian/ui';
 import { useApp, useT } from '../../src/services/context';
 import { Screen, Stack } from '../../src/ui/Screen';
+import { useOnline } from '../../src/ui/hooks';
 
 /**
  * AUTH-18, ask a parent or guardian: why a grown-up has to say yes, then hand the phone over

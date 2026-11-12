@@ -7,7 +7,7 @@ import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { StyleSheet, useWindowDimensions, View } from 'react-native';
 
-import { GuardianSignIn, useOnline } from '../src/features/guardian/ui';
+import { GuardianSignIn } from '../src/features/guardian/ui';
 import { useExperience } from '../src/features/little/experience';
 import { deviceLimits } from '../src/features/parent/limits';
 import { loadDashboard } from '../src/features/parent/services';
@@ -15,6 +15,7 @@ import { parentSession } from '../src/features/parent/session';
 import { switchProfile, type SwitchResult, type SwitchTarget } from '../src/features/profile/switch';
 import { useApp, useQueryScope, useT } from '../src/services/context';
 import { Screen } from '../src/ui/Screen';
+import { useOnline } from '../src/ui/hooks';
 
 interface Tile {
   key: string;

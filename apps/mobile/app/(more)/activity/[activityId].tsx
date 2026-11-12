@@ -10,6 +10,7 @@ import { glyphMaskFor } from '../../../src/features/little/media';
 import { audioPort } from '../../../src/platform/audio';
 import { useApp, useT, useUiState } from '../../../src/services/context';
 import { Screen } from '../../../src/ui/Screen';
+import { useOnline } from '../../../src/ui/hooks';
 
 type Kind = 'story' | 'song' | 'play';
 const KINDS: readonly Kind[] = ['story', 'song', 'play'];
@@ -27,7 +28,7 @@ export default function ActivityScreen() {
   const params = useLocalSearchParams<{ activityId: string; topic?: string; kind?: string }>();
   const kind = KINDS.includes(params.kind as Kind) ? (params.kind as Kind) : null;
   const locale = useUiState((s) => s.locale);
-  const online = useUiState(() => app.deps.network.isOnline());
+  const online = useOnline();
   const exam = app.examProfileId();
   const loaded = useMemo(() => (kind && params.topic ? app.deps.content.loadActivities(locale, params.topic, kind, exam) : null), [app, kind, params.topic, locale, exam]);
   const audio = useMemo(() => audioPort(), []);

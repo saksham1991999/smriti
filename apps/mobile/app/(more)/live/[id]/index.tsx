@@ -7,6 +7,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useApp, useT, useUiState } from '../../../../src/services/context';
 import { BackHeader, Screen, Stack } from '../../../../src/ui/Screen';
+import { useOnline } from '../../../../src/ui/hooks';
 
 type Room = components['schemas']['LiveRoom'];
 
@@ -21,7 +22,7 @@ export default function LiveRoom() {
   const t = useT();
   const qc = useQueryClient();
   const locale = useUiState((s) => s.locale);
-  const online = useUiState(() => app.deps.network.isOnline());
+  const online = useOnline();
   const { id } = useLocalSearchParams<{ id: string }>();
   const offset = useRef(0);
   const q = useQuery({

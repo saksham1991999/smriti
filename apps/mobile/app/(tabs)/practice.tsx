@@ -8,6 +8,7 @@ import { useApp, useT, useUiState, useQueryScope } from '../../src/services/cont
 import { fetchPracticeHub, hubPetLine, practiceKeys, type PracticeHub } from '../../src/services/practice';
 import { BuddyLine } from '../../src/ui/Onboarding';
 import { Screen } from '../../src/ui/Screen';
+import { useOnline } from '../../src/ui/hooks';
 
 const REASON_TONE = { low_accuracy: 'warning', fading: 'primary', missed_in_mock: 'error', overconfident: 'warning' } as const;
 
@@ -21,7 +22,7 @@ export default function Practice() {
   const theme = useTheme();
   const locale = useUiState((s) => s.locale);
   useUiState((s) => s.config.flags);
-  const online = app.deps.network.isOnline();
+  const online = useOnline();
   const scope = useQueryScope();
   const exam = app.examProfileId();
   const examShort = examName(app, exam) ?? app.appName();

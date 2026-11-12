@@ -11,6 +11,7 @@ import type { ChapterView, ContentLocale, SubjectView, TopicView } from '../cont
 import { checkItemCount, checkMinutes, testOutQuestions } from '../services/checks';
 import { useApp, useQueryScope, useT, useUiState } from '../services/context';
 import { fetchPracticeHub, practiceKeys } from '../services/practice';
+import { useOnline } from './hooks';
 
 /**
  * LRN-02's sheets: LRN-06 (chapter test), LRN-15 (download for offline), the reset confirm (X13)
@@ -178,7 +179,7 @@ export function DownloadSheet({
   const app = useApp();
   const t = useT();
   const locale = useUiState((s) => s.locale);
-  const online = useUiState(() => app.deps.network.isOnline());
+  const online = useOnline();
   const downloads = app.deps.downloads ?? null;
   const exam = app.examProfileId();
   const [scope, setScope] = useState<'chapter' | 'subject'>('chapter');

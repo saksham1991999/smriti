@@ -6,10 +6,10 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { dateText, firstName, loadLearners, problemOf, problemText, SCOPE_NAME, SCOPES, withdrawScope, type Problem, type Scope } from '../../../../src/features/guardian/services';
-import { useOnline } from '../../../../src/features/guardian/ui';
 import { ParentOnly } from '../../../../src/features/parent/ui';
 import { useApp, useT } from '../../../../src/services/context';
 import { Screen, Stack } from '../../../../src/ui/Screen';
+import { useOnline } from '../../../../src/ui/hooks';
 
 const EFFECT: Record<Scope, MessageKey> = {
   account: 'me_money:SET-17.effect_account',

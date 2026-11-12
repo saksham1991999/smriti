@@ -9,6 +9,7 @@ import type { Offer } from '../src/billing/types';
 import { useApp, useT, useUiState } from '../src/services/context';
 import { BuddyLine } from '../src/ui/Onboarding';
 import { Screen } from '../src/ui/Screen';
+import { useOnline } from '../src/ui/hooks';
 
 const BENEFITS = ['benefit_deep_dives', 'benefit_practice', 'benefit_mocks', 'benefit_tutor', 'benefit_freezes'] as const;
 
@@ -29,7 +30,7 @@ export default function Paywall() {
   const pet = useAppStore((s) => s.pet);
   const [offer, setOffer] = useState<Offer | null>(null);
   const [fakeAsk, setFakeAsk] = useState(false);
-  const online = app.deps.network.isOnline();
+  const online = useOnline();
 
   useEffect(() => {
     app.ui.setState({ purchase: { status: 'idle' } });

@@ -13,6 +13,7 @@ import { loadTopicStates, type TopicState } from '../../src/services/progress';
 import { ChapterTestSheet, DownloadSheet, ResetSheet, TopicActionsSheet } from '../../src/ui/ChapterSheets';
 import { BuddyLine } from '../../src/ui/Onboarding';
 import { Screen } from '../../src/ui/Screen';
+import { useOnline } from '../../src/ui/hooks';
 
 const RAIL_X = 22;
 const SECONDS_PER_CARD = 12;
@@ -29,7 +30,7 @@ export default function Chapter() {
   const t = useT();
   const theme = useTheme();
   const locale = useUiState((s) => s.locale);
-  const online = useUiState(() => app.deps.network.isOnline());
+  const online = useOnline();
   const { id } = useLocalSearchParams<{ id: string }>();
   const exam = app.examProfileId();
   const subject = app.deps.content.subjects(locale, exam).find((s) => s.chapters.some((c) => c.id === id));

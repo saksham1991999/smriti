@@ -6,10 +6,11 @@ import { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { answerLinkRequest, claimLinkRequest, loadNotice, loadTeenLinkRequests, pk, problemOf, problemText, type Problem } from '../../src/features/guardian/services';
-import { guardianKeys, useOnline } from '../../src/features/guardian/ui';
+import { guardianKeys } from '../../src/features/guardian/ui';
 import { Field } from '../../src/features/shared/Field';
 import { useApp, useT } from '../../src/services/context';
 import { Screen, Stack } from '../../src/ui/Screen';
+import { useOnline } from '../../src/ui/hooks';
 
 /**
  * AUTH-27 on the teen's phone: a parent asked (SET-18 "Link your teen") to be this teen's

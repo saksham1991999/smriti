@@ -7,9 +7,9 @@ import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { dateText, loadAccountStatus, problemOf, problemText } from '../src/features/guardian/services';
-import { useOnline } from '../src/features/guardian/ui';
 import { useApp, useT } from '../src/services/context';
 import { Screen, Stack } from '../src/ui/Screen';
+import { useOnline } from '../src/ui/hooks';
 
 /**
  * AUTH-17, keep your account: signed in again during the grace period. [Keep my account] cancels

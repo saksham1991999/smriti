@@ -5,10 +5,11 @@ import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { firstName, problemOf, problemText, readRequestAsGuardian, type ConsentDecision, type ConsentForGuardian } from '../../src/features/guardian/services';
-import { ConsentReview, GuardianDone, GuardianKicker, GuardianSignIn, useOnline } from '../../src/features/guardian/ui';
+import { ConsentReview, GuardianDone, GuardianKicker, GuardianSignIn } from '../../src/features/guardian/ui';
 import { parentSession } from '../../src/features/parent/session';
 import { useApp, useT } from '../../src/services/context';
 import { Screen, Stack } from '../../src/ui/Screen';
+import { useOnline } from '../../src/ui/hooks';
 
 type Phase = 'landing' | 'loading' | 'review' | 'done' | 'expired' | 'answered';
 

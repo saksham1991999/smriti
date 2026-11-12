@@ -8,14 +8,13 @@ import { useRef, useState } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 
 import { CONSENT_NOTICE_VERSION, loadNotice, problemOf, problemText, SCOPES, type Problem, type Scope } from '../../../src/features/guardian/services';
-import { useOnline } from '../../../src/features/guardian/ui';
 import { parentSession } from '../../../src/features/parent/session';
 import { ParentOnly } from '../../../src/features/parent/ui';
 import { rememberClass } from '../../../src/features/profile/switch';
 import { Field } from '../../../src/features/shared/Field';
 import { unwrap } from '@smriti/api-client';
 import { useApp, useT } from '../../../src/services/context';
-import { useHaptics } from '../../../src/ui/hooks';
+import { useHaptics, useOnline } from '../../../src/ui/hooks';
 import { Screen, Stack } from '../../../src/ui/Screen';
 
 /** Classes a managed child can be in: the API takes the `u10` and `10_12` bands (class 1 to 7). */

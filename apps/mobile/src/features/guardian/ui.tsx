@@ -8,6 +8,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { Linking, StyleSheet, View } from 'react-native';
 
 import { useApp, useT } from '../../services/context';
+import { useOnline } from '../../ui/hooks';
 import { Stack } from '../../ui/Screen';
 import { Field } from '../shared/Field';
 import { confirmConsent, declineConsent, firstName, loadMyConsent, loadNotice, problemOf, problemText, SCOPE_NAME, SCOPES, type ConsentDecision, type ConsentForGuardian, type Problem, type Scope } from './services';
@@ -18,13 +19,6 @@ export const guardianKeys = { all: ['guardian'] as const, consent: ['guardian', 
 const SCOPE_ICON: Record<Scope, IconName> = { account: 'CloudCheck', social: 'UsersThree', community: 'Cards', voice: 'SpeakerHigh', uploads: 'CloudArrowUp' };
 
 /** Online state that re-renders when the connection changes. */
-export function useOnline(): boolean {
-  const app = useApp();
-  const [online, setOnline] = useState(() => app.deps.network.isOnline());
-  useEffect(() => app.deps.network.subscribe(setOnline), [app]);
-  return online;
-}
-
 /** The caller's own consent (`GET /v1/guardian/consent`), for signed-in learners only. */
 export function useMyConsent() {
   const app = useApp();

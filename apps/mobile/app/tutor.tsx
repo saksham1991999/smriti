@@ -10,6 +10,7 @@ import { openTutorSession, streamTutorMessage, type Helpline, type Quota, type T
 import { FEEDBACK_REASONS, fetchTutorSession, saveTutorCard, tutorFeedback, type FeedbackReason } from '../src/services/tutor';
 import { BuddyLine } from '../src/ui/Onboarding';
 import { BackHeader, Screen } from '../src/ui/Screen';
+import { useOnline } from '../src/ui/hooks';
 
 interface Bubble {
   id: string;
@@ -56,7 +57,7 @@ export default function Tutor() {
   const [feedbackFor, setFeedbackFor] = useState<Bubble | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const stopped = useRef(false);
-  const online = app.deps.network.isOnline();
+  const online = useOnline();
   const petName = pet?.name ?? '';
   const back = () => (router.canGoBack() ? router.back() : router.replace('/practice' as Href));
 

@@ -9,6 +9,7 @@ import { useApp, useT, useUiState } from '../../../src/services/context';
 import { labProgress, megabytes, simCache } from '../../../src/services/labs';
 import { BuddyLine } from '../../../src/ui/Onboarding';
 import { Screen } from '../../../src/ui/Screen';
+import { useOnline } from '../../../src/ui/hooks';
 
 const PREVIEW_TASKS = 3;
 
@@ -30,7 +31,7 @@ export default function LabDetail() {
   const [downloading, setDownloading] = useState(false);
   const [cachedTick, setCachedTick] = useState(0);
   const progress = useQuery({ queryKey: ['smriti', 'lab-progress', id], queryFn: () => labProgress(app, id ?? '') });
-  const online = app.deps.network.isOnline();
+  const online = useOnline();
   const little = app.isLittleLearner();
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const cached = useMemo(() => (lab ? cache.isCached(lab) : false), [cache, lab, cachedTick]);

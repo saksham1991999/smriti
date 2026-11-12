@@ -11,7 +11,7 @@ import { prepareTestOut, saveTestOut, undoTestOut, type PreparedCheck, type Test
 import { useApp, useT, useUiState } from '../../src/services/context';
 import { eventSink } from '../../src/services/lessons';
 import { loadTopicStates } from '../../src/services/progress';
-import { useHaptics } from '../../src/ui/hooks';
+import { useHaptics, useOnline } from '../../src/ui/hooks';
 import { Screen } from '../../src/ui/Screen';
 
 /**
@@ -26,7 +26,7 @@ export default function CheckScreen() {
   const insets = useSafeAreaInsets();
   const theme = useTheme();
   const locale = useUiState((s) => s.locale);
-  const online = useUiState(() => app.deps.network.isOnline());
+  const online = useOnline();
   const { chapterId, topic } = useLocalSearchParams<{ chapterId: string; topic?: string }>();
   const prepared = useMemo(() => (chapterId ? prepareTestOut(app, chapterId, topic || undefined) : null), [app, chapterId, topic]);
   const sink = useMemo(() => eventSink(app), [app]);

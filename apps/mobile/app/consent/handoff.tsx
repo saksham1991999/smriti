@@ -8,9 +8,10 @@ import { StyleSheet, View } from 'react-native';
 
 import { askHref, firstName, forgetRequest, heldRequest, loadRequestStatus, problemOf, problemText, readRequestAsGuardian, SCOPE_NAME, type ConsentDecision, type ConsentForGuardian } from '../../src/features/guardian/services';
 import { createEphemeralSession } from '../../src/features/guardian/session';
-import { ConsentResult, ConsentReview, GuardianDone, GuardianKicker, GuardianSignIn, useOnline } from '../../src/features/guardian/ui';
+import { ConsentResult, ConsentReview, GuardianDone, GuardianKicker, GuardianSignIn } from '../../src/features/guardian/ui';
 import { useApp, useT } from '../../src/services/context';
 import { Screen, Stack } from '../../src/ui/Screen';
+import { useOnline } from '../../src/ui/hooks';
 
 type Phase = 'student' | 'guardian' | 'review' | 'done' | 'result';
 

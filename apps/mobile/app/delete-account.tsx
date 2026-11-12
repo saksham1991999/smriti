@@ -8,9 +8,10 @@ import { Linking, Platform, StyleSheet, View } from 'react-native';
 
 import { pk, problemOf, problemText } from '../src/features/guardian/services';
 import { createEphemeralSession } from '../src/features/guardian/session';
-import { GuardianSignIn, useOnline } from '../src/features/guardian/ui';
+import { GuardianSignIn } from '../src/features/guardian/ui';
 import { useApp, useT } from '../src/services/context';
 import { Screen, Stack } from '../src/ui/Screen';
+import { useOnline } from '../src/ui/hooks';
 
 const ROWS: [IconName, 'row_1' | 'row_2' | 'row_3' | 'row_4' | 'row_5'][] = [
   ['Plant', 'row_1'],

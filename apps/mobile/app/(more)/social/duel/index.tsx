@@ -7,6 +7,7 @@ import { findRandom, leaveRandom, loadFriends, personName, randomState, startDue
 import { avatarOf, useGate } from '../../../../src/features/social/ui';
 import { useApp, useT } from '../../../../src/services/context';
 import { BackHeader, Screen, Stack } from '../../../../src/ui/Screen';
+import { useOnline } from '../../../../src/ui/hooks';
 
 /**
  * SOC-15 (who to play) and SOC-16 for a random match (finding, then Keep looking, Practise solo
@@ -27,7 +28,7 @@ export default function DuelSetup() {
   const friends = useQuery({ queryKey: ['social', 'friends'], queryFn: () => loadFriends(app), enabled: canFriend });
   const count = Number(app.flags.get('duel.question_count') ?? 10);
   const seconds = Number(app.flags.get('duel.question_seconds') ?? 20);
-  const online = app.deps.network.isOnline();
+  const online = useOnline();
   const back = () => (router.canGoBack() ? router.back() : router.replace('/friends' as Href));
 
   const open = (id: string) => router.replace(`/social/duel/${id}` as Href);

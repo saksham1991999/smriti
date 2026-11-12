@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useApp, useT, useUiState } from '../src/services/context';
 import { BuddyLine } from '../src/ui/Onboarding';
-import { minutesOf } from '../src/ui/hooks';
+import { minutesOf, useOnline } from '../src/ui/hooks';
 import { Screen } from '../src/ui/Screen';
 
 /**
@@ -19,7 +19,7 @@ export default function LessonEnd() {
   const end = useUiState((s) => s.lessonEnd);
   const streak = useAppStore((s) => s.streak);
   const plant = useAppStore((s) => s.plant);
-  const online = app.deps.network.isOnline();
+  const online = useOnline();
   if (!end) return <Redirect href={'/learn' as Href} />;
   const little = app.isLittleLearner();
   const s = end.summary;

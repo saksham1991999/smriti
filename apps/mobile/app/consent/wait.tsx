@@ -6,11 +6,12 @@ import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 
 import { askHref, cancelConsentRequest, durationText, forgetRequest, heldRequest, loadRequestStatus, problemOf, problemText, type Problem, type Scope } from '../../src/features/guardian/services';
-import { ConsentResult, useOnline } from '../../src/features/guardian/ui';
+import { ConsentResult } from '../../src/features/guardian/ui';
 import { QrCode } from '../../src/features/social/QrCode';
 import { shareOrCopy } from '../../src/features/social/ui';
 import { useApp, useT } from '../../src/services/context';
 import { Screen, Stack } from '../../src/ui/Screen';
+import { useOnline } from '../../src/ui/hooks';
 
 /**
  * AUTH-21, send a link or QR and wait (polls every 5 s while open), then AUTH-23 on the answer.

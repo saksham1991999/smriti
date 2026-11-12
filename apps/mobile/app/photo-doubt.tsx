@@ -9,7 +9,7 @@ import { Image, Linking, Platform, StyleSheet, View } from 'react-native';
 
 import type { Offer } from '../src/billing/types';
 import { askHref, loadMyConsent } from '../src/features/guardian/services';
-import { guardianKeys, useOnline } from '../src/features/guardian/ui';
+import { guardianKeys } from '../src/features/guardian/ui';
 import { clearQueuedPhoto, queuedPhoto, queuePhoto } from '../src/features/photodoubt/queue';
 import { photoDoubtPort } from '../src/features/photodoubt/session';
 import { CrisisCard } from '../src/features/roleplay/RolePlayView';
@@ -18,6 +18,7 @@ import { useApp, useT, useUiState } from '../src/services/context';
 import { saveTutorCard } from '../src/services/tutor';
 import { withPrices } from '../src/ui/FreeLimitSheet';
 import { BackHeader, Screen } from '../src/ui/Screen';
+import { useOnline } from '../src/ui/hooks';
 
 const rupees = (paise: number) => `₹${(paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 const pending = (k: string) => `tutor_social:${k}` as MessageKey;

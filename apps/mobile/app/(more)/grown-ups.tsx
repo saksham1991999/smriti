@@ -9,6 +9,7 @@ import { parentSession, type PinResult } from '../../src/features/parent/session
 import { Field } from '../../src/features/shared/Field';
 import { useApp, useT } from '../../src/services/context';
 import { Screen, Stack } from '../../src/ui/Screen';
+import { useOnline } from '../../src/ui/hooks';
 
 type View_ = 'gate' | 'dev' | 'pin' | 'set_pin';
 
@@ -31,7 +32,7 @@ export default function GrownUps() {
   const [error, setError] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
-  const online = app.deps.network.isOnline();
+  const online = useOnline();
   const separate = session.mode() === 'separate';
 
   useEffect(() => {

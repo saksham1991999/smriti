@@ -19,13 +19,14 @@ import {
   type PendingKey,
   type Problem,
 } from '../../../src/features/guardian/services';
-import { ConsentReview, GuardianDone, useOnline } from '../../../src/features/guardian/ui';
+import { ConsentReview, GuardianDone } from '../../../src/features/guardian/ui';
 import { parentSession } from '../../../src/features/parent/session';
 import { ParentOnly } from '../../../src/features/parent/ui';
 import { QrCode } from '../../../src/features/social/QrCode';
 import { shareOrCopy } from '../../../src/features/social/ui';
 import { useApp, useT } from '../../../src/services/context';
 import { Screen, Stack } from '../../../src/ui/Screen';
+import { useOnline } from '../../../src/ui/hooks';
 
 const STATUS: Record<GuardianLinkRequest['status'], PendingKey> = {
   pending: 'me_money:SET-18.status_pending',

@@ -14,7 +14,7 @@ import { audioPort } from '../../src/platform/audio';
 import { audioUrl, useAudible } from '../../src/features/lesson/narration';
 import { useApp, useT, useUiState } from '../../src/services/context';
 import { eventSink, finishLesson, prepareLesson, type LessonRunMode } from '../../src/services/lessons';
-import { useHaptics, minutesOf } from '../../src/ui/hooks';
+import { useHaptics, minutesOf, useOnline } from '../../src/ui/hooks';
 import { Screen } from '../../src/ui/Screen';
 
 const MODES: LessonRunMode[] = ['deep_dive', 'quick_revision', 'onboarding'];
@@ -31,7 +31,7 @@ export default function LessonScreen() {
   const params = useLocalSearchParams<{ topicId: string; mode?: string; bite?: string }>();
   const mode = MODES.includes(params.mode as LessonRunMode) ? (params.mode as LessonRunMode) : 'deep_dive';
   const locale = useUiState((s) => s.locale);
-  const online = useUiState(() => app.deps.network.isOnline());
+  const online = useOnline();
   const prepared = useMemo(
     () => (params.topicId ? prepareLesson(app, { topicId: params.topicId, mode, ...(params.bite ? { biteId: params.bite } : {}) }) : null),
     [app, params.topicId, params.bite, mode],

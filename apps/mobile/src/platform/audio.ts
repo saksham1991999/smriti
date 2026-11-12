@@ -203,8 +203,7 @@ export const nativeAudioIn: AudioIn = {
   },
 };
 
-/** No audio (tests and builds without a player). */
-export const noAudioOut: AudioOut = { available: false, play: async () => undefined, stop: () => undefined };
+/** No microphone (tests and builds without a recorder). */
 export const noAudioIn: AudioIn = { available: false, start: async () => null };
 
 /** The browser's audio element as a lesson-core `AudioPort` (song tracks, narration, prompts, read-aloud). */

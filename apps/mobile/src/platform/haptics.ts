@@ -25,5 +25,3 @@ export function createHaptics(enabled: () => boolean): Haptics {
     },
   };
 }
-
-export const silentHaptics: Haptics = { tap() {}, success() {}, warning() {} };

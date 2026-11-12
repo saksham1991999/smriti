@@ -13,7 +13,7 @@ export function toGlobalFetch(fetch: Fetch): typeof globalThis.fetch {
       headers[k] = v;
     });
     const method = req.method.toUpperCase() as HttpRequestInit['method'];
-    const body = method === 'GET' || method === 'DELETE' ? undefined : await req.text();
+    const body = method === 'GET' ? undefined : await req.text();
     const res = await fetch(req.url, { method, headers, ...(body ? { body } : {}) });
     const text = await res.text();
     const contentType = res.headers.get('content-type') ?? 'application/json';

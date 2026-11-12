@@ -26,16 +26,23 @@ export default function TimesUp() {
   // A pending ask: look for the parent's answer when the screen is open.
   useEffect(() => {
     if (ask !== 'asked') return;
+    let leave: ReturnType<typeof setTimeout> | undefined;
     const timer = setInterval(() => {
       void limits.checkRequest().then((r) => {
         if (r?.status === 'allowed') {
+          clearInterval(timer);
           setAsk('approved');
           setToast(true);
-          setTimeout(() => (router.canGoBack() ? router.back() : router.replace('/learn')), 1200);
+          leave = setTimeout(() => (router.canGoBack() ? router.back() : router.replace('/learn')), 1200);
         } else if (r?.status === 'declined') setAsk('declined');
+        // Nobody answered in time: the ask button comes back instead of polling forever.
+        else if (r?.status === 'expired') setAsk('idle');
       });
     }, 15_000);
-    return () => clearInterval(timer);
+    return () => {
+      clearInterval(timer);
+      clearTimeout(leave);
+    };
   }, [ask, limits]);
 
   const askMore = async () => {

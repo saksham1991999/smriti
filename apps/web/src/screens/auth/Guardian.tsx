@@ -138,6 +138,9 @@ function GuardianFrame({
   );
 }
 
+/** Problems shown as a line here (not_found as the generic one). The rest go to the sign-in step, as before the shared map. */
+const HAS_LINE: ReadonlySet<GuardianProblem> = new Set(["is_learner", "is_minor", "identity_required", "expired", "answered", "not_found", "rate_limited", "retry_later", "notice_outdated", "offline"]);
+
 function problemLine(t: T, p: GuardianProblem, learner: string): string {
   switch (p) {
     case "is_learner":
@@ -814,7 +817,7 @@ export function ConsentHandoff() {
                   setExpired(true);
                   return null;
                 }
-                if (p === "server" || p === "offline") throw err;
+                if (p === "offline" || !HAS_LINE.has(p)) throw err;
                 return problemLine(t, p, teenName);
               }
             }}
@@ -1119,7 +1122,7 @@ export function GuardianLanding() {
               setPhase("answered");
               return null;
             }
-            if (p === "server" || p === "offline") throw err;
+            if (p === "offline" || !HAS_LINE.has(p)) throw err;
             return problemLine(t, p, "");
           }
         }}

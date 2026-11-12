@@ -28,7 +28,7 @@ export class MobileMergeAccount {
   private running: Promise<Result> | null = null;
   private recoveredCompletion = false;
 
-  constructor(private readonly app: SmritiApp, private readonly onDone: () => Promise<void>) {
+  constructor(private readonly app: SmritiApp, private readonly onDone: (failed: boolean) => Promise<void>) {
     const { env, variant, fetch, clock, platform, deviceId, appVersion } = app.deps;
     this.store = mergeStore(app);
     this.target = createAuthClient(app.deps, { storage: this.store, storageKey: 'target-auth', autoRefreshToken: false });
@@ -109,12 +109,11 @@ export class MobileMergeAccount {
     if (!this.running) this.running = (async () => {
       try {
         const result = await operation();
-        if (result.status === 'done') {
+        if (result.status === 'done' || result.status === 'failed') {
           if (recovering) this.recoveredCompletion = true;
-          await this.onDone();
+          await this.onDone(result.status === 'failed');
           await this.store.delete(this.target instanceof SupabaseAuthClient ? 'target-auth' : 'auth.dev.session');
         } else if (result.status === 'pending') this.schedule();
-        else if (result.status === 'failed') this.schedule(30_000);
         else if (result.status === 'guardian') this.app.ui.setState({ lastAuth: { kind: 'guardian_merge', at: new Date(this.app.deps.clock()).toISOString() } });
         else if (result.status === 'none' && this.app.sync.getStatus() === 'paused') {
           const current = await this.app.auth.reloadSession();

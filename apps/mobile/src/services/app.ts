@@ -342,11 +342,13 @@ export class SmritiApp {
         tier: this.isPro() ? 'pro' : 'free',
       }),
     });
-    this.merge = new MobileMergeAccount(this, async () => {
+    this.merge = new MobileMergeAccount(this, async (failed) => {
       this.mergeCredential = null;
       this.mergeChoiceAvailable = false;
       await this.finishSignIn('restored');
     });
+      // Signed in, but the guest progress was not added: no "restored" notice.
+      if (failed) this.ui.setState({ lastAuth: null });
     this.planStore = createMobilePlanStore(this);
   }
 
@@ -891,6 +893,7 @@ export class SmritiApp {
       }
       if (result.status === 'guardian') return { status: 'guardian_merge' };
       return { status: 'merge_pending' };
+      if (result.status === 'failed') return { status: 'error', code: 'merge_failed' };
     } catch (error) {
       if (await this.merge.hasPending().catch(() => false)) return { status: 'merge_pending' };
       return { status: 'error', code: error instanceof AuthError ? error.code : 'unknown' };
@@ -903,6 +906,7 @@ export class SmritiApp {
       const result = convert ? await this.merge.confirmGuardian() : await this.merge.cancelGuardian();
       if (result.status === 'done') return { status: 'restored' };
       if (result.status === 'guardian') return { status: 'guardian_merge' };
+      if (result.status === 'failed') return { status: 'error', code: 'merge_failed' };
       if (result.status === 'none') {
         this.mergeCredential = null;
         this.mergeChoiceAvailable = false;

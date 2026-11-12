@@ -69,15 +69,24 @@ describe('MergeCoordinator', () => {
     ]);
   });
 
-  it('keeps the guest and its pending record while the worker is running or failed', async () => {
+  it('keeps the guest and its pending record while the worker is running', async () => {
     const t = setup();
     t.setStatus({ status: 'running', stats: null, failureCode: null });
     expect(await t.coordinator().begin()).toEqual({ status: 'pending', mergeId: 'merge-1' });
-    t.setStatus({ status: 'failed', stats: null, failureCode: 'merge_error' });
-    expect(await t.coordinator().resume()).toEqual({ status: 'failed', mergeId: 'merge-1', code: 'merge_error' });
     expect(t.primarySession()?.user.id).toBe('guest');
     expect(t.isPaused()).toBe(true);
     expect(await t.coordinator().hasPending()).toBe(true);
+  });
+
+  it('ends a failed merge on the verified account so sync and sign-out work again', async () => {
+    const t = setup();
+    t.setStatus({ status: 'running', stats: null, failureCode: null });
+    await t.coordinator().begin();
+    t.setStatus({ status: 'failed', stats: null, failureCode: 'merge_error' });
+    expect(await t.coordinator().resume()).toEqual({ status: 'failed', mergeId: 'merge-1', targetUserId: 'target', code: 'merge_error' });
+    expect(t.primarySession()?.user.id).toBe('target');
+    expect(t.isPaused()).toBe(false);
+    expect(await t.coordinator().hasPending()).toBe(false);
   });
 
   it('does not send guest progress to a different target on recovery', async () => {

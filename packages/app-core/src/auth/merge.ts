@@ -24,7 +24,7 @@ export type MergeOutcome =
   | { status: 'none' }
   | { status: 'guardian' }
   | { status: 'pending'; mergeId: string | null }
-  | { status: 'failed'; mergeId: string; code: string | null }
+  | { status: 'failed'; mergeId: string; targetUserId: string; code: string | null }
   | { status: 'done'; mergeId: string; targetUserId: string; stats: Record<string, unknown> | null };
 
 const PENDING_KEY = 'auth.pending-merge.v1';
@@ -191,13 +191,14 @@ export class MergeCoordinator {
       await this.save(pending);
     }
     const result = await this.deps.status(pending.mergeId, target.accessToken);
-    if (result.status === 'failed') return { status: 'failed', mergeId: pending.mergeId, code: result.failureCode };
-    if (result.status !== 'done') return { status: 'pending', mergeId: pending.mergeId };
+    if (result.status !== 'done' && result.status !== 'failed') return { status: 'pending', mergeId: pending.mergeId };
+    // The server never retries a failed merge and blocks the guest's sync, so end on the verified account.
     if (current?.user.id !== pending.targetUserId) {
       await this.deps.primary.adoptSession(this.deps.target, { id: pending.targetUserId, isAnonymous: false });
     }
     await this.deps.store.delete(PENDING_KEY);
     await this.deps.sync.unpause();
+    if (result.status === 'failed') return { status: 'failed', mergeId: pending.mergeId, targetUserId: pending.targetUserId, code: result.failureCode };
     return { status: 'done', mergeId: pending.mergeId, targetUserId: pending.targetUserId, stats: result.stats };
   }
 }

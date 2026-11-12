@@ -80,7 +80,7 @@ export function createWebMergeAccount(s: Services): WebMergeAccount {
   let timer: ReturnType<typeof setTimeout> | null = null;
   let running: Promise<MergeOutcome> | null = null;
   const finish = async (result: MergeOutcome) => {
-    if (result.status === "done") {
+    if (result.status === "done" || result.status === "failed") {
       // Another account than the guest on screen: drop its plan and account queries (as finishSignIn).
       if (s.store.getState().session.userId !== result.targetUserId) {
         await resetPlan(s);
@@ -90,14 +90,12 @@ export function createWebMergeAccount(s: Services): WebMergeAccount {
       await s.softPrompt.clear();
       await s.refreshState(true);
       // The restore can finish before the sign-in screen mounts after a reload.
-      await store.set("completed", JSON.stringify(result)).catch(() => undefined);
+      if (result.status === "done") await store.set("completed", JSON.stringify(result)).catch(() => undefined);
       // Do not sign out the secondary SDK: its tokens now belong to the primary session.
       await store.delete(env.AUTH_MODE === "supabase" ? "target-auth" : "auth.dev.session");
-      if (typeof window !== "undefined") window.dispatchEvent(new CustomEvent("smriti:merge-completed", { detail: result }));
+      if (result.status === "done" && typeof window !== "undefined") window.dispatchEvent(new CustomEvent("smriti:merge-completed", { detail: result }));
     } else if (result.status === "pending") {
       schedule();
-    } else if (result.status === "failed") {
-      schedule(30_000);
     } else if (result.status === "guardian" && typeof window !== "undefined") {
       window.dispatchEvent(new Event("smriti:merge-guardian"));
     } else if (result.status === "none" && s.sync.getStatus() === "paused") {

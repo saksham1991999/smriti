@@ -2,7 +2,7 @@ import { canSubmit, initialDraft, QuestionView, RichText } from '@smriti/lesson-
 import type { Confidence as UiConfidence } from '@smriti/tokens/ui';
 import { Banner, Button, Chip, ChoiceChips, ConfidenceRow, Dialog, Icon, IconButton, SegmentedProgress, Sheet, Spinner, Text, Timer, Toast, useTheme } from '@smriti/ui-native';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
-import { useEffect, useMemo, useState, useSyncExternalStore } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { useApp, useT } from '../../src/services/context';
@@ -69,6 +69,7 @@ function Runner({ runner }: { runner: DrillRunner }) {
   const [exit, setExit] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const finishing = useRef(false);
   const [timeUp, setTimeUp] = useState(false);
   const row = runner.current;
   const sq = runner.sq;
@@ -95,9 +96,18 @@ function Runner({ runner }: { runner: DrillRunner }) {
   useEffect(() => () => void runner.flush(), [runner]);
 
   const finish = async (endedBy: 'finished' | 'closed' | 'time_up') => {
+    // The timer, Skip and the last answer can all finish: run it once.
+    if (finishing.current) return;
+    finishing.current = true;
     setBusy(true);
     setSheet(false);
-    await runner.finish(endedBy);
+    try {
+      await runner.finish(endedBy);
+    } catch {
+      finishing.current = false;
+      setBusy(false);
+      return;
+    }
     app.track('drill_completed', { session_id: runner.session.id, answered: runner.summary().answered, correct: runner.summary().correct, duration_ms: runner.summary().ms, ended_by: endedBy, free_cap: runner.session.capped_by_free_limit ? 'capped' : 'none' });
     router.replace({ pathname: '/session-summary/[id]', params: { id: runner.session.id } });
   };

@@ -42,17 +42,22 @@ export async function fetchMockDetail(app: SmritiApp, mockId: string): Promise<M
 
 export async function startAttempt(app: SmritiApp, mockId: string, language: 'en' | 'hi', timePolicy: 'practice' | 'strict'): Promise<Attempt> {
   await app.ensureSession();
-  return unwrap(
-    app.api.POST('/v1/mocks/{mock_id}/attempts', {
-      params: { path: { mock_id: mockId } },
-      body: { attempt_id: app.newId(), language, time_policy: timePolicy, started_at: new Date(app.deps.clock()).toISOString() },
-    }),
+  // The attempt id is the idempotency key: Begin again after a lost response resumes the same paper.
+  return app.idempotent(`mock-start:${mockId}`, (attemptId) =>
+    unwrap(
+      app.api.POST('/v1/mocks/{mock_id}/attempts', {
+        params: { path: { mock_id: mockId } },
+        body: { attempt_id: attemptId, language, time_policy: timePolicy, started_at: new Date(app.deps.clock()).toISOString() },
+      }),
+    ),
   );
 }
 
 export async function generateMock(app: SmritiApp, body: Omit<Schemas['GenerateMock'], 'attempt_id'>): Promise<Attempt> {
   await app.ensureSession();
-  return unwrap(app.api.POST('/v1/mocks/generate', { body: { ...body, attempt_id: app.newId() } as Schemas['GenerateMock'] }));
+  return app.idempotent(`mock-generate:${JSON.stringify(body)}`, (attemptId) =>
+    unwrap(app.api.POST('/v1/mocks/generate', { body: { ...body, attempt_id: attemptId } as Schemas['GenerateMock'] })),
+  );
 }
 
 export async function fetchAttempt(app: SmritiApp, id: string): Promise<Attempt> {

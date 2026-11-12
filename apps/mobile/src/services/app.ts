@@ -65,7 +65,7 @@ import type { MobileSwitches } from '../env';
 import { applyNotificationPlan, type LocalNotifier } from '../platform/notifications';
 import type { ProfileStores } from '../platform/profileDb';
 import { NativeWidgetBridge, type WidgetBridge } from '../platform/widget';
-import { unwrap, type ApiClient } from '@smriti/api-client';
+import { ApiError, unwrap, type ApiClient } from '@smriti/api-client';
 import { createMobileApiClient } from './api';
 import { widgetData } from './widgetData';
 import { createMobilePlanStore } from '../features/plan/store';
@@ -225,6 +225,7 @@ export class SmritiApp {
   readonly api: ApiClient;
   /** UUIDv7 ids for client-made records (tutor message ids, idempotency). */
   readonly newId: () => string;
+  private readonly retryKeys = new Map<string, string>();
   /** Today's plan (HOME-02, HOME-03), built in features/plan/store.ts. */
   readonly planStore: PlanStore;
   flags: Flags = defaultFlags;
@@ -1137,6 +1138,24 @@ export class SmritiApp {
     if (result.status === 'pending') return this.setPurchase({ status: 'pending' });
     if (result.status === 'failed') return this.setPurchase({ status: 'failed', code: result.code });
     return this.confirmPro(opts);
+  }
+
+  /**
+   * One Idempotency-Key per write `intent` until the server answers, so a tap again after a lost
+   * response replays the first request instead of spending gems or answering twice.
+   */
+  async idempotent<T>(intent: string, send: (key: string) => Promise<T>): Promise<T> {
+    let key = this.retryKeys.get(intent);
+    if (!key) this.retryKeys.set(intent, (key = this.newId()));
+    try {
+      const out = await send(key);
+      this.retryKeys.delete(intent);
+      return out;
+    } catch (error) {
+      // An API answer is final; only a lost response (network error) keeps the key for the retry.
+      if (error instanceof ApiError) this.retryKeys.delete(intent);
+      throw error;
+    }
   }
 
   /** PAY-08 [Check again]: polls the server for the entitlement; never starts a new store purchase. */

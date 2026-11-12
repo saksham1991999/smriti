@@ -90,28 +90,26 @@ export function useGameRefresh() {
   };
 }
 
-const idem = (app: SmritiApp) => ({ header: { 'Idempotency-Key': app.newId() } });
+const idem = (key: string) => ({ header: { 'Idempotency-Key': key } });
 
 /** ME-04 care: pet, play or a treat (sent as `feed`; the server picks the oldest treat held). */
 export async function careForPet(app: SmritiApp, action: PetCareAction): Promise<PetResponse> {
-  const r = await unwrap(app.api.POST('/v1/pet/care', { params: idem(app), body: { action: careActionToWire(action) } }));
+  const r = await app.idempotent(`pet-care:${action}`, (k) => unwrap(app.api.POST('/v1/pet/care', { params: idem(k), body: { action: careActionToWire(action) } })));
   if (r.pet) app.store.getState().patch('pet', r.pet);
   return r;
 }
 
 /** ME-18 buy: the server checks price, caps and Pro; the gem balance follows its answer. */
 export async function buyItem(app: SmritiApp, itemId: string) {
-  const r = await unwrap(app.api.POST('/v1/shop/purchase', { params: idem(app), body: { item_id: itemId } }));
+  const r = await app.idempotent(`shop:${itemId}`, (k) => unwrap(app.api.POST('/v1/shop/purchase', { params: idem(k), body: { item_id: itemId } })));
   app.store.getState().patch('wallet', { gems: r.gems });
   return r;
 }
 
 /** ME-20 claim. `gems` in the answer is the reward paid, not the balance: the next state pull has that. */
 export function claimQuest(app: SmritiApp, questId: string) {
-  return unwrap(
-    app.api.POST('/v1/quests/{quest_id}/claim', {
-      params: { ...idem(app), path: { quest_id: questId } },
-    }),
+  return app.idempotent(`quest:${questId}`, (k) =>
+    unwrap(app.api.POST('/v1/quests/{quest_id}/claim', { params: { ...idem(k), path: { quest_id: questId } } })),
   );
 }
 

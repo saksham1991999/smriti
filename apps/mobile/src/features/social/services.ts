@@ -109,7 +109,9 @@ export const randomState = (app: SmritiApp) => unwrap(app.api.GET('/v1/duels/ran
 export const leaveRandom = (app: SmritiApp) => app.api.DELETE('/v1/duels/random', { headers: key(app) });
 export const loadDuel = (app: SmritiApp, id: string) => unwrap(app.api.GET('/v1/duels/{duel_id}', { params: { path: { duel_id: id } } }));
 export const answerDuel = (app: SmritiApp, id: string, questionId: string, optionIds: string[], clientMs: number) =>
-  unwrap(app.api.POST('/v1/duels/{duel_id}/answers', { params: { path: { duel_id: id } }, body: { question_id: questionId, option_ids: optionIds, client_ms: clientMs }, headers: key(app) }));
+  app.idempotent(`duel-answer:${id}:${questionId}`, (k) =>
+    unwrap(app.api.POST('/v1/duels/{duel_id}/answers', { params: { path: { duel_id: id } }, body: { question_id: questionId, option_ids: optionIds, client_ms: clientMs }, headers: { 'Idempotency-Key': k } })),
+  );
 export const leaveDuel = (app: SmritiApp, id: string) => app.api.POST('/v1/duels/{duel_id}/leave', { params: { path: { duel_id: id } }, headers: key(app) });
 
 export const loadSharedDecks = (app: SmritiApp, scope: 'friends' | 'exam') => unwrap(app.api.GET('/v1/shared-decks', { params: { query: { scope, exam: app.examProfileId() } } }));

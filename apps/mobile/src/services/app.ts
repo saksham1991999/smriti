@@ -853,7 +853,14 @@ export class SmritiApp {
 
   async continueWithApple(): Promise<LinkOutcome> {
     const nonce = await createNonce(this.deps.crypto);
-    const credential = await this.deps.apple.signIn(nonce).catch(() => null);
+    let credential: Awaited<ReturnType<AppDeps['apple']['signIn']>>;
+    try {
+      // The provider returns null only when the student closes the sheet; anything else is an error.
+      credential = await this.deps.apple.signIn(nonce);
+    } catch (error) {
+      this.logger.warn('auth.apple_failed', { code: (error as { code?: string }).code ?? 'unknown' });
+      return { status: 'error', code: 'apple_failed' };
+    }
     if (!credential) return { status: 'cancelled' };
     return this.finishIdToken(credential);
   }

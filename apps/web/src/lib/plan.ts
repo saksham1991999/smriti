@@ -14,6 +14,7 @@ import type { Services } from "../boot/services";
 import { timeZone } from "../platform/web";
 import type { CatalogSubject } from "./content";
 import pending from "../i18n-pending/plan.json";
+import { pendingString } from "./pending";
 
 // ── Device facts for the offline plan ────────────────────────────────────────
 
@@ -258,7 +259,5 @@ type PendingKey = keyof (typeof pending)["en"];
 
 /** A pending string; `{n}` filled, with the `one`/`other` form picked by the locale's plural rule. */
 export function pendingText(locale: Locale, key: PendingKey, n?: number): string {
-  const v: string | { one: string; other: string } = pending[locale][key];
-  const s = typeof v === "string" ? v : v[new Intl.PluralRules(locale).select(n ?? 0) === "one" ? "one" : "other"];
-  return s.replace("{n}", String(n ?? ""));
+  return pendingString(locale, pending[locale][key], { n: n ?? "" });
 }

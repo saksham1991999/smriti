@@ -10,6 +10,7 @@ import { newIdempotencyKey, unwrap, type ApiClient, type components } from "@smr
 import type { Fetch } from "@smriti/app-core";
 import type { Locale } from "@smriti/i18n";
 import w4 from "../i18n-pending/w4.json";
+import { pendingString } from "./pending";
 import { loadCheckout, type RazorpayHandlerResponse } from "./billing";
 
 export type PayLink = components["schemas"]["ChildPayLinkOut"];
@@ -73,4 +74,4 @@ export async function devApprovePayLink(fetch: Fetch, baseUrl: string, token: st
 export type W4Key = keyof (typeof w4)["en"];
 /** Strings waiting for the catalogue (src/i18n-pending/w4.json), with `{name}` values filled. */
 export const w4Text = (locale: Locale, key: W4Key, values: Record<string, string> = {}) =>
-  w4[locale][key].replace(/\{(\w+)\}/g, (m, k: string) => values[k] ?? m);
+  pendingString(locale, w4[locale][key], values);

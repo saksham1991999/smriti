@@ -99,7 +99,7 @@ export function problemText(t: (k: MessageKey, v?: MessageValues) => string, p: 
   }
 }
 
-/** Keys in src/i18n/pending-social.json (not in the shared catalogue's types yet). */
+/** Keys typed by hand. The shared catalogue has them now, so this type and its cast can go. */
 export type PendingKey =
   | 'auth:AUTH-27.adult'
   | 'auth:AUTH-27.teen_only'

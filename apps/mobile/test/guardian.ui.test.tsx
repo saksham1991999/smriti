@@ -424,11 +424,13 @@ describe('fix round: consent edges', () => {
   });
 });
 
-test('every pending social, consent and account string has English and Hindi', () => {
-  const pending = require('../src/i18n/pending-social.json') as { en: Record<string, Record<string, string>>; hi: Record<string, Record<string, string>> };
-  for (const ns of Object.keys(pending.en)) {
-    expect(Object.keys(pending.hi[ns] ?? {}).sort()).toEqual(Object.keys(pending.en[ns]!).sort());
-    for (const v of Object.values(pending.hi[ns]!)) expect(v).toMatch(/[ऀ-ॿ]/);
+test('every pending string has English and Hindi', () => {
+  for (const file of ['pending-m2', 'pending-m3', 'pending-m5']) {
+    const pending = require(`../src/i18n/${file}.json`) as { en: Record<string, Record<string, string>>; hi: Record<string, Record<string, string>> };
+    for (const ns of Object.keys(pending.en)) {
+      expect(Object.keys(pending.hi[ns] ?? {}).sort()).toEqual(Object.keys(pending.en[ns]!).sort());
+      for (const v of Object.values(pending.hi[ns]!)) expect(v).toMatch(/[ऀ-ॿ]/);
+    }
   }
 });
 

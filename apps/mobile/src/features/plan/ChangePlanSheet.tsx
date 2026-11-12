@@ -10,7 +10,7 @@ import { useHaptics } from '../../ui/hooks';
 import { itemMeta, itemTitle } from './model';
 import { PlanIcon } from './ui';
 
-/** HOME-03 keys that wait in `src/i18n/pending-learn.json` until the shared catalogue has them. */
+/** HOME-03 keys typed by hand. The shared catalogue has them now, so this type and its cast can go. */
 type PendingKey = 'HOME-03.later' | 'HOME-03.minutes_a11y' | 'HOME-03.swap_options_a11y';
 
 /**

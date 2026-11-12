@@ -506,7 +506,7 @@ export class SmritiApp {
   /** A language's own name ("English", "हिन्दी"): the catalogue's switch button names the other language. */
   languageName = (l: 'en' | 'hi'): string => this.i18n.i18n.t('learn:WEB-01.language_button', { lng: l === 'en' ? 'hi' : 'en' }) as string;
 
-  /** Only for the keys in `src/i18n/pending-learn.json` (not yet in the shared catalogue's types). */
+  /** WEB-01 and WEB-02 keys, cast by hand. The shared catalogue has them now, so callers can use `t`. */
   tPending = (key: `learn:WEB-01.${string}` | `learn:WEB-02.${string}`, values?: MessageValues): string => this.t(key as MessageKey, values);
 
   appName(): string {

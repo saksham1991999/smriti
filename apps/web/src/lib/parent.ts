@@ -16,6 +16,7 @@ import { useServices } from "../boot/context";
 import { prefs } from "../platform/web";
 import { useI18n } from "./i18n";
 import pending from "../i18n-pending/w3.json";
+import { pendingString } from "./pending";
 
 const PIN_KEY = "parent_pin";
 const ATTEMPTS_KEY = "parent_pin_attempts";
@@ -138,5 +139,5 @@ export type W3Key = keyof (typeof pending)["en"];
 export function useW3() {
   const { locale } = useI18n();
   return (key: W3Key, values: Record<string, string | number> = {}) =>
-    pending[locale][key].replace(/\{(\w+)\}/g, (m, k: string) => (k in values ? String(values[k]) : m));
+    pendingString(locale, pending[locale][key], values);
 }

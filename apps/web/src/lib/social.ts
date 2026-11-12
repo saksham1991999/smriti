@@ -13,6 +13,7 @@ import type { MessageKey } from "@smriti/i18n/core";
 import type { IconName } from "@smriti/ui-web";
 import { useServices } from "../boot/context";
 import pending from "../i18n-pending/social.json";
+import { pendingString } from "./pending";
 import { useI18n, type T } from "./i18n";
 import { qk, registerQueryClient } from "./queries";
 
@@ -148,7 +149,7 @@ export type PendingKey = keyof (typeof pending)["en"];
 
 /** Strings waiting for the catalogue (src/i18n-pending/social.json), with `{name}` filled. */
 export function pendingText(locale: "en" | "hi", key: PendingKey, values: Record<string, string | number> = {}): string {
-  return pending[locale][key].replace(/\{(\w+)\}/g, (m, k: string) => (k in values ? String(values[k]) : m));
+  return pendingString(locale, pending[locale][key], values);
 }
 
 export function usePending() {

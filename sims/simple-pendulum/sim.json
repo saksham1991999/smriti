@@ -1,0 +1,134 @@
+{
+  "schema": "sim@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "sims/simple-pendulum/manifest.json (the bundle's own manifest, version 1.0.0)",
+      "url": null
+    }
+  ],
+  "authored_by": "skill:sim-builder",
+  "reviewed_by": null,
+  "updated": "2026-11-01",
+  "notes": "Content-side manifest backfilled for the existing bundle; params and measurements copied from manifest.json (version 1.0.0). The bundle's manifest.json listed concept ids that are not in the graph; both files now use the existing concepts; the old ids map to existing concepts as follows: phy.oscillations.simple-pendulum -> phy.oscillations.simple-pendulum.core.simple-pendulum-period, phy.oscillations.time-period -> phy.oscillations.periodic-motion.core.periodic-motion-def, phy.gravitation.acceleration-due-to-gravity -> phy.gravitation.acceleration-gravity.core.g-variation. Awaiting review.",
+  "id": "simple-pendulum",
+  "version": "1.0.0",
+  "title": {
+    "en": "Simple pendulum",
+    "hi": "सरल लोलक"
+  },
+  "origin": "own",
+  "licence": "owned",
+  "attribution": null,
+  "entry": "index.html",
+  "bridge_version": 1,
+  "locales": [
+    "en",
+    "hi"
+  ],
+  "params_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "length": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 2,
+        "default": 0.5
+      },
+      "amplitude": {
+        "type": "number",
+        "minimum": 2,
+        "maximum": 60,
+        "default": 10
+      },
+      "mass": {
+        "type": "number",
+        "minimum": 0.1,
+        "maximum": 1,
+        "default": 0.2
+      },
+      "planet": {
+        "type": "string",
+        "enum": [
+          "earth",
+          "moon",
+          "mars",
+          "jupiter"
+        ],
+        "default": "earth"
+      },
+      "autoplay": {
+        "type": "boolean",
+        "default": true
+      }
+    }
+  },
+  "measurements": [
+    {
+      "name": "length",
+      "unit": "m",
+      "label": {
+        "en": "Length L",
+        "hi": "लंबाई L"
+      }
+    },
+    {
+      "name": "gravity",
+      "unit": "m/s²",
+      "label": {
+        "en": "Gravity g",
+        "hi": "गुरुत्वीय त्वरण g"
+      }
+    },
+    {
+      "name": "amplitude",
+      "unit": "°",
+      "label": {
+        "en": "Amplitude",
+        "hi": "आयाम"
+      }
+    },
+    {
+      "name": "mass",
+      "unit": "kg",
+      "label": {
+        "en": "Mass",
+        "hi": "द्रव्यमान"
+      }
+    },
+    {
+      "name": "period",
+      "unit": "s",
+      "label": {
+        "en": "Period T",
+        "hi": "आवर्तकाल T"
+      }
+    },
+    {
+      "name": "oscillations",
+      "unit": null,
+      "label": {
+        "en": "Oscillations",
+        "hi": "दोलन"
+      }
+    },
+    {
+      "name": "elapsed",
+      "unit": "s",
+      "label": {
+        "en": "Time",
+        "hi": "समय"
+      }
+    }
+  ],
+  "aspect": "4:3",
+  "size_bytes": 365811,
+  "supports_low_power": true,
+  "concepts": [
+    "phy.oscillations.simple-pendulum.core.simple-pendulum-period",
+    "phy.oscillations.periodic-motion.core.periodic-motion-def",
+    "phy.gravitation.acceleration-gravity.core.g-variation"
+  ]
+}

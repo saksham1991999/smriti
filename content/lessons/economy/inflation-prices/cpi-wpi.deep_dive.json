@@ -1,0 +1,428 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "MoSPI, CPI (base 2024=100) FAQs and first press release, 12 Feb 2026 [facts.md S1]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI CPI press release for September 2026 [facts.md S2]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "Office of the Economic Adviser, DPIIT: new WPI series base 2022-23 and PPI, PIB PRID 2272872, 15 Jun 2026 [facts.md S3]",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2272872&reg=3&lang=1",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics; standard Indian Economy texts [facts.md S4]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "official",
+      "ref": "Gazette notification S.O.1580(E), 25 Mar 2026: inflation target 4% (CPI Combined), band 2-6%, 2026-31 [facts.md S4]",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI Act, 1934, Sections 45ZA and 45ZN; RBI Monetary Policy Framework [facts.md S1 of unit 06]",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Consumer Affairs: Price Stabilisation Fund; Essential Commodities Act, 1955; FCI Open Market Sale Scheme [facts.md S2 of unit 03]",
+      "url": "https://consumeraffairs.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "textbook",
+      "ref": "A. W. Phillips, Economica, 1958; P. Samuelson and R. Solow, AER, 1960; M. Friedman, AER, 1968 [facts.md S1-S2 of unit 05]"
+    },
+    {
+      "kind": "other",
+      "ref": "Business Standard, RBI MPC to meet on 3 Nov 2022 on first inflation target miss (Nov 2022) [facts.md S2 of unit 06]",
+      "url": "https://www.business-standard.com/article/finance/rbi-s-mpc-to-meet-on-nov-3-to-discuss-first-inflation-target-miss-122110100789_1.html",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "ThePrint, Economic Survey 2023-24 on food in the inflation target [facts.md S3 of unit 06]",
+      "url": "https://theprint.in/economy/economic-survey-suggests-removing-food-from-inflation-targeting-framework-calls-for-re-examination/2185268/",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive for CPI and WPI (base years, core inflation). Rewritten from the video script as card text; facts from facts.md (F-rows of this topic) unchanged.",
+  "id": "economy.inflation-prices.cpi-wpi:deep_dive",
+  "topic": "economy.inflation-prices.cpi-wpi",
+  "mode": "deep_dive",
+  "estimated_minutes": 18,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.inflation-prices.cpi-wpi.cpi.cpi-basket",
+    "economy.inflation-prices.cpi-wpi.cpi.cpi-variants",
+    "economy.inflation-prices.cpi-wpi.wpi.wpi-scope",
+    "economy.inflation-prices.cpi-wpi.wpi.wpi-groups",
+    "economy.inflation-prices.cpi-wpi.base-years.cpi-base-2024",
+    "economy.inflation-prices.cpi-wpi.base-years.wpi-base-2022",
+    "economy.inflation-prices.cpi-wpi.base-years.current-readings",
+    "economy.inflation-prices.cpi-wpi.measures.headline-core",
+    "economy.inflation-prices.cpi-wpi.measures.inflation-formula",
+    "economy.inflation-prices.cpi-wpi.wpi.wpi-vs-cpi"
+  ],
+  "cards": [
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:01",
+      "type": "story",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.cpi.cpi-basket"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Odd one out",
+        "hi": "कौन-सा अलग है?"
+      },
+      "body": {
+        "en": "Prices rise, but which price rises? A household buys rice, milk and a bus ride. A trader buys a whole truck of rice. Are they the same price?\n\nNot quite. The first is a retail price. The second is a wholesale price. Each has its own index.",
+        "hi": "कीमतें बढ़ती हैं, पर कौन-सी कीमत? एक घर चावल, दूध और बस का किराया खरीदता है। एक व्यापारी चावल का पूरा ट्रक खरीदता है। क्या दोनों कीमतें एक हैं?\n\nनहीं। पहली खुदरा कीमत है। दूसरी थोक कीमत। हर एक का अपना सूचकांक है।"
+      }
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.cpi.cpi-basket"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The CPI basket",
+        "hi": "CPI की टोकरी"
+      },
+      "body": {
+        "en": "The Consumer Price Index measures how much retail prices change for a fixed basket of goods and services that households buy. The NSO, MoSPI compiles it.\n\nThe 2024 basket has 358 items in 12 divisions, following the COICOP 2018 classification. It covers services too, such as school fees and transport.",
+        "hi": "उपभोक्ता मूल्य सूचकांक (CPI) मापता है कि परिवार जो वस्तुएँ और सेवाएँ खरीदते हैं, उनकी खुदरा कीमतें कितनी बदलती हैं। इसे NSO, MoSPI तैयार करता है।\n\n2024 की टोकरी में COICOP 2018 के अनुसार 12 प्रभागों में 358 मद हैं। इसमें स्कूल फ़ीस और यात्रा जैसी सेवाएँ भी हैं।"
+      },
+      "media": "img.inflation-prices.cpi-household-basket"
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:03",
+      "type": "question",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.cpi.cpi-basket"
+      ],
+      "depth": 1,
+      "question": "q.economy.inflation-prices.cpi-wpi.0001"
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.wpi.wpi-scope"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The wholesale stage",
+        "hi": "थोक स्तर"
+      },
+      "body": {
+        "en": "The Wholesale Price Index measures prices at the first bulk sale: a mandi, a factory gate or an importer's warehouse. It covers goods only. It does not cover services.\n\nThe WPI tracks what producers and traders face. So it often moves before the CPI does.",
+        "hi": "थोक मूल्य सूचकांक (WPI) पहली बड़ी बिक्री के स्तर पर कीमतें मापता है: मंडी, कारखाने के गेट या आयातक के गोदाम पर। इसमें केवल वस्तुएँ हैं, सेवाएँ नहीं।\n\nWPI उत्पादकों और व्यापारियों की कीमतें दिखाता है। इसलिए यह अक्सर CPI से पहले चलता है।"
+      },
+      "media": "img.inflation-prices.wpi-mandi-scale"
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:05",
+      "type": "summary",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.cpi.cpi-basket",
+        "economy.inflation-prices.cpi-wpi.wpi.wpi-scope"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "CPI: retail prices of a household basket, with services.",
+          "hi": "CPI: परिवार की टोकरी की खुदरा कीमतें, सेवाओं सहित।"
+        },
+        {
+          "en": "WPI: wholesale goods prices, no services.",
+          "hi": "WPI: थोक वस्तु कीमतें, सेवाएँ नहीं।"
+        }
+      ]
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.wpi.wpi-groups"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Three WPI groups",
+        "hi": "WPI के तीन समूह"
+      },
+      "body": {
+        "en": "The WPI has three groups: primary articles, fuel and power, and manufactured products. Manufactured products carry the largest weight.\n\nThe new WPI weights come from gross value of output, and prices are taken at basic price, leaving out net taxes and trade margins.",
+        "hi": "WPI के तीन समूह हैं: प्राथमिक वस्तुएँ, ईंधन और बिजली, और विनिर्मित उत्पाद। सबसे बड़ा भार विनिर्मित उत्पादों का है।\n\nनई WPI के भार कुल उत्पादन मूल्य से हैं, और कीमतें आधार मूल्य पर ली जाती हैं, जिसमें शुद्ध कर और व्यापार मार्जिन नहीं जुड़े होते।"
+      },
+      "media": "img.inflation-prices.mascot-bag"
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:07",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.wpi.wpi-groups"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.inflation-prices.cpi-wpi.wpi.wpi-groups.1",
+        "hi": "m.economy.inflation-prices.cpi-wpi.wpi.wpi-groups.2"
+      }
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:08",
+      "type": "formula",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.measures.inflation-formula"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The inflation rate",
+        "hi": "महँगाई दर"
+      },
+      "latex": "\\text{Inflation rate} = \\frac{I_{t} - I_{t-1}}{I_{t-1}} \\times 100",
+      "symbols": [
+        {
+          "symbol": "I_t",
+          "meaning": {
+            "en": "index this month",
+            "hi": "इस माह का सूचकांक"
+          },
+          "unit": null
+        },
+        {
+          "symbol": "I_{t-1}",
+          "meaning": {
+            "en": "index a year ago",
+            "hi": "एक वर्ष पहले का सूचकांक"
+          },
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:09",
+      "type": "worked_example",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.measures.inflation-formula"
+      ],
+      "depth": 1,
+      "problem": {
+        "en": "The index was 120 a year ago and is 126 now. Find the inflation rate. (Illustrative numbers.)",
+        "hi": "एक वर्ष पहले सूचकांक 120 था और अब 126 है। महँगाई दर ज्ञात करें। (उदाहरण के लिए संख्याएँ।)"
+      },
+      "solution_steps": [
+        {
+          "en": "Change = 126 − 120 = 6.",
+          "hi": "बदलाव = 126 − 120 = 6।"
+        },
+        {
+          "en": "Divide by the old index: 6 ÷ 120 = 0.05.",
+          "hi": "पुराने सूचकांक से भाग दें: 6 ÷ 120 = 0.05।"
+        },
+        {
+          "en": "Multiply by 100: 5%.",
+          "hi": "100 से गुणा करें: 5%।"
+        }
+      ],
+      "answer": {
+        "en": "5%",
+        "hi": "5%"
+      }
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:10",
+      "type": "question",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.measures.inflation-formula"
+      ],
+      "depth": 1,
+      "question": "q.economy.inflation-prices.cpi-wpi.0004"
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.base-years.cpi-base-2024"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The new CPI base",
+        "hi": "नया CPI आधार"
+      },
+      "body": {
+        "en": "From 12 February 2026, the CPI base is 2024=100. The 2012=100 series ended in December 2025. MoSPI published linking factors to join the two series.\n\nFood's weight fell to 36.75% from 45.86%. Housing's weight rose to 17.66% from 10.07%.",
+        "hi": "12 फ़रवरी 2026 से CPI का आधार 2024=100 है। 2012=100 श्रृंखला दिसंबर 2025 में समाप्त हुई। MoSPI ने दोनों श्रृंखलाओं को जोड़ने के लिए लिंकिंग फ़ैक्टर जारी किए।\n\nखाद्य का भार 45.86% से घटकर 36.75% हुआ। आवास का भार 10.07% से बढ़कर 17.66% हुआ।"
+      },
+      "media": "img.inflation-prices.mascot-happy"
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:12",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.base-years.cpi-base-2024"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.inflation-prices.cpi-wpi.base-years.cpi-base-2024.1",
+        "hi": "m.economy.inflation-prices.cpi-wpi.base-years.cpi-base-2024.2"
+      }
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:13",
+      "type": "question",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.base-years.cpi-base-2024"
+      ],
+      "depth": 2,
+      "question": "q.economy.inflation-prices.cpi-wpi.0005"
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.base-years.wpi-base-2022"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The new WPI base",
+        "hi": "नया WPI आधार"
+      },
+      "body": {
+        "en": "From 15 June 2026, the WPI base year is 2022-23, replacing 2011-12. The new WPI has 957 items.\n\nThe Office of the Economic Adviser also launched Producer Price Indices. The WPI will run alongside them for five years and then stop.",
+        "hi": "15 जून 2026 से WPI का आधार वर्ष 2022-23 है, जो 2011-12 की जगह आया। नई WPI में 957 मद हैं।\n\nआर्थिक सलाहकार कार्यालय ने उत्पादक मूल्य सूचकांक भी शुरू किए। WPI पाँच वर्ष इनके साथ चलेगा और फिर बंद होगा।"
+      },
+      "media": "img.inflation-prices.mascot-thinking"
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:15",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.base-years.wpi-base-2022"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.inflation-prices.cpi-wpi.base-years.wpi-base-2022.1",
+        "hi": "m.economy.inflation-prices.cpi-wpi.base-years.wpi-base-2022.2"
+      }
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.base-years.current-readings"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Reading the 2026 numbers",
+        "hi": "2026 के आँकड़े पढ़ना"
+      },
+      "body": {
+        "en": "CPI inflation rose through 2026: 2.75% in January, 4.38% in June, 4.83% in August and 5.54% in September (provisional).\n\nIn September 2026, food inflation was 7.74%, rural 6.08% and urban 4.88%.",
+        "hi": "2026 में CPI महँगाई बढ़ी: जनवरी में 2.75%, जून में 4.38%, अगस्त में 4.83% और सितंबर में 5.54% (अनंतिम)।\n\nसितंबर 2026 में खाद्य महँगाई 7.74%, ग्रामीण 6.08% और शहरी 4.88% थी।"
+      },
+      "media": "img.inflation-prices.mascot-worried"
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.measures.headline-core"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Headline versus core",
+        "hi": "हेडलाइन बनाम कोर"
+      },
+      "body": {
+        "en": "Headline inflation uses the all-items CPI. Core inflation leaves out food and fuel, because their prices swing the most.\n\nThe RBI's target uses headline CPI (Combined). Food is a big part of Indian households' spending, so it stays in.",
+        "hi": "हेडलाइन महँगाई सभी मदों वाले CPI से है। कोर महँगाई में खाद्य और ईंधन नहीं होते, क्योंकि इनकी कीमतें सबसे ज़्यादा घटती-बढ़ती हैं।\n\nRBI का लक्ष्य हेडलाइन CPI (संयुक्त) पर है। भारतीय परिवारों के खर्च में खाद्य का बड़ा हिस्सा है, इसलिए यह शामिल रहता है।"
+      },
+      "media": "img.inflation-prices.wpi-mandi-scale"
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:18",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.wpi.wpi-vs-cpi"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "CPI or WPI? A hook",
+        "hi": "CPI या WPI? एक सूत्र"
+      },
+      "body": {
+        "en": "CPI covers services and has a bigger food weight. WPI covers goods only. The hook: C for Consumer and services too; W for Wholesale and goods only.\n\nCore is CPI without food and fuel.",
+        "hi": "CPI में सेवाएँ हैं और खाद्य का भार बड़ा है। WPI केवल वस्तुएँ मापता है। सूत्र: C यानी Consumer और सेवाएँ भी; W यानी Wholesale और केवल वस्तुएँ।\n\nकोर CPI वह है जिसमें खाद्य और ईंधन नहीं हैं।"
+      },
+      "media": "img.inflation-prices.cpi-household-basket"
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:19",
+      "type": "question",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.wpi.wpi-vs-cpi"
+      ],
+      "depth": 2,
+      "question": "q.economy.inflation-prices.cpi-wpi.0015"
+    },
+    {
+      "id": "economy.inflation-prices.cpi-wpi:dd:20",
+      "type": "summary",
+      "concepts": [
+        "economy.inflation-prices.cpi-wpi.cpi.cpi-basket",
+        "economy.inflation-prices.cpi-wpi.cpi.cpi-variants",
+        "economy.inflation-prices.cpi-wpi.wpi.wpi-scope",
+        "economy.inflation-prices.cpi-wpi.wpi.wpi-groups",
+        "economy.inflation-prices.cpi-wpi.base-years.cpi-base-2024",
+        "economy.inflation-prices.cpi-wpi.base-years.wpi-base-2022",
+        "economy.inflation-prices.cpi-wpi.base-years.current-readings",
+        "economy.inflation-prices.cpi-wpi.measures.headline-core",
+        "economy.inflation-prices.cpi-wpi.measures.inflation-formula",
+        "economy.inflation-prices.cpi-wpi.wpi.wpi-vs-cpi"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "CPI: retail, households, services. WPI: wholesale, goods.",
+          "hi": "CPI: खुदरा, परिवार, सेवाएँ। WPI: थोक, वस्तुएँ।"
+        },
+        {
+          "en": "CPI base 2024=100 from 12 Feb 2026; WPI base 2022-23 from 15 Jun 2026.",
+          "hi": "CPI आधार 2024=100, 12 फ़रवरी 2026 से; WPI आधार 2022-23, 15 जून 2026 से।"
+        },
+        {
+          "en": "Headline = all items; core = without food and fuel.",
+          "hi": "हेडलाइन = सभी मद; कोर = खाद्य और ईंधन के बिना।"
+        },
+        {
+          "en": "Inflation = (I_now − I_year ago) ÷ I_year ago × 100.",
+          "hi": "महँगाई = (I_अभी − I_एक वर्ष पूर्व) ÷ I_एक वर्ष पूर्व × 100।"
+        }
+      ]
+    }
+  ]
+}

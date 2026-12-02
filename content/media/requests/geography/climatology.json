@@ -1,0 +1,1786 @@
+{
+  "schema": "media-requests@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Agnes AI (agnes-image-2.1-flash), generated for this topic on 2026-11-08; prompts are in each request brief"
+    }
+  ],
+  "authored_by": "skill:visual-director",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "requests": [
+    {
+      "id": "img.climatology.ground-heats-air",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A sunny Indian plain with a snow-capped Himalayan peak; sunlight passes through clear air and warms the green ground. Teaches that the ground, not the sun's rays, heats the air. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a sunny Indian plain with a distant snow-capped Himalayan peak; bright sunlight passes through clear, thin air almost unchanged and lands on the green ground, which glows warm, with simple rounded trees and a small village, one clear focal point, a simple scene showing sunlight passing through the air and warming the ground, soft gradient background in pale sky blue, rounded simplified scenery, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "sunlight",
+        "green ground",
+        "clear air",
+        "snow-capped peak"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A sunny Indian plain with a snow-capped peak. Sunlight passes through the clear air and warms the green ground.",
+        "hi": "धूप वाला भारतीय मैदान, दूर बर्फ़ीला पहाड़। साफ़ हवा से होकर धूप हरी धरती को गर्म करती है।"
+      },
+      "used_by": [
+        "geography.climatology.atmosphere-layers:dd:01",
+        "geography.climatology.atmosphere-layers:dd:03",
+        "geography.climatology.atmosphere-layers:dd:15",
+        "geography.climatology.atmosphere-layers:dd:16",
+        "geography.climatology.atmosphere-layers:dd:17",
+        "geography.climatology.atmosphere-layers:dd:19",
+        "geography.climatology.atmosphere-layers:dd:20"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "27c2cbb6a724e87bbcdd912e12249ab0367d1eb2772d69e75587b11b54691d2c",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 24060,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.layer-stack",
+      "kind": "diagram",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "A clear diagram of five soft bands of air stacked above a curved earth, the outermost band at the top, the lowest band (troposphere) just above the earth. Schematic, not to scale. Label anchors on the left are empty for app labels. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a clear educational diagram of the layers of the atmosphere: five soft horizontal bands stacked above a curved green earth at the bottom, bands in gentle gradient tints from light blue near the ground to pale violet at the top, a few small glowing dots in the top band, accurate proportions with the lowest band thinnest, every band clearly separated, empty space reserved on the left side of each band, white or very light tint background, no labels, no arrows with text, soft key light from the top left, saturated blue and gold palette with warm orange accents, no text, no letters, no numbers, no logos, clean minimal composition, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes.",
+      "must_show": [
+        "five stacked bands of air",
+        "curved earth at the bottom",
+        "empty space on the left for labels"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "arrows with text"
+      ],
+      "alt": {
+        "en": "Five soft bands of air stacked above the curved earth, the outermost band at the top.",
+        "hi": "धरती के ऊपर एक-दूसरे पर रखी पाँच नरम परतें; सबसे बाहरी परत सबसे ऊपर।"
+      },
+      "used_by": [
+        "geography.climatology.atmosphere-layers:dd:02",
+        "geography.climatology.atmosphere-layers:dd:05",
+        "geography.climatology.atmosphere-layers:dd:07",
+        "geography.climatology.atmosphere-layers:dd:08",
+        "geography.climatology.atmosphere-layers:dd:12",
+        "geography.climatology.atmosphere-layers:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e2aa242ee6d4dfb0caa5378ba8d79f92ba65c26448edcee3c4dd40fd8e7a7855",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 27354,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      },
+      "label_anchors": [
+        {
+          "id": "exosphere",
+          "x": 0.12,
+          "y": 0.15
+        },
+        {
+          "id": "thermosphere",
+          "x": 0.12,
+          "y": 0.32
+        },
+        {
+          "id": "mesosphere",
+          "x": 0.12,
+          "y": 0.48
+        },
+        {
+          "id": "stratosphere",
+          "x": 0.12,
+          "y": 0.62
+        },
+        {
+          "id": "troposphere",
+          "x": 0.12,
+          "y": 0.74
+        }
+      ]
+    },
+    {
+      "id": "img.climatology.meteor-mesosphere",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A bright meteor streaking through a deep blue sky with a fiery trail, a few people below looking up. Shows meteors burning up in the mesosphere. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a bright shooting star streaking across a gentle deep blue upper sky, the streak glowing orange and fading into small sparkling trail dots, a few soft rounded clouds far below at the bottom edge, one clear focal point, soft gradient background in dusky blue to lavender, rounded simplified scenery, soft key light from the top left, saturated blue and gold palette with warm orange accents, no text, no letters, no numbers, no logos, clean minimal composition, centred, generous padding, Indian context where people appear. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes.",
+      "must_show": [
+        "meteor with a bright trail",
+        "deep blue sky",
+        "people looking up"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A bright meteor streaks across a deep blue sky while people below look up.",
+        "hi": "गहरे नीले आकाश में एक चमकीली उल्का गुज़र रही है, नीचे लोग ऊपर देख रहे हैं।"
+      },
+      "used_by": [
+        "geography.climatology.atmosphere-layers:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e1a56fcef2d1aabfeb138ba5e3c0bb731936f3a5f9c9b95e95d36938f61fe6f3",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 20774,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.ozone-shield",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Sunlight rays striking a translucent pale blue arc of ozone high above a small curved earth. Shows ozone absorbing ultraviolet light in the stratosphere. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of bright sunlight rays hitting a translucent pale blue band of ozone high in the sky, the band glowing softly where it absorbs the rays, a small curved green earth at the bottom edge, one clear focal point, soft gradient background in pale sky blue, rounded simplified shapes, soft key light from the top left, saturated blue and gold palette with warm orange accents, no text, no letters, no numbers, no logos, clean minimal composition, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes.",
+      "must_show": [
+        "sun rays",
+        "pale blue ozone arc",
+        "small curved earth"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Sunlight rays strike a pale translucent arc of ozone high above the curved earth.",
+        "hi": "सूर्य की किरणें धरती के ऊपर पारदर्शी ओज़ोन की हल्की नीली मेहराब से टकराती हैं।"
+      },
+      "used_by": [
+        "geography.climatology.atmosphere-layers:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "19a78ad3b879de03b52023f0fdb6fc6045977d174e7cdc6a4db4bd31b5bc22db",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 16014,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.pressure-belts-globe",
+      "kind": "diagram",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "A schematic diagram of soft bands of pressure around a round earth: one band at the equator, one on each side near 30 degrees north and south, and caps at the poles. Schematic, not to scale. The bands carry no labels; the card text gives the latitudes. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a clear educational diagram of a round green earth seen from the side, with four soft horizontal bands wrapping around it: one band at the equator, one band on each side at about 30 degrees north and south, and bands near the north and south poles; the bands are in gentle gradient tints of blue and gold, with small soft curved arrows of air between the bands; accurate proportions, every band clearly separated, empty space reserved on the left side of the picture for labels, white or very light tint background, no labels, no text, no letters, no numbers, no logos, soft key light from the top left, saturated blue and gold palette with warm orange accents, clean minimal composition, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes.",
+      "must_show": [
+        "bands around the earth",
+        "band at the equator",
+        "bands near 30 degrees north and south",
+        "polar caps"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Soft bands wrap a round earth: one at the equator, two near 30 degrees north and south, and caps at the poles.",
+        "hi": "एक गोल धरती के चारों ओर नरम पट्टियाँ: एक भूमध्य रेखा पर, दो 30 डिग्री उत्तर और दक्षिण के पास, और ध्रुवों पर टोपियाँ।"
+      },
+      "used_by": [
+        "geography.climatology.climate-classification:dd:02",
+        "geography.climatology.pressure-winds:dd:02",
+        "geography.climatology.pressure-winds:dd:03",
+        "geography.climatology.pressure-winds:dd:09",
+        "geography.climatology.pressure-winds:dd:10",
+        "geography.climatology.pressure-winds:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "425b239a7569110ff55bb8d3a48b720d3b4e16bdbd2348532d3a582f877e07b2",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 23098,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.rising-air-equator",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A lush equatorial forest under bright sun, with warm moist air rising into a tall rain cloud above the trees. Teaches that air rises at the equatorial low, where rain is heavy. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a lush green equatorial forest under a bright sun, warm moist air rising in soft white columns that build into tall heavy rain clouds above, the air at ground level still and calm, one clear focal point, soft gradient background in pale sky blue to warm cream, rounded simplified trees, soft key light from the top left, saturated blue and gold palette with warm orange accents, no text, no letters, no numbers, no logos, clean minimal composition, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes.",
+      "must_show": [
+        "lush forest",
+        "rising warm air",
+        "tall rain cloud",
+        "bright sun"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A forest under bright sun. Warm air rises and builds a tall rain cloud above the trees.",
+        "hi": "तेज़ धूप में एक जंगल। गर्म हवा ऊपर उठकर पेड़ों के ऊपर एक ऊँचा वर्षा-बादल बनाती है।"
+      },
+      "used_by": [
+        "geography.climatology.climate-classification:dd:10",
+        "geography.climatology.pressure-winds:dd:01",
+        "geography.climatology.pressure-winds:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "97481b60faafe57ee2d4525e8a0b8230aeaacf1b0fd7a6bedb483762a73031fb",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 45818,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.sinking-dry-air",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A dry desert plain under a clear blue sky with no clouds. Teaches the clear, dry sky of the horse latitudes. The image does not draw the sinking motion; the card explains it. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a sunny dry desert plain under a clear deep blue sky with no clouds, soft pale air sinking gently downward toward the sand, rounded sand dunes and one small dry shrub, one clear focal point, soft gradient background in pale blue to pale gold, rounded simplified shapes, soft key light from the top left, saturated blue and gold palette with warm orange accents, Indian desert context, no text, no letters, no numbers, no logos, clean minimal composition, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes.",
+      "must_show": [
+        "clear blue sky",
+        "no clouds",
+        "dry desert plain"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A dry desert plain under a clear blue sky, with no clouds.",
+        "hi": "साफ़ नीले आसमान के नीचे एक शुष्क रेगिस्तानी मैदान, जिसमें कोई बादल नहीं।"
+      },
+      "used_by": [
+        "geography.climatology.climate-classification:dd:08",
+        "geography.climatology.climate-classification:dd:14",
+        "geography.climatology.climate-classification:dd:15",
+        "geography.climatology.pressure-winds:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "fdf4a6cbb5619095f611a4ab4195a2cc0941fe1df6cd9330d9403485c7c0ec09",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 15098,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.loo-plain",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A hot dry north Indian plain in summer: golden fields, trees bending in a strong dusty wind, heat shimmer over the ground. No people. Teaches the loo as a hot dry summer wind. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a hot dry north Indian plain in summer: golden wheat stubble fields, a line of rounded trees bending in a strong dusty hot wind, soft heat shimmer rising from the ground, a pale sun high in a bright sky, a distant village with simple rounded houses, one clear focal point, soft gradient background in pale gold to warm orange, rounded simplified scenery, no people, soft key light from the top left, saturated blue and gold palette with warm orange accents, no text, no letters, no numbers, no logos, clean minimal composition, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes.",
+      "must_show": [
+        "golden fields",
+        "trees bending in the wind",
+        "heat shimmer",
+        "hot summer light"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A hot summer plain with dry golden fields. Trees bend in a strong, dusty wind.",
+        "hi": "गर्मी का एक तपता मैदान, सूखे सुनहरे खेत। तेज़, धूल भरी हवा में पेड़ झुक रहे हैं।"
+      },
+      "used_by": [
+        "geography.climatology.climate-classification:dd:06",
+        "geography.climatology.pressure-winds:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "8fac6b4753f911bef5ef502dce3031c5c61ecdd53edb3396fb0dcaa58aca4787",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 103340,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.mountain-warm-wind",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A snowy mountain range: moist air rises the windward slope and forms cloud at the top, and a warm dry breeze comes down the far (lee) side into a clear valley. Teaches the foehn and chinook. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a snowy mountain range: moist wind rising up the windward slope with soft white cloud forming at the top, and the same air dropping down the far leeward side as a warm dry breeze into a bright clear valley with a few rounded pine trees, one clear focal point, soft gradient background in pale sky blue, rounded simplified shapes, soft key light from the top left, saturated blue and gold palette with warm orange accents, no text, no letters, no numbers, no logos, clean minimal composition, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes.",
+      "must_show": [
+        "snowy mountain",
+        "cloud on the windward side",
+        "warm dry wind on the lee side",
+        "clear valley"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A snowy mountain. Moist air forms cloud on one side, and a warm dry wind falls down the far side.",
+        "hi": "बर्फ़ीला पहाड़। एक ओर नम हवा ऊपर उठकर बादल बनाती है, और दूसरी ओर से गर्म शुष्क हवा नीचे उतरती है।"
+      },
+      "used_by": [
+        "geography.climatology.pressure-winds:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "872b0f132f4b03a323821cae1c4b2c10985f21d55e15140d55d9d6bb9841e7a0",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 36780,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.cloud-nuclei",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the clouds and rainfall idea in the card. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a close-up of tiny floating specks of dust, smoke and sea salt in clear air, with small round water droplets condensed and clinging around each speck, the specks shown as soft grey and white beads, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, soft blue and white palette with warm gold accents, a very light blue gradient background, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, arrows, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes. Subject family is 'history' because geography is not in the schema enum (owner decision pending).",
+      "must_show": [
+        "floating dust, smoke and sea-salt specks",
+        "water droplets condensed on the specks"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "arrows"
+      ],
+      "alt": {
+        "en": "Tiny specks of dust and salt float in clear air, with water droplets forming on them.",
+        "hi": "हल्के नीले आकाश में धूल और नमक के छोटे कण तैर रहे हैं, और उन पर पानी की बूँदें बन रही हैं।"
+      },
+      "used_by": [
+        "geography.climatology.clouds-precipitation:dd:01",
+        "geography.climatology.clouds-precipitation:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "44813da38805666a42c34b28bab52ff3a4bf6bb8d87f45411d06fec12d1d703a",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 22414,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.cold-glass-dew",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the clouds and rainfall idea in the card. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a tall cold glass of water on a warm wooden table in a sunny Indian kitchen, with fine water droplets condensed on the outside of the glass and a small wet ring on the table below it, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, soft blue and cream palette with warm wood tones, a warm cream background, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, arrows, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes. Subject family is 'history' because geography is not in the schema enum (owner decision pending).",
+      "must_show": [
+        "cold glass of water",
+        "water droplets condensed on the outside of the glass",
+        "wet ring on the table"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "arrows"
+      ],
+      "alt": {
+        "en": "A cold glass has water droplets forming on its outside, and a wet ring on the table below.",
+        "hi": "ठंडे गिलास के बाहर पानी की बूँदें बन रही हैं, और नीचे मेज़ पर गीला घेरा है।"
+      },
+      "used_by": [
+        "geography.climatology.clouds-precipitation:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "4b46fddb9192861832979657e1f821190f4f724916cc0c3a272e8b9f1a4a069f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 33154,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.dew-fog-morning",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the clouds and rainfall idea in the card. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a green grassy field at dawn with dew drops on each blade of grass, and a thin low layer of white mist resting just above the ground across the field, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, soft green, pale blue and white palette, a pale morning sky gradient background, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, arrows, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes. Subject family is 'history' because geography is not in the schema enum (owner decision pending).",
+      "must_show": [
+        "grass blades with dew drops",
+        "thin mist low over the field"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "arrows"
+      ],
+      "alt": {
+        "en": "Dew drops on the grass at dawn, with a thin mist resting just above the field.",
+        "hi": "सुबह घास की पत्तियों पर ओस की बूँदें हैं, और खेत के ऊपर हल्की धुंध है।"
+      },
+      "used_by": [
+        "geography.climatology.clouds-precipitation:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "f282e90eeb5730bc34426b113cc8261e3544c2aec543526da44021637e47a76d",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 76090,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.cloud-levels",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the clouds and rainfall idea in the card. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a side view of the sky in layers: thin feathery white ice clouds high up, a band of soft puffy white-grey clouds in the middle, a flat low grey cloud sheet near the ground hills, and one tall heap cloud rising at one side. Keep the empty space beside each layer clear for labels, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, soft blue and white palette with grey accents, a pale sky blue gradient background, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, arrows, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes. Subject family is 'history' because geography is not in the schema enum (owner decision pending).",
+      "must_show": [
+        "thin high cloud",
+        "puffy middle cloud",
+        "flat low cloud layer near the hills"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "arrows"
+      ],
+      "alt": {
+        "en": "Three cloud layers at different heights: a thin high cloud, a puffy middle cloud, and a flat low layer above the hills.",
+        "hi": "तीन ऊँचाइयों पर बादलों की परतें: ऊपर पतला बादल, बीच में फूला बादल, और पहाड़ियों के ऊपर चपटी निचली परत।"
+      },
+      "used_by": [
+        "geography.climatology.clouds-precipitation:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "35e6430d3ae341b61e51630865cd7307eea0921deef38b087fb7457efb43622e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 12642,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.cloud-shapes",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the clouds and rainfall idea in the card. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of four distinct cloud shapes side by side in one sky: a thin wispy feathery cloud, a fluffy heap-shaped cloud with a flat base, a flat grey layered sheet cloud, and a dark dense rain cloud, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, soft blue, white and grey palette, a pale sky blue gradient background, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, arrows, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes. Subject family is 'history' because geography is not in the schema enum (owner decision pending).",
+      "must_show": [
+        "wispy feathery cloud",
+        "heap-shaped cloud with flat base",
+        "flat layered sheet cloud",
+        "dark dense cloud"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "arrows"
+      ],
+      "alt": {
+        "en": "Four cloud shapes side by side: a wispy feathery cloud, a heap-shaped cloud, a layered sheet and a dark dense cloud.",
+        "hi": "एक साथ चार तरह के बादल: पंखनुमा पतला बादल, ढेर जैसा बादल, परतदार चादर और गहरा सघन बादल।"
+      },
+      "used_by": [
+        "geography.climatology.clouds-precipitation:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "3df08199bcc7ba231f8cf16717f613efaff8d1ecf1bb59395811abb3924802ab",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 14290,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.hail-storm",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the clouds and rainfall idea in the card. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a tall storm cloud with a flat anvil top, a column of strong rising air inside it shown by stacked soft cloud bands, and small round white hailstones with icy rings in the upper cold part of the cloud, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, deep blue, slate grey and white palette, a soft dusky blue gradient background, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, arrows, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes. Subject family is 'history' because geography is not in the schema enum (owner decision pending).",
+      "must_show": [
+        "tall storm cloud with flat top",
+        "rising air column inside the cloud",
+        "hailstones in the upper cold part"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "arrows"
+      ],
+      "alt": {
+        "en": "A tall storm cloud with a flat top and hailstones forming in its upper part.",
+        "hi": "एक ऊँचा तूफ़ानी बादल, जिसका ऊपरी भाग सपाट है, और ऊपरी ठंडे भाग में ओले बन रहे हैं।"
+      },
+      "used_by": [
+        "geography.climatology.clouds-precipitation:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5f7d3e211eb63bf6b86430e4f91d4a599e6d077986caf2e94915b9cb3fbf19a5",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 14236,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.convectional-rain",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the clouds and rainfall idea in the card. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a flat sunny plain with reddish brown soil heated by the sun, warm moist air rising off the ground into one tall cumulonimbus cloud, a short heavy rain shower falling only under that cloud, and a clear sky over the rest of the plain, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm gold, brown and sky blue palette, a pale sky blue to warm cream background, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, arrows, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes. Subject family is 'history' because geography is not in the schema enum (owner decision pending).",
+      "must_show": [
+        "sunny plain with heated soil",
+        "single tall cumulonimbus cloud",
+        "short shower falling only under the cloud"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "arrows"
+      ],
+      "alt": {
+        "en": "On a sunny plain, one tall cloud drops a short heavy shower on the ground beneath it.",
+        "hi": "धूप वाले मैदान में एक ऊँचा बादल अपने नीचे ही एक छोटी भारी बौछार गिरा रहा है।"
+      },
+      "used_by": [
+        "geography.climatology.clouds-precipitation:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "ccb5fb4d90d440dfb3ae47c7d6c348d7baaedcf4cb8830884b8b4c905a157d77",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 36670,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.orographic-rain",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the clouds and rainfall idea in the card. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a tall mountain ridge in profile across the centre of the picture, its left windward slope green and wet, a thick grey rain cloud piled directly against that left slope and rain falling onto the slope itself, the right leeward side of the ridge brown, dry and sunny with a clear pale sky above it, soft key light from the top left, gentle ambient occlusion, soft green, brown and blue palette, a pale blue gradient background, no sea, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, arrows, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes. Subject family is 'history' because geography is not in the schema enum (owner decision pending).",
+      "must_show": [
+        "mountain ridge in profile",
+        "wet windward slope with rain",
+        "dry sunny leeward side"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "arrows"
+      ],
+      "alt": {
+        "en": "A mountain ridge: a cloud over the wet windward slope drops rain, and the far side is dry and sunny.",
+        "hi": "पर्वत श्रेणी: गीली पवनमुखी ढलान के ऊपर बादल वर्षा दे रहा है, और दूसरी ओर का भाग सूखा व धूप वाला है।"
+      },
+      "used_by": [
+        "geography.climatology.clouds-precipitation:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "3633bcc416ef01746c06cf7807859f456f2f03029acc22a55ebb4b158028ef60",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 72840,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.frontal-rain",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the clouds and rainfall idea in the card. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a wide landscape with a sloping boundary where a wedge of cold dense air sits low on the ground and a warm lighter air mass rides up above it, forming a long band of layered grey clouds and gentle widespread drizzle over a large area, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, soft grey, blue and warm orange palette, a pale grey-blue gradient background, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, arrows, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted shapes. Subject family is 'history' because geography is not in the schema enum (owner decision pending).",
+      "must_show": [
+        "sloping boundary between warm and cold air",
+        "long band of layered cloud",
+        "gentle widespread rain"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "arrows"
+      ],
+      "alt": {
+        "en": "A long layered cloud band over a sloping boundary, with gentle rain over a wide area.",
+        "hi": "एक लंबी परतदार बादल-पट्टी, जो एक ढलवाँ सीमा के ऊपर है, और विस्तृत क्षेत्र पर हल्की वर्षा।"
+      },
+      "used_by": [
+        "geography.climatology.clouds-precipitation:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "2e43bf3d9f2e21c3cf94055c2de547e9e9d9b4badef3fb48e0ca26da321bf70e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 15314,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.cyclone-warm-sea-birth",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the cyclone idea in the cards that use it. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a calm warm tropical sea under bright sunshine, with a cluster of tall rounded storm clouds building up over the water far from any coast, the sea surface glowing turquoise, moist air rising from the warm water into a growing cloud cluster, one clear focal point, soft gradient background in pale sky blue, rounded simplified scenery, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian Ocean context, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs. Subject family is 'history' because geography is not in the schema enum (owner decision pending).",
+      "must_show": [
+        "warm turquoise sea",
+        "one tall cloud building over the water",
+        "no land in view"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "arrows"
+      ],
+      "alt": {
+        "en": "Warm turquoise sea under sunshine, with one tall cloud building up over the water far from land.",
+        "hi": "धूप में गर्म नीला समुद्र, जिसके ऊपर दूर तट से दूर एक ऊँचा बादल बन रहा है।"
+      },
+      "used_by": [
+        "geography.climatology.cyclones:dd:02",
+        "geography.climatology.cyclones:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "3f6415754a1c6745b5ce66170640357985e04ed122835e248eb453a1e81bed57",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 41846,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.cyclone-eye-cutaway",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the cyclone idea in the cards that use it. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D cutaway illustration of a mature tropical cyclone seen from the side over the ocean, showing a calm clear eye at the centre with gently sinking air, a thick ring of towering dark clouds with heavy rain around the eye, and softer spiral bands of cloud spreading outward, rounded friendly shapes, one clear focal point, soft gradient background in pale sky blue, soft 3D illustration, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs. Subject family is 'history' because geography is not in the schema enum (owner decision pending).",
+      "must_show": [
+        "calm clear eye at the centre",
+        "thick ring of cloud around the eye",
+        "spiral cloud bands outside"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "arrows"
+      ],
+      "alt": {
+        "en": "A round cyclone over the sea, with a calm eye at the centre, a thick ring of cloud around it and spiral cloud bands outside.",
+        "hi": "समुद्र के ऊपर एक गोल चक्रवात: बीच में शांत चक्षु, उसके चारों ओर मोटी बादल-भित्ति, और बाहर सर्पिल बादल-फीते।"
+      },
+      "used_by": [
+        "geography.climatology.cyclones:dd:01",
+        "geography.climatology.cyclones:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "4e15cdb05d4a8d9a8824c00ca9fbf5685cffab95dae9c615dc93dced16e04e0f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 27296,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.cyclone-landfall-coast",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the cyclone idea in the cards that use it. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of an Indian coastline at dusk: a small fishing boat with a painted wooden hull on pale sand, a few coconut palms, low whitewashed houses with flat roofs and small courtyards behind the beach, and a storm cloud over the sea that is breaking up into smaller clouds as it reaches the land, the sky clearing above the coast, rounded simplified scenery, one clear focal point, soft gradient background in pale sky blue, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, no people, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs. Subject family is 'history' because geography is not in the schema enum (owner decision pending).",
+      "must_show": [
+        "storm cloud over the sea breaking up over land",
+        "palm trees",
+        "whitewashed houses with flat roofs",
+        "painted wooden boat on sand"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "arrows"
+      ],
+      "alt": {
+        "en": "A storm cloud over the sea breaks up as it reaches a coastal village with palm trees and a painted boat on the sand.",
+        "hi": "समुद्र के ऊपर का तूफ़ानी बादल तट तक पहुँचकर बिखर रहा है; पास में ताड़ के पेड़, रेत पर रंगी हुई नाव और सफ़ेद घर।"
+      },
+      "used_by": [
+        "geography.climatology.cyclones:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5b001c36d888e0e8f0d240c1e162eee42067bf3e41649c459753cf6c367e0815",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 58198,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.temperate-front-pair",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the cyclone idea in the cards that use it. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a mid-latitude weather system over open countryside: a cold air mass and a warm air mass meeting along a sloping boundary, a wide swirl of layered cloud above the boundary with a band of thin high cloud ahead of it and a thicker cloud band behind it, a simple scene showing two air masses meeting, rounded simplified scenery, soft gradient background in pale sky blue, one clear focal point, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, no people, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs. Subject family is 'history' because geography is not in the schema enum (owner decision pending).",
+      "must_show": [
+        "spiral cloud system",
+        "long band of cloud along a sloping edge",
+        "rolling green hills"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "arrows"
+      ],
+      "alt": {
+        "en": "Rolling green hills under a spiral cloud system, with a long band of cloud along a sloping edge where two air masses meet.",
+        "hi": "हरी लहरदार पहाड़ियों के ऊपर सर्पिल बादल-तंत्र; एक ढलवाँ किनारे पर बादलों की लंबी पट्टी, जहाँ दो वायुराशियाँ मिलती हैं।"
+      },
+      "used_by": [
+        "geography.climatology.cyclones:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e3d1e9300ace98a73fdf1080dc3af06931540478c1deb22705940e93853bdb4b",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 46088,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.koeppen-rainforest-af",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "The Af rainforest type: a dense green tropical rainforest canopy with heavy rain falling into a wide brown river. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a dense green tropical rainforest beside a wide brown river, heavy rain falling in long streaks from a low grey-green sky, thick rounded tree canopies with broad leaves and hanging vines, a few large wet leaves in the foreground, one clear focal point on the rain and the river. one clear focal point, a simple scene showing rainforest rain every month, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated green palette with deep blue water accents, soft gradient background in pale sky blue, rounded simplified scenery, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "rain",
+        "rainforest canopy",
+        "river",
+        "broad leaves"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A dense green rainforest beside a wide brown river, with heavy rain falling from a low sky.",
+        "hi": "घना हरा वर्षावन, चौड़ी भूरी नदी के किनारे, नीचे आकाश से भारी वर्षा।"
+      },
+      "used_by": [
+        "geography.climatology.climate-classification:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "ffff7447576e42eae85530f85278719dadce7ac728ffe97afd16085551b73bd6",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 71610,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.koeppen-monsoon-coast-am",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "The Am monsoon type: a South Asian coast in the wet season, dark monsoon clouds over the sea, coconut palms and flooded green fields. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a South Asian coast in the monsoon season, tall dark grey monsoon clouds rolling in over a blue-green sea, coconut palms bending in the wind, flooded green paddy fields in the foreground with water reflecting the sky, one clear focal point on the arriving rain clouds. one clear focal point, a simple scene showing a monsoon coast with a short dry season, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated green and slate blue palette with warm gold accents, soft gradient background in pale sky blue, rounded simplified scenery, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "monsoon clouds",
+        "sea",
+        "coconut palms",
+        "flooded fields"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Dark monsoon clouds over a South Asian coast, with coconut palms and flooded green paddy fields.",
+        "hi": "दक्षिण एशिया का तट, समुद्र पर काले मानसून बादल, नारियल के पेड़ और जलमग्न हरे खेत।"
+      },
+      "used_by": [
+        "geography.climatology.climate-classification:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0fadc6c9e660af5b30084bed6967c64d4efbcec5743e0b6b1a4d878448b05646",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 119458,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.koeppen-savanna-aw",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "The Aw savanna type: tall dry golden grass, a few scattered flat-topped trees, dry cracked ground, a wide bright sky. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a tropical savanna with tall dry golden grass, a few scattered flat-topped acacia trees, dry cracked earth in the foreground and a wide pale blue sky with one small white cloud, warm late-afternoon light, one clear focal point on the trees and the dry grass. one clear focal point, a simple scene showing a wet-and-dry savanna, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated gold and warm ochre palette with green accents, soft gradient background in warm pale gold, rounded simplified scenery, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "dry golden grass",
+        "flat-topped trees",
+        "dry ground",
+        "wide sky"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A savanna of dry golden grass with a few flat-topped trees under a wide pale sky.",
+        "hi": "सूखी सुनहरी घास का सवाना, कुछ छत्राकार पेड़, चौड़ा हल्का आकाश।"
+      },
+      "used_by": [
+        "geography.climatology.climate-classification:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "daab2504a7507dc5d08f6ef2a033eb966fad4ca1e50f8a1e419890087f356a09",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 124960,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.koeppen-group-bands",
+      "kind": "image",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "The five Koeppen groups as latitude bands around a globe: five soft horizontal bands of different colours wrapping a round earth, no labels. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a round earth seen from slightly above the equator, wrapped by five soft horizontal colour bands that follow the lines of latitude: a green band across the equator, two sandy yellow bands in the subtropics, two pale blue-grey bands towards the poles, the bands clearly separated with clean edges and empty space between them. a clear educational diagram of soft latitude bands around a globe, accurate sphere shading, every band clearly separated, no labels, no arrows with text, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated green, sand and blue palette, plain flat very light grey background, rounded simplified scenery, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "round earth",
+        "five horizontal bands",
+        "green equatorial band",
+        "sandy subtropical bands",
+        "pale polar bands"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A round earth wrapped in five soft horizontal colour bands that follow the lines of latitude.",
+        "hi": "गोल पृथ्वी पर पाँच मुलायम क्षैतिज रंगीन पट्टियाँ, अक्षांश रेखाओं के अनुसार।"
+      },
+      "used_by": [
+        "geography.climatology.climate-classification:dd:01",
+        "geography.climatology.climate-classification:dd:03",
+        "geography.climatology.climate-classification:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "ec7b8b00dab1c63a97d5452050628370a8fe2181e5c88c15efb0402daf68bf19",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 14590,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.koeppen-mediterranean-cs",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "The Cs Mediterranean type in summer: a dry golden hillside of olive trees above a blue sea, clear cloudless sky. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a Mediterranean coast in a dry summer, a golden dry hillside with rounded olive trees and low grey-green shrubs, a calm deep blue sea below, a clear cloudless pale blue sky, warm sunlight, one clear focal point on the olive trees above the water. one clear focal point, a simple scene showing a dry Mediterranean summer, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated gold and sea blue palette with olive green accents, soft gradient background in pale blue, rounded simplified scenery, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "olive trees",
+        "dry golden hillside",
+        "blue sea",
+        "cloudless sky"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A dry golden hillside with olive trees above a calm blue sea under a cloudless summer sky.",
+        "hi": "शुष्क सुनहरी पहाड़ी पर जैतून के पेड़, नीचे शांत नीला समुद्र, बादलरहित आकाश।"
+      },
+      "used_by": [
+        "geography.climatology.climate-classification:dd:17"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5f6a97900cdfe8f6eec57bc12ba2339a98b0a2631e19ddc5d52f0598dfdd189d",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 58102,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.koeppen-humid-subtropical-cfa",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "The Cfa humid subtropical type: green broadleaf trees and wet paddy fields under a warm hazy summer sky with soft rain. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a humid subtropical eastern coast in summer, lush green broadleaf trees and bright green paddy fields, soft warm rain falling from a hazy pale sky, a low rounded hill behind, wet leaves shining in the foreground, one clear focal point on the green fields and the rain. one clear focal point, a simple scene showing rain in every season, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated green palette with warm gold accents, soft gradient background in pale sky blue, rounded simplified scenery, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "broadleaf trees",
+        "green paddy fields",
+        "soft rain",
+        "hazy sky"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Green broadleaf trees and wet paddy fields under a warm hazy sky with soft rain.",
+        "hi": "हरे चौड़ी पत्ती के पेड़ और गीले धान के खेत, गर्म धुंधले आकाश से हल्की वर्षा।"
+      },
+      "used_by": [
+        "geography.climatology.climate-classification:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "9019f5d4a0cd7c15fd02e620404551967aec35a51c7b1cc15f917a659f9d90b5",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 83116,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.koeppen-snow-forest-df",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "The Df cold continental type: a snow-covered conifer forest under a heavy grey winter sky. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a snowy coniferous forest in deep winter, tall dark green spruce trees loaded with thick white snow, deep untouched snow on the ground, a heavy pale grey sky, soft falling snowflakes, one clear focal point on the snow-laden trees. one clear focal point, a simple scene showing a long snowy winter, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated cool blue and white palette with deep green accents, soft gradient background in pale grey blue, rounded simplified scenery, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "conifer trees",
+        "thick snow",
+        "grey sky",
+        "falling snow"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A conifer forest under thick snow, with deep snow on the ground and a heavy grey winter sky.",
+        "hi": "गहरी बर्फ़ से ढका शंकुधर वन, ज़मीन पर मोटी बर्फ़, भारी धूसर शीतकालीन आकाश।"
+      },
+      "used_by": [
+        "geography.climatology.climate-classification:dd:19"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "35d146470d3d7014557c6faada62d2a1faa75896fbe738122ac816ea4db8136b",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 57416,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.koeppen-tundra-et",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "The ET tundra type: flat mossy ground with small shrubs and patches of old snow under a low pale sun. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a wide flat tundra in the short polar summer, low mossy green and brown ground cover, a few small rounded shrubs and lichen patches, thin patches of old white snow in the hollows, a very low pale sun near the horizon and a wide pale sky, one clear focal point on the low plants and the snow patches. one clear focal point, a simple scene showing frozen ground with only low plants, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated moss green and brown palette with pale blue accents, soft gradient background in pale silver blue, rounded simplified scenery, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "low mossy plants",
+        "small shrubs",
+        "patches of snow",
+        "low sun"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Flat mossy tundra ground with small shrubs and patches of old snow under a low pale sun.",
+        "hi": "समतल काईदार टुंड्रा, छोटी झाड़ियाँ और पुरानी बर्फ़ के टुकड़े, नीचा हल्का सूर्य।"
+      },
+      "used_by": [
+        "geography.climatology.climate-classification:dd:20"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "df2fb4f8d70e75ba0d226ee3904778728371bfdd3a003a2f2e65b81ca3e2891d",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 83746,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.koeppen-icecap-ef",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "The EF ice cap type: an endless white and pale blue ice sheet with deep crevasses under a clear cold sky. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a vast polar ice sheet stretching to the horizon, white and pale blue ice with long deep blue crevasses cutting across it, wind-sculpted snow ridges, no plants and no buildings, a clear pale cold sky with a low white sun, one clear focal point on the crevasse field. one clear focal point, a simple scene showing snow and ice that never melt, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated ice blue and white palette, soft gradient background in pale ice blue, rounded simplified scenery, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "ice sheet",
+        "crevasses",
+        "snow ridges",
+        "clear cold sky"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A vast white and pale blue ice sheet with deep crevasses under a clear cold sky.",
+        "hi": "विशाल सफ़ेद और हल्की नीली हिमचादर, गहरी दरारें, साफ़ ठंडा आकाश।"
+      },
+      "used_by": [
+        "geography.climatology.climate-classification:dd:21"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "daeed626527a0611c40173f859c9e784062cfa761631a4f83941d556a451b570",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 35134,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.jet-stream-ribbon",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A blue and gold ribbon of fast wind streaming left to right high above a globe, with small arrows along the ribbon showing west to east. Teaches that a jet stream is a narrow fast band of wind. Reviewed: no text, correct direction, no clutter. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a bright ribbon of fast wind streaming from left to right high above a rounded globe of the Earth, the ribbon drawn as flowing translucent blue and gold bands with small arrows along it pointing right, fluffy white clouds far below, one clear focal point, soft gradient background in pale sky blue, rounded simplified scenery, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, saturated blue and gold palette with warm orange accents, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "fast wind ribbon",
+        "arrows west to east",
+        "globe"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos"
+      ],
+      "alt": {
+        "en": "A blue and gold ribbon of fast wind flows from left to right above a globe. Arrows show its direction.",
+        "hi": "ग्लोब के ऊपर नीले और सुनहरे रंग की तेज़ पवन की एक पट्टी बाईं से दाईं ओर बहती है। तीरें उसकी दिशा दिखाते हैं।"
+      },
+      "used_by": [
+        "geography.climatology.jet-streams-elnino:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "8f6d8a7c55b077b8a23da6fe4df2b41e9568ad6bb3208d934da66d7d99f9cc85",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 44344,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.jet-stream-latitudes",
+      "kind": "image",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "A simple globe with a white polar cap at the top, an orange equator band, and two blue wind bands above it at different latitudes, each with a gold arrow pointing right (west to east). Teaches that the polar front jet and the subtropical jet sit at different latitudes. Review note: stylised globe, not to scale; the bands show latitude position only. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D stylised educational diagram on a plain white background: a simple rounded cartoon globe slice shown from the side, the polar cap at the top-left with white ice, the equator at the bottom-right in warm orange, and above the globe two separate thick glowing blue ribbon-shaped wind bands with small gold arrows pointing to the right: the upper band is high above the mid-latitudes, the lower band sits lower and closer to the tropics; no real satellite photo, no detailed map of continents, flat rounded shapes, clear empty space around each part, accurate proportions, no labels, no text, no letters, no numbers, no logos, soft key light from the top left, saturated blue and gold palette with warm orange accents, centred, generous padding. Avoid: text, watermark, logo, letters, numbers, photorealism, satellite imagery, clutter, harsh shadows.",
+      "must_show": [
+        "polar cap",
+        "two wind bands at different latitudes",
+        "arrows west to east"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos"
+      ],
+      "alt": {
+        "en": "A simple globe with a white polar cap, an orange equator band, and two blue wind bands above it. Each band has an arrow pointing right.",
+        "hi": "एक सरल ग्लोब जिसके ऊपरी भाग पर सफ़ेद ध्रुवीय बर्फ़ है, बीच में नारंगी भूमध्य पट्टी है, और ऊपर दो नीली पवन पट्टियाँ हैं, हर एक पर दाईं ओर तीर।"
+      },
+      "used_by": [
+        "geography.climatology.jet-streams-elnino:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "08985b4482a2775a365947ceb0b730724b99cffd7e0933232cadcfa5fe5c8667",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 24144,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.tropical-easterly-jet",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "India with the Himalayas along the top edge, and a broad blue-gold ribbon of fast wind high over the peninsula flowing from right to left, with arrows pointing west. Teaches that the tropical easterly jet blows from the east over southern Asia in summer. Reviewed: outline of India and the Himalayas, no text. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of the Indian subcontinent seen from above at a slant, with the Arabian Sea on the left, the Bay of Bengal on the right and the Himalayas as a soft white ridge along the top edge; a broad, glowing blue-gold ribbon of fast wind high above the peninsula, flowing from right to left, with small gold arrows along it pointing left (from east to west); a few soft white monsoon clouds below the ribbon over the sea; one clear focal point, soft gradient background in pale sky blue, rounded simplified scenery, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, saturated blue and gold palette with warm orange accents, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "India outline",
+        "Himalayas",
+        "wind ribbon flowing west"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos",
+        "storm swirls"
+      ],
+      "alt": {
+        "en": "India and the Himalayas seen from above, with a blue wind ribbon flowing from right to left high over the peninsula. Arrows point west.",
+        "hi": "ऊपर से दिखता भारत और हिमालय, प्रायद्वीप के ऊपर दाईं से बाईं ओर बहती नीली पवन पट्टी। तीर पश्चिम की ओर हैं।"
+      },
+      "used_by": [
+        "geography.climatology.jet-streams-elnino:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "b8f9f49ec3b7aaf287f549eb5c031f8322596eb3128f43f79fa6aee50f36543f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 35818,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.walker-normal-year",
+      "kind": "image",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "The tropical Pacific in a normal year: trade wind arrows point west along the equator, a warm orange pool with a rain cloud sits near Indonesia on the left, and the coast of South America on the right is cool. Teaches the normal Walker circulation and the Peruvian upwelling. Review note: a small swirl in the open sea on the lower right can read as a storm; the lesson text says it is upwelling, not a storm. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D educational diagram of the tropical Pacific Ocean seen from above at a slant, normal year: a bright warm orange glow of warm sea water piled up on the left side near islands of Indonesia, with a big puffy white rain cloud and rising warm air over those islands; the sea on the right side near the coast of South America is cool blue, with small upwelling swirls showing cold water rising to the surface; large simple gold arrows along the equator pointing from right to left showing the steady trade winds blowing west; soft gradient background in pale sky blue, rounded simplified shapes, one clear focal point, clean minimal composition, soft key light from the top left, saturated blue and gold palette with warm orange accents, no text, no letters, no numbers, no labels, no logos, centred, generous padding. Avoid: text, watermark, logo, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, distorted shapes.",
+      "must_show": [
+        "trade wind arrows west",
+        "warm pool near Indonesia",
+        "rain cloud over Indonesia",
+        "cool coast of South America"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos"
+      ],
+      "alt": {
+        "en": "The tropical Pacific in a normal year. Trade wind arrows point west, a warm pool with rain sits near Indonesia, and the coast of South America is cool.",
+        "hi": "सामान्य वर्ष में उष्णकटिबंधीय प्रशांत: व्यापारिक पवन के तीर पश्चिम की ओर हैं, इंडोनेशिया के पास गर्म जल-क्षेत्र और वर्षा है, और दक्षिण अमेरिका का तट ठंडा है।"
+      },
+      "used_by": [
+        "geography.climatology.jet-streams-elnino:dd:06",
+        "geography.climatology.jet-streams-elnino:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "6cd0339790589a1c8e9ad46f8f630bcc35d78e4cb97bc2f8b3e860cadc792fab",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 49432,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.el-nino-year",
+      "kind": "image",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "The tropical Pacific in an El Nino year: the warm orange pool has spread east to the coast of South America, which gets rain from a cloud, and the trade wind arrows are faint. Teaches that El Nino moves the warm water and the rain east. Review note: the arrows point east and are faint, meaning weakened or reversed trade winds. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D educational diagram of the tropical Pacific Ocean seen from above at a slant, El Nino year: the warm orange glow of warm sea water has spread eastward across the middle of the Pacific and reached the coast on the right side, next to South America; a big puffy white rain cloud with falling rain sits over that coast on the right; the trade wind arrows along the equator are short and faint, or point the other way, showing weak winds; on the left near the islands of Indonesia and the land of Australia the ground looks dry and pale yellow with a bright sun; soft gradient background in pale sky blue, rounded simplified shapes, one clear focal point, clean minimal composition, soft key light from the top left, saturated blue and gold palette with warm orange accents, no text, no letters, no numbers, no labels, no logos, centred, generous padding. Avoid: text, watermark, logo, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, distorted shapes, storm swirls.",
+      "must_show": [
+        "warm pool moved east",
+        "rain over South America coast",
+        "faint trade wind arrows"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos",
+        "storm swirls"
+      ],
+      "alt": {
+        "en": "The tropical Pacific in an El Nino year. The warm pool has moved east to the coast of South America, which gets heavy rain, and the wind arrows are weak.",
+        "hi": "एल नीनो वर्ष में उष्णकटिबंधीय प्रशांत: गर्म जल-क्षेत्र पूर्व में दक्षिण अमेरिका के तट तक खिसक गया है, जहाँ भारी वर्षा होती है, और तीर कमज़ोर हैं।"
+      },
+      "used_by": [
+        "geography.climatology.jet-streams-elnino:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "18c1cd0857019532c7d87db742b8672cbe5a3c2ff323c245f221eb8133cd156f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 36062,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.indian-ocean-dipole",
+      "kind": "image",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "The tropical Indian Ocean in a positive dipole phase: the western ocean near East Africa glows warm orange, the eastern ocean near Sumatra is cool blue, and a gold arrow along the equator points west. Teaches the sea surface temperature see-saw of the Indian Ocean Dipole. Review note: small swirls in the open sea can read as storms; the lesson text says they are not storms. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D educational diagram of the tropical Indian Ocean seen from above at a slant: the coast of East Africa on the left and the Indian peninsula in the middle top, the island of Sumatra and Australia on the right; the western part of the ocean near Africa glows warm orange, and the eastern part near Sumatra is cool blue with small upwelling swirls; a gentle gold arrow along the equator points west; soft gradient background in pale sky blue, rounded simplified shapes, one clear focal point, clean minimal composition, soft key light from the top left, saturated blue and gold palette with warm orange accents, no text, no letters, no numbers, no labels, no logos, centred, generous padding. Avoid: text, watermark, logo, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, distorted shapes, storm swirls.",
+      "must_show": [
+        "warm western Indian Ocean",
+        "cool eastern Indian Ocean",
+        "Africa and India landmasses"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos",
+        "storm swirls"
+      ],
+      "alt": {
+        "en": "The tropical Indian Ocean in a positive dipole phase. The western ocean near Africa is warm, and the eastern ocean near Sumatra is cool.",
+        "hi": "सकारात्मक द्विध्रुव चरण में उष्णकटिबंधीय हिंद महासागर: अफ़्रीका के पास पश्चिमी महासागर गर्म है, और सुमात्रा के पास पूर्वी महासागर ठंडा है।"
+      },
+      "used_by": [
+        "geography.climatology.jet-streams-elnino:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "3b0dcfdc4ae1a75fc93a009ef7c0834133e13c5db464dfebe9fd8680cfac8303",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 39486,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.fronts-air-mass-plain",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the fronts and air mass idea in the cards that use it. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Stylised rounded 3D cartoon render, not a photograph: a vast flat snow-covered plain made of smooth rounded white shapes under a pale blue sky, a thick soft blue translucent layer of cold, still, dry air sitting evenly over the whole plain like a glowing blanket, a few small rounded bare trees and a single simple snow-covered cottage far away, no mountains, no clouds, one clear focal point, soft gradient background in pale sky blue, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and white palette with warm gold accents, no people, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: photorealistic, photograph, text, watermark, logo, signature, letters, numbers, arrows, photorealistic faces, clutter, harsh shadows. Attempt 1 was rejected as photo-like, not house style; this prompt is attempt 2, which was accepted.",
+      "must_show": [
+        "flat cold plain",
+        "blue cold air layer over the plain",
+        "no mountains"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "people",
+        "mountains"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A flat snow-covered plain under a pale blue sky, with a blue cold air layer over it and a small cottage far away.",
+        "hi": "हल्के नीले आकाश के नीचे बर्फ़ से ढका समतल मैदान, जिस पर ठंडी हवा की नीली परत है और दूर एक छोटा सा घर।"
+      },
+      "used_by": [
+        "geography.climatology.fronts-airmasses:dd:01",
+        "geography.climatology.fronts-airmasses:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "761aa178ee2ca93bb615f7a20df2c734eef32bdda8a579fccc05f8986f623a4f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 31158,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.fronts-air-mass-ocean",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the fronts and air mass idea in the cards that use it. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Stylised rounded 3D cartoon landscape render, not a photograph: a wide calm warm turquoise tropical sea seen from a low angle, with a soft translucent warm moist air layer hanging just above the water like a glowing blanket, a row of small rounded palm-fringed islands on the horizon, the sea surface gently rippling, empty of objects, no animals, no toys, no characters, no boats, one clear focal point, soft gradient background in pale sky blue, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated turquoise and gold palette with warm orange accents, no people, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: duck, animal, toy, photorealistic, photograph, text, watermark, logo, signature, letters, numbers, arrows, photorealistic faces, clutter, harsh shadows. Attempt 1 was rejected (a stray rubber duck); this prompt is the accepted attempt 2.",
+      "must_show": [
+        "warm turquoise sea",
+        "warm moist air layer over the water",
+        "palm islands on the horizon"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "animals",
+        "toys",
+        "boats",
+        "people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A calm warm turquoise sea under a pale sky, with a soft warm haze above the water and small palm islands on the horizon.",
+        "hi": "हल्के आकाश के नीचे शांत गर्म फ़िरोज़ी समुद्र, पानी के ऊपर नरम गर्म धुंध और क्षितिज पर छोटे खजूर वाले द्वीप।"
+      },
+      "used_by": [
+        "geography.climatology.fronts-airmasses:dd:02",
+        "geography.climatology.fronts-airmasses:dd:04",
+        "geography.climatology.fronts-airmasses:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "33cc649efef2a576fc7796db3a77dffe67d4c60ff27a8095d02e3bf3f39b988b",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 26170,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.fronts-cold-front-section",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the fronts and air mass idea in the cards that use it. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a side-on cross-section of a cold front over open flat farmland: a wedge of dense cold air sits low on the left and pushes steeply forward under a lighter warm air mass on the right, the warm air lifted up along the steep sloping boundary, a tall rounded cumulonimbus storm cloud piled along that steep boundary with a short band of heavy rain falling beneath it, and clear sunny sky behind the storm on the right side, rounded simplified scenery, one clear focal point, soft gradient background in pale sky blue, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, no people, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, arrows, photorealistic faces, clutter, harsh shadows",
+      "must_show": [
+        "cold air wedge pushing steeply under warm air",
+        "tall storm cloud along the steep edge",
+        "short band of heavy rain"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "arrows",
+        "people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A blue cold air wedge pushes steeply under warm air, with a tall storm cloud and short heavy rain along the steep edge.",
+        "hi": "एक नीली ठंडी हवा की पच्चर खड़ी ढलान से गर्म हवा के नीचे घुसती है; खड़ी सीमा पर एक ऊँचा तूफ़ानी बादल और छोटी तेज़ वर्षा।"
+      },
+      "used_by": [
+        "geography.climatology.fronts-airmasses:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "089771570451f094e5f0e876387a281f80e8cec6cbc58c5750c1c5cbbef67709",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 21646,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.fronts-warm-front-section",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the fronts and air mass idea in the cards that use it. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a side-on cross-section of a warm front over open flat farmland: a wedge of cold air sits low on the left, and a lighter warm air mass on the right rides up slowly and gently over it along a long, shallow, gently sloping boundary, layered wide sheets of soft grey cloud spreading far out ahead of the front, a light steady drizzle falling from the thick cloud band over the cold air, a few trees on the flat ground, rounded simplified scenery, one clear focal point, soft gradient background in pale grey-blue, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, soft grey, blue and warm orange palette, no people, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, arrows, photorealistic faces, clutter, harsh shadows",
+      "must_show": [
+        "warm air riding gently up over cold air",
+        "long band of grey cloud ahead of the front",
+        "light drizzle"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "arrows",
+        "people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "Warm air rides gently up over a blue cold wedge; a long band of grey cloud spreads ahead and light drizzle falls.",
+        "hi": "गर्म हवा नीली ठंडी पच्चर के ऊपर मंद ढलान से चढ़ती है; आगे फैली धूसर बादल-पट्टी और हल्की बूंदाबांदी।"
+      },
+      "used_by": [
+        "geography.climatology.fronts-airmasses:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "47b2af37fe63a67fc36cfffaf1849c5c72681e31259cb553b260ccf91abccb17",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 17442,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.fronts-occluded-front-section",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches the fronts and air mass idea in the cards that use it. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a side-on view of an occluded front over open countryside: a cold air mass on the left pushes under a warm air mass in the middle, and the faster cold air has overtaken the warm air so that the warm air is lifted completely off the ground into a high bubble of air, with a broad rounded cloud and gentle rain above the cold air at the left, the cloud top spreading out at the right, one clear focal point, rounded simplified scenery, soft gradient background in pale sky blue, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, no people, no text, no letters, no numbers, no logos, no arrows, no symbols, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, arrows, photorealistic faces, clutter, harsh shadows",
+      "must_show": [
+        "warm air lifted off the ground",
+        "cold air wedge below",
+        "broad cloud above"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "arrows",
+        "people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "The warm air is lifted off the ground in a high bubble above a blue cold wedge, under a broad rounded cloud.",
+        "hi": "गर्म हवा नीली ठंडी पच्चर के ऊपर एक ऊँचे बुलबुले में ज़मीन से उठी है, एक चौड़े गोल बादल के नीचे।"
+      },
+      "used_by": [
+        "geography.climatology.fronts-airmasses:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "aa1f289e6e7f172f9be1d55e763ad10b462e63b08a296a4f7c69aadc5fe92afd",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 25806,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.fronts-boundary-cloud-band",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "REUSED from img.climatology.frontal-rain (clouds-precipitation topic, already generated with Agnes; the same file is used here, not regenerated). It shows a sloping boundary under a long layered cloud band with gentle rain. Reviewed for this topic: no text, no letters, a boundary between cold and warm air, no arrows.",
+      "must_show": [
+        "sloping boundary between air masses",
+        "long layered cloud band",
+        "gentle rain"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A long layered cloud band over a sloping boundary, with gentle rain over a wide area.",
+        "hi": "एक ढलवाँ सीमा के ऊपर बादलों की लंबी परतदार पट्टी, और विस्तृत क्षेत्र पर हल्की वर्षा।"
+      },
+      "used_by": [
+        "geography.climatology.fronts-airmasses:dd:08",
+        "geography.climatology.fronts-airmasses:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "2e43bf3d9f2e21c3cf94055c2de547e9e9d9b4badef3fb48e0ca26da321bf70e",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 15314,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.climatology.fronts-polar-front-pair",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "REUSED from img.climatology.temperate-front-pair (cyclones topic, already generated with Agnes; the same file is used here, not regenerated). It shows a cold and a warm air mass meeting along a sloping boundary under a spiral cloud system. Reviewed for this topic: no text, no letters, no arrows.",
+      "must_show": [
+        "two air masses meeting along a sloping boundary",
+        "spiral cloud system",
+        "band of cloud along the boundary"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "Rolling green hills under a spiral cloud system, with a long band of cloud along a sloping edge where two air masses meet.",
+        "hi": "हरी लहरदार पहाड़ियों के ऊपर सर्पिल बादल-तंत्र; एक ढलवाँ किनारे पर बादलों की लंबी पट्टी, जहाँ दो वायुराशियाँ मिलती हैं।"
+      },
+      "used_by": [
+        "geography.climatology.fronts-airmasses:dd:15"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e3d1e9300ace98a73fdf1080dc3af06931540478c1deb22705940e93853bdb4b",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 46088,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    }
+  ]
+}

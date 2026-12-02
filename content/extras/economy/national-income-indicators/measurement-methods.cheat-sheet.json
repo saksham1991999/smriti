@@ -1,0 +1,131 @@
+{
+  "schema": "cheat_sheet@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 2 National Income Accounting [facts.md S1]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S2]",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI, National Accounts Statistics: concepts and definitions; new GDP series with base year 2022-23, 27 Feb 2026 [facts.md S3]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Cheat sheet for this topic. Hindi written for this file.",
+  "id": "cs.economy.national-income-indicators.measurement-methods",
+  "scope": "topic",
+  "topic": "economy.national-income-indicators.measurement-methods",
+  "title": {
+    "en": "Value-added, Income, Expenditure Methods",
+    "hi": "मूल्य वर्धन, आय और व्यय विधियाँ"
+  },
+  "concepts": [
+    "economy.national-income-indicators.measurement-methods.overview.three-methods",
+    "economy.national-income-indicators.measurement-methods.product.value-added-method",
+    "economy.national-income-indicators.measurement-methods.income.income-method",
+    "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+  ],
+  "key_ideas": [
+    {
+      "en": "Three methods, one total: value added (product), income, expenditure.",
+      "hi": "तीन विधियाँ, एक कुल: मूल्य वर्धन (उत्पाद), आय, व्यय।"
+    },
+    {
+      "en": "Value added avoids double counting, because each producer adds only its own value.",
+      "hi": "मूल्य वर्धन दोहरी गणना से बचता है, क्योंकि हर उत्पादक केवल अपना मूल्य जोड़ता है।"
+    },
+    {
+      "en": "The expenditure method leaves out intermediate, second-hand and financial-asset spending.",
+      "hi": "व्यय विधि मध्यवर्ती, पुरानी और वित्तीय परिसंपत्ति पर खर्च बाहर रखती है।"
+    }
+  ],
+  "formulas": [
+    {
+      "name": {
+        "en": "Value added",
+        "hi": "मूल्य वर्धन"
+      },
+      "latex": "VA = output - intermediate consumption",
+      "concept": "economy.national-income-indicators.measurement-methods.product.value-added-method"
+    },
+    {
+      "name": {
+        "en": "GDP, product method",
+        "hi": "उत्पाद विधि से GDP"
+      },
+      "latex": "GDP_{mp} = GVA + PT - PS",
+      "concept": "economy.national-income-indicators.measurement-methods.product.value-added-method"
+    },
+    {
+      "name": {
+        "en": "NDP, income method",
+        "hi": "आय विधि से NDP"
+      },
+      "latex": "NDP_{fc} = CE + OS + MI",
+      "concept": "economy.national-income-indicators.measurement-methods.income.income-method"
+    },
+    {
+      "name": {
+        "en": "GDP, expenditure method",
+        "hi": "व्यय विधि से GDP"
+      },
+      "latex": "GDP_{mp} = C + I + G + (X - M)",
+      "concept": "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+    }
+  ],
+  "mnemonics": [
+    {
+      "en": "m.economy.national-income-indicators.measurement-methods.overview.three-methods.1",
+      "hi": "m.economy.national-income-indicators.measurement-methods.overview.three-methods.2"
+    },
+    {
+      "en": "m.economy.national-income-indicators.measurement-methods.expenditure.expenditure-method.1",
+      "hi": "m.economy.national-income-indicators.measurement-methods.expenditure.expenditure-method.2"
+    }
+  ],
+  "traps": [
+    {
+      "mistake": {
+        "en": "Add all sales of all producers.",
+        "hi": "सभी उत्पादकों की सारी बिक्री जोड़ना।"
+      },
+      "correct": {
+        "en": "Add value added at each stage.",
+        "hi": "हर चरण का मूल्य वर्धन जोड़ें।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "Count pensions in the income method.",
+        "hi": "आय विधि में पेंशन गिनना।"
+      },
+      "correct": {
+        "en": "Pensions are transfers, left out.",
+        "hi": "पेंशन हस्तांतरण हैं, बाहर।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "Count share purchases as investment.",
+        "hi": "शेयर खरीद को निवेश गिनना।"
+      },
+      "correct": {
+        "en": "Share purchases only change owners.",
+        "hi": "शेयर खरीद केवल मालिक बदलती है।"
+      }
+    }
+  ]
+}

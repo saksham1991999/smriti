@@ -1,0 +1,382 @@
+{
+ "schema": "lesson@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:lesson-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "Deep Dive from _shared/facts.md rows F028 to F031. Rewritten as card text; facts unchanged. Images: none yet (the chapter's stills bake in labels and were rejected).",
+ "id": "quant.percentage.population-votes:deep_dive",
+ "topic": "quant.percentage.population-votes",
+ "mode": "deep_dive",
+ "estimated_minutes": 13,
+ "min_depth": 1,
+ "max_depth": 2,
+ "concepts": [
+  "quant.percentage.population-votes.compound-growth.compound-growth",
+  "quant.percentage.population-votes.group-share.overall-from-groups"
+ ],
+ "cards": [
+  {
+   "id": "quant.percentage.population-votes:dd:01",
+   "type": "story",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "A town that grows",
+    "hi": "बढ़ता हुआ कस्बा"
+   },
+   "body": {
+    "en": "A town has 10,000 people. Its population grows 10% a year. How many people live there after two years? Work it out before you read on.",
+    "hi": "एक कस्बे की आबादी 10,000 है। यह हर वर्ष 10% बढ़ती है। दो वर्ष बाद कितने लोग रहेंगे? आगे पढ़ने से पहले हल करें।"
+   }
+  },
+  {
+   "id": "quant.percentage.population-votes:dd:02",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Growth over years",
+    "hi": "वर्षों में वृद्धि"
+   },
+   "latex": "\\text{value after } n \\text{ years} = P \\times \\left(1 + \\frac{r}{100}\\right)^n",
+   "symbols": [
+    {
+     "symbol": "P",
+     "meaning": {
+      "en": "the starting value",
+      "hi": "आरंभिक मान"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "r",
+     "meaning": {
+      "en": "the percent change each year",
+      "hi": "हर वर्ष का प्रतिशत परिवर्तन"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "n",
+     "meaning": {
+      "en": "the number of years",
+      "hi": "वर्षों की संख्या"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "Each year's change is a percent of that year's value, so the changes compound.",
+    "hi": "हर वर्ष का परिवर्तन उसी वर्ष के मान का प्रतिशत है, इसलिए परिवर्तन चक्रवृद्धि होते हैं।"
+   }
+  },
+  {
+   "id": "quant.percentage.population-votes:dd:03",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "A population of 10,000 grows 10% a year for 2 years. Find the population after 2 years.",
+    "hi": "10,000 की आबादी 2 वर्ष तक 10% वार्षिक बढ़ती है। 2 वर्ष बाद आबादी निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "First year: 10,000 × 1.1 = 11,000.",
+     "hi": "पहला वर्ष: 10,000 × 1.1 = 11,000।"
+    },
+    {
+     "en": "Second year: 11,000 × 1.1 = 12,100.",
+     "hi": "दूसरा वर्ष: 11,000 × 1.1 = 12,100।"
+    }
+   ],
+   "answer": {
+    "en": "12,100 people.",
+    "hi": "12,100 लोग।"
+   },
+   "common_trap": {
+    "en": "10,000 + 2 × 1,000 = 12,000 is wrong. The second year's 10% is of 11,000, not of 10,000.",
+    "hi": "10,000 + 2 × 1,000 = 12,000 गलत है। दूसरे वर्ष का 10% 11,000 का है, 10,000 का नहीं।"
+   }
+  },
+  {
+   "id": "quant.percentage.population-votes:dd:04",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Decline over years",
+    "hi": "वर्षों में कमी"
+   },
+   "latex": "\\text{value after } n \\text{ years} = P \\times \\left(1 - \\frac{r}{100}\\right)^n",
+   "symbols": [
+    {
+     "symbol": "P",
+     "meaning": {
+      "en": "the starting value",
+      "hi": "आरंभिक मान"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "r",
+     "meaning": {
+      "en": "the percent fall each year",
+      "hi": "हर वर्ष का प्रतिशत घटाव"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "Use the same rule as growth, with a minus sign.",
+    "hi": "वृद्धि वाला नियम लें, पर ऋण चिह्न के साथ।"
+   }
+  },
+  {
+   "id": "quant.percentage.population-votes:dd:05",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "A population of 5,000 falls 10% a year for 2 years. Find the final population.",
+    "hi": "5,000 की आबादी 2 वर्ष तक 10% वार्षिक घटती है। अंतिम आबादी निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "First year: 5,000 × 0.9 = 4,500.",
+     "hi": "पहला वर्ष: 5,000 × 0.9 = 4,500।"
+    },
+    {
+     "en": "Second year: 4,500 × 0.9 = 4,050.",
+     "hi": "दूसरा वर्ष: 4,500 × 0.9 = 4,050।"
+    }
+   ],
+   "answer": {
+    "en": "4,050 people.",
+    "hi": "4,050 लोग।"
+   }
+  },
+  {
+   "id": "quant.percentage.population-votes:dd:06",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.population-votes.0002"
+  },
+  {
+   "id": "quant.percentage.population-votes:dd:07",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.population-votes.group-share.overall-from-groups"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Overall percent from groups",
+    "hi": "समूहों से कुल प्रतिशत"
+   },
+   "latex": "\\text{overall} = \\sum \\left(\\text{share of group} \\times \\text{percent of group}\\right)",
+   "symbols": [
+    {
+     "symbol": "share",
+     "meaning": {
+      "en": "the fraction of the whole that the group is",
+      "hi": "कुल का वह भाग जो समूह है"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "percent",
+     "meaning": {
+      "en": "the percent of that group that has the property",
+      "hi": "उस समूह का वह प्रतिशत जिसमें गुण है"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "Take each group's percent of the whole, then add them.",
+    "hi": "हर समूह का पूरे में प्रतिशत लें, फिर उन्हें जोड़ें।"
+   }
+  },
+  {
+   "id": "quant.percentage.population-votes:dd:08",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.population-votes.group-share.overall-from-groups"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "60% of a town are adults. 40% of the adults vote. What percent of the whole town votes?",
+    "hi": "किसी कस्बे के 60% वयस्क हैं। वयस्कों के 40% वोट देते हैं। पूरे कस्बे का कितना प्रतिशत वोट देता है?"
+   },
+   "solution_steps": [
+    {
+     "en": "Share of the whole who vote = 0.6 × 0.4 = 0.24.",
+     "hi": "पूरे में वोट देने वाले का हिस्सा = 0.6 × 0.4 = 0.24।"
+    },
+    {
+     "en": "So 24% of the town votes.",
+     "hi": "अतः कस्बे का 24% वोट देता है।"
+    }
+   ],
+   "answer": {
+    "en": "24% of the whole town.",
+    "hi": "पूरे कस्बे का 24%।"
+   },
+   "common_trap": {
+    "en": "40% of the whole town is wrong. The 40% applies only to the adults.",
+    "hi": "पूरे कस्बे का 40% गलत है। 40% केवल वयस्कों पर लागू होता है।"
+   }
+  },
+  {
+   "id": "quant.percentage.population-votes:dd:09",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.population-votes.group-share.overall-from-groups"
+   ],
+   "depth": 2,
+   "problem": {
+    "en": "In a town, 40% are women and 60% are men. Half the women vote and 25% of the men vote. What percent of the town votes?",
+    "hi": "एक कस्बे में 40% महिलाएँ और 60% पुरुष हैं। आधी महिलाएँ और 25% पुरुष वोट देते हैं। कस्बे का कितना प्रतिशत वोट देता है?"
+   },
+   "solution_steps": [
+    {
+     "en": "Women who vote: 0.4 × 0.5 = 0.20.",
+     "hi": "वोट देने वाली महिलाएँ: 0.4 × 0.5 = 0.20।"
+    },
+    {
+     "en": "Men who vote: 0.6 × 0.25 = 0.15. Total 0.35.",
+     "hi": "वोट देने वाले पुरुष: 0.6 × 0.25 = 0.15। कुल 0.35।"
+    }
+   ],
+   "answer": {
+    "en": "35% of the town votes.",
+    "hi": "कस्बे का 35% वोट देता है।"
+   }
+  },
+  {
+   "id": "quant.percentage.population-votes:dd:10",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.population-votes.group-share.overall-from-groups"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.population-votes.0005"
+  },
+  {
+   "id": "quant.percentage.population-votes:dd:11",
+   "type": "summary",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth",
+    "quant.percentage.population-votes.group-share.overall-from-groups"
+   ],
+   "depth": 2,
+   "points": [
+    {
+     "en": "Growth: P × (1 + r/100)ⁿ. Decline: P × (1 - r/100)ⁿ.",
+     "hi": "वृद्धि: P × (1 + r/100)ⁿ। कमी: P × (1 - r/100)ⁿ।"
+    },
+    {
+     "en": "Each year's change is a percent of that year's value.",
+     "hi": "हर वर्ष का परिवर्तन उसी वर्ष के मान का प्रतिशत है।"
+    },
+    {
+     "en": "Overall percent = sum of (group share × group percent).",
+     "hi": "कुल प्रतिशत = (समूह का हिस्सा × समूह का प्रतिशत) का योग।"
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.population-votes:dd:12",
+   "type": "video",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth",
+    "quant.percentage.population-votes.group-share.overall-from-groups"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Population Growth and Group Shares",
+    "hi": "जनसंख्या वृद्धि और समूहों के हिस्से"
+   },
+   "youtube_id": {
+    "en": "wlYVLFjgiis",
+    "hi": "IDluC3RTHfg"
+   },
+   "start_s": 0,
+   "end_s": 142
+  }
+ ],
+ "bites": [
+  {
+   "id": "bite-1",
+   "title": {
+    "en": "Growth over years",
+    "hi": "वर्षों में वृद्धि"
+   },
+   "subtopic": "quant.percentage.population-votes.compound-growth",
+   "card_ids": [
+    "quant.percentage.population-votes:dd:01",
+    "quant.percentage.population-votes:dd:02",
+    "quant.percentage.population-votes:dd:03",
+    "quant.percentage.population-votes:dd:04",
+    "quant.percentage.population-votes:dd:05",
+    "quant.percentage.population-votes:dd:06"
+   ],
+   "estimated_minutes": 6
+  },
+  {
+   "id": "bite-2",
+   "title": {
+    "en": "Shares of a group",
+    "hi": "समूह के हिस्से"
+   },
+   "subtopic": "quant.percentage.population-votes.group-share",
+   "card_ids": [
+    "quant.percentage.population-votes:dd:07",
+    "quant.percentage.population-votes:dd:08",
+    "quant.percentage.population-votes:dd:09",
+    "quant.percentage.population-votes:dd:10",
+    "quant.percentage.population-votes:dd:11",
+    "quant.percentage.population-votes:dd:12"
+   ],
+   "estimated_minutes": 7
+  }
+ ]
+}

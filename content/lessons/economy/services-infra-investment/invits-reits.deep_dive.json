@@ -1,0 +1,419 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "SEBI (Real Estate Investment Trusts) Regulations 2014 and SEBI (Infrastructure Investment Trusts) Regulations 2014, as amended",
+      "retrieved": "2026-10-24",
+      "url": "https://www.sebi.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "SEBI framework for Small and Medium REITs, notified Mar 2024",
+      "retrieved": "2026-10-24",
+      "url": "https://www.sebi.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "NITI Aayog, National Monetisation Pipeline, Aug 2021",
+      "retrieved": "2026-10-24",
+      "url": "https://www.niti.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (REIT, InvIT stems)",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive rewritten from the video script (content.json) into card text. Facts F34301-F34325 of _shared/facts.md unchanged. Images reused from the video pipeline (content-img and work/images). No video card: the explainer has no uploaded YouTube id in work/youtube-upload-state.json. Hindi from the video script's Hindi text, edited to card text.",
+  "id": "economy.services-infra-investment.invits-reits:deep_dive",
+  "topic": "economy.services-infra-investment.invits-reits",
+  "mode": "deep_dive",
+  "estimated_minutes": 19,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.services-infra-investment.invits-reits.basics.reit-vs-invit",
+    "economy.services-infra-investment.invits-reits.sebi.payout-and-assets",
+    "economy.services-infra-investment.invits-reits.sebi.units-and-income",
+    "economy.services-infra-investment.invits-reits.trust.structure-and-investors",
+    "economy.services-infra-investment.invits-reits.milestones.listings-and-smreit",
+    "economy.services-infra-investment.invits-reits.monetisation.pipeline"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "What they are",
+        "hi": "ये क्या हैं"
+      },
+      "subtopic": "economy.services-infra-investment.invits-reits.basics",
+      "card_ids": [
+        "economy.services-infra-investment.invits-reits:dd:01",
+        "economy.services-infra-investment.invits-reits:dd:02",
+        "economy.services-infra-investment.invits-reits:dd:03"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "SEBI rules and units",
+        "hi": "SEBI नियम और यूनिट"
+      },
+      "subtopic": "economy.services-infra-investment.invits-reits.sebi",
+      "card_ids": [
+        "economy.services-infra-investment.invits-reits:dd:04",
+        "economy.services-infra-investment.invits-reits:dd:05",
+        "economy.services-infra-investment.invits-reits:dd:06",
+        "economy.services-infra-investment.invits-reits:dd:07",
+        "economy.services-infra-investment.invits-reits:dd:08",
+        "economy.services-infra-investment.invits-reits:dd:09"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Inside a trust",
+        "hi": "ट्रस्ट के अंदर"
+      },
+      "subtopic": "economy.services-infra-investment.invits-reits.trust",
+      "card_ids": [
+        "economy.services-infra-investment.invits-reits:dd:10",
+        "economy.services-infra-investment.invits-reits:dd:11",
+        "economy.services-infra-investment.invits-reits:dd:12"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Milestones",
+        "hi": "मील के पत्थर"
+      },
+      "subtopic": "economy.services-infra-investment.invits-reits.milestones",
+      "card_ids": [
+        "economy.services-infra-investment.invits-reits:dd:13",
+        "economy.services-infra-investment.invits-reits:dd:14",
+        "economy.services-infra-investment.invits-reits:dd:15",
+        "economy.services-infra-investment.invits-reits:dd:16"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "Asset monetisation",
+        "hi": "परिसंपत्ति मुद्रीकरण"
+      },
+      "subtopic": "economy.services-infra-investment.invits-reits.monetisation",
+      "card_ids": [
+        "economy.services-infra-investment.invits-reits:dd:17",
+        "economy.services-infra-investment.invits-reits:dd:18",
+        "economy.services-infra-investment.invits-reits:dd:19",
+        "economy.services-infra-investment.invits-reits:dd:20"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:01",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.basics.reit-vs-invit"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Office rent or road tolls",
+        "hi": "ऑफ़िस किराया या सड़क टोल"
+      },
+      "body": {
+        "en": "A REIT (Real Estate Investment Trust) pools investors' money to own completed commercial property, such as offices and malls, that earns rent.\n\nAn InvIT (Infrastructure Investment Trust) pools investors' money to own infrastructure assets, such as roads, power lines and pipelines, that earn tolls or fees.\n\nREITs mostly hold office parks rented by IT and global firms.\n\nRoads and power transmission are the largest asset types held by Indian InvITs.\n\nREITs let small investors earn from office rents without buying a whole building.\n\nThe REIT idea began in the United States in 1960.",
+        "hi": "REIT (रियल एस्टेट इन्वेस्टमेंट ट्रस्ट) निवेशकों का पैसा मिलाकर किराया कमाने वाली तैयार व्यावसायिक संपत्ति, जैसे दफ़्तर और मॉल, का मालिक बनता है।\n\nInvIT (इंफ्रास्ट्रक्चर इन्वेस्टमेंट ट्रस्ट) निवेशकों का पैसा मिलाकर टोल या शुल्क कमाने वाली अवसंरचना संपत्तियों, जैसे सड़कें, बिजली लाइनें और पाइपलाइनें, का मालिक बनता है।\n\nREIT ज़्यादातर IT और वैश्विक कंपनियों को किराए पर दिए ऑफ़िस पार्क रखते हैं।\n\nसड़कें और बिजली ट्रांसमिशन भारतीय InvIT की सबसे बड़ी संपत्ति श्रेणियाँ हैं।\n\nREIT से छोटे निवेशक पूरी इमारत ख़रीदे बिना दफ़्तरों के किराए से कमा सकते हैं।\n\nREIT का विचार 1960 में अमेरिका में शुरू हुआ।"
+      },
+      "media": "img.services-infra-investment.trust-scene"
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:02",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.basics.reit-vs-invit"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "REITs mostly hold office parks rented by IT and global firms, so small investors earn from office rents without buying a building.",
+          "hi": "REIT मुख्यतः IT और वैश्विक कंपनियों द्वारा किराए पर लिए गए ऑफ़िस पार्क रखते हैं, इसलिए छोटे निवेशक पूरी इमारत ख़रीदे बिना ऑफ़िस किराए से कमाते हैं।"
+        },
+        {
+          "en": "Roads and power transmission are the largest asset types held by Indian InvITs. The REIT idea began in the United States in 1960.",
+          "hi": "भारतीय InvIT में सड़कें और बिजली पारेषण सबसे बड़ी संपत्ति श्रेणियाँ हैं। REIT का विचार 1960 में अमेरिका में शुरू हुआ।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:03",
+      "type": "question",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.basics.reit-vs-invit"
+      ],
+      "depth": 1,
+      "question": "q.economy.services-infra-investment.invits-reits.0001"
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.sebi.payout-and-assets"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Pay out 90, hold 80",
+        "hi": "90 बाँटो, 80 पूर्ण रखो"
+      },
+      "body": {
+        "en": "REITs and InvITs must pay out at least 90% of their net distributable cash flows to unit holders.\n\nAt least 80% of a REIT's or InvIT's assets must be in completed, revenue-earning projects.",
+        "hi": "REIT और InvIT को अपने शुद्ध वितरण योग्य नकद प्रवाह का कम से कम 90% यूनिट धारकों को देना होता है।\n\nREIT या InvIT की कम से कम 80% संपत्तियाँ पूरी हो चुकी, आय कमाने वाली परियोजनाओं में होनी चाहिए।"
+      },
+      "media": "img.services-infra-investment.trust-extra"
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:05",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.sebi.payout-and-assets"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Payout rule: at least 90% of net distributable cash flows go to unit holders.",
+          "hi": "वितरण नियम: शुद्ध वितरण योग्य नकदी प्रवाह का कम से कम 90% यूनिट धारकों को जाता है।"
+        },
+        {
+          "en": "Asset rule: at least 80% of assets must be in completed, revenue-earning projects.",
+          "hi": "संपत्ति नियम: कम से कम 80% संपत्तियाँ पूर्ण, आय-अर्जक परियोजनाओं में होनी चाहिए।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:06",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.sebi.payout-and-assets"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.services-infra-investment.invits-reits.sebi.payout-and-assets.1",
+        "hi": "m.economy.services-infra-investment.invits-reits.sebi.payout-and-assets.2"
+      }
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.sebi.units-and-income"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Units are shares of a trust",
+        "hi": "यूनिट ट्रस्ट का हिस्सा हैं"
+      },
+      "body": {
+        "en": "SEBI regulates both; the REIT and InvIT regulations were issued in 2014.\n\nBecause most cash is paid out, REITs and InvITs give steady income but grow slowly.\n\nInvestors buy units of the trust, which are listed and traded on stock exchanges, much like shares.\n\nUnits trade on the BSE and the NSE like shares, so prices go up and down.\n\nRental and toll income passes to unit holders as interest, dividend or repayment of debt.\n\nA unit holder owns a share of the trust, not a piece of any one building or road.",
+        "hi": "SEBI दोनों का नियमन करता है; REIT और InvIT विनियम 2014 में जारी हुए।\n\nक्योंकि ज़्यादातर नकद बाँट दिया जाता है, REIT और InvIT स्थिर आय देते हैं पर धीरे बढ़ते हैं।\n\nनिवेशक ट्रस्ट की यूनिटें ख़रीदते हैं, जो शेयरों की तरह स्टॉक एक्सचेंज पर सूचीबद्ध होती और बिकती हैं।\n\nयूनिटें BSE और NSE पर शेयरों की तरह बिकती हैं, इसलिए क़ीमतें ऊपर-नीचे होती हैं।\n\nकिराया और टोल आय यूनिट धारकों को ब्याज, लाभांश या ऋण चुकौती के रूप में मिलती है।\n\nयूनिट धारक ट्रस्ट के एक हिस्से का मालिक होता है, किसी एक इमारत या सड़क के टुकड़े का नहीं।"
+      },
+      "media": "img.services-infra-investment.trust-think"
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:08",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.sebi.units-and-income"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Units trade on the BSE and the NSE like shares, so their prices go up and down.",
+          "hi": "यूनिट BSE और NSE पर शेयरों की तरह बिकती हैं, इसलिए उनके दाम ऊपर-नीचे होते हैं।"
+        },
+        {
+          "en": "Rental and toll income passes to unit holders as interest, dividend or repayment of debt. Most cash is paid out, so income is steady but growth is slow.",
+          "hi": "किराये और टोल की आय यूनिट धारकों को ब्याज, लाभांश या ऋण वापसी के रूप में पहुँचती है। ज़्यादातर नकदी बाँटी जाती है, इसलिए आय स्थिर है पर वृद्धि धीमी।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:09",
+      "type": "question",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.sebi.payout-and-assets",
+        "economy.services-infra-investment.invits-reits.sebi.units-and-income"
+      ],
+      "depth": 1,
+      "question": "q.economy.services-infra-investment.invits-reits.0003"
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.trust.structure-and-investors"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Who runs the trust",
+        "hi": "ट्रस्ट कौन चलाता है"
+      },
+      "body": {
+        "en": "A trust has a sponsor who sets it up, a trustee who protects unit holders, and a manager who runs the investments.\n\nMutual funds, insurance companies and pension funds also invest in REITs and InvITs.\n\nDevelopers use REITs and InvITs to free money stuck in finished projects and lower their debt.",
+        "hi": "ट्रस्ट में एक प्रायोजक होता है जो इसे बनाता है, एक ट्रस्टी जो यूनिट धारकों की रक्षा करता है, और एक प्रबंधक जो निवेश चलाता है।\n\nम्यूचुअल फ़ंड, बीमा कंपनियाँ और पेंशन फ़ंड भी REIT और InvIT में निवेश करते हैं।\n\nडेवलपर तैयार परियोजनाओं में फँसा पैसा निकालने और अपना क़र्ज़ घटाने के लिए REIT और InvIT का उपयोग करते हैं।"
+      },
+      "media": "img.services-infra-investment.trust-cheer"
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:11",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.trust.structure-and-investors"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "The sponsor sets up the trust, the trustee protects unit holders, and the manager runs the investments.",
+          "hi": "प्रायोजक ट्रस्ट बनाता है, ट्रस्टी यूनिट धारकों की रक्षा करता है, और प्रबंधक निवेश चलाता है।"
+        },
+        {
+          "en": "Developers use REITs and InvITs to free money stuck in finished projects and lower their debt.",
+          "hi": "डेवलपर तैयार परियोजनाओं में फँसा पैसा निकालने और कर्ज़ घटाने के लिए REIT और InvIT का उपयोग करते हैं।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:12",
+      "type": "question",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.trust.structure-and-investors"
+      ],
+      "depth": 2,
+      "question": "q.economy.services-infra-investment.invits-reits.0008"
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.milestones.listings-and-smreit"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "First listings",
+        "hi": "पहली लिस्टिंग"
+      },
+      "body": {
+        "en": "India's first InvIT, IRB InvIT Fund, listed in May 2017; the first REIT, Embassy Office Parks REIT, listed in April 2019.\n\nSEBI's Small and Medium REIT (SM REIT) framework of 2024 covers smaller property pools of Rs 50 crore to under Rs 500 crore.",
+        "hi": "भारत का पहला InvIT, IRB InvIT फ़ंड, मई 2017 में सूचीबद्ध हुआ; पहला REIT, एम्बेसी ऑफ़िस पार्क्स REIT, अप्रैल 2019 में।\n\nSEBI का 2024 का स्मॉल एंड मीडियम REIT (SM REIT) ढाँचा Rs 50 करोड़ से Rs 500 करोड़ से कम की छोटी संपत्तियों को शामिल करता है।"
+      },
+      "media": "img.services-infra-investment.trust-scene"
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:14",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.milestones.listings-and-smreit"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "SEBI's Small and Medium REIT (SM REIT) framework of 2024 covers smaller property pools of Rs 50 crore to under Rs 500 crore.",
+          "hi": "SEBI का 2024 का स्मॉल और मीडियम REIT (SM REIT) ढाँचा Rs 50 करोड़ से Rs 500 करोड़ से कम की छोटी संपत्ति-पूल पर लागू है।"
+        },
+        {
+          "en": "Milestones: May 2017 (first InvIT), April 2019 (first REIT), 2024 (SM REIT framework).",
+          "hi": "पड़ाव: मई 2017 (पहला InvIT), अप्रैल 2019 (पहला REIT), 2024 (SM REIT ढाँचा)।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:15",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.milestones.listings-and-smreit"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.services-infra-investment.invits-reits.milestones.listings-and-smreit.1",
+        "hi": "m.economy.services-infra-investment.invits-reits.milestones.listings-and-smreit.2"
+      }
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:16",
+      "type": "question",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.milestones.listings-and-smreit"
+      ],
+      "depth": 1,
+      "question": "q.economy.services-infra-investment.invits-reits.0010"
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.monetisation.pipeline"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Monetising finished assets",
+        "hi": "तैयार संपत्तियों का मुद्रीकरण"
+      },
+      "body": {
+        "en": "InvITs help asset monetisation: the government or a developer sells finished assets to an InvIT and reuses the money for new projects.\n\nThe National Monetisation Pipeline (August 2021) planned to raise about Rs 6 lakh crore from existing central assets over 2021-22 to 2024-25.\n\nRoads, railways, power, pipelines and telecom were the largest parts of the National Monetisation Pipeline.\n\nNHAI and Power Grid have set up their own InvITs to monetise highways and transmission lines.\n\nMonetisation does not sell ownership for ever: the assets usually return to the government after the lease or concession.",
+        "hi": "InvIT संपत्ति मुद्रीकरण में मदद करते हैं: सरकार या डेवलपर तैयार संपत्तियाँ InvIT को बेचते हैं और पैसा नई परियोजनाओं में लगाते हैं।\n\nराष्ट्रीय मुद्रीकरण पाइपलाइन (अगस्त 2021) ने 2021-22 से 2024-25 तक मौजूदा केंद्रीय संपत्तियों से लगभग Rs 6 लाख करोड़ जुटाने की योजना बनाई।\n\nसड़कें, रेलवे, बिजली, पाइपलाइन और दूरसंचार राष्ट्रीय मुद्रीकरण पाइपलाइन के सबसे बड़े हिस्से थे।\n\nNHAI और पावर ग्रिड ने राजमार्गों और ट्रांसमिशन लाइनों के मुद्रीकरण के लिए अपने InvIT बनाए हैं।\n\nमुद्रीकरण हमेशा के लिए स्वामित्व नहीं बेचता: संपत्तियाँ आमतौर पर पट्टे या रियायत के बाद सरकार को लौटती हैं।"
+      },
+      "media": "img.services-infra-investment.trust-extra"
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:18",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.monetisation.pipeline"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "The National Monetisation Pipeline planned to raise about Rs 6 lakh crore from existing central assets over 2021-22 to 2024-25.",
+          "hi": "राष्ट्रीय मुद्रीकरण पाइपलाइन ने 2021-22 से 2024-25 के बीच मौजूदा केंद्रीय संपत्तियों से लगभग Rs 6 लाख करोड़ जुटाने की योजना बनाई।"
+        },
+        {
+          "en": "Roads, railways, power, pipelines and telecom were the largest parts. NHAI and Power Grid set up their own InvITs. Assets usually return to the government after the lease or concession.",
+          "hi": "सड़कें, रेल, बिजली, पाइपलाइन और दूरसंचार इस पाइपलाइन के सबसे बड़े हिस्से थे। NHAI और पावर ग्रिड ने अपने InvIT बनाए। लीज़ या रियायत के बाद संपत्तियाँ आम तौर पर सरकार को लौट जाती हैं।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:19",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.monetisation.pipeline"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.services-infra-investment.invits-reits.monetisation.pipeline.1",
+        "hi": "m.economy.services-infra-investment.invits-reits.monetisation.pipeline.2"
+      }
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits:dd:20",
+      "type": "question",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.monetisation.pipeline"
+      ],
+      "depth": 1,
+      "question": "q.economy.services-infra-investment.invits-reits.0012"
+    }
+  ]
+}

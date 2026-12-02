@@ -1,0 +1,658 @@
+{
+  "schema": "lesson@1",
+  "id": "geography.climatology.fronts-airmasses:deep_dive",
+  "topic": "geography.climatology.fronts-airmasses",
+  "mode": "deep_dive",
+  "estimated_minutes": 16,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.climatology.fronts-airmasses.air-masses.air-mass-definition",
+    "geography.climatology.fronts-airmasses.air-masses.source-region",
+    "geography.climatology.fronts-airmasses.air-masses.five-air-mass-types",
+    "geography.climatology.fronts-airmasses.air-masses.air-mass-modification",
+    "geography.climatology.fronts-airmasses.fronts.front-and-frontogenesis",
+    "geography.climatology.fronts-airmasses.fronts.cold-front",
+    "geography.climatology.fronts-airmasses.fronts.warm-front",
+    "geography.climatology.fronts-airmasses.fronts.stationary-front",
+    "geography.climatology.fronts-airmasses.fronts.occluded-front",
+    "geography.climatology.fronts-airmasses.polar-front-and-cyclone.polar-front",
+    "geography.climatology.fronts-airmasses.polar-front-and-cyclone.temperate-cyclone-life-cycle"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Air masses and their sources",
+        "hi": "वायुराशियाँ और उनके उद्गम"
+      },
+      "subtopic": "geography.climatology.fronts-airmasses.air-masses",
+      "card_ids": [
+        "geography.climatology.fronts-airmasses:dd:01",
+        "geography.climatology.fronts-airmasses:dd:02",
+        "geography.climatology.fronts-airmasses:dd:03",
+        "geography.climatology.fronts-airmasses:dd:04",
+        "geography.climatology.fronts-airmasses:dd:05",
+        "geography.climatology.fronts-airmasses:dd:06",
+        "geography.climatology.fronts-airmasses:dd:07"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "The four fronts",
+        "hi": "चार वाताग्र"
+      },
+      "subtopic": "geography.climatology.fronts-airmasses.fronts",
+      "card_ids": [
+        "geography.climatology.fronts-airmasses:dd:08",
+        "geography.climatology.fronts-airmasses:dd:09",
+        "geography.climatology.fronts-airmasses:dd:10",
+        "geography.climatology.fronts-airmasses:dd:11",
+        "geography.climatology.fronts-airmasses:dd:12",
+        "geography.climatology.fronts-airmasses:dd:13",
+        "geography.climatology.fronts-airmasses:dd:14"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Polar front and the cyclone",
+        "hi": "ध्रुवीय वाताग्र और चक्रवात"
+      },
+      "subtopic": "geography.climatology.fronts-airmasses.polar-front-and-cyclone",
+      "card_ids": [
+        "geography.climatology.fronts-airmasses:dd:15",
+        "geography.climatology.fronts-airmasses:dd:16",
+        "geography.climatology.fronts-airmasses:dd:17"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.air-masses.air-mass-definition"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Air with a return address",
+        "hi": "हवा का भी पता होता है"
+      },
+      "body": {
+        "en": "Air that has sat over Siberia for a week arrives cold and dry. Air that has crossed the Atlantic arrives mild and wet. The air carries the mark of the surface it rested on. Where two such airs meet, a front forms. This topic explains how.",
+        "hi": "साइबेरिया के ऊपर एक हफ़्ता ठहरी हवा ठंडी और शुष्क होकर पहुँचती है। अटलांटिक पार करने वाली हवा सौम्य और आर्द्र होकर पहुँचती है। हवा पर उस सतह की छाप होती है जिस पर वह ठहरी थी। जब ऐसी दो हवाएँ मिलती हैं, तो वाताग्र बनता है। यह विषय यही समझाता है।"
+      },
+      "media": "img.climatology.fronts-air-mass-plain"
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.air-masses.air-mass-definition"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "What an air mass is",
+        "hi": "वायुराशि क्या है"
+      },
+      "body": {
+        "en": "An air mass is a large body of air. Its temperature and humidity barely change across it. It takes these properties from the surface it has stayed over, and that surface must be vast and uniform.",
+        "hi": "वायुराशि वायु का एक विशाल पिंड है। इसके पार तापमान और आर्द्रता में बहुत कम बदलाव होता है। यह ये गुण उस सतह से लेती है जिसके ऊपर यह ठहरी रहती है, और वह सतह विशाल तथा एक समान होनी चाहिए।"
+      },
+      "media": "img.climatology.fronts-air-mass-ocean"
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.air-masses.source-region"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Source region",
+        "hi": "उद्गम क्षेत्र"
+      },
+      "body": {
+        "en": "A source region is a vast, uniform surface: an ocean, a large plain, a desert or an ice sheet. Mountains and dissected plateaus are not source regions, because their surface changes too much from place to place.",
+        "hi": "उद्गम क्षेत्र एक विशाल और एक समान सतह है: महासागर, विस्तृत मैदान, मरुस्थल या बर्फ़ की चादर। पर्वत और खंडित पठार उद्गम क्षेत्र नहीं होते, क्योंकि उनकी सतह एक जगह से दूसरी जगह बहुत बदलती है।"
+      },
+      "media": "img.climatology.fronts-air-mass-plain"
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.air-masses.five-air-mass-types"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Five air mass types",
+        "hi": "पाँच वायुराशि प्रकार"
+      },
+      "body": {
+        "en": "Name an air mass by two letters. The first gives the source: m for maritime (moist) or c for continental (dry). The second gives the temperature: T for tropical, P for polar, A for arctic. Together they make five types.",
+        "hi": "वायुराशि का नाम दो अक्षरों से बनता है। पहला अक्षर उद्गम बताता है: समुद्री के लिए m (आर्द्र) या महाद्वीपीय के लिए c (शुष्क)। दूसरा तापमान बताता है: उष्णकटिबंधीय के लिए T, ध्रुवीय के लिए P, आर्कटिक के लिए A। इन से पाँच प्रकार बनते हैं।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "mT",
+            "hi": "mT"
+          },
+          "definition": {
+            "en": "Maritime tropical: warm and moist.",
+            "hi": "समुद्री उष्णकटिबंधीय: गर्म और आर्द्र।"
+          }
+        },
+        {
+          "term": {
+            "en": "cT",
+            "hi": "cT"
+          },
+          "definition": {
+            "en": "Continental tropical: hot and dry.",
+            "hi": "महाद्वीपीय उष्णकटिबंधीय: बहुत गर्म और शुष्क।"
+          }
+        },
+        {
+          "term": {
+            "en": "mP",
+            "hi": "mP"
+          },
+          "definition": {
+            "en": "Maritime polar: cool and moist.",
+            "hi": "समुद्री ध्रुवीय: ठंडी और आर्द्र।"
+          }
+        },
+        {
+          "term": {
+            "en": "cP",
+            "hi": "cP"
+          },
+          "definition": {
+            "en": "Continental polar: cold and dry.",
+            "hi": "महाद्वीपीय ध्रुवीय: ठंडी और शुष्क।"
+          }
+        },
+        {
+          "term": {
+            "en": "cA",
+            "hi": "cA"
+          },
+          "definition": {
+            "en": "Continental arctic: very cold and very dry.",
+            "hi": "महाद्वीपीय आर्कटिक: अत्यंत ठंडी और अत्यंत शुष्क।"
+          }
+        }
+      ],
+      "media": "img.climatology.fronts-air-mass-ocean"
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.air-masses.air-mass-modification"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Air changes on the way",
+        "hi": "रास्ते में हवा बदलती है"
+      },
+      "body": {
+        "en": "Once an air mass leaves its source, the surface beneath it works on it. A cold continental polar air mass that crosses a warm sea picks up heat and moisture, and it reaches the far shore milder and moister.",
+        "hi": "वायुराशि उद्गम से निकलने के बाद जिस सतह के ऊपर चलती है, वह उसे बदलती है। गर्म समुद्र पार करने वाली ठंडी महाद्वीपीय ध्रुवीय वायुराशि ऊष्मा और आर्द्रता ग्रहण करती है, और दूसरे तट पर अधिक सौम्य और आर्द्र पहुँचती है।"
+      },
+      "media": "img.climatology.fronts-air-mass-ocean"
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:06",
+      "type": "interactive",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.air-masses.source-region"
+      ],
+      "depth": 1,
+      "prompt": {
+        "en": "Tap each tile. Which surfaces can be a source region?",
+        "hi": "हर टाइल छुएँ। कौन-सी सतहें उद्गम क्षेत्र बन सकती हैं?"
+      },
+      "widget": "tap_reveal",
+      "config": {
+        "tiles": [
+          {
+            "id": "t1",
+            "label": {
+              "en": "Ocean",
+              "hi": "महासागर"
+            },
+            "text": {
+              "en": "A vast, uniform sea surface. Yes, it can be a source region.",
+              "hi": "एक विशाल और एक समान समुद्री सतह। हाँ, यह उद्गम क्षेत्र बन सकती है।"
+            }
+          },
+          {
+            "id": "t2",
+            "label": {
+              "en": "Large plain",
+              "hi": "विस्तृत मैदान"
+            },
+            "text": {
+              "en": "A flat, uniform land surface. Yes, it can be a source region.",
+              "hi": "एक समतल और एक समान भूमि-सतह। हाँ, यह उद्गम क्षेत्र बन सकता है।"
+            }
+          },
+          {
+            "id": "t3",
+            "label": {
+              "en": "Desert",
+              "hi": "मरुस्थल"
+            },
+            "text": {
+              "en": "A vast, uniform dry surface. Yes, it can be a source region.",
+              "hi": "एक विशाल और एक समान शुष्क सतह। हाँ, यह उद्गम क्षेत्र बन सकता है।"
+            }
+          },
+          {
+            "id": "t4",
+            "label": {
+              "en": "Ice sheet",
+              "hi": "बर्फ़ की चादर"
+            },
+            "text": {
+              "en": "A vast, uniform ice surface. Yes, it can be a source region.",
+              "hi": "एक विशाल और एक समान बर्फ़ की सतह। हाँ, यह उद्गम क्षेत्र बन सकती है।"
+            }
+          },
+          {
+            "id": "t5",
+            "label": {
+              "en": "Himalaya",
+              "hi": "हिमालय"
+            },
+            "text": {
+              "en": "A mountain range with varied relief. No, it is not a source region.",
+              "hi": "विविध उच्चावच वाली पर्वत-श्रेणी। नहीं, यह उद्गम क्षेत्र नहीं है।"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:07",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.air-masses.air-mass-definition",
+        "geography.climatology.fronts-airmasses.air-masses.source-region",
+        "geography.climatology.fronts-airmasses.air-masses.five-air-mass-types",
+        "geography.climatology.fronts-airmasses.air-masses.air-mass-modification"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "An air mass takes the temperature and moisture of its source region.",
+          "hi": "वायुराशि अपने उद्गम क्षेत्र का तापमान और आर्द्रता ग्रहण करती है।"
+        },
+        {
+          "en": "A source region is a vast, uniform surface. Mountains are not source regions.",
+          "hi": "उद्गम क्षेत्र एक विशाल और एक समान सतह है। पर्वत उद्गम क्षेत्र नहीं होते।"
+        },
+        {
+          "en": "Five types: mT, cT, mP, cP and cA.",
+          "hi": "पाँच प्रकार: mT, cT, mP, cP और cA।"
+        },
+        {
+          "en": "An air mass changes after it leaves its source region.",
+          "hi": "उद्गम क्षेत्र से निकलने के बाद वायुराशि बदलती है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.fronts.front-and-frontogenesis"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Where two air masses meet",
+        "hi": "जहाँ दो वायुराशियाँ मिलती हैं"
+      },
+      "body": {
+        "en": "A front is the boundary zone between two air masses that differ in temperature and humidity. Frontogenesis is the process that forms it. Fronts lie in the middle latitudes, where cold and warm air meet.",
+        "hi": "वाताग्र (front) दो वायुराशियों के बीच की सीमा-पट्टी है, जिनके तापमान और आर्द्रता भिन्न होते हैं। वाताग्रजनन (frontogenesis) वह प्रक्रिया है जो इसे बनाती है। वाताग्र मध्य अक्षांशों में होते हैं, जहाँ ठंडी और गर्म हवा मिलती हैं।"
+      },
+      "media": "img.climatology.fronts-boundary-cloud-band"
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.fronts.cold-front"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Cold front: steep, short, heavy",
+        "hi": "शीत वाताग्र: खड़ा, छोटा, तेज़"
+      },
+      "body": {
+        "en": "At a cold front, colder and denser air advances and pushes under the warm air along a steep surface. The passage brings short, heavy rain or thunder. Temperature falls sharply after it passes, and the sky clears quickly.",
+        "hi": "शीत वाताग्र (cold front) पर ठंडी और घनी हवा आगे बढ़ती है और एक खड़ी सतह के साथ गर्म हवा के नीचे घुस जाती है। इसके गुज़रने पर छोटी, तेज़ वर्षा या गरज आती है। इसके बाद तापमान तेज़ी से गिरता है और आकाश जल्दी साफ़ होता है।"
+      },
+      "media": "img.climatology.fronts-cold-front-section"
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.fronts.warm-front"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Warm front: gentle, long, steady",
+        "hi": "उष्ण वाताग्र: मंद, लंबा, स्थिर"
+      },
+      "body": {
+        "en": "At a warm front, warm air rides up over cold air along a gentle surface. Cloud builds far ahead of the front. It brings a long spell of steady, light to moderate rain, and the temperature rises gradually.",
+        "hi": "उष्ण वाताग्र (warm front) पर गर्म हवा एक मंद ढलान वाली सतह के सहारे ठंडी हवा के ऊपर चढ़ती है। बादल वाताग्र से काफ़ी आगे तक बनते हैं। यह लंबे समय तक स्थिर, हल्की से मध्यम वर्षा लाता है, और तापमान धीरे-धीरे बढ़ता है।"
+      },
+      "media": "img.climatology.fronts-warm-front-section"
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.fronts.stationary-front"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Stationary front: the boundary that stays",
+        "hi": "स्थिर वाताग्र: जो सीमा टिकी रहती है"
+      },
+      "body": {
+        "en": "At a stationary front, neither air mass advances. The boundary stays in place, and cloud and rain persist along it for a long time. It is also the first stage of a temperate cyclone.",
+        "hi": "स्थिर वाताग्र (stationary front) पर कोई भी वायुराशि आगे नहीं बढ़ती। सीमा अपनी जगह टिकी रहती है, और उसके साथ बादल और वर्षा लंबे समय तक बने रहते हैं। यह शीतोष्ण चक्रवात की पहली अवस्था भी है।"
+      },
+      "media": "img.climatology.fronts-boundary-cloud-band"
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.fronts.occluded-front"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Occluded front: the cyclone decays",
+        "hi": "अधिविष्ट वाताग्र: चक्रवात क्षीण होता है"
+      },
+      "body": {
+        "en": "At an occluded front, the faster cold front overtakes the warm front. The warm air is lifted completely off the ground. A temperate cyclone decays at this stage.",
+        "hi": "अधिविष्ट वाताग्र (occluded front) पर तेज़ चलने वाला शीत वाताग्र उष्ण वाताग्र को पीछे छोड़ देता है। गर्म हवा पूरी तरह ज़मीन से ऊपर उठ जाती है। इस अवस्था पर शीतोष्ण चक्रवात क्षीण होता है।"
+      },
+      "media": "img.climatology.fronts-occluded-front-section"
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:13",
+      "type": "interactive",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.fronts.cold-front",
+        "geography.climatology.fronts-airmasses.fronts.warm-front",
+        "geography.climatology.fronts-airmasses.fronts.stationary-front",
+        "geography.climatology.fronts-airmasses.fronts.occluded-front"
+      ],
+      "depth": 1,
+      "prompt": {
+        "en": "Drag each weather pattern to the front that brings it.",
+        "hi": "हर मौसम-दशा को उस वाताग्र तक खींचें जो उसे लाता है।"
+      },
+      "widget": "drag_sort",
+      "config": {
+        "items": [
+          {
+            "id": "i1",
+            "text": {
+              "en": "Short, heavy rain or thunder, then a sharp fall in temperature",
+              "hi": "छोटी, तेज़ वर्षा या गरज, फिर तापमान में तेज़ गिरावट"
+            }
+          },
+          {
+            "id": "i2",
+            "text": {
+              "en": "Long, steady, light to moderate rain, then gradual warming",
+              "hi": "लंबी, स्थिर, हल्की से मध्यम वर्षा, फिर धीरे-धीरे गर्मी"
+            }
+          },
+          {
+            "id": "i3",
+            "text": {
+              "en": "Cloud and rain that last a long time along a boundary that does not move",
+              "hi": "एक ऐसी सीमा के साथ लंबे समय तक बादल और वर्षा, जो नहीं खिसकती"
+            }
+          },
+          {
+            "id": "i4",
+            "text": {
+              "en": "Warm air lifted off the ground as the cyclone decays",
+              "hi": "चक्रवात के क्षीण होने पर गर्म हवा ज़मीन से ऊपर उठती है"
+            }
+          }
+        ],
+        "bins": [
+          {
+            "id": "cold",
+            "label": {
+              "en": "Cold front",
+              "hi": "शीत वाताग्र"
+            }
+          },
+          {
+            "id": "warm",
+            "label": {
+              "en": "Warm front",
+              "hi": "उष्ण वाताग्र"
+            }
+          },
+          {
+            "id": "stationary",
+            "label": {
+              "en": "Stationary front",
+              "hi": "स्थिर वाताग्र"
+            }
+          },
+          {
+            "id": "occluded",
+            "label": {
+              "en": "Occluded front",
+              "hi": "अधिविष्ट वाताग्र"
+            }
+          }
+        ],
+        "answer": [
+          {
+            "item": "i1",
+            "bin": "cold"
+          },
+          {
+            "item": "i2",
+            "bin": "warm"
+          },
+          {
+            "item": "i3",
+            "bin": "stationary"
+          },
+          {
+            "item": "i4",
+            "bin": "occluded"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:14",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.fronts.front-and-frontogenesis",
+        "geography.climatology.fronts-airmasses.fronts.cold-front",
+        "geography.climatology.fronts-airmasses.fronts.warm-front",
+        "geography.climatology.fronts-airmasses.fronts.stationary-front",
+        "geography.climatology.fronts-airmasses.fronts.occluded-front"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "A front is the boundary between two unlike air masses. Frontogenesis forms it.",
+          "hi": "वाताग्र भिन्न वायुराशियों के बीच की सीमा है। वाताग्रजनन (frontogenesis) इसे बनाता है।"
+        },
+        {
+          "en": "Cold front: steep, short, heavy rain or thunder, and a sharp fall in temperature.",
+          "hi": "शीत वाताग्र: खड़ा, छोटी और तेज़ वर्षा या गरज, और तापमान में तेज़ गिरावट।"
+        },
+        {
+          "en": "Warm front: gentle, long, steady light to moderate rain, and gradual warming.",
+          "hi": "उष्ण वाताग्र: मंद, लंबी, स्थिर हल्की से मध्यम वर्षा, और धीरे-धीरे गर्मी।"
+        },
+        {
+          "en": "Stationary front: no movement, and cloud and rain persist.",
+          "hi": "स्थिर वाताग्र: कोई गति नहीं, और बादल तथा वर्षा बने रहते हैं।"
+        },
+        {
+          "en": "Occluded front: the cold front overtakes the warm front, and the cyclone decays.",
+          "hi": "अधिविष्ट वाताग्र: शीत वाताग्र उष्ण वाताग्र को पीछे छोड़ता है, और चक्रवात क्षीण होता है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.polar-front-and-cyclone.polar-front"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The polar front: where temperate cyclones form",
+        "hi": "ध्रुवीय वाताग्र: जहाँ शीतोष्ण चक्रवात बनते हैं"
+      },
+      "body": {
+        "en": "The polar front is the boundary between polar easterlies and westerlies. It lies near 60° latitude in both hemispheres. A sharp temperature difference marks it.",
+        "hi": "ध्रुवीय वाताग्र (polar front) ध्रुवीय पूर्वी पवनों और पछुआ पवनों के बीच की सीमा है। यह दोनों गोलार्धों में लगभग 60° अक्षांश पर होता है। इसके दोनों ओर तापमान में तीखा अंतर होता है।"
+      },
+      "media": "img.climatology.fronts-polar-front-pair"
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:16",
+      "type": "interactive",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.polar-front-and-cyclone.temperate-cyclone-life-cycle"
+      ],
+      "depth": 2,
+      "prompt": {
+        "en": "Put the stages of a temperate cyclone in order.",
+        "hi": "शीतोष्ण चक्रवात के चरणों को सही क्रम में रखें।"
+      },
+      "widget": "order_steps",
+      "config": {
+        "steps": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "Stationary front",
+              "hi": "स्थिर वाताग्र"
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "A wave forms and a warm sector opens",
+              "hi": "लहर बनती है और उष्ण क्षेत्र खुलता है"
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "Maturity, with its cloud and rain sequence",
+              "hi": "परिपक्वता, जिसमें बादल और वर्षा का क्रम होता है"
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "Occlusion: the cold front overtakes the warm front",
+              "hi": "अधिविष्ट: शीत वाताग्र उष्ण वाताग्र को पीछे छोड़ता है"
+            }
+          },
+          {
+            "id": "s5",
+            "text": {
+              "en": "Decay",
+              "hi": "क्षय"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "geography.climatology.fronts-airmasses:dd:17",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.fronts-airmasses.polar-front-and-cyclone.polar-front",
+        "geography.climatology.fronts-airmasses.polar-front-and-cyclone.temperate-cyclone-life-cycle"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "The polar front lies near 60° latitude, between polar easterlies and westerlies.",
+          "hi": "ध्रुवीय वाताग्र लगभग 60° अक्षांश पर, ध्रुवीय पूर्वी पवनों और पछुआ पवनों के बीच होता है।"
+        },
+        {
+          "en": "Temperate cyclones form along the polar front.",
+          "hi": "शीतोष्ण चक्रवात ध्रुवीय वाताग्र के साथ बनते हैं।"
+        },
+        {
+          "en": "Life cycle: stationary front, wave, warm sector, maturity, occlusion, decay.",
+          "hi": "जीवन-चक्र: स्थिर वाताग्र, लहर, उष्ण क्षेत्र, परिपक्वता, अधिविष्ट, क्षय।"
+        }
+      ]
+    }
+  ],
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Fundamentals of Physical Geography, Class 11, Ch 9 (Atmospheric Circulation and Weather Systems)",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy209.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "US National Weather Service glossary: front",
+      "url": "https://forecast.weather.gov/glossary.php?word=front",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Air mass",
+      "url": "https://en.wikipedia.org/wiki/Air_mass",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Polar front (60 degrees latitude, sharp temperature gradient)",
+      "url": "https://en.wikipedia.org/wiki/Polar_front",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "OCS Weather Series: Air Masses (mesonet.org), air mass types mP, cP and source regions",
+      "url": "https://www.mesonet.org/files/materials/airmasses.pdf",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation"
+}

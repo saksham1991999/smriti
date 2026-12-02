@@ -1,0 +1,651 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT India Physical Environment (Class 11, 2026-27), ch 3 Drainage System",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy103.pdf",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "India-WRIS (Central Water Commission data), Ganga basin page",
+      "url": "https://indiawris.gov.in/wiki/doku.php?id=ganga",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "India-WRIS, Basins page (CWC and India-WRIS basin areas)",
+      "url": "https://indiawris.gov.in/wiki/doku.php?id=river_basins",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "India-WRIS, Godavari basin page (length 1,465 km, catchment 312,812 sq km)",
+      "url": "https://indiawris.gov.in/wiki/doku.php?id=godavari",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Brahmaputra River (length about 2,900 km)",
+      "url": "https://www.britannica.com/place/Brahmaputra-River",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "Odisha Tourism: Hirakud Dam (longest earthen dam)",
+      "url": "https://odishatourism.gov.in/en/places/hirakud-dam",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "India-WRIS, Damodar Valley Corporation (DVC Act 1948; dams at Tilaiya, Konar, Maithon, Panchet)",
+      "url": "https://indiawris.gov.in/wiki/doku.php?id=river_basins",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Deep Dive for 02-indian-rivers. The topic folder has only index.json, so every fact was researched from NCERT India Physical Environment 2026-27 ch 3 (kegy103.pdf, downloaded 2026-11-08), India-WRIS basin pages and Britannica, two sources per number where possible. Run A: no question cards, no memory_hook cards, no cheat_sheet_ref, no video card (no youtube-upload-state row for this topic). Run B adds question and mnemonic cards and the cheat sheet. Depth range stops at 2 because no concept here needs L3 material. Excluded and unverified: the NCERT Indus basin figure 321,289 sq km appears as 321,289 in NCERT and 321,289 in India-WRIS CWC table; the Brahmaputra length 2,900 km is Britannica, while the India-WRIS table gives 916 km for the reach it measures, so the lesson uses the Britannica total.",
+  "id": "geography.india-physiography-drainage.indian-rivers:deep_dive",
+  "topic": "geography.india-physiography-drainage.indian-rivers",
+  "mode": "deep_dive",
+  "estimated_minutes": 25,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.drainage-basin-and-watershed",
+    "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.himalayan-rivers-perennial",
+    "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.indus-system",
+    "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.ganga-system",
+    "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.brahmaputra-system",
+    "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.drainage-patterns",
+    "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.peninsular-drainage-character",
+    "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.narmada-tapi-rift-valleys",
+    "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.godavari",
+    "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.krishna-and-kaveri",
+    "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.mahanadi",
+    "geography.india-physiography-drainage.indian-rivers.tributaries-map.ganga-left-bank-tributaries",
+    "geography.india-physiography-drainage.indian-rivers.tributaries-map.ganga-right-bank-tributaries",
+    "geography.india-physiography-drainage.indian-rivers.tributaries-map.kosi-and-damodar",
+    "geography.india-physiography-drainage.indian-rivers.tributaries-map.chambal-ravines",
+    "geography.india-physiography-drainage.indian-rivers.river-projects-link.bhakra-nangal",
+    "geography.india-physiography-drainage.indian-rivers.river-projects-link.sardar-sarovar",
+    "geography.india-physiography-drainage.indian-rivers.river-projects-link.damodar-valley-corporation",
+    "geography.india-physiography-drainage.indian-rivers.river-projects-link.hirakud-and-tehri"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "The Himalayan rivers",
+        "hi": "हिमालयी नदियाँ"
+      },
+      "subtopic": "geography.india-physiography-drainage.indian-rivers.himalayan-rivers",
+      "card_ids": [
+        "geography.india-physiography-drainage.indian-rivers:dd:01",
+        "geography.india-physiography-drainage.indian-rivers:dd:02",
+        "geography.india-physiography-drainage.indian-rivers:dd:03",
+        "geography.india-physiography-drainage.indian-rivers:dd:04",
+        "geography.india-physiography-drainage.indian-rivers:dd:05",
+        "geography.india-physiography-drainage.indian-rivers:dd:06",
+        "geography.india-physiography-drainage.indian-rivers:dd:07",
+        "geography.india-physiography-drainage.indian-rivers:dd:08"
+      ],
+      "estimated_minutes": 8
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "The peninsular rivers",
+        "hi": "प्रायद्वीपीय नदियाँ"
+      },
+      "subtopic": "geography.india-physiography-drainage.indian-rivers.peninsular-rivers",
+      "card_ids": [
+        "geography.india-physiography-drainage.indian-rivers:dd:09",
+        "geography.india-physiography-drainage.indian-rivers:dd:10",
+        "geography.india-physiography-drainage.indian-rivers:dd:11",
+        "geography.india-physiography-drainage.indian-rivers:dd:12",
+        "geography.india-physiography-drainage.indian-rivers:dd:13",
+        "geography.india-physiography-drainage.indian-rivers:dd:14",
+        "geography.india-physiography-drainage.indian-rivers:dd:15"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Which river joins which",
+        "hi": "कौन-सी नदी किसमें मिलती है"
+      },
+      "subtopic": "geography.india-physiography-drainage.indian-rivers.tributaries-map",
+      "card_ids": [
+        "geography.india-physiography-drainage.indian-rivers:dd:16",
+        "geography.india-physiography-drainage.indian-rivers:dd:17",
+        "geography.india-physiography-drainage.indian-rivers:dd:18",
+        "geography.india-physiography-drainage.indian-rivers:dd:19",
+        "geography.india-physiography-drainage.indian-rivers:dd:20"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Rivers and projects",
+        "hi": "नदियाँ और परियोजनाएँ"
+      },
+      "subtopic": "geography.india-physiography-drainage.indian-rivers.river-projects-link",
+      "card_ids": [
+        "geography.india-physiography-drainage.indian-rivers:dd:21",
+        "geography.india-physiography-drainage.indian-rivers:dd:22",
+        "geography.india-physiography-drainage.indian-rivers:dd:23",
+        "geography.india-physiography-drainage.indian-rivers:dd:24",
+        "geography.india-physiography-drainage.indian-rivers:dd:25",
+        "geography.india-physiography-drainage.indian-rivers:dd:26"
+      ],
+      "estimated_minutes": 6
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.himalayan-rivers-perennial"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "One drop, three thousand kilometres",
+        "hi": "एक बूँद, तीन हज़ार किलोमीटर"
+      },
+      "body": {
+        "en": "A snowflake falls on a Himalayan peak. It melts into a stream, the stream joins a river, and the river reaches the sea.\n\nIndia's rivers are grouped by where they start. The Himalayan rivers start in snow and mountains. The peninsular rivers start on the old plateau in the south. Which group carries water all year?",
+        "hi": "हिमालय की एक चोटी पर बर्फ का एक टुकड़ा गिरता है। वह पिघलकर धारा बनता है, धारा नदी में मिलती है, और नदी समुद्र तक पहुँचती है।\n\nभारत की नदियाँ अपने उद्गम से पहचानी जाती हैं। हिमालयी नदियाँ बर्फ और पर्वतों से निकलती हैं। प्रायद्वीपीय नदियाँ दक्षिण के पुराने पठार से निकलती हैं। कौन-सा समूह वर्ष भर जल बहाता है?"
+      },
+      "media": "img.indian-rivers.himalayan-gorge-river"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.drainage-basin-and-watershed"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Basin, catchment, watershed",
+        "hi": "द्रोणी, जलग्रहण, जल-विभाजक"
+      },
+      "body": {
+        "en": "A river drains a fixed area. That area is its catchment. An area drained by a river and all its tributaries is a drainage basin.\n\nThe line that separates two basins is the watershed. Big catchments are basins; small ones are watersheds. In India the Delhi ridge, the Aravallis and the Sahyadris divide the Bay of Bengal drainage from the Arabian Sea drainage. About 77 per cent of India drains to the Bay of Bengal and 23 per cent to the Arabian Sea.",
+        "hi": "नदी एक निश्चित क्षेत्र का जल बहा ले जाती है। वह क्षेत्र उसका जलग्रहण है। नदी और उसकी सभी सहायक नदियों से बहे जाने वाले क्षेत्र को अपवाह द्रोणी कहते हैं।\n\nदो द्रोणियों को अलग करने वाली रेखा जल-विभाजक है। बड़े जलग्रहण क्षेत्र द्रोणी हैं; छोटे जल-विभाजक हैं। भारत में दिल्ली श्रेणी, अरावली और सह्याद्रि बंगाल की खाड़ी के अपवाह को अरब सागर के अपवाह से अलग करते हैं। भारत का लगभग 77 प्रतिशत जल बंगाल की खाड़ी में और 23 प्रतिशत अरब सागर में गिरता है।"
+      },
+      "media": "img.indian-rivers.river-confluence"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.himalayan-rivers-perennial"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Why Himalayan rivers never dry",
+        "hi": "हिमालयी नदियाँ कभी सूखती क्यों नहीं"
+      },
+      "body": {
+        "en": "Himalayan rivers get water twice: snow melts in summer, and rain falls in the monsoon. So they are perennial, which means they flow all year.\n\nIn the mountains they cut deep gorges and V-shaped valleys. On the plain they slow down and build flood plains, ox-bow lakes, braided channels and deltas. In the hills the course is tortuous; on the plain it meanders and shifts.",
+        "hi": "हिमालयी नदियों को दो बार जल मिलता है: गर्मी में बर्फ पिघलती है, और मानसून में वर्षा होती है। इसलिए वे सदावाहिनी हैं, अर्थात वर्ष भर बहती हैं।\n\nपर्वतों में ये गहरे गॉर्ज और V आकार की घाटियाँ काटती हैं। मैदान में ये धीमी होकर बाढ़ मैदान, ऑक्सबो झीलें, शाखित मार्ग और डेल्टा बनाती हैं। पहाड़ों में मार्ग कुटिल है; मैदान में ये घुमाव बनाती हैं और मार्ग बदलती हैं।"
+      },
+      "media": "img.indian-rivers.himalayan-gorge-river"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.indus-system"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The Indus",
+        "hi": "सिंधु"
+      },
+      "body": {
+        "en": "The Indus rises in Tibet near Bokhar Chu, at 4,164 m. It is 2,880 km long, and 1,114 km of that lies in India, through Ladakh and Jammu and Kashmir.\n\nThe Satluj, the Beas, the Ravi, the Chenab and the Jhelum join to form the Panjnad, the five rivers of Punjab. Its basin in India covers 3.21 lakh sq km. It reaches the Arabian Sea east of Karachi.",
+        "hi": "सिंधु तिब्बत में बोखर चू के पास 4,164 मीटर की ऊँचाई पर निकलती है। यह 2,880 किमी लंबी है, जिसमें 1,114 किमी भारत में, लद्दाख तथा जम्मू और कश्मीर से बहती है।\n\nसतलुज, ब्यास, रावी, चिनाब और झेलम मिलकर पंजनद बनाती हैं, अर्थात पंजाब की पाँच नदियाँ। भारत में इसकी द्रोणी 3.21 लाख वर्ग किमी है। यह कराची के पूर्व में अरब सागर में गिरती है।"
+      },
+      "media": "img.indian-rivers.himalayan-gorge-river"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.ganga-system"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The Ganga",
+        "hi": "गंगा"
+      },
+      "body": {
+        "en": "The Bhagirathi rises at the Gangotri glacier near Gaumukh, at 3,900 m. At Devprayag the Alaknanda joins it, and from there the river is the Ganga.\n\nThe Ganga is 2,525 km long. It is shared by Uttarakhand (110 km), Uttar Pradesh (1,450 km), Bihar (445 km) and West Bengal (520 km). Its basin covers about 8.6 lakh sq km in India. It enters the plains at Haridwar and reaches the Bay of Bengal near Sagar Island.",
+        "hi": "भागीरथी गौमुख के पास गंगोत्री हिमनद से 3,900 मीटर की ऊँचाई पर निकलती है। देवप्रयाग में अलकनंदा इससे मिलती है, और वहाँ से नदी गंगा कहलाती है।\n\nगंगा 2,525 किमी लंबी है। यह उत्तराखंड (110 किमी), उत्तर प्रदेश (1,450 किमी), बिहार (445 किमी) और पश्चिम बंगाल (520 किमी) में बहती है। भारत में इसकी द्रोणी लगभग 8.6 लाख वर्ग किमी है। यह हरिद्वार में मैदान में पहुँचती है और सागर द्वीप के पास बंगाल की खाड़ी में मिलती है।"
+      },
+      "media": "img.indian-rivers.river-confluence"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.brahmaputra-system"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The Brahmaputra",
+        "hi": "ब्रह्मपुत्र"
+      },
+      "body": {
+        "en": "The Brahmaputra rises from the Chemayungdung glacier near Lake Mansarovar. In Tibet it is the Tsangpo and runs nearly 1,200 km eastward. It cuts a deep gorge near Namcha Barwa and enters India as the Siang or Dihang.\n\nIt is about 2,900 km long in all. In the Assam valley it flows 750 km, fed by the Subansiri, the Manas and the Sankosh. It is known for floods, channel shifting and bank erosion because its tributaries carry heavy sediment.",
+        "hi": "ब्रह्मपुत्र मानसरोवर झील के पास चेमायुंगडुंग हिमनद से निकलती है। तिब्बत में यह सांगपो है और लगभग 1,200 किमी पूर्व की ओर बहती है। यह नामचा बरवा के पास गहरा गॉर्ज काटकर भारत में सियांग या दिहांग के नाम से प्रवेश करती है।\n\nयह कुल मिलाकर लगभग 2,900 किमी लंबी है। असम घाटी में यह 750 किमी बहती है, जिसमें सुबनसिरी, मानस और संकोश इसे जल देती हैं। यह बाढ़, मार्ग परिवर्तन और तट कटाव के लिए जानी जाती है, क्योंकि इसकी सहायक नदियाँ भारी तलछट लाती हैं।"
+      },
+      "media": "img.indian-rivers.brahmaputra-braided"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.drainage-patterns"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Four drainage patterns",
+        "hi": "अपवाह के चार प्रतिरूप"
+      },
+      "body": {
+        "en": "The shape rivers make on a map is a drainage pattern.\n\nDendritic looks like the branches of a tree, as on the northern plain. Radial means rivers leave a hill in all directions, as from the Amarkantak range. Trellis means the main tributaries run parallel and the secondary ones join at right angles. Centripetal means rivers flow inward into a lake or a depression.",
+        "hi": "मानचित्र पर नदियों से बनने वाली आकृति अपवाह प्रतिरूप है।\n\nवृक्षाकार पेड़ की शाखाओं जैसा होता है, जैसे उत्तरी मैदान में। अरीय का अर्थ है नदियाँ किसी पहाड़ी से सभी दिशाओं में निकलती हैं, जैसे अमरकंटक श्रेणी से। जालीदार का अर्थ है मुख्य सहायक नदियाँ समानांतर बहती हैं और गौण नदियाँ समकोण पर मिलती हैं। अभिकेंद्री का अर्थ है नदियाँ भीतर की ओर किसी झील या गर्त में बहती हैं।"
+      },
+      "media": "img.indian-rivers.ganga-plain-meander"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:08",
+      "type": "summary",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.drainage-basin-and-watershed",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.himalayan-rivers-perennial",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.indus-system",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.ganga-system",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.brahmaputra-system",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.drainage-patterns"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Himalayan rivers are perennial: snowmelt plus rain.",
+          "hi": "हिमालयी नदियाँ सदावाहिनी हैं: बर्फ का पिघलना और वर्षा।"
+        },
+        {
+          "en": "Three systems: the Indus, the Ganga and the Brahmaputra.",
+          "hi": "तीन प्रणालियाँ: सिंधु, गंगा और ब्रह्मपुत्र।"
+        },
+        {
+          "en": "Indus 2,880 km (1,114 km in India); Ganga 2,525 km; Brahmaputra about 2,900 km.",
+          "hi": "सिंधु 2,880 किमी (भारत में 1,114 किमी); गंगा 2,525 किमी; ब्रह्मपुत्र लगभग 2,900 किमी।"
+        },
+        {
+          "en": "Patterns: dendritic, radial, trellis, centripetal.",
+          "hi": "प्रतिरूप: वृक्षाकार, अरीय, जालीदार, अभिकेंद्री।"
+        },
+        {
+          "en": "77 per cent of India drains to the Bay of Bengal, 23 per cent to the Arabian Sea.",
+          "hi": "भारत का 77 प्रतिशत जल बंगाल की खाड़ी और 23 प्रतिशत अरब सागर में गिरता है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:09",
+      "type": "story",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.peninsular-drainage-character"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "An older river, a quieter river",
+        "hi": "पुरानी नदी, शांत नदी"
+      },
+      "body": {
+        "en": "Stand beside a peninsular river in summer. The bed is wide, the banks are low, and the water runs in a shallow channel over flat rock.\n\nThe peninsular drainage is older than the Himalayan one. These rivers have been wearing down the plateau for a very long time, so their valleys are broad and graded. What would such a river leave behind: a deep gorge or a wide shallow valley?",
+        "hi": "गर्मी में किसी प्रायद्वीपीय नदी के किनारे खड़े हों। तल चौड़ा है, किनारे नीचे हैं, और पानी समतल चट्टान पर उथले मार्ग से बहता है।\n\nप्रायद्वीपीय अपवाह हिमालयी अपवाह से पुराना है। ये नदियाँ बहुत लंबे समय से पठार को घिस रही हैं, इसलिए इनकी घाटियाँ चौड़ी और समतल हैं। ऐसी नदी क्या छोड़ेगी: गहरा गॉर्ज या चौड़ी उथली घाटी?"
+      },
+      "media": "img.indian-rivers.peninsular-river-plateau"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.peninsular-drainage-character"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "What makes them different",
+        "hi": "ये भिन्न क्यों हैं"
+      },
+      "body": {
+        "en": "Most peninsular rivers flow from west to east into the Bay of Bengal. The Western Ghats act as the water divide, so short swift streams go west to the Arabian Sea and the long rivers go east.\n\nTheir courses are fixed, they have few meanders, and their flow is seasonal. The Narmada and the Tapi are the two exceptions: they flow west through rift valleys.",
+        "hi": "अधिकांश प्रायद्वीपीय नदियाँ पश्चिम से पूर्व बहकर बंगाल की खाड़ी में गिरती हैं। पश्चिमी घाट जल-विभाजक का काम करते हैं, इसलिए छोटी तेज़ धाराएँ पश्चिम की ओर अरब सागर में जाती हैं और लंबी नदियाँ पूर्व की ओर।\n\nइनके मार्ग स्थिर हैं, घुमाव कम हैं और प्रवाह मौसमी है। नर्मदा और तापी दो अपवाद हैं: ये भ्रंश घाटियों से होकर पश्चिम बहती हैं।"
+      },
+      "media": "img.indian-rivers.peninsular-river-plateau"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.narmada-tapi-rift-valleys"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The Narmada and the Tapi",
+        "hi": "नर्मदा और तापी"
+      },
+      "body": {
+        "en": "The Narmada rises on the Amarkantak plateau at about 1,057 m and flows between the Vindhyan range in the north and the Satpura in the south. It is 1,312 km long and drains 98,796 sq km. Near Jabalpur it cuts the Marble Rocks gorge and the Dhuandhar waterfall.\n\nThe Tapi rises at Multai in Betul district. It is 724 km long and drains 65,145 sq km. Both run in rift valleys, so they carry little silt and make estuaries instead of deltas. The Narmada estuary is about 27 km long.",
+        "hi": "नर्मदा अमरकंटक पठार पर लगभग 1,057 मीटर की ऊँचाई से निकलती है और उत्तर में विंध्य श्रेणी तथा दक्षिण में सतपुड़ा के बीच बहती है। यह 1,312 किमी लंबी है और 98,796 वर्ग किमी का अपवाह करती है। जबलपुर के पास यह संगमरमर की चट्टानों का गॉर्ज और धुआँधार जलप्रपात बनाती है।\n\nतापी बैतूल जिले के मुलताई से निकलती है। यह 724 किमी लंबी है और 65,145 वर्ग किमी का अपवाह करती है। दोनों भ्रंश घाटियों में बहती हैं, इसलिए तलछट कम ले जाती हैं और डेल्टा के बजाय ज्वारनदमुख बनाती हैं। नर्मदा का ज्वारनदमुख लगभग 27 किमी लंबा है।"
+      },
+      "media": "img.indian-rivers.rift-valley-river"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.godavari"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The Godavari, Dakshin Ganga",
+        "hi": "गोदावरी, दक्षिण गंगा"
+      },
+      "body": {
+        "en": "The Godavari is the largest peninsular river system, and people call it the Dakshin Ganga. It rises at Trimbakeshwar in the Nashik district of Maharashtra and runs 1,465 km to the Bay of Bengal.\n\nIts catchment is 3.13 lakh sq km, about 9.5 per cent of India. The Penganga, the Indravati, the Pranhita and the Manjra are its main tributaries. After Rajahmundry it splits into several branches and builds a large delta.",
+        "hi": "गोदावरी सबसे बड़ी प्रायद्वीपीय नदी प्रणाली है, और लोग इसे दक्षिण गंगा कहते हैं। यह महाराष्ट्र के नासिक जिले में त्रयंबकेश्वर से निकलती है और 1,465 किमी बहकर बंगाल की खाड़ी में गिरती है।\n\nइसका जलग्रहण 3.13 लाख वर्ग किमी है, यानी भारत का लगभग 9.5 प्रतिशत। पेनगंगा, इंद्रावती, प्राणहिता और मंजरा इसकी मुख्य सहायक नदियाँ हैं। राजमहेंद्रवरम के बाद यह कई शाखाओं में बँटकर बड़ा डेल्टा बनाती है।"
+      },
+      "media": "img.indian-rivers.peninsular-river-plateau"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.krishna-and-kaveri"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The Krishna and the Kaveri",
+        "hi": "कृष्णा और कावेरी"
+      },
+      "body": {
+        "en": "The Krishna rises near Mahabaleshwar in the Sahyadri and runs 1,401 km. The Koyna, the Tungabhadra and the Bhima are its main tributaries. Its basin is shared by Maharashtra, Karnataka, Telangana and Andhra Pradesh.\n\nThe Kaveri rises in the Brahmagiri hills at 1,341 m and runs 800 km, draining 81,155 sq km. Its upper basin gets summer rain and its lower basin winter rain, so it carries water all year with less fluctuation than the other peninsular rivers.",
+        "hi": "कृष्णा सह्याद्रि में महाबलेश्वर के पास से निकलती है और 1,401 किमी बहती है। कोयना, तुंगभद्रा और भीमा इसकी मुख्य सहायक नदियाँ हैं। इसकी द्रोणी महाराष्ट्र, कर्नाटक, तेलंगाना और आंध्र प्रदेश में फैली है।\n\nकावेरी ब्रह्मगिरि पहाड़ियों में 1,341 मीटर की ऊँचाई से निकलती है और 800 किमी बहकर 81,155 वर्ग किमी का अपवाह करती है। इसकी ऊपरी द्रोणी में गर्मी की और निचली द्रोणी में सर्दी की वर्षा होती है, इसलिए यह वर्ष भर जल बहाती है और बाकी प्रायद्वीपीय नदियों से कम उतार-चढ़ाव दिखाती है।"
+      },
+      "media": "img.indian-rivers.peninsular-river-plateau"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.mahanadi"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The Mahanadi",
+        "hi": "महानदी"
+      },
+      "body": {
+        "en": "The Mahanadi rises near Sihawa in Raipur district of Chhattisgarh and runs through Odisha to the Bay of Bengal. It is 851 km long and its basin covers 1.42 lakh sq km.\n\n53 per cent of the basin lies in Madhya Pradesh and Chhattisgarh and 47 per cent in Odisha. Some navigation is carried on in its lower course, and it builds a delta at its mouth.",
+        "hi": "महानदी छत्तीसगढ़ के रायपुर जिले में सिहावा के पास से निकलती है और ओडिशा से होकर बंगाल की खाड़ी में गिरती है। यह 851 किमी लंबी है और इसकी द्रोणी 1.42 लाख वर्ग किमी है।\n\nद्रोणी का 53 प्रतिशत मध्य प्रदेश और छत्तीसगढ़ में तथा 47 प्रतिशत ओडिशा में है। इसके निचले भाग में कुछ नौवहन होता है, और मुहाने पर यह डेल्टा बनाती है।"
+      },
+      "media": "img.indian-rivers.river-delta-sea"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:15",
+      "type": "summary",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.peninsular-drainage-character",
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.narmada-tapi-rift-valleys",
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.godavari",
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.krishna-and-kaveri",
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.mahanadi"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Older system: broad graded valleys, fixed courses, seasonal flow.",
+          "hi": "पुरानी प्रणाली: चौड़ी समतल घाटियाँ, स्थिर मार्ग, मौसमी प्रवाह।"
+        },
+        {
+          "en": "Most flow west to east; the Narmada and the Tapi flow west in rift valleys and make estuaries.",
+          "hi": "अधिकांश पश्चिम से पूर्व बहती हैं; नर्मदा और तापी भ्रंश घाटियों में पश्चिम बहती हैं और ज्वारनदमुख बनाती हैं।"
+        },
+        {
+          "en": "Godavari 1,465 km, the largest; Krishna 1,401 km; Kaveri 800 km; Mahanadi 851 km.",
+          "hi": "गोदावरी 1,465 किमी, सबसे बड़ी; कृष्णा 1,401 किमी; कावेरी 800 किमी; महानदी 851 किमी।"
+        },
+        {
+          "en": "Narmada 1,312 km, Tapi 724 km.",
+          "hi": "नर्मदा 1,312 किमी, तापी 724 किमी।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.ganga-left-bank-tributaries"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The left bank tributaries",
+        "hi": "बाईं ओर की सहायक नदियाँ"
+      },
+      "body": {
+        "en": "Six rivers join the Ganga from the north: the Ramganga, the Gomati, the Ghaghara, the Gandak, the Kosi and the Mahananda.\n\nMost of them rise in the Nepal Himalaya. The Gandak rises between Dhaulagiri and Mount Everest and joins the Ganga at Sonpur near Patna. They all carry heavy sediment down to the plain.",
+        "hi": "उत्तर से छह नदियाँ गंगा में मिलती हैं: रामगंगा, गोमती, घाघरा, गंडक, कोसी और महानंदा।\n\nइनमें से अधिकांश नेपाल हिमालय से निकलती हैं। गंडक धौलागिरि और माउंट एवरेस्ट के बीच से निकलती है और पटना के पास सोनपुर में गंगा में मिलती है। ये सभी भारी तलछट मैदान तक लाती हैं।"
+      },
+      "media": "img.indian-rivers.himalayan-gorge-river"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.ganga-right-bank-tributaries"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The right bank and the Yamuna",
+        "hi": "दाईं ओर की नदियाँ और यमुना"
+      },
+      "body": {
+        "en": "The Son is the major right bank tributary of the Ganga. It rises on the Amarkantak plateau and reaches the Ganga west of Patna.\n\nThe Yamuna is the westernmost and the longest tributary of the Ganga. It rises at the Yamunotri glacier and joins the Ganga at Prayag. The Chambal, the Sind, the Betwa and the Ken come from the peninsula to join it on the right bank.",
+        "hi": "सोन गंगा की मुख्य दाईं ओर की सहायक नदी है। यह अमरकंटक पठार से निकलती है और पटना के पश्चिम में गंगा में मिलती है।\n\nयमुना गंगा की सबसे पश्चिमी और सबसे लंबी सहायक नदी है। यह यमुनोत्री हिमनद से निकलती है और प्रयाग में गंगा में मिलती है। चंबल, सिंध, बेतवा और केन प्रायद्वीप से आकर दाईं ओर से इसमें मिलती हैं।"
+      },
+      "media": "img.indian-rivers.ganga-plain-meander"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:18",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.kosi-and-damodar"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Two rivers that change course",
+        "hi": "मार्ग बदलने वाली दो नदियाँ"
+      },
+      "body": {
+        "en": "The Kosi is called the sorrow of Bihar. It brings a huge load of sediment from its upper reaches and drops it on the plain. The channel gets blocked, so the river shifts and floods.\n\nThe Damodar is called the sorrow of Bengal. It flows through a rift valley and joins the Hooghly. Both rivers are the reason flood control and river valley planning began in these basins.",
+        "hi": "कोसी को बिहार का शोक कहते हैं। यह अपने ऊपरी भाग से भारी तलछट लाती है और मैदान में जमा कर देती है। मार्ग अवरुद्ध हो जाता है, इसलिए नदी अपना रास्ता बदलती है और बाढ़ लाती है।\n\nदामोदर को बंगाल का शोक कहते हैं। यह भ्रंश घाटी से बहकर हुगली में मिलती है। इन्हीं दो द्रोणियों में बाढ़ नियंत्रण और नदी घाटी योजना की शुरुआत हुई।"
+      },
+      "media": "img.indian-rivers.ganga-plain-meander"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:19",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.chambal-ravines"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The Chambal and its ravines",
+        "hi": "चंबल और उसकी बीहड़"
+      },
+      "body": {
+        "en": "The Chambal rises near Mhow on the Malwa plateau and flows north through a gorge above Kota, where the Gandhisagar dam stands.\n\nIt passes Bundi, Sawai Madhopur and Dholpur and joins the Yamuna. Its badland topography is called the Chambal ravines. Ravines form where running water cuts soft, bare soil into deep gullies.",
+        "hi": "चंबल मालवा पठार पर महू के पास से निकलती है और कोटा के ऊपर गॉर्ज से होकर उत्तर बहती है, जहाँ गांधी सागर बाँध है।\n\nयह बूंदी, सवाई माधोपुर और धौलपुर से बहकर यमुना में मिलती है। इसकी बीहड़ स्थलाकृति को चंबल की बीहड़ कहते हैं। बीहड़ वहाँ बनती है जहाँ बहता जल नरम, खुली मिट्टी को गहरे खड्डों में काट देता है।"
+      },
+      "media": "img.indian-rivers.peninsular-river-plateau"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:20",
+      "type": "summary",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.ganga-left-bank-tributaries",
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.ganga-right-bank-tributaries",
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.kosi-and-damodar",
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.chambal-ravines"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Left bank: Ramganga, Gomati, Ghaghara, Gandak, Kosi, Mahananda.",
+          "hi": "बाईं ओर: रामगंगा, गोमती, घाघरा, गंडक, कोसी, महानंदा।"
+        },
+        {
+          "en": "Right bank: the Son; the Yamuna is the longest tributary of the Ganga.",
+          "hi": "दाईं ओर: सोन; यमुना गंगा की सबसे लंबी सहायक नदी है।"
+        },
+        {
+          "en": "Kosi: sorrow of Bihar. Damodar: sorrow of Bengal.",
+          "hi": "कोसी: बिहार का शोक। दामोदर: बंगाल का शोक।"
+        },
+        {
+          "en": "Chambal: Malwa plateau to the Yamuna, famous for its ravines.",
+          "hi": "चंबल: मालवा पठार से यमुना तक, अपनी बीहड़ के लिए प्रसिद्ध।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:21",
+      "type": "story",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.bhakra-nangal"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A dam is more than a wall",
+        "hi": "बाँध केवल एक दीवार नहीं"
+      },
+      "body": {
+        "en": "A canal carrying river water past a dry field is the visible end of a long plan. The plan starts at a dam, where water is stored, then lifted or led by gravity to farms, towns and turbines.\n\nIndia built these projects for several purposes at once: irrigation, drinking water, power and flood control. Which river does each big project stand on?",
+        "hi": "सूखे खेत के पास नदी का पानी ले जाती नहर एक लंबी योजना का दिखने वाला अंत है। योजना बाँध से शुरू होती है, जहाँ पानी रोका जाता है, फिर खेतों, कस्बों और टर्बाइनों तक पहुँचाया जाता है।\n\nभारत ने ये परियोजनाएँ एक साथ कई उद्देश्यों के लिए बनाईं: सिंचाई, पेयजल, बिजली और बाढ़ नियंत्रण। बड़ी परियोजनाएँ किस-किस नदी पर हैं?"
+      },
+      "media": "img.indian-rivers.river-dam-canal"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:22",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.bhakra-nangal"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Bhakra Nangal, on the Satluj",
+        "hi": "भाखड़ा नांगल, सतलुज पर"
+      },
+      "body": {
+        "en": "The Bhakra Nangal project stands on the Satluj. Its canal system irrigates a large part of Punjab and Haryana and also supplies power.\n\nThe Satluj rises from Raksas Tal near Mansarovar at 4,555 m and is known in Tibet as Langchen Khambab. It is an antecedent river: it was there before the mountains rose, so it cuts through them. It leaves the hills through a gorge at Rupar. The Beas joins it near Harike.",
+        "hi": "भाखड़ा नांगल परियोजना सतलुज पर है। इसकी नहर प्रणाली पंजाब और हरियाणा के बड़े भाग को सिंचाई देती है और बिजली भी देती है।\n\nसतलुज मानसरोवर के पास राक्षस ताल से 4,555 मीटर की ऊँचाई पर निकलती है और तिब्बत में लांगचेन खंबाब कहलाती है। यह पूर्ववर्ती नदी है: यह पर्वतों के उठने से पहले से थी, इसलिए वह उन्हें काटती हुई निकलती है। यह रूपड़ में गॉर्ज से पहाड़ छोड़ती है। ब्यास हरिके के पास इसमें मिलती है।"
+      },
+      "media": "img.indian-rivers.river-dam-canal"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:23",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.sardar-sarovar"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Sardar Sarovar, on the Narmada",
+        "hi": "सरदार सरोवर, नर्मदा पर"
+      },
+      "body": {
+        "en": "The Sardar Sarovar project is built on the Narmada. The Narmada flows west in a rift valley and reaches the Arabian Sea south of Bharuch through an estuary about 27 km long.\n\nBecause a rift valley traps less silt, the Narmada has no delta. Its water is stored and sent by canal to areas far from the river.",
+        "hi": "सरदार सरोवर परियोजना नर्मदा पर बनी है। नर्मदा भ्रंश घाटी में पश्चिम बहती है और भरूच के दक्षिण में लगभग 27 किमी लंबे ज्वारनदमुख से अरब सागर में मिलती है।\n\nभ्रंश घाटी में तलछट कम रुकती है, इसलिए नर्मदा का डेल्टा नहीं है। इसका पानी रोककर नहर से नदी से दूर के क्षेत्रों तक भेजा जाता है।"
+      },
+      "media": "img.indian-rivers.river-dam-canal"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:24",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.damodar-valley-corporation"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Damodar Valley Corporation",
+        "hi": "दामोदर घाटी निगम"
+      },
+      "body": {
+        "en": "The Damodar Valley Corporation was set up by an Act of Parliament in 1948. It was the first multipurpose river valley authority in India.\n\nIt was modelled on the Tennessee Valley Authority of the United States. Its dams are at Tilaiya, Konar, Maithon and Panchet. It works for irrigation, water supply, power, flood control and navigation, and it began because the Damodar flooded every year.",
+        "hi": "दामोदर घाटी निगम 1948 में संसद के अधिनियम से बना। यह भारत का पहला बहुउद्देशीय नदी घाटी निगम था।\n\nयह संयुक्त राज्य के टेनेसी घाटी प्राधिकरण के आदर्श पर बना। इसके बाँध तिलैया, कोनार, मैथन और पंचेत में हैं। यह सिंचाई, जल आपूर्ति, बिजली, बाढ़ नियंत्रण और नौवहन के लिए काम करता है, और इसकी शुरुआत हुई क्योंकि दामोदर हर वर्ष बाढ़ लाती थी।"
+      },
+      "media": "img.indian-rivers.river-dam-canal"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:25",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.hirakud-and-tehri"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Hirakud and Tehri",
+        "hi": "हीराकुंड और टिहरी"
+      },
+      "body": {
+        "en": "Hirakud dam stands on the Mahanadi about 10 km from Sambalpur in Odisha. It is described as the longest earthen dam in the world.\n\nTehri dam stands on the Bhagirathi, the headstream of the Ganga. Tehri and Koteshwar are the main hydro power stations in the Ganga basin. Both projects store monsoon water so it can be used in the dry months.",
+        "hi": "हीराकुंड बाँध ओडिशा में संबलपुर से लगभग 10 किमी दूर महानदी पर है। इसे विश्व का सबसे लंबा मिट्टी का बाँध कहा जाता है।\n\nटिहरी बाँध गंगा की मुख्य धारा भागीरथी पर है। टिहरी और कोटेश्वर गंगा द्रोणी के मुख्य जलविद्युत केंद्र हैं। दोनों परियोजनाएँ मानसून का पानी रोकती हैं ताकि सूखे महीनों में उसका उपयोग हो सके।"
+      },
+      "media": "img.indian-rivers.river-dam-canal"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:dd:26",
+      "type": "summary",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.bhakra-nangal",
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.sardar-sarovar",
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.damodar-valley-corporation",
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.hirakud-and-tehri"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Bhakra Nangal: Satluj; feeds the Punjab and Haryana canals.",
+          "hi": "भाखड़ा नांगल: सतलुज; पंजाब और हरियाणा की नहरों को जल देता है।"
+        },
+        {
+          "en": "Sardar Sarovar: Narmada.",
+          "hi": "सरदार सरोवर: नर्मदा।"
+        },
+        {
+          "en": "Damodar Valley Corporation: 1948, first multipurpose valley authority, four dams.",
+          "hi": "दामोदर घाटी निगम: 1948, पहला बहुउद्देशीय घाटी निगम, चार बाँध।"
+        },
+        {
+          "en": "Hirakud: Mahanadi, longest earthen dam. Tehri: Bhagirathi.",
+          "hi": "हीराकुंड: महानदी, सबसे लंबा मिट्टी का बाँध। टिहरी: भागीरथी।"
+        }
+      ]
+    }
+  ]
+}

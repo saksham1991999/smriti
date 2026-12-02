@@ -1,0 +1,434 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "NOAA: what is the international date line (line of demarcation; established 1884; roughly 180 degrees; no legal international status; zigzags around political borders; one day later on crossing west)",
+      "url": "https://oceanservice.noaa.gov/facts/international-date-line.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: International Date Line (eastbound crossing decreases date by one day; deviations around Kiribati, Samoa, Diomede Islands at 168 degrees 58 minutes 37 seconds west; convention not defined by international law; nautical date line of 1917)",
+      "url": "https://en.wikipedia.org/wiki/International_Date_Line",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NOAA: longitude (the antimeridian at 180 degrees is opposite the prime meridian at Greenwich)",
+      "url": "https://oceanservice.noaa.gov/facts/longitude.html",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A (2026-11-08), topic date-line. Facts from facts.md F58401 to F58412. Checked on the web 2026-11-08: NOAA page (line of demarcation, roughly 180 degrees, no legal status, zigzag, one day later on crossing west) and Wikipedia (eastbound decreases date, Diomede Islands at 168 degrees 58 minutes 37 seconds west, Kiribati almost 150 degrees west, Samoa between Samoa and American Samoa, convention not fixed by law, nautical date line of 1917). Not used: the 200 km distance in scope.md and storyboard (no source row in facts.md); the 1884 date, the 2011 Samoa and 1994 Kiribati switches, and the Philippines 1844 change (not in the facts rows and out of scope). Second source for the Diomede figure and the 1917 nautical line is Wikipedia only; no independent source found in the search. Images: 11 video stills reused from work/images, no Agnes call. No video card (no ledger row). Questions, cheat sheet, mnemonics, revision sheet, inventory, fragment and chapter_register are Run B. No cheat_sheet_ref.",
+  "id": "geography.earth-universe.date-line:deep_dive",
+  "topic": "geography.earth-universe.date-line",
+  "mode": "deep_dive",
+  "estimated_minutes": 16,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.earth-universe.date-line.crossing.direction-rule",
+    "geography.earth-universe.date-line.crossing.exact-one-day",
+    "geography.earth-universe.date-line.crossing.west-is-ahead",
+    "geography.earth-universe.date-line.line.antimeridian",
+    "geography.earth-universe.date-line.line.boundary",
+    "geography.earth-universe.date-line.line.pole-to-pole",
+    "geography.earth-universe.date-line.status.convention",
+    "geography.earth-universe.date-line.status.nautical-line",
+    "geography.earth-universe.date-line.zigzag.bering-strait",
+    "geography.earth-universe.date-line.zigzag.keep-country-date",
+    "geography.earth-universe.date-line.zigzag.kiribati",
+    "geography.earth-universe.date-line.zigzag.samoa"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "One line, two dates",
+        "hi": "एक रेखा, दो तारीखें"
+      },
+      "subtopic": "geography.earth-universe.date-line.line",
+      "card_ids": [
+        "geography.earth-universe.date-line:dd:01",
+        "geography.earth-universe.date-line:dd:02",
+        "geography.earth-universe.date-line:dd:03"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Crossing it",
+        "hi": "इसे पार करना"
+      },
+      "subtopic": "geography.earth-universe.date-line.crossing",
+      "card_ids": [
+        "geography.earth-universe.date-line:dd:04",
+        "geography.earth-universe.date-line:dd:05",
+        "geography.earth-universe.date-line:dd:06"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "The 180 degree basis",
+        "hi": "180 डिग्री का आधार"
+      },
+      "subtopic": "geography.earth-universe.date-line.line",
+      "card_ids": [
+        "geography.earth-universe.date-line:dd:07"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Why it zigzags",
+        "hi": "यह क्यों मुड़ती है"
+      },
+      "subtopic": "geography.earth-universe.date-line.zigzag",
+      "card_ids": [
+        "geography.earth-universe.date-line:dd:08",
+        "geography.earth-universe.date-line:dd:09",
+        "geography.earth-universe.date-line:dd:10"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "The two bends",
+        "hi": "दो मोड़"
+      },
+      "subtopic": "geography.earth-universe.date-line.zigzag",
+      "card_ids": [
+        "geography.earth-universe.date-line:dd:11"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-6",
+      "title": {
+        "en": "A convention, not a law",
+        "hi": "एक परिपाटी, कानून नहीं"
+      },
+      "subtopic": "geography.earth-universe.date-line.status",
+      "card_ids": [
+        "geography.earth-universe.date-line:dd:12",
+        "geography.earth-universe.date-line:dd:13"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-7",
+      "title": {
+        "en": "Recap",
+        "hi": "दोहराव"
+      },
+      "subtopic": "geography.earth-universe.date-line.line",
+      "card_ids": [
+        "geography.earth-universe.date-line:dd:14",
+        "geography.earth-universe.date-line:dd:15"
+      ],
+      "estimated_minutes": 2
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.earth-universe.date-line:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.earth-universe.date-line.line.boundary",
+        "geography.earth-universe.date-line.zigzag.samoa"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Same moment, two dates",
+        "hi": "एक ही क्षण, दो तारीखें"
+      },
+      "body": {
+        "en": "Samoa and American Samoa are neighbours in the Pacific Ocean. At the same moment, their calendar dates differ. Which line causes this, and what happens when you cross it?",
+        "hi": "सामोआ (Samoa) और अमेरिकी सामोआ (American Samoa) प्रशांत महासागर (Pacific Ocean) में पड़ोसी हैं। एक ही क्षण पर उनकी कैलेंडर तारीखें अलग होती हैं। कौन-सी रेखा यह करती है, और इसे पार करने पर क्या होता है?"
+      },
+      "media": "img.earth-universe.date-line-hook-samvid"
+    },
+    {
+      "id": "geography.earth-universe.date-line:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.date-line.line.pole-to-pole",
+        "geography.earth-universe.date-line.line.boundary"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "One line, two dates",
+        "hi": "एक रेखा, दो तारीखें"
+      },
+      "body": {
+        "en": "The International Date Line is the boundary between one calendar day and the next. It runs from the North Pole to the South Pole, through the Pacific Ocean. Its exact course is not a straight line.",
+        "hi": "अंतर्राष्ट्रीय तिथि रेखा (International Date Line) एक कैलेंडर दिन और अगले दिन के बीच की सीमा है। यह उत्तरी ध्रुव से दक्षिणी ध्रुव तक, प्रशांत महासागर से होकर जाती है। इसका सही मार्ग सीधी रेखा नहीं है।"
+      },
+      "media": "img.earth-universe.date-line-pole-to-pole"
+    },
+    {
+      "id": "geography.earth-universe.date-line:dd:03",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.date-line.line.boundary",
+        "geography.earth-universe.date-line.line.pole-to-pole",
+        "geography.earth-universe.date-line.line.antimeridian"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Boundary between one calendar day and the next.",
+          "hi": "एक कैलेंडर दिन और अगले दिन के बीच की सीमा।"
+        },
+        {
+          "en": "Runs pole to pole, through the Pacific Ocean.",
+          "hi": "ध्रुव से ध्रुव तक, प्रशांत महासागर से होकर।"
+        },
+        {
+          "en": "Roughly follows the 180 degree meridian.",
+          "hi": "लगभग 180 डिग्री देशांतर रेखा का अनुसरण करती है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.date-line:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.date-line.crossing.direction-rule"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Cross west: add a day",
+        "hi": "पश्चिम की ओर पार करें: एक दिन जोड़ें"
+      },
+      "body": {
+        "en": "Crossing the line westward adds 1 day. Crossing it eastward subtracts 1 day. Read the direction of travel first, then apply the rule.",
+        "hi": "रेखा को पश्चिम की ओर पार करने पर 1 दिन जुड़ता है। पूर्व की ओर पार करने पर 1 दिन घटता है। पहले यात्रा की दिशा देखें, फिर नियम लगाएँ।"
+      },
+      "media": "img.earth-universe.date-line-direction-signs"
+    },
+    {
+      "id": "geography.earth-universe.date-line:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.date-line.crossing.exact-one-day"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "One day, not one hour",
+        "hi": "एक दिन, एक घंटा नहीं"
+      },
+      "body": {
+        "en": "The date changes by exactly 1 day at the line. A traveller does not gain or lose an hour. The change is a whole calendar day.",
+        "hi": "रेखा पर तारीख ठीक 1 दिन बदलती है। यात्री का एक घंटा नहीं बढ़ता या घटता। बदलाव पूरे कैलेंडर दिन का होता है।"
+      },
+      "media": "img.earth-universe.date-line-two-days"
+    },
+    {
+      "id": "geography.earth-universe.date-line:dd:06",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.date-line.crossing.direction-rule",
+        "geography.earth-universe.date-line.crossing.west-is-ahead"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Westward crossing: add 1 day.",
+          "hi": "पश्चिम की ओर पार: 1 दिन जोड़ें।"
+        },
+        {
+          "en": "Eastward crossing: subtract 1 day.",
+          "hi": "पूर्व की ओर पार: 1 दिन घटाएँ।"
+        },
+        {
+          "en": "West of the line is 1 day ahead of east.",
+          "hi": "रेखा के पश्चिम की तारीख पूर्व से 1 दिन आगे होती है।"
+        },
+        {
+          "en": "Eastern Russia is on the west side. The United States is on the east side.",
+          "hi": "पूर्वी रूस पश्चिमी ओर है। संयुक्त राज्य अमेरिका पूर्वी ओर।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.date-line:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.date-line.line.antimeridian"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The 180 degree basis",
+        "hi": "180 डिग्री का आधार"
+      },
+      "body": {
+        "en": "The line roughly follows the 180 degree meridian. That meridian is halfway around the world from the prime meridian at Greenwich, which is 0 degrees.",
+        "hi": "रेखा लगभग 180 डिग्री देशांतर रेखा का अनुसरण करती है। यह रेखा ग्रीनिच के मूल याम्योत्तर (prime meridian), यानी 0 डिग्री, से पृथ्वी के ठीक आधे रास्ते पर है।"
+      },
+      "media": "img.earth-universe.date-line-meridian-protractor"
+    },
+    {
+      "id": "geography.earth-universe.date-line:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.date-line.zigzag.keep-country-date"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Why the line zigzags",
+        "hi": "रेखा क्यों मुड़ती है"
+      },
+      "body": {
+        "en": "The line bends away from 180 degrees so that islands and territories keep the same date as the country they belong to.",
+        "hi": "रेखा 180 डिग्री से दूर मुड़ती है, ताकि द्वीप और क्षेत्र उसी देश की तारीख रखें जिसके वे हैं।"
+      },
+      "media": "img.earth-universe.date-line-zigzag-strip"
+    },
+    {
+      "id": "geography.earth-universe.date-line:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.date-line.zigzag.kiribati"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Kiribati: the biggest bend",
+        "hi": "किरिबाती: सबसे बड़ा मोड़"
+      },
+      "body": {
+        "en": "The biggest swing is around Kiribati. The line bends east, almost to 150 degrees west. So all the islands of Kiribati share one date.",
+        "hi": "सबसे बड़ा मोड़ किरिबाती (Kiribati) के आसपास है। रेखा पूर्व की ओर मुड़ती है, लगभग 150 डिग्री पश्चिम तक। इसलिए किरिबाती के सभी द्वीपों की एक तारीख होती है।"
+      },
+      "media": "img.earth-universe.date-line-island-row"
+    },
+    {
+      "id": "geography.earth-universe.date-line:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.date-line.zigzag.samoa"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Samoa, split by one line",
+        "hi": "सामोआ, एक रेखा से बँटा"
+      },
+      "body": {
+        "en": "South of Kiribati the line passes between Samoa and American Samoa. The two groups keep different dates. This is the pair from the opening card.",
+        "hi": "किरिबाती के दक्षिण में रेखा सामोआ और अमेरिकी सामोआ के बीच से गुजरती है। दोनों समूहों की तारीखें अलग होती हैं। यह वही जोड़ी है जो शुरुआती कार्ड में थी।"
+      },
+      "media": "img.earth-universe.date-line-samoa-islands"
+    },
+    {
+      "id": "geography.earth-universe.date-line:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.date-line.zigzag.bering-strait"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Between two Diomede islands",
+        "hi": "दो डायोमेड द्वीपों के बीच"
+      },
+      "body": {
+        "en": "Near the Bering Strait the line passes between the Diomede Islands, at about 168 degrees 58 minutes west. Russia lies on the west side. The United States lies on the east side.",
+        "hi": "बेरिंग जलडमरूमध्य (Bering Strait) के पास रेखा डायोमेड द्वीपों (Diomede Islands) के बीच से लगभग 168 डिग्री 58 मिनट पश्चिम पर गुजरती है। रूस पश्चिमी ओर है। संयुक्त राज्य अमेरिका पूर्वी ओर।"
+      },
+      "media": "img.earth-universe.date-line-two-discs"
+    },
+    {
+      "id": "geography.earth-universe.date-line:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.date-line.status.convention"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "No law fixes the line",
+        "hi": "रेखा को कोई कानून तय नहीं करता"
+      },
+      "body": {
+        "en": "No treaty or international law fixes the line. It is a cartographic convention. Mapmakers draw its course, and countries choose their own time zones and dates.",
+        "hi": "कोई संधि या अंतर्राष्ट्रीय कानून इस रेखा को तय नहीं करता। यह एक मानचित्रण परिपाटी (cartographic convention) है। मानचित्रकार इसका मार्ग खींचते हैं, और देश अपने समय क्षेत्र और तारीखें खुद चुनते हैं।"
+      },
+      "media": "img.earth-universe.date-line-law-book"
+    },
+    {
+      "id": "geography.earth-universe.date-line:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.date-line.status.nautical-line",
+        "geography.earth-universe.date-line.status.convention"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Ships and Antarctica",
+        "hi": "जहाज़ और अंटार्कटिका"
+      },
+      "body": {
+        "en": "A separate nautical date line, agreed in 1917 for ships at sea, is not the same as the international line. Most world maps do not draw the date line through Antarctica.",
+        "hi": "1917 में समुद्र में चलने वाले जहाज़ों के लिए तय की गई अलग नौचालन तिथि रेखा (nautical date line) अंतर्राष्ट्रीय रेखा के समान नहीं है। दुनिया के अधिकांश मानचित्र अंटार्कटिका (Antarctica) से होकर तिथि रेखा नहीं खींचते।"
+      },
+      "media": "img.earth-universe.date-line-penguin"
+    },
+    {
+      "id": "geography.earth-universe.date-line:dd:14",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.date-line.line.boundary",
+        "geography.earth-universe.date-line.line.antimeridian",
+        "geography.earth-universe.date-line.crossing.direction-rule",
+        "geography.earth-universe.date-line.zigzag.keep-country-date",
+        "geography.earth-universe.date-line.status.convention"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Boundary between one calendar day and the next, pole to pole, through the Pacific.",
+          "hi": "एक कैलेंडर दिन और अगले दिन के बीच की सीमा, ध्रुव से ध्रुव तक, प्रशांत महासागर से होकर।"
+        },
+        {
+          "en": "West adds 1 day. East subtracts 1 day.",
+          "hi": "पश्चिम में 1 दिन जुड़ता है। पूर्व में 1 दिन घटता है।"
+        },
+        {
+          "en": "The line follows 180 degrees and zigzags so that islands keep their country date.",
+          "hi": "रेखा 180 डिग्री का अनुसरण करती है और मुड़ती है, ताकि द्वीप अपने देश की तारीख रखें।"
+        },
+        {
+          "en": "It is a convention, not a law.",
+          "hi": "यह एक परिपाटी है, कानून नहीं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.date-line:dd:15",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.date-line.crossing.direction-rule"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Worked example: Tokyo to San Francisco crosses the line eastward, so the date subtracts 1 day.",
+          "hi": "उदाहरण: टोक्यो से सैन फ़्रांसिस्को रेखा को पूर्व की ओर पार करता है, इसलिए तारीख 1 दिन घटती है।"
+        },
+        {
+          "en": "Rule check: eastward subtracts 1 day.",
+          "hi": "नियम की जाँच: पूर्व की ओर 1 दिन घटता है।"
+        }
+      ]
+    }
+  ]
+}

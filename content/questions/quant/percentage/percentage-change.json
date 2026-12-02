@@ -1,0 +1,1530 @@
+{
+ "schema": "questions@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:question-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "15 single-answer MCQs. Answers rotate across a to d. Numbers are checked by hand against the facts rows F013 to F020.",
+ "topic": "quant.percentage.percentage-change",
+ "questions": [
+  {
+   "id": "q.quant.percentage.percentage-change.0001",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-change.change.percent-increase-decrease",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A price rises from 80 to 100. What is the percent increase?",
+    "hi": "कीमत 80 से 100 हुई। प्रतिशत वृद्धि कितनी है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "25%",
+      "hi": "25%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "20%",
+      "hi": "20%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "80%",
+      "hi": "80%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "125%",
+      "hi": "125%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Subtract first, then divide by the old price.",
+     "hi": "पहले घटाएँ, फिर पुराने मूल्य से भाग दें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "The rise is 20. The base is the old price, 80. 20/80 is one quarter, so 25%.",
+     "hi": "वृद्धि 20 है। आधार पुराना मूल्य 80 है। 20/80 एक चौथाई है, अतः 25%।"
+    },
+    "steps": [
+     {
+      "en": "Rise = 100 - 80 = 20.",
+      "hi": "वृद्धि = 100 - 80 = 20।"
+     },
+     {
+      "en": "20/80 × 100 = 25%.",
+      "hi": "20/80 × 100 = 25%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "20% divides the rise by the new price, 100.",
+       "hi": "20% में वृद्धि को नए मूल्य 100 से भाग दिया गया है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-change.0002",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-change.change.percent-increase-decrease",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A quantity falls from 100 to 80. What is the percent decrease?",
+    "hi": "कोई मात्रा 100 से घटकर 80 हुई। प्रतिशत कमी कितनी है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "25%",
+      "hi": "25%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "20%",
+      "hi": "20%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "18%",
+      "hi": "18%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "80%",
+      "hi": "80%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use the old value, 100, as the base.",
+     "hi": "पुराने मान 100 को आधार लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "The fall is 20 and the old value is 100. So the decrease is 20%.",
+     "hi": "कमी 20 है और पुराना मान 100 है। अतः कमी 20% है।"
+    },
+    "steps": [
+     {
+      "en": "Fall = 100 - 80 = 20.",
+      "hi": "कमी = 100 - 80 = 20।"
+     },
+     {
+      "en": "Base is the old value, 100. 20/100 × 100 = 20%.",
+      "hi": "आधार पुराना मान 100। 20/100 × 100 = 20%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "25% uses 80, the new value, as the base.",
+       "hi": "25% में नए मान 80 को आधार लिया गया है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-change.0003",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-change.change.base-old-value",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A price goes from 50 to 60. What is the percent increase?",
+    "hi": "कीमत 50 से 60 हुई। प्रतिशत वृद्धि कितनी है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "16⅔%",
+      "hi": "16⅔%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "10%",
+      "hi": "10%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "20%",
+      "hi": "20%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "120%",
+      "hi": "120%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "The old price is the base, not the new price.",
+     "hi": "आधार पुराना मूल्य है, नया नहीं।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "The rise is 10 and the base is 50. 10/50 is one fifth, so 20%.",
+     "hi": "वृद्धि 10 है और आधार 50 है। 10/50 एक-पंचमांश है, अतः 20%।"
+    },
+    "steps": [
+     {
+      "en": "Rise = 10. Base = old price = 50.",
+      "hi": "वृद्धि = 10। आधार = पुराना मूल्य = 50।"
+     },
+     {
+      "en": "10/50 × 100 = 20%.",
+      "hi": "10/50 × 100 = 20%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "16⅔% divides by the new price, 60.",
+       "hi": "16⅔% में नए मूल्य 60 से भाग दिया गया है।"
+      }
+     },
+     {
+      "option_id": "b",
+      "why": {
+       "en": "10% is the rise in rupees, not a percent.",
+       "hi": "10% वृद्धि का रुपयों में अंतर है, प्रतिशत नहीं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-change.0004",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-change.rise-then-fall.equal-rise-then-fall",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A value of 200 falls by 10%. What is the new value?",
+    "hi": "200 का मान 10% घटता है। नया मान क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "190",
+      "hi": "190"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "20",
+      "hi": "20"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "210",
+      "hi": "210"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "180",
+      "hi": "180"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply by 0.9.",
+     "hi": "0.9 से गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "10% of 200 is 20. Subtract 20 from 200 to get 180.",
+     "hi": "200 का 10% 20 है। 200 में से 20 घटाने पर 180 मिलता है।"
+    },
+    "steps": [
+     {
+      "en": "10% of 200 = 20.",
+      "hi": "200 का 10% = 20।"
+     },
+     {
+      "en": "200 - 20 = 180.",
+      "hi": "200 - 20 = 180।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "190 subtracts only 10 percent of 100.",
+       "hi": "190 में केवल 100 का 10% घटाया गया है।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "20 is the amount of the fall, not the new value.",
+       "hi": "20 कमी की राशि है, नया मान नहीं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-change.0005",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-change.reverse-base.a-more-or-less-than-b",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A is 25% more than B. What percent of A is B?",
+    "hi": "A, B से 25% अधिक है। B, A का कितना प्रतिशत है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "75%",
+      "hi": "75%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "80%",
+      "hi": "80%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "125%",
+      "hi": "125%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "100%",
+      "hi": "100%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Divide 100 by 125 and multiply by 100.",
+     "hi": "100 को 125 से भाग दें और 100 से गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "A = 1.25 B. So B = A / 1.25 = 0.8 A. B is 80% of A.",
+     "hi": "A = 1.25 B। अतः B = A / 1.25 = 0.8 A। B, A का 80% है।"
+    },
+    "steps": [
+     {
+      "en": "A = B × 1.25, so B = A ÷ 1.25.",
+      "hi": "A = B × 1.25, अतः B = A ÷ 1.25।"
+     },
+     {
+      "en": "100/125 × 100 = 80%.",
+      "hi": "100/125 × 100 = 80%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "75% takes 25 of 100 and treats it as the answer. It uses the wrong base.",
+       "hi": "75% में 100 में से 25 घटाया गया है। यह गलत आधार है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "125% is A's share of B, the reverse question.",
+       "hi": "125% उल्टा प्रश्न है: B का A से प्रतिशत।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 90,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-change.0006",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-change.reverse-base.a-more-or-less-than-b",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A is 20% less than B. What percent of A is B?",
+    "hi": "A, B से 20% कम है। B, A का कितना प्रतिशत है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "80%",
+      "hi": "80%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "120%",
+      "hi": "120%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "125%",
+      "hi": "125%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "75%",
+      "hi": "75%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use 100 - x in the denominator: 100/(100 - 20) × 100.",
+     "hi": "हर में 100 - x लें: 100/(100 - 20) × 100।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "A = 0.8 B. So B = A / 0.8 = 1.25 A. B is 125% of A.",
+     "hi": "A = 0.8 B। अतः B = A / 0.8 = 1.25 A। B, A का 125% है।"
+    },
+    "steps": [
+     {
+      "en": "A = B × 0.8, so B = A ÷ 0.8.",
+      "hi": "A = B × 0.8, अतः B = A ÷ 0.8।"
+     },
+     {
+      "en": "100/80 × 100 = 125%.",
+      "hi": "100/80 × 100 = 125%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "80% reverses the rule: it gives A as a percent of B.",
+       "hi": "80% नियम उलट देता है: यह B का A से प्रतिशत है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 90,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-change.0007",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-change.price-consumption.price-rise-buy-less",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Price rises 25%. By what percent must buying fall so that spending stays the same?",
+    "hi": "कीमत 25% बढ़ी। खर्च वही रखने के लिए खरीद कितने प्रतिशत घटानी होगी?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "25%",
+      "hi": "25%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "75%",
+      "hi": "75%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "16⅔%",
+      "hi": "16⅔%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "20%",
+      "hi": "20%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use r/(100 + r) × 100.",
+     "hi": "r/(100 + r) × 100 लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Spending = price × quantity. 125 × 0.8 = 100, so buying falls 20%.",
+     "hi": "खर्च = कीमत × मात्रा। 125 × 0.8 = 100, अतः खरीद 20% घटेगी।"
+    },
+    "steps": [
+     {
+      "en": "Use 25/(100 + 25) × 100.",
+      "hi": "25/(100 + 25) × 100 लें।"
+     },
+     {
+      "en": "25/125 × 100 = 20%.",
+      "hi": "25/125 × 100 = 20%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "25% is the rise in price, not the cut in buying.",
+       "hi": "25% कीमत की वृद्धि है, खरीद की कमी नहीं।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "75% is 100 - 25 with no base.",
+       "hi": "75% में आधार के बिना 100 - 25 किया गया है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 90,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-change.0008",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-change.price-consumption.price-rise-buy-less",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Price falls 20%. By what percent can buying rise so that spending stays the same?",
+    "hi": "कीमत 20% घटी। खर्च वही रखने के लिए खरीद कितने प्रतिशत बढ़ सकती है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "25%",
+      "hi": "25%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "20%",
+      "hi": "20%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "80%",
+      "hi": "80%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "16%",
+      "hi": "16%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Divide the fall by 100 minus the fall.",
+     "hi": "कमी को 100 में से कमी घटाकर भाग दें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "New price = 0.8 P. To keep spending, quantity = 1/0.8 = 1.25 times. That is a 25% rise.",
+     "hi": "नई कीमत = 0.8 P। खर्च वही रखने के लिए मात्रा 1/0.8 = 1.25 गुना होगी। यह 25% वृद्धि है।"
+    },
+    "steps": [
+     {
+      "en": "0.8 × 1.25 = 1.",
+      "hi": "0.8 × 1.25 = 1।"
+     },
+     {
+      "en": "20/80 × 100 = 25%.",
+      "hi": "20/80 × 100 = 25%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "20% repeats the price fall. It does not keep spending equal.",
+       "hi": "20% कीमत की कमी को ही दोहराता है। इससे खर्च वही नहीं रहता।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "80% is the new price, not the change in buying.",
+       "hi": "80% नई कीमत है, खरीद का परिवर्तन नहीं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 90,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-change.0009",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-change.rise-then-fall.equal-rise-then-fall",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A value of 100 rises 10%, then falls 10%. What is the final value?",
+    "hi": "100 का मान 10% बढ़ता है, फिर 10% घटता है। अंतिम मान क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "100",
+      "hi": "100"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "98",
+      "hi": "98"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "99",
+      "hi": "99"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "101",
+      "hi": "101"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Net = -x²/100 %.",
+     "hi": "शुद्ध = -x²/100 %।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "100 → 110 → 99. The net effect is a 1% loss, which matches x²/100 = 1.",
+     "hi": "100 → 110 → 99। शुद्ध प्रभाव 1% हानि है, जो x²/100 = 1 से मेल खाता है।"
+    },
+    "steps": [
+     {
+      "en": "100 × 1.1 = 110.",
+      "hi": "100 × 1.1 = 110।"
+     },
+     {
+      "en": "110 × 0.9 = 99.",
+      "hi": "110 × 0.9 = 99।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "100 assumes the rise and fall cancel. They do not, because the base changes.",
+       "hi": "100 मानता है कि वृद्धि और कमी बराबर हैं। आधार बदलने से ऐसा नहीं होता।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "98 uses 2% as the net, which is a wrong sum of 10 and 10.",
+       "hi": "98 में शुद्ध 2% लिया गया है, जो 10 और 10 को जोड़ने से आता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-change.0010",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-change.rise-then-fall.equal-rise-then-fall",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A value of 100 rises 20%, then falls 20%. What is the final value?",
+    "hi": "100 का मान 20% बढ़ता है, फिर 20% घटता है। अंतिम मान क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "100",
+      "hi": "100"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "94",
+      "hi": "94"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "104",
+      "hi": "104"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "96",
+      "hi": "96"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use 1.2 × 0.8 = 0.96.",
+     "hi": "1.2 × 0.8 = 0.96 लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "100 → 120 → 96. The net loss is 20²/100 = 4%.",
+     "hi": "100 → 120 → 96। शुद्ध हानि 20²/100 = 4% है।"
+    },
+    "steps": [
+     {
+      "en": "120 × 0.8 = 96.",
+      "hi": "120 × 0.8 = 96।"
+     },
+     {
+      "en": "Net = -4%.",
+      "hi": "शुद्ध = -4%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "100 says the changes cancel.",
+       "hi": "100 मानता है कि परिवर्तन बराबर होकर रद्द हो जाते हैं।"
+      }
+     },
+     {
+      "option_id": "b",
+      "why": {
+       "en": "94 subtracts 2 × 20 = 40 percent, which is wrong.",
+       "hi": "94 में 2 × 20 = 40 प्रतिशत घटाया गया है, जो गलत है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 90,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-change.0011",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-change.new-value.new-value-after-change",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A quantity of 400 rises by 15%. What is the new quantity?",
+    "hi": "400 की मात्रा 15% बढ़ती है। नई मात्रा क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "460",
+      "hi": "460"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "415",
+      "hi": "415"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "440",
+      "hi": "440"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "385",
+      "hi": "385"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply by 1.15.",
+     "hi": "1.15 से गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "400 × 1.15 = 460.",
+     "hi": "400 × 1.15 = 460।"
+    },
+    "steps": [
+     {
+      "en": "15% of 400 = 60.",
+      "hi": "400 का 15% = 60।"
+     },
+     {
+      "en": "400 + 60 = 460.",
+      "hi": "400 + 60 = 460।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "415 adds only 15, not 15%.",
+       "hi": "415 में 15% नहीं, केवल 15 जोड़ा गया है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "440 uses 10% of 400.",
+       "hi": "440 में 400 का 10% लिया गया है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 45,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-change.0012",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-change.new-value.new-value-after-change",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A value of 500 falls by 30%. What is the new value?",
+    "hi": "500 का मान 30% घटता है। नया मान क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "150",
+      "hi": "150"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "350",
+      "hi": "350"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "370",
+      "hi": "370"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "300",
+      "hi": "300"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply by 0.7.",
+     "hi": "0.7 से गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "500 × 0.7 = 350.",
+     "hi": "500 × 0.7 = 350।"
+    },
+    "steps": [
+     {
+      "en": "30% of 500 = 150.",
+      "hi": "500 का 30% = 150।"
+     },
+     {
+      "en": "500 - 150 = 350.",
+      "hi": "500 - 150 = 350।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "150 is the fall, not the new value.",
+       "hi": "150 कमी है, नया मान नहीं।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "370 takes 13% off, which is wrong.",
+       "hi": "370 में 13% घटाया गया है, जो गलत है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 45,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-change.0013",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-change.change.percent-increase-decrease",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A salary changes from 12,000 to 13,800. What is the percent increase?",
+    "hi": "वेतन 12,000 से बढ़कर 13,800 हुआ। प्रतिशत वृद्धि क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "13%",
+      "hi": "13%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "18%",
+      "hi": "18%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "20%",
+      "hi": "20%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "15%",
+      "hi": "15%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Divide by the old salary, 12,000.",
+     "hi": "पुराने वेतन 12,000 से भाग दें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "The rise is 1,800. The base is the old salary, 12,000. 1800/12000 = 0.15, so 15%.",
+     "hi": "वृद्धि 1,800 है। आधार पुराना वेतन 12,000 है। 1800/12000 = 0.15, अतः 15%।"
+    },
+    "steps": [
+     {
+      "en": "Rise = 13,800 - 12,000 = 1,800.",
+      "hi": "वृद्धि = 13,800 - 12,000 = 1,800।"
+     },
+     {
+      "en": "1800/12000 × 100 = 15%.",
+      "hi": "1800/12000 × 100 = 15%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "13% divides by the new salary, 13,800.",
+       "hi": "13% में नए वेतन 13,800 से भाग दिया गया है।"
+      }
+     },
+     {
+      "option_id": "b",
+      "why": {
+       "en": "18% uses 10,000 as a base, which is not in the question.",
+       "hi": "18% में 10,000 को आधार लिया गया है, जो प्रश्न में नहीं है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 90,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-change.0014",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-change.reverse-base.a-more-or-less-than-b",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A is 5% less than B. What percent of A is B?",
+    "hi": "A, B से 5% कम है। B, A का कितना प्रतिशत है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "$\\frac{2000}{19}\\%$ (about 105.26%)",
+      "hi": "$\\frac{2000}{19}\\%$ (लगभग 105.26%)"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "95%",
+      "hi": "95%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "100%",
+      "hi": "100%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "110%",
+      "hi": "110%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use 100 / (100 - 5) × 100.",
+     "hi": "100 / (100 - 5) × 100 लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "A = 0.95 B, so B = A / 0.95. 100/95 = 2000/19, about 105.26%.",
+     "hi": "A = 0.95 B, अतः B = A / 0.95। 100/95 = 2000/19, लगभग 105.26%।"
+    },
+    "steps": [
+     {
+      "en": "A = B × 0.95.",
+      "hi": "A = B × 0.95।"
+     },
+     {
+      "en": "100/95 × 100 = 2000/19 %.",
+      "hi": "100/95 × 100 = 2000/19 %।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "95% reverses the rule and gives A as a percent of B.",
+       "hi": "95% नियम उलट देता है और A को B का प्रतिशत बताता है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "110% is a guess. It has no base.",
+       "hi": "110% एक अनुमान है, इसका कोई आधार नहीं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 120,
+   "difficulty_estimate": "hard",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-change.0015",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-change.price-consumption.price-rise-buy-less",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Price rises 20%. By what percent must buying fall to keep spending the same?",
+    "hi": "कीमत 20% बढ़ी। खर्च वही रखने के लिए खरीद कितने प्रतिशत घटेगी?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "20%",
+      "hi": "20%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "25%",
+      "hi": "25%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "$16\\frac{2}{3}\\%$",
+      "hi": "$16\\frac{2}{3}\\%$"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "12%",
+      "hi": "12%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use r/(100 + r) × 100 with r = 20.",
+     "hi": "r = 20 के साथ r/(100 + r) × 100 लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Cut = 20/120 × 100 = 16⅔%. Check: 120 × (5/6) = 100.",
+     "hi": "कटौती = 20/120 × 100 = 16⅔%। जाँच: 120 × (5/6) = 100।"
+    },
+    "steps": [
+     {
+      "en": "20/120 × 100 = 16⅔%.",
+      "hi": "20/120 × 100 = 16⅔%।"
+     },
+     {
+      "en": "120 × 5/6 = 100.",
+      "hi": "120 × 5/6 = 100।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "20% repeats the price rise. It does not keep spending equal.",
+       "hi": "20% कीमत की वृद्धि को ही दोहराता है। इससे खर्च वही नहीं रहता।"
+      }
+     },
+     {
+      "option_id": "b",
+      "why": {
+       "en": "25% is the rule for a 20% fall, the reverse case.",
+       "hi": "25% 20% कमी की उल्टी स्थिति का उत्तर है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 90,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  }
+ ]
+}

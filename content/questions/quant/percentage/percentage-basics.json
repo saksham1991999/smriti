@@ -1,0 +1,1623 @@
+{
+ "schema": "questions@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25): percentages, increase and decrease per cent, population growth",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum, percent change, sequential changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/formulas/quant-cheatcode.md section 1.2, not public); fact rows checked by the video pipeline [facts.md S1]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/concepts/quant/tricks.md, not public); fact rows checked by the video pipeline [facts.md S2]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/concepts/quant/index.md section 1.8, not public); fact rows checked by the video pipeline [facts.md S3]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "pyq",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/questions/by-subject/quant.jsonl, past papers 2022 to 2025, not public) [facts.md S4]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand [facts.md S5]",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:question-author",
+ "reviewed_by": null,
+ "updated": "2026-11-05",
+ "hi_source": "translation",
+ "notes": "SSC CGL style single-answer MCQs. Every number re-worked by hand; no PYQ copied. Hindi written for this file.",
+ "topic": "quant.percentage.percentage-basics",
+ "questions": [
+  {
+   "id": "q.quant.percentage.percentage-basics.0001",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-basics.meaning.percent-fraction",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Which fraction is equal to 40%?",
+    "hi": "कौन-सी भिन्न 40% के बराबर है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "$\\frac{4}{5}$",
+      "hi": "$\\frac{4}{5}$"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "$\\frac{2}{5}$",
+      "hi": "$\\frac{2}{5}$"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "$\\frac{1}{4}$",
+      "hi": "$\\frac{1}{4}$"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "$\\frac{2}{3}$",
+      "hi": "$\\frac{2}{3}$"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Divide by 100, then simplify.",
+     "hi": "100 से भाग देकर सरल करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Percent means out of 100, so 40% is 40 out of 100. Cancel 20 from both.",
+     "hi": "प्रतिशत यानी 100 में से, इसलिए 40% यानी 100 में 40। दोनों से 20 काटें।"
+    },
+    "steps": [
+     {
+      "en": "$40\\% = \\frac{40}{100} = \\frac{2}{5}$",
+      "hi": "$40\\% = \\frac{40}{100} = \\frac{2}{5}$"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "$\\frac{4}{5}$ is 80%; it uses 50 as the base.",
+       "hi": "$\\frac{4}{5}$ यानी 80%; इसमें 50 को आधार लिया गया।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "$\\frac{1}{4}$ is 25%.",
+       "hi": "$\\frac{1}{4}$ यानी 25%।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "$\\frac{2}{3}$ is $66\\frac{2}{3}\\%$.",
+       "hi": "$\\frac{2}{3}$ यानी $66\\frac{2}{3}\\%$।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 36,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-basics.0002",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-basics.meaning.percent-fraction",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Write $\\frac{3}{4}$ as a percent.",
+    "hi": "$\\frac{3}{4}$ को प्रतिशत में लिखिए।"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "75%",
+      "hi": "75%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "34%",
+      "hi": "34%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "0.75%",
+      "hi": "0.75%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "25%",
+      "hi": "25%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply the fraction by 100.",
+     "hi": "भिन्न को 100 से गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Three quarters of 100 is 75.",
+     "hi": "100 के तीन चौथाई 75 हैं।"
+    },
+    "steps": [
+     {
+      "en": "$\\frac{3}{4} \\times 100 = 75\\%$",
+      "hi": "$\\frac{3}{4} \\times 100 = 75\\%$"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "Just writing the digits 3 and 4 side by side.",
+       "hi": "केवल अंक 3 और 4 को साथ लिख देना।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "0.75 is the decimal; it still needs $\\times 100$.",
+       "hi": "0.75 दशमलव है; इसे $\\times 100$ करना बाकी है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "25% is the part left over, $\\frac{1}{4}$.",
+       "hi": "25% बचा हुआ भाग है, $\\frac{1}{4}$।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 36,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-basics.0003",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-basics.meaning.percent-fraction",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Write 1.25 as a percent.",
+    "hi": "1.25 को प्रतिशत में लिखिए।"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "12.5%",
+      "hi": "12.5%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "1.25%",
+      "hi": "1.25%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "25%",
+      "hi": "25%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "125%",
+      "hi": "125%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "A number above 1 gives a percent above 100.",
+     "hi": "1 से बड़ी संख्या का प्रतिशत 100 से अधिक होता है।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "1 whole is 100%, and 0.25 more is 25% more.",
+     "hi": "1 पूरा 100% है, और 0.25 अधिक यानी 25% अधिक।"
+    },
+    "steps": [
+     {
+      "en": "$1.25 \\times 100 = 125\\%$",
+      "hi": "$1.25 \\times 100 = 125\\%$"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "Multiplied by 10, not 100.",
+       "hi": "100 के बजाय 10 से गुणा किया।"
+      }
+     },
+     {
+      "option_id": "b",
+      "why": {
+       "en": "Forgot to multiply by 100.",
+       "hi": "100 से गुणा करना भूल गए।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "Dropped the whole part 1.",
+       "hi": "पूर्ण भाग 1 छोड़ दिया।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 54,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-basics.0004",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-basics.meaning.percent-fraction",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "What does x% mean?",
+    "hi": "x% का क्या अर्थ है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "x out of every 10",
+      "hi": "हर 10 में x"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "x times 100",
+      "hi": "x का 100 गुना"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "x out of every 100",
+      "hi": "हर 100 में x"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "100 divided by x",
+      "hi": "100 में x का भाग"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Per cent: by the hundred.",
+     "hi": "प्रति सौ।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "The word comes from per centum, 'by the hundred', so it counts out of 100.",
+     "hi": "शब्द per centum से बना है, यानी 'सौ पर', इसलिए गिनती 100 में से होती है।"
+    },
+    "steps": [
+     {
+      "en": "$x\\% = \\frac{x}{100}$",
+      "hi": "$x\\% = \\frac{x}{100}$"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "That would be per ten, not per hundred.",
+       "hi": "यह प्रति दस होगा, प्रति सौ नहीं।"
+      }
+     },
+     {
+      "option_id": "b",
+      "why": {
+       "en": "That is $x \\times 100$, a much bigger number.",
+       "hi": "यह $x \\times 100$ है, बहुत बड़ी संख्या।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "That is $\\frac{100}{x}$, the reverse.",
+       "hi": "यह $\\frac{100}{x}$ है, उलटा।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 36,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-basics.0005",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-basics.meaning.percent-fraction",
+     "weight": 1
+    }
+   ],
+   "depth": 3,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Which is the largest: $\\frac{3}{5}$, 55%, 0.58, $\\frac{4}{7}$?",
+    "hi": "सबसे बड़ा कौन है: $\\frac{3}{5}$, 55%, 0.58, $\\frac{4}{7}$?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "0.58",
+      "hi": "0.58"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "$\\frac{4}{7}$",
+      "hi": "$\\frac{4}{7}$"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "$\\frac{3}{5}$",
+      "hi": "$\\frac{3}{5}$"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "55%",
+      "hi": "55%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Turn each one into a percent.",
+     "hi": "हर एक को प्रतिशत में बदलें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Put everything in the same unit, percent, then compare.",
+     "hi": "सबको एक ही इकाई, प्रतिशत, में लाएँ, फिर तुलना करें।"
+    },
+    "steps": [
+     {
+      "en": "$\\frac{3}{5} = 60\\%$, 55%, $0.58 = 58\\%$, $\\frac{4}{7} \\approx 57.14\\%$",
+      "hi": "$\\frac{3}{5} = 60\\%$, 55%, $0.58 = 58\\%$, $\\frac{4}{7} \\approx 57.14\\%$"
+     },
+     {
+      "en": "The largest is 60%, that is $\\frac{3}{5}$.",
+      "hi": "सबसे बड़ा 60%, यानी $\\frac{3}{5}$।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "$0.58 = 58\\%$, below 60%.",
+       "hi": "$0.58 = 58\\%$, 60% से कम।"
+      }
+     },
+     {
+      "option_id": "b",
+      "why": {
+       "en": "$\\frac{4}{7} \\approx 57.14\\%$.",
+       "hi": "$\\frac{4}{7} \\approx 57.14\\%$।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "55% is the smallest of the four.",
+       "hi": "55% चारों में सबसे छोटा है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 72,
+   "difficulty_estimate": "hard",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-basics.0006",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-basics.calculation.percent-of-number",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "What is 25% of 80?",
+    "hi": "80 का 25% कितना है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "40",
+      "hi": "40"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "20",
+      "hi": "20"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "16",
+      "hi": "16"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "2",
+      "hi": "2"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "25% is a quarter.",
+     "hi": "25% यानी एक चौथाई।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "A quarter of 80 is 20.",
+     "hi": "80 का एक चौथाई 20 है।"
+    },
+    "steps": [
+     {
+      "en": "$\\frac{25}{100} \\times 80 = 20$",
+      "hi": "$\\frac{25}{100} \\times 80 = 20$"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "40 is 50% of 80.",
+       "hi": "40, 80 का 50% है।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "16 is 20% of 80.",
+       "hi": "16, 80 का 20% है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "A decimal slip: 2.5% of 80 is 2.",
+       "hi": "दशमलव की भूल: 80 का 2.5% यानी 2।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 36,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-basics.0007",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-basics.calculation.percent-of-number",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "30 is what percent of 120?",
+    "hi": "30, 120 का कितना प्रतिशत है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "25%",
+      "hi": "25%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "4%",
+      "hi": "4%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "400%",
+      "hi": "400%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "30%",
+      "hi": "30%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Part over base, times 100.",
+     "hi": "भाग बटा आधार, गुणा 100।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "30 is a quarter of 120, and a quarter is 25%.",
+     "hi": "30, 120 का एक चौथाई है, और एक चौथाई 25% है।"
+    },
+    "steps": [
+     {
+      "en": "$\\frac{30}{120} \\times 100 = 25\\%$",
+      "hi": "$\\frac{30}{120} \\times 100 = 25\\%$"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "$120 \\div 30 = 4$: divided the wrong way and forgot $\\times 100$.",
+       "hi": "$120 \\div 30 = 4$: उलटा भाग और $\\times 100$ भूले।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "$\\frac{120}{30} \\times 100$: the base and part are swapped.",
+       "hi": "$\\frac{120}{30} \\times 100$: आधार और भाग उलट गए।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "30% just copies the number 30.",
+       "hi": "30% केवल संख्या 30 की नकल है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 54,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-basics.0008",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-basics.calculation.percent-of-number",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Use the swap rule to find 8% of 50.",
+    "hi": "अदला-बदली के नियम से 50 का 8% ज्ञात कीजिए।"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "40",
+      "hi": "40"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "0.4",
+      "hi": "0.4"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "8",
+      "hi": "8"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "4",
+      "hi": "4"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "8% of 50 = 50% of 8.",
+     "hi": "50 का 8% = 8 का 50%।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Half of 8 is 4, and that is the same as 8% of 50.",
+     "hi": "8 का आधा 4 है, और यही 50 का 8% है।"
+    },
+    "steps": [
+     {
+      "en": "$\\frac{50}{100} \\times 8 = 4$",
+      "hi": "$\\frac{50}{100} \\times 8 = 4$"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "Decimal slip by ten times.",
+       "hi": "दस गुना दशमलव की भूल।"
+      }
+     },
+     {
+      "option_id": "b",
+      "why": {
+       "en": "Decimal slip the other way.",
+       "hi": "दूसरी दिशा में दशमलव की भूल।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "8 is 100% of 8, not 50%.",
+       "hi": "8, 8 का 100% है, 50% नहीं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 36,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-basics.0009",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-basics.calculation.percent-of-number",
+     "weight": 1
+    }
+   ],
+   "depth": 3,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Find 20% of 30% of 500.",
+    "hi": "500 के 30% का 20% ज्ञात कीजिए।"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "30",
+      "hi": "30"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "250",
+      "hi": "250"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "150",
+      "hi": "150"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "100",
+      "hi": "100"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply the two fractions, then the number.",
+     "hi": "दोनों भिन्नों को गुणा करें, फिर संख्या से।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "First take 30% of 500, which is 150. Then take 20% of that, which is 30.",
+     "hi": "पहले 500 का 30% लें, जो 150 है। फिर उसका 20%, जो 30 है।"
+    },
+    "steps": [
+     {
+      "en": "$\\frac{1}{5} \\times \\frac{3}{10} \\times 500 = 30$",
+      "hi": "$\\frac{1}{5} \\times \\frac{3}{10} \\times 500 = 30$"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "Added the percents to 50%.",
+       "hi": "प्रतिशतों को जोड़कर 50% लिया।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "Stopped after the first step.",
+       "hi": "पहले चरण पर ही रुक गए।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "Used only 20% of 500.",
+       "hi": "केवल 500 का 20% लिया।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 54,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-basics.0010",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-basics.calculation.percent-of-number",
+     "weight": 1
+    }
+   ],
+   "depth": 3,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "In a class of 50, 40% are girls and 30% of the girls wear glasses. What percent of the whole class are girls who wear glasses?",
+    "hi": "50 की कक्षा में 40% लड़कियाँ हैं और लड़कियों में से 30% चश्मा पहनती हैं। पूरी कक्षा का कितना प्रतिशत चश्मा पहनने वाली लड़कियाँ हैं?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "30%",
+      "hi": "30%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "70%",
+      "hi": "70%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "6%",
+      "hi": "6%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "12%",
+      "hi": "12%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "The 30% is of the girls, not of the class.",
+     "hi": "30% लड़कियों का है, कक्षा का नहीं।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Count the girls first, then the girls with glasses, then compare with the whole class.",
+     "hi": "पहले लड़कियाँ गिनें, फिर चश्मे वाली लड़कियाँ, फिर पूरी कक्षा से तुलना करें।"
+    },
+    "steps": [
+     {
+      "en": "$\\frac{40}{100} \\times 50 = 20$",
+      "hi": "$\\frac{40}{100} \\times 50 = 20$"
+     },
+     {
+      "en": "$\\frac{30}{100} \\times 20 = 6$",
+      "hi": "$\\frac{30}{100} \\times 20 = 6$"
+     },
+     {
+      "en": "$\\frac{6}{50} \\times 100 = 12\\%$",
+      "hi": "$\\frac{6}{50} \\times 100 = 12\\%$"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "Wrong base: 30% is a share of the girls.",
+       "hi": "गलत आधार: 30% लड़कियों का हिस्सा है।"
+      }
+     },
+     {
+      "option_id": "b",
+      "why": {
+       "en": "Added 40 and 30.",
+       "hi": "40 और 30 को जोड़ा।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "6 is the number of girls, not a percent.",
+       "hi": "6 लड़कियों की संख्या है, प्रतिशत नहीं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 72,
+   "difficulty_estimate": "hard",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-basics.0011",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-basics.equivalents.fraction-equivalents",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Write $\\frac{1}{8}$ as a percent.",
+    "hi": "$\\frac{1}{8}$ को प्रतिशत में लिखिए।"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "8%",
+      "hi": "8%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "18%",
+      "hi": "18%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "12.5%",
+      "hi": "12.5%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "125%",
+      "hi": "125%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Half of $\\frac{1}{4}$, which is 25%.",
+     "hi": "$\\frac{1}{4}$ का आधा, जो 25% है।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Double the bottom of $\\frac{1}{4}$ and halve the percent: 25% becomes 12.5%.",
+     "hi": "$\\frac{1}{4}$ का हर दोगुना करें और प्रतिशत आधा: 25% से 12.5%।"
+    },
+    "steps": [
+     {
+      "en": "$\\frac{100}{8} = 12.5\\%$",
+      "hi": "$\\frac{100}{8} = 12.5\\%$"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "Used the bottom number as the percent.",
+       "hi": "हर को ही प्रतिशत मान लिया।"
+      }
+     },
+     {
+      "option_id": "b",
+      "why": {
+       "en": "Wrote the digits 1 and 8 together.",
+       "hi": "अंक 1 और 8 साथ लिख दिए।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "Decimal slip: $\\frac{1000}{8}$.",
+       "hi": "दशमलव की भूल: $\\frac{1000}{8}$।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 36,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-basics.0012",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-basics.equivalents.fraction-equivalents",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Write $\\frac{1}{6}$ as a percent.",
+    "hi": "$\\frac{1}{6}$ को प्रतिशत में लिखिए।"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "16%",
+      "hi": "16%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "$16\\frac{2}{3}\\%$",
+      "hi": "$16\\frac{2}{3}\\%$"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "6%",
+      "hi": "6%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "$33\\frac{1}{3}\\%$",
+      "hi": "$33\\frac{1}{3}\\%$"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Half of $\\frac{1}{3}$.",
+     "hi": "$\\frac{1}{3}$ का आधा।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "$\\frac{1}{3}$ is $33\\frac{1}{3}\\%$, and $\\frac{1}{6}$ is half of it.",
+     "hi": "$\\frac{1}{3}$ यानी $33\\frac{1}{3}\\%$, और $\\frac{1}{6}$ उसका आधा।"
+    },
+    "steps": [
+     {
+      "en": "$\\frac{100}{6} = 16\\frac{2}{3}\\%$",
+      "hi": "$\\frac{100}{6} = 16\\frac{2}{3}\\%$"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "Dropped the fraction part $\\frac{2}{3}$.",
+       "hi": "भिन्न भाग $\\frac{2}{3}$ छोड़ दिया।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "Used the bottom number as the percent.",
+       "hi": "हर को ही प्रतिशत मान लिया।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "That is $\\frac{1}{3}$.",
+       "hi": "यह $\\frac{1}{3}$ है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 54,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-basics.0013",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-basics.equivalents.fraction-equivalents",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Write $\\frac{1}{7}$ as a percent.",
+    "hi": "$\\frac{1}{7}$ को प्रतिशत में लिखिए।"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "$14\\frac{1}{7}\\%$",
+      "hi": "$14\\frac{1}{7}\\%$"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "7%",
+      "hi": "7%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "12.5%",
+      "hi": "12.5%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "$14\\frac{2}{7}\\%$",
+      "hi": "$14\\frac{2}{7}\\%$"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "$100 \\div 7$: 14 with remainder 2.",
+     "hi": "$100 \\div 7$: 14, शेष 2।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "$7 \\times 14 = 98$, so 2 is left over out of 7.",
+     "hi": "$7 \\times 14 = 98$, इसलिए 7 में से 2 बचता है।"
+    },
+    "steps": [
+     {
+      "en": "$\\frac{100}{7} = 14\\frac{2}{7}\\%$",
+      "hi": "$\\frac{100}{7} = 14\\frac{2}{7}\\%$"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "Wrong remainder: $100 - 98 = 2$, not 1.",
+       "hi": "गलत शेष: $100 - 98 = 2$, 1 नहीं।"
+      }
+     },
+     {
+      "option_id": "b",
+      "why": {
+       "en": "Used the bottom number as the percent.",
+       "hi": "हर को ही प्रतिशत मान लिया।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "That is $\\frac{1}{8}$.",
+       "hi": "यह $\\frac{1}{8}$ है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 54,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-basics.0014",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-basics.equivalents.fraction-equivalents",
+     "weight": 1
+    }
+   ],
+   "depth": 3,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Write $\\frac{1}{11}$ as a percent.",
+    "hi": "$\\frac{1}{11}$ को प्रतिशत में लिखिए।"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "$9\\frac{1}{9}\\%$",
+      "hi": "$9\\frac{1}{9}\\%$"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "11%",
+      "hi": "11%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "$9\\frac{1}{11}\\%$",
+      "hi": "$9\\frac{1}{11}\\%$"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "$11\\frac{1}{9}\\%$",
+      "hi": "$11\\frac{1}{9}\\%$"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "$11 \\times 9 = 99$.",
+     "hi": "$11 \\times 9 = 99$।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "$100 \\div 11$ is 9 with 1 left over, so $9\\frac{1}{11}$.",
+     "hi": "$100 \\div 11$ यानी 9, शेष 1, इसलिए $9\\frac{1}{11}$।"
+    },
+    "steps": [
+     {
+      "en": "$\\frac{100}{11} = 9\\frac{1}{11}\\%$",
+      "hi": "$\\frac{100}{11} = 9\\frac{1}{11}\\%$"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "Mixed up the bottom numbers 9 and 11.",
+       "hi": "हर 9 और 11 में भ्रम।"
+      }
+     },
+     {
+      "option_id": "b",
+      "why": {
+       "en": "Used the bottom number as the percent.",
+       "hi": "हर को ही प्रतिशत मान लिया।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "That is $\\frac{1}{9}$.",
+       "hi": "यह $\\frac{1}{9}$ है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 72,
+   "difficulty_estimate": "hard",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-basics.0015",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-basics.equivalents.fraction-equivalents",
+     "weight": 1
+    }
+   ],
+   "depth": 3,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "What is $66\\frac{2}{3}\\%$ of 120?",
+    "hi": "120 का $66\\frac{2}{3}\\%$ कितना है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "60",
+      "hi": "60"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "80",
+      "hi": "80"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "66",
+      "hi": "66"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "40",
+      "hi": "40"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "$66\\frac{2}{3}\\% = \\frac{2}{3}$.",
+     "hi": "$66\\frac{2}{3}\\% = \\frac{2}{3}$।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Two thirds of 120: a third is 40, two thirds is 80.",
+     "hi": "120 का दो तिहाई: एक तिहाई 40, दो तिहाई 80।"
+    },
+    "steps": [
+     {
+      "en": "$\\frac{2}{3} \\times 120 = 80$",
+      "hi": "$\\frac{2}{3} \\times 120 = 80$"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "60 is half of 120.",
+       "hi": "60, 120 का आधा है।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "Treated $66\\frac{2}{3}\\%$ as about 55%.",
+       "hi": "$66\\frac{2}{3}\\%$ को लगभग 55% माना।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "40 is one third, not two thirds.",
+       "hi": "40 एक तिहाई है, दो तिहाई नहीं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 54,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  }
+ ]
+}

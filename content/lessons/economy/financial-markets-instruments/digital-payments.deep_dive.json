@@ -1,0 +1,369 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "NPCI: founding (2008), UPI launch (11 April 2016), BHIM, RuPay, UPI 123PAY, UPI Lite [facts.md S2]",
+      "url": "https://www.npci.org.in",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI: Payment and Settlement Systems Act 2007; NEFT 24x7 (16 Dec 2019); RTGS 24x7 (14 Dec 2020) [facts.md S3]",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "MediaNama: UPI transactions September 2026 (NPCI data) [facts.md S1]",
+      "url": "https://www.medianama.com/2026/10/223-upi-transactions-september-value-slipped/",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Entrackr: UPI transaction volume, September 2026 (NPCI data) [facts.md S1]",
+      "url": "https://entrackr.com/news/upi-transaction-volume-stays-above-24-bn-despite-18-m-o-m-dip-in-september-12611636",
+      "retrieved": "2026-11-06"
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "authored_by": "skill:lesson-author",
+  "notes": "Deep Dive rewritten from the video script into card text; facts of facts.md digital-payments block unchanged. Hindi written for this file.",
+  "id": "economy.financial-markets-instruments.digital-payments:deep_dive",
+  "topic": "economy.financial-markets-instruments.digital-payments",
+  "mode": "deep_dive",
+  "estimated_minutes": 15,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.financial-markets-instruments.digital-payments.upi.basics-npci-launch",
+    "economy.financial-markets-instruments.digital-payments.upi.features-bhim-lite",
+    "economy.financial-markets-instruments.digital-payments.upi.statistics-sep-2026",
+    "economy.financial-markets-instruments.digital-payments.settle.rtgs-neft-imps",
+    "economy.financial-markets-instruments.digital-payments.cards.rupay-aepsbbps"
+  ],
+  "cards": [
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:01",
+      "type": "story",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.upi.basics-npci-launch"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Paying a vendor from your phone",
+        "hi": "फ़ोन से विक्रेता को भुगतान"
+      },
+      "body": {
+        "en": "A vegetable seller holds up a phone with a QR code. You scan it, enter an amount, and the money moves from your bank account to his in seconds.\n\nThat is UPI, the Unified Payments Interface: instant money transfer from a phone, at any time.",
+        "hi": "एक सब्ज़ी विक्रेता QR कोड वाला फ़ोन दिखाता है। आप उसे स्कैन करते हैं, राशि डालते हैं, और कुछ ही सेकंड में पैसा आपके बैंक खाते से उसके खाते में चला जाता है।\n\nयही UPI (यूनिफ़ाइड पेमेंट्स इंटरफ़ेस) है: फ़ोन से, किसी भी समय, तुरंत पैसा भेजना।"
+      },
+      "media": "img.financial-markets-instruments.dp-hook"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.upi.basics-npci-launch"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Who built the rails",
+        "hi": "रास्ते किसने बनाए"
+      },
+      "body": {
+        "en": "The National Payments Corporation of India (NPCI) was set up in 2008 by the RBI and the Indian Banks' Association. It launched UPI on 11 April 2016.\n\nPayment systems in India are governed by the Payment and Settlement Systems Act, 2007, under the RBI.",
+        "hi": "नेशनल पेमेंट्स कॉर्पोरेशन ऑफ़ इंडिया (NPCI) 2008 में RBI और भारतीय बैंक संघ ने बनाया। इसने 11 अप्रैल 2016 को UPI शुरू किया।\n\nभारत में भुगतान प्रणालियाँ RBI के तहत भुगतान और निपटान प्रणाली अधिनियम, 2007 से नियंत्रित होती हैं।"
+      },
+      "media": "img.financial-markets-instruments.dp-scene"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.upi.features-bhim-lite"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Hide the account number",
+        "hi": "खाता संख्या छिपाइए"
+      },
+      "body": {
+        "en": "A Virtual Payment Address, or UPI ID, lets you pay without sharing your account number.\n\nBHIM, a UPI app, was launched on 30 December 2016.",
+        "hi": "वर्चुअल पेमेंट एड्रेस, यानी UPI ID, आपको खाता संख्या साझा किए बिना भुगतान करने देता है।\n\nUPI ऐप BHIM 30 दिसंबर 2016 को शुरू हुआ।"
+      },
+      "media": "img.financial-markets-instruments.dp-tip"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:04",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.upi.basics-npci-launch"
+      ],
+      "depth": 1,
+      "question": "q.economy.financial-markets-instruments.digital-payments.0001"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.upi.statistics-sep-2026"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The September 2026 count",
+        "hi": "सितंबर 2026 की गिनती"
+      },
+      "body": {
+        "en": "In September 2026, UPI handled about 2,407 crore transactions, worth about Rs 29.37 lakh crore. The daily average crossed 80 crore transactions for the first time.",
+        "hi": "सितंबर 2026 में UPI ने लगभग 2,407 करोड़ लेन-देन निपटाए, जिनका मूल्य लगभग 29.37 लाख करोड़ रुपये था। दैनिक औसत पहली बार 80 करोड़ से ऊपर गया।"
+      },
+      "media": "img.financial-markets-instruments.dp-tip"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.upi.statistics-sep-2026"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Average payment and records",
+        "hi": "औसत भुगतान और रिकॉर्ड"
+      },
+      "body": {
+        "en": "The average UPI payment in September 2026 was about Rs 1,220. The volume record was about 2,451 crore transactions in August 2026; the value record was Rs 29.90 lakh crore in May 2026.",
+        "hi": "सितंबर 2026 में UPI का औसत भुगतान लगभग 1,220 रुपये था। मात्रा का रिकॉर्ड अगस्त 2026 में लगभग 2,451 करोड़ लेन-देन था; मूल्य का रिकॉर्ड मई 2026 में 29.90 लाख करोड़ रुपये।"
+      },
+      "media": "img.financial-markets-instruments.dp-scene"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:07",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.upi.statistics-sep-2026"
+      ],
+      "depth": 2,
+      "question": "q.economy.financial-markets-instruments.digital-payments.0004"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.upi.features-bhim-lite"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "UPI for feature phones",
+        "hi": "फ़ीचर फ़ोन के लिए UPI"
+      },
+      "body": {
+        "en": "UPI 123PAY, from March 2022, lets feature-phone users pay with UPI without the internet. UPI Lite allows small payments from an on-device wallet without a PIN each time.",
+        "hi": "मार्च 2022 से UPI 123PAY फ़ीचर फ़ोन उपयोगकर्ताओं को बिना इंटरनेट UPI से भुगतान करने देता है। UPI Lite डिवाइस वॉलेट से छोटे भुगतान देता है, जिनमें हर बार PIN नहीं लगता।"
+      },
+      "media": "img.financial-markets-instruments.dp-trap"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:09",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.upi.features-bhim-lite"
+      ],
+      "depth": 2,
+      "question": "q.economy.financial-markets-instruments.digital-payments.0010"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.settle.rtgs-neft-imps"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "RTGS: big and gross",
+        "hi": "RTGS: बड़ा और सकल"
+      },
+      "body": {
+        "en": "RTGS (Real Time Gross Settlement) is for large payments of Rs 2 lakh or more. It settles each payment one by one.\n\nNEFT (National Electronic Funds Transfer) settles payments in half-hourly batches and has no minimum amount.",
+        "hi": "RTGS (रियल टाइम ग्रॉस सेटलमेंट) 2 लाख रुपये या अधिक के बड़े भुगतानों के लिए है। यह हर भुगतान को अलग-अलग निपटाता है।\n\nNEFT (नेशनल इलेक्ट्रॉनिक फ़ंड्स ट्रांसफ़र) भुगतान आधे-घंटे के बैचों में निपटाता है और इसकी न्यूनतम राशि नहीं है।"
+      },
+      "media": "img.financial-markets-instruments.dp-scene"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.settle.rtgs-neft-imps"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "24x7 from December",
+        "hi": "दिसंबर से 24x7"
+      },
+      "body": {
+        "en": "NEFT became available 24x7 from 16 December 2019, and RTGS from 14 December 2020. IMPS, run by NPCI since 2010, sends money instantly at any time.",
+        "hi": "NEFT 16 दिसंबर 2019 से 24x7 उपलब्ध हुआ, और RTGS 14 दिसंबर 2020 से। IMPS (इमीडियेट पेमेंट सर्विस), जिसे NPCI 2010 से चलाता है, किसी भी समय तुरंत पैसा भेजता है।"
+      },
+      "media": "img.financial-markets-instruments.dp-tip"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:12",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.settle.rtgs-neft-imps"
+      ],
+      "depth": 2,
+      "question": "q.economy.financial-markets-instruments.digital-payments.0007"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:13",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.settle.rtgs-neft-imps"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.financial-markets-instruments.digital-payments.settle.rtgs-neft-imps.1",
+        "hi": "m.economy.financial-markets-instruments.digital-payments.settle.rtgs-neft-imps.2"
+      }
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.settle.rtgs-neft-imps",
+        "economy.financial-markets-instruments.digital-payments.cards.rupay-aepsbbps"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Who runs which system",
+        "hi": "कौन-सी प्रणाली कौन चलाता है"
+      },
+      "body": {
+        "en": "RTGS and NEFT are run by the RBI. UPI, IMPS and RuPay are run by NPCI. RuPay is India's own card network, launched by NPCI in 2012.",
+        "hi": "RTGS और NEFT RBI चलाता है। UPI, IMPS और RuPay NPCI चलाता है। RuPay भारत का अपना कार्ड नेटवर्क है, जिसे NPCI ने 2012 में शुरू किया।"
+      },
+      "media": "img.financial-markets-instruments.dp-recap"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:15",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.cards.rupay-aepsbbps"
+      ],
+      "depth": 2,
+      "question": "q.economy.financial-markets-instruments.digital-payments.0013"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.cards.rupay-aepsbbps"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Cash with a fingerprint",
+        "hi": "फ़िंगरप्रिंट से नकद"
+      },
+      "body": {
+        "en": "AePS lets people withdraw cash with Aadhaar and a fingerprint at a banking agent. BBPS handles bill payments such as electricity and water.",
+        "hi": "AePS लोगों को बैंकिंग एजेंट पर आधार और फ़िंगरप्रिंट से नकद निकालने देता है। BBPS बिजली और पानी जैसे बिलों का भुगतान संभालता है।"
+      },
+      "media": "img.financial-markets-instruments.dp-scene"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:17",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.cards.rupay-aepsbbps"
+      ],
+      "depth": 3,
+      "question": "q.economy.financial-markets-instruments.digital-payments.0014"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:18",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.cards.rupay-aepsbbps",
+        "economy.financial-markets-instruments.digital-payments.upi.features-bhim-lite"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Tolls and the wider world",
+        "hi": "टोल और बाहरी दुनिया"
+      },
+      "body": {
+        "en": "FASTag uses RFID to pay highway tolls automatically. UPI is linked with payment systems abroad, starting with Singapore's PayNow in 2023.",
+        "hi": "FASTag RFID से हाईवे टोल अपने-आप चुकाता है। UPI विदेशी भुगतान प्रणालियों से जुड़ा है, जिसकी शुरुआत 2023 में सिंगापुर के PayNow से हुई।"
+      },
+      "media": "img.financial-markets-instruments.dp-tip"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:19",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.cards.rupay-aepsbbps"
+      ],
+      "depth": 3,
+      "question": "q.economy.financial-markets-instruments.digital-payments.0015"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:20",
+      "type": "story",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.upi.basics-npci-launch"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Recap: which rail for which payment",
+        "hi": "सार: किस भुगतान के लिए कौन-सा रास्ता"
+      },
+      "body": {
+        "en": "A small, instant payment to a shop uses UPI. A large transfer of Rs 2 lakh or more uses RTGS. A salary-type transfer with no minimum uses NEFT. A bill goes through BBPS, and a toll through FASTag.",
+        "hi": "दुकान पर छोटा, तुरंत भुगतान UPI से होता है। 2 लाख रुपये या अधिक का बड़ा हस्तांतरण RTGS से होता है। बिना न्यूनतम सीमा वाला NEFT से। बिल BBPS से, और टोल FASTag से चुकता है।"
+      },
+      "media": "img.financial-markets-instruments.dp-recap"
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:21",
+      "type": "summary",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.upi.basics-npci-launch",
+        "economy.financial-markets-instruments.digital-payments.upi.statistics-sep-2026",
+        "economy.financial-markets-instruments.digital-payments.settle.rtgs-neft-imps",
+        "economy.financial-markets-instruments.digital-payments.cards.rupay-aepsbbps"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "NPCI: 2008. UPI: launched 11 April 2016. Payment law: PSS Act, 2007.",
+          "hi": "NPCI: 2008। UPI: 11 अप्रैल 2016 को शुरू। भुगतान कानून: PSS अधिनियम, 2007।"
+        },
+        {
+          "en": "RTGS: Rs 2 lakh or more, gross, one by one. NEFT: half-hourly batches, no minimum. IMPS: instant.",
+          "hi": "RTGS: 2 लाख रुपये या अधिक, सकल, एक-एक करके। NEFT: आधे-घंटे के बैच, कोई न्यूनतम सीमा नहीं। IMPS: तुरंत।"
+        },
+        {
+          "en": "September 2026: about 2,407 crore transactions; about Rs 29.37 lakh crore; daily average above 80 crore.",
+          "hi": "सितंबर 2026: लगभग 2,407 करोड़ लेन-देन; लगभग 29.37 लाख करोड़ रुपये; दैनिक औसत 80 करोड़ से ऊपर।"
+        },
+        {
+          "en": "RuPay (2012), AePS, BBPS, FASTag (RFID tolls).",
+          "hi": "RuPay (2012), AePS, BBPS, FASTag (RFID टोल)।"
+        }
+      ]
+    },
+    {
+      "id": "economy.financial-markets-instruments.digital-payments:dd:22",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.digital-payments.settle.rtgs-neft-imps"
+      ],
+      "depth": 2,
+      "question": "q.economy.financial-markets-instruments.digital-payments.0008"
+    }
+  ]
+}

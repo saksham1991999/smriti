@@ -1,0 +1,681 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "State of Madras v. Champakam Dorairajan, judgment of 9 April 1951 [facts.md S1]",
+      "url": "https://api.sci.gov.in/judgment/judis/1194.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikisource: Constitution of India (2020), Part III [facts.md S2]",
+      "url": "https://en.wikisource.org/wiki/Constitution_of_India_(2020)/Part_III",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Minerva Mills Ltd. v. Union of India [facts.md S3]",
+      "url": "https://indiankanoon.org/doc/1939993/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Twenty-fifth Amendment of the Constitution of India [facts.md S4]",
+      "url": "https://en.wikipedia.org/wiki/Twenty-fifth_Amendment_of_the_Constitution_of_India",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Unni Krishnan, J.P. v. State of Andhra Pradesh [facts.md S5]",
+      "url": "https://indiankanoon.org/doc/1775396/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikisource: Constitution of India (2020), Part IV [facts.md S6]",
+      "url": "https://en.wikisource.org/wiki/Constitution_of_India_(2020)/Part_IV",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-07",
+  "hi_source": "translation",
+  "notes": "15 single-answer MCQs in SSC CGL style for fr-dpsp-conflict. Answers rotate a:4, b:4, c:4, d:3. Every answer re-derived from facts.md F48301-F48312; no PYQs exist for these concepts.",
+  "topic": "polity.dpsp-duties.fr-dpsp-conflict",
+  "questions": [
+    {
+      "id": "q.polity.dpsp-duties.fr-dpsp-conflict.0001",
+      "type": "mcq_single",
+      "concepts": [{"id": "polity.dpsp-duties.fr-dpsp-conflict.rule.champakam-1951", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "In State of Madras v. Champakam Dorairajan (1951) the Supreme Court held that the directive principles —",
+        "hi": "राज्य मद्रास बनाम श्रीमती चंपकला दोरईराजन (1951) में सर्वोच्च न्यायालय ने कहा कि नीति निदेशक तत्व —"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "override the fundamental rights in case of conflict", "hi": "टकराव की स्थिति में मूल अधिकारों को दरकिनार करते हैं"}},
+        {"id": "b", "text": {"en": "are superior to the fundamental rights", "hi": "मूल अधिकारों से उच्चतर हैं"}},
+        {"id": "c", "text": {"en": "have to conform to and run as subsidiary to the fundamental rights", "hi": "मूल अधिकारों के अनुरूप चलने वाले और उनके अधीन हैं"}},
+        {"id": "d", "text": {"en": "are equal in status to the fundamental rights", "hi": "मूल अधिकारों के बराबर दर्जे के हैं"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [
+        {"en": "Recall the two halves of Article 37: unenforceable, yet fundamental in governance.", "hi": "अनुच्छेद 37 के दो पक्ष याद कीजिए: लागू न कराए जा सकने वाले, फिर भी शासन में मूलभूत।"}
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The directives carry no court-enforceable force, so they cannot push a fundamental right aside. The 7-judge bench said exactly that: they must fit under Part III, not above it.",
+          "hi": "नीति निदेशक तत्वों में अदालत से लागू कराने की शक्ति नहीं है, इसलिए वे किसी मूल अधिकार को हटा नहीं सकते। 7 न्यायाधीशों की खंडपीठ ने ठीक यही कहा: वे भाग III के भीतर चलें, उसके ऊपर नहीं।"
+        },
+        "steps": [
+          {"en": "Article 37 expressly makes Part IV unenforceable by any court.", "hi": "अनुच्छेद 37 स्पष्ट रूप से भाग IV को किसी न्यायालय द्वारा लागू न कराने योग्य बनाता है।"},
+          {"en": "Champakam Dorairajan (1951): a bench of 7 judges held directives cannot override fundamental rights.", "hi": "चंपकला दोरईराजन (1951): 7 न्यायाधीशों की खंडपीठ ने कहा कि तत्व मूल अधिकारों को दरकिनार नहीं कर सकते।"},
+          {"en": "Holding: directives 'have to conform to and run as subsidiary to' Part III.", "hi": "निर्णय: तत्व 'भाग III के अनुरूप चलने वाले और उसके अधीन' हैं।"}
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "That is the opposite of the holding; the case struck down a policy that infringed Articles 15 and 29.", "hi": "यह निर्णय के उलट है; इस केस में अनुच्छेद 15 और 29 भंग करने वाली नीति रद्द हुई थी।"}},
+          {"option_id": "d", "why": {"en": "Equal status is the 42nd Amendment's claim, rejected in Minerva Mills 1980, not the 1951 holding.", "hi": "बराबर दर्जे का दावा 42वें संशोधन का था, जिसे मिनर्वा मिल्स 1980 ने अस्वीकार किया; यह 1951 का निर्णय नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.dpsp-duties.fr-dpsp-conflict.0002",
+      "type": "mcq_single",
+      "concepts": [{"id": "polity.dpsp-duties.fr-dpsp-conflict.rule.first-amendment-1951", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "The Constitution (First Amendment) Act 1951 inserted which provisions to shield land reform and similar laws from fundamental rights challenges?",
+        "hi": "भूमि सुधार जैसे कानूनों को मूल अधिकारों की चुनौती से बचाने के लिए संविधान (प्रथम संशोधन) अधिनियम 1951 ने कौन-से उपबंध जोड़े?"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "Article 31A, Article 31B and the Ninth Schedule", "hi": "अनुच्छेद 31ए, अनुच्छेद 31बी और नवमी अनुसूची"}},
+        {"id": "b", "text": {"en": "Article 31C", "hi": "अनुच्छेद 31सी"}},
+        {"id": "c", "text": {"en": "Article 39A and Article 43A", "hi": "अनुच्छेद 39ए और अनुच्छेद 43ए"}},
+        {"id": "d", "text": {"en": "Article 21A", "hi": "अनुच्छेद 21ए"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [
+        {"en": "The amendment came as the first consequence of Champakam Dorairajan.", "hi": "यह संशोधन चंपकला दोरईराजन का पहला परिणाम था।"}
+      ],
+      "solution": {
+        "feynman": {
+          "en": "After the Court said directives cannot override rights, Parliament changed the Constitution instead of arguing. It added two saving articles and a schedule where protected laws are listed.",
+          "hi": "अदालत के कहने के बाद कि तत्व अधिकारों को दरकिनार नहीं कर सकते, संसद ने बहस की बजाय संविधान बदला। उसने दो रक्षा-अनुच्छेद और एक अनुसूची जोड़ी, जिसमें रक्षित कानून सूचीबद्ध हैं।"
+        },
+        "steps": [
+          {"en": "The First Amendment 1951 inserted Article 31A and Article 31B and created the Ninth Schedule.", "hi": "प्रथम संशोधन 1951 ने अनुच्छेद 31ए और अनुच्छेद 31बी जोड़े और नवमी अनुसूची बनाई।"},
+          {"en": "Article 31A was inserted with retrospective effect; Article 31B took effect from 18 June 1951.", "hi": "अनुच्छेद 31ए पूर्वव्यापी प्रभाव से जोड़ा गया; अनुच्छेद 31बी 18 जून 1951 से लागू हुआ।"},
+          {"en": "Article 31C came later, by the 25th Amendment of 1971.", "hi": "अनुच्छेद 31सी बाद में आया, 1971 के 25वें संशोधन से।"}
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "31C is the 25th Amendment (1971), not the First Amendment.", "hi": "31सी 25वें संशोधन (1971) से आया, प्रथम संशोधन से नहीं।"}},
+          {"option_id": "d", "why": {"en": "Article 21A is the 86th Amendment (2002).", "hi": "अनुच्छेद 21ए 86वें संशोधन (2002) से आया।"}}
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.dpsp-duties.fr-dpsp-conflict.0003",
+      "type": "mcq_single",
+      "concepts": [{"id": "polity.dpsp-duties.fr-dpsp-conflict.rule.article-37-unenforceable", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Under Article 37, the provisions of Part IV —",
+        "hi": "अनुच्छेद 37 के अंतर्गत, भाग IV के उपबंध —"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "are enforceable by the Supreme Court only", "hi": "केवल सर्वोच्च न्यायालय द्वारा लागू कराए जा सकते हैं"}},
+        {"id": "b", "text": {"en": "are enforceable within ten years of commencement", "hi": "प्रारंभ के दस वर्षों के भीतर लागू कराए जा सकते हैं"}},
+        {"id": "c", "text": {"en": "are enforceable like the fundamental rights", "hi": "मूल अधिकारों की तरह लागू कराए जा सकते हैं"}},
+        {"id": "d", "text": {"en": "are not enforceable by any court", "hi": "किसी न्यायालय द्वारा लागू नहीं कराए जा सकते"}}
+      ],
+      "answer": {"option_ids": ["d"]},
+      "hints": [
+        {"en": "This is why no writ lies to compel the State to carry out a directive principle.", "hi": "इसीलिए राज्य को कोई नीति निदेशक तत्व लागू करने के लिए बाध्य करने वाली कोई रिट नहीं दी जा सकती।"}
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Article 37 is the switch that decides the whole topic: the directives guide the State but cannot be dragged into court.",
+          "hi": "अनुच्छेद 37 वह स्विच है जो पूरे विषय का फ़ैसला करता है: तत्व राज्य को रास्ता दिखाते हैं पर अदालत में घसीटे नहीं जा सकते।"
+        },
+        "steps": [
+          {"en": "Article 37: 'The provisions contained in this Part shall not be enforceable by any court.'", "hi": "अनुच्छेद 37: 'इस भाग में अंतर्विष्ट उपबंध किसी न्यायालय द्वारा लागू नहीं कराए जाएँगे।'"},
+          {"en": "The same article calls the principles fundamental in governance and lays the duty to apply them in law-making.", "hi": "वही अनुच्छेद सिद्धांतों को शासन में मूलभूत कहता है और कानून-निर्माण में इन्हें लागू करने का कर्तव्य रखता है।"}
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "No court of any level can enforce Part IV, not even the Supreme Court.", "hi": "किसी स्तर का कोई न्यायालय भाग IV लागू नहीं करा सकता, सर्वोच्च न्यायालय भी नहीं।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.dpsp-duties.fr-dpsp-conflict.0004",
+      "type": "mcq_single",
+      "concepts": [{"id": "polity.dpsp-duties.fr-dpsp-conflict.article-31c.original-1971", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Article 31C was inserted by which constitutional amendment?",
+        "hi": "अनुच्छेद 31सी किस संविधान संशोधन से जोड़ा गया?"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "24th Amendment Act 1971", "hi": "24वाँ संशोधन अधिनियम 1971"}},
+        {"id": "b", "text": {"en": "25th Amendment Act 1971, in force from 20 April 1972", "hi": "25वाँ संशोधन अधिनियम 1971, 20 अप्रैल 1972 से लागू"}},
+        {"id": "c", "text": {"en": "42nd Amendment Act 1976", "hi": "42वाँ संशोधन अधिनियम 1976"}},
+        {"id": "d", "text": {"en": "44th Amendment Act 1978", "hi": "44वाँ संशोधन अधिनियम 1978"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [
+        {"en": "Section 3 of the amendment did the inserting.", "hi": "संशोधन की धारा 3 ने इसे जोड़ा।"}
+      ],
+      "solution": {
+        "feynman": {
+          "en": "31C is a child of the 25th Amendment. The act is styled 1971 but received assent and came into force on 20 April 1972 — remember both.",
+          "hi": "31सी 25वें संशोधन की संतान है। अधिनियम का नाम 1971 है पर अनुमति और लागू होना 20 अप्रैल 1972 को हुआ — दोनों याद रखिए।"
+        },
+        "steps": [
+          {"en": "Section 3 of the 25th Amendment Act 1971 inserted Article 31C, in force from 20 April 1972.", "hi": "25वें संशोधन अधिनियम 1971 की धारा 3 ने अनुच्छेद 31सी जोड़ा, 20 अप्रैल 1972 से लागू।"},
+          {"en": "It saved laws giving effect to the policy of the State towards securing Article 39(b) or 39(c) from Articles 14, 19 and 31.", "hi": "उसने अनुच्छेद 39(ब) या 39(स) को प्राप्त करने की राज्य नीति को लागू करने वाले कानूनों को अनुच्छेद 14, 19 और 31 से बचाया।"}
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "c", "why": {"en": "The 42nd Amendment only widened 31C by section 4 in 1976; it did not insert it.", "hi": "42वें संशोधन ने 1976 में धारा 4 से 31सी केवल चौड़ा किया; उसे जोड़ा नहीं।"}}
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.dpsp-duties.fr-dpsp-conflict.0005",
+      "type": "mcq_single",
+      "concepts": [{"id": "polity.dpsp-duties.fr-dpsp-conflict.article-31c.original-1971", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Article 31C protects laws giving effect to the policy of the State towards securing which clauses of Article 39?",
+        "hi": "अनुच्छेद 31सी अनुच्छेद 39 के किन खंडों को प्राप्त करने की राज्य नीति को लागू करने वाले कानूनों की रक्षा करता है?"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "Clause (b) and clause (c)", "hi": "खंड (ब) और खंड (स)"}},
+        {"id": "b", "text": {"en": "Clause (a) and clause (b)", "hi": "खंड (ए) और खंड (ब)"}},
+        {"id": "c", "text": {"en": "Clause (d) and clause (e)", "hi": "खंड (द) और खंड (इ)"}},
+        {"id": "d", "text": {"en": "All six clauses of Article 39", "hi": "अनुच्छेद 39 के सभी छह खंड"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [
+        {"en": "39(b) is about distributing material resources for the common good; 39(c) about preventing concentration of wealth.", "hi": "39(ब) सामान्य कल्याण के लिए भौतिक संसाधनों के बँटवारे का है; 39(स) धन के केंद्रीकरण रोकने का।"}
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The 1971 words protected only two clauses — (b) resources for the common good and (c) no concentration of wealth. The 1976 stretch to all of Part IV was struck down in 1980, so those two clauses are the whole of 31C today.",
+          "hi": "1971 के शब्द केवल दो खंड रक्षित करते थे — (ब) सामान्य कल्याण के लिए संसाधन और (स) धन का केंद्रीकरण नहीं। पूरे भाग IV तक 1976 का विस्तार 1980 में रद्द हुआ, इसलिए आज 31सी का पूरा क्षेत्र यही दो खंड हैं।"
+        },
+        "steps": [
+          {"en": "Article 31C (1971 words) protects laws giving effect to Article 39(b) or 39(c).", "hi": "अनुच्छेद 31सी (1971 शब्द) अनुच्छेद 39(ब) या 39(स) को लागू करने वाले कानूनों को रक्षा देता है।"},
+          {"en": "The 42nd Amendment's extension to all of Part IV was declared void in Minerva Mills (1980).", "hi": "पूरे भाग IV तक 42वें संशोधन का विस्तार मिनर्वा मिल्स (1980) में शून्य घोषित हुआ।"},
+          {"en": "So the protection stands only for 39(b) and 39(c).", "hi": "इसलिए रक्षा केवल 39(ब) और 39(स) के लिए खड़ी है।"}
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "d", "why": {"en": "That was the 42nd Amendment's wording, struck down in Minerva Mills 1980.", "hi": "यह 42वें संशोधन की भाषा थी, जो मिनर्वा मिल्स 1980 में रद्द हुई।"}}
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.dpsp-duties.fr-dpsp-conflict.0006",
+      "type": "mcq_single",
+      "concepts": [{"id": "polity.dpsp-duties.fr-dpsp-conflict.article-31c.kesavananda-1973", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "In Kesavananda Bharati v. State of Kerala (1973), how many judges sat on the bench and by what margin was the amending-power holding carried?",
+        "hi": "केशवानंद भारती बनाम केरल राज्य (1973) में खंडपीठ में कितने न्यायाधीश बैठे थे और संशोधन-शक्ति का निर्णय कितने बहुमत से हुआ?"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "5 judges, by 3 to 2", "hi": "5 न्यायाधीश, 3 से 2 से"}},
+        {"id": "b", "text": {"en": "11 judges, by 6 to 5", "hi": "11 न्यायाधीश, 6 से 5 से"}},
+        {"id": "c", "text": {"en": "13 judges, by 7 to 6", "hi": "13 न्यायाधीश, 7 से 6 से"}},
+        {"id": "d", "text": {"en": "9 judges, by 5 to 4", "hi": "9 न्यायाधीश, 5 से 4 से"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [
+        {"en": "It is still the largest bench the Supreme Court has ever constituted.", "hi": "यह अब तक सर्वोच्च न्यायालय की सबसे बड़ी खंडपीठ है।"}
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Thirteen judges heard it — the biggest bench ever — and the basic-structure rule scraped through by a single vote, 7 to 6.",
+          "hi": "तेरह न्यायाधीशों ने सुना — अब तक की सबसे बड़ी खंडपीठ — और मूल रूपरेखा का नियम एक वोट से, 7 से 6, पास हुआ।"
+        },
+        "steps": [
+          {"en": "The bench had 13 judges.", "hi": "खंडपीठ में 13 न्यायाधीश थे।"},
+          {"en": "The holding: Parliament may amend any part of the Constitution but cannot destroy its basic structure, carried 7 to 6.", "hi": "निर्णय: संसद संविधान का कोई भी भाग संशोधित कर सकती है पर मूल रूपरेखा नष्ट नहीं कर सकती, 7 से 6 से।"},
+          {"en": "Secondary tables printing 11 or 9 judges are wrong.", "hi": "11 या 9 न्यायाधीश छापने वाली तालिकाएँ ग़लत हैं।"}
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "11 was Golaknath's bench (1967), not Kesavananda's.", "hi": "11 गोलकनाथ (1967) की खंडपीठ थी, केशवानंद की नहीं।"}}
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.dpsp-duties.fr-dpsp-conflict.0007",
+      "type": "mcq_single",
+      "concepts": [{"id": "polity.dpsp-duties.fr-dpsp-conflict.article-31c.kesavananda-1973", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which part of Article 31C did Kesavananda Bharati (1973) strike down?",
+        "hi": "अनुच्छेद 31सी का कौन-सा भाग केशवानंद भारती (1973) ने रद्द किया?"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "The protection for laws securing Article 39(b) or 39(c)", "hi": "अनुच्छेद 39(ब) या 39(स) के कानूनों की रक्षा"}},
+        {"id": "b", "text": {"en": "The bar on courts examining whether a law really gives effect to those principles", "hi": "यह जाँचने से न्यायालयों का रोकना कि कानून सचमुच उन सिद्धांतों को लागू करता है या नहीं"}},
+        {"id": "c", "text": {"en": "The entire article as inserted in 1971", "hi": "1971 में जोड़ा गया पूरा अनुच्छेद"}},
+        {"id": "d", "text": {"en": "Nothing in Article 31C was touched", "hi": "अनुच्छेद 31सी में कुछ नहीं छेड़ा गया"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [
+        {"en": "The Court kept the shield but refused to let Parliament decide on its own whether the shield applies.", "hi": "अदालत ने ढाल रखी, पर संसद को यह स्वयं तय करने नहीं दिया कि ढाल लगू है या नहीं।"}
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Kesavananda was surgical. The first part of 31C — the shield itself — survived. What fell was the declaration clause: the claim that a law's own declaration that it serves 39(b) or 39(c) is final, with no court review. Judicial review is basic structure.",
+          "hi": "केशवानंद सर्जिकल था। 31सी का पहला भाग — ढाल स्वयं — बच गया। गिरा वह घोषणा खंड: दावा कि कानून की अपनी घोषणा कि वह 39(ब) या 39(स) की सेवा करता है, अंतिम है, कोई अदालती जाँच नहीं। न्यायिक पुनरावलोकन मूल रूपरेखा है।"
+        },
+        "steps": [
+          {"en": "The bench upheld the protective first part of Article 31C.", "hi": "खंडपीठ ने अनुच्छेद 31सी का रक्षात्मक पहला भाग बरकरार रखा।"},
+          {"en": "It struck down the part barring a court from asking whether a law really gave effect to those principles.", "hi": "उसने वह भाग रद्द किया जो न्यायालय को यह पूछने से रोकता था कि कानून सचमुच उन सिद्धांतों को लागू करता है या नहीं।"},
+          {"en": "Reason: excluding judicial review destroys the basic structure.", "hi": "कारण: न्यायिक पुनरावलोकन का बहिष्कार मूल रूपरेखा नष्ट करता है।"}
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "The 39(b)/(c) protection was expressly upheld; only the second part fell.", "hi": "39(ब)/(स) की रक्षा स्पष्ट रूप से बरकरार रखी गई; केवल दूसरा भाग गिरा।"}},
+          {"option_id": "c", "why": {"en": "The whole article was not struck down; the protective part still stands.", "hi": "पूरा अनुच्छेद रद्द नहीं हुआ; रक्षात्मक भाग अब भी खड़ा है।"}}
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.dpsp-duties.fr-dpsp-conflict.0008",
+      "type": "mcq_single",
+      "concepts": [{"id": "polity.dpsp-duties.fr-dpsp-conflict.article-31c.minerva-1980", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Section 4 of the 42nd Amendment Act 1976, which had extended Article 31C to all or any of the principles laid down in Part IV, was declared void in —",
+        "hi": "42वें संशोधन अधिनियम 1976 की धारा 4, जिसने अनुच्छेद 31सी को भाग IV में रखे सभी या किसी भी सिद्धांत तक बढ़ा दिया था, को शून्य घोषित किया गया —"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "Golaknath v. State of Punjab, 1967", "hi": "गोलकनाथ बनाम पंजाब राज्य, 1967"}},
+        {"id": "b", "text": {"en": "Kesavananda Bharati v. State of Kerala, 1973", "hi": "केशवानंद भारती बनाम केरल राज्य, 1973"}},
+        {"id": "c", "text": {"en": "Champakam Dorairajan, 1951", "hi": "चंपकला दोरईराजन, 1951"}},
+        {"id": "d", "text": {"en": "Minerva Mills Ltd. v. Union of India, 1980", "hi": "मिनर्वा मिल्स लि. बनाम भारत संघ, 1980"}}
+      ],
+      "answer": {"option_ids": ["d"]},
+      "hints": [
+        {"en": "The extension met the basic structure rule eight years after it was made.", "hi": "विस्तार की बनने के आठ वर्ष बाद मूल रूपरेखा के नियम से टक्कर हुई।"}
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The 42nd Amendment stretched 31C to every directive principle. In 1980 Minerva Mills said that stretch destroyed the balance and struck section 4 down, returning 31C to its narrow 1971 shape.",
+          "hi": "42वें संशोधन ने 31सी को हर नीति निदेशक तत्व तक खींच दिया। 1980 में मिनर्वा मिल्स ने कहा कि यह खिंचाव संतुलन नष्ट करता है और धारा 4 रद्द कर दी, जिससे 31सी फिर अपने सँकरे 1971 रूप में आ गया।"
+        },
+        "steps": [
+          {"en": "Section 4 of the 42nd Amendment (in force 3 January 1977) widened 31C to all of Part IV.", "hi": "42वें संशोधन की धारा 4 (3 जनवरी 1977 से लागू) ने 31सी को पूरे भाग IV तक चौड़ा किया।"},
+          {"en": "Minerva Mills Ltd. v. Union of India (1980) held section 4 void.", "hi": "मिनर्वा मिल्स लि. बनाम भारत संघ (1980) ने धारा 4 को शून्य माना।"},
+          {"en": "Result: 31C again protects only laws for Article 39(b) or 39(c).", "hi": "परिणाम: 31सी फिर केवल अनुच्छेद 39(ब) या 39(स) के कानूनों की रक्षा करता है।"}
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "Kesavananda was about the 1971 article's declaration clause, not the 1976 extension.", "hi": "केशवानंद 1971 के अनुच्छेद के घोषणा खंड पर था, 1976 के विस्तार पर नहीं।"}}
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.dpsp-duties.fr-dpsp-conflict.0009",
+      "type": "mcq_single",
+      "concepts": [{"id": "polity.dpsp-duties.fr-dpsp-conflict.article-31c.minerva-1980", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "After Minerva Mills (1980), Article 31C protects a law giving effect to Article 39(b) or 39(c) against —",
+        "hi": "मिनर्वा मिल्स (1980) के बाद, अनुच्छेद 31सी अनुच्छेद 39(ब) या 39(स) को लागू करने वाले कानून की रक्षा करता है —"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "Article 14 and Article 19 only", "hi": "केवल अनुच्छेद 14 और अनुच्छेद 19 के विरुद्ध"}},
+        {"id": "b", "text": {"en": "Articles 14, 19 and 31", "hi": "अनुच्छेद 14, 19 और 31 के विरुद्ध"}},
+        {"id": "c", "text": {"en": "all the fundamental rights in Part III", "hi": "भाग III के सभी मूल अधिकारों के विरुद्ध"}},
+        {"id": "d", "text": {"en": "Article 21 and Article 32 only", "hi": "केवल अनुच्छेद 21 और अनुच्छेद 32 के विरुद्ध"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [
+        {"en": "Article 31 left Part III with the 44th Amendment, and the 1976 extension is gone.", "hi": "अनुच्छेद 31 भाग III से 44वें संशोधन के साथ निकल गया, और 1976 का विस्तार भी ग़ायब है।"}
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Two cuts shaped today's answer. The 44th Amendment took Article 31 out of Part III. Minerva Mills cut the 1976 extension. What remains: 39(b)/(c) laws shielded from Articles 14 and 19, and nothing more.",
+          "hi": "आज का उत्तर दो कटौतियों से बना। 44वें संशोधन ने अनुच्छेद 31 को भाग III से निकाला। मिनर्वा मिल्स ने 1976 का विस्तार काटा। जो बचा: 39(ब)/(स) के कानून अनुच्छेद 14 और 19 से रक्षित, और इससे आगे कुछ नहीं।"
+        },
+        "steps": [
+          {"en": "The 44th Amendment (in force 20 June 1979) made the protected rights Article 14 or Article 19.", "hi": "44वें संशोधन (20 जून 1979 से लागू) ने रक्षित अधिकार अनुच्छेद 14 या अनुच्छेद 19 कर दिए।"},
+          {"en": "Minerva Mills (1980) voided the extension to all of Part IV.", "hi": "मिनर्वा मिल्स (1980) ने पूरे भाग IV तक विस्तार शून्य किया।"},
+          {"en": "31C therefore protects only against Articles 14 and 19.", "hi": "इसलिए 31सी केवल अनुच्छेद 14 और 19 के विरुद्ध रक्षा देता है।"}
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "Naming Article 31 quotes the pre-1979 text; Article 31 is no longer a fundamental right.", "hi": "अनुच्छेद 31 का नाम 1979 से पहले का पाठ उद्धृत करता है; अनुच्छेद 31 अब मूल अधिकार नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.dpsp-duties.fr-dpsp-conflict.0010",
+      "type": "mcq_single",
+      "concepts": [{"id": "polity.dpsp-duties.fr-dpsp-conflict.article-31c.minerva-1980", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Article 31C, as it operates today, gives no protection against —",
+        "hi": "आज जैसा अनुच्छेद 31सी चलता है, वह किसके विरुद्ध कोई रक्षा नहीं देता —"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "Article 14", "hi": "अनुच्छेद 14"}},
+        {"id": "b", "text": {"en": "Article 19", "hi": "अनुच्छेद 19"}},
+        {"id": "c", "text": {"en": "Article 21 or Article 32", "hi": "अनुच्छेद 21 या अनुच्छेद 32"}},
+        {"id": "d", "text": {"en": "Article 39", "hi": "अनुच्छेद 39"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [
+        {"en": "The shield covers exactly two rights: equality under 14 and the freedoms under 19.", "hi": "ढाल ठीक दो अधिकारों को ढकती है: 14 की समानता और 19 की स्वतंत्रताएँ।"}
+      ],
+      "solution": {
+        "feynman": {
+          "en": "31C's shield has two faces only — Articles 14 and 19. Life and liberty under 21, and the right to move the Supreme Court under 32, are outside it.",
+          "hi": "31सी की ढाल के केवल दो फलक हैं — अनुच्छेद 14 और 19। 21 के जीवन और स्वतंत्रता, और 32 के सर्वोच्च न्यायालय जाने के अधिकार, उसके बाहर हैं।"
+        },
+        "steps": [
+          {"en": "Article 31C protects laws for 39(b)/(c) against Articles 14 and 19.", "hi": "अनुच्छेद 31सी 39(ब)/(स) के कानूनों को अनुच्छेद 14 और 19 के विरुद्ध रक्षा देता है।"},
+          {"en": "It gives no protection against Article 21 or Article 32.", "hi": "वह अनुच्छेद 21 या अनुच्छेद 32 के विरुद्ध कोई रक्षा नहीं देता।"},
+          {"en": "Article 39 belongs to Part IV itself; it is the principle being served, not the right protected.", "hi": "अनुच्छेद 39 स्वयं भाग IV का है; वह सेवा किया जाने वाला सिद्धांत है, रक्षा पाने वाला अधिकार नहीं।"}
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "d", "why": {"en": "Article 39 is a directive principle, the very thing 31C serves; it is not a right to be protected against.", "hi": "अनुच्छेद 39 नीति निदेशक तत्व है, वही जिसकी सेवा 31सी करता है; वह रक्षा का विषय अधिकार नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.dpsp-duties.fr-dpsp-conflict.0011",
+      "type": "mcq_single",
+      "concepts": [{"id": "polity.dpsp-duties.fr-dpsp-conflict.article-31c.amendments-42nd-44th", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which amendment removed Article 31 from Part III, so that Article 31C no longer names it among the protected rights?",
+        "hi": "किस संशोधन ने अनुच्छेद 31 को भाग III से निकाला, जिससे अनुच्छेद 31सी अब रक्षित अधिकारों में उसका नाम नहीं लेता?"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "25th Amendment Act 1971", "hi": "25वाँ संशोधन अधिनियम 1971"}},
+        {"id": "b", "text": {"en": "44th Amendment Act 1978", "hi": "44वाँ संशोधन अधिनियम 1978"}},
+        {"id": "c", "text": {"en": "42nd Amendment Act 1976", "hi": "42वाँ संशोधन अधिनियम 1976"}},
+        {"id": "d", "text": {"en": "86th Amendment Act 2002", "hi": "86वाँ संशोधन अधिनियम 2002"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [
+        {"en": "The same amendment made the protected rights of 31C read 'Article 14 or Article 19'.", "hi": "उसी संशोधन ने 31सी के रक्षित अधिकारों को 'अनुच्छेद 14 या अनुच्छेद 19' कर दिया।"}
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The right to property stopped being a fundamental right when the 44th Amendment removed Article 31 from Part III in 1978. From then on 31C protects against 14 and 19 only.",
+          "hi": "संपत्ति का अधिकार मूल अधिकार बना रहना तब छोड़ दिया जब 44वें संशोधन ने 1978 में अनुच्छेद 31 को भाग III से निकाला। उस दिन से 31सी केवल 14 और 19 के विरुद्ध रक्षा देता है।"
+        },
+        "steps": [
+          {"en": "The 44th Amendment Act 1978 removed Article 31 from Part III.", "hi": "44वें संशोधन अधिनियम 1978 ने अनुच्छेद 31 को भाग III से निकाला।"},
+          {"en": "With effect from 20 June 1979, Article 31C protects against 'Article 14 or Article 19'.", "hi": "20 जून 1979 से अनुच्छेद 31सी 'अनुच्छेद 14 या अनुच्छेद 19' के विरुद्ध रक्षा देता है।"},
+          {"en": "Tables naming 'Articles 14, 19 and 31' quote the pre-1979 text.", "hi": "'अनुच्छेद 14, 19 और 31' लिखने वाली तालिकाएँ 1979 से पहले का पाठ उद्धृत करती हैं।"}
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "c", "why": {"en": "The 42nd Amendment touched 31C's first clause, not Article 31's place in Part III.", "hi": "42वें संशोधन ने 31सी का पहला खंड छेड़ा, अनुच्छेद 31 का भाग III में स्थान नहीं।"}}
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.dpsp-duties.fr-dpsp-conflict.0012",
+      "type": "mcq_single",
+      "concepts": [{"id": "polity.dpsp-duties.fr-dpsp-conflict.harmony.unni-krishnan-1993", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "In Unni Krishnan, J.P. v. State of Andhra Pradesh (1993) the Supreme Court held that —",
+        "hi": "उन्नीकृष्णन, जे.पी. बनाम आंध्र प्रदेश राज्य (1993) में सर्वोच्च न्यायालय ने कहा कि —"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "directive principles override Article 21", "hi": "नीति निदेशक तत्व अनुच्छेद 21 को दरकिनार करते हैं"}},
+        {"id": "b", "text": {"en": "education is not a fundamental right at all", "hi": "शिक्षा किसी भी रूप में मूल अधिकार नहीं है"}},
+        {"id": "c", "text": {"en": "the right to education belongs only to adults", "hi": "शिक्षा का अधिकार केवल वयस्कों को है"}},
+        {"id": "d", "text": {"en": "the right to education is a fundamental right for children up to 14 years, read from Articles 41 and 45 into Article 21", "hi": "शिक्षा का अधिकार 14 वर्ष तक के बच्चों के लिए मूल अधिकार है, जो अनुच्छेद 41 और 45 से अनुच्छेद 21 में पढ़ा गया"}}
+      ],
+      "answer": {"option_ids": ["d"]},
+      "hints": [
+        {"en": "This is the harmony case: directives widening a fundamental right.", "hi": "यह तालमेल का केस है: नीति निदेशक तत्व एक मूल अधिकार चौड़ा करते हैं।"}
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Court did not set rights against directives here. It took two directive principles — 41 and 45 — and read them into Article 21, making free education a fundamental right for every child up to 14.",
+          "hi": "अदालत ने यहाँ अधिकारों को तत्वों के विरुद्ध नहीं रखा। उसने दो नीति निदेशक तत्व — 41 और 45 — लिए और उन्हें अनुच्छेद 21 में पढ़ा, जिससे 14 वर्ष तक के हर बच्चे की निःशुल्क शिक्षा मूल अधिकार बन गई।"
+        },
+        "steps": [
+          {"en": "Articles 41 and 45 were read together with Article 21.", "hi": "अनुच्छेद 41 और 45 को अनुच्छेद 21 के साथ पढ़ा गया।"},
+          {"en": "Holding: free education is a fundamental right for children up to 14 years.", "hi": "निर्णय: 14 वर्ष तक के बच्चों के लिए निःशुल्क शिक्षा मूल अधिकार है।"},
+          {"en": "Beyond 14, it stays subject to the State's economic capacity.", "hi": "14 के बाद यह राज्य की आर्थिक क्षमता के अधीन रहता है।"}
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "No directive overrides Article 21 even in this case; the directives fed into it instead.", "hi": "इस केस में भी कोई तत्व अनुच्छेद 21 को दरकिनार नहीं करता; बल्कि तत्व उसमें समा गए।"}}
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.dpsp-duties.fr-dpsp-conflict.0013",
+      "type": "mcq_single",
+      "concepts": [{"id": "polity.dpsp-duties.fr-dpsp-conflict.harmony.article-21a-2002", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which amendment inserted Article 21A, making free and compulsory education for children of 6 to 14 years a fundamental right?",
+        "hi": "किस संशोधन ने अनुच्छेद 21ए जोड़ा, जिससे 6 से 14 वर्ष के बच्चों की निःशुल्क और अनिवार्य शिक्षा मूल अधिकार बनी?"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "42nd Amendment Act 1976", "hi": "42वाँ संशोधन अधिनियम 1976"}},
+        {"id": "b", "text": {"en": "44th Amendment Act 1978", "hi": "44वाँ संशोधन अधिनियम 1978"}},
+        {"id": "c", "text": {"en": "86th Amendment Act 2002", "hi": "86वाँ संशोधन अधिनियम 2002"}},
+        {"id": "d", "text": {"en": "97th Amendment Act 2011", "hi": "97वाँ संशोधन अधिनियम 2011"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [
+        {"en": "The same amendment recast Article 45 for children below 6 years.", "hi": "उसी संशोधन ने अनुच्छेद 45 को 6 वर्ष से कम बच्चों के लिए फिर से लिखा।"}
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Unni Krishnan had made education a right through the courts; Parliament then wrote it into Part III directly. The 86th Amendment of 2002 added Article 21A for ages 6 to 14.",
+          "hi": "उन्नीकृष्णन ने शिक्षा को अदालत के रास्ते अधिकार बनाया था; फिर संसद ने उसे सीधे भाग III में लिख दिया। 2002 के 86वें संशोधन ने 6 से 14 वर्ष के लिए अनुच्छेद 21ए जोड़ा।"
+        },
+        "steps": [
+          {"en": "The 86th Amendment Act 2002 inserted Article 21A.", "hi": "86वें संशोधन अधिनियम 2002 ने अनुच्छेद 21ए जोड़ा।"},
+          {"en": "It gives free and compulsory education to children of 6 to 14 years as a fundamental right.", "hi": "यह 6 से 14 वर्ष के बच्चों की निःशुल्क और अनिवार्य शिक्षा को मूल अधिकार देता है।"},
+          {"en": "The same amendment recast Article 45 to early childhood care below 6 years.", "hi": "उसी संशोधन ने अनुच्छेद 45 को 6 वर्ष से कम बच्चों की बाल-विकास और शिक्षा की देखभाल के लिए फिर लिखा।"}
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "d", "why": {"en": "The 97th Amendment added Article 43B on co-operative societies in Part IV.", "hi": "97वें संशोधन ने भाग IV में सहकारी समितियों का अनुच्छेद 43बी जोड़ा।"}}
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.dpsp-duties.fr-dpsp-conflict.0014",
+      "type": "mcq_single",
+      "concepts": [{"id": "polity.dpsp-duties.fr-dpsp-conflict.rule.champakam-1951", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "According to Champakam Dorairajan itself, when can the State act in accordance with the directive principles?",
+        "hi": "चंपकला दोरईराजन के अनुसार स्वयं, राज्य नीति निदेशक तत्वों के अनुसार कब काम कर सकता है?"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "So long as no fundamental right is infringed, within its legislative and executive powers", "hi": "जब तक कोई मूल अधिकार भंग न हो, अपनी विधायी और कार्यपालिका शक्तियों के भीतर"}},
+        {"id": "b", "text": {"en": "Only after the President permits it", "hi": "केवल राष्ट्रपति की अनुमति के बाद"}},
+        {"id": "c", "text": {"en": "Never; the directives cannot guide any State action", "hi": "कभी नहीं; तत्व किसी राज्य कार्य का मार्गदर्शन नहीं कर सकते"}},
+        {"id": "d", "text": {"en": "Only during a national emergency", "hi": "केवल राष्ट्रीय आपातकाल के दौरान"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [
+        {"en": "The same judgment that made directives subsidiary also sowed the harmony line.", "hi": "जिस निर्णय ने तत्वों को अधीन बनाया, उसी ने तालमेल की पंक्ति भी बोई।"}
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Champakam cut both ways. Directives lose to rights when they clash — but where no right is touched, the State is free to work by them.",
+          "hi": "चंपकला दो तरफ़ा थी। टकराव में तत्व अधिकारों से हारते हैं — पर जहाँ कोई अधिकार छुआ न जाए, वहाँ राज्य उनके अनुसार चलने को आज़ाद है।"
+        },
+        "steps": [
+          {"en": "The judgment holds directives subsidiary to Part III.", "hi": "निर्णय तत्वों को भाग III के अधीन मानता है।"},
+          {"en": "It also holds: so long as no fundamental right is infringed, there is no objection to the State acting on the directives within its powers.", "hi": "यह भी कहता है: जब तक कोई मूल अधिकार भंग न हो, राज्य के तत्वों पर चलने में कोई आपत्ति नहीं।"},
+          {"en": "This sentence is the starting point of the harmony line the later cases developed.", "hi": "यही वाक्य तालमेल की पंक्ति की शुरुआत है, जिसे बाद के केसों ने आगे बढ़ाया।"}
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "c", "why": {"en": "Champakam never forbade directive-based action; it only made rights prevail on clash.", "hi": "चंपकला ने तत्व-आधारित कार्य कभी रोका नहीं; उसने केवल टकराव में अधिकारों को वरीयता दी।"}}
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.dpsp-duties.fr-dpsp-conflict.0015",
+      "type": "mcq_single",
+      "concepts": [{"id": "polity.dpsp-duties.fr-dpsp-conflict.article-31c.minerva-1980", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "The printed text of Article 31C still carries the 42nd Amendment's words, yet the article operates with the narrower 1971 words. Why?",
+        "hi": "अनुच्छेद 31सी का छपा पाठ अब भी 42वें संशोधन के शब्द रखता है, फिर भी अनुच्छेद संकुचित 1971 शब्दों से चलता है। क्यों?"
+      },
+      "options": [
+        {"id": "a", "text": {"en": "The President has not signed the printed version", "hi": "राष्ट्रपति ने छपा संस्करण हस्ताक्षरित नहीं किया"}},
+        {"id": "b", "text": {"en": "Section 4 of the 42nd Amendment was declared invalid in Minerva Mills, and the footnote to the article records it", "hi": "42वें संशोधन की धारा 4 मिनर्वा मिल्स में अवैध घोषित हुई, और अनुच्छेद की टिप्पणी इसे दर्ज करती है"}},
+        {"id": "c", "text": {"en": "A later amendment reprinted the 1971 words", "hi": "किसी बाद के संशोधन ने 1971 के शब्द दुबारा छापे"}},
+        {"id": "d", "text": {"en": "The 42nd Amendment never took effect", "hi": "42वाँ संशोधन कभी लागू ही नहीं हुआ"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [
+        {"en": "Look at how the printed Constitution annotates 31C.", "hi": "देखिए छपा संविधान 31सी पर कैसे टिप्पणी करता है।"}
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The page shows the 1976 words, but the footnote tells the real story: Minerva Mills struck section 4 down, so the wide wording is dead law and 31C works with its 1971 protection only.",
+          "hi": "पृष्ठ पर 1976 के शब्द हैं, पर टिप्पणी सच बताती है: मिनर्वा मिल्स ने धारा 4 रद्द की, इसलिए चौड़ी भाषा मृत कानून है और 31सी अपनी 1971 रक्षा से ही चलता है।"
+        },
+        "steps": [
+          {"en": "The printed text carries 'all or any of the principles laid down in Part IV' (1976).", "hi": "छपे पाठ में 'भाग IV में रखे सभी या किसी भी सिद्धांत' (1976) है।"},
+          {"en": "The footnote records that section 4 was declared invalid in Minerva Mills (1980).", "hi": "टिप्पणी दर्ज करती है कि धारा 4 मिनर्वा मिल्स (1980) में अवैध घोषित हुई।"},
+          {"en": "So Article 31C operates with the narrower 1971 words: laws for 39(b)/(c), protected against 14 and 19.", "hi": "इसलिए अनुच्छेद 31सी संकुचित 1971 शब्दों से चलता है: 39(ब)/(स) के कानून, 14 और 19 के विरुद्ध रक्षित।"}
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "c", "why": {"en": "No later amendment rewrote 31C; the narrowing came from the court, recorded in the footnote.", "hi": "किसी बाद के संशोधन ने 31सी दुबारा नहीं लिखा; संकुचन अदालत से आया, टिप्पणी में दर्ज है।"}}
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    }
+  ]
+}

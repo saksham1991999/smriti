@@ -1,0 +1,121 @@
+{
+  "schema": "cheat_sheet@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 2 National Income Accounting [facts.md S1]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S2]",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI, National Accounts Statistics: concepts and definitions; new GDP series with base year 2022-23, 27 Feb 2026 [facts.md S3]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI press note, Provisional Estimates of GDP for 2025-26, 5 Jun 2026 (PIB release) [facts.md S4]",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2269286",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Cheat sheet for this topic. Hindi written for this file.",
+  "id": "cs.economy.national-income-indicators.nominal-vs-real",
+  "scope": "topic",
+  "topic": "economy.national-income-indicators.nominal-vs-real",
+  "title": {
+    "en": "Nominal vs Real (base year)",
+    "hi": "नॉमिनल बनाम वास्तविक (आधार वर्ष)"
+  },
+  "concepts": [
+    "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real",
+    "economy.national-income-indicators.nominal-vs-real.base-year.base-year-reference",
+    "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule",
+    "economy.national-income-indicators.nominal-vs-real.india-series.india-2022-23-series"
+  ],
+  "key_ideas": [
+    {
+      "en": "Nominal GDP uses current prices. Real GDP uses base-year prices.",
+      "hi": "नॉमिनल GDP वर्तमान कीमतें लेता है। वास्तविक GDP आधार वर्ष की कीमतें लेता है।"
+    },
+    {
+      "en": "In the base year, nominal equals real.",
+      "hi": "आधार वर्ष में नॉमिनल और वास्तविक बराबर होते हैं।"
+    },
+    {
+      "en": "India's GDP base year is 2022-23, from 27 February 2026.",
+      "hi": "भारत का GDP आधार वर्ष 2022-23 है, 27 फ़रवरी 2026 से।"
+    }
+  ],
+  "formulas": [
+    {
+      "name": {
+        "en": "Real growth, approximate",
+        "hi": "वास्तविक वृद्धि, अनुमान"
+      },
+      "latex": "g_{real} \\approx g_{nominal} - \\pi",
+      "concept": "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+    },
+    {
+      "name": {
+        "en": "Real GDP",
+        "hi": "वास्तविक GDP"
+      },
+      "latex": "Real GDP = Nominal GDP / Deflator x 100",
+      "concept": "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+    }
+  ],
+  "mnemonics": [
+    {
+      "en": "m.economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real.1",
+      "hi": "m.economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real.2"
+    },
+    {
+      "en": "m.economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule.1",
+      "hi": "m.economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule.2"
+    }
+  ],
+  "traps": [
+    {
+      "mistake": {
+        "en": "Treat nominal GDP as output growth.",
+        "hi": "नॉमिनल GDP को उत्पादन वृद्धि मानना।"
+      },
+      "correct": {
+        "en": "Use real GDP.",
+        "hi": "वास्तविक GDP लें।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "Add inflation to nominal growth.",
+        "hi": "नॉमिनल वृद्धि में मुद्रास्फीति जोड़ना।"
+      },
+      "correct": {
+        "en": "Subtract inflation.",
+        "hi": "मुद्रास्फीति घटाएँ।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "Mix old-series and new-series numbers.",
+        "hi": "पुरानी और नई शृंखला के आँकड़े मिलाना।"
+      },
+      "correct": {
+        "en": "Use one series only.",
+        "hi": "केवल एक शृंखला लें।"
+      }
+    }
+  ]
+}

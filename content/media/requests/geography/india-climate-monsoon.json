@@ -1,0 +1,476 @@
+{
+  "schema": "media-requests@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT, India: Physical Environment, Class 11, Ch 4 'Climate' (Reprint 2026-27)",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy104.pdf",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "IMD Climate Research & Services, Pune, 'Frequently Asked Questions on Monsoon'",
+      "url": "https://www.imdpune.gov.in/faq_monsoon.php",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:visual-director",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "requests": [
+    {
+      "id": "img.india-climate-monsoon.land-sea-heating",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "A sunlit Indian coastline where the land glows warm and the sea stays cool, with a breeze moving from the sea to the land. Teaches that land heats faster than the sea. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of an Indian coastline at midday: a sunlit golden-brown land side glowing warm, and a cooler deep-blue sea side, with a gentle breeze drawn as soft curved white streaks moving from the sea towards the land, a few simple rounded palm trees, one clear focal point, a simple scene showing the land warming faster than the sea, soft gradient background in pale sky blue, rounded simplified scenery, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "sunlit golden land",
+        "cool blue sea",
+        "breeze from sea to land"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Sunlit land glows warm while the sea stays cool. A breeze blows from the sea to the land.",
+        "hi": "धूप में भूमि गरम चमकती है जबकि समुद्र ठंडा रहता है। समुद्र से भूमि की ओर हवा चलती है।"
+      },
+      "used_by": [
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d4b4edb7bdf5f50875b80f225b4317d7396485d253038b1099f62b896e70c509",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 37556,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-climate-monsoon.heat-low-plain",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "A dry north-west Indian plain under strong summer sun, with warm air rising from the ground. Teaches the heat low over north-west India and the warm air that starts the monsoon winds. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a wide north-west Indian plain under strong summer sun, dry golden ground with a shimmering warm haze rising from it, a few simple rounded trees, a small village with rounded houses, distant pale hills on the horizon, one clear focal point, a simple scene showing intense heating of the plain and warm air rising, soft gradient background in pale sky blue, rounded simplified scenery, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "dry golden plain",
+        "warm haze rising from ground",
+        "strong sun"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A dry north-west Indian plain under strong sun. Warm air rises from the ground.",
+        "hi": "तेज़ धूप में सूखा उत्तर-पश्चिमी भारतीय मैदान। ज़मीन से गरम हवा ऊपर उठती है।"
+      },
+      "used_by": [
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:03",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:06",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "4c29773d2905fc631df6675b2d8421fd567a70460fd5050a7129a3553536f075",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 16922,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-climate-monsoon.arabian-sea-winds",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "A traditional Indian dhow sailing on the Arabian Sea under a strong south-westerly wind, with rain clouds gathering on the horizon. Teaches the moist south-west winds and the Somali jet. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of the open Arabian Sea with a traditional wooden Indian dhow boat, its sails filled by a strong south-westerly wind, rolling blue waves, soft white rain clouds gathering on the horizon, one clear focal point, a simple scene showing a strong moist wind blowing from the sea towards the land, soft gradient background in pale sky blue, rounded simplified scenery, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "wooden dhow boat",
+        "filled sails",
+        "rain clouds on horizon"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A dhow sails under a strong south-westerly wind over the Arabian Sea, with rain clouds on the horizon.",
+        "hi": "तेज़ दक्षिण-पश्चिमी हवा में अरब सागर पर एक धौ नाव चलती है, क्षितिज पर वर्षा के बादल हैं।"
+      },
+      "used_by": [
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:04",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:09",
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d20ad089ad4ff09b5b4f6d145db9ec1e316ee404adb2158b1a03d90c92b201cb",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 42212,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-climate-monsoon.tibetan-plateau",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "The high Tibetan plateau in summer sunshine, edged by snow-capped Himalayan peaks, with warm air rising from the plateau. Teaches the Tibetan Plateau as a summer heat source. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of the high Tibetan plateau in bright summer sunshine, a broad golden-brown plateau edged by snow-capped Himalayan peaks, warm air shown as soft wavy lines rising from the plateau into the sky, one clear focal point, a simple scene showing the plateau heating the air above it, soft gradient background in pale sky blue, rounded simplified scenery, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "broad plateau",
+        "snow-capped Himalayan peaks",
+        "warm air rising"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The Tibetan plateau in sunshine, with snow-capped Himalayan peaks. Warm air rises from the plateau.",
+        "hi": "धूप में तिब्बती पठार, बर्फ़ीली हिमालयी चोटियाँ। पठार से गरम हवा ऊपर उठती है।"
+      },
+      "used_by": [
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "9c46e9fa72971954352439b035b96af5c7c4867a712eb4d0c566088cc8bcdb02",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 63842,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-climate-monsoon.jet-streams",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "Bands of fast upper-air wind flowing across a clear sky above the Himalayas. Teaches that jet streams are fast, narrow bands of upper-air wind. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a clear high sky above the Himalayas and the Indian subcontinent, with long smooth glowing ribbons of wind flowing across the sky in bands, snow-capped peaks far below, one clear focal point, a simple scene showing fast upper-air winds moving in bands, soft gradient background in pale sky blue, rounded simplified scenery, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "glowing wind bands",
+        "clear high sky",
+        "Himalayan peaks below"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Bands of fast wind flow across a clear sky above the Himalayas.",
+        "hi": "हिमालय के ऊपर साफ़ आकाश में तेज़ हवा की पट्टियाँ बह रही हैं।"
+      },
+      "used_by": [
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "240fcfe1a6f1c1f5fef995f64104310d6a0f8d9759e1ef87bc33e45fafac8cde",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 38742,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-climate-monsoon.kerala-onset",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "The first monsoon rain arriving on the Kerala coast, with coconut palms bending in the wind. Teaches the onset of the south-west monsoon over Kerala around 1 June. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a Kerala coastline with tall coconut palms bending in the wind, dark grey monsoon clouds arriving over the sea, the first raindrops falling on green land, a small house with a red-tiled roof, a young Indian child looking up with joy, shown small from the waist up, one clear focal point, a simple scene showing the monsoon arriving, soft gradient background in pale sky blue, rounded simplified scenery, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "coconut palms bending",
+        "monsoon clouds over sea",
+        "first raindrops on green land"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Monsoon clouds reach the Kerala coast. Coconut palms bend as the first rain falls on the green land.",
+        "hi": "मानसूनी बादल केरल तट पर पहुँचते हैं। नारियल के पेड़ झुकते हैं और हरी ज़मीन पर पहली बारिश गिरती है।"
+      },
+      "used_by": [
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "4f218b2984028ebca0e4ca184d23d977315fb0d8007a7ede79cb74a047e292f7",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 48878,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-climate-monsoon.northeast-monsoon",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "The Tamil Nadu coast in the post-monsoon season under north-east winds, with rain clouds and fishing boats on the sand. Teaches the north-east monsoon and the rain it brings to the eastern peninsula in October and November. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of the Tamil Nadu coast in the post-monsoon season, a calm sea under a cloudy sky with rain clouds sweeping in from the north-east, a few wooden fishing boats pulled up on the sand, rounded palm trees, one clear focal point, a simple scene showing winds blowing from the north-east bringing rain to the coast, soft gradient background in pale sky blue, rounded simplified scenery, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "rain clouds from north-east",
+        "wooden fishing boats",
+        "calm sea"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Rain clouds cover the Tamil Nadu coast under north-east winds, with fishing boats on the sand.",
+        "hi": "उत्तर-पूर्वी हवाओं में तमिलनाडु तट पर बादल छाए हैं, रेत पर मछली की नावें हैं।"
+      },
+      "used_by": [
+        "geography.india-climate-monsoon.monsoon-mechanism:dd:15"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "44db8a423d5c5ae913d31e83a9eb7cd0e4b8455597a03a15aecf9ba2d5b65fe2",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 49358,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-climate-monsoon.rain-shadow-deccan",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "A steep green mountain wall catching heavy rain and clouds on the seaward slope, with a dry brown plain beyond the crest. Teaches the rain-shadow belt east of the Western Ghats. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a steep green mountain wall like the Western Ghats of India, dark grey rain clouds pressing against the seaward slope with heavy rain falling on the lush green side, while beyond the rounded crest the land turns dry golden-brown with sparse shrubs and a clear sunny sky, one clear focal point, a simple scene showing a wet windward slope and a dry rain-shadow plain beyond the ridge, soft gradient background in pale sky blue, rounded simplified scenery, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "green wet windward slope",
+        "rain clouds against the crest",
+        "dry plain beyond the ridge"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Rain clouds drop heavy rain on the green seaward slope of the mountains; the plain beyond the crest stays dry.",
+        "hi": "बादल पहाड़ों की हरी समुद्र-वाली ढाल पर भारी वर्षा करते हैं; चोटी के पार का मैदान सूखा रहता है।"
+      },
+      "used_by": [
+        "geography.india-climate-monsoon.rainfall-distribution:dd:02",
+        "geography.india-climate-monsoon.rainfall-distribution:dd:09",
+        "geography.india-climate-monsoon.rainfall-distribution:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d833bf8a5eaec9e9d020252408e097ef9f976b312f6f80ced9aa6f4103e83e6e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 43926,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-climate-monsoon.western-ghats-monsoon",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "Heavy monsoon rain falling on the steep green west-coast hills of the Western Ghats above the Arabian Sea, with a coastal village below. Teaches the over 200 cm belt on the west coast and the windward Ghats. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of steep green hills of the Western Ghats rising above a calm Arabian Sea coast in India, dark grey monsoon clouds overhead with dense streaks of rain falling on the green slopes, rounded palm trees and a small coastal village below, one clear focal point, a simple scene showing very heavy rain on the west coast hills, soft gradient background in pale sky blue, rounded simplified scenery, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "steep green hills",
+        "dense rain streaks",
+        "coast and sea below"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Heavy monsoon rain falls on the steep green hills of the Western Ghats above the sea coast.",
+        "hi": "समुद्री तट के ऊपर पश्चिमी घाट की हरी, ढलवाँ पहाड़ियों पर भारी मानसूनी वर्षा होती है।"
+      },
+      "used_by": [
+        "geography.india-climate-monsoon.rainfall-distribution:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "3fac387d219d7a281e9d78319d699d6bf6e62add8d7b075acc6e9a1a5582b5f3",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 78610,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-climate-monsoon.jaisalmer-desert",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "The dry Thar desert of western Rajasthan under a strong sun, with sand dunes, sparse shrubs and a small sandstone fort building. Teaches the under 50 cm belt and Jaisalmer's yearly total of about 9 cm. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a dry sandy Thar desert in western Rajasthan, golden sand dunes, a few sparse rounded shrubs, a small sandstone fort-like building far away, strong summer sun high in a pale sky, one clear focal point, a simple scene showing an extremely dry landscape, soft gradient background in pale sky blue, rounded simplified scenery, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "golden sand dunes",
+        "sparse shrubs",
+        "strong sun"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A dry sandy desert in western Rajasthan under a strong sun, with sparse shrubs and sand dunes.",
+        "hi": "पश्चिमी राजस्थान के सूखे रेगिस्तान में तेज़ धूप, बिखरी झाड़ियाँ और रेत के टीले।"
+      },
+      "used_by": [
+        "geography.india-climate-monsoon.rainfall-distribution:dd:04",
+        "geography.india-climate-monsoon.rainfall-distribution:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d0108820991636b894b6f2db3427094c3dca9478cfc44fc9f46bafa89d5e722e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 17672,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-climate-monsoon.meghalaya-rain-hills",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "Rain-soaked rounded green hills of the Khasi Hills in Meghalaya, with clouds resting on the crest and waterfalls sliding down. Teaches why Mawsynram and Cherrapunji receive the world's highest rainfall. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of the rounded green plateau hills of the Khasi Hills in Meghalaya, soft grey monsoon clouds resting low on the rounded crest, gentle rain falling on the wet green slopes, thin waterfalls sliding down the hillside, a few rounded pine-like trees, one clear focal point, a simple scene showing moisture-laden clouds being pushed against a hill crest and raining heavily, soft gradient background in pale sky blue, rounded simplified scenery, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "rounded green plateau hills",
+        "clouds resting on the crest",
+        "waterfalls on the slopes"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Clouds rest on the rounded green Khasi Hills and rain falls on the wet slopes, with waterfalls sliding down.",
+        "hi": "बादल खासी पहाड़ियों की गोल हरी चोटियों पर टिके हैं और गीली ढलानों पर वर्षा हो रही है, ढलान से झरने गिर रहे हैं।"
+      },
+      "used_by": [
+        "geography.india-climate-monsoon.rainfall-distribution:dd:06",
+        "geography.india-climate-monsoon.rainfall-distribution:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "1011842fee7c009a58f7a2666238a0785280e0f6368ba5d76f652508965834fa",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 38750,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-climate-monsoon.monsoon-fields-rain",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "Indian farm fields under a generous monsoon shower, with a brimming pond and village trees. Teaches that June to September carries about 75% of India's yearly rain. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of green Indian farm fields under a generous monsoon shower, streaks of rain falling from soft grey clouds, a rounded pond brimming with water, rounded banana and mango trees, a small village at the edge, one clear focal point, a simple scene showing the monsoon filling fields and ponds, soft gradient background in pale sky blue, rounded simplified scenery, soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "rain over green fields",
+        "full pond",
+        "village trees"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Monsoon rain falls over green farm fields, filling a pond; the village trees stand at the edge.",
+        "hi": "हरे खेतों पर मानसूनी वर्षा हो रही है, तालाब भरा हुआ है; किनारे गाँव के पेड़ हैं।"
+      },
+      "used_by": [
+        "geography.india-climate-monsoon.rainfall-distribution:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7703035404bcb80a222aae06e31f8cdc0075bcbd18de4a751a909f38473b859a",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 74558,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    }
+  ]
+}

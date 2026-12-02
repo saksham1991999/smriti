@@ -1,0 +1,1381 @@
+{
+  "schema": "inventory@1",
+  "chapter": "economy.national-income-indicators",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 2 National Income Accounting [facts.md S1]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S2]",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI, National Accounts Statistics: concepts and definitions; new GDP series with base year 2022-23, 27 Feb 2026 [facts.md S3]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:syllabus-mapper",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "One item per facts.md row of the six topic blocks (F29701 to F30225). Titles are the English fact text, the source language.",
+  "items": [
+    {
+      "id": "gdp-gnp-nnp-f29701",
+      "kind": "definition",
+      "title": "GDP is the market value of all final goods and services produced within the domestic territory of a country in one period, usually a financial year.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29701",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29702",
+      "kind": "fact",
+      "title": "GDP counts final goods only. Counting intermediate goods again, such as wheat sold to a baker, would be double counting.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29702",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29703",
+      "kind": "definition",
+      "title": "Domestic territory includes the land, territorial waters, ships and aircraft run by residents between countries, fishing vessels in international waters, and the country's embassies abroad. Foreign embassies in India are not part of it.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29703",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29704",
+      "kind": "definition",
+      "title": "Net factor income from abroad (NFIA) is factor income earned by residents from abroad minus factor income paid to non-residents.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29704",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29705",
+      "kind": "formula",
+      "title": "GNP = GDP + NFIA.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29705",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29706",
+      "kind": "definition",
+      "title": "Depreciation, also called consumption of fixed capital, is the wear and tear of machines and buildings during the year.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29706",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29707",
+      "kind": "formula",
+      "title": "NDP = GDP − depreciation.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29707",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29708",
+      "kind": "formula",
+      "title": "NNP = GNP − depreciation, which also equals NDP + NFIA.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29708",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29709",
+      "kind": "formula",
+      "title": "Net indirect taxes = indirect taxes − subsidies. Factor cost = market price − net indirect taxes.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29709",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29710",
+      "kind": "formula",
+      "title": "National income is NNP at factor cost: NNP at market price − net indirect taxes.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29710",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29711",
+      "kind": "fact",
+      "title": "India's NFIA is negative: more factor income goes out (profits, interest, royalties to foreign owners) than comes in, so India's GNP (GNI) is smaller than its GDP.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29711",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29712",
+      "kind": "fact",
+      "title": "The ladder: domestic to national, add NFIA. Gross to net, subtract depreciation. Market price to factor cost, subtract net indirect taxes.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29712",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29713",
+      "kind": "definition",
+      "title": "A normal resident lives in a country for one year or more and has the centre of economic interest there. Foreign diplomats and tourists are not normal residents.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29713",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29714",
+      "kind": "solved_example",
+      "title": "An Indian engineer working in Dubai adds to India's GNP but to the UAE's GDP. A Japanese car plant in Gujarat adds to India's GDP; the profit it sends to Japan counts in Japan's GNP.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29714",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29715",
+      "kind": "fact",
+      "title": "GDP is a flow, measured over a period. The stock of capital is a stock, measured at a point of time.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29715",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29716",
+      "kind": "fact",
+      "title": "Transfer payments (old-age pensions, scholarships, gifts) are not part of GDP, because no good or service is produced in return.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29716",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29717",
+      "kind": "fact",
+      "title": "The sale of a second-hand good is not part of GDP, because it was counted when new. The broker's commission on that sale is included, because it is a new service.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29717",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29718",
+      "kind": "fact",
+      "title": "In a closed economy NFIA is zero, so GDP equals GNP.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29718",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29719",
+      "kind": "fact",
+      "title": "GNP is also called Gross National Income (GNI). MoSPI national accounts releases use the names GNI and NNI.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29719",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29720",
+      "kind": "fact",
+      "title": "The National Statistics Office (NSO) of the Ministry of Statistics and Programme Implementation (MoSPI) estimates India's national income. The NSO was formed in 2019 by merging the CSO and the NSSO.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29720",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29721",
+      "kind": "fact",
+      "title": "Subsidies are added back when going from market price to factor cost, because a subsidy lowers the market price below the cost of the factors.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29721",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29722",
+      "kind": "solved_example",
+      "title": "Worked example: GDP at market price 1,000 crore rupees, depreciation 100, NFIA −20, net indirect taxes 80. National income = 1,000 − 100 − 20 − 80 = 800 crore rupees.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29722",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29723",
+      "kind": "fact",
+      "title": "Gross means depreciation is still inside the total. Net means depreciation has been taken out.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29723",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29724",
+      "kind": "fact",
+      "title": "Own-account production (farm output kept for home use) and the imputed rent of owner-occupied houses are included in GDP. The unpaid household work of homemakers is not.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29724",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition"
+      ]
+    },
+    {
+      "id": "gdp-gnp-nnp-f29725",
+      "kind": "fact",
+      "title": "Market price includes indirect taxes such as GST. Factor cost is the payment to the factors of production: rent, wages, interest and profit.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29725",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29801",
+      "kind": "definition",
+      "title": "Nominal GDP values the output of a year at the prices of that same year (current prices).",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29801",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29802",
+      "kind": "definition",
+      "title": "Real GDP values the output of every year at the constant prices of one base year.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29802",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29803",
+      "kind": "fact",
+      "title": "Nominal GDP can rise only because prices rise, even when output does not change. Real GDP rises only when output rises.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29803",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29804",
+      "kind": "definition",
+      "title": "The base year is the reference year whose prices are used to value the output of every other year.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29804",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.base-year.base-year-reference"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29805",
+      "kind": "fact",
+      "title": "In the base year itself, nominal GDP equals real GDP.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29805",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.base-year.base-year-reference"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29806",
+      "kind": "fact",
+      "title": "Real GDP is the right measure for comparing output and growth over time, because it removes the effect of price changes.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29806",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29807",
+      "kind": "formula",
+      "title": "Real growth rate ≈ nominal growth rate − inflation rate.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29807",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29808",
+      "kind": "fact",
+      "title": "GDP at current prices is nominal GDP. GDP at constant prices is real GDP.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29808",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29809",
+      "kind": "date",
+      "title": "India's GDP base year is 2022-23 (as of 2026-10). MoSPI moved to it on 27 February 2026, replacing the 2011-12 series.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29809",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.india-series.india-2022-23-series"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29810",
+      "kind": "fact",
+      "title": "When prices have risen since the base year, nominal GDP is bigger than real GDP. When prices fall (deflation), nominal GDP can be smaller than real GDP.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29810",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.base-year.base-year-reference"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29811",
+      "kind": "definition",
+      "title": "A base year should be a normal year (no drought, war or big price shock) and recent enough to match today's economy.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29811",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.base-year.base-year-reference"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29812",
+      "kind": "date",
+      "title": "For 2025-26, MoSPI's provisional estimates (June 2026) put real GDP growth at 7.7% and nominal GDP growth at 8.9%.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29812",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.india-series.india-2022-23-series"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29813",
+      "kind": "solved_example",
+      "title": "Rice example: base year, 100 kg at Rs 20 = Rs 2,000. Next year, 110 kg at Rs 25: nominal = Rs 2,750, real (at Rs 20) = Rs 2,200. Nominal growth 37.5%, real growth 10%.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29813",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29814",
+      "kind": "solved_example",
+      "title": "Exam example: GNP is 16% higher than last year and inflation is 9%, so production has grown by about 7%.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29814",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29815",
+      "kind": "fact",
+      "title": "Nominal GDP is used for ratios such as tax-to-GDP and debt-to-GDP, and for the size of the economy in dollars.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29815",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.india-series.india-2022-23-series"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29816",
+      "kind": "formula",
+      "title": "Real GDP = nominal GDP ÷ GDP deflator × 100. The deflator has its own video in this chapter.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29816",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29817",
+      "kind": "date",
+      "title": "Provisional estimates for 2025-26 (June 2026): real GDP Rs 323.12 lakh crore at 2022-23 prices; nominal GDP Rs 346.36 lakh crore.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29817",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.india-series.india-2022-23-series"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29818",
+      "kind": "fact",
+      "title": "GVA is also published at current prices and at constant prices.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29818",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.india-series.india-2022-23-series"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29819",
+      "kind": "solved_example",
+      "title": "The same idea works for a salary: if pay rises 10% and prices rise 10%, the real wage is unchanged.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29819",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29820",
+      "kind": "formula",
+      "title": "The subtraction rule is an approximation for small rates. The exact rule is (1 + nominal growth) ÷ (1 + inflation) − 1.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29820",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29821",
+      "kind": "definition",
+      "title": "Inflation is a rise in the general price level, measured by indices such as the CPI, the WPI and the GDP deflator.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29821",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29822",
+      "kind": "fact",
+      "title": "Nominal GDP is also called money GDP. Real GDP is also called GDP at constant prices.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29822",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29823",
+      "kind": "fact",
+      "title": "GDP estimates are revised in stages: advance estimates, then provisional estimates, then revised estimates.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29823",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.india-series.india-2022-23-series"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29824",
+      "kind": "fact",
+      "title": "Comparing real GDP of two years shows the change in the physical volume of goods and services.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29824",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real"
+      ]
+    },
+    {
+      "id": "nominal-vs-real-f29825",
+      "kind": "fact",
+      "title": "Nominal uses Now prices. Real uses Reference-year prices.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29825",
+      "concepts": [
+        "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29901",
+      "kind": "list",
+      "title": "National income can be measured by three methods: the value added (product) method, the income method and the expenditure method. In principle all three give the same total.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29901",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.overview.three-methods"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29902",
+      "kind": "formula",
+      "title": "Value added = value of output − value of intermediate consumption.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29902",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.product.value-added-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29903",
+      "kind": "formula",
+      "title": "Product method: GDP at market price = sum of gross value added (GVA) of all sectors + product taxes − product subsidies.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29903",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.product.value-added-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29904",
+      "kind": "fact",
+      "title": "The value added method avoids double counting, because each producer adds only the value it created.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29904",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.product.value-added-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29905",
+      "kind": "formula",
+      "title": "Income method: NDP at factor cost = compensation of employees + operating surplus + mixed income of the self-employed.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29905",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.income.income-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29906",
+      "kind": "definition",
+      "title": "Compensation of employees = wages and salaries in cash and in kind + the employer's contribution to social security.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29906",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.income.income-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29907",
+      "kind": "formula",
+      "title": "Expenditure method: GDP at market price = C + I + G + (X − M): private consumption, investment, government consumption and net exports.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29907",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29908",
+      "kind": "fact",
+      "title": "The expenditure method leaves out spending on intermediate goods, second-hand goods and financial assets such as shares and bonds.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29908",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29909",
+      "kind": "fact",
+      "title": "The income method leaves out transfer payments (pensions, scholarships) and capital gains, because they are not payments for production.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29909",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.income.income-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29910",
+      "kind": "solved_example",
+      "title": "Chain example: a farmer sells wheat for Rs 50, a miller sells flour for Rs 80, a baker sells bread for Rs 120. Value added: 50 + 30 + 40 = Rs 120, the value of the final bread.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29910",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.product.value-added-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29911",
+      "kind": "fact",
+      "title": "India's NSO estimates GVA mainly by the production approach. The expenditure side is shown with a line called discrepancies, the gap between the two estimates.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29911",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.product.value-added-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29912",
+      "kind": "fact",
+      "title": "Private final consumption expenditure (PFCE) is the largest part of India's GDP by expenditure, more than half of it.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29912",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29913",
+      "kind": "definition",
+      "title": "Operating surplus = rent + interest + profit.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29913",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.income.income-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29914",
+      "kind": "definition",
+      "title": "Mixed income is the income of the self-employed, such as farmers and small shopkeepers, where wages and profit cannot be separated.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29914",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.income.income-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29915",
+      "kind": "fact",
+      "title": "Profit is split into corporate tax, dividends and retained earnings.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29915",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.income.income-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29916",
+      "kind": "fact",
+      "title": "Net exports (X − M) can be negative. India usually imports more than it exports, so its net exports are negative.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29916",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29917",
+      "kind": "definition",
+      "title": "Investment (I) = gross fixed capital formation + change in stocks (inventories).",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29917",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29918",
+      "kind": "fact",
+      "title": "The three methods agree because of the circular flow: value made is paid out as income, and income is spent on that output.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29918",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.overview.three-methods"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29919",
+      "kind": "fact",
+      "title": "Imputed rent of owner-occupied houses and own-account production are included; they have no market sale but are real output.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29919",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.product.value-added-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29920",
+      "kind": "definition",
+      "title": "Government final consumption expenditure (GFCE) is government spending on goods and services, such as the salaries of teachers and soldiers.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29920",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29921",
+      "kind": "fact",
+      "title": "Buying shares only transfers ownership of an asset. It is not investment in the national-income sense.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29921",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29922",
+      "kind": "fact",
+      "title": "The income method suits sectors with clear wage and profit records; the value added method suits sectors with clear output records, such as farming and factories.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29922",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.product.value-added-method"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29923",
+      "kind": "fact",
+      "title": "Saving is not a method of measuring national income. Saving is the part of income that is not consumed.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29923",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.overview.three-methods"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29924",
+      "kind": "fact",
+      "title": "Make it, earn it, spend it: value added, income, expenditure.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29924",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.overview.three-methods"
+      ]
+    },
+    {
+      "id": "measurement-methods-f29925",
+      "kind": "fact",
+      "title": "Commission and brokerage on a sale of second-hand goods are included in every method, because they pay for a current service.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F29925",
+      "concepts": [
+        "economy.national-income-indicators.measurement-methods.overview.three-methods"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30001",
+      "kind": "formula",
+      "title": "Growth rate = (this year's value − last year's value) ÷ last year's value × 100.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30001",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30002",
+      "kind": "fact",
+      "title": "Economic growth is measured by the growth rate of real GDP, so that price rises are not counted as growth.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30002",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30003",
+      "kind": "formula",
+      "title": "Per capita income = national income ÷ population. India reports it as per capita net national income (NNI).",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30003",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30004",
+      "kind": "fact",
+      "title": "Per capita income is an average. It says nothing about how income is shared; a few very rich people can raise it while most people stay poor.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30004",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30005",
+      "kind": "date",
+      "title": "India's per capita NNI for 2025-26 at current prices is Rs 2,08,090 (provisional estimates, June 2026), up 7.9% from Rs 1,92,774.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30005",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30006",
+      "kind": "date",
+      "title": "At constant 2022-23 prices, India's per capita NNI for 2025-26 is Rs 1,93,480, a real growth of 6.8% (June 2026).",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30006",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30007",
+      "kind": "date",
+      "title": "India's real GDP growth for 2025-26 is 7.7% (provisional estimates, June 2026).",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30007",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30008",
+      "kind": "formula",
+      "title": "Per capita income growth ≈ national income growth − population growth.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30008",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.population-link.population-trap"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30009",
+      "kind": "fact",
+      "title": "National income can rise while per capita income falls, if population grows faster than income.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30009",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.population-link.population-trap"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30010",
+      "kind": "fact",
+      "title": "Growth is a rise in output (a quantity). Development is a wider rise in living standards: health, education and choices, measured by indices such as the HDI.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30010",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.development.growth-vs-development"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30011",
+      "kind": "solved_example",
+      "title": "Worked example: real GDP rises from Rs 200 lakh crore to Rs 214 lakh crore. Growth = 14 ÷ 200 × 100 = 7%.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30011",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30012",
+      "kind": "date",
+      "title": "The World Bank groups countries by GNI per capita into low, lower-middle, upper-middle and high income. India is a lower-middle income country (FY2026 classification).",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30012",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.development.growth-vs-development"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30013",
+      "kind": "date",
+      "title": "MoSPI used a population of 1,421 million for 2025-26 to work out per capita figures.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30013",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30014",
+      "kind": "date",
+      "title": "Per capita GNI for 2025-26 at current prices is Rs 2,40,769 (June 2026).",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30014",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30015",
+      "kind": "fact",
+      "title": "Nominal per capita growth (7.9%) is higher than real per capita growth (6.8%) because prices rose.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30015",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.population-link.population-trap"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30016",
+      "kind": "date",
+      "title": "Per capita NNI at current prices: 2022-23 Rs 1,59,557; 2023-24 Rs 1,76,465; 2024-25 Rs 1,92,774; 2025-26 Rs 2,08,090.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30016",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30017",
+      "kind": "definition",
+      "title": "CAGR, the compound annual growth rate, is the steady yearly rate that takes a value from its start to its end over several years.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30017",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30018",
+      "kind": "formula",
+      "title": "Rule of 70: years to double ≈ 70 ÷ growth rate. At 7% a year, income doubles in about 10 years.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30018",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30019",
+      "kind": "date",
+      "title": "Quarterly growth is compared with the same quarter of the last year. Real GDP grew 7.8% in January to March 2026.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30019",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30020",
+      "kind": "date",
+      "title": "Per capita private consumption (PFCE) for 2025-26 at current prices is Rs 1,38,324.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30020",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30021",
+      "kind": "fact",
+      "title": "In the base year 2022-23, per capita NNI is the same at current and constant prices: Rs 1,59,557.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30021",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30022",
+      "kind": "fact",
+      "title": "Per capita income differs widely across states. Goa and Sikkim are near the top; Bihar has the lowest per capita income.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30022",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.development.growth-vs-development"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30023",
+      "kind": "fact",
+      "title": "Per capita income leaves out unpaid work and the quality of life, such as clean air and safety.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30023",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30024",
+      "kind": "fact",
+      "title": "Real GDP growth (7.7%) is higher than real per capita growth (6.8%) because population also grew, by about 0.9%.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30024",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.population-link.population-trap"
+      ]
+    },
+    {
+      "id": "growth-per-capita-f30025",
+      "kind": "fact",
+      "title": "Growth: change over old, times 100. Per head: income over heads.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30025",
+      "concepts": [
+        "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30101",
+      "kind": "list",
+      "title": "India's GDP base years so far: 1948-49, 1960-61, 1970-71, 1980-81, 1993-94, 1999-2000, 2004-05, 2011-12 and 2022-23.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30101",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.history.base-year-list"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30102",
+      "kind": "date",
+      "title": "MoSPI released the new GDP series with base year 2022-23 on 27 February 2026, replacing the 2011-12 series (as of 2026-10).",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30102",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.series.series-2022-23"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30103",
+      "kind": "fact",
+      "title": "The base year is revised because the structure of the economy changes: new goods, new services and new data sources appear, and old weights go out of date.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30103",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.revision.why-revise"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30104",
+      "kind": "fact",
+      "title": "2022-23 was chosen as the most recent normal year after the COVID-19 disruption of 2020-21 and 2021-22.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30104",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.revision.why-revise"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30105",
+      "kind": "fact",
+      "title": "The 2011-12 series, released in January 2015, made GVA at basic prices the main measure of sector output, in place of GDP at factor cost. The CSO adopted the GVA concept in 2015.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30105",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.series.series-2022-23"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30106",
+      "kind": "formula",
+      "title": "GVA at basic prices = GVA at factor cost + production taxes − production subsidies.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30106",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.series.series-2022-23"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30107",
+      "kind": "fact",
+      "title": "The 2022-23 series uses new data sources, such as GST data, and the annual PLFS and ASUSE surveys for the unorganised sector.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30107",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.series.series-2022-23"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30108",
+      "kind": "date",
+      "title": "The revision rewrote past growth: real growth for 2023-24 fell from 9.2% to 7.2%, and for 2024-25 rose from 6.5% to 7.1%.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30108",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.effects.revision-effects"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30109",
+      "kind": "date",
+      "title": "Under the new series, India's nominal GDP for 2023-24 and 2024-25 is about 3.8% smaller than in the old series.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30109",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.effects.revision-effects"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30110",
+      "kind": "fact",
+      "title": "Old-series and new-series numbers cannot be mixed. A base-year change alters both the levels and the growth rates of past years.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30110",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.effects.revision-effects"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30111",
+      "kind": "fact",
+      "title": "Dadabhai Naoroji made the first estimate of India's national income, for 1867-68, in Poverty and Un-British Rule in India.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30111",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.history.base-year-list"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30112",
+      "kind": "fact",
+      "title": "The National Income Committee of 1949, chaired by P. C. Mahalanobis, laid the base for official estimates. The CSO, set up in 1951, then published them.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30112",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.history.base-year-list"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30113",
+      "kind": "fact",
+      "title": "V. K. R. V. Rao made the first scientific estimate of India's national income, for 1931-32.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30113",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.history.base-year-list"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30114",
+      "kind": "fact",
+      "title": "The 2011-12 series also brought in the MCA-21 database of company filings to measure the corporate sector.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30114",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.series.series-2022-23"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30115",
+      "kind": "fact",
+      "title": "The new series applies double deflation (output and inputs deflated separately) to manufacturing and agriculture.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30115",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.series.series-2022-23"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30116",
+      "kind": "fact",
+      "title": "The new series uses a supply and use table framework, which balances the total supply and total use of each product.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30116",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.series.series-2022-23"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30117",
+      "kind": "date",
+      "title": "MoSPI said a back series, past years recalculated on the 2022-23 base, would come by December 2026.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30117",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.series.series-2022-23"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30118",
+      "kind": "fact",
+      "title": "A base year must be a normal year: no drought, no war, no pandemic and no big price shock.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30118",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.revision.why-revise"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30119",
+      "kind": "fact",
+      "title": "Price indices such as the CPI, WPI and IIP have their own base years, revised separately from GDP.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30119",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.revision.why-revise"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30120",
+      "kind": "fact",
+      "title": "The new series follows the UN System of National Accounts 2008 (SNA 2008) more closely.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30120",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.series.series-2022-23"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30121",
+      "kind": "date",
+      "title": "Under the new series, real GDP growth for 2025-26 was 7.6% in the February 2026 release and 7.7% in the June 2026 provisional estimates.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30121",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.effects.revision-effects"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30122",
+      "kind": "fact",
+      "title": "Base years are revised about once a decade, so that the weights match the current economy.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30122",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.revision.why-revise"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30123",
+      "kind": "fact",
+      "title": "The 2022-23 series uses data from the e-Vahan vehicle registration portal as one of its data sources.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30123",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.series.series-2022-23"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30124",
+      "kind": "fact",
+      "title": "The National Statistics Office (NSO) was formed in 2019 by merging the CSO and the NSSO.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30124",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.history.base-year-list"
+      ]
+    },
+    {
+      "id": "base-year-revisions-f30125",
+      "kind": "fact",
+      "title": "New base, new weights, new past: a revision changes yesterday's numbers too.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30125",
+      "concepts": [
+        "economy.national-income-indicators.base-year-revisions.effects.revision-effects"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30201",
+      "kind": "formula",
+      "title": "GDP deflator = nominal GDP ÷ real GDP × 100.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30201",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30202",
+      "kind": "definition",
+      "title": "The GDP deflator measures the price level of all goods and services produced in the economy, compared with the base year.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30202",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30203",
+      "kind": "fact",
+      "title": "The deflator covers everything produced at home, including capital goods and government services, and leaves out imports.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30203",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30204",
+      "kind": "fact",
+      "title": "The CPI follows a fixed basket of goods bought by consumers, imports included. The deflator's basket changes every year with what is produced.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30204",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30205",
+      "kind": "fact",
+      "title": "In the base year, the GDP deflator is 100.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30205",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30206",
+      "kind": "formula",
+      "title": "Real GDP = nominal GDP ÷ GDP deflator × 100.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30206",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30207",
+      "kind": "formula",
+      "title": "Inflation by the deflator = (this year's deflator − last year's deflator) ÷ last year's deflator × 100.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30207",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30208",
+      "kind": "solved_example",
+      "title": "Rice example: nominal GDP Rs 2,750, real GDP Rs 2,200. Deflator = 2,750 ÷ 2,200 × 100 = 125, so prices are 25% above the base year.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30208",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30209",
+      "kind": "fact",
+      "title": "The deflator comes only with the GDP estimates, quarterly and yearly, not every month. It is called implicit because it is derived, not collected from a price survey.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30209",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.india.implicit-deflator"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30210",
+      "kind": "fact",
+      "title": "The RBI's inflation target is set in terms of CPI inflation, not the GDP deflator: 4%, with a band of 2% to 6%.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30210",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.india.implicit-deflator"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30211",
+      "kind": "date",
+      "title": "For 2025-26, nominal GDP grew 8.9% and real GDP 7.7% (June 2026), so the deflator rose by only about 1.1%.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30211",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30212",
+      "kind": "formula",
+      "title": "Nominal GDP growth ≈ real GDP growth + deflator growth.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30212",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30213",
+      "kind": "fact",
+      "title": "The WPI tracks wholesale prices and is compiled by the Office of the Economic Adviser, DPIIT. The CPI is compiled by the NSO, MoSPI.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30213",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30214",
+      "kind": "fact",
+      "title": "A deflator above 100 means prices are higher than in the base year; below 100 means they are lower.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30214",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30215",
+      "kind": "fact",
+      "title": "A GVA deflator is also worked out for each sector, such as agriculture or manufacturing.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30215",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30216",
+      "kind": "fact",
+      "title": "The CPI uses base-year quantities (a Laspeyres-type index). The deflator uses current-year quantities (a Paasche-type index).",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30216",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30217",
+      "kind": "solved_example",
+      "title": "If imported crude oil gets dearer, the CPI rises more than the deflator, because the deflator leaves out imports.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30217",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30218",
+      "kind": "solved_example",
+      "title": "Deflator example: the deflator rises from 120 to 132. Inflation = 12 ÷ 120 × 100 = 10%.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30218",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30219",
+      "kind": "fact",
+      "title": "The deflator is the broadest price measure, because it covers the whole economy's output, not one basket.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30219",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30220",
+      "kind": "fact",
+      "title": "The deflator can convert nominal GDP of any year into real GDP at base-year prices.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30220",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30221",
+      "kind": "fact",
+      "title": "Low deflator growth means low inflation in the whole economy, which keeps nominal GDP growth close to real growth.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30221",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30222",
+      "kind": "fact",
+      "title": "The RBI uses the monthly CPI because it is quick and reflects the prices households actually pay.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30222",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.india.implicit-deflator"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30223",
+      "kind": "fact",
+      "title": "Because the basket changes, the deflator also captures price changes of new products as they enter the economy.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30223",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30224",
+      "kind": "fact",
+      "title": "Deflator is N over R: Nominal over Real, times 100.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30224",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+      ]
+    },
+    {
+      "id": "gdp-deflator-f30225",
+      "kind": "fact",
+      "title": "The deflator is a ratio of two GDP totals, so it has no separate weights or item list of its own.",
+      "source_ref": "subjects/08-economy/02-national-income-indicators/_shared/facts.md F30225",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+      ]
+    }
+  ]
+}

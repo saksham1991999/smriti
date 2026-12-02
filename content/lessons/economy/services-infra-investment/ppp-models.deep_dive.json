@@ -1,0 +1,515 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "Ministry of Road Transport and Highways / NHAI, Hybrid Annuity Model approved by the Cabinet in Jan 2016; Model Concession Agreements",
+      "retrieved": "2026-10-24",
+      "url": "https://morth.nic.in"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Economic Affairs, PPP cell and Viability Gap Funding scheme (2006, revised 2020)",
+      "retrieved": "2026-10-24",
+      "url": "https://www.pppinindia.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Report of the Committee on Revisiting and Revitalising the PPP Model of Infrastructure (Kelkar Committee), Nov 2015",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (BOT, HAM stems)",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive rewritten from the video script (content.json) into card text. Facts F34201-F34225 of _shared/facts.md unchanged. Images reused from the video pipeline (content-img and work/images). No video card: the explainer has no uploaded YouTube id in work/youtube-upload-state.json. Hindi from the video script's Hindi text, edited to card text.",
+  "id": "economy.services-infra-investment.ppp-models:deep_dive",
+  "topic": "economy.services-infra-investment.ppp-models",
+  "mode": "deep_dive",
+  "estimated_minutes": 21,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.services-infra-investment.ppp-models.basics.ppp-definition",
+    "economy.services-infra-investment.ppp-models.basics.ppp-risks-appraisal",
+    "economy.services-infra-investment.ppp-models.bot.build-operate-transfer",
+    "economy.services-infra-investment.ppp-models.bot.other-variants",
+    "economy.services-infra-investment.ppp-models.ham.hybrid-annuity",
+    "economy.services-infra-investment.ppp-models.ham.funding-split",
+    "economy.services-infra-investment.ppp-models.tools.viability-gap",
+    "economy.services-infra-investment.ppp-models.tools.tot-swiss-airports",
+    "economy.services-infra-investment.ppp-models.tools.kelkar-committee"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "What a PPP is",
+        "hi": "PPP क्या है"
+      },
+      "subtopic": "economy.services-infra-investment.ppp-models.basics",
+      "card_ids": [
+        "economy.services-infra-investment.ppp-models:dd:01",
+        "economy.services-infra-investment.ppp-models:dd:02",
+        "economy.services-infra-investment.ppp-models:dd:03",
+        "economy.services-infra-investment.ppp-models:dd:04",
+        "economy.services-infra-investment.ppp-models:dd:05",
+        "economy.services-infra-investment.ppp-models:dd:06"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "BOT and its kinds",
+        "hi": "BOT और उसके रूप"
+      },
+      "subtopic": "economy.services-infra-investment.ppp-models.bot",
+      "card_ids": [
+        "economy.services-infra-investment.ppp-models:dd:07",
+        "economy.services-infra-investment.ppp-models:dd:08",
+        "economy.services-infra-investment.ppp-models:dd:09",
+        "economy.services-infra-investment.ppp-models:dd:10",
+        "economy.services-infra-investment.ppp-models:dd:11",
+        "economy.services-infra-investment.ppp-models:dd:12"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Hybrid Annuity Model",
+        "hi": "हाइब्रिड एन्युइटी मॉडल"
+      },
+      "subtopic": "economy.services-infra-investment.ppp-models.ham",
+      "card_ids": [
+        "economy.services-infra-investment.ppp-models:dd:13",
+        "economy.services-infra-investment.ppp-models:dd:14",
+        "economy.services-infra-investment.ppp-models:dd:15",
+        "economy.services-infra-investment.ppp-models:dd:16",
+        "economy.services-infra-investment.ppp-models:dd:17",
+        "economy.services-infra-investment.ppp-models:dd:18"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Other tools and reform",
+        "hi": "अन्य उपकरण और सुधार"
+      },
+      "subtopic": "economy.services-infra-investment.ppp-models.tools",
+      "card_ids": [
+        "economy.services-infra-investment.ppp-models:dd:19",
+        "economy.services-infra-investment.ppp-models:dd:20",
+        "economy.services-infra-investment.ppp-models:dd:21",
+        "economy.services-infra-investment.ppp-models:dd:22",
+        "economy.services-infra-investment.ppp-models:dd:23",
+        "economy.services-infra-investment.ppp-models:dd:24",
+        "economy.services-infra-investment.ppp-models:dd:25"
+      ],
+      "estimated_minutes": 6
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:01",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.basics.ppp-definition"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A partnership, not a sale",
+        "hi": "साझेदारी, बिक्री नहीं"
+      },
+      "body": {
+        "en": "A Public-Private Partnership (PPP) is a long-term contract in which a private firm builds or runs public infrastructure and shares the risks with the government.\n\nPPPs let the government build more without paying the full cost from the budget at once.",
+        "hi": "सार्वजनिक-निजी भागीदारी (PPP) एक दीर्घकालिक अनुबंध है जिसमें निजी कंपनी सार्वजनिक अवसंरचना बनाती या चलाती है और सरकार के साथ जोखिम बाँटती है।\n\nPPP से सरकार एक साथ बजट से पूरी लागत दिए बिना ज़्यादा निर्माण कर पाती है।"
+      },
+      "media": "img.services-infra-investment.ppp-think"
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:02",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.basics.ppp-definition"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Risk is shared between the private firm and the government over a long contract.",
+          "hi": "लंबी अवधि के अनुबंध में जोखिम निजी कंपनी और सरकार के बीच बँटता है।"
+        },
+        {
+          "en": "PPPs let the government build more without paying the full cost from the budget at once.",
+          "hi": "PPP से सरकार बजट से पूरी लागत एक साथ दिए बिना अधिक निर्माण कर सकती है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.basics.ppp-risks-appraisal"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Three risks to share",
+        "hi": "बाँटने वाले तीन जोखिम"
+      },
+      "body": {
+        "en": "The three main PPP risks are construction risk, traffic or demand risk, and financial risk.\n\nThe PPP Appraisal Committee (PPPAC), chaired by the Secretary of Economic Affairs, appraises central PPP projects.",
+        "hi": "PPP के तीन मुख्य जोखिम हैं निर्माण जोखिम, यातायात या माँग जोखिम, और वित्तीय जोखिम।\n\nआर्थिक मामलों के सचिव की अध्यक्षता वाली PPP मूल्यांकन समिति (PPPAC) केंद्रीय PPP परियोजनाओं का मूल्यांकन करती है।"
+      },
+      "media": "img.services-infra-investment.ppp-extra"
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:04",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.basics.ppp-risks-appraisal"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "The three main PPP risks: construction risk, traffic or demand risk, and financial risk.",
+          "hi": "PPP के तीन मुख्य जोखिम: निर्माण जोखिम, यातायात या माँग जोखिम, और वित्तीय जोखिम।"
+        },
+        {
+          "en": "The PPP Appraisal Committee (PPPAC), chaired by the Secretary of Economic Affairs, appraises central PPP projects.",
+          "hi": "PPP अप्रेज़ल कमेटी (PPPAC), जिसकी अध्यक्षता आर्थिक कार्य सचिव करते हैं, केंद्रीय PPP परियोजनाओं का मूल्यांकन करती है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:05",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.basics.ppp-risks-appraisal"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.services-infra-investment.ppp-models.basics.ppp-risks-appraisal.1",
+        "hi": "m.economy.services-infra-investment.ppp-models.basics.ppp-risks-appraisal.2"
+      }
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:06",
+      "type": "question",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.basics.ppp-definition",
+        "economy.services-infra-investment.ppp-models.basics.ppp-risks-appraisal"
+      ],
+      "depth": 1,
+      "question": "q.economy.services-infra-investment.ppp-models.0001"
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.bot.build-operate-transfer"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Build, run, hand back",
+        "hi": "बनाओ, चलाओ, लौटाओ"
+      },
+      "body": {
+        "en": "In BOT (Build-Operate-Transfer), a private firm builds the asset, runs it for a fixed concession period and then hands it back to the government.\n\nIn BOT-Toll, the private firm collects tolls from users and bears the traffic risk.\n\nIn BOT-Annuity, the government pays the private firm fixed annuities, so the firm bears no traffic risk.",
+        "hi": "BOT (बनाओ-चलाओ-सौंपो) में निजी कंपनी संपत्ति बनाती है, एक तय रियायत अवधि तक चलाती है और फिर सरकार को सौंप देती है।\n\nBOT-टोल में निजी कंपनी उपयोगकर्ताओं से टोल लेती है और यातायात जोखिम उठाती है।\n\nBOT-एन्युटी में सरकार निजी कंपनी को तय वार्षिकी देती है, इसलिए कंपनी पर यातायात जोखिम नहीं होता।"
+      },
+      "media": "img.services-infra-investment.ppp-scene"
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:08",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.bot.build-operate-transfer"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "BOT-Toll: the private firm collects tolls from users and bears the traffic risk.",
+          "hi": "BOT-टोल: निजी कंपनी उपयोगकर्ताओं से टोल लेती है और यातायात जोखिम उठाती है।"
+        },
+        {
+          "en": "BOT-Annuity: the government pays the private firm fixed annuities, so the firm bears no traffic risk.",
+          "hi": "BOT-एन्युइटी: सरकार निजी कंपनी को तय वार्षिकी देती है, इसलिए कंपनी यातायात जोखिम नहीं उठाती।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.bot.other-variants"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Who keeps the asset",
+        "hi": "संपत्ति किसके पास रहती है"
+      },
+      "body": {
+        "en": "BOOT is Build-Own-Operate-Transfer: the firm owns the asset during the concession and then transfers it.\n\nDBFOT adds design and finance: Design-Build-Finance-Operate-Transfer.\n\nIn BOO (Build-Own-Operate), the private firm keeps the asset; it is never transferred to the government.",
+        "hi": "BOOT यानी बनाओ-स्वामित्व रखो-चलाओ-सौंपो: रियायत के दौरान संपत्ति कंपनी की होती है और फिर सौंपी जाती है।\n\nDBFOT में डिज़ाइन और वित्त जुड़ते हैं: डिज़ाइन-बनाओ-वित्त-चलाओ-सौंपो।\n\nBOO (बनाओ-स्वामित्व रखो-चलाओ) में संपत्ति निजी कंपनी के पास रहती है; यह सरकार को कभी नहीं सौंपी जाती।"
+      },
+      "media": "img.services-infra-investment.ppp-cheer"
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:10",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.bot.other-variants"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "BOOT is Build-Own-Operate-Transfer: the firm owns the asset during the concession and then transfers it.",
+          "hi": "BOOT (Build-Own-Operate-Transfer): रियायत के दौरान कंपनी संपत्ति की मालिक होती है और फिर उसे सौंपती है।"
+        },
+        {
+          "en": "DBFOT adds design and finance. In BOO the private firm keeps the asset, which is never transferred to the government.",
+          "hi": "DBFOT में डिज़ाइन और वित्त जुड़ते हैं। BOO में निजी कंपनी संपत्ति अपने पास रखती है, जो कभी सरकार को नहीं सौंपी जाती।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:11",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.bot.other-variants"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.services-infra-investment.ppp-models.bot.other-variants.1",
+        "hi": "m.economy.services-infra-investment.ppp-models.bot.other-variants.2"
+      }
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:12",
+      "type": "question",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.bot.build-operate-transfer",
+        "economy.services-infra-investment.ppp-models.bot.other-variants"
+      ],
+      "depth": 1,
+      "question": "q.economy.services-infra-investment.ppp-models.0005"
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.ham.hybrid-annuity"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The hybrid after toll roads stalled",
+        "hi": "टोल सड़कें रुकने के बाद हाइब्रिड मॉडल"
+      },
+      "body": {
+        "en": "HAM was brought in after many BOT-Toll road projects stalled because traffic was lower than expected.\n\nThe Hybrid Annuity Model (HAM) for highways was approved in January 2016.\n\nIn HAM, the government's 40% is paid in instalments linked to construction progress.\n\nIn HAM, the private firm gets back its 60% with interest as annuities over about 15 years; the government collects the toll and bears the traffic risk.",
+        "hi": "HAM तब लाया गया जब कई BOT-टोल सड़क परियोजनाएँ उम्मीद से कम यातायात के कारण रुक गईं।\n\nराजमार्गों के लिए हाइब्रिड एन्युटी मॉडल (HAM) जनवरी 2016 में मंज़ूर हुआ।\n\nHAM में सरकार का 40% निर्माण प्रगति से जुड़ी किस्तों में दिया जाता है।\n\nHAM में निजी कंपनी को उसका 60% ब्याज सहित लगभग 15 साल में वार्षिकी के रूप में मिलता है; टोल सरकार लेती है और यातायात जोखिम उठाती है।"
+      },
+      "media": "img.services-infra-investment.ppp-think"
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:14",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.ham.hybrid-annuity"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "In HAM, the government's 40% is paid in instalments linked to construction progress.",
+          "hi": "HAM में सरकार का 40% हिस्सा निर्माण की प्रगति से जुड़ी किस्तों में दिया जाता है।"
+        },
+        {
+          "en": "The private firm gets back its 60% with interest as annuities over about 15 years.",
+          "hi": "निजी कंपनी अपना 60% ब्याज सहित लगभग 15 वर्ष की वार्षिकी से वापस पाती है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.ham.funding-split"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "40 public, 60 private",
+        "hi": "40 सरकारी, 60 निजी"
+      },
+      "body": {
+        "en": "In HAM, the government pays 40% of the project cost during construction, and the private firm raises the other 60%.\n\nIn EPC (Engineering, Procurement and Construction), the government pays the full cost and the contractor only builds the road.\n\nIn EPC, the government also bears the traffic risk, since it collects the toll.",
+        "hi": "HAM में सरकार निर्माण के दौरान परियोजना लागत का 40% देती है, और निजी कंपनी बाक़ी 60% जुटाती है।\n\nEPC (इंजीनियरिंग, ख़रीद और निर्माण) में सरकार पूरी लागत देती है और ठेकेदार सिर्फ़ सड़क बनाता है।\n\nEPC में यातायात जोखिम भी सरकार उठाती है, क्योंकि टोल वही लेती है।"
+      },
+      "media": "img.services-infra-investment.ppp-scene"
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:16",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.ham.funding-split"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "In HAM the government pays 40% of the project cost during construction, and the private firm raises the other 60%.",
+          "hi": "HAM में निर्माण के दौरान सरकार परियोजना लागत का 40% देती है, और निजी कंपनी बाकी 60% जुटाती है।"
+        },
+        {
+          "en": "In EPC (Engineering, Procurement and Construction) the government pays the full cost and the contractor only builds the road. EPC is listed for comparison only.",
+          "hi": "EPC (इंजीनियरिंग, प्रोक्योरमेंट और कंस्ट्रक्शन) में सरकार पूरी लागत देती है और ठेकेदार केवल सड़क बनाता है। EPC यहाँ केवल तुलना के लिए है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:17",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.ham.funding-split"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.services-infra-investment.ppp-models.ham.funding-split.1",
+        "hi": "m.economy.services-infra-investment.ppp-models.ham.funding-split.2"
+      }
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:18",
+      "type": "question",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.ham.hybrid-annuity",
+        "economy.services-infra-investment.ppp-models.ham.funding-split"
+      ],
+      "depth": 1,
+      "question": "q.economy.services-infra-investment.ppp-models.0008"
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:19",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.tools.viability-gap"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A grant to make a project viable",
+        "hi": "परियोजना को व्यवहार्य बनाने वाला अनुदान"
+      },
+      "body": {
+        "en": "Viability Gap Funding (VGF), from 2006, is a grant that makes a useful but low-return PPP project viable; the Centre gives up to 20% of the project cost.\n\nIn the classic VGF scheme, the sponsoring ministry or state may add another 20%, for up to 40% in total.\n\nIn 2020, VGF was raised for social sectors such as health and education: up to 30% from the Centre and 30% from the state or ministry.",
+        "hi": "व्यवहार्यता अंतर वित्त (VGF), 2006 से, एक अनुदान है जो उपयोगी पर कम लाभ वाली PPP परियोजना को व्यवहार्य बनाता है; केंद्र परियोजना लागत का अधिकतम 20% देता है।\n\nपारंपरिक VGF योजना में प्रायोजक मंत्रालय या राज्य 20% और जोड़ सकता है, कुल 40% तक।\n\n2020 में स्वास्थ्य और शिक्षा जैसे सामाजिक क्षेत्रों के लिए VGF बढ़ाया गया: केंद्र से 30% तक और राज्य या मंत्रालय से 30%।"
+      },
+      "media": "img.services-infra-investment.ppp-extra"
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:20",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.tools.viability-gap"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "The classic VGF scheme lets the sponsoring ministry or state add another 20%, for up to 40% in total.",
+          "hi": "पुरानी VGF योजना में प्रायोजक मंत्रालय या राज्य 20% और जोड़ सकता है, यानी कुल 40% तक।"
+        },
+        {
+          "en": "The 2020 revision for social sectors such as health and education allows up to 30% from the Centre and 30% from the state or ministry.",
+          "hi": "स्वास्थ्य और शिक्षा जैसे सामाजिक क्षेत्रों के लिए 2020 के संशोधन में केंद्र 30% और राज्य या मंत्रालय 30% तक दे सकता है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:21",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.tools.tot-swiss-airports"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Other ways to bring in private money",
+        "hi": "निजी धन लाने के अन्य तरीके"
+      },
+      "body": {
+        "en": "Under TOT (Toll-Operate-Transfer), a private firm pays the government up front for the right to collect tolls on an existing highway for a long period.\n\nThe Swiss Challenge method lets others beat an unsolicited private proposal before the project is awarded.\n\nAirports at Delhi, Mumbai, Hyderabad and Bengaluru were built or upgraded through PPPs.",
+        "hi": "TOT (टोल-चलाओ-सौंपो) में निजी कंपनी किसी मौजूदा राजमार्ग पर लंबी अवधि तक टोल वसूलने के अधिकार के लिए सरकार को पहले भुगतान करती है।\n\nस्विस चैलेंज पद्धति में परियोजना देने से पहले दूसरे लोग बिना माँगे आए निजी प्रस्ताव को मात दे सकते हैं।\n\nदिल्ली, मुंबई, हैदराबाद और बेंगलुरु के हवाई अड्डे PPP से बने या उन्नत हुए।"
+      },
+      "media": "img.services-infra-investment.ppp-cheer"
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:22",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.tools.tot-swiss-airports"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Under TOT (Toll-Operate-Transfer), the private firm pays the government up front for the right to collect tolls on an existing highway.",
+          "hi": "TOT (टोल-ऑपरेट-ट्रांसफ़र) में निजी कंपनी मौजूदा राजमार्ग पर टोल वसूलने के अधिकार के लिए सरकार को पहले भुगतान करती है।"
+        },
+        {
+          "en": "Airports at Delhi, Mumbai, Hyderabad and Bengaluru were built or upgraded through PPPs.",
+          "hi": "दिल्ली, मुंबई, हैदराबाद और बेंगलुरु के हवाई अड्डे PPP से बने या उन्नत हुए।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:23",
+      "type": "explainer",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.tools.kelkar-committee"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "A review asks for fairer risk",
+        "hi": "समीक्षा में निष्पक्ष जोखिम की माँग"
+      },
+      "body": {
+        "en": "The Kelkar Committee (2015) reviewed India's PPP model and asked for fairer risk sharing between the government and private firms.",
+        "hi": "केलकर समिति (2015) ने भारत के PPP मॉडल की समीक्षा की और सरकार व निजी कंपनियों के बीच जोखिम के उचित बँटवारे की माँग की।"
+      },
+      "media": "img.services-infra-investment.ppp-think"
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:24",
+      "type": "summary",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.tools.kelkar-committee"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "The committee's report was titled Revisiting and Revitalising the PPP Model of Infrastructure.",
+          "hi": "समिति की रिपोर्ट का शीर्षक था: अवसंरचना के PPP मॉडल की पुनर्समीक्षा और पुनरुद्धार।"
+        },
+        {
+          "en": "Fairer risk sharing between the government and private firms was the main reform asked for.",
+          "hi": "सरकार और निजी कंपनियों के बीच निष्पक्ष जोखिम बँटवारा मुख्य सुधार था जिसकी माँग हुई।"
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models:dd:25",
+      "type": "question",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.tools.viability-gap",
+        "economy.services-infra-investment.ppp-models.tools.tot-swiss-airports",
+        "economy.services-infra-investment.ppp-models.tools.kelkar-committee"
+      ],
+      "depth": 1,
+      "question": "q.economy.services-infra-investment.ppp-models.0012"
+    }
+  ]
+}

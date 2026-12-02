@@ -1,0 +1,1395 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "NOAA: what is the international date line (line of demarcation; roughly 180 degrees; no legal international status; zigzags around political borders; one day later on crossing west)",
+      "url": "https://oceanservice.noaa.gov/facts/international-date-line.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: International Date Line (eastbound crossing decreases the date by 1 day; deviations around Kiribati, Samoa and the Diomede Islands at about 168 degrees 58 minutes west; cartographic convention; nautical date line of 1917; not drawn through Antarctica on most maps)",
+      "url": "https://en.wikipedia.org/wiki/International_Date_Line",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NOAA: longitude (the antimeridian at 180 degrees is opposite the prime meridian at Greenwich)",
+      "url": "https://oceanservice.noaa.gov/facts/longitude.html",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run B. 15 single-answer MCQs for the International Date Line topic, from facts.md F58401 to F58412. Answer letters: a 4, b 4, c 4, d 3. All 12 concepts have at least one question; direction-rule, kiribati and convention have two. Not asked: the 1884 date, the Samoa 2011 and Kiribati 1994 switches, and the distance between Samoa and American Samoa (no facts row).",
+  "topic": "geography.earth-universe.date-line",
+  "questions": [
+    {
+      "id": "q.geography.earth-universe.date-line.0001",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.date-line.line.boundary",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The International Date Line is the boundary between:",
+        "hi": "अंतर्राष्ट्रीय तिथि रेखा किन दो के बीच की सीमा है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "One calendar day and the next",
+            "hi": "एक कैलेंडर दिन और अगला दिन"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "One time zone and the next",
+            "hi": "एक समय क्षेत्र और अगला समय क्षेत्र"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Northern and Southern Hemispheres",
+            "hi": "उत्तरी और दक्षिणी गोलार्ध"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The Atlantic and Pacific Oceans",
+            "hi": "अटलांटिक और प्रशांत महासागर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "It is about a date, not a clock time.",
+          "hi": "यह तारीख के बारे में है, घड़ी के समय के बारे में नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The date line separates one calendar day from the next. Stand on the west side and the date is one day ahead of the east side.",
+          "hi": "तिथि रेखा एक कैलेंडर दिन को अगले दिन से अलग करती है। पश्चिमी ओर खड़े हों तो तारीख पूर्वी ओर से एक दिन आगे होती है।"
+        },
+        "steps": [
+          {
+            "en": "The line is the boundary between one calendar day and the next.",
+            "hi": "रेखा एक कैलेंडर दिन और अगले दिन के बीच की सीमा है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "A time zone boundary changes the clock by an hour or a half hour. This line changes the date.",
+              "hi": "समय क्षेत्र की सीमा घड़ी को एक घंटा या आधा घंटा बदलती है। यह रेखा तारीख बदलती है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.date-line.0002",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.date-line.line.pole-to-pole",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The International Date Line runs from the North Pole to the South Pole through which ocean?",
+        "hi": "अंतर्राष्ट्रीय तिथि रेखा उत्तरी ध्रुव से दक्षिणी ध्रुव तक किस महासागर से होकर जाती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The Indian Ocean",
+            "hi": "हिंद महासागर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The Atlantic Ocean",
+            "hi": "अटलांटिक महासागर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Pacific Ocean",
+            "hi": "प्रशांत महासागर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The Arctic Ocean",
+            "hi": "आर्कटिक महासागर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Most of the line lies in open water between Asia and the Americas.",
+          "hi": "रेखा का अधिकतर भाग एशिया और अमेरिका के बीच खुले पानी में है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The line joins the two poles through the Pacific Ocean, far from most large land masses.",
+          "hi": "रेखा दोनों ध्रुवों को प्रशांत महासागर से होकर जोड़ती है, अधिकतर बड़े भूभागों से दूर।"
+        },
+        "steps": [
+          {
+            "en": "The line runs pole to pole through the Pacific Ocean.",
+            "hi": "रेखा ध्रुव से ध्रुव तक प्रशांत महासागर से होकर जाती है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The Atlantic lies between the Americas and Europe, far from this line.",
+              "hi": "अटलांटिक महासागर अमेरिका और यूरोप के बीच है, इस रेखा से दूर।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.date-line.0003",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.date-line.line.antimeridian",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The date line roughly follows which meridian?",
+        "hi": "तिथि रेखा लगभग किस याम्योत्तर का अनुसरण करती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "0 degrees",
+            "hi": "0 डिग्री"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "180 degrees",
+            "hi": "180 डिग्री"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "90 degrees east",
+            "hi": "90 डिग्री पूर्व"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "45 degrees west",
+            "hi": "45 डिग्री पश्चिम"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "It is halfway around the world from Greenwich.",
+          "hi": "यह ग्रीनिच से पृथ्वी के ठीक आधे रास्ते पर है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Greenwich is 0 degrees. Half of one full turn is 180 degrees, and the date line roughly follows that meridian.",
+          "hi": "ग्रीनिच 0 डिग्री पर है। पूरे चक्कर का आधा 180 डिग्री है, और तिथि रेखा लगभग उसी याम्योत्तर का अनुसरण करती है।"
+        },
+        "steps": [
+          {
+            "en": "The prime meridian is 0 degrees. Half a turn is 180 degrees.",
+            "hi": "मूल याम्योत्तर 0 डिग्री है। आधा चक्कर 180 डिग्री है।"
+          },
+          {
+            "en": "The line roughly follows 180 degrees and is not exactly straight.",
+            "hi": "रेखा लगभग 180 डिग्री का अनुसरण करती है और ठीक सीधी नहीं है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "0 degrees is the prime meridian at Greenwich, the centre of the time system, not its far side.",
+              "hi": "0 डिग्री ग्रीनिच का मूल याम्योत्तर है, समय व्यवस्था का केंद्र, दूसरा छोर नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.date-line.0004",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.date-line.crossing.direction-rule",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A ship crosses the date line travelling westward. What happens to the date?",
+        "hi": "एक जहाज़ तिथि रेखा को पश्चिम की ओर पार करता है। तारीख का क्या होता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It adds 1 day",
+            "hi": "1 दिन जुड़ता है"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It subtracts 1 day",
+            "hi": "1 दिन घटता है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It adds 1 hour",
+            "hi": "1 घंटा जुड़ता है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It does not change",
+            "hi": "वह नहीं बदलती"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Asia lies west of the line, and Asia is ahead in time.",
+          "hi": "एशिया रेखा के पश्चिम में है, और एशिया समय में आगे है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Going west means going towards Asia, which is ahead. So the traveller adds one day to the date.",
+          "hi": "पश्चिम जाने का अर्थ है एशिया की ओर जाना, जो आगे है। इसलिए यात्री तारीख में एक दिन जोड़ता है।"
+        },
+        "steps": [
+          {
+            "en": "Crossing westward adds 1 day.",
+            "hi": "पश्चिम की ओर पार करने पर 1 दिन जुड़ता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Subtracting a day is the eastward rule. The direction sign is the usual slip.",
+              "hi": "एक दिन घटाना पूर्व की ओर का नियम है। दिशा का चिह्न ही आम भूल है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.date-line.0005",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.date-line.crossing.exact-one-day",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "By how much does the date change when you cross the date line?",
+        "hi": "तिथि रेखा पार करने पर तारीख कितनी बदलती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1 hour",
+            "hi": "1 घंटा"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "12 hours",
+            "hi": "12 घंटे"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "30 minutes",
+            "hi": "30 मिनट"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Exactly 1 day",
+            "hi": "ठीक 1 दिन"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "A traveller loses or gains a date, not a clock hour.",
+          "hi": "यात्री तारीख खोता या पाता है, घड़ी का घंटा नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The line changes the calendar date by exactly one whole day. The clock hour is a separate matter, set by time zones.",
+          "hi": "रेखा कैलेंडर की तारीख ठीक एक पूरे दिन बदलती है। घड़ी का घंटा अलग बात है, जो समय क्षेत्र तय करते हैं।"
+        },
+        "steps": [
+          {
+            "en": "The change is exactly 1 day.",
+            "hi": "बदलाव ठीक 1 दिन का है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "An hour belongs to time zone boundaries. This line changes the date.",
+              "hi": "एक घंटा समय क्षेत्र की सीमाओं का मामला है। यह रेखा तारीख बदलती है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.date-line.0006",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.date-line.crossing.west-is-ahead",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which side of the date line is 1 day ahead in date?",
+        "hi": "तिथि रेखा की कौन-सी ओर तारीख 1 दिन आगे होती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The east side",
+            "hi": "पूर्वी ओर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The west side",
+            "hi": "पश्चिमी ओर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Both sides are equal",
+            "hi": "दोनों ओर बराबर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It changes with the season",
+            "hi": "यह ऋतु के साथ बदलती है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Asia sits west of the line and starts each day before the Americas.",
+          "hi": "एशिया रेखा के पश्चिम में है और हर दिन अमेरिका से पहले शुरू करता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Sun rises first on the western side, so the west side is one day ahead of the east side.",
+          "hi": "सूर्य पहले पश्चिमी ओर उगता है, इसलिए पश्चिमी ओर पूर्वी ओर से एक दिन आगे होती है।"
+        },
+        "steps": [
+          {
+            "en": "West of the line the date is 1 day ahead of the east.",
+            "hi": "रेखा के पश्चिम की तारीख पूर्व से 1 दिन आगे होती है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The east side is one day behind. This reverses the rule.",
+              "hi": "पूर्वी ओर एक दिन पीछे होती है। यह नियम उलट देता है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.date-line.0007",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.date-line.zigzag.keep-country-date",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Why does the date line bend away from 180 degrees?",
+        "hi": "तिथि रेखा 180 डिग्री से हटकर क्यों मुड़ती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "To follow the equator",
+            "hi": "भूमध्य रेखा का अनुसरण करने के लिए"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "To keep ships on a straight course",
+            "hi": "जहाज़ों को सीधे मार्ग पर रखने के लिए"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "So that islands and territories keep the same date as their country",
+            "hi": "ताकि द्वीप और क्षेत्र अपने देश की तारीख रखें"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "To mark the edge of the Pacific Ocean",
+            "hi": "प्रशांत महासागर का किनारा दिखाने के लिए"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think of one country that owns islands on both sides of 180 degrees.",
+          "hi": "उस देश के बारे में सोचें जिसके द्वीप 180 डिग्री के दोनों ओर हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A country needs one date inside its own borders. The line bends so that a country's islands do not sit on two different dates.",
+          "hi": "किसी देश को अपनी सीमा के भीतर एक ही तारीख चाहिए। रेखा इसलिए मुड़ती है कि देश के द्वीप दो अलग तारीखों पर न रहें।"
+        },
+        "steps": [
+          {
+            "en": "The line zigzags away from 180 degrees.",
+            "hi": "रेखा 180 डिग्री से हटकर मुड़ती है।"
+          },
+          {
+            "en": "The reason is that islands and territories keep the date of the country they belong to.",
+            "hi": "कारण यह है कि द्वीप और क्षेत्र अपने देश की तारीख रखें।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Routes are planned by navigation and time zones, not by bending this line.",
+              "hi": "मार्ग नौचालन और समय क्षेत्र से तय होते हैं, इस रेखा को मोड़ने से नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.date-line.0008",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.date-line.zigzag.kiribati",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Near Kiribati the date line swings east almost to which longitude?",
+        "hi": "किरिबाती के पास तिथि रेखा पूर्व की ओर लगभग किस देशांतर तक मुड़ती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "180 degrees west",
+            "hi": "180 डिग्री पश्चिम"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "90 degrees west",
+            "hi": "90 डिग्री पश्चिम"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "60 degrees east",
+            "hi": "60 डिग्री पूर्व"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "150 degrees west",
+            "hi": "150 डिग्री पश्चिम"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "It is the largest bend on the line, and it moves the line east.",
+          "hi": "यह रेखा का सबसे बड़ा मोड़ है, और रेखा को पूर्व की ओर ले जाता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Kiribati owns islands spread over a wide span. The line swings east almost to 150 degrees west so that every island shares one date.",
+          "hi": "किरिबाती के द्वीप बहुत बड़े विस्तार में फैले हैं। रेखा पूर्व की ओर लगभग 150 डिग्री पश्चिम तक मुड़ती है, ताकि हर द्वीप की एक ही तारीख हो।"
+        },
+        "steps": [
+          {
+            "en": "The Kiribati bend reaches almost 150 degrees west.",
+            "hi": "किरिबाती का मोड़ लगभग 150 डिग्री पश्चिम तक पहुँचता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "180 degrees west is the same meridian as 180 degrees east, the line's base, not its bend.",
+              "hi": "180 डिग्री पश्चिम वही याम्योत्तर है जो 180 डिग्री पूर्व है, रेखा का आधार, उसका मोड़ नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.date-line.0009",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.date-line.zigzag.samoa",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The date line passes between which pair of island groups?",
+        "hi": "तिथि रेखा किन दो द्वीप समूहों के बीच से गुजरती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Samoa and American Samoa",
+            "hi": "सामोआ और अमेरिकी सामोआ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Fiji and Tonga",
+            "hi": "फ़िजी और टोंगा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Hawaii and Midway",
+            "hi": "हवाई और मिडवे"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Andaman and Nicobar",
+            "hi": "अंडमान और निकोबार"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The two groups are neighbours that keep different dates.",
+          "hi": "दोनों समूह पड़ोसी हैं, पर तारीखें अलग रखते हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The line runs between Samoa and American Samoa, so the two neighbours live on different dates at the same moment.",
+          "hi": "रेखा सामोआ और अमेरिकी सामोआ के बीच से गुजरती है, इसलिए दोनों पड़ोसी एक ही क्षण पर अलग तारीखों पर रहते हैं।"
+        },
+        "steps": [
+          {
+            "en": "The line passes between Samoa and American Samoa.",
+            "hi": "रेखा सामोआ और अमेरिकी सामोआ के बीच से गुजरती है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Fiji and Tonga both lie west of the line and share a date.",
+              "hi": "फ़िजी और टोंगा दोनों रेखा के पश्चिम में हैं और एक ही तारीख रखते हैं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.date-line.0010",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.date-line.zigzag.bering-strait",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Near the Bering Strait the date line passes between the Diomede Islands at about which longitude?",
+        "hi": "बेरिंग जलडमरूमध्य के पास तिथि रेखा डायोमेड द्वीपों के बीच लगभग किस देशांतर पर गुजरती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "150 degrees west",
+            "hi": "150 डिग्री पश्चिम"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "168 degrees 58 minutes west",
+            "hi": "168 डिग्री 58 मिनट पश्चिम"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "180 degrees 30 minutes east",
+            "hi": "180 डिग्री 30 मिनट पूर्व"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "120 degrees west",
+            "hi": "120 डिग्री पश्चिम"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The figure is close to 180 degrees but not on it.",
+          "hi": "यह आँकड़ा 180 डिग्री के पास है, पर उस पर नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The line runs between the two Diomede Islands at about 168 degrees 58 minutes west. Russia is on the west side and the United States on the east side.",
+          "hi": "रेखा दोनों डायोमेड द्वीपों के बीच लगभग 168 डिग्री 58 मिनट पश्चिम पर गुजरती है। रूस पश्चिमी ओर है और संयुक्त राज्य अमेरिका पूर्वी ओर।"
+        },
+        "steps": [
+          {
+            "en": "The Bering Strait bend is at about 168 degrees 58 minutes west.",
+            "hi": "बेरिंग जलडमरूमध्य का मोड़ लगभग 168 डिग्री 58 मिनट पश्चिम पर है।"
+          },
+          {
+            "en": "Russia lies west of the line there, the United States east of it.",
+            "hi": "वहाँ रूस रेखा के पश्चिम में है, संयुक्त राज्य अमेरिका पूर्व में।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "150 degrees west belongs to the Kiribati bend, far to the south.",
+              "hi": "150 डिग्री पश्चिम किरिबाती के मोड़ का है, जो बहुत दक्षिण में है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.date-line.0011",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.date-line.status.convention",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What is the legal status of the date line?",
+        "hi": "तिथि रेखा की कानूनी स्थिति क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A treaty signed at Greenwich",
+            "hi": "ग्रीनिच में हस्ताक्षरित संधि"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A boundary fixed by the United Nations",
+            "hi": "संयुक्त राष्ट्र द्वारा तय सीमा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A cartographic convention with no legal international status",
+            "hi": "मानचित्रण परिपाटी, जिसकी कोई अंतर्राष्ट्रीय कानूनी स्थिति नहीं है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A rule enforced by international courts",
+            "hi": "अंतर्राष्ट्रीय अदालतों से लागू नियम"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Mapmakers draw it. No court enforces it.",
+          "hi": "मानचित्रकार इसे खींचते हैं। कोई अदालत इसे लागू नहीं करती।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The line is drawn by convention. No treaty or law fixes its course, and each country sets its own time zone and date.",
+          "hi": "रेखा परिपाटी से खींची जाती है। कोई संधि या कानून इसका मार्ग तय नहीं करता, और हर देश अपना समय क्षेत्र और तारीख तय करता है।"
+        },
+        "steps": [
+          {
+            "en": "The line has no legal international status.",
+            "hi": "रेखा की कोई अंतर्राष्ट्रीय कानूनी स्थिति नहीं है।"
+          },
+          {
+            "en": "It is a cartographic convention, and countries choose their own time zones.",
+            "hi": "यह मानचित्रण परिपाटी है, और देश अपने समय क्षेत्र खुद चुनते हैं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "d",
+            "why": {
+              "en": "International courts settle disputes between states. They do not set map lines of this kind.",
+              "hi": "अंतर्राष्ट्रीय अदालतें देशों के विवाद सुलझाती हैं। वे इस तरह की मानचित्र रेखाएँ तय नहीं करतीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.date-line.0012",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.date-line.status.nautical-line",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In which year was a separate nautical date line agreed for ships at sea?",
+        "hi": "समुद्र में चलने वाले जहाज़ों के लिए अलग नौचालन तिथि रेखा किस वर्ष तय की गई?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1755",
+            "hi": "1755"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "1884",
+            "hi": "1884"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "1947",
+            "hi": "1947"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "1917",
+            "hi": "1917"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The year is in the early twentieth century.",
+          "hi": "यह वर्ष बीसवीं शताब्दी के आरंभ का है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The nautical date line was agreed in 1917, for use by ships at sea. It follows 180 degrees except where territorial waters interrupt it.",
+          "hi": "नौचालन तिथि रेखा 1917 में तय की गई, समुद्र में चलने वाले जहाज़ों के लिए। यह 180 डिग्री का अनुसरण करती है, सिवाय उन जगहों के जहाँ क्षेत्रीय जल बीच में आते हैं।"
+        },
+        "steps": [
+          {
+            "en": "The nautical date line is dated 1917.",
+            "hi": "नौचालन तिथि रेखा का वर्ष 1917 है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "1884 is often attached to the date line's origin, not to the nautical line.",
+              "hi": "1884 अक्सर तिथि रेखा की शुरुआत से जोड़ा जाता है, नौचालन रेखा से नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.date-line.0013",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.date-line.crossing.direction-rule",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A flight goes from Tokyo to San Francisco, crossing the date line eastward. What happens to the date?",
+        "hi": "एक उड़ान टोक्यो से सैन फ़्रांसिस्को जाती है और तिथि रेखा को पूर्व की ओर पार करती है। तारीख का क्या होता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It subtracts 1 day",
+            "hi": "1 दिन घटता है"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It adds 1 day",
+            "hi": "1 दिन जुड़ता है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It subtracts 1 hour",
+            "hi": "1 घंटा घटता है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It stays the same",
+            "hi": "वह वैसी ही रहती है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The Americas lie east of the line and are behind in date.",
+          "hi": "अमेरिका रेखा के पूर्व में है और तारीख में पीछे है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Eastward is towards the Americas, which are behind. The traveller subtracts one day from the date.",
+          "hi": "पूर्व की ओर जाने का अर्थ अमेरिका की ओर जाना है, जो पीछे है। यात्री तारीख से एक दिन घटाता है।"
+        },
+        "steps": [
+          {
+            "en": "Worked example: Tokyo to San Francisco is eastward.",
+            "hi": "उदाहरण: टोक्यो से सैन फ़्रांसिस्को पूर्व की ओर है।"
+          },
+          {
+            "en": "Eastward subtracts 1 day.",
+            "hi": "पूर्व की ओर 1 दिन घटता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Adding a day is the westward rule. The traveller here moves east.",
+              "hi": "एक दिन जोड़ना पश्चिम की ओर का नियम है। यहाँ यात्री पूर्व की ओर जा रहा है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.date-line.0014",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.date-line.zigzag.kiribati",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Why does the date line swing around Kiribati?",
+        "hi": "तिथि रेखा किरिबाती के चारों ओर क्यों मुड़ती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "To keep aircraft routes short",
+            "hi": "विमान मार्ग छोटे रखने के लिए"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "So that all the islands of Kiribati share 1 date",
+            "hi": "ताकि किरिबाती के सभी द्वीपों की 1 ही तारीख हो"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "To follow the equator",
+            "hi": "भूमध्य रेखा का अनुसरण करने के लिए"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "To keep Kiribati on the same date as South America",
+            "hi": "किरिबाती को दक्षिण अमेरिका की तारीख पर रखने के लिए"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "One country, one date, inside one border.",
+          "hi": "एक देश, एक तारीख, एक सीमा के भीतर।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Kiribati spreads over a wide span of ocean. The line swings east so that the whole country keeps one date.",
+          "hi": "किरिबाती महासागर के बहुत बड़े विस्तार में फैला है। रेखा पूर्व की ओर मुड़ती है, ताकि पूरे देश की एक ही तारीख हो।"
+        },
+        "steps": [
+          {
+            "en": "The line swings east around Kiribati.",
+            "hi": "रेखा किरिबाती के आसपास पूर्व की ओर मुड़ती है।"
+          },
+          {
+            "en": "The result is that all the islands of Kiribati share 1 date.",
+            "hi": "परिणाम यह है कि किरिबाती के सभी द्वीपों की 1 ही तारीख होती है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "d",
+            "why": {
+              "en": "South America lies far east of the line. The bend is about the country's own islands.",
+              "hi": "दक्षिण अमेरिका रेखा से बहुत पूर्व में है। मोड़ देश के अपने द्वीपों के लिए है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.date-line.0015",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.date-line.status.convention",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The date line is not fixed by international law. Who then decides the date and time zone of a place?",
+        "hi": "तिथि रेखा अंतर्राष्ट्रीय कानून से तय नहीं है। तब किसी स्थान की तारीख और समय क्षेत्र कौन तय करता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The nearest observatory",
+            "hi": "सबसे निकट की वेधशाला"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The United Nations",
+            "hi": "संयुक्त राष्ट्र"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The country itself",
+            "hi": "स्वयं वह देश"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The first ship to cross that day",
+            "hi": "उस दिन पार करने वाला पहला जहाज़"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The line has no treaty basis, so each state sets its own clock.",
+          "hi": "रेखा का कोई संधि आधार नहीं है, इसलिए हर देश अपनी घड़ी तय करता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Because no law fixes the line, each country chooses its own time zone and its own date. That is why the line bends at some borders.",
+          "hi": "चूँकि कोई कानून रेखा तय नहीं करता, हर देश अपना समय क्षेत्र और अपनी तारीख चुनता है। इसीलिए कुछ सीमाओं पर रेखा मुड़ती है।"
+        },
+        "steps": [
+          {
+            "en": "The line has no legal international status.",
+            "hi": "रेखा की कोई अंतर्राष्ट्रीय कानूनी स्थिति नहीं है।"
+          },
+          {
+            "en": "Each country chooses its own time zone and date.",
+            "hi": "हर देश अपना समय क्षेत्र और तारीख चुनता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The United Nations has not fixed this line. It is a map convention.",
+              "hi": "संयुक्त राष्ट्र ने यह रेखा तय नहीं की है। यह मानचित्र की परिपाटी है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+ "schema": "cheat_sheet@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:lesson-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "Cheat sheet for the topic. Hindi written for this file.",
+ "id": "cs.quant.percentage.successive-percentage",
+ "scope": "topic",
+ "topic": "quant.percentage.successive-percentage",
+ "title": {
+  "en": "Successive Percentages",
+  "hi": "क्रमिक प्रतिशत"
+ },
+ "concepts": [
+  "quant.percentage.successive-percentage.successive-change.successive-change",
+  "quant.percentage.successive-percentage.successive-discounts.successive-discounts"
+ ],
+ "key_ideas": [
+  {
+   "en": "Successive changes do not add.",
+   "hi": "क्रमिक परिवर्तन जोड़े नहीं जाते।"
+  },
+  {
+   "en": "Net of a% then b%: a + b + ab/100 %.",
+   "hi": "a% फिर b% का शुद्ध परिणाम: a + b + ab/100 %।"
+  },
+  {
+   "en": "Successive discounts x% and y%: x + y - xy/100 %.",
+   "hi": "क्रमिक छूट x% और y%: x + y - xy/100 %।"
+  }
+ ],
+ "formulas": [
+  {
+   "name": {
+    "en": "Two successive changes",
+    "hi": "दो क्रमिक परिवर्तन"
+   },
+   "latex": "a + b + \\frac{ab}{100}\\ \\%",
+   "concept": "quant.percentage.successive-percentage.successive-change.successive-change"
+  },
+  {
+   "name": {
+    "en": "Three successive changes",
+    "hi": "तीन क्रमिक परिवर्तन"
+   },
+   "latex": "\\left(1 + \\frac{a}{100}\\right)\\left(1 + \\frac{b}{100}\\right)\\left(1 + \\frac{c}{100}\\right)",
+   "concept": "quant.percentage.successive-percentage.successive-change.successive-change"
+  },
+  {
+   "name": {
+    "en": "Successive discounts",
+    "hi": "क्रमिक छूट"
+   },
+   "latex": "x + y - \\frac{xy}{100}\\ \\%",
+   "concept": "quant.percentage.successive-percentage.successive-discounts.successive-discounts"
+  }
+ ],
+ "mnemonics": [],
+ "traps": [
+  {
+   "mistake": {
+    "en": "Adding 20% and 20% to get 40%.",
+    "hi": "20% और 20% जोड़कर 40% मानना।"
+   },
+   "correct": {
+    "en": "20% then 20% is 44%.",
+    "hi": "20% फिर 20% = 44%।"
+   }
+  },
+  {
+   "mistake": {
+    "en": "Ignoring the product term.",
+    "hi": "गुणनफल पद को छोड़ना।"
+   },
+   "correct": {
+    "en": "Always include ab/100.",
+    "hi": "हमेशा ab/100 लें।"
+   }
+  }
+ ]
+}

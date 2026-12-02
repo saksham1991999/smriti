@@ -1,0 +1,367 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT India Physical Environment (Class 11, 2026-27), ch 3 Drainage System",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy103.pdf",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "India-WRIS (Central Water Commission data), Ganga basin page",
+      "url": "https://indiawris.gov.in/wiki/doku.php?id=ganga",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "India-WRIS, Basins page (CWC and India-WRIS basin areas)",
+      "url": "https://indiawris.gov.in/wiki/doku.php?id=river_basins",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "India-WRIS, Godavari basin page (length 1,465 km, catchment 312,812 sq km)",
+      "url": "https://indiawris.gov.in/wiki/doku.php?id=godavari",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Brahmaputra River (length about 2,900 km)",
+      "url": "https://www.britannica.com/place/Brahmaputra-River",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "Odisha Tourism: Hirakud Dam (longest earthen dam)",
+      "url": "https://odishatourism.gov.in/en/places/hirakud-dam",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "India-WRIS, Damodar Valley Corporation (DVC Act 1948; dams at Tilaiya, Konar, Maithon, Panchet)",
+      "url": "https://indiawris.gov.in/wiki/doku.php?id=river_basins",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Quick Revision for 02-indian-rivers, same facts as the Deep Dive. Run A: no cheat_sheet_ref, because the cheat sheet is a Run B file. Run B: qr:00 cheat_sheet_ref card added at the front, pointing to cs.geography.india-physiography-drainage.indian-rivers. The five existing cards are unchanged. Run B: qr-bite-0 added so that bites cover qr:00 in card order.",
+  "id": "geography.india-physiography-drainage.indian-rivers:quick_revision",
+  "topic": "geography.india-physiography-drainage.indian-rivers",
+  "mode": "quick_revision",
+  "estimated_minutes": 5,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.drainage-basin-and-watershed",
+    "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.himalayan-rivers-perennial",
+    "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.indus-system",
+    "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.ganga-system",
+    "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.brahmaputra-system",
+    "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.drainage-patterns",
+    "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.peninsular-drainage-character",
+    "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.narmada-tapi-rift-valleys",
+    "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.godavari",
+    "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.krishna-and-kaveri",
+    "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.mahanadi",
+    "geography.india-physiography-drainage.indian-rivers.tributaries-map.ganga-left-bank-tributaries",
+    "geography.india-physiography-drainage.indian-rivers.tributaries-map.ganga-right-bank-tributaries",
+    "geography.india-physiography-drainage.indian-rivers.tributaries-map.kosi-and-damodar",
+    "geography.india-physiography-drainage.indian-rivers.tributaries-map.chambal-ravines",
+    "geography.india-physiography-drainage.indian-rivers.river-projects-link.bhakra-nangal",
+    "geography.india-physiography-drainage.indian-rivers.river-projects-link.sardar-sarovar",
+    "geography.india-physiography-drainage.indian-rivers.river-projects-link.damodar-valley-corporation",
+    "geography.india-physiography-drainage.indian-rivers.river-projects-link.hirakud-and-tehri"
+  ],
+  "bites": [
+    {
+      "id": "qr-bite-0",
+      "title": {
+        "en": "The whole topic on one sheet",
+        "hi": "पूरा विषय एक शीट पर"
+      },
+      "subtopic": "geography.india-physiography-drainage.indian-rivers.himalayan-rivers",
+      "card_ids": [
+        "geography.india-physiography-drainage.indian-rivers:qr:00"
+      ],
+      "estimated_minutes": 1
+    },
+    {
+      "id": "qr-bite-1",
+      "title": {
+        "en": "Himalayan rivers",
+        "hi": "हिमालयी नदियाँ"
+      },
+      "subtopic": "geography.india-physiography-drainage.indian-rivers.himalayan-rivers",
+      "card_ids": [
+        "geography.india-physiography-drainage.indian-rivers:qr:01"
+      ],
+      "estimated_minutes": 1
+    },
+    {
+      "id": "qr-bite-2",
+      "title": {
+        "en": "Peninsular rivers",
+        "hi": "प्रायद्वीपीय नदियाँ"
+      },
+      "subtopic": "geography.india-physiography-drainage.indian-rivers.peninsular-rivers",
+      "card_ids": [
+        "geography.india-physiography-drainage.indian-rivers:qr:02"
+      ],
+      "estimated_minutes": 1
+    },
+    {
+      "id": "qr-bite-3",
+      "title": {
+        "en": "Tributaries",
+        "hi": "सहायक नदियाँ"
+      },
+      "subtopic": "geography.india-physiography-drainage.indian-rivers.tributaries-map",
+      "card_ids": [
+        "geography.india-physiography-drainage.indian-rivers:qr:03"
+      ],
+      "estimated_minutes": 1
+    },
+    {
+      "id": "qr-bite-4",
+      "title": {
+        "en": "Projects",
+        "hi": "परियोजनाएँ"
+      },
+      "subtopic": "geography.india-physiography-drainage.indian-rivers.river-projects-link",
+      "card_ids": [
+        "geography.india-physiography-drainage.indian-rivers:qr:04"
+      ],
+      "estimated_minutes": 1
+    },
+    {
+      "id": "qr-bite-5",
+      "title": {
+        "en": "Common traps",
+        "hi": "आम गलतियाँ"
+      },
+      "subtopic": "geography.india-physiography-drainage.indian-rivers.himalayan-rivers",
+      "card_ids": [
+        "geography.india-physiography-drainage.indian-rivers:qr:05"
+      ],
+      "estimated_minutes": 1
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:qr:00",
+      "type": "cheat_sheet_ref",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.drainage-basin-and-watershed",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.himalayan-rivers-perennial",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.indus-system",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.ganga-system",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.brahmaputra-system",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.drainage-patterns",
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.peninsular-drainage-character",
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.narmada-tapi-rift-valleys",
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.godavari",
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.krishna-and-kaveri",
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.mahanadi",
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.ganga-left-bank-tributaries",
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.ganga-right-bank-tributaries",
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.kosi-and-damodar",
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.chambal-ravines",
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.bhakra-nangal",
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.sardar-sarovar",
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.damodar-valley-corporation",
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.hirakud-and-tehri"
+      ],
+      "depth": 1,
+      "sheet": "cs.geography.india-physiography-drainage.indian-rivers"
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:qr:01",
+      "type": "summary",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.drainage-basin-and-watershed",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.himalayan-rivers-perennial",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.indus-system",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.ganga-system",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.brahmaputra-system",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.drainage-patterns"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Himalayan rivers are perennial, fed by snowmelt and rain.",
+          "hi": "हिमालयी नदियाँ सदावाहिनी हैं, उन्हें बर्फ का पिघलना और वर्षा जल देती है।"
+        },
+        {
+          "en": "Indus 2,880 km (1,114 km in India); Ganga 2,525 km; Brahmaputra about 2,900 km.",
+          "hi": "सिंधु 2,880 किमी (भारत में 1,114 किमी); गंगा 2,525 किमी; ब्रह्मपुत्र लगभग 2,900 किमी।"
+        },
+        {
+          "en": "Ganga basin about 8.6 lakh sq km in India; Indus basin 3.21 lakh sq km in India.",
+          "hi": "भारत में गंगा द्रोणी लगभग 8.6 लाख वर्ग किमी; सिंधु द्रोणी 3.21 लाख वर्ग किमी।"
+        },
+        {
+          "en": "Patterns: dendritic, radial, trellis, centripetal.",
+          "hi": "प्रतिरूप: वृक्षाकार, अरीय, जालीदार, अभिकेंद्री।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:qr:02",
+      "type": "summary",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.peninsular-drainage-character",
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.narmada-tapi-rift-valleys",
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.godavari",
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.krishna-and-kaveri",
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.mahanadi"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Older, graded, fixed course, seasonal flow; most flow west to east.",
+          "hi": "पुरानी, समतल, स्थिर मार्ग, मौसमी प्रवाह; अधिकांश पश्चिम से पूर्व बहती हैं।"
+        },
+        {
+          "en": "Narmada 1,312 km and Tapi 724 km flow west in rift valleys; estuaries, no deltas.",
+          "hi": "नर्मदा 1,312 किमी और तापी 724 किमी भ्रंश घाटियों में पश्चिम बहती हैं; ज्वारनदमुख, डेल्टा नहीं।"
+        },
+        {
+          "en": "Godavari 1,465 km (largest), Krishna 1,401 km, Mahanadi 851 km, Kaveri 800 km.",
+          "hi": "गोदावरी 1,465 किमी (सबसे बड़ी), कृष्णा 1,401 किमी, महानदी 851 किमी, कावेरी 800 किमी।"
+        },
+        {
+          "en": "Kaveri flows all year: summer rain in the upper basin, winter rain in the lower basin.",
+          "hi": "कावेरी वर्ष भर बहती है: ऊपरी द्रोणी में गर्मी की वर्षा, निचली द्रोणी में सर्दी की वर्षा।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:qr:03",
+      "type": "summary",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.ganga-left-bank-tributaries",
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.ganga-right-bank-tributaries",
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.kosi-and-damodar",
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.chambal-ravines"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Left bank: Ramganga, Gomati, Ghaghara, Gandak, Kosi, Mahananda.",
+          "hi": "बाईं ओर: रामगंगा, गोमती, घाघरा, गंडक, कोसी, महानंदा।"
+        },
+        {
+          "en": "Right bank: the Son. The Yamuna is the longest tributary of the Ganga.",
+          "hi": "दाईं ओर: सोन। यमुना गंगा की सबसे लंबी सहायक नदी है।"
+        },
+        {
+          "en": "Kosi: sorrow of Bihar. Damodar: sorrow of Bengal.",
+          "hi": "कोसी: बिहार का शोक। दामोदर: बंगाल का शोक।"
+        },
+        {
+          "en": "Chambal: Malwa plateau to the Yamuna; famous for ravines.",
+          "hi": "चंबल: मालवा पठार से यमुना तक; बीहड़ के लिए प्रसिद्ध।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:qr:04",
+      "type": "summary",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.bhakra-nangal",
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.sardar-sarovar",
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.damodar-valley-corporation",
+        "geography.india-physiography-drainage.indian-rivers.river-projects-link.hirakud-and-tehri"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Bhakra Nangal: Satluj. Sardar Sarovar: Narmada.",
+          "hi": "भाखड़ा नांगल: सतलुज। सरदार सरोवर: नर्मदा।"
+        },
+        {
+          "en": "Damodar Valley Corporation: 1948, first multipurpose valley authority; Tilaiya, Konar, Maithon, Panchet.",
+          "hi": "दामोदर घाटी निगम: 1948, पहला बहुउद्देशीय घाटी निगम; तिलैया, कोनार, मैथन, पंचेत।"
+        },
+        {
+          "en": "Hirakud: Mahanadi, longest earthen dam. Tehri: Bhagirathi.",
+          "hi": "हीराकुंड: महानदी, सबसे लंबा मिट्टी का बाँध। टिहरी: भागीरथी।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-physiography-drainage.indian-rivers:qr:05",
+      "type": "common_traps",
+      "concepts": [
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.indus-system",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.ganga-system",
+        "geography.india-physiography-drainage.indian-rivers.himalayan-rivers.brahmaputra-system",
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.narmada-tapi-rift-valleys",
+        "geography.india-physiography-drainage.indian-rivers.peninsular-rivers.godavari",
+        "geography.india-physiography-drainage.indian-rivers.tributaries-map.ganga-right-bank-tributaries"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Common traps",
+        "hi": "आम गलतियाँ"
+      },
+      "traps": [
+        {
+          "mistake": {
+            "en": "Calling the Son a left bank tributary of the Ganga.",
+            "hi": "सोन को गंगा की बाईं ओर की सहायक नदी कहना।"
+          },
+          "correct": {
+            "en": "The Son joins from the south, so it is a right bank tributary.",
+            "hi": "सोन दक्षिण से मिलती है, इसलिए यह दाईं ओर की सहायक नदी है।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "Saying the Narmada and the Tapi build deltas.",
+            "hi": "नर्मदा और तापी को डेल्टा बनाने वाली कहना।"
+          },
+          "correct": {
+            "en": "Both flow in rift valleys and make estuaries, not deltas.",
+            "hi": "दोनों भ्रंश घाटियों में बहती हैं और ज्वारनदमुख बनाती हैं, डेल्टा नहीं।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "Giving the Ganga's length as the Brahmaputra's.",
+            "hi": "ब्रह्मपुत्र की लंबाई गंगा की बताना।"
+          },
+          "correct": {
+            "en": "Ganga is 2,525 km; the Brahmaputra is about 2,900 km in all.",
+            "hi": "गंगा 2,525 किमी है; ब्रह्मपुत्र कुल मिलाकर लगभग 2,900 किमी है।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "Treating the Godavari as smaller than the Krishna.",
+            "hi": "गोदावरी को कृष्णा से छोटा मानना।"
+          },
+          "correct": {
+            "en": "The Godavari is the largest peninsular system: 1,465 km, basin 3.13 lakh sq km.",
+            "hi": "गोदावरी सबसे बड़ी प्रायद्वीपीय प्रणाली है: 1,465 किमी, द्रोणी 3.13 लाख वर्ग किमी।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "Placing the Kaveri's source in the Western Ghats near Mahabaleshwar.",
+            "hi": "कावेरी का उद्गम महाबलेश्वर के पास पश्चिमी घाट में बताना।"
+          },
+          "correct": {
+            "en": "The Kaveri rises in the Brahmagiri hills; Mahabaleshwar is the Krishna's source.",
+            "hi": "कावेरी ब्रह्मगिरि पहाड़ियों से निकलती है; महाबलेश्वर कृष्णा का उद्गम है।"
+          }
+        }
+      ]
+    }
+  ]
+}

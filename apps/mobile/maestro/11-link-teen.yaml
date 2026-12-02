@@ -1,0 +1,49 @@
+# SET-18 "Link your teen" on the parent's phone (fake API): Parent mode, a link code with its QR,
+# then cancel it. The teen's side (AUTH-27) needs a second phone; Jest covers it
+# (test/guardian.ui.test.tsx). Not run in this branch: no simulator was used.
+appId: ${APP_ID}
+name: Link a teen
+---
+- runFlow: subflows/onboard-guest.yaml
+- openLink: ${SCHEME}://grown-ups
+- extendedWaitUntil:
+    visible:
+      id: SET-13
+    timeout: 10000
+- tapOn:
+    id: set13-google
+- tapOn:
+    id: set13-dev-email
+- inputText: parent-simulator@example.test
+- tapOn:
+    id: set13-dev-name
+- inputText: Sunita
+- tapOn:
+    id: set13-dev-submit
+- tapOn:
+    id: set13-pin-cancel
+- extendedWaitUntil:
+    visible:
+      id: SET-14
+    timeout: 20000
+- scrollUntilVisible:
+    element:
+      id: set14-add-child
+    direction: DOWN
+- tapOn:
+    id: set14-add-child
+- tapOn:
+    id: set18-older
+- tapOn:
+    id: set18-make
+- extendedWaitUntil:
+    visible:
+      id: set18-qr
+    timeout: 10000
+- assertVisible:
+    id: set18-code
+- assertVisible: Waiting for your teen
+- tapOn: Cancel request
+- extendedWaitUntil:
+    visible: Cancelled
+    timeout: 10000

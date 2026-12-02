@@ -1,0 +1,422 @@
+{
+  "schema": "media-requests@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Wikipedia: National symbols of India (facts.md S1, S2)",
+      "url": "https://en.wikipedia.org/wiki/National_symbols_of_India",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Flag of India (facts.md S1)",
+      "url": "https://en.wikipedia.org/wiki/Flag_of_India",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Pingali Venkayya (facts.md S1)",
+      "url": "https://en.wikipedia.org/wiki/Pingali_Venkayya",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Chenab Rail Bridge (facts.md S2)",
+      "url": "https://en.wikipedia.org/wiki/Chenab_Rail_Bridge",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Business Today: Chenab Rail Bridge inaugurated, 6 June 2025 (facts.md S2)",
+      "url": "https://www.businesstoday.in/amp/india/story/higher-than-the-eiffel-tower-built-at-rs-1486-crore-cost-worlds-highest-railway-bridge-over-chenab-inaugurated-479310-2025-06-06",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Shubhanshu Shukla (facts.md S2)",
+      "url": "https://en.wikipedia.org/wiki/Shubhanshu_Shukla",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "CNN: Shubhanshu Shukla and Axiom Mission 4, June 2025 (facts.md S2)",
+      "url": "https://www.cnn.com/2025/06/26/india/india-shubhanshu-shukla-axiom-space-mission-intl-hnk",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: List of astronauts of Indian origin (facts.md S2)",
+      "url": "https://en.wikipedia.org/wiki/List_of_astronauts_of_Indian_origin",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "The Tribune: Atal Setu, India's longest sea bridge (facts.md S2)",
+      "url": "https://www.tribuneindia.com/news/editorials/atal-setu-581220",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "ENVIS (Wildlife Institute of India): State Symbols of India (facts.md S1 for state symbols)",
+      "url": "https://wiienvis.nic.in/KidsCentre/state_symbols_india_8411.aspx",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "pyq",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) (facts.md S4)",
+      "retrieved": "2026-11-06"
+    }
+  ],
+  "authored_by": "skill:visual-director",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Images reused from the Smriti video pipeline (Agnes AI, subjects/11-static-gk/06-national-symbols-firsts). No new images were generated in this run.",
+  "requests": [
+    {
+      "id": "img.national-symbols-firsts.flowering-plant",
+      "kind": "image",
+      "preset": "sunny-object",
+      "brief": "Reused flat cut-paper illustration from the Smriti video pipeline (06-state-flowers-trees/content-img/a002.png). Original Agnes prompt is in the video tree work notes. One object, flat cut-paper style, teal background, no text.",
+      "must_show": [
+        "one clear object for the topic",
+        "flat cut-paper style"
+      ],
+      "must_not_show": [
+        "any letters or numbers",
+        "text baked into the image"
+      ],
+      "alt": {
+        "en": "A small potted plant with red flowers on a dark green crown.",
+        "hi": "लाल फूलों वाला एक छोटा गमले का पौधा, गहरे हरे पृष्ठभूमि पर।"
+      },
+      "used_by": [
+        "gk.national-symbols-firsts.state-flowers-trees:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "83ebb6ce869fabfae49d21ec06bc4427b8cf68c87440352fad130a5d63d5ec18",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 6892,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.national-symbols-firsts.harmonium",
+      "kind": "image",
+      "preset": "sunny-object",
+      "brief": "Reused flat cut-paper illustration from the Smriti video pipeline (05-emblems-anthems/content-img/a002.png). Original Agnes prompt is in the video tree work notes. One object, flat cut-paper style, teal background, no text.",
+      "must_show": [
+        "one clear object for the topic",
+        "flat cut-paper style"
+      ],
+      "must_not_show": [
+        "any letters or numbers",
+        "text baked into the image"
+      ],
+      "alt": {
+        "en": "A brown and red harmonium with its keys showing.",
+        "hi": "एक भूरा और लाल हारमोनियम, जिसकी कुंजियाँ दिख रही हैं।"
+      },
+      "used_by": [
+        "gk.national-symbols-firsts.emblems-anthems:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "cbfb27a39a455007c7362ff782733e33e0b426dfdf108a49ad3e55ccd6d6aa0a",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 12608,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.national-symbols-firsts.mascot-calm",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "Calm smile pose of the lotus bud mascot (unnamed; progress.md). Variant 2: coral petal bud, mustard leaf skirt, dot eyes. Source: 02-firsts-india/work/images. Shared by all six topics. Flat cut-paper style, teal background, no text.",
+      "must_show": [
+        "the lotus bud character",
+        "one pose"
+      ],
+      "must_not_show": [
+        "any letters or numbers",
+        "text baked into the image"
+      ],
+      "alt": {
+        "en": "A small lotus bud character with a calm smile.",
+        "hi": "एक छोटा कमल-कली पात्र, शांत मुस्कान के साथ।"
+      },
+      "used_by": [
+        "gk.national-symbols-firsts.emblems-anthems:dd:01",
+        "gk.national-symbols-firsts.firsts-india:dd:01",
+        "gk.national-symbols-firsts.national-symbols:dd:03",
+        "gk.national-symbols-firsts.state-animals-birds:dd:03",
+        "gk.national-symbols-firsts.superlatives-india-world:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "05b2886f62f1fcb65e6c71adaf8644363a62491a7204e6e33960dc5f73a89aeb",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8774,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.national-symbols-firsts.mascot-cheer",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "Cheering pose of the lotus bud mascot, with arms raised. Same character as the other poses. Source: 02-firsts-india/work/images. Shared by all six topics. Flat cut-paper style, teal background, no text.",
+      "must_show": [
+        "the lotus bud character",
+        "one pose"
+      ],
+      "must_not_show": [
+        "any letters or numbers",
+        "text baked into the image"
+      ],
+      "alt": {
+        "en": "A small lotus bud character cheering with arms raised.",
+        "hi": "एक छोटा कमल-कली पात्र, हाथ उठाकर खुश होता हुआ।"
+      },
+      "used_by": [
+        "gk.national-symbols-firsts.firsts-india:dd:06",
+        "gk.national-symbols-firsts.national-symbols:dd:06",
+        "gk.national-symbols-firsts.state-animals-birds:dd:06",
+        "gk.national-symbols-firsts.state-flowers-trees:dd:06",
+        "gk.national-symbols-firsts.superlatives-india-world:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "ed7b05e5f0fc89aae5e3e0fcf06c5a8875d042b8906b1556e2c3d43e67cad4c0",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 9022,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.national-symbols-firsts.mascot-smile",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "Smiling pose of the lotus bud mascot, open smile. Same character as the other poses. Source: 02-firsts-india/work/images. Shared by all six topics. Flat cut-paper style, teal background, no text.",
+      "must_show": [
+        "the lotus bud character",
+        "one pose"
+      ],
+      "must_not_show": [
+        "any letters or numbers",
+        "text baked into the image"
+      ],
+      "alt": {
+        "en": "A small lotus bud character with an open smile.",
+        "hi": "एक छोटा कमल-कली पात्र, खुली मुस्कान के साथ।"
+      },
+      "used_by": [
+        "gk.national-symbols-firsts.emblems-anthems:dd:02",
+        "gk.national-symbols-firsts.firsts-india:dd:03",
+        "gk.national-symbols-firsts.national-symbols:dd:01",
+        "gk.national-symbols-firsts.state-flowers-trees:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "4a485f08998dfaa71f40e33a8bc2519596b684324487087936e3764615458c61",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8798,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.national-symbols-firsts.mascot-worried",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "brief": "Worried pose of the lotus bud mascot, with a small tear. Same character as the other poses. Source: 02-firsts-india/work/images. Shared by all six topics. Flat cut-paper style, teal background, no text.",
+      "must_show": [
+        "the lotus bud character",
+        "one pose"
+      ],
+      "must_not_show": [
+        "any letters or numbers",
+        "text baked into the image"
+      ],
+      "alt": {
+        "en": "A small lotus bud character looking worried, with a small tear.",
+        "hi": "एक छोटा कमल-कली पात्र, चिंतित और एक आँसू के साथ।"
+      },
+      "used_by": [
+        "gk.national-symbols-firsts.emblems-anthems:dd:06",
+        "gk.national-symbols-firsts.state-animals-birds:dd:01",
+        "gk.national-symbols-firsts.state-flowers-trees:dd:03",
+        "gk.national-symbols-firsts.superlatives-india-world:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5c0786629386a49b6917e6a853999be5ea0414db26356e204bdbab889f6e7106",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8276,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.national-symbols-firsts.measuring-tape",
+      "kind": "image",
+      "preset": "sunny-object",
+      "brief": "Reused flat cut-paper illustration from the Smriti video pipeline (03-superlatives-india-world/content-img/a002.png). Original Agnes prompt is in the video tree work notes. One object, flat cut-paper style, teal background, no text.",
+      "must_show": [
+        "one clear object for the topic",
+        "flat cut-paper style"
+      ],
+      "must_not_show": [
+        "any letters or numbers",
+        "text baked into the image"
+      ],
+      "alt": {
+        "en": "A yellow measuring tape, rolled up, with its end pulled out.",
+        "hi": "एक पीला फ़ीता, जो लिपटा है और जिसका सिरा बाहर है।"
+      },
+      "used_by": [
+        "gk.national-symbols-firsts.superlatives-india-world:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "8e6ecf7bd9cb4190ea70f3db186521974dbcfc17c689915d68b8b1e98c72f635",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7918,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.national-symbols-firsts.peacock-feather",
+      "kind": "image",
+      "preset": "sunny-object",
+      "brief": "Reused flat cut-paper illustration from the Smriti video pipeline (01-national-symbols/content-img/a002.png). Original Agnes prompt is in the video tree work notes. One object, flat cut-paper style, teal background, no text.",
+      "must_show": [
+        "one clear object for the topic",
+        "flat cut-paper style"
+      ],
+      "must_not_show": [
+        "any letters or numbers",
+        "text baked into the image"
+      ],
+      "alt": {
+        "en": "A peacock feather, gold and teal, standing upright on a dark teal background.",
+        "hi": "एक मोर का पंख, सुनहरा और हरा, गहरे हरे-नीले पृष्ठभूमि पर खड़ा।"
+      },
+      "used_by": [
+        "gk.national-symbols-firsts.national-symbols:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e27cbafd12426890f18838cc4d5f3d5e05d9b6990a2bc47001fb86da211e9f82",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 9504,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.national-symbols-firsts.sarus-crane",
+      "kind": "image",
+      "preset": "sunny-object",
+      "brief": "Reused flat cut-paper illustration from the Smriti video pipeline (04-state-animals-birds/content-img/a002.png). Original Agnes prompt is in the video tree work notes. One object, flat cut-paper style, teal background, no text.",
+      "must_show": [
+        "one clear object for the topic",
+        "flat cut-paper style"
+      ],
+      "must_not_show": [
+        "any letters or numbers",
+        "text baked into the image"
+      ],
+      "alt": {
+        "en": "A grey sarus crane with a red head, standing on dark teal.",
+        "hi": "लाल सिर वाला भूरा सारस क्रेन, गहरे हरे-नीले पृष्ठभूमि पर।"
+      },
+      "used_by": [
+        "gk.national-symbols-firsts.state-animals-birds:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "cf1609d9698790f53c4ed72134d7be2052f0a7a20c6e39b8e40ae7d4f74cd9df",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 5166,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.national-symbols-firsts.summit-flag",
+      "kind": "image",
+      "preset": "sunny-object",
+      "brief": "Reused flat cut-paper illustration from the Smriti video pipeline (02-firsts-india/content-img/a002.png). Original Agnes prompt is in the video tree work notes. One object, flat cut-paper style, teal background, no text.",
+      "must_show": [
+        "one clear object for the topic",
+        "flat cut-paper style"
+      ],
+      "must_not_show": [
+        "any letters or numbers",
+        "text baked into the image"
+      ],
+      "alt": {
+        "en": "A snow-capped mountain with a red flag on the peak.",
+        "hi": "बर्फ़ से ढकी एक पहाड़ी, जिसकी चोटी पर लाल झंडा है।"
+      },
+      "used_by": [
+        "gk.national-symbols-firsts.firsts-india:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "6a5b69e760f37632d2ade4f11e1355625086d00534748014bb08a744c7e2135e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 6120,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    }
+  ]
+}

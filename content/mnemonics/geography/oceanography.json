@@ -1,0 +1,858 @@
+{
+  "schema": "mnemonics@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Britannica: Continental shelf [facts.md S1]",
+      "url": "https://www.britannica.com/science/continental-shelf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Abyssal plain [facts.md S2]",
+      "url": "https://www.britannica.com/science/abyssal-plain",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Mariana Trench [facts.md S3]",
+      "url": "https://www.britannica.com/place/Mariana-Trench",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Seawater [facts.md S4]",
+      "url": "https://www.britannica.com/science/seawater",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Seawater, salinity distribution (re-check)",
+      "url": "https://www.britannica.com/science/seawater/Salinity-distribution",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Seawater, temperature distribution [facts.md S5]",
+      "url": "https://www.britannica.com/science/seawater/Temperature-distribution",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "HELCOM: Salinity in the Baltic [facts.md S6]",
+      "url": "https://archive.iwlearn.net/helcom.fi/environment2/nature/en_GB/salinity/index.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "WorldAtlas: The saltiest sea in the world [facts.md S7]",
+      "url": "https://www.worldatlas.com/oceans/the-saltiest-sea-in-the-world.html",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:mnemonic-maker",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "System mnemonics for the chapter. Run B adds currents-tides items (tidal patterns, spring and neap, Coriolis direction, gyre boundaries) and coral-reefs items (five Indian reef areas, Darwin's sequence, bleaching triggers, the coral temperature band). Each locale is written separately. decodes_to checked against facts.md F59901 to F59911 and F60001 to F60012.",
+  "chapter": "geography.oceanography",
+  "items": [
+    {
+      "id": "m.geography.oceanography.ocean-relief-salinity.ocean-floor-relief.four-divisions.1",
+      "concept": "geography.oceanography.ocean-relief-salinity.ocean-floor-relief.four-divisions",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Some Sailors Dive Today: Shelf, Slope, Deep floor, Trench.",
+      "decodes_to": [
+        "Continental shelf (coast to shelf break, 100 to 200 m)",
+        "Continental slope (steep, from the shelf break)",
+        "Deep floor (continental rise and abyssal plain, 3,000 to 6,000 m)",
+        "Trenches and deeps (deepest relief)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F59801 (four divisions) and F59804 to F59806."
+    },
+    {
+      "id": "m.geography.oceanography.ocean-relief-salinity.ocean-floor-relief.four-divisions.2",
+      "concept": "geography.oceanography.ocean-relief-salinity.ocean-floor-relief.four-divisions",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "स = सागर-तट से शेल्फ़ ब्रेक तक (मग्न तट), ढ = ढाल, ग = गहरा तल, ग = गर्त (ट्रेंच)।",
+      "decodes_to": [
+        "मग्न तट (continental shelf), 100 से 200 मीटर तक",
+        "ढाल (continental slope), शेल्फ़ ब्रेक से तीखी ढलान",
+        "गहरा तल (उभार और अतल मैदान), 3,000 से 6,000 मीटर",
+        "गर्त और गहरे गड्ढे (सबसे गहरा उच्चावच)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Hindi translation of the English acrostic. Same four decodes, same order. From facts.md F59801, F59804 to F59806."
+    },
+    {
+      "id": "m.geography.oceanography.ocean-relief-salinity.salinity.gain-and-loss.1",
+      "concept": "geography.oceanography.ocean-relief-salinity.salinity.gain-and-loss",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Evaporation up, rain down: water leaves, salt rises.",
+      "decodes_to": [
+        "Evaporation raises salinity (water leaves, salt stays)",
+        "Rain, river inflow and melting ice lower salinity (water added)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F59808. Salinity changes with water added or removed, not with salt added."
+    },
+    {
+      "id": "m.geography.oceanography.ocean-relief-salinity.salinity.gain-and-loss.2",
+      "concept": "geography.oceanography.ocean-relief-salinity.salinity.gain-and-loss",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "वाष्पीकरण ऊपर, वर्षा नीचे: पानी उड़ता है तो नमक बढ़ता है।",
+      "decodes_to": [
+        "वाष्पीकरण लवणता बढ़ाता है (पानी उड़ता है, नमक रह जाता है)",
+        "वर्षा, नदी का प्रवाह और बर्फ़ का पिघलना लवणता घटाते हैं (पानी जुड़ता है)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Hindi translation of the English phrase. From facts.md F59808."
+    },
+    {
+      "id": "m.geography.oceanography.ocean-relief-salinity.temperature.depth-and-thermocline.1",
+      "concept": "geography.oceanography.ocean-relief-salinity.temperature.depth-and-thermocline",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Thermocline = a thin, sharp slope in temperature; below it, a slow fall.",
+      "decodes_to": [
+        "Thermocline: the layer of rapid vertical temperature change",
+        "Below the permanent thermocline, temperature falls slowly"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F59812 (Britannica S5, re-checked 2026-11-08)."
+    },
+    {
+      "id": "m.geography.oceanography.ocean-relief-salinity.temperature.depth-and-thermocline.2",
+      "concept": "geography.oceanography.ocean-relief-salinity.temperature.depth-and-thermocline",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "थर्मोक्लाइन = तापमान की तीखी ढलान वाली पतली परत; उसके नीचे धीमी गिरावट।",
+      "decodes_to": [
+        "थर्मोक्लाइन: ऊर्ध्वाधर तापमान में तेज़ बदलाव की परत",
+        "स्थायी थर्मोक्लाइन के नीचे तापमान धीरे घटता है"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Hindi translation of the English phrase. From facts.md F59812."
+    },
+    {
+      "id": "m.geography.oceanography.currents-tides.tides.tidal-patterns.1",
+      "concept": "geography.oceanography.currents-tides.tides.tidal-patterns",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Some Mice Dance: Semidiurnal, Mixed semidiurnal, Diurnal.",
+      "decodes_to": [
+        "Semidiurnal: two highs and two lows of about equal height each lunar day",
+        "Mixed semidiurnal: two highs and two lows of unequal height",
+        "Diurnal: one high and one low (Gulf of Mexico)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F59910 (NOAA S4). Frequency patterns only; not spring or neap."
+    },
+    {
+      "id": "m.geography.oceanography.currents-tides.tides.tidal-patterns.2",
+      "concept": "geography.oceanography.currents-tides.tides.tidal-patterns",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "सदा मुस्कुराते दोस्त: अर्ध-दैनिक, मिश्रित अर्ध-दैनिक, दैनिक।",
+      "decodes_to": [
+        "अर्ध-दैनिक: प्रति चंद्र दिवस लगभग समान ऊँचाई के दो उच्च और दो निम्न ज्वार",
+        "मिश्रित अर्ध-दैनिक: असमान ऊँचाई के दो उच्च और दो निम्न ज्वार",
+        "दैनिक: एक उच्च और एक निम्न (मैक्सिको की खाड़ी)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Made for Hindi: the first letters of सदा, मुस्कुराते, दोस्त are स, म, द, the first letters of the three patterns. From F59910."
+    },
+    {
+      "id": "m.geography.oceanography.currents-tides.tides.spring-tide.1",
+      "concept": "geography.oceanography.currents-tides.tides.spring-tide",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Spring = in line (new and full Moon). Neap = right angles, one week later. Two of each per month.",
+      "decodes_to": [
+        "Spring tide: Sun, Moon and Earth in line; solar tide adds; extra high and low",
+        "Neap tide: about a week later; Sun and Moon at right angles; partly cancel",
+        "Each lunar month: two springs and two neaps"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F59908 and F59909 (NOAA S3). Perigee is not part of this item."
+    },
+    {
+      "id": "m.geography.oceanography.currents-tides.tides.spring-tide.2",
+      "concept": "geography.oceanography.currents-tides.tides.spring-tide",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "स्प्रिंग = एक रेखा में (अमावस्या, पूर्णिमा)। नीप = समकोण पर, लगभग एक सप्ताह बाद। हर मास दो-दो।",
+      "decodes_to": [
+        "स्प्रिंग टाइड: सूर्य, चंद्रमा और पृथ्वी एक रेखा में; सौर ज्वार जुड़ता है; अत्यधिक ऊँचा और नीचा ज्वार",
+        "नीप टाइड: लगभग एक सप्ताह बाद; सूर्य और चंद्रमा समकोण पर; आंशिक रूप से घटते हैं",
+        "हर चंद्र मास में दो स्प्रिंग और दो नीप"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Hindi version of the English chunk. From F59908 and F59909."
+    },
+    {
+      "id": "m.geography.oceanography.currents-tides.ocean-currents.coriolis-deflection.1",
+      "concept": "geography.oceanography.currents-tides.ocean-currents.coriolis-deflection",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "North: right. South: left. Equator: none.",
+      "decodes_to": [
+        "Northern Hemisphere: deflection to the right",
+        "Southern Hemisphere: deflection to the left",
+        "Equator: no deflection"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F59902 (NOAA S1). Use for the Coriolis direction, not the gyre spin."
+    },
+    {
+      "id": "m.geography.oceanography.currents-tides.ocean-currents.coriolis-deflection.2",
+      "concept": "geography.oceanography.currents-tides.ocean-currents.coriolis-deflection",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "उत्तर: दाएँ। दक्षिण: बाएँ। भूमध्य रेखा: शून्य।",
+      "decodes_to": [
+        "उत्तरी गोलार्ध: दाईं ओर विचलन",
+        "दक्षिणी गोलार्ध: बाईं ओर विचलन",
+        "भूमध्य रेखा: कोई विचलन नहीं"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Hindi version of the English keyword. From F59902."
+    },
+    {
+      "id": "m.geography.oceanography.currents-tides.ocean-currents.boundary-currents.1",
+      "concept": "geography.oceanography.currents-tides.ocean-currents.boundary-currents",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "West is strong and narrow. East is broad and slow.",
+      "decodes_to": [
+        "Western boundary of a gyre: strong, narrow current (Gulf Stream, Kuroshio)",
+        "Eastern boundary of a gyre: broad, slow current (Peru, Benguela)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F59904 (NOAA S1). Warm and cold labels are not used here (F59905 unverified)."
+    },
+    {
+      "id": "m.geography.oceanography.currents-tides.ocean-currents.boundary-currents.2",
+      "concept": "geography.oceanography.currents-tides.ocean-currents.boundary-currents",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "पश्चिम: तेज़ और सँकरा। पूर्व: धीमा और चौड़ा।",
+      "decodes_to": [
+        "गायर का पश्चिमी किनारा: तेज़, सँकरी धारा (गल्फ़ स्ट्रीम, कुरोशियो)",
+        "गायर का पूर्वी किनारा: चौड़ी, धीमी धारा (पेरू, बेंगुएला)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Hindi version of the English keyword. From F59904."
+    },
+    {
+      "id": "m.geography.oceanography.coral-reefs.india.india-reef-areas.1",
+      "concept": "geography.oceanography.coral-reefs.india.india-reef-areas",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Kind Mermaids Always Love Mangoes: Kutch, Mannar, Andaman and Nicobar, Lakshadweep, Malvan.",
+      "decodes_to": [
+        "Gulf of Kutch",
+        "Gulf of Mannar",
+        "Andaman and Nicobar Islands",
+        "Lakshadweep",
+        "Malvan"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60010 (INCOIS S3). The five areas, in the order the source lists them."
+    },
+    {
+      "id": "m.geography.oceanography.coral-reefs.india.india-reef-areas.2",
+      "concept": "geography.oceanography.coral-reefs.india.india-reef-areas",
+      "technique": "rhyme",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "कच्छ, मन्नार, अंडमान-निकोबार। लक्षद्वीप, मालवण — पाँच भित्ति-द्वार।",
+      "decodes_to": [
+        "Gulf of Kutch",
+        "Gulf of Mannar",
+        "Andaman and Nicobar Islands",
+        "Lakshadweep",
+        "Malvan"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "हिंदी में स्वयं लिखा गया; अंग्रेज़ी का अनुवाद नहीं। facts.md F60010."
+    },
+    {
+      "id": "m.geography.oceanography.coral-reefs.reef-types.darwin-sequence.1",
+      "concept": "geography.oceanography.coral-reefs.reef-types.darwin-sequence",
+      "technique": "acronym",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "F-B-A, Forward, Back, Away: Fringing, Barrier, Atoll as the island sinks.",
+      "decodes_to": [
+        "Fringing reef: grows on the shore of the volcanic island",
+        "Barrier reef: the island has subsided; a lagoon lies between reef and shore",
+        "Atoll: the island has sunk completely; only the ring of reef is left"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60005 (Darwin, 1842). The letters are the first letters of the three stages, in order."
+    },
+    {
+      "id": "m.geography.oceanography.coral-reefs.reef-types.darwin-sequence.2",
+      "concept": "geography.oceanography.coral-reefs.reef-types.darwin-sequence",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "द्वीप धँसता जाता है: पहले भित्ति तट से सटी, फिर बीच में लैगून, अंत में केवल वलय।",
+      "decodes_to": [
+        "Fringing reef: grows on the shore of the volcanic island",
+        "Barrier reef: the island has subsided; a lagoon lies between reef and shore",
+        "Atoll: the island has sunk completely; only the ring of reef is left"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "हिंदी में स्वयं लिखा गया। facts.md F60005."
+    },
+    {
+      "id": "m.geography.oceanography.coral-reefs.bleaching.bleaching-triggers.1",
+      "concept": "geography.oceanography.coral-reefs.bleaching.bleaching-triggers",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "When Corals Look Sick, People Run: Warm water, Cold water, Light, Sediment, Pollution, Runoff.",
+      "decodes_to": [
+        "Warm water beyond the coral's range",
+        "Cold water",
+        "Too much light",
+        "Sediment",
+        "Pollutants",
+        "Runoff that dilutes the sea"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60007 and F60009 (NOAA S2, INCOIS S3). Warm water is the chief trigger; the others are secondary."
+    },
+    {
+      "id": "m.geography.oceanography.coral-reefs.bleaching.bleaching-triggers.2",
+      "concept": "geography.oceanography.coral-reefs.bleaching.bleaching-triggers",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "गर्मी, सर्दी, तेज़ रोशनी, तलछट, प्रदूषण और नदी का अपवाह — छह कारण, एक ही नतीजा: प्रवाल सफ़ेद।",
+      "decodes_to": [
+        "Warm water beyond the coral's range",
+        "Cold water",
+        "Too much light",
+        "Sediment",
+        "Pollutants",
+        "Runoff that dilutes the sea"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "हिंदी में स्वयं लिखा गया। facts.md F60007, F60009."
+    },
+    {
+      "id": "m.geography.oceanography.coral-reefs.reef-building.temperature-and-salinity.1",
+      "concept": "geography.oceanography.coral-reefs.reef-building.temperature-and-salinity",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Summer 22 to 28, winter floor 15: two numbers run the reef.",
+      "decodes_to": [
+        "Preferred annual maximum: 22 °C to 28 °C",
+        "Winter minimum must not fall below 15 °C"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60003 (Britannica S1). The 20 to 30 band printed in some Indian books is a wider survival range and is not this pair."
+    },
+    {
+      "id": "m.geography.oceanography.coral-reefs.reef-building.temperature-and-salinity.2",
+      "concept": "geography.oceanography.coral-reefs.reef-building.temperature-and-salinity",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "गर्मी 22 से 28, सर्दी 15 से नीचे नहीं — दो अंक, भित्ति की सीमा।",
+      "decodes_to": [
+        "Preferred annual maximum: 22 °C to 28 °C",
+        "Winter minimum must not fall below 15 °C"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "हिंदी में स्वयं लिखा गया। facts.md F60003."
+    },
+    {
+      "id": "m.geography.oceanography.marine-resources.deposits.deposits-by-origin.1",
+      "concept": "geography.oceanography.marine-resources.deposits.deposits-by-origin",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Tigers Bite Very Cold Cows: Terrigenous, Biogenic, Volcanic, Chemical, Cosmic.",
+      "decodes_to": [
+        "Terrigenous: rock and soil carried from land",
+        "Biogenic: remains of marine organisms",
+        "Volcanic: submarine eruptions",
+        "Chemical: precipitates from seawater",
+        "Cosmic: material from meteorites"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60101. Acrostic T, B, V, C, C matches the five origin families in order."
+    },
+    {
+      "id": "m.geography.oceanography.marine-resources.deposits.deposits-by-origin.2",
+      "concept": "geography.oceanography.marine-resources.deposits.deposits-by-origin",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "स्थल, जीव, ज्वाला, रस, अंतरिक्ष: पाँच कुलें, इसी क्रम में।",
+      "decodes_to": [
+        "स्थलज: भूमि से लाई गई चट्टान और मिट्टी",
+        "जीवज: समुद्री जीवों के अवशेष",
+        "ज्वालामुखीज: समुद्र के भीतर के ज्वालामुखी विस्फोट",
+        "रासायनिक: समुद्री जल के अवक्षेप",
+        "अंतहिक्षीय: उल्कापिंडों से आया पदार्थ"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Hindi keyword version of the same five families (F60101). Same order as the English acrostic."
+    },
+    {
+      "id": "m.geography.oceanography.marine-resources.deposits.ooze-and-red-clay.1",
+      "concept": "geography.oceanography.marine-resources.deposits.ooze-and-red-clay",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Thirty up, ooze. Thirty down, red clay.",
+      "decodes_to": [
+        "Biogenic remains above 30 per cent by volume: ooze",
+        "Biogenic remains below 30 per cent by volume: deep sea clay, also called red clay"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60105 and F60106. The 30 per cent line is the only number to remember."
+    },
+    {
+      "id": "m.geography.oceanography.marine-resources.deposits.ooze-and-red-clay.2",
+      "concept": "geography.oceanography.marine-resources.deposits.ooze-and-red-clay",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "तीस से ऊपर जीव, ऊज़। तीस से नीचे, लाल मृत्तिका।",
+      "decodes_to": [
+        "जीवज अवशेष आयतन के 30 प्रतिशत से ऊपर: ऊज़",
+        "जीवज अवशेष आयतन के 30 प्रतिशत से नीचे: गहरा सागरीय मृत्तिका (लाल मृत्तिका)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Hindi version of the 30 per cent rule (F60105, F60106). Same two decodes in the same order."
+    },
+    {
+      "id": "m.geography.oceanography.marine-resources.resources.resource-categories.1",
+      "concept": "geography.oceanography.marine-resources.resources.resource-categories",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Lazy Mice Chew Energy: Living, Mineral, Chemical, Energy and fresh water.",
+      "decodes_to": [
+        "Living: fish",
+        "Mineral: petroleum, natural gas, sand and gravel, placer minerals, manganese nodules, hydrothermal sulphides",
+        "Chemical: common salt, magnesium, bromine",
+        "Energy and fresh water: tides, waves, temperature difference, desalination"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60107. Acrostic L, M, C, E matches the four working categories in order."
+    },
+    {
+      "id": "m.geography.oceanography.marine-resources.resources.resource-categories.2",
+      "concept": "geography.oceanography.marine-resources.resources.resource-categories",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "ज, ख, र, ऊ: जीवित, खनिज, रासायनिक, ऊर्जा और ताज़ा जल।",
+      "decodes_to": [
+        "जीवित: मछली",
+        "खनिज: पेट्रोलियम, प्राकृतिक गैस, रेत और बजरी, तटीय खनिज, मैंगनीज़ गांठें, जलतापीय सल्फाइड",
+        "रासायनिक: साधारण नमक, मैग्नीशियम, ब्रोमीन",
+        "ऊर्जा और ताज़ा जल: ज्वार, तरंगें, तापमान अंतर, विलवणीकरण"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Hindi acrostic of the four categories (F60107), first letters ज, ख, र, ऊ, in the same order as the English version."
+    },
+    {
+      "id": "m.geography.oceanography.ocean-currents-map.named-currents.north-atlantic-gyre.1",
+      "concept": "geography.oceanography.ocean-currents-map.named-currents.north-atlantic-gyre",
+      "technique": "acronym",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "NGD: North Equatorial, Gulf Stream, North Atlantic Drift.",
+      "decodes_to": [
+        "N: North Equatorial Current, warm, flows west",
+        "G: Gulf Stream, warm, flows north along North America",
+        "D: North Atlantic Drift, warm, flows north-east toward Europe"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60201 (S1, S2). Canary Current left out: single-source direction."
+    },
+    {
+      "id": "m.geography.oceanography.ocean-currents-map.named-currents.north-atlantic-gyre.2",
+      "concept": "geography.oceanography.ocean-currents-map.named-currents.north-atlantic-gyre",
+      "technique": "acronym",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "NGD: उत्तरी विषुवतीय, गल्फ़ स्ट्रीम, ड्रिफ़्ट।",
+      "decodes_to": [
+        "N: उत्तरी विषुवतीय धारा, गर्म, पश्चिम की ओर",
+        "G: गल्फ़ स्ट्रीम, गर्म, उत्तर अमेरिका के साथ उत्तर की ओर",
+        "D: उत्तर अटलांटिक ड्रिफ़्ट, गर्म, उत्तर-पूर्व की ओर यूरोप तक"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Hindi made for Hindi. Same letters as the English item. Source: F60201."
+    },
+    {
+      "id": "m.geography.oceanography.ocean-currents-map.named-currents.north-atlantic-labrador-meeting.1",
+      "concept": "geography.oceanography.ocean-currents-map.named-currents.north-atlantic-labrador-meeting",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Atlantic pair: Labrador + Gulf Stream at Nova Scotia. Pacific pair: Oyashio + Kuroshio at Japan.",
+      "decodes_to": [
+        "Labrador (cold) + Gulf Stream (warm): near Nova Scotia",
+        "Oyashio (cold) + Kuroshio: off Japan"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Confusable pairs. From F60202 (S1, S4) and F60205 (S3, S5). Kuroshio direction not stated."
+    },
+    {
+      "id": "m.geography.oceanography.ocean-currents-map.named-currents.north-atlantic-labrador-meeting.2",
+      "concept": "geography.oceanography.ocean-currents-map.named-currents.north-atlantic-labrador-meeting",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "अटलांटिक जोड़ी: लैब्राडोर + गल्फ़ स्ट्रीम, नोवा स्कोशिया के पास। प्रशांत जोड़ी: ओयाशियो + कुरोशियो, जापान के पास।",
+      "decodes_to": [
+        "लैब्राडोर (ठंडी) + गल्फ़ स्ट्रीम (गर्म): नोवा स्कोशिया के पास",
+        "ओयाशियो (ठंडी) + कुरोशियो: जापान के पास"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Hindi made for Hindi. Source: F60202, F60205."
+    },
+    {
+      "id": "m.geography.oceanography.ocean-currents-map.named-currents.south-atlantic-gyre.1",
+      "concept": "geography.oceanography.ocean-currents-map.named-currents.south-atlantic-gyre",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Cold and north: Benguela (south-west Africa), Falkland (Argentina).",
+      "decodes_to": [
+        "Benguela Current: cold, north, south-west Africa",
+        "Falkland Current: cold, north, Argentina"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From F60203 (S1, S3). Brazil Current left out: single-source direction."
+    },
+    {
+      "id": "m.geography.oceanography.ocean-currents-map.named-currents.south-atlantic-gyre.2",
+      "concept": "geography.oceanography.ocean-currents-map.named-currents.south-atlantic-gyre",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "ठंडी और उत्तर की ओर: बेंगुएला (दक्षिण-पश्चिम अफ़्रीका), फ़ॉकलैंड (अर्जेंटीना)।",
+      "decodes_to": [
+        "बेंगुएला धारा: ठंडी, उत्तर, दक्षिण-पश्चिम अफ़्रीका",
+        "फ़ॉकलैंड धारा: ठंडी, उत्तर, अर्जेंटीना"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Hindi made for Hindi. Source: F60203."
+    },
+    {
+      "id": "m.geography.oceanography.eez-law-sea.law-and-zones.territorial-sea.1",
+      "concept": "geography.oceanography.eez-law-sea.law-and-zones.territorial-sea",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "12 you OWN, 24 you POLICE, 200 you USE.",
+      "decodes_to": [
+        "12 nautical miles: territorial sea, sovereignty",
+        "24 nautical miles: contiguous zone, enforcement only",
+        "200 nautical miles: EEZ, resource rights"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60303 to F60305. Chunk for the three lines from the baseline."
+    },
+    {
+      "id": "m.geography.oceanography.eez-law-sea.law-and-zones.territorial-sea.2",
+      "concept": "geography.oceanography.eez-law-sea.law-and-zones.territorial-sea",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "12 पर स्वामित्व, 24 पर पहरा, 200 पर उपयोग।",
+      "decodes_to": [
+        "12 नॉटिकल मील: प्रादेशिक सागर, संप्रभुता",
+        "24 नॉटिकल मील: संलग्न क्षेत्र, केवल लागू करना",
+        "200 नॉटिकल मील: EEZ, संसाधनों के अधिकार"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60303 to F60305. Chunk for the three lines from the baseline."
+    },
+    {
+      "id": "m.geography.oceanography.eez-law-sea.law-and-zones.contiguous-zone.1",
+      "concept": "geography.oceanography.eez-law-sea.law-and-zones.contiguous-zone",
+      "technique": "acronym",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "S-I-S-C: Security, Immigration, Sanitation, Customs. Four jobs, and no ownership of the water.",
+      "decodes_to": [
+        "S: Security",
+        "I: Immigration",
+        "S: Sanitation",
+        "C: Customs"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60304. The four matters of the contiguous zone."
+    },
+    {
+      "id": "m.geography.oceanography.eez-law-sea.law-and-zones.contiguous-zone.2",
+      "concept": "geography.oceanography.eez-law-sea.law-and-zones.contiguous-zone",
+      "technique": "acronym",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "सु-आ-स्व-सी: सुरक्षा, आप्रवासन, स्वच्छता, सीमा शुल्क। चार काम, पानी पर स्वामित्व नहीं।",
+      "decodes_to": [
+        "सु: सुरक्षा",
+        "आ: आप्रवासन",
+        "स्व: स्वच्छता",
+        "सी: सीमा शुल्क"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60304. The four matters of the contiguous zone."
+    },
+    {
+      "id": "m.geography.oceanography.eez-law-sea.law-and-zones.eez.1",
+      "concept": "geography.oceanography.eez-law-sea.law-and-zones.eez",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "EEZ = 200 = USE: the coast uses the resources, and ships still sail through.",
+      "decodes_to": [
+        "200 nautical miles from the baseline",
+        "Sovereign rights over living and non-living resources",
+        "Navigation and overflight stay free for other states"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60305 and F60306."
+    },
+    {
+      "id": "m.geography.oceanography.eez-law-sea.law-and-zones.eez.2",
+      "concept": "geography.oceanography.eez-law-sea.law-and-zones.eez",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "EEZ = 200 = उपयोग: तट संसाधनों का उपयोग करता है, और जहाज़ फिर भी गुज़रते हैं।",
+      "decodes_to": [
+        "आधार रेखा से 200 नॉटिकल मील",
+        "जीवित और निर्जीव संसाधनों पर संप्रभु अधिकार",
+        "दूसरे राज्यों के लिए नौवहन और उड़ान खुले रहते हैं"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60305 and F60306."
+    },
+    {
+      "id": "m.geography.oceanography.eez-law-sea.law-and-zones.convention.1",
+      "concept": "geography.oceanography.eez-law-sea.law-and-zones.convention",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "1982 opened, 1994 in force: open first, force later.",
+      "decodes_to": [
+        "Opened for signature on 10 December 1982 at Montego Bay",
+        "Entered into force on 16 November 1994"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Key dates. From facts.md F60301."
+    },
+    {
+      "id": "m.geography.oceanography.eez-law-sea.law-and-zones.convention.2",
+      "concept": "geography.oceanography.eez-law-sea.law-and-zones.convention",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "1982 खुला, 1994 लागू: पहले खुला, बाद में लागू।",
+      "decodes_to": [
+        "हस्ताक्षर के लिए 10 दिसंबर 1982 को मॉन्टेगो बे में खुला",
+        "16 नवंबर 1994 को लागू हुआ"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Key dates. From facts.md F60301."
+    },
+    {
+      "id": "m.geography.oceanography.eez-law-sea.india-law.india-1976-act.1",
+      "concept": "geography.oceanography.eez-law-sea.india-law.india-1976-act",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Act 80 of 1976: section 3 is 12, section 5 is 24, section 7 is 200.",
+      "decodes_to": [
+        "Section 3: territorial waters, 12 nautical miles",
+        "Section 5: contiguous zone, 24 nautical miles",
+        "Section 7: EEZ, 200 nautical miles"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60309. Section numbers come from the Act summary in facts.md S2; the official PDF was not re-read."
+    },
+    {
+      "id": "m.geography.oceanography.eez-law-sea.india-law.india-1976-act.2",
+      "concept": "geography.oceanography.eez-law-sea.india-law.india-1976-act",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "अधिनियम 80, 1976: धारा 3 = 12, धारा 5 = 24, धारा 7 = 200।",
+      "decodes_to": [
+        "धारा 3: प्रादेशिक जल, 12 नॉटिकल मील",
+        "धारा 5: संलग्न क्षेत्र, 24 नॉटिकल मील",
+        "धारा 7: EEZ, 200 नॉटिकल मील"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From facts.md F60309. Section numbers come from the Act summary in facts.md S2; the official PDF was not re-read."
+    }
+  ]
+}

@@ -1,0 +1,682 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT, India Physical Environment, Class 11, Ch 6 'Soils' (2021-22 edition text; the 2026-27 reprint at ncert.nic.in holds the same chapter inside the full book)",
+      "url": "https://anujjindal.in/wp-content/uploads/2022/06/Geography-11th-Class-2.pdf",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Encyclopaedia Britannica, 'India: Black soils' and 'Alluvial soils' (trap lava origin, khadar and bhangar, usar patches)",
+      "url": "https://www.britannica.com/place/India/Black-soils",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia, 'Major soil deposits of India', used as the second check for the eight groups and for laterite and arid soil detail",
+      "url": "https://en.wikipedia.org/wiki/Major_soil_deposits_of_India",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "notes": "Deep dive for indian-soils. Every fact comes from NCERT Ch 6 'Soils' and is cross-checked with Britannica and the Wikipedia soil-deposits article. Popular per-group area percentages (for example 'alluvial 43 per cent') are not in NCERT and were left out.",
+  "hi_source": "translation",
+  "id": "geography.india-soils-vegetation.indian-soils:deep_dive",
+  "topic": "geography.india-soils-vegetation.indian-soils",
+  "mode": "deep_dive",
+  "estimated_minutes": 23,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "geography.india-soils-vegetation.indian-soils.classification.formation-factors",
+    "geography.india-soils-vegetation.indian-soils.classification.eight-groups",
+    "geography.india-soils-vegetation.indian-soils.classification.icar-orders",
+    "geography.india-soils-vegetation.indian-soils.classification.survey-history",
+    "geography.india-soils-vegetation.indian-soils.alluvial.extent",
+    "geography.india-soils-vegetation.indian-soils.alluvial.khadar-bhangar",
+    "geography.india-soils-vegetation.indian-soils.alluvial.qualities-crops",
+    "geography.india-soils-vegetation.indian-soils.black.lava-origin",
+    "geography.india-soils-vegetation.indian-soils.black.self-ploughing",
+    "geography.india-soils-vegetation.indian-soils.black.chemistry-cotton",
+    "geography.india-soils-vegetation.indian-soils.red-yellow.iron-colour",
+    "geography.india-soils-vegetation.indian-soils.red-yellow.fertility-limits",
+    "geography.india-soils-vegetation.indian-soils.laterite.leaching",
+    "geography.india-soils-vegetation.indian-soils.laterite.belt",
+    "geography.india-soils-vegetation.indian-soils.laterite.uses-bricks",
+    "geography.india-soils-vegetation.indian-soils.arid.properties",
+    "geography.india-soils-vegetation.indian-soils.arid.kankar-crust",
+    "geography.india-soils-vegetation.indian-soils.forest.mountain-soils",
+    "geography.india-soils-vegetation.indian-soils.saline-peaty.saline-alkaline",
+    "geography.india-soils-vegetation.indian-soils.saline-peaty.peaty-marshy"
+  ],
+  "bites": [
+    {
+      "id": "classification",
+      "title": {
+        "en": "How India names its soils",
+        "hi": "भारत अपनी मृदाओं को कैसे नाम देता है"
+      },
+      "subtopic": "geography.india-soils-vegetation.indian-soils.classification",
+      "card_ids": [
+        "geography.india-soils-vegetation.indian-soils:dd:01",
+        "geography.india-soils-vegetation.indian-soils:dd:02",
+        "geography.india-soils-vegetation.indian-soils:dd:03",
+        "geography.india-soils-vegetation.indian-soils:dd:04",
+        "geography.india-soils-vegetation.indian-soils:dd:05"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "alluvial",
+      "title": {
+        "en": "The soil the rivers built",
+        "hi": "नदियों ने बनाई मिट्टी"
+      },
+      "subtopic": "geography.india-soils-vegetation.indian-soils.alluvial",
+      "card_ids": [
+        "geography.india-soils-vegetation.indian-soils:dd:06",
+        "geography.india-soils-vegetation.indian-soils:dd:07",
+        "geography.india-soils-vegetation.indian-soils:dd:08",
+        "geography.india-soils-vegetation.indian-soils:dd:09"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "black",
+      "title": {
+        "en": "Lava soil that ploughs itself",
+        "hi": "लावा की मिट्टी जो स्वयं जुताई करती है"
+      },
+      "subtopic": "geography.india-soils-vegetation.indian-soils.black",
+      "card_ids": [
+        "geography.india-soils-vegetation.indian-soils:dd:10",
+        "geography.india-soils-vegetation.indian-soils:dd:11",
+        "geography.india-soils-vegetation.indian-soils:dd:12",
+        "geography.india-soils-vegetation.indian-soils:dd:13"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "red-laterite",
+      "title": {
+        "en": "Red soil and the brick soil",
+        "hi": "लाल मिट्टी और ईंट वाली मिट्टी"
+      },
+      "subtopic": "geography.india-soils-vegetation.indian-soils.laterite",
+      "card_ids": [
+        "geography.india-soils-vegetation.indian-soils:dd:14",
+        "geography.india-soils-vegetation.indian-soils:dd:15",
+        "geography.india-soils-vegetation.indian-soils:dd:16",
+        "geography.india-soils-vegetation.indian-soils:dd:17",
+        "geography.india-soils-vegetation.indian-soils:dd:18"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "arid-forest",
+      "title": {
+        "en": "Desert soil and hill soil",
+        "hi": "मरुस्थल की मिट्टी और पहाड़ की मिट्टी"
+      },
+      "subtopic": "geography.india-soils-vegetation.indian-soils.arid",
+      "card_ids": [
+        "geography.india-soils-vegetation.indian-soils:dd:19",
+        "geography.india-soils-vegetation.indian-soils:dd:20",
+        "geography.india-soils-vegetation.indian-soils:dd:21"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "saline-peat-recap",
+      "title": {
+        "en": "Salt soils, peat and the full picture",
+        "hi": "लवणीय मिट्टी, पीट और पूरा चित्र"
+      },
+      "subtopic": "geography.india-soils-vegetation.indian-soils.saline-peaty",
+      "card_ids": [
+        "geography.india-soils-vegetation.indian-soils:dd:22",
+        "geography.india-soils-vegetation.indian-soils:dd:23",
+        "geography.india-soils-vegetation.indian-soils:dd:24"
+      ],
+      "estimated_minutes": 3
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.classification.formation-factors"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Soil is not dirt",
+        "hi": "मृदा केवल धूल नहीं है"
+      },
+      "body": {
+        "en": "Soil is a mixture of rock debris and organic material on the earth's surface. Weathering and gradation worked on the parent rock for thousands of years to make the thin layer that grows our food. The mixture holds four parts: mineral particles, humus, water and air.",
+        "hi": "मृदा पृथ्वी की सतह पर चट्टान के मलबे और जैविक पदार्थ का मिश्रण है। अपक्षय और अपरदन ने जनक चट्टान पर हज़ारों वर्ष काम किया और वह पतली परत बनाई जिस पर हमारा भोजन उगता है। इस मिश्रण में चार भाग हैं: खनिज कण, ह्यूमस, जल और वायु।"
+      },
+      "media": "img.india-soils-vegetation.soil-map"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.classification.formation-factors"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Five factors and one human hand",
+        "hi": "पाँच कारक और एक मानव हाथ"
+      },
+      "body": {
+        "en": "Five factors form a soil: relief, parent material, climate, vegetation and other life-forms, and time. Human activity then changes the soil to a large extent. Change one factor, and the soil changes with it.",
+        "hi": "पाँच कारक मृदा बनाते हैं: उच्चावच, जनक सामग्री, जलवायु, वनस्पति तथा अन्य जीव, और समय। इसके बाद मानव गतिविधि मृदा को बड़ी सीमा तक बदल देती है। एक कारक बदलिए, मृदा भी बदल जाती है।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Parent material",
+            "hi": "जनक सामग्री"
+          },
+          "definition": {
+            "en": "The rock or deposit the soil forms from.",
+            "hi": "वह चट्टान या निक्षेप जिससे मृदा बनती है।"
+          }
+        }
+      ],
+      "media": "img.india-soils-vegetation.soil-map"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.classification.eight-groups"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Eight groups by genesis, colour and place",
+        "hi": "उत्पत्ति, रंग और स्थान से आठ समूह"
+      },
+      "body": {
+        "en": "India classifies its soils by genesis, colour, composition and location into eight groups: alluvial, black, red and yellow, laterite, arid, saline, peaty and forest. The group name tells you where the soil came from, not only how it looks.",
+        "hi": "भारत अपनी मृदाओं को उत्पत्ति, रंग, संघटन और स्थान के आधार पर आठ समूहों में बाँटता है: जलोढ़, काली, लाल और पीली, लैटेराइट, शुष्क, लवणीय, पीट और वन। समूह का नाम बताता है कि मृदा कहाँ से आई, केवल यह नहीं कि वह कैसी दिखती है।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Urvara and usara",
+            "hi": "उर्वरा और ऊसर"
+          },
+          "definition": {
+            "en": "The ancient two-way split: fertile soil and sterile soil.",
+            "hi": "प्राचीन दो-भाग वाला वर्गीकरण: उपजाऊ मृदा और बंजर मृदा।"
+          }
+        }
+      ],
+      "media": "img.india-soils-vegetation.soil-map"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:04",
+      "type": "story",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.classification.icar-orders",
+        "geography.india-soils-vegetation.indian-soils.classification.survey-history"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "The map ICAR draws",
+        "hi": "आईसीएआर का नक्शा"
+      },
+      "body": {
+        "en": "Soil Survey of India began in 1956. The National Bureau of Soil Survey and Land Use Planning, under ICAR, later mapped Indian soils on the USDA taxonomy. In that map Inceptisols hold 39.74 per cent of the area, Entisols 28.08 per cent, Alfisols 13.55 per cent, Vertisols 8.52 per cent, Aridisols 4.28 per cent, Ultisols 2.51 per cent and Mollisols 0.40 per cent.",
+        "hi": "भारतीय मृदा सर्वेक्षण 1956 में शुरू हुआ। आईसीएआर के अधीन राष्ट्रीय मृदा सर्वेक्षण एवं भूमि उपयोग योजना ब्यूरो ने बाद में भारतीय मृदाओं को यूएसडीए वर्गीकरण पर मापा। उस नक्शे में इनसेप्टिसोल क्षेत्र का 39.74 प्रतिशत, एंटिसोल 28.08, अल्फिसोल 13.55, वर्टिसोल 8.52, एरिडिसोल 4.28, अल्टिसोल 2.51 और मॉलिसोल 0.40 प्रतिशत हैं।"
+      }
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:05",
+      "type": "summary",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.classification.formation-factors",
+        "geography.india-soils-vegetation.indian-soils.classification.eight-groups",
+        "geography.india-soils-vegetation.indian-soils.classification.icar-orders"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Soil = rock debris + organic material. Components: mineral particles, humus, water, air.",
+          "hi": "मृदा = चट्टान का मलबा + जैविक पदार्थ। घटक: खनिज कण, ह्यूमस, जल, वायु।"
+        },
+        {
+          "en": "Five forming factors: relief, parent material, climate, vegetation and other life-forms, time.",
+          "hi": "पाँच निर्माणकारी कारक: उच्चावच, जनक सामग्री, जलवायु, वनस्पति तथा अन्य जीव, समय।"
+        },
+        {
+          "en": "Eight genetic groups: alluvial, black, red and yellow, laterite, arid, saline, peaty, forest.",
+          "hi": "आठ आनुवंशिक समूह: जलोढ़, काली, लाल और पीली, लैटेराइट, शुष्क, लवणीय, पीट, वन।"
+        },
+        {
+          "en": "ICAR order shares: Inceptisols 39.74, Entisols 28.08, Alfisols 13.55, Vertisols 8.52, Aridisols 4.28, Ultisols 2.51, Mollisols 0.40 per cent.",
+          "hi": "आईसीएआर गण का हिस्सा: इनसेप्टिसोल 39.74, एंटिसोल 28.08, अल्फिसोल 13.55, वर्टिसोल 8.52, एरिडिसोल 4.28, अल्टिसोल 2.51, मॉलिसोल 0.40 प्रतिशत।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:06",
+      "type": "story",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.alluvial.extent"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Four out of ten hectares",
+        "hi": "दस में से चार हेक्टेयर"
+      },
+      "body": {
+        "en": "Alluvial soil covers about 40 per cent of India. It is depositional: rivers and streams carried the material and laid it down. The northern plains hold most of it, and a narrow corridor through Rajasthan carries it into the Gujarat plains.",
+        "hi": "जलोढ़ मिट्टी भारत के लगभग 40 प्रतिशत भाग पर है। यह निक्षेपी है: नदियाँ और नाले सामग्री लाकर जमा करते हैं। इसका अधिकांश भाग उत्तरी मैदानों में है, और राजस्थान से गुजरता संकरा गलियारा इसे गुजरात के मैदानों तक ले जाता है।"
+      },
+      "media": "img.india-soils-vegetation.alluvial-plain"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.alluvial.khadar-bhangar"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Khadar is new, bhangar is old",
+        "hi": "खादर नई है, बांगर पुरानी"
+      },
+      "body": {
+        "en": "In the upper and middle Ganga plain the alluvium splits in two. Khadar is new alluvium, laid by floods every year and enriched with fine silt. Bhangar is older alluvium, laid away from the flood plains. Both carry kankar, the calcareous concretions.",
+        "hi": "ऊपरी और मध्य गंगा मैदान में जलोढ़ दो भागों में बँटती है। खादर नई जलोढ़ है, जो हर वर्ष बाढ़ से जमती है और महीन गाद से समृद्ध होती है। बांगर पुरानी जलोढ़ है, जो बाढ़-मैदान से दूर जमी है। दोनों में कंकड़ होते हैं।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Kankar",
+            "hi": "कंकड़"
+          },
+          "definition": {
+            "en": "Calcareous concretions found in both khadar and bhangar.",
+            "hi": "खादर और बांगर दोनों में मिलने वाले कैल्शियमयुक्त कंकड़।"
+          }
+        },
+        {
+          "term": {
+            "en": "Usar",
+            "hi": "ऊसर"
+          },
+          "definition": {
+            "en": "Alkaline efflorescence on bhangar terraces that makes patches infertile.",
+            "hi": "बांगर की ऊँची भूमि पर क्षारीय पपड़ी, जो कुछ भागों को बंजर बनाती है।"
+          }
+        }
+      ],
+      "media": "img.india-soils-vegetation.khadar-bhangar"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.alluvial.qualities-crops"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Potash rich, phosphorus poor",
+        "hi": "पोटाश भरपूर, फॉस्फोरस गरीब"
+      },
+      "body": {
+        "en": "Alluvial soil runs from sandy loam to clay, is rich in potash and poor in phosphorus, and ranges from light grey to ash grey. Sand falls from west to east. It is the most intensively cultivated soil of the country.",
+        "hi": "जलोढ़ मिट्टी बालू-दोमट से मृत्तिका तक होती है, पोटाश से भरपूर और फॉस्फोरस से गरीब है, और हल्के धूसर से राख-धूसर रंग तक मिलती है। बालू पश्चिम से पूर्व की ओर घटती है। यह देश की सबसे गहन खेती वाली मिट्टी है।"
+      },
+      "media": "img.india-soils-vegetation.alluvial-plain"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:09",
+      "type": "summary",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.alluvial.extent",
+        "geography.india-soils-vegetation.indian-soils.alluvial.khadar-bhangar",
+        "geography.india-soils-vegetation.indian-soils.alluvial.qualities-crops"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "About 40 per cent of India. Depositional, laid by rivers and streams.",
+          "hi": "भारत का लगभग 40 प्रतिशत भाग। निक्षेपी, नदियों और नालों द्वारा जमा।"
+        },
+        {
+          "en": "Khadar = new alluvium of the flood plains; bhangar = older alluvium away from them.",
+          "hi": "खादर = बाढ़-मैदान की नई जलोढ़; बांगर = उससे दूर की पुरानी जलोढ़।"
+        },
+        {
+          "en": "Sandy loam to clay, light grey to ash grey, rich in potash, poor in phosphorus.",
+          "hi": "बालू-दोमट से मृत्तिका, हल्का धूसर से राख-धूसर, पोटाश से भरपूर, फॉस्फोरस से गरीब।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:10",
+      "type": "story",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.black.lava-origin"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The soil that came from lava",
+        "hi": "लावा से बनी मिट्टी"
+      },
+      "body": {
+        "en": "Black soil is a derivative of the trap lava of the Deccan. It lies on the Deccan lava plateau and the Malwa plateau, across Maharashtra, Madhya Pradesh, Gujarat and Andhra Pradesh, with parts of Tamil Nadu. It is deepest in the upper Godavari and Krishna and in the north-western Deccan.",
+        "hi": "काली मिट्टी दक्कन के ट्रैप लावा से बनी है। यह दक्कन लावा पठार और मालवा पठार पर, महाराष्ट्र, मध्य प्रदेश, गुजरात और आंध्र प्रदेश तथा तमिलनाडु के कुछ भागों में है। गोदावरी और कृष्णा के ऊपरी भागों तथा उत्तर-पश्चिमी दक्कन में यह सबसे गहरी है।"
+      },
+      "media": "img.india-soils-vegetation.black-cotton"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.black.self-ploughing"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "It ploughs itself",
+        "hi": "यह स्वयं जुताई करती है"
+      },
+      "body": {
+        "en": "Black soil is clayey, deep and impermeable. Wet, it swells and turns sticky; dry, it shrinks and opens wide cracks into which surface crumbs fall. Farmers call this self-ploughing. Slow absorption and slow loss of moisture carry rain-fed crops through dry spells.",
+        "hi": "काली मिट्टी मृत्तिकामय, गहरी और अप्रवेश्य है। गीली होकर यह फूलती और चिपचिपी होती है; सूखकर सिकुड़ती है और चौड़ी दरारें खोलती है, जिनमें ऊपर की मिट्टी गिरती है। किसान इसे स्वयं जुताई कहते हैं। धीमा अवशोषण और धीमी नमी-हानि वर्षा-आधारित फसलों को सूखे में टिकाए रखती है।"
+      },
+      "media": "img.india-soils-vegetation.black-cotton"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.black.chemistry-cotton"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Rich in lime, poor in nitrogen",
+        "hi": "चूने से भरपूर, नाइट्रोजन से गरीब"
+      },
+      "body": {
+        "en": "Black soil is rich in lime, iron, magnesia, alumina and potash. It lacks phosphorus, nitrogen and organic matter. Colour runs from deep black to grey. Cotton is its traditional crop, so the name black cotton soil sticks.",
+        "hi": "काली मिट्टी चूना, लोहा, मैग्नीशिया, एल्युमिना और पोटाश से भरपूर है। इसमें फॉस्फोरस, नाइट्रोजन और जैविक पदार्थ की कमी है। रंग गहरा काला से धूसर तक। कपास इसकी पारंपरिक फसल है, इसलिए काली कपास मिट्टी नाम चल पड़ा।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Regur",
+            "hi": "रेगुर"
+          },
+          "definition": {
+            "en": "Another name for the black cotton soil of the Deccan.",
+            "hi": "दक्कन की काली कपास मिट्टी का दूसरा नाम।"
+          }
+        }
+      ],
+      "media": "img.india-soils-vegetation.black-cotton"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:13",
+      "type": "summary",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.black.lava-origin",
+        "geography.india-soils-vegetation.indian-soils.black.self-ploughing",
+        "geography.india-soils-vegetation.indian-soils.black.chemistry-cotton"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Formed from trap lava (basalt) on the Deccan and Malwa plateaus.",
+          "hi": "दक्कन और मालवा पठारों के ट्रैप लावा (बेसाल्ट) से बनी।"
+        },
+        {
+          "en": "Clayey, deep, impermeable. Swells when wet, cracks when dry, ploughs itself.",
+          "hi": "मृत्तिकामय, गहरी, अप्रवेश्य। गीली होने पर फूलती, सूखने पर फटती, स्वयं जुताई करती है।"
+        },
+        {
+          "en": "Rich in lime, iron, magnesia, alumina, potash; poor in phosphorus, nitrogen, organic matter.",
+          "hi": "चूना, लोहा, मैग्नीशिया, एल्युमिना, पोटाश से भरपूर; फॉस्फोरस, नाइट्रोजन, जैविक पदार्थ से गरीब।"
+        },
+        {
+          "en": "Cotton is the traditional crop: regur, black cotton soil.",
+          "hi": "कपास पारंपरिक फसल: रेगुर, काली कपास मिट्टी।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.red-yellow.iron-colour"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Red from iron, yellow when wet",
+        "hi": "लोहे से लाल, जलयोजित होने पर पीली"
+      },
+      "body": {
+        "en": "Red soil develops on crystalline igneous rocks in the low-rainfall eastern and southern Deccan. Iron spreads through the crystalline and metamorphic rock and gives the red colour; in the hydrated form the soil looks yellow. A long belt of red loam runs along the piedmont of the Western Ghat.",
+        "hi": "लाल मिट्टी कम वर्षा वाले पूर्वी और दक्षिणी दक्कन की क्रिस्टलीय आग्नेय चट्टानों पर बनती है। क्रिस्टलीय और रूपांतरित चट्टान में फैला लोहा लाल रंग देता है; जलयोजित रूप में मिट्टी पीली दिखती है। पश्चिमी घाट की पदस्थलीय पट्टी में लाल दोमट की लंबी पेटी है।"
+      },
+      "media": "img.india-soils-vegetation.red-soil"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.red-yellow.fertility-limits"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Fine grain or coarse grain",
+        "hi": "महीन दाना या मोटा दाना"
+      },
+      "body": {
+        "en": "Fine-grained red and yellow soils are normally fertile. Coarse-grained soils of the dry uplands are poor. Both are short of nitrogen, phosphorus and humus. Yellow and red soils also lie in Odisha, Chhattisgarh and the southern middle Ganga plain.",
+        "hi": "महीन दाने वाली लाल और पीली मिट्टियाँ सामान्यतः उपजाऊ हैं। सूखे ऊँचे भागों की मोटे दाने वाली मिट्टियाँ गरीब हैं। दोनों में नाइट्रोजन, फॉस्फोरस और ह्यूमस की कमी है। पीली और लाल मिट्टियाँ ओडिशा, छत्तीसगढ़ और मध्य गंगा मैदान के दक्षिणी भाग में भी हैं।"
+      },
+      "media": "img.india-soils-vegetation.red-soil"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.laterite.leaching"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Rain takes the lime and leaves the iron",
+        "hi": "वर्षा चूना बहा देती है, लोहा छोड़ देती है"
+      },
+      "body": {
+        "en": "Laterite forms where temperature and rainfall are both high. Heavy tropical rain leaches lime and silica away and leaves iron oxide and aluminium compounds behind. Bacteria that thrive in the heat remove humus fast.",
+        "hi": "लैटेराइट वहाँ बनता है जहाँ तापमान और वर्षा दोनों अधिक हैं। भारी उष्णकटिबंधीय वर्षा चूना और सिलिका बहा देती है और लोहे के ऑक्साइड तथा एल्युमिनियम के यौगिक पीछे छोड़ देती है। गर्मी में फलने वाले जीवाणु ह्यूमस तेजी से हटा देते हैं।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Laterite",
+            "hi": "लैटेराइट"
+          },
+          "definition": {
+            "en": "From the Latin 'later', meaning brick.",
+            "hi": "लैटिन 'लेटर' से, जिसका अर्थ ईंट है।"
+          }
+        }
+      ],
+      "media": "img.india-soils-vegetation.laterite-brick"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.laterite.belt",
+        "geography.india-soils-vegetation.indian-soils.laterite.uses-bricks"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Bricks for houses, cashew on red laterite",
+        "hi": "घर के लिए ईंट, लाल लैटेराइट पर काजू"
+      },
+      "body": {
+        "en": "Laterite covers the higher parts of the Peninsular plateau: Karnataka, Kerala, Tamil Nadu, Madhya Pradesh, hilly Odisha and Assam. It is cut as building brick. Farming needs manure and fertiliser, because iron oxide and potash are in excess and nitrogen, phosphate and calcium are short. Red laterite in Tamil Nadu, Andhra Pradesh and Kerala suits cashew.",
+        "hi": "लैटेराइट प्रायद्वीपीय पठार के ऊँचे भागों पर है: कर्नाटक, केरल, तमिलनाडु, मध्य प्रदेश, ओडिशा के पहाड़ी भाग और असम। इसे इमारत की ईंट के रूप में काटा जाता है। खेती के लिए खाद और उर्वरक चाहिए, क्योंकि लोहे का ऑक्साइड और पोटाश अधिक हैं और नाइट्रोजन, फॉस्फेट तथा कैल्शियम कम। तमिलनाडु, आंध्र प्रदेश और केरल की लाल लैटेराइट काजू के लिए उपयुक्त है।"
+      },
+      "media": "img.india-soils-vegetation.laterite-brick"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:18",
+      "type": "summary",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.red-yellow.iron-colour",
+        "geography.india-soils-vegetation.indian-soils.red-yellow.fertility-limits",
+        "geography.india-soils-vegetation.indian-soils.laterite.leaching",
+        "geography.india-soils-vegetation.indian-soils.laterite.belt",
+        "geography.india-soils-vegetation.indian-soils.laterite.uses-bricks"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Red soil: crystalline igneous rock, iron diffusion. Yellow in the hydrated form.",
+          "hi": "लाल मिट्टी: क्रिस्टलीय आग्नेय चट्टान, लोहे का प्रसार। जलयोजित रूप में पीली।"
+        },
+        {
+          "en": "Fine-grained red and yellow soils are fertile; coarse upland soils are poor.",
+          "hi": "महीन दाने वाली लाल और पीली मिट्टियाँ उपजाऊ; ऊँचे भाग की मोटे दाने वाली गरीब।"
+        },
+        {
+          "en": "Laterite: high heat and rain, intense leaching, iron oxide and aluminium left, humus removed fast.",
+          "hi": "लैटेराइट: अधिक गर्मी और वर्षा, तेज निक्षालन, लोहे का ऑक्साइड और एल्युमिनियम बचे, ह्यूमस तेजी से हटा।"
+        },
+        {
+          "en": "Cut as brick. Poor for crops without manure. Red laterite suits cashew.",
+          "hi": "ईंट के रूप में कटता है। खाद के बिना फसल के लिए गरीब। लाल लैटेराइट काजू के लिए उपयुक्त।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:19",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.arid.properties",
+        "geography.india-soils-vegetation.indian-soils.arid.kankar-crust"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Sandy, saline, kankar below",
+        "hi": "बालूमय, लवणीय, नीचे कंकड़"
+      },
+      "body": {
+        "en": "Arid soil runs from red to brown, is sandy and saline, and lacks moisture and humus. In places the salt is thick enough to make common salt by evaporating saline water. Calcium rises downward, so the lower horizons harden into kankar, which blocks infiltration and holds irrigation water near the roots. Western Rajasthan is the type area.",
+        "hi": "शुष्क मिट्टी लाल से भूरे रंग तक होती है, बालूमय और लवणीय है, और इसमें नमी तथा ह्यूमस की कमी है। कुछ स्थानों पर लवण इतना अधिक है कि खारा पानी वाष्पित करके साधारण नमक बनता है। नीचे की ओर कैल्शियम बढ़ता है, इसलिए निचले संस्तर कंकड़ बन जाते हैं, जो रिसाव रोकते हैं और सिंचाई का पानी जड़ों के पास रखते हैं। पश्चिमी राजस्थान इसका प्रतिनिधि क्षेत्र है।"
+      },
+      "media": "img.india-soils-vegetation.desert-kankar"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:20",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.forest.mountain-soils"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Loam in the valley, coarse on the ridge",
+        "hi": "घाटी में दोमट, ढाल पर मोटा दाना"
+      },
+      "body": {
+        "en": "Forest soils form in forest areas with enough rainfall. Valley sides are loamy and silty; upper slopes are coarse-grained. In the snow-bound Himalayas the soil is denuded, acidic and low in humus. Soils of the lower valleys are fertile.",
+        "hi": "वन मिट्टी पर्याप्त वर्षा वाले वन क्षेत्रों में बनती है। घाटी किनारे दोमट और गादयुक्त हैं; ऊपरी ढाल मोटे दाने वाली है। हिमाच्छन्न हिमालय में मिट्टी अनावृत, अम्लीय और ह्यूमस-रहित है। निचली घाटियों की मिट्टियाँ उपजाऊ हैं।"
+      },
+      "media": "img.india-soils-vegetation.forest-slope"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:21",
+      "type": "summary",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.arid.properties",
+        "geography.india-soils-vegetation.indian-soils.arid.kankar-crust"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Arid soil: red to brown, sandy, saline, little moisture and humus. Type area western Rajasthan.",
+          "hi": "शुष्क मिट्टी: लाल से भूरी, बालूमय, लवणीय, नमी और ह्यूमस कम। प्रतिनिधि क्षेत्र पश्चिमी राजस्थान।"
+        },
+        {
+          "en": "Kankar layer in the lower horizons restricts infiltration; irrigation then works well.",
+          "hi": "निचले संस्तरों की कंकड़ परत रिसाव रोकती है; तब सिंचाई अच्छी तरह काम करती है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:22",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.saline-peaty.saline-alkaline"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Usara: the salt soil, and gypsum",
+        "hi": "ऊसर: लवणीय मिट्टी और जिप्सम"
+      },
+      "body": {
+        "en": "Saline soils, also called usara soils, carry more sodium, potassium and magnesium, and support little growth. They occur in arid and semi-arid regions, in waterlogged and swampy tracts, in western Gujarat, the east-coast deltas and the Sundarbans. Sea-water intrusion and over-irrigation both cause them. Farmers in Punjab and Haryana add gypsum.",
+        "hi": "लवणीय मिट्टी, जिसे ऊसर भी कहते हैं, सोडियम, पोटैशियम और मैग्नीशियम से भरपूर है और कम वनस्पति उगाती है। यह शुष्क और अर्ध-शुष्क क्षेत्रों, जलभराव वाले दलदली भागों, पश्चिमी गुजरात, पूर्वी तट के डेल्टाओं और सुंदरबन में मिलती है। समुद्री जल का प्रवेश और अधिक सिंचाई दोनों इसे बनाते हैं। पंजाब और हरियाणा के किसान जिप्सम मिलाते हैं।"
+      },
+      "media": "img.india-soils-vegetation.desert-kankar"
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:23",
+      "type": "story",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.saline-peaty.peaty-marshy"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The heavy black soil of wet ground",
+        "hi": "गीली भूमि की भारी काली मिट्टी"
+      },
+      "body": {
+        "en": "Peaty and marshy soils are heavy and black, and alkaline at many places. They lie in northern Bihar, southern Uttarakhand, and the coastal areas of West Bengal, Odisha and Tamil Nadu.",
+        "hi": "पीट और दलदली मिट्टियाँ भारी और काली होती हैं, और कई स्थानों पर क्षारीय। ये उत्तरी बिहार, दक्षिणी उत्तराखंड और पश्चिम बंगाल, ओडिशा तथा तमिलनाडु के तटीय भागों में हैं।"
+      }
+    },
+    {
+      "id": "geography.india-soils-vegetation.indian-soils:dd:24",
+      "type": "summary",
+      "concepts": [
+        "geography.india-soils-vegetation.indian-soils.classification.eight-groups",
+        "geography.india-soils-vegetation.indian-soils.saline-peaty.saline-alkaline",
+        "geography.india-soils-vegetation.indian-soils.saline-peaty.peaty-marshy",
+        "geography.india-soils-vegetation.indian-soils.forest.mountain-soils"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Saline (usara): sodium, potassium, magnesium; infertile. Gypsum fixes it in Punjab and Haryana.",
+          "hi": "लवणीय (ऊसर): सोडियम, पोटैशियम, मैग्नीशियम; बंजर। पंजाब और हरियाणा में जिप्सम से सुधरती है।"
+        },
+        {
+          "en": "Peaty: heavy, black, often alkaline; north Bihar, south Uttarakhand, coastal West Bengal, Odisha, Tamil Nadu.",
+          "hi": "पीट: भारी, काली, अक्सर क्षारीय; उत्तरी बिहार, दक्षिणी उत्तराखंड, पश्चिम बंगाल का तट, ओडिशा, तमिलनाडु।"
+        },
+        {
+          "en": "Forest soils: loamy and silty in valleys, coarse on ridges, acidic and low in humus in the snow zone.",
+          "hi": "वन मिट्टी: घाटियों में दोमट और गादयुक्त, ढालों पर मोटे दाने वाली, हिम क्षेत्र में अम्लीय और ह्यूमस-रहित।"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1884 @@
+[
+  {
+    "id": "acid-base-titration",
+    "version": "1.0.0",
+    "title": {
+      "en": "Acid–base titration",
+      "hi": "अम्ल-क्षार अनुमापन"
+    },
+    "subject": "chem",
+    "concepts": [
+      "chem.practical-chemistry.titrimetry.core.titrations",
+      "chem.equilibrium.acid-base-ionisation.core.water-ionisation-ph"
+    ],
+    "tasks": 4,
+    "taskSpecs": [
+      {
+        "id": "end-point",
+        "prompt": {
+          "en": "Add base from the burette. Stop as soon as the indicator changes colour.",
+          "hi": "ब्यूरेट से क्षार मिलाएँ। सूचक का रंग बदलते ही रुक जाएँ।"
+        },
+        "hint": {
+          "en": "Near the change, add one drop at a time.",
+          "hi": "रंग बदलने के पास एक-एक बूँद डालें।"
+        },
+        "check": {
+          "kind": "condition",
+          "rule": "end_point",
+          "quantity": "volume_added"
+        }
+      },
+      {
+        "id": "record-end-point",
+        "prompt": {
+          "en": "At the end point, record the volume of base you added.",
+          "hi": "अंत बिंदु पर, मिलाए गए क्षार का आयतन दर्ज करें।"
+        },
+        "hint": {
+          "en": "Read the burette at the end point, then tap Record reading.",
+          "hi": "अंत बिंदु पर ब्यूरेट पढ़ें, फिर रीडिंग दर्ज करें दबाएँ।"
+        },
+        "check": {
+          "kind": "target",
+          "quantity": "volume_added",
+          "value": 25,
+          "tolerance": 0.1,
+          "on": "last_recorded"
+        }
+      },
+      {
+        "id": "excess-base",
+        "prompt": {
+          "en": "Keep adding base until the pH is above 11.",
+          "hi": "क्षार मिलाते रहें जब तक pH 11 से ज़्यादा न हो जाए।"
+        },
+        "hint": {
+          "en": "Watch the pH reading and the curve.",
+          "hi": "pH रीडिंग और वक्र देखें।"
+        },
+        "check": {
+          "kind": "range",
+          "quantity": "ph",
+          "min": 11
+        }
+      },
+      {
+        "id": "weak-acid-end-point",
+        "prompt": {
+          "en": "Switch to the weak acid. Find its end point with phenolphthalein.",
+          "hi": "दुर्बल अम्ल चुनें। फ़ीनॉल्फ़्थेलिन से उसका अंत बिंदु पता करें।"
+        },
+        "hint": {
+          "en": "Changing the acid starts a new flask. Add drop by drop near the change.",
+          "hi": "अम्ल बदलने से नया फ्लास्क शुरू होता है। रंग बदलने के पास बूँद-बूँद डालें।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "condition",
+              "rule": "analyte",
+              "args": {
+                "is": "weak"
+              }
+            },
+            {
+              "kind": "condition",
+              "rule": "indicator",
+              "args": {
+                "is": "phenolphthalein"
+              }
+            },
+            {
+              "kind": "condition",
+              "rule": "end_point",
+              "quantity": "volume_added"
+            }
+          ]
+        }
+      }
+    ],
+    "readings": [
+      {
+        "name": "volume_added",
+        "unit": "mL",
+        "label": {
+          "en": "Base added",
+          "hi": "मिलाया गया क्षार"
+        }
+      },
+      {
+        "name": "burette_reading",
+        "unit": "mL",
+        "label": {
+          "en": "Burette reading",
+          "hi": "ब्यूरेट रीडिंग"
+        }
+      },
+      {
+        "name": "ph",
+        "unit": "",
+        "label": {
+          "en": "pH",
+          "hi": "pH"
+        }
+      }
+    ],
+    "capabilities": [
+      "tasks",
+      "record",
+      "pause",
+      "set_params",
+      "snapshot",
+      "resize"
+    ],
+    "preferredOrientation": "any",
+    "entry": "index.html",
+    "sizeBytes": 366181,
+    "licence": "owned",
+    "attribution": null,
+    "aspect": "4:3"
+  },
+  {
+    "id": "collision-track",
+    "version": "1.0.1",
+    "title": {
+      "en": "Collision track",
+      "hi": "संघट्ट पथ"
+    },
+    "subject": "phy",
+    "concepts": [
+      "phy.work-energy-power.collisions.core.elastic-inelastic-collisions"
+    ],
+    "tasks": 3,
+    "taskSpecs": [
+      {
+        "id": "equal-masses",
+        "prompt": {
+          "en": "Set both masses to 1 kg, choose an elastic collision and launch cart 1 at 4 m/s. Read the final velocity of cart 2.",
+          "hi": "दोनों द्रव्यमान 1 kg रखिए, प्रत्यास्थ संघट्ट चुनिए और गाड़ी 1 को 4 m/s से चलाइए। गाड़ी 2 का अंतिम वेग पढ़िए।"
+        },
+        "hint": {
+          "en": "Set m1 and m2 to 1 kg, then press Launch and wait for the collision.",
+          "hi": "m1 और m2 को 1 kg रखिए, फिर चलाइए दबाइए और संघट्ट तक रुकिए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mass1",
+              "value": 1,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "mass2",
+              "value": 1,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "v1_initial",
+              "value": 4,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "condition",
+              "rule": "collision",
+              "args": {
+                "is": "elastic"
+              }
+            },
+            {
+              "kind": "target",
+              "quantity": "v2_final",
+              "value": 4,
+              "tolerance": 0.05
+            }
+          ]
+        }
+      },
+      {
+        "id": "light-on-heavy",
+        "prompt": {
+          "en": "Set cart 1 to 1 kg and cart 2 to 3 kg, elastic, 4 m/s. Read the final velocity of cart 1.",
+          "hi": "गाड़ी 1 को 1 kg और गाड़ी 2 को 3 kg रखिए, प्रत्यास्थ, 4 m/s। गाड़ी 1 का अंतिम वेग पढ़िए।"
+        },
+        "hint": {
+          "en": "A negative velocity means cart 1 moves back the way it came.",
+          "hi": "ऋणात्मक वेग का अर्थ है कि गाड़ी 1 जिस ओर से आई थी, उसी ओर वापस जाती है।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mass1",
+              "value": 1,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "mass2",
+              "value": 3,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "v1_initial",
+              "value": 4,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "condition",
+              "rule": "collision",
+              "args": {
+                "is": "elastic"
+              }
+            },
+            {
+              "kind": "target",
+              "quantity": "v1_final",
+              "value": -2,
+              "tolerance": 0.05
+            }
+          ]
+        }
+      },
+      {
+        "id": "stick",
+        "prompt": {
+          "en": "Keep 1 kg and 3 kg at 4 m/s but make the carts stick together. Read the kinetic energy lost.",
+          "hi": "1 kg और 3 kg को 4 m/s पर रखिए पर गाड़ियों को आपस में सटने दीजिए। गतिज ऊर्जा की क्षति पढ़िए।"
+        },
+        "hint": {
+          "en": "Choose \"Carts stick together\", then launch again.",
+          "hi": "\"गाड़ियाँ आपस में सट जाती हैं\" चुनिए, फिर दोबारा चलाइए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mass1",
+              "value": 1,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "mass2",
+              "value": 3,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "v1_initial",
+              "value": 4,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "condition",
+              "rule": "collision",
+              "args": {
+                "is": "stick"
+              }
+            },
+            {
+              "kind": "target",
+              "quantity": "ke_lost",
+              "value": 6,
+              "tolerance": 0.05
+            }
+          ]
+        }
+      }
+    ],
+    "readings": [
+      {
+        "name": "v1_final",
+        "unit": "m/s",
+        "label": {
+          "en": "Cart 1 final velocity v1f",
+          "hi": "गाड़ी 1 का अंतिम वेग v1f"
+        }
+      },
+      {
+        "name": "v2_final",
+        "unit": "m/s",
+        "label": {
+          "en": "Cart 2 final velocity v2f",
+          "hi": "गाड़ी 2 का अंतिम वेग v2f"
+        }
+      },
+      {
+        "name": "ke_lost",
+        "unit": "J",
+        "label": {
+          "en": "Kinetic energy lost",
+          "hi": "गतिज ऊर्जा की क्षति"
+        }
+      },
+      {
+        "name": "momentum",
+        "unit": "kg m/s",
+        "label": {
+          "en": "Total momentum p",
+          "hi": "कुल संवेग p"
+        }
+      },
+      {
+        "name": "kinetic_energy",
+        "unit": "J",
+        "label": {
+          "en": "Total kinetic energy K",
+          "hi": "कुल गतिज ऊर्जा K"
+        }
+      },
+      {
+        "name": "mass1",
+        "unit": "kg",
+        "label": {
+          "en": "Mass of cart 1 m1",
+          "hi": "गाड़ी 1 का द्रव्यमान m1"
+        }
+      },
+      {
+        "name": "mass2",
+        "unit": "kg",
+        "label": {
+          "en": "Mass of cart 2 m2",
+          "hi": "गाड़ी 2 का द्रव्यमान m2"
+        }
+      },
+      {
+        "name": "v1_initial",
+        "unit": "m/s",
+        "label": {
+          "en": "Starting velocity of cart 1 v1",
+          "hi": "गाड़ी 1 का प्रारंभिक वेग v1"
+        }
+      }
+    ],
+    "capabilities": [
+      "tasks",
+      "record",
+      "pause",
+      "set_params",
+      "snapshot",
+      "resize"
+    ],
+    "preferredOrientation": "any",
+    "entry": "index.html",
+    "sizeBytes": 369994,
+    "licence": "owned",
+    "attribution": null,
+    "aspect": "4:3"
+  },
+  {
+    "id": "convex-lens-bench",
+    "version": "1.0.1",
+    "title": {
+      "en": "Optics bench: convex lens",
+      "hi": "प्रकाशिक बेंच: उत्तल लेंस"
+    },
+    "subject": "phy",
+    "concepts": [
+      "phy.ray-optics.spherical-refraction.core.lens-formulae",
+      "phy.ray-optics.spherical-refraction.core.lens-power-combination"
+    ],
+    "tasks": 4,
+    "taskSpecs": [
+      {
+        "id": "between-f-2f-sharp",
+        "prompt": {
+          "en": "Place the object between F₁ and 2F₁. Then move the screen until the image on it is sharp.",
+          "hi": "बिंब को F₁ और 2F₁ के बीच रखें। फिर परदे को तब तक खिसकाएँ जब तक उस पर प्रतिबिंब स्पष्ट न हो जाए।"
+        },
+        "hint": {
+          "en": "Follow the rays to where they meet. Put the screen there.",
+          "hi": "किरणों को देखें कि वे कहाँ मिलती हैं। परदा वहीं रखें।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "condition",
+              "rule": "object_region",
+              "args": {
+                "is": "between_f_2f"
+              },
+              "quantity": "object_distance"
+            },
+            {
+              "kind": "condition",
+              "rule": "screen_sharp",
+              "quantity": "screen_distance"
+            }
+          ]
+        }
+      },
+      {
+        "id": "same-size",
+        "prompt": {
+          "en": "Make a real image that is the same size as the object.",
+          "hi": "बिंब के बराबर साइज़ का वास्तविक प्रतिबिंब बनाएँ।"
+        },
+        "hint": {
+          "en": "Move the object and watch the magnification m.",
+          "hi": "बिंब को खिसकाएँ और आवर्धन m देखें।"
+        },
+        "check": {
+          "kind": "target",
+          "quantity": "magnification",
+          "value": -1,
+          "tolerance": 0.02
+        }
+      },
+      {
+        "id": "virtual-image",
+        "prompt": {
+          "en": "Make a virtual, upright image.",
+          "hi": "आभासी और सीधा प्रतिबिंब बनाएँ।"
+        },
+        "hint": {
+          "en": "Bring the object closer to the lens.",
+          "hi": "बिंब को लेंस के और पास लाएँ।"
+        },
+        "check": {
+          "kind": "condition",
+          "rule": "image_virtual",
+          "quantity": "object_distance"
+        }
+      },
+      {
+        "id": "record-u-v",
+        "prompt": {
+          "en": "Keep the focal length fixed. For three object positions, get a sharp image on the screen and record v each time.",
+          "hi": "फोकस दूरी एक जैसी रखें। बिंब की तीन अलग स्थितियों के लिए परदे पर स्पष्ट प्रतिबिंब लाएँ और हर बार v दर्ज करें।"
+        },
+        "hint": {
+          "en": "A reading counts only when the image on the screen is sharp.",
+          "hi": "रीडिंग तभी गिनी जाती है जब परदे पर प्रतिबिंब स्पष्ट हो।"
+        },
+        "check": {
+          "kind": "readings",
+          "quantity": "image_distance",
+          "count": 3,
+          "distinctBy": "object_distance",
+          "sameBy": [
+            "focal_length"
+          ]
+        }
+      }
+    ],
+    "readings": [
+      {
+        "name": "object_distance",
+        "unit": "cm",
+        "label": {
+          "en": "Object distance u",
+          "hi": "बिंब दूरी u"
+        }
+      },
+      {
+        "name": "focal_length",
+        "unit": "cm",
+        "label": {
+          "en": "Focal length f",
+          "hi": "फोकस दूरी f"
+        }
+      },
+      {
+        "name": "image_distance",
+        "unit": "cm",
+        "label": {
+          "en": "Image distance v",
+          "hi": "प्रतिबिंब दूरी v"
+        }
+      },
+      {
+        "name": "magnification",
+        "unit": "",
+        "label": {
+          "en": "Magnification m",
+          "hi": "आवर्धन m"
+        }
+      },
+      {
+        "name": "screen_distance",
+        "unit": "cm",
+        "label": {
+          "en": "Screen distance",
+          "hi": "परदे की दूरी"
+        }
+      }
+    ],
+    "capabilities": [
+      "tasks",
+      "record",
+      "pause",
+      "set_params",
+      "snapshot",
+      "resize"
+    ],
+    "preferredOrientation": "landscape",
+    "entry": "index.html",
+    "sizeBytes": 368710,
+    "licence": "owned",
+    "attribution": null,
+    "aspect": "16:9"
+  },
+  {
+    "id": "flywheel-cord",
+    "version": "1.0.1",
+    "title": {
+      "en": "Flywheel and cord",
+      "hi": "गतिपालक पहिया और डोरी"
+    },
+    "subject": "phy",
+    "concepts": [
+      "phy.rotational-motion.rotational-dynamics.core.rotational-equations",
+      "phy.rotational-motion.torque-angular-momentum.core.torque",
+      "phy.rotational-motion.moment-of-inertia-topic.core.standard-moments-of-inertia"
+    ],
+    "tasks": 3,
+    "taskSpecs": [
+      {
+        "id": "disc",
+        "prompt": {
+          "en": "Keep a 20 kg disc of radius 0.2 m and pull the cord with 25 N. Read the angular acceleration.",
+          "hi": "20 kg और 0.2 m त्रिज्या की चकती रखिए और डोरी को 25 N से खींचिए। कोणीय त्वरण पढ़िए।"
+        },
+        "hint": {
+          "en": "Choose Disc, with mass 20 kg, radius 0.20 m and pull 25 N, then press Start.",
+          "hi": "चकती चुनिए, द्रव्यमान 20 kg, त्रिज्या 0.20 m और खिंचाव 25 N रखिए, फिर शुरू करें दबाइए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mass",
+              "value": 20,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "radius",
+              "value": 0.2,
+              "tolerance": 0.001
+            },
+            {
+              "kind": "target",
+              "quantity": "pull",
+              "value": 25,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "ring",
+              "value": 0,
+              "tolerance": 0
+            },
+            {
+              "kind": "range",
+              "quantity": "unwound",
+              "min": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "alpha",
+              "value": 12.5,
+              "tolerance": 0.05
+            }
+          ]
+        }
+      },
+      {
+        "id": "energy",
+        "prompt": {
+          "en": "With the same settings, let 2 m of cord unwind from rest. Read the kinetic energy of the wheel.",
+          "hi": "उन्हीं मानों के साथ, विराम से 2 m डोरी खुलने दीजिए। पहिए की गतिज ऊर्जा पढ़िए।"
+        },
+        "hint": {
+          "en": "Set the cord to unwind to 2.0 m and press Start. Wait until the run stops.",
+          "hi": "खुलने वाली डोरी 2.0 m रखिए और शुरू करें दबाइए। रुकने तक प्रतीक्षा कीजिए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "pull",
+              "value": 25,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "unwound",
+              "value": 2,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "kinetic_energy",
+              "value": 50,
+              "tolerance": 0.1
+            }
+          ]
+        }
+      },
+      {
+        "id": "ring",
+        "prompt": {
+          "en": "Switch the wheel to a ring of the same mass and radius and pull with 25 N again. Read the angular acceleration.",
+          "hi": "पहिए को समान द्रव्यमान और त्रिज्या के वलय में बदलिए और फिर 25 N से खींचिए। कोणीय त्वरण पढ़िए।"
+        },
+        "hint": {
+          "en": "Choose Ring. Keep mass 20 kg, radius 0.20 m and pull 25 N, then press Start.",
+          "hi": "वलय चुनिए। द्रव्यमान 20 kg, त्रिज्या 0.20 m और खिंचाव 25 N ही रखिए, फिर शुरू करें दबाइए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mass",
+              "value": 20,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "radius",
+              "value": 0.2,
+              "tolerance": 0.001
+            },
+            {
+              "kind": "target",
+              "quantity": "pull",
+              "value": 25,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "ring",
+              "value": 1,
+              "tolerance": 0
+            },
+            {
+              "kind": "range",
+              "quantity": "unwound",
+              "min": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "alpha",
+              "value": 6.25,
+              "tolerance": 0.05
+            }
+          ]
+        }
+      }
+    ],
+    "readings": [
+      {
+        "name": "torque",
+        "unit": "N m",
+        "label": {
+          "en": "Torque τ = FR",
+          "hi": "बल आघूर्ण τ = FR"
+        }
+      },
+      {
+        "name": "moment_of_inertia",
+        "unit": "kg m²",
+        "label": {
+          "en": "Moment of inertia I",
+          "hi": "जड़त्व आघूर्ण I"
+        }
+      },
+      {
+        "name": "alpha",
+        "unit": "rad/s²",
+        "label": {
+          "en": "Angular acceleration α",
+          "hi": "कोणीय त्वरण α"
+        }
+      },
+      {
+        "name": "unwound",
+        "unit": "m",
+        "label": {
+          "en": "Cord unwound s",
+          "hi": "खुली डोरी s"
+        }
+      },
+      {
+        "name": "omega",
+        "unit": "rad/s",
+        "label": {
+          "en": "Angular speed ω",
+          "hi": "कोणीय चाल ω"
+        }
+      },
+      {
+        "name": "work",
+        "unit": "J",
+        "label": {
+          "en": "Work done W = Fs",
+          "hi": "किया गया कार्य W = Fs"
+        }
+      },
+      {
+        "name": "kinetic_energy",
+        "unit": "J",
+        "label": {
+          "en": "Kinetic energy K = Iω²/2",
+          "hi": "गतिज ऊर्जा K = Iω²/2"
+        }
+      },
+      {
+        "name": "mass",
+        "unit": "kg",
+        "label": {
+          "en": "Mass M",
+          "hi": "द्रव्यमान M"
+        }
+      },
+      {
+        "name": "radius",
+        "unit": "m",
+        "label": {
+          "en": "Radius R",
+          "hi": "त्रिज्या R"
+        }
+      },
+      {
+        "name": "pull",
+        "unit": "N",
+        "label": {
+          "en": "Pull F",
+          "hi": "खिंचाव F"
+        }
+      },
+      {
+        "name": "ring",
+        "unit": "",
+        "label": {
+          "en": "Ring (1) or disc (0)",
+          "hi": "वलय (1) या चकती (0)"
+        }
+      }
+    ],
+    "capabilities": [
+      "tasks",
+      "record",
+      "pause",
+      "set_params",
+      "snapshot",
+      "resize"
+    ],
+    "preferredOrientation": "any",
+    "entry": "index.html",
+    "sizeBytes": 371066,
+    "licence": "owned",
+    "attribution": null,
+    "aspect": "4:3"
+  },
+  {
+    "id": "friction-incline",
+    "version": "1.0.1",
+    "title": {
+      "en": "Friction on a tilted plank",
+      "hi": "झुके तख़्ते पर घर्षण"
+    },
+    "subject": "phy",
+    "concepts": [
+      "phy.laws-of-motion.friction.core.static-kinetic-friction"
+    ],
+    "tasks": 3,
+    "taskSpecs": [
+      {
+        "id": "friction-15",
+        "prompt": {
+          "en": "Raise the plank to 15°. The block stays put. Read the friction force.",
+          "hi": "तख़्ते को 15° तक उठाइए। गुटका स्थिर रहता है। घर्षण बल पढ़िए।"
+        },
+        "hint": {
+          "en": "Keep the mass at 2 kg and μs at 0.5. Set the plank angle to 15.0°.",
+          "hi": "द्रव्यमान 2 kg और μs 0.5 ही रखिए। तख़्ते का कोण 15.0° कीजिए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mass",
+              "value": 2,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "mu_s",
+              "value": 0.5,
+              "tolerance": 0.005
+            },
+            {
+              "kind": "target",
+              "quantity": "gravity",
+              "value": 9.8,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "angle",
+              "value": 15,
+              "tolerance": 0.25
+            },
+            {
+              "kind": "target",
+              "quantity": "friction",
+              "value": 5.07,
+              "tolerance": 0.1
+            }
+          ]
+        }
+      },
+      {
+        "id": "friction-20",
+        "prompt": {
+          "en": "Raise it to 20° and read the friction again.",
+          "hi": "इसे 20° तक उठाकर घर्षण फिर पढ़िए।"
+        },
+        "hint": {
+          "en": "Change only the plank angle, to 20.0°.",
+          "hi": "केवल तख़्ते का कोण बदलकर 20.0° कीजिए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mass",
+              "value": 2,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "mu_s",
+              "value": 0.5,
+              "tolerance": 0.005
+            },
+            {
+              "kind": "target",
+              "quantity": "gravity",
+              "value": 9.8,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "angle",
+              "value": 20,
+              "tolerance": 0.25
+            },
+            {
+              "kind": "target",
+              "quantity": "friction",
+              "value": 6.7,
+              "tolerance": 0.1
+            }
+          ]
+        }
+      },
+      {
+        "id": "slip-angle",
+        "prompt": {
+          "en": "Keep raising it slowly. Read the angle at which the block starts to slide.",
+          "hi": "इसे धीरे-धीरे उठाते रहिए। वह कोण पढ़िए जिस पर गुटका खिसकना शुरू करता है।"
+        },
+        "hint": {
+          "en": "Use the + button next to the plank angle. Stop at the first angle where the block slides.",
+          "hi": "तख़्ते के कोण के पास वाला + बटन दबाइए। उस पहले कोण पर रुकिए जिस पर गुटका खिसकता है।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "mu_s",
+              "value": 0.5,
+              "tolerance": 0.005
+            },
+            {
+              "kind": "target",
+              "quantity": "angle",
+              "value": 26.6,
+              "tolerance": 0.5
+            },
+            {
+              "kind": "target",
+              "quantity": "slipping",
+              "value": 1,
+              "tolerance": 0
+            }
+          ]
+        }
+      }
+    ],
+    "readings": [
+      {
+        "name": "angle",
+        "unit": "°",
+        "label": {
+          "en": "Plank angle θ",
+          "hi": "तख़्ते का कोण θ"
+        }
+      },
+      {
+        "name": "normal_force",
+        "unit": "N",
+        "label": {
+          "en": "Normal force N",
+          "hi": "अभिलंब बल N"
+        }
+      },
+      {
+        "name": "friction",
+        "unit": "N",
+        "label": {
+          "en": "Friction f",
+          "hi": "घर्षण बल f"
+        }
+      },
+      {
+        "name": "limiting_friction",
+        "unit": "N",
+        "label": {
+          "en": "Limiting friction μs N",
+          "hi": "सीमांत घर्षण μs N"
+        }
+      },
+      {
+        "name": "acceleration",
+        "unit": "m/s²",
+        "label": {
+          "en": "Acceleration a",
+          "hi": "त्वरण a"
+        }
+      },
+      {
+        "name": "mass",
+        "unit": "kg",
+        "label": {
+          "en": "Mass m",
+          "hi": "द्रव्यमान m"
+        }
+      },
+      {
+        "name": "mu_s",
+        "unit": "",
+        "label": {
+          "en": "Coefficient of static friction μs",
+          "hi": "स्थैतिक घर्षण गुणांक μs"
+        }
+      },
+      {
+        "name": "gravity",
+        "unit": "m/s²",
+        "label": {
+          "en": "Gravity g",
+          "hi": "गुरुत्वीय त्वरण g"
+        }
+      },
+      {
+        "name": "slipping",
+        "unit": "",
+        "label": {
+          "en": "Block slips (1 yes, 0 no)",
+          "hi": "गुटका खिसकता है (1 हाँ, 0 नहीं)"
+        }
+      }
+    ],
+    "capabilities": [
+      "tasks",
+      "record",
+      "pause",
+      "set_params",
+      "snapshot",
+      "resize"
+    ],
+    "preferredOrientation": "any",
+    "entry": "index.html",
+    "sizeBytes": 366618,
+    "licence": "owned",
+    "attribution": null,
+    "aspect": "4:3"
+  },
+  {
+    "id": "motion-graphs",
+    "version": "1.0.0",
+    "title": {
+      "en": "Motion graphs",
+      "hi": "गति के ग्राफ़"
+    },
+    "subject": "phy",
+    "concepts": [
+      "phy.motion-straight-line.acceleration.core.acceleration-graphs",
+      "phy.motion-straight-line.kinematic-equations.core.equations-of-motion"
+    ],
+    "tasks": 4,
+    "taskSpecs": [
+      {
+        "id": "stop-time",
+        "prompt": {
+          "en": "With u = 10 m/s and a = −2 m/s², stop the clock when the velocity reads zero.",
+          "hi": "u = 10 m/s और a = −2 m/s² के साथ, जब वेग शून्य दिखे तब घड़ी रोकिए।"
+        },
+        "hint": {
+          "en": "Near the end, use Step to move 0.1 s at a time.",
+          "hi": "अंत के पास, 0.1 s करके आगे बढ़ने के लिए एक कदम दबाइए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "initial_velocity",
+              "value": 10,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "acceleration",
+              "value": -2,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "velocity",
+              "value": 0,
+              "tolerance": 0.05
+            },
+            {
+              "kind": "target",
+              "quantity": "time",
+              "value": 5,
+              "tolerance": 0.1
+            }
+          ]
+        }
+      },
+      {
+        "id": "farthest",
+        "prompt": {
+          "en": "Leave the clock where the velocity is zero: the cart is farthest from the start.",
+          "hi": "घड़ी वहीं रहने दीजिए जहाँ वेग शून्य है: गाड़ी आरंभ से सबसे दूर है।"
+        },
+        "hint": {
+          "en": "The x-t curve is at its top where the v-t line crosses zero.",
+          "hi": "जहाँ v-t रेखा शून्य को काटती है, वहाँ x-t वक्र सबसे ऊपर होता है।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "initial_velocity",
+              "value": 10,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "acceleration",
+              "value": -2,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "velocity",
+              "value": 0,
+              "tolerance": 0.05
+            },
+            {
+              "kind": "target",
+              "quantity": "position",
+              "value": 25,
+              "tolerance": 0.5
+            }
+          ]
+        }
+      },
+      {
+        "id": "back-home",
+        "prompt": {
+          "en": "Run on to t = 10 s and read the position.",
+          "hi": "t = 10 s तक चलाइए और स्थिति पढ़िए।"
+        },
+        "hint": {
+          "en": "Move the time slider to the end, or press Play.",
+          "hi": "समय स्लाइडर को अंत तक ले जाइए, या चलाएँ दबाइए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "initial_velocity",
+              "value": 10,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "acceleration",
+              "value": -2,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "time",
+              "value": 10,
+              "tolerance": 0.1
+            },
+            {
+              "kind": "target",
+              "quantity": "position",
+              "value": 0,
+              "tolerance": 0.5
+            }
+          ]
+        }
+      },
+      {
+        "id": "path",
+        "prompt": {
+          "en": "At t = 10 s, compare the displacement with the path length.",
+          "hi": "t = 10 s पर विस्थापन की तुलना पथ-लंबाई से कीजिए।"
+        },
+        "hint": {
+          "en": "Path length adds both shaded areas; displacement adds them with their signs.",
+          "hi": "पथ-लंबाई दोनों छायांकित क्षेत्रफल जोड़ती है; विस्थापन उन्हें चिह्न सहित जोड़ता है।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "initial_velocity",
+              "value": 10,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "acceleration",
+              "value": -2,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "time",
+              "value": 10,
+              "tolerance": 0.1
+            },
+            {
+              "kind": "target",
+              "quantity": "path_length",
+              "value": 50,
+              "tolerance": 0.5
+            }
+          ]
+        }
+      }
+    ],
+    "readings": [
+      {
+        "name": "time",
+        "unit": "s",
+        "label": {
+          "en": "Time t",
+          "hi": "समय t"
+        }
+      },
+      {
+        "name": "position",
+        "unit": "m",
+        "label": {
+          "en": "Position x",
+          "hi": "स्थिति x"
+        }
+      },
+      {
+        "name": "velocity",
+        "unit": "m/s",
+        "label": {
+          "en": "Velocity v",
+          "hi": "वेग v"
+        }
+      },
+      {
+        "name": "acceleration",
+        "unit": "m/s²",
+        "label": {
+          "en": "Acceleration a",
+          "hi": "त्वरण a"
+        }
+      },
+      {
+        "name": "displacement",
+        "unit": "m",
+        "label": {
+          "en": "Displacement",
+          "hi": "विस्थापन"
+        }
+      },
+      {
+        "name": "path_length",
+        "unit": "m",
+        "label": {
+          "en": "Path length",
+          "hi": "पथ-लंबाई"
+        }
+      },
+      {
+        "name": "initial_velocity",
+        "unit": "m/s",
+        "label": {
+          "en": "Initial velocity u",
+          "hi": "प्रारंभिक वेग u"
+        }
+      }
+    ],
+    "capabilities": [
+      "tasks",
+      "record",
+      "pause",
+      "set_params",
+      "snapshot",
+      "resize"
+    ],
+    "preferredOrientation": "any",
+    "entry": "index.html",
+    "sizeBytes": 370293,
+    "licence": "owned",
+    "attribution": null,
+    "aspect": "1:1"
+  },
+  {
+    "id": "ohms-law-circuit",
+    "version": "1.0.1",
+    "title": {
+      "en": "Ohm's law: simple circuit",
+      "hi": "ओम का नियम: सरल परिपथ"
+    },
+    "subject": "phy",
+    "concepts": [
+      "phy.current-electricity.ohms-law.core.ohms-law-def",
+      "phy.current-electricity.resistor-combinations.core.resistors-series-parallel",
+      "phy.current-electricity.cells.core.emf-internal-resistance"
+    ],
+    "tasks": 4,
+    "taskSpecs": [
+      {
+        "id": "current-half-amp",
+        "prompt": {
+          "en": "Make the ammeter read 0.5 A.",
+          "hi": "ऐमीटर में 0.5 A की रीडिंग लाएँ।"
+        },
+        "hint": {
+          "en": "Change the battery voltage or the resistance, and watch the ammeter.",
+          "hi": "बैटरी का विभवांतर या प्रतिरोध बदलें और ऐमीटर देखें।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "condition",
+              "rule": "switch_on"
+            },
+            {
+              "kind": "target",
+              "quantity": "current",
+              "value": 0.5,
+              "tolerance": 0.01
+            }
+          ]
+        }
+      },
+      {
+        "id": "double-current",
+        "prompt": {
+          "en": "Keep the battery voltage the same. Change the resistance so the current doubles.",
+          "hi": "बैटरी का विभवांतर वही रखें। प्रतिरोध ऐसे बदलें कि धारा दोगुनी हो जाए।"
+        },
+        "hint": {
+          "en": "Try making the resistance smaller.",
+          "hi": "प्रतिरोध कम करके देखें।"
+        },
+        "check": {
+          "kind": "ratio",
+          "quantity": "current",
+          "ratio": 2,
+          "tolerance": 0.03,
+          "hold": [
+            "voltage"
+          ]
+        }
+      },
+      {
+        "id": "three-readings",
+        "prompt": {
+          "en": "Keep the resistance fixed. Record the current at three different battery voltages.",
+          "hi": "प्रतिरोध एक जैसा रखें। तीन अलग-अलग विभवांतर पर धारा की रीडिंग दर्ज करें।"
+        },
+        "hint": {
+          "en": "Change only the battery voltage, then tap Record reading each time.",
+          "hi": "केवल बैटरी का विभवांतर बदलें, फिर हर बार रीडिंग दर्ज करें दबाएँ।"
+        },
+        "check": {
+          "kind": "readings",
+          "quantity": "current",
+          "count": 3,
+          "distinctBy": "voltage",
+          "sameBy": [
+            "resistance"
+          ]
+        }
+      },
+      {
+        "id": "parallel-one-amp",
+        "prompt": {
+          "en": "Connect the two resistors in parallel and make the current 1 A.",
+          "hi": "दोनों प्रतिरोधकों को पार्श्वक्रम में जोड़ें और धारा 1 A कीजिए।"
+        },
+        "hint": {
+          "en": "Two resistors in parallel have a smaller total resistance than either one.",
+          "hi": "पार्श्वक्रम में जुड़े दो प्रतिरोधकों का कुल प्रतिरोध हर एक से कम होता है।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "condition",
+              "rule": "arrangement",
+              "args": {
+                "is": "parallel"
+              }
+            },
+            {
+              "kind": "condition",
+              "rule": "switch_on"
+            },
+            {
+              "kind": "target",
+              "quantity": "current",
+              "value": 1,
+              "tolerance": 0.01
+            }
+          ]
+        }
+      }
+    ],
+    "readings": [
+      {
+        "name": "voltage",
+        "unit": "V",
+        "label": {
+          "en": "Battery voltage",
+          "hi": "बैटरी का विभवांतर"
+        }
+      },
+      {
+        "name": "resistance",
+        "unit": "Ω",
+        "label": {
+          "en": "Total resistance",
+          "hi": "कुल प्रतिरोध"
+        }
+      },
+      {
+        "name": "current",
+        "unit": "A",
+        "label": {
+          "en": "Current",
+          "hi": "विद्युत धारा"
+        }
+      },
+      {
+        "name": "terminal_voltage",
+        "unit": "V",
+        "label": {
+          "en": "Terminal voltage",
+          "hi": "टर्मिनल विभवांतर"
+        }
+      }
+    ],
+    "capabilities": [
+      "tasks",
+      "record",
+      "pause",
+      "set_params",
+      "snapshot",
+      "resize"
+    ],
+    "preferredOrientation": "any",
+    "entry": "index.html",
+    "sizeBytes": 368615,
+    "licence": "owned",
+    "attribution": null,
+    "aspect": "4:3"
+  },
+  {
+    "id": "projectile-launcher",
+    "version": "1.0.0",
+    "title": {
+      "en": "Projectile launcher",
+      "hi": "प्रक्षेप्य प्रक्षेपक"
+    },
+    "subject": "phy",
+    "concepts": [
+      "phy.motion-plane.projectile.core.projectile-motion"
+    ],
+    "tasks": 4,
+    "taskSpecs": [
+      {
+        "id": "range-45",
+        "prompt": {
+          "en": "Launch at 20 m/s and 45°. Read the range.",
+          "hi": "20 m/s और 45° पर प्रक्षेपित कीजिए। परास पढ़िए।"
+        },
+        "hint": {
+          "en": "Set the angle to 45°, then press Launch and wait for the ball to land.",
+          "hi": "कोण 45° रखिए, फिर प्रक्षेपित करें दबाइए और गेंद के गिरने तक रुकिए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "launch_speed",
+              "value": 20,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "gravity",
+              "value": 9.8,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "angle",
+              "value": 45,
+              "tolerance": 0.5
+            },
+            {
+              "kind": "target",
+              "quantity": "range",
+              "value": 40.8,
+              "tolerance": 0.5
+            }
+          ]
+        }
+      },
+      {
+        "id": "height-45",
+        "prompt": {
+          "en": "Read the maximum height for the same launch.",
+          "hi": "उसी प्रक्षेपण की अधिकतम ऊँचाई पढ़िए।"
+        },
+        "hint": {
+          "en": "The highest point is where vy reads zero.",
+          "hi": "सबसे ऊँचा बिंदु वहाँ है जहाँ vy शून्य होता है।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "launch_speed",
+              "value": 20,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "gravity",
+              "value": 9.8,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "angle",
+              "value": 45,
+              "tolerance": 0.5
+            },
+            {
+              "kind": "target",
+              "quantity": "max_height",
+              "value": 10.2,
+              "tolerance": 0.2
+            }
+          ]
+        }
+      },
+      {
+        "id": "range-30",
+        "prompt": {
+          "en": "Keep the speed and launch at 30°. Read the range.",
+          "hi": "चाल वही रखकर 30° पर प्रक्षेपित कीजिए। परास पढ़िए।"
+        },
+        "hint": {
+          "en": "Change only the angle, then launch again.",
+          "hi": "केवल कोण बदलिए, फिर दोबारा प्रक्षेपित कीजिए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "launch_speed",
+              "value": 20,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "gravity",
+              "value": 9.8,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "angle",
+              "value": 30,
+              "tolerance": 0.5
+            },
+            {
+              "kind": "target",
+              "quantity": "range",
+              "value": 35.3,
+              "tolerance": 0.5
+            }
+          ]
+        }
+      },
+      {
+        "id": "range-60",
+        "prompt": {
+          "en": "Now launch at 60°. Read the range.",
+          "hi": "अब 60° पर प्रक्षेपित कीजिए। परास पढ़िए।"
+        },
+        "hint": {
+          "en": "Compare this path with the 30° path you kept.",
+          "hi": "इस पथ की तुलना रखे हुए 30° वाले पथ से कीजिए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "target",
+              "quantity": "launch_speed",
+              "value": 20,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "gravity",
+              "value": 9.8,
+              "tolerance": 0.01
+            },
+            {
+              "kind": "target",
+              "quantity": "angle",
+              "value": 60,
+              "tolerance": 0.5
+            },
+            {
+              "kind": "target",
+              "quantity": "range",
+              "value": 35.3,
+              "tolerance": 0.5
+            }
+          ]
+        }
+      }
+    ],
+    "readings": [
+      {
+        "name": "time",
+        "unit": "s",
+        "label": {
+          "en": "Time t",
+          "hi": "समय t"
+        }
+      },
+      {
+        "name": "vx",
+        "unit": "m/s",
+        "label": {
+          "en": "Horizontal velocity vx",
+          "hi": "क्षैतिज वेग vx"
+        }
+      },
+      {
+        "name": "vy",
+        "unit": "m/s",
+        "label": {
+          "en": "Vertical velocity vy",
+          "hi": "ऊर्ध्वाधर वेग vy"
+        }
+      },
+      {
+        "name": "range",
+        "unit": "m",
+        "label": {
+          "en": "Range R",
+          "hi": "परास R"
+        }
+      },
+      {
+        "name": "max_height",
+        "unit": "m",
+        "label": {
+          "en": "Maximum height H",
+          "hi": "अधिकतम ऊँचाई H"
+        }
+      },
+      {
+        "name": "time_of_flight",
+        "unit": "s",
+        "label": {
+          "en": "Time of flight T",
+          "hi": "उड़ान का समय T"
+        }
+      },
+      {
+        "name": "launch_speed",
+        "unit": "m/s",
+        "label": {
+          "en": "Launch speed v0",
+          "hi": "प्रक्षेपण चाल v0"
+        }
+      },
+      {
+        "name": "angle",
+        "unit": "°",
+        "label": {
+          "en": "Launch angle θ",
+          "hi": "प्रक्षेपण कोण θ"
+        }
+      },
+      {
+        "name": "gravity",
+        "unit": "m/s²",
+        "label": {
+          "en": "Gravity g",
+          "hi": "गुरुत्वीय त्वरण g"
+        }
+      }
+    ],
+    "capabilities": [
+      "tasks",
+      "record",
+      "pause",
+      "set_params",
+      "snapshot",
+      "resize"
+    ],
+    "preferredOrientation": "any",
+    "entry": "index.html",
+    "sizeBytes": 370183,
+    "licence": "owned",
+    "attribution": null,
+    "aspect": "4:3"
+  },
+  {
+    "id": "simple-pendulum",
+    "version": "1.0.0",
+    "title": {
+      "en": "Simple pendulum",
+      "hi": "सरल लोलक"
+    },
+    "subject": "phy",
+    "concepts": [
+      "phy.oscillations.simple-pendulum.core.simple-pendulum-period",
+      "phy.oscillations.periodic-motion.core.periodic-motion-def",
+      "phy.gravitation.acceleration-gravity.core.g-variation"
+    ],
+    "tasks": 4,
+    "taskSpecs": [
+      {
+        "id": "period-two-seconds",
+        "prompt": {
+          "en": "On Earth, set the length so the period is 2.0 s.",
+          "hi": "पृथ्वी पर, लंबाई ऐसे रखें कि आवर्तकाल 2.0 s हो।"
+        },
+        "hint": {
+          "en": "A longer pendulum swings more slowly.",
+          "hi": "लंबा लोलक धीरे दोलन करता है।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "condition",
+              "rule": "planet",
+              "args": {
+                "is": "earth"
+              },
+              "quantity": "gravity"
+            },
+            {
+              "kind": "target",
+              "quantity": "period",
+              "value": 2,
+              "tolerance": 0.03
+            }
+          ]
+        }
+      },
+      {
+        "id": "halve-period",
+        "prompt": {
+          "en": "Stay on the same planet. Change the length so the period halves.",
+          "hi": "उसी ग्रह पर रहें। लंबाई ऐसे बदलें कि आवर्तकाल आधा हो जाए।"
+        },
+        "hint": {
+          "en": "Halving the length is not enough. Try shorter.",
+          "hi": "लंबाई आधी करना काफ़ी नहीं है। और छोटी करके देखें।"
+        },
+        "check": {
+          "kind": "ratio",
+          "quantity": "period",
+          "ratio": 0.5,
+          "tolerance": 0.03,
+          "hold": [
+            "gravity"
+          ]
+        }
+      },
+      {
+        "id": "mass-readings",
+        "prompt": {
+          "en": "Keep the length the same. Record the period for two different masses.",
+          "hi": "लंबाई एक जैसी रखें। दो अलग-अलग द्रव्यमानों के लिए आवर्तकाल दर्ज करें।"
+        },
+        "hint": {
+          "en": "Change only the mass, then tap Record reading each time.",
+          "hi": "केवल द्रव्यमान बदलें, फिर हर बार रीडिंग दर्ज करें दबाएँ।"
+        },
+        "check": {
+          "kind": "readings",
+          "quantity": "period",
+          "count": 2,
+          "distinctBy": "mass",
+          "sameBy": [
+            "length",
+            "gravity"
+          ]
+        }
+      },
+      {
+        "id": "moon-two-seconds",
+        "prompt": {
+          "en": "Take the pendulum to the Moon. Make the period 2.0 s there.",
+          "hi": "लोलक को चंद्रमा पर ले जाएँ। वहाँ आवर्तकाल 2.0 s कीजिए।"
+        },
+        "hint": {
+          "en": "Gravity is weaker on the Moon, so you need a shorter string.",
+          "hi": "चंद्रमा पर गुरुत्व कम है, इसलिए छोटी डोरी चाहिए।"
+        },
+        "check": {
+          "kind": "all",
+          "of": [
+            {
+              "kind": "condition",
+              "rule": "planet",
+              "args": {
+                "is": "moon"
+              },
+              "quantity": "gravity"
+            },
+            {
+              "kind": "target",
+              "quantity": "period",
+              "value": 2,
+              "tolerance": 0.03
+            }
+          ]
+        }
+      }
+    ],
+    "readings": [
+      {
+        "name": "length",
+        "unit": "m",
+        "label": {
+          "en": "Length L",
+          "hi": "लंबाई L"
+        }
+      },
+      {
+        "name": "gravity",
+        "unit": "m/s²",
+        "label": {
+          "en": "Gravity g",
+          "hi": "गुरुत्वीय त्वरण g"
+        }
+      },
+      {
+        "name": "amplitude",
+        "unit": "°",
+        "label": {
+          "en": "Amplitude",
+          "hi": "आयाम"
+        }
+      },
+      {
+        "name": "mass",
+        "unit": "kg",
+        "label": {
+          "en": "Mass",
+          "hi": "द्रव्यमान"
+        }
+      },
+      {
+        "name": "period",
+        "unit": "s",
+        "label": {
+          "en": "Period T",
+          "hi": "आवर्तकाल T"
+        }
+      },
+      {
+        "name": "oscillations",
+        "unit": "",
+        "label": {
+          "en": "Oscillations",
+          "hi": "दोलन"
+        }
+      },
+      {
+        "name": "elapsed",
+        "unit": "s",
+        "label": {
+          "en": "Time",
+          "hi": "समय"
+        }
+      }
+    ],
+    "capabilities": [
+      "tasks",
+      "record",
+      "pause",
+      "set_params",
+      "snapshot",
+      "resize"
+    ],
+    "preferredOrientation": "any",
+    "entry": "index.html",
+    "sizeBytes": 365811,
+    "licence": "owned",
+    "attribution": null,
+    "aspect": "4:3"
+  }
+]

@@ -1,0 +1,1116 @@
+{
+  "schema": "media-requests@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "PIB and Government of India calendars; Constitution of India (facts.md S1, S2, S3 of the national and month chapters)",
+      "url": "https://pib.gov.in",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "United Nations, List of International Days and Weeks and UN observances (facts.md S1, S2)",
+      "url": "https://www.un.org/en/observances/list-days-weeks",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "WHO, FAO, UNESCO and UNWTO observance pages (facts.md S3)",
+      "url": "https://www.who.int",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "pyq",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) (facts.md S4)",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:visual-director",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Images reused from the video pipeline: 6 flat cut-paper objects (content-img/a002.png) and the calendar-pad mascot poses from work/images. No new Agnes images were generated. Each picture was checked on a contact sheet: no text, letters or numbers. The original Agnes prompts were not recorded in the video tree, so the brief describes the picture.",
+  "requests": [
+    {
+      "id": "img.gk.important-days.nat.calendar-a1",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot, smiling, arms at its sides. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character with a smiling face.",
+        "hi": "मुस्कुराते चेहरे वाला कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.national-days:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "27b026466591b79b4a10ff6354a4dbc280a8e966aa4b9f63ca5ff859616725da",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7456,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.nat.calendar-a3",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot with a sad face. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character with a sad face.",
+        "hi": "उदास चेहरे वाला कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.national-days:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "b3fc244e444d868fbb2a7302033deb7d6b1c499c78ac773ec57b0beeadaf694c",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7688,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.nat.calendar-a4",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot waving one arm. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character waving.",
+        "hi": "हाथ हिलाता कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.national-days:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "b8221590bd8a4ad50ffb97e3e8c090c1b3bd47471177ea1b80455348859fdc96",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7686,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.nat.object",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A brass bugle with a coral tassel on a dark teal ground. (reused video illustration, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "a brass bugle with a coral tassel"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A brass bugle with a coral tassel.",
+        "hi": "पीतल का बिगुल, जिस पर मूंगिया रंग की झालर है।"
+      },
+      "used_by": [
+        "gk.important-days.national-days:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "8db595187790881185c6c4cb814c8a54be552771f0e79ddbc84b17ee8cbadf8d",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 10266,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.nat.calendar-a5",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot holding up its blank page. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character holding its blank page.",
+        "hi": "अपना खाली पन्ना दिखाता कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.national-days:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a234b7f8783f16867de1a13b1551deb9438253c70ae4bf54b1662a6d2909723b",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7284,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.intl.calendar-a1",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot, smiling, arms at its sides. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character with a smiling face.",
+        "hi": "मुस्कुराते चेहरे वाला कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.international-days:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "27b026466591b79b4a10ff6354a4dbc280a8e966aa4b9f63ca5ff859616725da",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7456,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.intl.calendar-a3",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot with a sad face. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character with a sad face.",
+        "hi": "उदास चेहरे वाला कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.international-days:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "10fc4e337932e03c05a1ccbdd4703188c3f036a008bd47d8ec672e8a06421153",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7644,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.intl.calendar-a4",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot waving one arm. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character waving.",
+        "hi": "हाथ हिलाता कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.international-days:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "668f68c7030f8c6c625bfab46dbfe36ace241038b895cc86718e685603138388",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7672,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.intl.object",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A blue-green globe on a small stand with a coral ring. (reused video illustration, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "a globe on a small stand, with a coral ring"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A globe on a small stand, with a coral ring.",
+        "hi": "स्टैंड पर एक ग्लोब, जिसके चारों ओर मूंगिया रंग का छल्ला है।"
+      },
+      "used_by": [
+        "gk.important-days.international-days:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e2389e3de90584c0084d6f2057a3fc1e87a38be56b904abf57e631653b226b22",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 9048,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.intl.calendar-a5",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot holding up its blank page. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character holding its blank page.",
+        "hi": "अपना खाली पन्ना दिखाता कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.international-days:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c5cbaa2f76ecdddb92c6f36d4a86c95c25a569d242dc022a7701852fe51e7476",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7288,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.theme.calendar-a1",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot, smiling, arms at its sides. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character with a smiling face.",
+        "hi": "मुस्कुराते चेहरे वाला कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.themes-rolling:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "27b026466591b79b4a10ff6354a4dbc280a8e966aa4b9f63ca5ff859616725da",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7456,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.theme.calendar-a3",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot with a sad face. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character with a sad face.",
+        "hi": "उदास चेहरे वाला कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.themes-rolling:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "10fc4e337932e03c05a1ccbdd4703188c3f036a008bd47d8ec672e8a06421153",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7644,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.theme.calendar-a4",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot waving one arm. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character waving.",
+        "hi": "हाथ हिलाता कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.themes-rolling:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "668f68c7030f8c6c625bfab46dbfe36ace241038b895cc86718e685603138388",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7672,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.theme.object",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A small ochre clay pot with a green sprout. (reused video illustration, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "a green sprout growing from an ochre pot"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A green sprout growing from an ochre pot.",
+        "hi": "भूरे-पीले मिट्टी के गमले में हरा अंकुर।"
+      },
+      "used_by": [
+        "gk.important-days.themes-rolling:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e8964c74f3af12dd83fc70701730ae0c4273751a04cb055958daab8b2364e5bb",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 6256,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.theme.calendar-a5",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot holding up its blank page. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character holding its blank page.",
+        "hi": "अपना खाली पन्ना दिखाता कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.themes-rolling:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c5cbaa2f76ecdddb92c6f36d4a86c95c25a569d242dc022a7701852fe51e7476",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7288,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.un.calendar-a1",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot, smiling, arms at its sides. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character with a smiling face.",
+        "hi": "मुस्कुराते चेहरे वाला कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.un-years-decades:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "27b026466591b79b4a10ff6354a4dbc280a8e966aa4b9f63ca5ff859616725da",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7456,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.un.calendar-a3",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot with a sad face. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character with a sad face.",
+        "hi": "उदास चेहरे वाला कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.un-years-decades:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "10fc4e337932e03c05a1ccbdd4703188c3f036a008bd47d8ec672e8a06421153",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7644,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.un.calendar-a4",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot waving one arm. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character waving.",
+        "hi": "हाथ हिलाता कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.un-years-decades:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "668f68c7030f8c6c625bfab46dbfe36ace241038b895cc86718e685603138388",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7672,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.un.object",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "An hourglass with coral caps and ochre sand. (reused video illustration, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "an hourglass with coral caps"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "An hourglass with coral caps.",
+        "hi": "मूंगिया रंग की टोपी वाली रेत-घड़ी।"
+      },
+      "used_by": [
+        "gk.important-days.un-years-decades:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "bbd89ea5b726b4d5ec5c998590cfcf9339978083b26a96bc5a1338a56a65a079",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7680,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.un.calendar-a5",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot holding up its blank page. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character holding its blank page.",
+        "hi": "अपना खाली पन्ना दिखाता कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.un-years-decades:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c5cbaa2f76ecdddb92c6f36d4a86c95c25a569d242dc022a7701852fe51e7476",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7288,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.weeks.calendar-a1",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot, smiling, arms at its sides. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character with a smiling face.",
+        "hi": "मुस्कुराते चेहरे वाला कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.national-weeks:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "27b026466591b79b4a10ff6354a4dbc280a8e966aa4b9f63ca5ff859616725da",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7456,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.weeks.calendar-a3",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot with a sad face. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character with a sad face.",
+        "hi": "उदास चेहरे वाला कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.national-weeks:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "10fc4e337932e03c05a1ccbdd4703188c3f036a008bd47d8ec672e8a06421153",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7644,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.weeks.calendar-a4",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot waving one arm. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character waving.",
+        "hi": "हाथ हिलाता कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.national-weeks:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "668f68c7030f8c6c625bfab46dbfe36ace241038b895cc86718e685603138388",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7672,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.weeks.object",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A stack of three books in coral, ochre and cream. (reused video illustration, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "a stack of three books"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A stack of three books.",
+        "hi": "तीन किताबों का ढेर: मूंगिया, भूरा-पीला और क्रीम रंग।"
+      },
+      "used_by": [
+        "gk.important-days.national-weeks:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "cb0b3e7295eb9bf5c679d5cd033fed7eba2fe777b434784994d35c56547b0363",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8702,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.weeks.calendar-a5",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot holding up its blank page. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character holding its blank page.",
+        "hi": "अपना खाली पन्ना दिखाता कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.national-weeks:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c5cbaa2f76ecdddb92c6f36d4a86c95c25a569d242dc022a7701852fe51e7476",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7288,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.month.calendar-a1",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot, smiling, arms at its sides. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character with a smiling face.",
+        "hi": "मुस्कुराते चेहरे वाला कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.days-by-month:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "27b026466591b79b4a10ff6354a4dbc280a8e966aa4b9f63ca5ff859616725da",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7456,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.month.calendar-a3",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot with a sad face. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character with a sad face.",
+        "hi": "उदास चेहरे वाला कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.days-by-month:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "10fc4e337932e03c05a1ccbdd4703188c3f036a008bd47d8ec672e8a06421153",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7644,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.month.calendar-a4",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot waving one arm. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character waving.",
+        "hi": "हाथ हिलाता कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.days-by-month:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "668f68c7030f8c6c625bfab46dbfe36ace241038b895cc86718e685603138388",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7672,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.month.object",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "An alarm clock with coral bells and a cream face. (reused video illustration, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "an alarm clock with coral bells"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "An alarm clock with coral bells.",
+        "hi": "मूंगिया घंटियों वाली अलार्म घड़ी।"
+      },
+      "used_by": [
+        "gk.important-days.days-by-month:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a7ae22501b275297ea91fe8feebf704bd6ae98f7413d71b12cc783e83468bb5e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 9028,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.gk.important-days.month.calendar-a5",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Calendar-pad mascot holding up its blank page. (reused video still, flat cut-paper style; no text in the picture).",
+      "must_show": [
+        "calendar pad character"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A calendar-pad character holding its blank page.",
+        "hi": "अपना खाली पन्ना दिखाता कैलेंडर पात्र।"
+      },
+      "used_by": [
+        "gk.important-days.days-by-month:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c5cbaa2f76ecdddb92c6f36d4a86c95c25a569d242dc022a7701852fe51e7476",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 7288,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    }
+  ]
+}

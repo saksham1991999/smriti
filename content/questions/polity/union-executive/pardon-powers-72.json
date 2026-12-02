@@ -1,0 +1,652 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "Constitution of India, Article 72 (constitutionofindia.net) [facts.md S1]",
+      "url": "https://www.constitutionofindia.net/articles/article-72-power-of-president-to-grant-pardons-etc-and-to-suspend-remit-or-commute-sentences-in-certain-cases/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "official",
+      "ref": "Constitution of India, Article 161 (constitutionofindia.net) [facts.md S2]",
+      "url": "https://www.constitutionofindia.net/articles/article-161-power-of-governor-to-grant-pardons-etc-and-to-suspend-remit-or-commute-sentences-in-certain-cases/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Maru Ram v. Union of India, decided 11 November 1980 (indiankanoon.org) [facts.md S3]",
+      "url": "https://indiankanoon.org/doc/1222748/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Kehar Singh v. Union of India, decided 16 December 1988, reported AIR 1989 SC 653 (indiankanoon.org) [facts.md S4]",
+      "url": "https://indiankanoon.org/doc/1152284/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Epuru Sudhakar v. Government of A.P., decided 11 October 2006 (indiankanoon.org) [facts.md S5]",
+      "url": "https://indiankanoon.org/doc/758562/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "pyq",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/questions/by-subject/ga.jsonl, not public) [facts.md S6]",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "15 single-answer MCQs for pardon-powers-72. Answers rotate a, b, c, d. Each question cites one fact row. Q10 checks the Maru Ram date against indiankanoon (11 November 1980).",
+  "topic": "polity.union-executive.pardon-powers-72",
+  "questions": [
+    {
+      "id": "q.polity.union-executive.pardon-powers-72.0001",
+      "type": "mcq_single",
+      "concepts": [{ "id": "polity.union-executive.pardon-powers-72.provision.power-72-1", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which article gives the President power to grant pardons, reprieves, respites or remissions?",
+        "hi": "कौन-सा अनुच्छेद राष्ट्रपति को क्षमादान, स्थगन, मोहलत या दंड में कमी देने की शक्ति देता है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Article 72", "hi": "अनुच्छेद 72" } },
+        { "id": "b", "text": { "en": "Article 161", "hi": "अनुच्छेद 161" } },
+        { "id": "c", "text": { "en": "Article 74", "hi": "अनुच्छेद 74" } },
+        { "id": "d", "text": { "en": "Article 76", "hi": "अनुच्छेद 76" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [
+        {
+          "en": "The President's power is in Part V, the Governor's is in Part VI.",
+          "hi": "राष्ट्रपति की शक्ति भाग V में है, राज्यपाल की भाग VI में।"
+        }
+      ],
+      "solution": {
+        "feynman": { "en": "The President's mercy power is Article 72. The Governor's is Article 161.", "hi": "राष्ट्रपति की क्षमा शक्ति अनुच्छेद 72 है। राज्यपाल की अनुच्छेद 161।" },
+        "steps": [{ "en": "Article 72(1) lists pardons, reprieves, respites and remissions.", "hi": "अनुच्छेद 72(1) में क्षमादान, स्थगन, मोहलत और दंड में कमी हैं।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "b", "why": { "en": "161 is the Governor's article with the same forms.", "hi": "161 राज्यपाल का अनुच्छेद है, उन्हीं रूपों के साथ।" } },
+          { "option_id": "c", "why": { "en": "74 is about the Council's advice, not mercy.", "hi": "74 मंत्रिपरिषद की सलाह से संबंधित है, दया से नहीं।" } },
+          { "option_id": "d", "why": { "en": "76 is the Attorney General.", "hi": "76 महान्यायवादी से संबंधित है।" } }
+        ]
+      },
+      "ideal_time_s": 25,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.pardon-powers-72.0002",
+      "type": "mcq_single",
+      "concepts": [{ "id": "polity.union-executive.pardon-powers-72.provision.three-classes", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which of these is NOT one of the three classes of case in Article 72(1)?",
+        "hi": "इनमें से कौन-सा अनुच्छेद 72(1) के तीन वर्गों में शामिल नहीं है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "A sentence passed by a court martial", "hi": "सैन्य न्यायालय द्वारा दी गई सज़ा" } },
+        { "id": "b", "text": { "en": "A non-death sentence for an offence under a State law on a State subject", "hi": "राज्य विषय पर राज्य विधि के अपराध की गैर-मृत्युदंड सज़ा" } },
+        { "id": "c", "text": { "en": "Any sentence of death", "hi": "कोई भी मृत्युदंड" } },
+        { "id": "d", "text": { "en": "A sentence for an offence against a Union law on a Union executive matter", "hi": "संघ कार्यपालिका के विषय की संघ विधि के अपराध की सज़ा" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        {
+          "en": "Three classes: court martial, Union-law offence, death sentence.",
+          "hi": "तीन वर्ग: सैन्य न्यायालय, संघ विधि का अपराध, मृत्युदंड।"
+        }
+      ],
+      "solution": {
+        "feynman": { "en": "Article 72 covers three kinds of case. A State-law offence that is not a death sentence is not one of them.", "hi": "अनुच्छेद 72 तीन प्रकार के मामलों को कवर करता है। राज्य विधि का वह अपराध जो मृत्युदंड नहीं है, उनमें नहीं है।" },
+        "steps": [{ "en": "The three classes are court martial, Union-law offence, and every death sentence. Option b is outside all three.", "hi": "तीन वर्ग हैं: सैन्य न्यायालय, संघ विधि का अपराध, और हर मृत्युदंड। विकल्प b इन तीनों के बाहर है।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "A court martial sentence is the first class.", "hi": "सैन्य न्यायालय की सज़ा पहला वर्ग है।" } },
+          { "option_id": "c", "why": { "en": "Every death sentence is the third class, even under a State law.", "hi": "हर मृत्युदंड तीसरा वर्ग है, राज्य विधि के अंतर्गत भी।" } },
+          { "option_id": "d", "why": { "en": "A Union-law offence is the second class.", "hi": "संघ विधि का अपराध दूसरा वर्ग है।" } }
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.pardon-powers-72.0003",
+      "type": "mcq_single",
+      "concepts": [{ "id": "polity.union-executive.pardon-powers-72.savings.governor-death-72-3", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Can a Governor pardon a death sentence under Article 161?",
+        "hi": "क्या राज्यपाल अनुच्छेद 161 के अंतर्गत मृत्युदंड को क्षमा कर सकता है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Yes, fully, under Article 161", "hi": "हाँ, अनुच्छेद 161 के अंतर्गत पूरी तरह" } },
+        { "id": "b", "text": { "en": "Yes, but only with the Chief Minister's consent", "hi": "हाँ, पर केवल मुख्यमंत्री की सहमति से" } },
+        { "id": "c", "text": { "en": "No. Article 161 has no death sentence clause; Article 72(3) preserves only a statutory power to suspend, remit or commute", "hi": "नहीं। अनुच्छेद 161 में मृत्युदंड वाला खंड नहीं है; अनुच्छेद 72(3) केवल वैधानिक निलंबन, कमी या बदलाव की शक्ति बनाए रखता है" } },
+        { "id": "d", "text": { "en": "Only the Supreme Court can pardon it", "hi": "केवल उच्चतम न्यायालय उसे क्षमा कर सकता है" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        {
+          "en": "Check whether Article 161 has a death sentence clause. It does not.",
+          "hi": "जाँचें कि अनुच्छेद 161 में मृत्युदंड वाला खंड है या नहीं। नहीं है।"
+        }
+      ],
+      "solution": {
+        "feynman": { "en": "The Governor cannot pardon a death sentence. He only has a saved statutory power to suspend, remit or commute it.", "hi": "राज्यपाल मृत्युदंड को क्षमा नहीं कर सकता। उसके पास केवल सुरक्षित वैधानिक शक्ति है कि वह उसे निलंबित, कम या बदल सके।" },
+        "steps": [
+          { "en": "Article 161 gives the same five forms but has no death sentence clause.", "hi": "अनुच्छेद 161 में वही पाँच रूप हैं, पर मृत्युदंड वाला खंड नहीं है।" },
+          { "en": "Article 72(3) preserves a statutory power to suspend, remit or commute a death sentence.", "hi": "अनुच्छेद 72(3) मृत्युदंड को निलंबित, कम या बदलने की वैधानिक शक्ति बनाए रखता है।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "This is the common error; 161 has no death clause.", "hi": "यह सामान्य गलती है; 161 में मृत्युदंड वाला खंड नहीं है।" } },
+          { "option_id": "b", "why": { "en": "No consent of a Chief Minister is in the article.", "hi": "अनुच्छेद में मुख्यमंत्री की सहमति का कोई प्रावधान नहीं है।" } },
+          { "option_id": "d", "why": { "en": "The Supreme Court has no pardon power under Article 72 or 161.", "hi": "अनुच्छेद 72 या 161 के अंतर्गत उच्चतम न्यायालय के पास क्षमा की शक्ति नहीं है।" } }
+        ]
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.pardon-powers-72.0004",
+      "type": "mcq_single",
+      "concepts": [{ "id": "polity.union-executive.pardon-powers-72.forms.five-relief", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "A pardon differs from a remission because a pardon:",
+        "hi": "क्षमादान दंड में कमी से किस प्रकार भिन्न है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Lowers the amount of punishment only", "hi": "केवल दंड की मात्रा घटाता है" } },
+        { "id": "b", "text": { "en": "Suspends execution for a time", "hi": "कुछ समय के लिए निष्पादन रोकता है" } },
+        { "id": "c", "text": { "en": "Substitutes a lighter punishment", "hi": "कम कठोर दंड से बदलता है" } },
+        { "id": "d", "text": { "en": "Removes both the conviction and the sentence", "hi": "दोषसिद्धि और दंडादेश, दोनों हटाता है" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [
+        {
+          "en": "A remission lowers the amount; the conviction stands.",
+          "hi": "दंड में कमी मात्रा घटाती है; दोषसिद्धि बनी रहती है।"
+        }
+      ],
+      "solution": {
+        "feynman": { "en": "A pardon wipes the conviction and the sentence. A remission only reduces the sentence.", "hi": "क्षमादान दोषसिद्धि और दंड, दोनों मिटाता है। दंड में कमी केवल दंड घटाती है।" },
+        "steps": [{ "en": "Pardon: conviction and sentence removed. Remission: quantum reduced, conviction stands.", "hi": "क्षमादान: दोषसिद्धि और दंड हटते हैं। दंड में कमी: मात्रा घटती है, दोषसिद्धि बनी रहती है।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "This describes a remission.", "hi": "यह दंड में कमी का वर्णन है।" } },
+          { "option_id": "b", "why": { "en": "This describes a reprieve.", "hi": "यह स्थगन का वर्णन है।" } },
+          { "option_id": "c", "why": { "en": "This describes a commutation.", "hi": "यह सज़ा के बदलाव का वर्णन है।" } }
+        ]
+      },
+      "ideal_time_s": 25,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.pardon-powers-72.0005",
+      "type": "mcq_single",
+      "concepts": [{ "id": "polity.union-executive.pardon-powers-72.forms.five-relief", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which form substitutes a lighter punishment for the sentence?",
+        "hi": "कौन-सा रूप दंड को कम कठोर दंड से बदलता है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Commutation", "hi": "सज़ा का बदलाव (commutation)" } },
+        { "id": "b", "text": { "en": "Remission", "hi": "दंड में कमी (remission)" } },
+        { "id": "c", "text": { "en": "Reprieve", "hi": "स्थगन (reprieve)" } },
+        { "id": "d", "text": { "en": "Respite", "hi": "मोहलत (respite)" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [
+        {
+          "en": "The verb is commute: to change one punishment into another.",
+          "hi": "क्रिया commute है: एक दंड को दूसरे से बदलना।"
+        }
+      ],
+      "solution": {
+        "feynman": { "en": "Commute means swap. Remit means reduce.", "hi": "Commute का अर्थ है बदलना। Remit का अर्थ है घटाना।" },
+        "steps": [{ "en": "Commutation substitutes a lighter punishment (Article 72(1)).", "hi": "सज़ा का बदलाव कम कठोर दंड से बदलता है (अनुच्छेद 72(1))।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "b", "why": { "en": "Remission reduces the quantum; it does not substitute.", "hi": "दंड में कमी मात्रा घटाती है; वह बदलती नहीं।" } },
+          { "option_id": "c", "why": { "en": "Reprieve suspends execution temporarily.", "hi": "स्थगन निष्पादन को अस्थायी रूप से रोकता है।" } },
+          { "option_id": "d", "why": { "en": "Respite postpones execution.", "hi": "मोहलत निष्पादन को टालती है।" } }
+        ]
+      },
+      "ideal_time_s": 20,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.pardon-powers-72.0006",
+      "type": "mcq_single",
+      "concepts": [{ "id": "polity.union-executive.pardon-powers-72.forms.five-relief", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which form temporarily suspends the execution of a sentence?",
+        "hi": "कौन-सा रूप दंड के निष्पादन को अस्थायी रूप से रोकता है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Pardon", "hi": "क्षमादान" } },
+        { "id": "b", "text": { "en": "Reprieve", "hi": "स्थगन (reprieve)" } },
+        { "id": "c", "text": { "en": "Remission", "hi": "दंड में कमी (remission)" } },
+        { "id": "d", "text": { "en": "Commutation", "hi": "सज़ा का बदलाव (commutation)" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        {
+          "en": "Reprieve is a temporary stay. Respite is a postponement.",
+          "hi": "स्थगन अस्थायी रोक है। मोहलत टालना है।"
+        }
+      ],
+      "solution": {
+        "feynman": { "en": "A reprieve is a temporary stop on carrying out the sentence.", "hi": "स्थगन दंड को लागू करने पर अस्थायी रोक है।" },
+        "steps": [{ "en": "Reprieve suspends execution temporarily (Article 72(1) and facts F49106).", "hi": "स्थगन निष्पादन को अस्थायी रूप से रोकता है (अनुच्छेद 72(1) और तथ्य F49106)।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "A pardon removes the conviction; it is not a stay.", "hi": "क्षमादान दोषसिद्धि हटाता है; वह रोक नहीं है।" } },
+          { "option_id": "c", "why": { "en": "Remission lowers the quantum.", "hi": "दंड में कमी मात्रा घटाती है।" } },
+          { "option_id": "d", "why": { "en": "Commutation substitutes a lighter punishment.", "hi": "सज़ा का बदलाव कम कठोर दंड से बदलता है।" } }
+        ]
+      },
+      "ideal_time_s": 25,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.pardon-powers-72.0007",
+      "type": "mcq_single",
+      "concepts": [{ "id": "polity.union-executive.pardon-powers-72.governor.article-161", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which authority holds the power under Article 161?",
+        "hi": "अनुच्छेद 161 की शक्ति किसके पास है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "The President", "hi": "राष्ट्रपति" } },
+        { "id": "b", "text": { "en": "The Chief Minister", "hi": "मुख्यमंत्री" } },
+        { "id": "c", "text": { "en": "The Governor", "hi": "राज्यपाल" } },
+        { "id": "d", "text": { "en": "The Attorney General", "hi": "महान्यायवादी" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        {
+          "en": "Article 161 is the State counterpart of Article 72.",
+          "hi": "अनुच्छेद 161, अनुच्छेद 72 का राज्य समकक्ष है।"
+        }
+      ],
+      "solution": {
+        "feynman": { "en": "State level: the Governor. Union level: the President.", "hi": "राज्य स्तर पर: राज्यपाल। संघ स्तर पर: राष्ट्रपति।" },
+        "steps": [{ "en": "Article 161 gives the Governor the power to grant pardons and related relief for State-law offences.", "hi": "अनुच्छेद 161 राज्य विधि के अपराधों में राज्यपाल को क्षमादान और संबंधित राहत देता है।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "The President holds the power under Article 72.", "hi": "राष्ट्रपति के पास शक्ति अनुच्छेद 72 में है।" } },
+          { "option_id": "b", "why": { "en": "The Chief Minister has no pardon power under Article 161.", "hi": "अनुच्छेद 161 में मुख्यमंत्री की क्षमा शक्ति नहीं है।" } },
+          { "option_id": "d", "why": { "en": "The Attorney General advises; he does not pardon.", "hi": "महान्यायवादी परामर्श देता है; क्षमा नहीं करता।" } }
+        ]
+      },
+      "ideal_time_s": 20,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.pardon-powers-72.0008",
+      "type": "mcq_single",
+      "concepts": [{ "id": "polity.union-executive.pardon-powers-72.savings.court-martial-72-2", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Article 72(2) preserves a power for:",
+        "hi": "अनुच्छेद 72(2) किसके लिए शक्ति बनाए रखता है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "The Governor over a death sentence", "hi": "मृत्युदंड पर राज्यपाल के लिए" } },
+        { "id": "b", "text": { "en": "The Supreme Court in review petitions", "hi": "पुनर्विचार याचिका में उच्चतम न्यायालय के लिए" } },
+        { "id": "c", "text": { "en": "The Chief Justice of India", "hi": "भारत के मुख्य न्यायाधीश के लिए" } },
+        { "id": "d", "text": { "en": "An officer of the armed forces, for court martial sentences", "hi": "सशस्त्र बलों के अधिकारी के लिए, सैन्य न्यायालय की सज़ा पर" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [
+        {
+          "en": "Clause (2) is about court martial, not about the Governor.",
+          "hi": "खंड (2) सैन्य न्यायालय से संबंधित है, राज्यपाल से नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": { "en": "Article 72(2) keeps a military officer's older power over a court martial sentence.", "hi": "अनुच्छेद 72(2) सैन्य न्यायालय की सज़ा पर सैन्य अधिकारी की पुरानी शक्ति बनाए रखता है।" },
+        "steps": [{ "en": "Article 72(2) preserves the power conferred by law on an officer of the armed forces to suspend, remit or commute a court martial sentence.", "hi": "अनुच्छेद 72(2) विधि द्वारा सशस्त्र बलों के अधिकारी को दी गई सैन्य न्यायालय की सज़ा को निलंबित, कम या बदलने की शक्ति बनाए रखता है।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "This is clause (3), about death sentences.", "hi": "यह खंड (3) है, मृत्युदंड के बारे में।" } },
+          { "option_id": "b", "why": { "en": "Article 72 does not concern review petitions.", "hi": "अनुच्छेद 72 पुनर्विचार याचिकाओं से संबंधित नहीं है।" } },
+          { "option_id": "c", "why": { "en": "The Chief Justice has no role in clause (2).", "hi": "खंड (2) में मुख्य न्यायाधीश की कोई भूमिका नहीं है।" } }
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.pardon-powers-72.0009",
+      "type": "mcq_single",
+      "concepts": [{ "id": "polity.union-executive.pardon-powers-72.review.maru-ram", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which case held that religion, caste, colour and political loyalty are irrelevant to a pardon decision?",
+        "hi": "किस मामले में कहा गया कि क्षमादान निर्णय में धर्म, जाति, रंग और राजनीतिक निष्ठा अप्रासंगिक हैं?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Maru Ram v. Union of India", "hi": "मारू राम बनाम भारत संघ" } },
+        { "id": "b", "text": { "en": "Shamsher Singh v. State of Punjab", "hi": "शमशेर सिंह बनाम पंजाब राज्य" } },
+        { "id": "c", "text": { "en": "S.R. Bommai v. Union of India", "hi": "एस. आर. बोम्मई बनाम भारत संघ" } },
+        { "id": "d", "text": { "en": "Kehar Singh v. Union of India", "hi": "केहर सिंह बनाम भारत संघ" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [
+        {
+          "en": "The case decided in 1980 on the advice of the Council of Ministers.",
+          "hi": "1980 में मंत्रिपरिषद की सलाह पर निर्णीत मामला।"
+        }
+      ],
+      "solution": {
+        "feynman": { "en": "Maru Ram: the pardon is given on advice, and bad reasons like caste or religion are out.", "hi": "मारू राम: क्षमादान सलाह पर होता है, और जाति या धर्म जैसे गलत कारण बाहर हैं।" },
+        "steps": [{ "en": "Maru Ram v. Union of India, 11 November 1980 (facts row F49107).", "hi": "मारू राम बनाम भारत संघ, 11 नवंबर 1980 (तथ्य F49107)।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "b", "why": { "en": "Shamsher Singh (1974) concerns the Council's advice and a caretaker idea.", "hi": "शमशेर सिंह (1974) मंत्रिपरिषद की सलाह और कार्यवाहक सरकार से संबंधित है।" } },
+          { "option_id": "c", "why": { "en": "Bommai (1994) concerns Article 356.", "hi": "बोम्मई (1994) अनुच्छेद 356 से संबंधित है।" } },
+          { "option_id": "d", "why": { "en": "Kehar Singh (1988) concerns review on merits.", "hi": "केहर सिंह (1988) गुण-दोष पर पुनर्विचार से संबंधित है।" } }
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.pardon-powers-72.0010",
+      "type": "mcq_single",
+      "concepts": [{ "id": "polity.union-executive.pardon-powers-72.review.maru-ram", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "On what date did the Supreme Court decide Maru Ram v. Union of India?",
+        "hi": "उच्चतम न्यायालय ने मारू राम बनाम भारत संघ किस तिथि को निर्णीत किया?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "23 August 1974", "hi": "23 अगस्त 1974" } },
+        { "id": "b", "text": { "en": "11 November 1980", "hi": "11 नवंबर 1980" } },
+        { "id": "c", "text": { "en": "11 October 2006", "hi": "11 अक्तूबर 2006" } },
+        { "id": "d", "text": { "en": "11 March 1994", "hi": "11 मार्च 1994" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        {
+          "en": "Match the case name first, then its date. Each case has one date in the facts.",
+          "hi": "पहले मामले का नाम मिलाएँ, फिर उसकी तिथि। हर मामले की तथ्यों में एक ही तिथि है।"
+        }
+      ],
+      "solution": {
+        "feynman": { "en": "Maru Ram was decided on 11 November 1980. The other dates are other famous cases.", "hi": "मारू राम 11 नवंबर 1980 को निर्णीत हुआ। अन्य तिथियाँ अन्य प्रसिद्ध मामलों की हैं।" },
+        "steps": [{ "en": "Checked against indiankanoon.org (Maru Ram v. Union of India, 11 November 1980).", "hi": "indiankanoon.org से जाँचा गया (मारू राम बनाम भारत संघ, 11 नवंबर 1980)।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "23 August 1974 is Shamsher Singh.", "hi": "23 अगस्त 1974 शमशेर सिंह की तिथि है।" } },
+          { "option_id": "c", "why": { "en": "11 October 2006 is Epuru Sudhakar.", "hi": "11 अक्तूबर 2006 एपुरु सुधाकर की तिथि है।" } },
+          { "option_id": "d", "why": { "en": "11 March 1994 is S.R. Bommai.", "hi": "11 मार्च 1994 एस. आर. बोम्मई की तिथि है।" } }
+        ]
+      },
+      "ideal_time_s": 25,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.pardon-powers-72.0011",
+      "type": "mcq_single",
+      "concepts": [{ "id": "polity.union-executive.pardon-powers-72.review.kehar-singh", "weight": 1 }],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "In Kehar Singh v. Union of India, the court held that an Article 72 order:",
+        "hi": "केहर सिंह बनाम भारत संघ में न्यायालय ने कहा कि अनुच्छेद 72 का आदेश:"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Is fully reviewable on its merits", "hi": "गुण-दोष पर पूरी तरह पुनर्विचार योग्य है" } },
+        { "id": "b", "text": { "en": "Is immune from any judicial scrutiny", "hi": "किसी भी न्यायिक जाँच से पूरी तरह मुक्त है" } },
+        { "id": "c", "text": { "en": "Is not reviewable on its merits, but the court may see whether it falls within the article", "hi": "गुण-दोष पर पुनर्विचार योग्य नहीं है, पर न्यायालय देख सकता है कि यह अनुच्छेद के दायरे में है या नहीं" } },
+        { "id": "d", "text": { "en": "Must come with published guidelines", "hi": "प्रकाशित दिशानिर्देशों के साथ आना चाहिए" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        {
+          "en": "Two parts: no merits review, but a check that the order is within the article.",
+          "hi": "दो भाग: गुण-दोष पर पुनर्विचार नहीं, पर यह जाँच कि आदेश अनुच्छेद के दायरे में है।"
+        }
+      ],
+      "solution": {
+        "feynman": { "en": "The court will not judge whether the mercy was right. It will judge only whether the order is within the article.", "hi": "न्यायालय यह नहीं आँकेगा कि दया सही थी। वह केवल यह आँकेगा कि आदेश अनुच्छेद के दायरे में है।" },
+        "steps": [{ "en": "Kehar Singh: not open to review on its merits; the court may still examine whether the order falls within the article (F49108).", "hi": "केहर सिंह: गुण-दोष पर पुनर्विचार नहीं; न्यायालय फिर भी देख सकता है कि आदेश अनुच्छेद के दायरे में है (F49108)।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Full merits review is the wrong extreme.", "hi": "गुण-दोष पर पूरा पुनर्विचार गलत छोर है।" } },
+          { "option_id": "b", "why": { "en": "The court can still check whether the order is within the article.", "hi": "न्यायालय अब भी जाँच सकता है कि आदेश अनुच्छेद के दायरे में है।" } },
+          { "option_id": "d", "why": { "en": "No guidelines need be laid down, per Kehar Singh.", "hi": "केहर सिंह के अनुसार दिशानिर्देश बनाना आवश्यक नहीं।" } }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.pardon-powers-72.0012",
+      "type": "mcq_single",
+      "concepts": [{ "id": "polity.union-executive.pardon-powers-72.review.epuru-sudhakar", "weight": 1 }],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "How many grounds did Epuru Sudhakar list for challenging an Article 72 or Article 161 order?",
+        "hi": "एपुरु सुधाकर में अनुच्छेद 72 या अनुच्छेद 161 के आदेश को चुनौती देने के कितने आधार बताए गए?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Three", "hi": "तीन" } },
+        { "id": "b", "text": { "en": "Four", "hi": "चार" } },
+        { "id": "c", "text": { "en": "Six", "hi": "छह" } },
+        { "id": "d", "text": { "en": "Five", "hi": "पाँच" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [
+        {
+          "en": "Count: application of mind, mala fides, extraneous considerations, exclusion of relevant material, arbitrariness.",
+          "hi": "गिनें: विवेक का प्रयोग, दुर्भावना, बाहरी विचार, प्रासंगिक सामग्री का छूटना, मनमानापन।"
+        }
+      ],
+      "solution": {
+        "feynman": { "en": "Five grounds. Count them on your fingers.", "hi": "पाँच आधार। उँगलियों पर गिनें।" },
+        "steps": [{ "en": "Epuru Sudhakar lists five grounds (facts row F49109).", "hi": "एपुरु सुधाकर में पाँच आधार हैं (तथ्य F49109)।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Three is not in the list.", "hi": "तीन सूची में नहीं है।" } },
+          { "option_id": "b", "why": { "en": "Four would drop one of the five.", "hi": "चार में से एक आधार छूट जाएगा।" } },
+          { "option_id": "c", "why": { "en": "Six adds a ground that is not listed.", "hi": "छह में एक ऐसा आधार जुड़ेगा जो सूची में नहीं है।" } }
+        ]
+      },
+      "ideal_time_s": 25,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.pardon-powers-72.0013",
+      "type": "mcq_single",
+      "concepts": [{ "id": "polity.union-executive.pardon-powers-72.review.epuru-sudhakar", "weight": 1 }],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which of these is NOT one of the five grounds for challenging a pardon order?",
+        "hi": "इनमें से कौन-सा क्षमादान आदेश को चुनौती देने के पाँच आधारों में शामिल नहीं है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "The convict was not told the reasons for the order", "hi": "दोषी को आदेश के कारण नहीं बताए गए" } },
+        { "id": "b", "text": { "en": "Mala fides", "hi": "दुर्भावना (mala fides)" } },
+        { "id": "c", "text": { "en": "Extraneous or irrelevant considerations", "hi": "बाहरी या अप्रासंगिक विचार" } },
+        { "id": "d", "text": { "en": "Arbitrariness", "hi": "मनमानापन" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [
+        {
+          "en": "Kehar Singh says reasons need not be conveyed to the convict.",
+          "hi": "केहर सिंह कहता है कि दोषी को कारण बताना आवश्यक नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": { "en": "Not telling the convict the reasons is not a ground to attack the order.", "hi": "दोषी को कारण न बताना आदेश पर हमले का आधार नहीं है।" },
+        "steps": [{ "en": "Kehar Singh: reasons need not be conveyed to the convict (F49108). The five Epuru grounds (F49109) do not include it.", "hi": "केहर सिंह: दोषी को कारण बताना आवश्यक नहीं (F49108)। एपुरु सुधाकर के पाँच आधारों (F49109) में यह शामिल नहीं है।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "b", "why": { "en": "Mala fides is one of the five grounds.", "hi": "दुर्भावना पाँच आधारों में से एक है।" } },
+          { "option_id": "c", "why": { "en": "Extraneous or irrelevant considerations is one of the five grounds.", "hi": "बाहरी या अप्रासंगिक विचार पाँच आधारों में से एक है।" } },
+          { "option_id": "d", "why": { "en": "Arbitrariness is one of the five grounds.", "hi": "मनमानापन पाँच आधारों में से एक है।" } }
+        ]
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.pardon-powers-72.0014",
+      "type": "mcq_single",
+      "concepts": [{ "id": "polity.union-executive.pardon-powers-72.governor.article-161", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which feature is in Article 72 but NOT in Article 161?",
+        "hi": "कौन-सी विशेषता अनुच्छेद 72 में है पर अनुच्छेद 161 में नहीं?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Remission", "hi": "दंड में कमी (remission)" } },
+        { "id": "b", "text": { "en": "The court martial class of case", "hi": "सैन्य न्यायालय वाला वर्ग" } },
+        { "id": "c", "text": { "en": "Commutation", "hi": "सज़ा का बदलाव (commutation)" } },
+        { "id": "d", "text": { "en": "Respite", "hi": "मोहलत (respite)" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        {
+          "en": "Article 161 has no court martial clause and no death sentence clause.",
+          "hi": "अनुच्छेद 161 में सैन्य न्यायालय वाला खंड और मृत्युदंड वाला खंड नहीं है।"
+        }
+      ],
+      "solution": {
+        "feynman": { "en": "The five forms are shared. The court martial clause is not.", "hi": "पाँच रूप समान हैं। सैन्य न्यायालय वाला खंड समान नहीं है।" },
+        "steps": [{ "en": "Article 161 gives the same five forms as Article 72(1), but has no court martial clause and no death sentence clause (F49105).", "hi": "अनुच्छेद 161 में अनुच्छेद 72(1) के समान पाँच रूप हैं, पर सैन्य न्यायालय और मृत्युदंड वाला खंड नहीं है (F49105)।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Remission is one of the five forms in both articles.", "hi": "दंड में कमी दोनों अनुच्छेदों के पाँच रूपों में है।" } },
+          { "option_id": "c", "why": { "en": "Commutation is one of the five forms in both articles.", "hi": "सज़ा का बदलाव दोनों अनुच्छेदों के पाँच रूपों में है।" } },
+          { "option_id": "d", "why": { "en": "Respite is one of the five forms in both articles.", "hi": "मोहलत दोनों अनुच्छेदों के पाँच रूपों में है।" } }
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.pardon-powers-72.0015",
+      "type": "mcq_single",
+      "concepts": [{ "id": "polity.union-executive.pardon-powers-72.context.not-precedent", "weight": 1 }],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "What does a mercy order under Article 72 create?",
+        "hi": "अनुच्छेद 72 के अंतर्गत दया आदेश क्या बनाता है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "A binding precedent for all courts", "hi": "सभी न्यायालयों के लिए बाध्यकारी नज़ीर" } },
+        { "id": "b", "text": { "en": "A persuasive precedent for the same crime", "hi": "उसी अपराध के लिए प्रेरक नज़ीर" } },
+        { "id": "c", "text": { "en": "No precedent; it decides only the individual case", "hi": "कोई नज़ीर नहीं; केवल व्यक्तिगत मामला तय करता है" } },
+        { "id": "d", "text": { "en": "A new law for the State", "hi": "राज्य के लिए नया कानून" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        {
+          "en": "A pardon order is an executive act, not a judicial decision.",
+          "hi": "क्षमादान आदेश कार्यपालिका का कार्य है, न्यायिक निर्णय नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": { "en": "A pardon is an executive act. It helps one person and binds nobody else.", "hi": "क्षमादान कार्यपालिका का कार्य है। यह एक व्यक्ति की मदद करता है और किसी और को बाध्य नहीं करता।" },
+        "steps": [{ "en": "The order is an executive act, not a judicial decision, so it creates no precedent (F49112).", "hi": "आदेश कार्यपालिका का कार्य है, न्यायिक निर्णय नहीं, इसलिए कोई नज़ीर नहीं बनता (F49112)।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Only a court judgment binds other courts.", "hi": "केवल न्यायालय का निर्णय अन्य न्यायालयों को बाँधता है।" } },
+          { "option_id": "b", "why": { "en": "A pardon creates no precedent of any kind.", "hi": "क्षमादान किसी भी प्रकार की नज़ीर नहीं बनाता।" } },
+          { "option_id": "d", "why": { "en": "A pardon order is not legislation.", "hi": "क्षमादान आदेश विधान नहीं है।" } }
+        ]
+      },
+      "ideal_time_s": 25,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    }
+  ]
+}

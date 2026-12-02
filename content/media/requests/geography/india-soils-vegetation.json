@@ -1,0 +1,639 @@
+{
+  "schema": "media-requests@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Agnes AI (agnes-image-2.1-flash), generated for this topic on 2026-11-08; the exact prompt is inside each request brief. No stills existed in subjects/06-geography/09-india-soils-vegetation/01-indian-soils (index.json only)."
+    },
+    {
+      "kind": "other",
+      "ref": "Agnes AI (agnes-image-2.1-flash), generated for the natural-vegetation-india topic on 2026-11-08; the exact prompt is inside each request brief. No stills existed in subjects/06-geography/09-india-soils-vegetation/02-natural-vegetation-india (index.json only)."
+    }
+  ],
+  "authored_by": "skill:visual-director",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A of this chapter. indian-soils: eight images generated, all from Agnes after review; two first attempts were rejected and replaced. natural-vegetation-india: ten Agnes generations, seven accepted; three first attempts were rejected (a forest map without the dark western-coast strip, a second map with the khaki thorn patch wrongly in the far north, and a social-forestry scene with only two villagers) and replaced with corrected prompts. Every accepted image was viewed at full size; no image carries text or letter-like marks.",
+  "requests": [
+    {
+      "id": "img.india-soils-vegetation.soil-map",
+      "kind": "diagram",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "A schematic map of India that shows which soil group dominates which broad region, for the card on the eight groups and the classification bite. Colour patches only, no boundaries, no labels. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A simple schematic map of the Indian subcontinent as a plain cut-out shape on a soft cream background, filled with broad smooth patches of colour: a pale grey-green patch across the northern river plain only, a dark charcoal patch over the western plateau only, a red patch over the southern plateau, a rust-brown strip along the narrow western hill range, and a pale sand patch in the north-western corner only. Soft-edged colour patches, no boundaries drawn, no labels. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, maps with writing, charts, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "cut-out shape of the Indian subcontinent",
+        "pale grey-green patch across the northern plain",
+        "dark charcoal patch over the western plateau",
+        "red patch over the southern plateau",
+        "pale sand patch in the north-west"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "state boundaries",
+        "place labels"
+      ],
+      "alt": {
+        "en": "A plain cut-out map of India filled with soft colour patches: light grey-green across the northern plain, dark charcoal over the western plateau, red over the southern plateau, rust-brown on the western hills and pale sand in the north-west.",
+        "hi": "भारत का सादा कट-आउट नक्शा, जिस पर कोमल रंगों के धब्बे हैं: उत्तरी मैदान पर हल्का धूसर-हरा, पश्चिमी पठार पर गहरा कोयला, दक्षिणी पठार पर लाल, पश्चिमी पहाड़ियों पर लाल-भूरा और उत्तर-पश्चिम में हल्की बालू।"
+      },
+      "used_by": [
+        "geography.india-soils-vegetation.indian-soils:dd:01",
+        "geography.india-soils-vegetation.indian-soils:dd:02",
+        "geography.india-soils-vegetation.indian-soils:dd:03",
+        "geography.india-soils-vegetation.indian-soils:qr:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "62396611fa7e0d127dd5361d31b770691266ad80403c7839f79c4d1485591362",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 16776,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-soils-vegetation.alluvial-plain",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows the depositional alluvial plain: a broad river with pale silt banks, paddy and wheat fields, so the card on extent and texture has a real setting. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A wide river plain in northern India seen from a low hill: a broad slow river with pale silt banks on the left, flat green paddy fields and a small wheat field on the right, two palm trees and a mud-brick field hut, a thin grey silt layer exposed on the river bank. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, maps with writing, charts, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "broad river with pale silt banks",
+        "flat green paddy fields",
+        "a wheat field",
+        "mud-brick field hut",
+        "thin silt layer in the bank"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A wide northern Indian river plain: a broad river with pale silt banks, green paddy fields and a yellow wheat field beside a small mud-brick hut and two palm trees.",
+        "hi": "उत्तर भारत का चौड़ा नदी मैदान: हल्की गाद वाले किनारों सहित चौड़ी नदी, हरे धान के खेत और पीले गेहूँ का खेत, छोटी मिट्टी की झोपड़ी और दो ताड़ के पेड़।"
+      },
+      "used_by": [
+        "geography.india-soils-vegetation.indian-soils:dd:06",
+        "geography.india-soils-vegetation.indian-soils:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d4e2f13f55c864292360fad87f3fdb6c6366c8cc137b1f4a72323549fae6c505",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 39884,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-soils-vegetation.khadar-bhangar",
+      "kind": "diagram",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "A side cross-section that puts the low flood plain (khadar) beside the higher terrace (bhangar) and shows the kankar band through both. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A simple cross-section of a river plain: a low flat flood plain with dark moist silt beside a river channel on the left, and a slightly higher flat terrace on the right with pale dry soil and small white salt patches on its surface; a thin band of rounded pale nodules runs through the soil under both levels. Cut-away side view, no labels. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, maps with writing, charts, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "low flood plain with river channel",
+        "higher terrace beside it",
+        "white salt patches on the terrace",
+        "a continuous band of pale nodules through the soil"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "arrows",
+        "labels"
+      ],
+      "alt": {
+        "en": "A cut-away side view of a river plain: low dark silty flood plain beside a river channel on the left, a higher pale terrace with white salt patches on the right, and a continuous band of pale kankar nodules through the soil below both.",
+        "hi": "नदी मैदान का कटा हुआ पार्श्व दृश्य: बाईं ओर नदी के साथ नीचा गहरा गादयुक्त बाढ़-मैदान, दाईं ओर सफेद लवण-धब्बों वाली ऊँची हल्की भूमि, और दोनों के नीचे मिट्टी में कंकड़ की लगातार परत।"
+      },
+      "used_by": [
+        "geography.india-soils-vegetation.indian-soils:dd:07",
+        "geography.india-soils-vegetation.indian-soils:qr:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "66084a9fc0332ea3ff0b1870c171015cd1733cbd252933771bd38f1691d582dd",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 28188,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-soils-vegetation.black-cotton",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows the cracked black soil of the Deccan with cotton plants, so the self-ploughing card has the visual evidence of the cracks. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A farm field of dark charcoal-black soil on a gently sloping Deccan plateau, with wide dry cracks opening in the foreground and a row of cotton plants with white bolls behind, a low basalt rock outcrop at the far edge, warm afternoon light. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, maps with writing, charts, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "dark charcoal soil",
+        "wide dry cracks",
+        "cotton plants with white bolls",
+        "low basalt outcrop"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "people"
+      ],
+      "alt": {
+        "en": "A field of dark charcoal-black soil with wide dry cracks in the foreground, cotton plants with white bolls behind, and a low basalt outcrop at the far edge of the slope.",
+        "hi": "गहरी कोयला-काली मिट्टी का खेत जिसमें आगे चौड़ी सूखी दरारें हैं, पीछे सफेद रुई वाले कपास के पौधे, और ढाल के दूर किनारे पर बेसाल्ट की नीची चट्टान।"
+      },
+      "used_by": [
+        "geography.india-soils-vegetation.indian-soils:dd:10",
+        "geography.india-soils-vegetation.indian-soils:dd:11",
+        "geography.india-soils-vegetation.indian-soils:dd:12",
+        "geography.india-soils-vegetation.indian-soils:qr:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "9bd374d9420d7e88f78f2ea85cc0ad13c838503d29c910eff28eba980258ddbd",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 41940,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-soils-vegetation.red-soil",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows red soil on a southern slope with a patch where the wet soil has turned pale yellow, which is the colour rule of the red-and-yellow card. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A low red-soil slope in southern India seen from above the field: rust-red earth with small iron-rich stones, a patch of green millet on the slope, one tamarind tree casting shade, and a shallow damp hollow in the same red soil where the wet earth has turned pale yellow. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, maps with writing, charts, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "rust-red earth",
+        "small iron-rich stones",
+        "green millet",
+        "one tamarind tree",
+        "pale yellow patch of damp red soil"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "people"
+      ],
+      "alt": {
+        "en": "A rust-red soil slope with small iron stones, a patch of green millet, a tamarind tree, and a shallow damp hollow where the red soil has turned pale yellow.",
+        "hi": "लाल-भूरी मिट्टी की ढाल, जिसमें छोटे लोहे के पत्थर, हरी बाजरा-फसल, एक इमली का पेड़, और एक गीला गड्ढा है जहाँ लाल मिट्टी हल्की पीली हो गई है।"
+      },
+      "used_by": [
+        "geography.india-soils-vegetation.indian-soils:dd:14",
+        "geography.india-soils-vegetation.indian-soils:dd:15"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "2ff949df4b2b03454fbda99a98175f8c7f45f88c9aae06182dbf5f0fb7ad62d3",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 85922,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-soils-vegetation.laterite-brick",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows laterite cut as building blocks beside the pit it came from, with a cashew tree, which joins the brick use and the cashew crop in one picture. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A laterite quarry on a green plateau in Kerala: stacked rectangular rust-brown laterite blocks cut from the ground, a shallow rectangular pit beside them, one cashew tree with a few red-yellow fruits, soft mist behind. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, maps with writing, charts, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "stacked rectangular rust-brown laterite blocks",
+        "shallow rectangular pit",
+        "one cashew tree with fruit"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "brick stamps"
+      ],
+      "alt": {
+        "en": "Stacked rectangular rust-brown laterite blocks cut from the ground beside a shallow rectangular pit, with one cashew tree carrying red-yellow fruit and mist behind.",
+        "hi": "ज़मीन से काटे गए लाल-भूरे लैटेराइट के आयताकार खंडों की ढेरी, पास में उथला आयताकार गड्ढा, और लाल-पीले फल वाला एक काजू का पेड़, पीछे हल्की धुंध।"
+      },
+      "used_by": [
+        "geography.india-soils-vegetation.indian-soils:dd:16",
+        "geography.india-soils-vegetation.indian-soils:dd:17",
+        "geography.india-soils-vegetation.indian-soils:qr:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "239141034b16c6ce6ff52347a4e6e79640c93f00238aee2863e9f2addc9f8e09",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 49654,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-soils-vegetation.desert-kankar",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows the arid soil setting: dunes, thorn scrub, a dry pond bed with a salt crust, and rounded calcium nodules in the foreground. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A desert scene in western Rajasthan: smooth sand dunes, a clump of dry thorny scrub, a shallow dry pond bed with a thin white salt crust, and a few rounded pale-grey calcium nodules lying on the sand in the foreground, clear warm sky. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, maps with writing, charts, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "smooth sand dunes",
+        "clump of dry thorn scrub",
+        "dry pond bed with white salt crust",
+        "rounded pale calcium nodules on the sand"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "camels",
+        "people"
+      ],
+      "alt": {
+        "en": "Desert dunes in western Rajasthan with a clump of dry thorn scrub, a dry pond bed carrying a thin white salt crust, and a few rounded pale calcium nodules on the sand.",
+        "hi": "पश्चिमी राजस्थान की रेत के टीले, सूखी कँटीली झाड़ी, सफेद लवण की पतली परत वाला सूखा तालाब, और रेत पर पड़े गोल हल्के कैल्शियम के कंकड़।"
+      },
+      "used_by": [
+        "geography.india-soils-vegetation.indian-soils:dd:19",
+        "geography.india-soils-vegetation.indian-soils:dd:22",
+        "geography.india-soils-vegetation.indian-soils:qr:10",
+        "geography.india-soils-vegetation.indian-soils:qr:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "cd052e18b8df09cde50a2ada1e1478c2744e9dcfb81e68e6cf3ec1e15869a58c",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 50470,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-soils-vegetation.forest-slope",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A cut-away Himalayan slope that shows a thin soil layer on the ridge and a thicker loam in the valley, which is the whole forest-soil card in one image. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A Himalayan forest slope cut away to show soil: a steep hillside with tall deodar trees and rhododendron, a thin dark crumbly soil layer on the ridge and a thicker brown loam layer in the valley below, a small stream in the valley floor, cool blue-green light. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, maps with writing, charts, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "steep forested slope cut away at the side",
+        "thin soil layer on the ridge",
+        "thicker loam layer in the valley",
+        "small stream on the valley floor"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "people"
+      ],
+      "alt": {
+        "en": "A Himalayan forest slope cut away to show a thin crumbly soil layer on the ridge and a thicker brown loam in the valley, with deodar trees and a small stream.",
+        "hi": "हिमालय की वन ढाल कटी हुई दिखाई गई है: ऊपरी भाग में मिट्टी की पतली परत और घाटी में मोटी भूरी दोमट, देवदार के पेड़ और एक छोटी धारा।"
+      },
+      "used_by": [
+        "geography.india-soils-vegetation.indian-soils:dd:20"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "f916ffad749ce5eb36f307ef4e49d49c0eb4ed42bee2cc4022da21b42584c1c6",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 59344,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-soils-vegetation.forest-map",
+      "kind": "diagram",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "A schematic visual for the natural-vegetation-india topic. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A simple schematic map of the Indian subcontinent as a plain cut-out shape on a soft cream background, filled with broad smooth green colour bands: a very dark green patch in the far north-east corner and along a narrow western coast strip, a mid-green patch over most of the peninsula, a pale dry khaki-green patch in the north-western corner only, and a dark blue-green band along the northern mountain arc. Soft-edged patches, no boundaries drawn, no labels. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, maps with writing, charts, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "cut-out shape of the Indian subcontinent",
+        "dark green patch in the north-east and on the western coast strip",
+        "mid-green patch over the peninsula",
+        "pale khaki patch in the north-west",
+        "dark band along the northern mountain arc"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "state boundaries",
+        "place labels"
+      ],
+      "alt": {
+        "en": "A plain cut-out map of India with soft green bands: dark green in the north-east and along the western coast, mid-green over the peninsula, pale khaki in the north-west, and a dark band along the northern mountains.",
+        "hi": "भारत का सादा कट-आउट नक्शा, हल्के हरे रंगों की पट्टियों के साथ: उत्तर-पूर्व और पश्चिमी तट पर गहरा हरा, प्रायद्वीप पर मध्यम हरा, उत्तर-पश्चिम में हल्की खाकी, और उत्तरी पर्वतों के साथ गहरी पट्टी।"
+      },
+      "used_by": [
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:01",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:02",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:03",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:04",
+        "geography.india-soils-vegetation.natural-vegetation-india:qr:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e45f2df494682044671e485824cfba51a75f3ef9663822b443b5085b66340dff",
+        "mime": "image/webp",
+        "bytes": 14170,
+        "width": 1280,
+        "height": 853,
+        "asset_id": null,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-soils-vegetation.evergreen-forest",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A scene image for the natural-vegetation-india topic. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A dense multi-layered tropical rainforest on a wet western hill slope in southern India: very tall straight trees rising in several canopy layers, climbing vines, glossy broad leaves, small shrubs and creepers on the ground, soft mist between the trunks, warm light filtering from above, no animals. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, maps with writing, charts, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "tall trees in several canopy layers",
+        "climbing vines and glossy leaves",
+        "shrubs and creepers on the ground",
+        "mist between trunks"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "people",
+        "animals"
+      ],
+      "alt": {
+        "en": "A dense multi-layered rainforest on a wet hill slope: tall straight trees in several layers, climbing vines, glossy leaves and mist between the trunks.",
+        "hi": "गीली पहाड़ी ढाल पर घना बहु-परतीय वर्षा-वन: अनेक परतों में लंबे सीधे वृक्ष, चढ़ती लताएँ, चमकदार पत्ते और तनों के बीच धुंध।"
+      },
+      "used_by": [
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:06",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:07",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7fbf0cc6c1a3a70f96ed7b11445182fd5f96c725eb5bdd331d8df093af896520",
+        "mime": "image/webp",
+        "bytes": 110532,
+        "width": 1280,
+        "height": 853,
+        "asset_id": null,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-soils-vegetation.teak-deciduous",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A scene image for the natural-vegetation-india topic. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A monsoon forest clearing in central India: tall teak trees with broad leaves, one tree on the right already bare with fallen dry leaves around its base, open patches of pale grass between the trees, warm afternoon light, low green hills behind, no animals. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, maps with writing, charts, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "tall teak trees with broad leaves",
+        "one bare tree with fallen leaves",
+        "open patches of pale grass",
+        "low green hills behind"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "people",
+        "animals"
+      ],
+      "alt": {
+        "en": "A monsoon forest clearing: tall teak trees with broad leaves, one already bare tree with dry leaves at its base, open patches of pale grass and low green hills behind.",
+        "hi": "मानसूनी वन का खुला मैदान: चौड़े पत्तों वाले लंबे सागवान वृक्ष, एक नंगा वृक्ष जिसकी जड़ पर सूखे पत्ते, हल्की घास के खुले टुकड़े और पीछे नीची हरी पहाड़ियाँ।"
+      },
+      "used_by": [
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:09",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "32de346788d71bfe2a0c22e402b35b9de1b4b949d65ea48f87056a436c4e68e5",
+        "mime": "image/webp",
+        "bytes": 60418,
+        "width": 1280,
+        "height": 853,
+        "asset_id": null,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-soils-vegetation.thorn-scrub",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A scene image for the natural-vegetation-india topic. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A dry semi-arid scrubland in Rajasthan: low thorny babool trees with small leaves and long thin thorns, tufts of coarse tall grass up to waist height, cracked pale dry earth, a clear warm hazy sky, one small khejri tree further back, no camels and no people. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, maps with writing, charts, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "low thorny babool trees",
+        "tufts of coarse tall grass",
+        "cracked pale dry earth",
+        "one small khejri tree"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "camels",
+        "people",
+        "animals"
+      ],
+      "alt": {
+        "en": "Dry scrubland in Rajasthan: low thorny babool trees, tufts of coarse tall grass, cracked pale dry earth and one small khejri tree in the distance.",
+        "hi": "राजस्थान का शुष्क झाड़ी-इलाका: नीचे कँटीले बबूल वृक्ष, मोटी ऊँची घास के गुच्छे, कटी हुई हल्की सूखी मिट्टी और दूर एक छोटा खेजड़ी वृक्ष।"
+      },
+      "used_by": [
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "633c042f3b6eda689bbe3ce3f705cc63dee9894f607c6c4a245a314e76c261ab",
+        "mime": "image/webp",
+        "bytes": 168582,
+        "width": 1280,
+        "height": 853,
+        "asset_id": null,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-soils-vegetation.montane-forest",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A scene image for the natural-vegetation-india topic. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A Himalayan mountain slope seen from below: green foothill forest at the bottom, a belt of tall chir pine trees on the middle slope, higher up dark deodar and fir trees, snowy high peaks above them, cool morning light, thin clouds around the middle belt, no people. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, maps with writing, charts, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "green foothill forest at the bottom",
+        "chir pine belt on the middle slope",
+        "dark deodar and fir trees higher up",
+        "snowy peaks above"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "people",
+        "animals"
+      ],
+      "alt": {
+        "en": "A Himalayan slope with forest belts: green foothill forest below, a chir pine belt on the middle slope, dark deodar and fir higher up and snowy peaks above.",
+        "hi": "वन-मंडलों वाली हिमालयी ढाल: नीचे हरा तलहटी वन, मध्य ढाल पर चीड़ की पेटी, ऊपर गहरे देवदार और फर, और सबसे ऊपर हिमाच्छन्न चोटियाँ।"
+      },
+      "used_by": [
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:14",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:15",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:16"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "edbaf121a9b889314d281def639682047249f528792d4a5c4e8e6f63e764b5c5",
+        "mime": "image/webp",
+        "bytes": 53168,
+        "width": 1280,
+        "height": 853,
+        "asset_id": null,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-soils-vegetation.mangrove-creek",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A scene image for the natural-vegetation-india topic. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A mangrove tidal creek in the Sundarbans: dense mangrove trees standing in shallow green water on curved stilt roots, tangled root systems visible at the waterline, one white egret standing on a root, calm brackish water with soft reflections, humid warm light, no people and no boats. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, maps with writing, charts, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "mangrove trees on curved stilt roots",
+        "tangled roots at the waterline",
+        "one white egret",
+        "calm tidal creek"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "people",
+        "boats"
+      ],
+      "alt": {
+        "en": "A mangrove tidal creek in the Sundarbans: mangrove trees on curved stilt roots standing in shallow green water, tangled roots at the waterline and one white egret.",
+        "hi": "सुंदरबन की मैन्ग्रोव ज्वारीय धारा: मुड़े स्टिल्ट जड़ों पर मैन्ग्रोव वृक्ष उथले हरे पानी में खड़े हैं, जल-रेखा पर उलझी जड़ें और एक सफेद बगुला।"
+      },
+      "used_by": [
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:18",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:19"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "84d5e6480f512e3531d5919df42a2c4740e66b07d88d9b3229e19dca839a0023",
+        "mime": "image/webp",
+        "bytes": 105220,
+        "width": 1280,
+        "height": 853,
+        "asset_id": null,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.india-soils-vegetation.social-forestry",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A scene image for the natural-vegetation-india topic. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. Villagers planting young saplings on community land beside a village road in India: three people in simple cotton clothes kneeling to place a young sapling in a fresh pit, a stack of small potted seedlings nearby, one person watering a planted row, warm morning light, small houses and a few trees behind, simple gentle faces. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, maps with writing, charts, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "three villagers planting a sapling",
+        "stack of potted seedlings",
+        "one person watering",
+        "village road and houses behind"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "brand names"
+      ],
+      "alt": {
+        "en": "Villagers planting young saplings on community land beside a village road: three people kneeling at a fresh pit, a stack of potted seedlings and one person watering a planted row.",
+        "hi": "गाँव की सड़क के पास सामुदायिक भूमि पर पौधे लगाते ग्रामीण: तीन लोग नए गड्ढे पर घुटनों के बल, पौधों की एक ढेरी और एक व्यक्ति लगाई कतार में पानी देता हुआ।"
+      },
+      "used_by": [
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:20"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a63ce983922f7665f3bcc39c8fdd710ab880471bfc754fd00e3f0711870e6f96",
+        "mime": "image/webp",
+        "bytes": 51386,
+        "width": 1280,
+        "height": 853,
+        "asset_id": null,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null
+      }
+    }
+  ]
+}

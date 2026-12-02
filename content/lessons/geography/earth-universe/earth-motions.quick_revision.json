@@ -1,0 +1,242 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "NASA Earth Fact Sheet (NSSDC): orbital and bulk parameters",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: Eclipses (solar at new moon, lunar at full moon, kinds, eclipse seasons)",
+      "url": "https://science.nasa.gov/eclipses/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: Eclipses and the Moon",
+      "url": "https://science.nasa.gov/moon/eclipses/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Space Place: What Causes the Seasons? (tilted axis, not distance)",
+      "url": "https://spaceplace.nasa.gov/seasons/en/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "US Naval Observatory: The Seasons and the Earth's Orbit (perihelion in early January)",
+      "url": "https://aa.usno.navy.mil/faq/seasons_orbit",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Earth's rotation",
+      "url": "https://en.wikipedia.org/wiki/Earth%27s_rotation",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Earth's orbit (counterclockwise from above the Northern Hemisphere, 365.256 days)",
+      "url": "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Sidereal time (sidereal day 23 h 56 min 4.0905 s)",
+      "url": "https://en.wikipedia.org/wiki/Sidereal_time",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Solar eclipse (eclipse seasons 173.3 days apart; Moon orbit inclined about 5 degrees)",
+      "url": "https://en.wikipedia.org/wiki/Solar_eclipse",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Season (seasons from axial tilt)",
+      "url": "https://en.wikipedia.org/wiki/Season",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A (2026-11-08), topic earth-motions, quick revision. Run B adds the cheat_sheet_ref card first and renumbers the cards. Facts from facts.md F58001 to F58012. Two sources checked per taught number: 23 h 56 min 4 s (NASA fact sheet 23.9345 h; Wikipedia Sidereal time 23 h 56 min 4.0905 s); 365.256 days and counterclockwise motion (NASA fact sheet; Wikipedia Earth's orbit); early-January perihelion and northern winter (USNO; NASA Space Place); 173.3 days eclipse-season spacing and 5 degree inclination (Wikipedia Solar eclipse; NASA Science eclipses page). The 940 million km orbit length is derived: circumference at the mean distance of 149.60 million km (Wikipedia Earth's orbit), so it is not quoted from one source. Left out by scope: saros, mythology, named past or future eclipses, viewing safety, supermoon and blood moon labels, tides, axial precession, and the 3 percent distance variation from the video (not in facts.md). Cards use reused video stills from 02-earth-motions/work/images; no Agnes call. No video card (no ledger row). Cheat sheet, questions, mnemonics, revision sheet, inventory and fragment are Run B.",
+  "id": "geography.earth-universe.earth-motions:quick_revision",
+  "topic": "geography.earth-universe.earth-motions",
+  "mode": "quick_revision",
+  "estimated_minutes": 3,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types",
+    "geography.earth-universe.earth-motions.eclipses.geometry.lunar-eclipse",
+    "geography.earth-universe.earth-motions.eclipses.geometry.solar-eclipse",
+    "geography.earth-universe.earth-motions.eclipses.timing.eclipse-seasons",
+    "geography.earth-universe.earth-motions.eclipses.timing.inclined-orbit",
+    "geography.earth-universe.earth-motions.revolution.orbit-one-lap",
+    "geography.earth-universe.earth-motions.revolution.orbit-path-length",
+    "geography.earth-universe.earth-motions.rotation.day-and-night",
+    "geography.earth-universe.earth-motions.rotation.solar-day-length",
+    "geography.earth-universe.earth-motions.rotation.spin-west-to-east",
+    "geography.earth-universe.earth-motions.seasons.distance-not-cause",
+    "geography.earth-universe.earth-motions.seasons.tilt-fixed-direction",
+    "geography.earth-universe.earth-motions.seasons.tilt-with-revolution"
+  ],
+  "cards": [
+    {
+      "id": "geography.earth-universe.earth-motions:qr:01",
+      "type": "cheat_sheet_ref",
+      "concepts": [
+        "geography.earth-universe.earth-motions.rotation.spin-west-to-east",
+        "geography.earth-universe.earth-motions.rotation.solar-day-length",
+        "geography.earth-universe.earth-motions.rotation.day-and-night",
+        "geography.earth-universe.earth-motions.revolution.orbit-one-lap",
+        "geography.earth-universe.earth-motions.revolution.orbit-path-length",
+        "geography.earth-universe.earth-motions.seasons.distance-not-cause",
+        "geography.earth-universe.earth-motions.seasons.tilt-with-revolution",
+        "geography.earth-universe.earth-motions.seasons.tilt-fixed-direction",
+        "geography.earth-universe.earth-motions.eclipses.geometry.solar-eclipse",
+        "geography.earth-universe.earth-motions.eclipses.geometry.lunar-eclipse",
+        "geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types",
+        "geography.earth-universe.earth-motions.eclipses.timing.inclined-orbit",
+        "geography.earth-universe.earth-motions.eclipses.timing.eclipse-seasons"
+      ],
+      "depth": 1,
+      "sheet": "cs.geography.earth-universe.earth-motions"
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:qr:02",
+      "type": "summary",
+      "depth": 1,
+      "concepts": [
+        "geography.earth-universe.earth-motions.rotation.spin-west-to-east",
+        "geography.earth-universe.earth-motions.rotation.solar-day-length",
+        "geography.earth-universe.earth-motions.rotation.day-and-night",
+        "geography.earth-universe.earth-motions.revolution.orbit-one-lap",
+        "geography.earth-universe.earth-motions.revolution.orbit-path-length",
+        "geography.earth-universe.earth-motions.seasons.distance-not-cause",
+        "geography.earth-universe.earth-motions.seasons.tilt-with-revolution",
+        "geography.earth-universe.earth-motions.seasons.tilt-fixed-direction"
+      ],
+      "points": [
+        {
+          "en": "Rotation: spin west to east, 23 h 56 min 4 s. It gives day and night.",
+          "hi": "घूर्णन: पश्चिम से पूर्व, 23 घंटे 56 मिनट 4 सेकंड। इससे दिन और रात बनते हैं।"
+        },
+        {
+          "en": "Revolution: one lap of the Sun in 365.256 days, anticlockwise from above the North Pole.",
+          "hi": "परिक्रमण: सूर्य की एक परिक्रमा 365.256 दिन में, उत्तरी ध्रुव से देखने पर वामावर्त।"
+        },
+        {
+          "en": "Seasons: revolution plus the 23.44 degree tilt. Not distance.",
+          "hi": "मौसम: परिक्रमण और 23.44 डिग्री का झुकाव। दूरी नहीं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:qr:03",
+      "type": "summary",
+      "depth": 2,
+      "concepts": [
+        "geography.earth-universe.earth-motions.eclipses.geometry.solar-eclipse",
+        "geography.earth-universe.earth-motions.eclipses.geometry.lunar-eclipse",
+        "geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types",
+        "geography.earth-universe.earth-motions.eclipses.timing.inclined-orbit",
+        "geography.earth-universe.earth-motions.eclipses.timing.eclipse-seasons"
+      ],
+      "points": [
+        {
+          "en": "Solar eclipse: new moon, Moon between the Sun and Earth.",
+          "hi": "सूर्य ग्रहण: अमावस्या, चंद्रमा सूर्य और पृथ्वी के बीच।"
+        },
+        {
+          "en": "Lunar eclipse: full moon, Earth between the Sun and Moon.",
+          "hi": "चंद्र ग्रहण: पूर्णिमा, पृथ्वी सूर्य और चंद्रमा के बीच।"
+        },
+        {
+          "en": "Not every month: the Moon's orbit is tilted just over 5 degrees.",
+          "hi": "हर महीने नहीं: चंद्रमा की कक्षा 5 डिग्री से थोड़ा अधिक झुकी है।"
+        },
+        {
+          "en": "Eclipse seasons about 173.3 days apart. 2 to 5 solar eclipses a year. Solar: 4 kinds. Lunar: 3 kinds.",
+          "hi": "ग्रहण ऋतुएँ लगभग 173.3 दिन पर। वर्ष में 2 से 5 सूर्य ग्रहण। सूर्य: 4 प्रकार। चंद्र: 3 प्रकार।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:qr:04",
+      "type": "common_traps",
+      "depth": 2,
+      "concepts": [
+        "geography.earth-universe.earth-motions.seasons.distance-not-cause",
+        "geography.earth-universe.earth-motions.seasons.tilt-with-revolution",
+        "geography.earth-universe.earth-motions.rotation.solar-day-length",
+        "geography.earth-universe.earth-motions.eclipses.timing.inclined-orbit",
+        "geography.earth-universe.earth-motions.eclipses.geometry.solar-eclipse"
+      ],
+      "title": {
+        "en": "Common traps",
+        "hi": "आम गलतियाँ"
+      },
+      "traps": [
+        {
+          "mistake": {
+            "en": "The Earth is nearer the Sun in summer, so summer is hot.",
+            "hi": "पृथ्वी गर्मी में सूर्य के पास होती है, इसलिए गर्मी होती है।"
+          },
+          "correct": {
+            "en": "The Earth is nearest the Sun in early January, in northern winter. The tilt makes the seasons.",
+            "hi": "पृथ्वी जनवरी की शुरुआत में सबसे नज़दीक होती है, उत्तरी सर्दी में। झुकाव मौसम बनाता है।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "Rotation takes 24 hours.",
+            "hi": "घूर्णन 24 घंटे का होता है।"
+          },
+          "correct": {
+            "en": "A spin takes 23 h 56 min 4 s. Noon to noon (solar day) is 24 h.",
+            "hi": "एक चक्कर 23 घंटे 56 मिनट 4 सेकंड का है। दोपहर से दोपहर (सौर दिन) 24 घंटे का है।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "Revolution alone causes the seasons.",
+            "hi": "अकेला परिक्रमण मौसम बनाता है।"
+          },
+          "correct": {
+            "en": "Revolution with the 23.44 degree tilt causes the seasons.",
+            "hi": "परिक्रमण और 23.44 डिग्री झुकाव मिलकर मौसम बनाते हैं।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "There is an eclipse at every new moon and full moon.",
+            "hi": "हर अमावस्या और पूर्णिमा पर ग्रहण होता है।"
+          },
+          "correct": {
+            "en": "Only in eclipse seasons. The Moon's orbit is tilted just over 5 degrees.",
+            "hi": "केवल ग्रहण ऋतुओं में। चंद्रमा की कक्षा 5 डिग्री से थोड़ा अधिक झुकी है।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "A solar eclipse happens at full moon.",
+            "hi": "सूर्य ग्रहण पूर्णिमा को होता है।"
+          },
+          "correct": {
+            "en": "Solar at new moon. Lunar at full moon.",
+            "hi": "सूर्य ग्रहण अमावस्या को, चंद्र ग्रहण पूर्णिमा को।"
+          }
+        }
+      ]
+    }
+  ]
+}

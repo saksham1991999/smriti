@@ -1,0 +1,374 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "MoSPI, CPI (base 2024=100) FAQs and first press release, 12 Feb 2026 [facts.md S1]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI CPI press release for September 2026 [facts.md S2]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "Office of the Economic Adviser, DPIIT: new WPI series base 2022-23 and PPI, PIB PRID 2272872, 15 Jun 2026 [facts.md S3]",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2272872&reg=3&lang=1",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics; standard Indian Economy texts [facts.md S4]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "official",
+      "ref": "Gazette notification S.O.1580(E), 25 Mar 2026: inflation target 4% (CPI Combined), band 2-6%, 2026-31 [facts.md S4]",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI Act, 1934, Sections 45ZA and 45ZN; RBI Monetary Policy Framework [facts.md S1 of unit 06]",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Consumer Affairs: Price Stabilisation Fund; Essential Commodities Act, 1955; FCI Open Market Sale Scheme [facts.md S2 of unit 03]",
+      "url": "https://consumeraffairs.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "textbook",
+      "ref": "A. W. Phillips, Economica, 1958; P. Samuelson and R. Solow, AER, 1960; M. Friedman, AER, 1968 [facts.md S1-S2 of unit 05]"
+    },
+    {
+      "kind": "other",
+      "ref": "Business Standard, RBI MPC to meet on 3 Nov 2022 on first inflation target miss (Nov 2022) [facts.md S2 of unit 06]",
+      "url": "https://www.business-standard.com/article/finance/rbi-s-mpc-to-meet-on-nov-3-to-discuss-first-inflation-target-miss-122110100789_1.html",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "ThePrint, Economic Survey 2023-24 on food in the inflation target [facts.md S3 of unit 06]",
+      "url": "https://theprint.in/economy/economic-survey-suggests-removing-food-from-inflation-targeting-framework-calls-for-re-examination/2185268/",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive for Demand-pull vs cost-push inflation. Rewritten from the video script as card text; facts from facts.md (F-rows of this topic) unchanged.",
+  "id": "economy.inflation-prices.demand-cost-inflation:deep_dive",
+  "topic": "economy.inflation-prices.demand-cost-inflation",
+  "mode": "deep_dive",
+  "estimated_minutes": 18,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.inflation-prices.demand-cost-inflation.basics.inflation-def",
+    "economy.inflation-prices.demand-cost-inflation.basics.inflation-speeds",
+    "economy.inflation-prices.demand-cost-inflation.demand.demand-pull",
+    "economy.inflation-prices.demand-cost-inflation.demand.quantity-equation",
+    "economy.inflation-prices.demand-cost-inflation.cost.cost-push",
+    "economy.inflation-prices.demand-cost-inflation.spirals.wage-price-spiral",
+    "economy.inflation-prices.demand-cost-inflation.spirals.causes-vs-fixes"
+  ],
+  "cards": [
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:01",
+      "type": "story",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.basics.inflation-def"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Too much money, too few goods",
+        "hi": "बहुत पैसा, कम वस्तुएँ"
+      },
+      "body": {
+        "en": "A festival season begins. Loans are cheap, incomes have risen and shoppers rush to buy cars and phones. The factories cannot keep up, so the prices of the same phones climb.\n\nThat rise, sustained over time, is inflation.",
+        "hi": "त्योहार का मौसम आता है। ऋण सस्ते हैं, आय बढ़ी है और ग्राहक कारें और फ़ोन खरीदने दौड़ते हैं। कारखाने माँग के साथ नहीं चल पाते, इसलिए वही फ़ोन महँगे होते हैं।\n\nसमय के साथ लगातार चलने वाली यह वृद्धि महँगाई है।"
+      },
+      "media": "img.inflation-prices.demand-crowd"
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.basics.inflation-def"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "What inflation means",
+        "hi": "महँगाई का अर्थ"
+      },
+      "body": {
+        "en": "Inflation is a sustained rise in the general price level. A one-time rise in one price is not inflation.\n\nIt lowers the purchasing power of money: the same note buys fewer goods.",
+        "hi": "महँगाई सामान्य कीमत-स्तर में लगातार वृद्धि है। किसी एक कीमत में एक बार की वृद्धि महँगाई नहीं है।\n\nइससे पैसे की क्रय-शक्ति घटती है: वही नोट कम वस्तुएँ खरीदता है।"
+      },
+      "media": "img.inflation-prices.mascot-thinking-demand"
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:03",
+      "type": "question",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.basics.inflation-def"
+      ],
+      "depth": 1,
+      "question": "q.economy.inflation-prices.demand-cost-inflation.0001"
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.basics.inflation-speeds"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Speeds of inflation",
+        "hi": "महँगाई की गति"
+      },
+      "body": {
+        "en": "Experts grade inflation by speed. Creeping is below 3% a year. Walking is 3 to 10%. Galloping is in double digits. Hyperinflation is over 50% a month, as in Germany in 1923 and Zimbabwe in 2008.",
+        "hi": "विशेषज्ञ महँगाई को गति से बाँटते हैं। रेंगती महँगाई 3% वार्षिक से कम। चलती 3 से 10%। दौड़ती दहाई अंकों में। अति-महँगाई 50% मासिक से ऊपर, जैसे जर्मनी 1923 और ज़िम्बाब्वे 2008 में।"
+      },
+      "media": "img.inflation-prices.mascot-sad"
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:05",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.basics.inflation-speeds"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.inflation-prices.demand-cost-inflation.basics.inflation-speeds.1",
+        "hi": "m.economy.inflation-prices.demand-cost-inflation.basics.inflation-speeds.2"
+      }
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.demand.demand-pull"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Demand-pull: buyers push prices up",
+        "hi": "माँग-खींच: खरीदार कीमतें ऊपर खींचते हैं"
+      },
+      "body": {
+        "en": "Demand-pull inflation starts at the buyer's end. Aggregate demand grows faster than supply. Causes: more money, more government spending, deficit financing, higher incomes and cheap loans.\n\nIn this case output tends to rise along with prices.",
+        "hi": "माँग-खींच महँगाई खरीदार के छोर से शुरू होती है। कुल माँग आपूर्ति से तेज़ बढ़ती है। कारण: अधिक धन, सरकारी खर्च, घाटे का वित्तपोषण, ऊँची आय और सस्ते ऋण।\n\nइस स्थिति में उत्पादन प्रायः कीमतों के साथ बढ़ता है।"
+      },
+      "media": "img.inflation-prices.demand-crowd"
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:07",
+      "type": "summary",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.demand.demand-pull",
+        "economy.inflation-prices.demand-cost-inflation.basics.inflation-speeds"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Demand-pull: demand outruns supply; output rises with prices.",
+          "hi": "माँग-खींच: माँग आपूर्ति से आगे; उत्पादन कीमतों के साथ बढ़ता है।"
+        },
+        {
+          "en": "Speeds: creeping, walking, galloping, hyperinflation.",
+          "hi": "गति: रेंगती, चलती, दौड़ती, अति-महँगाई।"
+        }
+      ]
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:08",
+      "type": "worked_example",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.demand.quantity-equation"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "M = 500, V = 2, T = 250. Find P using MV = PT. (Illustrative numbers.)",
+        "hi": "M = 500, V = 2, T = 250। MV = PT से P ज्ञात करें। (उदाहरण के लिए संख्याएँ।)"
+      },
+      "solution_steps": [
+        {
+          "en": "MV = 500 × 2 = 1000.",
+          "hi": "MV = 500 × 2 = 1000।"
+        },
+        {
+          "en": "PT = 1000, so P = 1000 ÷ 250 = 4.",
+          "hi": "PT = 1000, इसलिए P = 1000 ÷ 250 = 4।"
+        },
+        {
+          "en": "Double M with V and T steady: P doubles to 8.",
+          "hi": "V और T स्थिर रखकर M दोगुना करें: P दोगुना होकर 8।"
+        }
+      ],
+      "answer": {
+        "en": "P = 4; it doubles to 8 when M doubles.",
+        "hi": "P = 4; M दोगुना होने पर P 8 हो जाता है।"
+      }
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:09",
+      "type": "formula",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.demand.quantity-equation"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Fisher's quantity equation",
+        "hi": "फ़िशर का मात्रा-समीकरण"
+      },
+      "latex": "MV = PT",
+      "symbols": [
+        {
+          "symbol": "M",
+          "meaning": {
+            "en": "money supply",
+            "hi": "धन-आपूर्ति"
+          },
+          "unit": null
+        },
+        {
+          "symbol": "V",
+          "meaning": {
+            "en": "velocity of money",
+            "hi": "धन का वेग"
+          },
+          "unit": null
+        },
+        {
+          "symbol": "P",
+          "meaning": {
+            "en": "price level",
+            "hi": "कीमत-स्तर"
+          },
+          "unit": null
+        },
+        {
+          "symbol": "T",
+          "meaning": {
+            "en": "volume of transactions",
+            "hi": "लेन-देन की मात्रा"
+          },
+          "unit": null
+        }
+      ]
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:10",
+      "type": "question",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.demand.quantity-equation"
+      ],
+      "depth": 2,
+      "question": "q.economy.inflation-prices.demand-cost-inflation.0004"
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.cost.cost-push"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Cost-push: supply is squeezed",
+        "hi": "लागत-धक्का: आपूर्ति पर दबाव"
+      },
+      "body": {
+        "en": "Cost-push inflation starts at the seller's end. Production costs rise, supply falls and prices are pushed up. Output tends to fall while prices rise.\n\nA rise in diesel prices raises truck fares, so vegetables cost more in every city. India imports most of its crude oil, so world oil prices feed straight into this kind of inflation.",
+        "hi": "लागत-धक्का महँगाई विक्रेता के छोर से शुरू होती है। उत्पादन लागत बढ़ती है, आपूर्ति घटती है और कीमतें ऊपर धकेली जाती हैं। कीमतें बढ़ती हैं, जबकि उत्पादन प्रायः घटता है।\n\nडीज़ल महँगा होने से ट्रक का किराया बढ़ता है, इसलिए हर शहर में सब्ज़ियाँ महँगी होती हैं। भारत अपना अधिकांश कच्चा तेल आयात करता है, इसलिए विश्व तेल कीमतें सीधे ऐसी महँगाई में जाती हैं।"
+      },
+      "media": "img.inflation-prices.diesel-pump"
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:12",
+      "type": "question",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.cost.cost-push"
+      ],
+      "depth": 2,
+      "question": "q.economy.inflation-prices.demand-cost-inflation.0008"
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.spirals.wage-price-spiral"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "The spiral trap",
+        "hi": "चक्र का जाल"
+      },
+      "body": {
+        "en": "In a wage-price spiral, prices rise, workers ask for higher wages, and firms raise prices again to cover the wages. The cycle repeats.\n\nBreaking it needs a credible policy, not one price cut.",
+        "hi": "मज़दूरी-कीमत चक्र में कीमतें बढ़ती हैं, कामगार अधिक मज़दूरी माँगते हैं, और फ़र्म मज़दूरी पूरी करने के लिए फिर कीमतें बढ़ाते हैं। चक्र दोहराता है।\n\nइसे तोड़ने के लिए विश्वसनीय नीति चाहिए, एक कीमत-कटौती नहीं।"
+      },
+      "media": "img.inflation-prices.mascot-tug"
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.spirals.causes-vs-fixes"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Match the fix to the cause",
+        "hi": "कारण के अनुसार उपाय"
+      },
+      "body": {
+        "en": "Demand-pull needs tight money and lower government spending. Cost-push needs supply-side steps: imports, buffer stocks and lower taxes.\n\nMonetary tools act mainly on demand. Supply tools act on food and other supply shocks.",
+        "hi": "माँग-खींच के लिए कड़ी मुद्रा नीति और कम सरकारी खर्च चाहिए। लागत-धक्का के लिए आपूर्ति-पक्ष के उपाय: आयात, बफ़र स्टॉक और कम कर।\n\nमौद्रिक उपाय मुख्यतः माँग पर असर डालते हैं। आपूर्ति उपाय खाद्य और अन्य आपूर्ति झटकों पर।"
+      },
+      "media": "img.inflation-prices.mascot-happy-demand"
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:15",
+      "type": "question",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.demand.demand-pull"
+      ],
+      "depth": 2,
+      "question": "q.economy.inflation-prices.demand-cost-inflation.0002"
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation:dd:16",
+      "type": "summary",
+      "concepts": [
+        "economy.inflation-prices.demand-cost-inflation.cost.cost-push",
+        "economy.inflation-prices.demand-cost-inflation.spirals.wage-price-spiral",
+        "economy.inflation-prices.demand-cost-inflation.spirals.causes-vs-fixes",
+        "economy.inflation-prices.demand-cost-inflation.demand.quantity-equation"
+      ],
+      "depth": 3,
+      "points": [
+        {
+          "en": "Cost-push: costs up, supply down; output falls as prices rise.",
+          "hi": "लागत-धक्का: लागत ऊपर, आपूर्ति नीचे; कीमतें बढ़ने पर उत्पादन घटता है।"
+        },
+        {
+          "en": "Wage-price spiral: prices, wages, prices again.",
+          "hi": "मज़दूरी-कीमत चक्र: कीमतें, मज़दूरी, फिर कीमतें।"
+        },
+        {
+          "en": "MV = PT: with V and T steady, more M raises P.",
+          "hi": "MV = PT: V और T स्थिर हों, तो अधिक M से P बढ़ता है।"
+        }
+      ]
+    }
+  ]
+}

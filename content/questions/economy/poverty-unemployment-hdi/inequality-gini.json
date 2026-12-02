@@ -1,0 +1,1387 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "MoSPI, Household Consumption Expenditure Survey 2023-24, press note of 27 December 2024 [facts.md S1]",
+      "url": "https://www.mospi.gov.in/sites/default/files/press_release/HCES_Press_Note_2023-24_27122024_rev.pdf",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "World Bank, Poverty and Equity Brief: India (Spring 2025), consumption Gini 25.5 for 2022-23 [facts.md S2]",
+      "url": "https://www.worldbank.org/en/country/india",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Bharti, Chancel, Piketty and Somanchi, Income and Wealth Inequality in India, 1922-2023, World Inequality Lab, March 2024 [facts.md S3]",
+      "url": "https://wid.world",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: SSC CGL and UPSC CSE General Awareness and Economy question stems (not public); fact rows checked by the video pipeline [facts.md S4]",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "SSC CGL style single-answer MCQs. Every fact comes from the shared facts block for this topic. Hindi written for this file.",
+  "topic": "economy.poverty-unemployment-hdi.inequality-gini",
+  "questions": [
+    {
+      "id": "q.economy.poverty-unemployment-hdi.inequality-gini.0001",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What does the Lorenz curve plot?",
+        "hi": "लॉरेंज़ वक्र क्या दिखाता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Share of income against share of people, from poorest to richest",
+            "hi": "आय का हिस्सा बनाम लोगों का हिस्सा, सबसे गरीब से सबसे अमीर तक"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Price against demand",
+            "hi": "क़ीमत बनाम माँग"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Tax rate against income",
+            "hi": "कर की दर बनाम आय"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Savings against interest",
+            "hi": "बचत बनाम ब्याज"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Income share on one axis, people on the other.",
+          "hi": "एक अक्ष पर आय का हिस्सा, दूसरे पर लोग।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Lorenz curve plots the share of income held against the share of people, from poorest to richest.",
+          "hi": "लॉरेंज़ वक्र सबसे गरीब से सबसे अमीर तक, लोगों के हिस्से के सामने आय का हिस्सा दिखाता है।"
+        },
+        "steps": [
+          {
+            "en": "Income share against people share = Lorenz.",
+            "hi": "आय का हिस्सा बनाम लोगों का हिस्सा = लॉरेंज़।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Price and demand are not on the Lorenz curve.",
+              "hi": "क़ीमत और माँग लॉरेंज़ वक्र पर नहीं होते।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.inequality-gini.0002",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Who devised the Lorenz curve, and in which year?",
+        "hi": "लॉरेंज़ वक्र किसने और किस वर्ष बनाया?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Corrado Gini, 1912",
+            "hi": "कोराडो जिनी, 1912"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Max O. Lorenz, 1905",
+            "hi": "मैक्स ओ. लॉरेंज़, 1905"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Simon Kuznets, 1955",
+            "hi": "साइमन कुज़नेट्स, 1955"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Amartya Sen, 1990",
+            "hi": "अमर्त्य सेन, 1990"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Lorenz comes before Gini in the history.",
+          "hi": "इतिहास में लॉरेंज़ जिनी से पहले आते हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Max O. Lorenz devised the Lorenz curve in 1905.",
+          "hi": "मैक्स ओ. लॉरेंज़ ने 1905 में लॉरेंज़ वक्र बनाया।"
+        },
+        "steps": [
+          {
+            "en": "Lorenz curve = Max O. Lorenz, 1905.",
+            "hi": "लॉरेंज़ वक्र = मैक्स ओ. लॉरेंज़, 1905।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Gini gave the Gini coefficient, in 1912. He did not devise the curve.",
+              "hi": "जिनी ने 1912 में गिनी गुणांक दिया। वक्र उन्होंने नहीं बनाया।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.inequality-gini.0003",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "If income were shared equally, what would the Lorenz curve look like?",
+        "hi": "अगर आय बराबर बँटी होती, तो लॉरेंज़ वक्र कैसा दिखता?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A U-shaped curve",
+            "hi": "U आकार का वक्र"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A vertical line",
+            "hi": "एक ऊर्ध्वाधर रेखा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A straight diagonal, the line of equality",
+            "hi": "एक सीधी विकर्ण रेखा, समानता रेखा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "An inverted U",
+            "hi": "उल्टा U"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Equal share at every point.",
+          "hi": "हर बिंदु पर बराबर हिस्सा।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "With equal sharing, the curve is the straight line of equality.",
+          "hi": "बराबर बँटवारे में वक्र समानता की सीधी रेखा बन जाता है।"
+        },
+        "steps": [
+          {
+            "en": "Equal sharing = straight diagonal.",
+            "hi": "बराबर बँटवारा = सीधी विकर्ण।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "A vertical line would mean one person holds everything.",
+              "hi": "ऊर्ध्वाधर रेखा का अर्थ होगा कि एक व्यक्ति के पास सब कुछ है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.inequality-gini.0004",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The further the Lorenz curve sags below the line of equality, what happens?",
+        "hi": "लॉरेंज़ वक्र समानता रेखा के जितना नीचे झुकता है, क्या होता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Equality rises",
+            "hi": "समानता बढ़ती है"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Inequality is greater",
+            "hi": "असमानता अधिक होती है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Gini becomes zero",
+            "hi": "गिनी शून्य हो जाता है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Income doubles",
+            "hi": "आय दोगुनी हो जाती है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "A bigger gap from the line means a less equal sharing.",
+          "hi": "रेखा से बड़ा अंतर कम समान बँटवारे को बताता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The further the curve sags below the line of equality, the greater the inequality.",
+          "hi": "वक्र समानता रेखा के जितना नीचे झुकता है, असमानता उतनी अधिक है।"
+        },
+        "steps": [
+          {
+            "en": "Bigger gap = more inequality.",
+            "hi": "बड़ा अंतर = अधिक असमानता।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "A bigger gap lowers equality, it does not raise it.",
+              "hi": "बड़ा अंतर समानता घटाता है, बढ़ाता नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.inequality-gini.0005",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which statement defines the Gini coefficient?",
+        "hi": "कौन-सा कथन गिनी गुणांक को परिभाषित करता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The area between the line of equality and the Lorenz curve, divided by the whole area under the line",
+            "hi": "समानता रेखा और लॉरेंज़ वक्र के बीच का क्षेत्र, रेखा के नीचे के पूरे क्षेत्र से भाग देने पर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Average income divided by median income",
+            "hi": "औसत आय को माध्यिका आय से भाग देने पर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The share of the top 10%",
+            "hi": "शीर्ष 10% का हिस्सा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Savings divided by income",
+            "hi": "बचत को आय से भाग देने पर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Look for the area between the line and the curve.",
+          "hi": "रेखा और वक्र के बीच का क्षेत्र देखें।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Gini is the area between the line of equality and the Lorenz curve, divided by the whole area under the line.",
+          "hi": "गिनी समानता रेखा और लॉरेंज़ वक्र के बीच के क्षेत्र को, रेखा के नीचे के पूरे क्षेत्र से भाग देने पर मिलती है।"
+        },
+        "steps": [
+          {
+            "en": "Gap area over total area under the line.",
+            "hi": "अंतर का क्षेत्र ÷ रेखा के नीचे का कुल क्षेत्र।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Average over median is not the Gini definition.",
+              "hi": "औसत ÷ माध्यिका गिनी की परिभाषा नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.inequality-gini.0006",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What Gini value means perfect equality?",
+        "hi": "कौन-सा गिनी मान पूर्ण समानता बताता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1",
+            "hi": "1"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0.5",
+            "hi": "0.5"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "100",
+            "hi": "100"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "0",
+            "hi": "0"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Zero is the start of the scale.",
+          "hi": "शून्य पैमाने की शुरुआत है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A Gini of 0 means perfect equality.",
+          "hi": "गिनी 0 का अर्थ पूर्ण समानता है।"
+        },
+        "steps": [
+          {
+            "en": "Equality = 0.",
+            "hi": "समानता = 0।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "A Gini of 1 means one person has everything.",
+              "hi": "गिनी 1 का अर्थ है एक व्यक्ति के पास सब कुछ।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.inequality-gini.0007",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A Gini of 1 means:",
+        "hi": "गिनी 1 का अर्थ है:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Perfect equality",
+            "hi": "पूर्ण समानता"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Half the people are poor",
+            "hi": "आधे लोग गरीब हैं"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Gini is undefined",
+            "hi": "गिनी अपरिभाषित है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "One person has everything",
+            "hi": "एक व्यक्ति के पास सब कुछ है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The opposite end from equality.",
+          "hi": "समानता के उल्टे छोर पर।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A Gini of 1 means one person has everything.",
+          "hi": "गिनी 1 का अर्थ है एक व्यक्ति के पास सब कुछ।"
+        },
+        "steps": [
+          {
+            "en": "Gini 1 = maximum inequality.",
+            "hi": "गिनी 1 = अधिकतम असमानता।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Perfect equality is a Gini of 0.",
+              "hi": "पूर्ण समानता गिनी 0 है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.inequality-gini.0008",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The Gini coefficient is named after which statistician, who gave it in 1912?",
+        "hi": "गिनी गुणांक का नाम किस सांख्यिकीविद् पर है, जिन्होंने इसे 1912 में दिया?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Max O. Lorenz",
+            "hi": "मैक्स ओ. लॉरेंज़"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Simon Kuznets",
+            "hi": "साइमन कुज़नेट्स"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Corrado Gini",
+            "hi": "कोराडो जिनी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Mahbub ul Haq",
+            "hi": "महबूब उल हक़"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The Italian statistician.",
+          "hi": "इतालवी सांख्यिकीविद्।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Gini coefficient is named after the Italian statistician Corrado Gini, who gave it in 1912.",
+          "hi": "गिनी गुणांक का नाम इतालवी सांख्यिकीविद् कोराडो जिनी पर है, जिन्होंने इसे 1912 में दिया।"
+        },
+        "steps": [
+          {
+            "en": "Italian statistician, 1912 = Gini.",
+            "hi": "इतालवी सांख्यिकीविद्, 1912 = जिनी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Lorenz devised the curve in 1905, not the coefficient.",
+              "hi": "लॉरेंज़ ने वक्र 1905 में बनाया, गुणांक नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.inequality-gini.0009",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which value is the same as a Gini of 25.5 on a 0 to 100 scale?",
+        "hi": "0 से 100 के पैमाने पर 25.5 गिनी के बराबर कौन-सा मान है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "0.255",
+            "hi": "0.255"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0.0255",
+            "hi": "0.0255"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "2.55",
+            "hi": "2.55"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "0.55",
+            "hi": "0.55"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Gini can be shown as a percentage or as a share.",
+          "hi": "गिनी को प्रतिशत या अनुपात में दिखाया जा सकता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Gini 0.255 and 25.5 mean the same. One is a share and one is a percentage.",
+          "hi": "गिनी 0.255 और 25.5 एक ही हैं। एक अनुपात है और एक प्रतिशत।"
+        },
+        "steps": [
+          {
+            "en": "Divide the scale by 100: 25.5 becomes 0.255.",
+            "hi": "पैमाने को 100 से भाग दें: 25.5 बनता है 0.255।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "c",
+            "why": {
+              "en": "2.55 moves the decimal the wrong way.",
+              "hi": "2.55 दशमलव को ग़लत दिशा में ले जाता है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.inequality-gini.0010",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.inequality-gini.india-data.hces-consumption-gini",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In HCES 2023-24, what was India's rural consumption Gini?",
+        "hi": "HCES 2023-24 में भारत की ग्रामीण उपभोग गिनी क्या थी?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "0.284",
+            "hi": "0.284"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0.266",
+            "hi": "0.266"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "0.363",
+            "hi": "0.363"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "0.237",
+            "hi": "0.237"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Rural is the lower of the two 2023-24 figures.",
+          "hi": "ग्रामीण 2023-24 के दोनों आँकड़ों में कम है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "HCES 2023-24 put the rural consumption Gini at 0.237, and the urban one at 0.284.",
+          "hi": "HCES 2023-24 में ग्रामीण उपभोग गिनी 0.237 और शहरी 0.284 थी।"
+        },
+        "steps": [
+          {
+            "en": "Rural 2023-24 = 0.237.",
+            "hi": "ग्रामीण 2023-24 = 0.237।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "0.284 is the urban 2023-24 figure.",
+              "hi": "0.284 शहरी 2023-24 का आँकड़ा है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.inequality-gini.0011",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.inequality-gini.india-data.hces-consumption-gini",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In HCES 2023-24, which area was more unequal in consumption?",
+        "hi": "HCES 2023-24 में उपभोग में कौन-सा क्षेत्र अधिक असमान था?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Rural, with Gini 0.237",
+            "hi": "ग्रामीण, गिनी 0.237"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Urban, with Gini 0.284",
+            "hi": "शहरी, गिनी 0.284"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Both are equal",
+            "hi": "दोनों बराबर हैं"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Rural, with Gini 0.266",
+            "hi": "ग्रामीण, गिनी 0.266"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The higher Gini means more unequal.",
+          "hi": "ऊँची गिनी अधिक असमानता बताती है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Urban areas are more unequal than rural areas in India.",
+          "hi": "भारत में शहरी क्षेत्र ग्रामीण क्षेत्रों से अधिक असमान हैं।"
+        },
+        "steps": [
+          {
+            "en": "Higher Gini = more unequal = urban.",
+            "hi": "ऊँची गिनी = अधिक असमान = शहरी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "d",
+            "why": {
+              "en": "0.266 is the rural 2022-23 figure, not 2023-24.",
+              "hi": "0.266 ग्रामीण 2022-23 का आँकड़ा है, 2023-24 का नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.inequality-gini.0012",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.inequality-gini.india-data.hces-consumption-gini",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What was the consumption Gini for urban areas in 2011-12?",
+        "hi": "2011-12 में शहरी क्षेत्रों की उपभोग गिनी क्या थी?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "0.283",
+            "hi": "0.283"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0.363",
+            "hi": "0.363"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "0.314",
+            "hi": "0.314"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "0.237",
+            "hi": "0.237"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The urban figure is the higher one.",
+          "hi": "शहरी आँकड़ा ऊँचा है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "In 2011-12 the consumption Gini was 0.283 rural and 0.363 urban.",
+          "hi": "2011-12 में उपभोग गिनी ग्रामीण 0.283 और शहरी 0.363 थी।"
+        },
+        "steps": [
+          {
+            "en": "Urban 2011-12 = 0.363.",
+            "hi": "शहरी 2011-12 = 0.363।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "0.283 is the rural 2011-12 figure.",
+              "hi": "0.283 ग्रामीण 2011-12 का आँकड़ा है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.inequality-gini.0013",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.inequality-gini.india-data.income-wealth-inequality",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In 2022-23, what share of national income did the top 1% hold?",
+        "hi": "2022-23 में शीर्ष 1% के पास राष्ट्रीय आय का कितना हिस्सा था?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "57.7%",
+            "hi": "57.7%"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "40.1%",
+            "hi": "40.1%"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "22.6%",
+            "hi": "22.6%"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "25.5%",
+            "hi": "25.5%"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "40.1% is the wealth share, not the income share.",
+          "hi": "40.1% संपत्ति का हिस्सा है, आय का नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The top 1% held about 22.6% of national income and 40.1% of wealth in 2022-23.",
+          "hi": "2022-23 में शीर्ष 1% के पास राष्ट्रीय आय का लगभग 22.6% और संपत्ति का 40.1% था।"
+        },
+        "steps": [
+          {
+            "en": "Income share of top 1% = 22.6%.",
+            "hi": "शीर्ष 1% का आय-हिस्सा = 22.6%।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "40.1% is the top 1% share of wealth.",
+              "hi": "40.1% शीर्ष 1% का संपत्ति-हिस्सा है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.inequality-gini.0014",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.inequality-gini.other-measures.kuznets-and-palma",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The Kuznets curve has which shape?",
+        "hi": "कुज़नेट्स वक्र का आकार कौन-सा है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A straight line",
+            "hi": "एक सीधी रेखा"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A U shape",
+            "hi": "U आकार"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "An inverted U",
+            "hi": "उल्टा U"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A circle",
+            "hi": "वृत्त"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Inequality first rises, then falls.",
+          "hi": "असमानता पहले बढ़ती है, फिर घटती है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Kuznets curve, from Simon Kuznets in 1955, has an inverted U shape.",
+          "hi": "साइमन कुज़नेट्स (1955) का कुज़नेट्स वक्र उल्टे U आकार का है।"
+        },
+        "steps": [
+          {
+            "en": "Rise then fall = inverted U.",
+            "hi": "पहले बढ़ना, फिर घटना = उल्टा U।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "A U shape is the opposite: it falls first, then rises.",
+              "hi": "U आकार उल्टा है: पहले घटता है, फिर बढ़ता है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.poverty-unemployment-hdi.inequality-gini.0015",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.poverty-unemployment-hdi.inequality-gini.other-measures.kuznets-and-palma",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The Palma ratio divides the income share of which two groups?",
+        "hi": "पामा अनुपात किन दो समूहों के आय-हिस्सों को भाग देता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Top 10% by bottom 40%",
+            "hi": "शीर्ष 10% ÷ निचला 40%"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Top 1% by bottom 1%",
+            "hi": "शीर्ष 1% ÷ निचला 1%"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Top 50% by bottom 50%",
+            "hi": "शीर्ष 50% ÷ निचला 50%"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Urban by rural",
+            "hi": "शहरी ÷ ग्रामीण"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Ten percent at the top, forty at the bottom.",
+          "hi": "ऊपर दस प्रतिशत, नीचे चालीस प्रतिशत।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Palma ratio divides the income share of the top 10% by that of the bottom 40%.",
+          "hi": "पामा अनुपात शीर्ष 10% के आय-हिस्से को निचले 40% के आय-हिस्से से भाग देता है।"
+        },
+        "steps": [
+          {
+            "en": "Top 10% over bottom 40%.",
+            "hi": "शीर्ष 10% ÷ निचला 40%।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The Palma ratio does not use the top and bottom 1%.",
+              "hi": "पामा अनुपात शीर्ष और निचले 1% का उपयोग नहीं करता।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    }
+  ]
+}

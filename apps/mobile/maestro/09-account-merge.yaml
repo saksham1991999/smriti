@@ -1,0 +1,68 @@
+# Run on a disposable simulator with EXPO_PUBLIC_FAKE_API=1. The first subflow clears app data.
+appId: ${APP_ID}
+name: Restore an existing account and add guest progress
+---
+- runFlow: subflows/onboard-guest.yaml
+- tapOn:
+    id: tab-bar-me
+- tapOn:
+    id: me-google
+- tapOn:
+    id: google-button
+- tapOn:
+    id: dev-email
+- inputText: merge-simulator@example.test
+- tapOn:
+    id: dev-name
+- inputText: Learner
+- tapOn:
+    id: dev-submit
+- extendedWaitUntil:
+    visible:
+      id: AUTH-06
+    timeout: 20000
+- tapOn:
+    id: auth-done
+- scrollUntilVisible:
+    element:
+      id: me-settings
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: me-settings
+- scrollUntilVisible:
+    element:
+      id: set-sign-out
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: set-sign-out
+- assertVisible:
+    id: AUTH-12
+- tapOn: Sign out
+- runFlow: subflows/onboard-current-guest.yaml
+- tapOn:
+    id: tab-bar-me
+- tapOn:
+    id: me-google
+- tapOn:
+    id: google-button
+- tapOn:
+    id: dev-email
+- inputText: merge-simulator@example.test
+- tapOn:
+    id: dev-name
+- inputText: Learner
+- tapOn:
+    id: dev-submit
+- extendedWaitUntil:
+    visible:
+      id: AUTH-07
+    timeout: 20000
+- tapOn:
+    id: auth-07-add
+- extendedWaitUntil:
+    visible:
+      id: AUTH-06
+    timeout: 30000
+- assertVisible: Welcome back!

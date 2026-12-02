@@ -1,0 +1,1609 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "Constitution of India, Article 74 (constitutionofindia.net) [facts.md S1]",
+      "url": "https://www.constitutionofindia.net/articles/article-74-council-of-ministers-to-aid-and-advise-president/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "official",
+      "ref": "Constitution of India, Article 75 (constitutionofindia.net) [facts.md S2]",
+      "url": "https://www.constitutionofindia.net/articles/article-75-other-provisions-as-to-ministers/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Shamsher Singh v. State of Punjab, decided 23 August 1974 (indiankanoon.org) [facts.md S3]",
+      "url": "https://indiankanoon.org/doc/1382698/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "S.R. Bommai v. Union of India, decided 11 March 1994 (indiankanoon.org) [facts.md S4]",
+      "url": "https://indiankanoon.org/doc/60799/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Caretaker government (Wikipedia) [facts.md S5]",
+      "url": "https://en.wikipedia.org/wiki/Caretaker_government",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "pyq",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/questions/by-subject/ga.jsonl, not public) [facts.md S6]",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "15 single-answer MCQs for caretaker-government. Answers rotate a, b, c, d. Each question cites one fact row. Q9 (Nanda years) and Q13 (Article 75(2)) use facts that the video pipeline already checked; Q9 dates confirmed on the web (Britannica, PMO), Jatti dates not used.",
+  "topic": "polity.union-executive.caretaker-government",
+  "questions": [
+    {
+      "id": "q.polity.union-executive.caretaker-government.0001",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.union-executive.caretaker-government.meaning.no-constitutional-word",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which word does the Constitution nowhere use?",
+        "hi": "संविधान में कौन-सा शब्द कहीं नहीं आता?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Caretaker",
+            "hi": "कार्यवाहक (caretaker)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Council of Ministers",
+            "hi": "मंत्रिपरिषद"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Prime Minister",
+            "hi": "प्रधानमंत्री"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "House of the People",
+            "hi": "लोक सभा (House of the People)"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The other three words appear in Articles 74, 75 and 79.",
+          "hi": "बाकी तीन शब्द अनुच्छेद 74, 75 और 79 में आते हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Constitution describes the Council; it never uses the label caretaker.",
+          "hi": "संविधान परिषद का वर्णन करता है; कार्यवाहक नाम का प्रयोग कभी नहीं करता।"
+        },
+        "steps": [
+          {
+            "en": "The word caretaker is nowhere in the Constitution. It describes a convention (facts row F49201).",
+            "hi": "कार्यवाहक शब्द संविधान में कहीं नहीं है। यह एक परिपाटी का वर्णन है (तथ्य F49201)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The Council of Ministers appears in Article 74.",
+              "hi": "मंत्रिपरिषद अनुच्छेद 74 में आती है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The Prime Minister appears in Article 75.",
+              "hi": "प्रधानमंत्री अनुच्छेद 75 में आता है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The House of the People is in Article 81.",
+              "hi": "लोक सभा अनुच्छेद 81 में है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 25,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.caretaker-government.0002",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.union-executive.caretaker-government.articles.council-tenure-75",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Under Article 75(3), the Council of Ministers is collectively responsible to:",
+        "hi": "अनुच्छेद 75(3) के अनुसार मंत्रिपरिषद सामूहिक रूप से किसके प्रति उत्तरदायी है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The Rajya Sabha alone",
+            "hi": "केवल राज्य सभा"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The House of the People",
+            "hi": "लोक सभा (House of the People)"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The President",
+            "hi": "राष्ट्रपति"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The Chief Justice of India",
+            "hi": "भारत के मुख्य न्यायाधीश"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Collective responsibility runs to the lower House.",
+          "hi": "सामूहिक उत्तरदायित्व निचले सदन के प्रति है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Council answers to the House of the People as a body.",
+          "hi": "परिषद एक निकाय के रूप में लोक सभा के प्रति उत्तरदायी है।"
+        },
+        "steps": [
+          {
+            "en": "Article 75(3): the Council is collectively responsible to the House of the People (F49202).",
+            "hi": "अनुच्छेद 75(3): परिषद लोक सभा के प्रति सामूहिक रूप से उत्तरदायी है (F49202)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Collective responsibility is to the House of the People, not the Rajya Sabha.",
+              "hi": "सामूहिक उत्तरदायित्व लोक सभा के प्रति है, राज्य सभा के प्रति नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Ministers hold office at the President's pleasure; that is a different relation.",
+              "hi": "मंत्री राष्ट्रपति की प्रसादपर्यंत पद पर रहते हैं; यह दूसरा संबंध है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The Chief Justice has no role in Article 75(3).",
+              "hi": "अनुच्छेद 75(3) में मुख्य न्यायाधीश की कोई भूमिका नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 25,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.caretaker-government.0003",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.union-executive.caretaker-government.articles.article-74-1-advice",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Under Article 74(1), what can the President do with the Council's advice in a caretaker period?",
+        "hi": "कार्यवाहक अवधि में अनुच्छेद 74(1) के अंतर्गत राष्ट्रपति परिषद की सलाह के साथ क्या कर सकता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Ignore it without reason",
+            "hi": "बिना कारण उसे अनदेखा करना"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Dissolve the Council at once",
+            "hi": "परिषद को तुरंत भंग करना"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Require one reconsideration; otherwise he must act on it",
+            "hi": "एक बार पुनर्विचार का आग्रह; अन्यथा उस पर कार्य करना होता है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Refer it to the Lok Sabha for approval",
+            "hi": "लोक सभा से अनुमोदन के लिए भेजना"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Article 74(1) keeps the advice binding, with one reconsideration.",
+          "hi": "अनुच्छेद 74(1) सलाह को बाध्यकारी रखता है, एक पुनर्विचार के साथ।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A caretaker Council still advises, and the President acts on it, with one chance to ask again.",
+          "hi": "कार्यवाहक परिषद फिर भी परामर्श देती है, और राष्ट्रपति उस पर कार्य करता है, एक बार फिर पूछने के अवसर के साथ।"
+        },
+        "steps": [
+          {
+            "en": "Article 74(1) continues in force in a caretaker period (F49203).",
+            "hi": "कार्यवाहक अवधि में अनुच्छेद 74(1) लागू रहता है (F49203)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The President must act on the advice, subject to one reconsideration.",
+              "hi": "राष्ट्रपति को सलाह पर कार्य करना होता है, एक पुनर्विचार के अधीन।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Article 74 gives no power to dissolve the Council.",
+              "hi": "अनुच्छेद 74 परिषद को भंग करने की शक्ति नहीं देता।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Article 74 has no step of Lok Sabha approval.",
+              "hi": "अनुच्छेद 74 में लोक सभा अनुमोदन का चरण नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.caretaker-government.0004",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.union-executive.caretaker-government.conduct.routine-not-policy",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What is a caretaker Council expected to do?",
+        "hi": "कार्यवाहक परिषद से क्या अपेक्षा है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Take major policy decisions",
+            "hi": "बड़े नीतिगत निर्णय लेना"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Push controversial legislation",
+            "hi": "विवादित विधेयक आगे बढ़ाना"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Dissolve the House of the People",
+            "hi": "लोक सभा भंग करना"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Carry on routine administration only",
+            "hi": "केवल नियमित प्रशासन चलाना"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "It holds no fresh electoral mandate.",
+          "hi": "इसके पास ताज़ा चुनावी जनादेश नहीं होता।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A caretaker keeps the house running. It does not remodel the house.",
+          "hi": "कार्यवाहक घर को चलाता है। वह घर की मरम्मत या पुनर्निर्माण नहीं करता।"
+        },
+        "steps": [
+          {
+            "en": "The practice expects routine administration only, not major policy (F49204).",
+            "hi": "परिपाटी से अपेक्षा है कि केवल नियमित प्रशासन हो, बड़ी नीति नहीं (F49204)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Major policy is what the practice discourages.",
+              "hi": "बड़ी नीति वही है जिसे परिपाटी हतोत्साहित करती है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Controversial legislation is discouraged too.",
+              "hi": "विवादित विधेयक को भी हतोत्साहित किया जाता है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The Council does not dissolve the House; the President or the Prime Minister's advice does that.",
+              "hi": "परिषद लोक सभा भंग नहीं करती; यह राष्ट्रपति या प्रधानमंत्री की सलाह से होता है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 20,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.caretaker-government.0005",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.union-executive.caretaker-government.case.shamsher-singh",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which case contemplated a caretaker government to cooperate in ordering a general election?",
+        "hi": "किस मामले में आम चुनाव के आदेश में सहयोग के लिए कार्यवाहक सरकार पर विचार हुआ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Shamsher Singh v. State of Punjab",
+            "hi": "शमशेर सिंह बनाम पंजाब राज्य"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Maru Ram v. Union of India",
+            "hi": "मारू राम बनाम भारत संघ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "S.R. Bommai v. Union of India",
+            "hi": "एस. आर. बोम्मई बनाम भारत संघ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Kehar Singh v. Union of India",
+            "hi": "केहर सिंह बनाम भारत संघ"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The 1974 judgment of a seven-judge bench.",
+          "hi": "1974 का सात-न्यायाधीशों की पीठ का निर्णय।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Shamsher Singh (1974) is the caretaker case. Maru Ram (1980) is about pardon.",
+          "hi": "शमशेर सिंह (1974) कार्यवाहक मामला है। मारू राम (1980) क्षमादान से संबंधित है।"
+        },
+        "steps": [
+          {
+            "en": "Shamsher Singh, decided 23 August 1974, contemplated a caretaker government (F49205).",
+            "hi": "शमशेर सिंह, 23 अगस्त 1974 को निर्णीत, ने कार्यवाहक सरकार पर विचार किया (F49205)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Maru Ram is about pardon powers.",
+              "hi": "मारू राम क्षमा की शक्तियों से संबंधित है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Bommai is about Article 356 and floor tests.",
+              "hi": "बोम्मई अनुच्छेद 356 और सदन में परीक्षण से संबंधित है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Kehar Singh is about pardon review.",
+              "hi": "केहर सिंह क्षमादान के पुनर्विचार से संबंधित है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.caretaker-government.0006",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.union-executive.caretaker-government.duration.no-fixed-term",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What fixes the maximum duration of a caretaker Council?",
+        "hi": "कार्यवाहक परिषद की अधिकतम अवधि किससे तय होती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Article 75(3)",
+            "hi": "अनुच्छेद 75(3)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "No article fixes it",
+            "hi": "कोई अनुच्छेद उसे तय नहीं करता"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Article 74(1)",
+            "hi": "अनुच्छेद 74(1)"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A convention of three months",
+            "hi": "तीन महीने की परिपाटी"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Look for the article that sets the term. There is none.",
+          "hi": "वह अनुच्छेद खोजें जो अवधि तय करता हो। ऐसा कोई नहीं है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "There is no clock. It ends when the new Council is sworn in.",
+          "hi": "कोई घड़ी नहीं है। नई परिषद की शपथ पर समाप्त होती है।"
+        },
+        "steps": [
+          {
+            "en": "No article fixes a maximum duration (F49206).",
+            "hi": "कोई अनुच्छेद अधिकतम अवधि तय नहीं करता (F49206)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Article 75(3) is about collective responsibility.",
+              "hi": "अनुच्छेद 75(3) सामूहिक उत्तरदायित्व से संबंधित है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Article 74(1) is about advice.",
+              "hi": "अनुच्छेद 74(1) सलाह से संबंधित है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Books print weeks, but no rule fixes three months.",
+              "hi": "पुस्तकों में सप्ताह छपे मिलते हैं, पर तीन महीने का कोई नियम नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 25,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.caretaker-government.0007",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.union-executive.caretaker-government.majority.floor-test",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Where no party has a majority, the President's choice of Prime Minister must:",
+        "hi": "जहाँ किसी दल के पास बहुमत न हो, वहाँ राष्ट्रपति की प्रधानमंत्री की चुनाव किस शर्त पर होगी?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Follow the largest party's list",
+            "hi": "सबसे बड़े दल की सूची का पालन करना"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Follow the President's own count of numbers",
+            "hi": "राष्ट्रपति की अपनी संख्या की गिनती का पालन करना"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Command a majority in the House, tested on the floor of the House",
+            "hi": "सदन में बहुमत हो, जिसकी परख सदन के पटल पर हो"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Follow a direction of the Election Commission",
+            "hi": "निर्वाचन आयोग के निर्देश का पालन करना"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Two parts: a majority, and where it is tested.",
+          "hi": "दो भाग: बहुमत, और उसकी परख कहाँ हो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The President may not decide who has the numbers. The House decides on the floor.",
+          "hi": "राष्ट्रपति यह तय नहीं कर सकता कि संख्या किसके पास है। सदन पटल पर तय करता है।"
+        },
+        "steps": [
+          {
+            "en": "The person chosen should command a majority; the test is on the floor of the House (F49207).",
+            "hi": "चुने गए व्यक्ति के पास बहुमत होना चाहिए; परख सदन के पटल पर होती है (F49207)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The largest party does not automatically have a majority.",
+              "hi": "सबसे बड़े दल के पास स्वतः बहुमत नहीं होता।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The President's own count is what the facts rule out.",
+              "hi": "राष्ट्रपति की अपनी गिनती को तथ्य खारिज करते हैं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The Election Commission has no role in choosing a Prime Minister.",
+              "hi": "प्रधानमंत्री चुनने में निर्वाचन आयोग की कोई भूमिका नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.caretaker-government.0008",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.union-executive.caretaker-government.contrast.not-president-rule",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which statement is correct?",
+        "hi": "कौन-सा कथन सही है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A caretaker Union Council is President's rule under Article 356",
+            "hi": "अनुच्छेद 356 के अंतर्गत कार्यवाहक संघ परिषद राष्ट्रपति शासन है"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "President's rule is a Union-level device for the Centre",
+            "hi": "राष्ट्रपति शासन केंद्र के लिए संघ स्तर का उपाय है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A Governor takes over the Union Council",
+            "hi": "राज्यपाल संघ परिषद का कार्यभार संभालता है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A caretaker Union Council is not President's rule; it governs under Articles 74 and 75",
+            "hi": "कार्यवाहक संघ परिषद राष्ट्रपति शासन नहीं है; वह अनुच्छेद 74 और 75 के अंतर्गत शासन करती है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "President's rule is a State device under Article 356.",
+          "hi": "राष्ट्रपति शासन अनुच्छेद 356 के अंतर्गत राज्य का उपाय है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "President's rule is for States. A caretaker Centre runs normally.",
+          "hi": "राष्ट्रपति शासन राज्यों के लिए है। कार्यवाहक केंद्र सामान्य रूप से चलता है।"
+        },
+        "steps": [
+          {
+            "en": "Under Article 356 the Union assumes a State's functions; a caretaker Union Council governs under Articles 74 and 75 (F49208).",
+            "hi": "अनुच्छेद 356 के अंतर्गत संघ राज्य के कार्य संभालता है; कार्यवाहक संघ परिषद अनुच्छेद 74 और 75 के अंतर्गत शासन करती है (F49208)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "This is the confusion the facts rule out.",
+              "hi": "यह वह भ्रम है जिसे तथ्य खारिज करते हैं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "President's rule is a State device, not a Union one.",
+              "hi": "राष्ट्रपति शासन राज्य का उपाय है, संघ का नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "A Governor has no role in the Union Council.",
+              "hi": "संघ परिषद में राज्यपाल की कोई भूमिका नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.caretaker-government.0009",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.union-executive.caretaker-government.history.acting-arrangements",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Gulzarilal Nanda served as acting Prime Minister in which years?",
+        "hi": "गुलज़ारीलाल नंदा कार्यकारी प्रधानमंत्री किन वर्षों में रहे?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1964 and 1966",
+            "hi": "1964 और 1966"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "1977 and 1979",
+            "hi": "1977 और 1979"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "1962 and 1971",
+            "hi": "1962 और 1971"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "1984 and 1989",
+            "hi": "1984 और 1989"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Both acting terms followed a Prime Minister's death.",
+          "hi": "दोनों कार्यकारी कार्यकाल प्रधानमंत्री के निधन के बाद थे।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Nanda: after Nehru in 1964, after Shastri in 1966.",
+          "hi": "नंदा: 1964 में नेहरू के बाद, 1966 में शास्त्री के बाद।"
+        },
+        "steps": [
+          {
+            "en": "Nanda acted as Prime Minister in 1964 and in 1966 (F49209). Checked against Britannica and the PMO biography.",
+            "hi": "नंदा 1964 और 1966 में कार्यकारी प्रधानमंत्री रहे (F49209)। ब्रिटानिका और PMO जीवनी से जाँचा।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "These years do not match the facts row.",
+              "hi": "ये वर्ष तथ्य पंक्ति से मेल नहीं खाते।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "These years do not match the facts row.",
+              "hi": "ये वर्ष तथ्य पंक्ति से मेल नहीं खाते।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "These years do not match the facts row.",
+              "hi": "ये वर्ष तथ्य पंक्ति से मेल नहीं खाते।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.caretaker-government.0010",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.union-executive.caretaker-government.history.westminster-origin",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The caretaker convention comes from which system of government?",
+        "hi": "कार्यवाहक परिपाटी किस शासन प्रणाली से आई है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The United States presidential system",
+            "hi": "अमेरिकी राष्ट्रपति प्रणाली"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The Westminster system",
+            "hi": "वेस्टमिंस्टर प्रणाली"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The French semi-presidential system",
+            "hi": "फ्रांसीसी अर्ध-राष्ट्रपति प्रणाली"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The Swiss federal council system",
+            "hi": "स्विस संघीय परिषद प्रणाली"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The convention is parliamentary, not presidential.",
+          "hi": "परिपाटी संसदीय है, राष्ट्रपति प्रणाली की नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A parliamentary system from Britain gave us the convention.",
+          "hi": "ब्रिटेन की संसदीय प्रणाली से यह परिपाटी मिली।"
+        },
+        "steps": [
+          {
+            "en": "The convention comes from the Westminster system (F49210).",
+            "hi": "यह परिपाटी वेस्टमिंस्टर प्रणाली से आई है (F49210)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The US presidential system has no Council that is dissolved with a House.",
+              "hi": "अमेरिकी राष्ट्रपति प्रणाली में सदन के साथ भंग होने वाली परिषद नहीं होती।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "France is not the source of the convention.",
+              "hi": "परिपाटी का स्रोत फ्रांस नहीं है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Switzerland is not the source of the convention.",
+              "hi": "परिपाटी का स्रोत स्विट्ज़रलैंड नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 25,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.caretaker-government.0011",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.union-executive.caretaker-government.history.resignation-practice",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In practice, what does an outgoing Prime Minister do first?",
+        "hi": "व्यवहार में जाने वाला प्रधानमंत्री सबसे पहले क्या करता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Asks the Speaker to form a government",
+            "hi": "अध्यक्ष से सरकार बनाने को कहता है"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Dissolves the House himself",
+            "hi": "स्वयं सदन भंग करता है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Tenders his resignation to the President",
+            "hi": "राष्ट्रपति को अपना त्यागपत्र देता है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Nominates his successor to the Governor",
+            "hi": "राज्यपाल को अपना उत्तराधिकारी नामित करता है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The first step is a letter to the President.",
+          "hi": "पहला कदम राष्ट्रपति को पत्र है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "He resigns to the President. The President asks him to continue for now.",
+          "hi": "वह राष्ट्रपति को त्यागपत्र देता है। राष्ट्रपति उसे अभी जारी रहने को कहता है।"
+        },
+        "steps": [
+          {
+            "en": "The outgoing PM tenders resignation; the President asks him and his Council to continue (F49211).",
+            "hi": "जाने वाला प्रधानमंत्री त्यागपत्र देता है; राष्ट्रपति उसे और उसकी परिषद को जारी रहने को कहता है (F49211)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The Speaker does not form the government.",
+              "hi": "सरकार अध्यक्ष नहीं बनाता।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The outgoing PM does not dissolve the House.",
+              "hi": "जाने वाला प्रधानमंत्री सदन भंग नहीं करता।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The Governor has no role in the succession.",
+              "hi": "उत्तराधिकार में राज्यपाल की कोई भूमिका नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 25,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.caretaker-government.0012",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.union-executive.caretaker-government.enforcement.convention-only",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What enforces the limits on a caretaker government?",
+        "hi": "कार्यवाहक सरकार की सीमाएँ किससे लागू होती हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A constitutional provision",
+            "hi": "कोई संवैधानिक प्रावधान"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A court order",
+            "hi": "न्यायालय का आदेश"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "An Act of Parliament",
+            "hi": "संसद का कोई अधिनियम"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Convention and public and political pressure",
+            "hi": "परिपाटी और जनता व राजनीतिक दबाव"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "No article and no judgment enforces it.",
+          "hi": "इसे न कोई अनुच्छेद लागू करता है न कोई निर्णय।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Nothing forces it in law. It holds because people expect it to hold.",
+          "hi": "कानून में इसे कुछ बाध्य नहीं करता। यह इसलिए टिकता है कि लोग इसकी अपेक्षा करते हैं।"
+        },
+        "steps": [
+          {
+            "en": "The limits are enforced by convention and by public and political pressure, not by a provision or a court order (F49212).",
+            "hi": "सीमाएँ परिपाटी और जनता व राजनीतिक दबाव से लागू होती हैं, किसी प्रावधान या न्यायालय के आदेश से नहीं (F49212)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "No article enforces the limits.",
+              "hi": "कोई अनुच्छेद सीमाएँ लागू नहीं करता।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "No court order enforces them.",
+              "hi": "कोई न्यायालय आदेश इन्हें लागू नहीं करता।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "No Act of Parliament enforces them.",
+              "hi": "संसद का कोई अधिनियम इन्हें लागू नहीं करता।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 25,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.caretaker-government.0013",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.union-executive.caretaker-government.articles.council-tenure-75",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Under Article 75(2), Ministers hold office during the pleasure of:",
+        "hi": "अनुच्छेद 75(2) के अनुसार मंत्री किसकी प्रसादपर्यंत पद पर रहते हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The President",
+            "hi": "राष्ट्रपति"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The Speaker",
+            "hi": "अध्यक्ष"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Prime Minister",
+            "hi": "प्रधानमंत्री"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The Lok Sabha",
+            "hi": "लोक सभा"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Pleasure is the President's. Collective responsibility is the House's.",
+          "hi": "प्रसादपर्यंत राष्ट्रपति की है। सामूहिक उत्तरदायित्व सदन का है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Pleasure goes to the President. Responsibility goes to the House.",
+          "hi": "प्रसादपर्यंत राष्ट्रपति की है। उत्तरदायित्व सदन का है।"
+        },
+        "steps": [
+          {
+            "en": "Article 75(2): Ministers hold office during the pleasure of the President (F49202).",
+            "hi": "अनुच्छेद 75(2): मंत्री राष्ट्रपति की प्रसादपर्यंत पद पर रहते हैं (F49202)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The Speaker has no role in Article 75(2).",
+              "hi": "अनुच्छेद 75(2) में अध्यक्ष की कोई भूमिका नहीं है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The Prime Minister appoints Ministers on advice, but does not hold them at pleasure.",
+              "hi": "प्रधानमंत्री सलाह देता है, पर मंत्रियों को प्रसादपर्यंत नहीं रखता।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The Lok Sabha is the body of collective responsibility, not pleasure.",
+              "hi": "लोक सभा सामूहिक उत्तरदायित्व का निकाय है, प्रसादपर्यंत का नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 20,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.caretaker-government.0014",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.union-executive.caretaker-government.meaning.no-constitutional-word",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A caretaker Council continues in office after which event?",
+        "hi": "कार्यवाहक परिषद किस घटना के बाद पद पर बनी रहती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The death of a Minister",
+            "hi": "किसी मंत्री का निधन"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The dissolution of the House of the People",
+            "hi": "लोक सभा का भंग होना"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A report from the Governor",
+            "hi": "राज्यपाल की रिपोर्ट"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The end of a Budget session",
+            "hi": "बजट सत्र का समाप्त होना"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The facts name two triggers: dissolution, or a PM's resignation.",
+          "hi": "तथ्य दो कारण बताते हैं: भंग होना, या प्रधानमंत्री का त्यागपत्र।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A Council becomes caretaker when the House goes, or when the PM resigns.",
+          "hi": "सदन भंग होने पर, या प्रधानमंत्री के त्यागपत्र पर, परिषद कार्यवाहक बनती है।"
+        },
+        "steps": [
+          {
+            "en": "The Council continues after the House of the People is dissolved or a PM resigns (F49201).",
+            "hi": "लोक सभा भंग होने या प्रधानमंत्री के त्यागपत्र पर परिषद बनी रहती है (F49201)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "A Minister's death is not the trigger in the facts.",
+              "hi": "तथ्यों में मंत्री का निधन कारण नहीं है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "A Governor's report is not the trigger.",
+              "hi": "राज्यपाल की रिपोर्ट कारण नहीं है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The end of a Budget session is not the trigger.",
+              "hi": "बजट सत्र का समाप्त होना कारण नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 25,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.union-executive.caretaker-government.0015",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.union-executive.caretaker-government.duration.no-fixed-term",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A caretaker arrangement ends when:",
+        "hi": "कार्यवाहक व्यवस्था किस स्थिति में समाप्त होती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Six months have passed",
+            "hi": "छह महीने बीत जाएँ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A general election is announced",
+            "hi": "आम चुनाव की घोषणा हो"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A new Prime Minister and Council are sworn in",
+            "hi": "नए प्रधानमंत्री और परिषद की शपथ हो"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The House of the People first meets",
+            "hi": "लोक सभा की पहली बैठक हो"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "No date ends it. A event does.",
+          "hi": "कोई तारीख इसे समाप्त नहीं करती। एक घटना करती है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "There is no clock. The swearing-in of the new Council ends it.",
+          "hi": "कोई घड़ी नहीं है। नई परिषद की शपथ इसे समाप्त करती है।"
+        },
+        "steps": [
+          {
+            "en": "The arrangement ends when a new Prime Minister and Council are sworn in, not on a date in the Constitution (F49206).",
+            "hi": "व्यवस्था नई प्रधानमंत्री और परिषद की शपथ पर समाप्त होती है, संविधान की किसी तारीख पर नहीं (F49206)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "No six-month rule applies to caretaker governments.",
+              "hi": "कार्यवाहक सरकारों पर छह महीने का नियम लागू नहीं होता।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "An announcement does not end the Council; the swearing-in does.",
+              "hi": "घोषणा परिषद को समाप्त नहीं करती; शपथ करती है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The first sitting of the House does not end the arrangement.",
+              "hi": "सदन की पहली बैठक व्यवस्था को समाप्त नहीं करती।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 25,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    }
+  ]
+}

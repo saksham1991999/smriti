@@ -1,0 +1,464 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Fundamentals of Physical Geography (Class 11), ch 4 Distribution of Oceans and Continents [facts.md S1]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy104.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Fold (geology) [facts.md S2]",
+      "url": "https://en.wikipedia.org/wiki/Fold_(geology)",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Horst and graben [facts.md S3]",
+      "url": "https://en.wikipedia.org/wiki/Horst_and_graben",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Rhine Graben [facts.md S4]",
+      "url": "https://en.wikipedia.org/wiki/Rhine_Graben",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Lecture text: The Rhine Rift Valley, a graben between the Black Forest and the Vosges [facts.md S10]",
+      "url": "https://kawa.ac.ug/rhinelands2015/the_rhine_rift_valley.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Sierra Nevada [facts.md S5]",
+      "url": "https://en.wikipedia.org/wiki/Sierra_Nevada",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Aravalli Range [facts.md S6]",
+      "url": "https://en.wikipedia.org/wiki/Aravalli_Range",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "NASA Earth Observatory: The Ancient Aravalli Range",
+      "url": "https://science.nasa.gov/earth/earth-observatory/the-ancient-aravalli-range-9",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Satpura Range [facts.md S7]",
+      "url": "https://en.wikipedia.org/wiki/Satpura_Range",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Narmada River [facts.md S8]",
+      "url": "https://en.wikipedia.org/wiki/Narmada_River",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "ScienceDirect: Satpura Horst and Narmada-Tapi Grabens [facts.md S9]",
+      "url": "https://www.sciencedirect.com/science/article/pii/B9780444639714000104",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Sierra Nevada, Geology section (\"upfaulted, tilted block\"; tilted westward; fault zone on the east) [Sierra Nevada tilt check, 2026-11-08]",
+      "url": "https://www.britannica.com/place/Sierra-Nevada-mountains",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "USGS Professional Paper 160, Early History of the Yosemite Valley, The Sierra Block (\"a single massive block... tilted toward the southwest\"; eastern escarpment) [Sierra Nevada tilt check, 2026-11-08]",
+      "url": "https://npshistory.com/publications/geology/pp/160/sec2a.htm",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A for fold-block-mountains, written from facts.md F58901 to F58912 (F58909 corrected 2026-11-08, see work/fact-fixes.jsonl). 14 cards, 5 images (all new Agnes, flat cut-paper; 2 candidates rejected and regenerated). No question, memory_hook or cheat sheet yet (Run B). No video card: youtube-upload-state.json has no row for this folder. Not narrated, per scope.md: current hazards, disputed peak heights, border disputes, uplift rates and superlatives. Hindi: no numbers used; English terms in brackets on first use. Run B (2026-11-08): added dd:08 explainer for block-mountain-marks (media img.geomorphology.block-mountain-marks). Cards dd:08 to dd:14 renumbered to dd:09 to dd:15 and bites updated. Sierra Nevada 'tilted' kept: Britannica and USGS PP 160 both support it (sources added).",
+  "id": "geography.geomorphology.fold-block-mountains:deep_dive",
+  "topic": "geography.geomorphology.fold-block-mountains",
+  "mode": "deep_dive",
+  "estimated_minutes": 9,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "geography.geomorphology.fold-block-mountains.origin-classes.mountain-origin-classes",
+    "geography.geomorphology.fold-block-mountains.fold-mountains.fold-parts",
+    "geography.geomorphology.fold-block-mountains.fold-mountains.fold-mountain-sequence",
+    "geography.geomorphology.fold-block-mountains.fold-mountains.young-and-old-fold-ranges",
+    "geography.geomorphology.fold-block-mountains.block-mountains.horst-and-graben",
+    "geography.geomorphology.fold-block-mountains.block-mountains.block-mountain-marks",
+    "geography.geomorphology.fold-block-mountains.block-mountains.rhine-graben-pair",
+    "geography.geomorphology.fold-block-mountains.block-mountains.sierra-nevada-tilted-block",
+    "geography.geomorphology.fold-block-mountains.indian-examples.aravalli-old-fold-range",
+    "geography.geomorphology.fold-block-mountains.indian-examples.satpura-narmada-tapi-blocks",
+    "geography.geomorphology.fold-block-mountains.bedding-test.bedding-test"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Sorted by origin, not height",
+        "hi": "ऊँचाई नहीं, उद्गम से वर्गीकरण"
+      },
+      "subtopic": "geography.geomorphology.fold-block-mountains.origin-classes",
+      "card_ids": [
+        "geography.geomorphology.fold-block-mountains:dd:01",
+        "geography.geomorphology.fold-block-mountains:dd:02"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Layers that bend",
+        "hi": "मुड़ती परतें"
+      },
+      "subtopic": "geography.geomorphology.fold-block-mountains.fold-mountains",
+      "card_ids": [
+        "geography.geomorphology.fold-block-mountains:dd:03",
+        "geography.geomorphology.fold-block-mountains:dd:04",
+        "geography.geomorphology.fold-block-mountains:dd:05",
+        "geography.geomorphology.fold-block-mountains:dd:06"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "A block left standing",
+        "hi": "एक खंड, जो खड़ा रह गया"
+      },
+      "subtopic": "geography.geomorphology.fold-block-mountains.block-mountains",
+      "card_ids": [
+        "geography.geomorphology.fold-block-mountains:dd:07",
+        "geography.geomorphology.fold-block-mountains:dd:08",
+        "geography.geomorphology.fold-block-mountains:dd:09",
+        "geography.geomorphology.fold-block-mountains:dd:10",
+        "geography.geomorphology.fold-block-mountains:dd:11"
+      ],
+      "estimated_minutes": 7
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "India: a block and a worn fold",
+        "hi": "भारत: एक खंड और एक घिसा वलन"
+      },
+      "subtopic": "geography.geomorphology.fold-block-mountains.indian-examples",
+      "card_ids": [
+        "geography.geomorphology.fold-block-mountains:dd:12",
+        "geography.geomorphology.fold-block-mountains:dd:13"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "Test: bedding, not shape",
+        "hi": "जाँच: परतें, आकार नहीं"
+      },
+      "subtopic": "geography.geomorphology.fold-block-mountains.bedding-test",
+      "card_ids": [
+        "geography.geomorphology.fold-block-mountains:dd:14",
+        "geography.geomorphology.fold-block-mountains:dd:15"
+      ],
+      "estimated_minutes": 2
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.geomorphology.fold-block-mountains:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.fold-block-mountains.origin-classes.mountain-origin-classes"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Is the big hill a fold mountain?",
+        "hi": "क्या बड़ी पहाड़ी वलित पर्वत है?"
+      },
+      "body": {
+        "en": "A student sees a tall hill on a map and calls it a fold mountain. Another calls a flat-topped hill a block mountain. Who is right?\n\nNeither name comes from height. Mountains are sorted by how they formed.",
+        "hi": "एक छात्र नक्शे पर ऊँची पहाड़ी देखकर उसे वलित पर्वत कहता है। दूसरा एक चपटे शिखर वाली पहाड़ी को खंड पर्वत कहता है। कौन सही है?\n\nदोनों में से कोई नाम ऊँचाई से नहीं आता। पर्वतों का वर्गीकरण इस आधार पर होता है कि वे कैसे बने।"
+      }
+    },
+    {
+      "id": "geography.geomorphology.fold-block-mountains:dd:02",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.fold-block-mountains.origin-classes.mountain-origin-classes"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Fold mountains: compression bends the strata.",
+          "hi": "वलित पर्वत: दबाव से स्तर मुड़ते हैं।"
+        },
+        {
+          "en": "Block mountains: faults raise or drop blocks of crust.",
+          "hi": "खंड पर्वत: भ्रंशों से भू-पर्पटी के खंड उठते या धँसते हैं।"
+        },
+        {
+          "en": "Volcanic mountains: lava and ash build them. Residual mountains: old ranges worn down by erosion.",
+          "hi": "ज्वालामुखी पर्वत: लावा और राख से बनते हैं। अवशिष्ट पर्वत: पुरानी श्रेणियाँ जिन्हें अपरदन ने घिस दिया।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.fold-block-mountains:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.fold-block-mountains.fold-mountains.fold-parts"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A fold bends the layers",
+        "hi": "वलन परतों को मोड़ता है"
+      },
+      "body": {
+        "en": "Under compression, layered rock bends like a cloth pushed from both ends. An upfold is an anticline. A downfold is a syncline. The sides between them are the limbs.\n\nThe layers stay unbroken. That is what makes a fold.",
+        "hi": "दबाव में परतदार चट्टान उस कपड़े की तरह मुड़ती है जिसे दोनों सिरों से दबाया गया हो। ऊपर उठा मोड़ उत्तल वलन (anticline) है। नीचे धँसा मोड़ अवतल वलन (syncline) है। उनके बीच के भाग पार्श्व (limbs) हैं।\n\nपरतें टूटती नहीं हैं। यही वलन की पहचान है।"
+      },
+      "media": "img.geomorphology.fold-folded-strata"
+    },
+    {
+      "id": "geography.geomorphology.fold-block-mountains:dd:04",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.fold-block-mountains.fold-mountains.fold-parts"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Anticline: the upfold. Syncline: the downfold. Limbs: the two sides of one fold.",
+          "hi": "उत्तल वलन (anticline): ऊपर का मोड़। अवतल वलन (syncline): नीचे का मोड़। पार्श्व (limbs): एक वलन के दोनों भाग।"
+        },
+        {
+          "en": "Monocline: one steep limb. Recumbent fold: pushed over beyond the vertical.",
+          "hi": "एकनत वलन (monocline): एक खड़ा पार्श्व। लेटा वलन (recumbent fold): ऊर्ध्वाधर से आगे तक झुका।"
+        },
+        {
+          "en": "Nappe: a recumbent fold thrust far over the country in front of it.",
+          "hi": "नैप (nappe): ऐसा लेटा वलन जो अपने सामने के भू-भाग पर दूर तक धकेला गया हो।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.fold-block-mountains:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.fold-block-mountains.fold-mountains.fold-mountain-sequence"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Sink, squeeze, lift, cut",
+        "hi": "धँसना, दबना, उठना, कटना"
+      },
+      "body": {
+        "en": "Fold mountains form in four steps. First, a long trough called a geosyncline collects sediment. Then compression squeezes the beds into folds.\n\nUplift raises the folded pile into a range. Last, erosion cuts ridges and valleys across the folds.",
+        "hi": "वलित पर्वत चार चरणों में बनते हैं। पहले भू-अभिनति (geosyncline) नामक लंबी द्रोणी तलछट जमा करती है। फिर दबाव परतों को मोड़ों में सिकोड़ता है।\n\nउत्थान मुड़े ढेर को पर्वत श्रेणी बनाता है। अंत में अपरदन मोड़ों के आर-पार कटक और घाटियाँ काटता है।"
+      },
+      "media": "img.geomorphology.fold-sequence"
+    },
+    {
+      "id": "geography.geomorphology.fold-block-mountains:dd:06",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.fold-block-mountains.fold-mountains.young-and-old-fold-ranges",
+        "geography.geomorphology.fold-block-mountains.indian-examples.aravalli-old-fold-range"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Himalaya and Aravalli: two ends",
+        "hi": "हिमालय और अरावली: दो छोर"
+      },
+      "body": {
+        "en": "The Himalaya is a fold range. It is young and still being uplifted, with sharp high crests. The Aravalli is also a fold range, but it is old and worn down to low hills.\n\nBoth are fold mountains. For fold mountains, height and age run in opposite directions.",
+        "hi": "हिमालय एक वलित श्रेणी है। यह नया है और अब भी ऊपर उठ रहा है, इसके तीखे ऊँचे शिखर हैं। अरावली भी वलित श्रेणी है, पर यह पुरानी है और निम्न पहाड़ियों में घिस गई है।\n\nदोनों वलित पर्वत हैं। वलित पर्वतों में ऊँचाई और आयु उलटी दिशा में चलती हैं।"
+      }
+    },
+    {
+      "id": "geography.geomorphology.fold-block-mountains:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.fold-block-mountains.block-mountains.horst-and-graben"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A block left standing",
+        "hi": "एक खंड, जो खड़ा रह गया"
+      },
+      "body": {
+        "en": "Two parallel faults cut the crust. The block between them is pushed up and stands as a horst, a mountain. The block that drops between the faults is a graben, a rift valley.\n\nThe mountain and the valley come from the same movement.",
+        "hi": "भू-पर्पटी को दो समानांतर भ्रंश काटते हैं। उनके बीच का खंड ऊपर उठकर होर्स्ट (horst) बनता है, यानी पर्वत। भ्रंशों के बीच धँसा खंड ग्रेबेन (graben) है, यानी रिफ्ट घाटी।\n\nपर्वत और घाटी एक ही गति से बनते हैं।"
+      },
+      "media": "img.geomorphology.horst-graben-block"
+    },
+    {
+      "id": "geography.geomorphology.fold-block-mountains:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.fold-block-mountains.block-mountains.block-mountain-marks"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Three marks of a block",
+        "hi": "खंड पर्वत के तीन चिह्न"
+      },
+      "body": {
+        "en": "A block mountain leaves three marks on the land.\n\nFirst, a steep fault scarp: a cliff at the edge of the block, where the fault runs.\n\nSecond, a fault-line valley: a flat strip that runs along the fault.\n\nThird, the tilt. The block leans, so one side is a gentle dip slope and the other side is the steep fault face.",
+        "hi": "खंड पर्वत भूमि पर तीन चिह्न छोड़ता है।\n\nपहला, खड़ा भ्रंश-कगार (fault scarp): खंड की किनारी पर एक खड़ी चट्टान, जहाँ भ्रंश चलता है।\n\nदूसरा, भ्रंश-रेखा घाटी: भ्रंश के साथ चलती एक सपाट पट्टी।\n\nतीसरा, झुकाव। खंड एक ओर झुका होता है, इसलिए एक ओर मंद ढलान होती है और दूसरी ओर खड़ा भ्रंश-मुख।"
+      },
+      "media": "img.geomorphology.block-mountain-marks"
+    },
+    {
+      "id": "geography.geomorphology.fold-block-mountains:dd:09",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.fold-block-mountains.block-mountains.block-mountain-marks"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "A steep fault scarp marks the edge of the block.",
+          "hi": "खड़ा भ्रंश-कगार खंड की किनारी दिखाता है।"
+        },
+        {
+          "en": "A fault-line valley runs along the fault.",
+          "hi": "भ्रंश-रेखा घाटी भ्रंश के साथ चलती है।"
+        },
+        {
+          "en": "A tilted block has one gentle dip slope and one steep fault face.",
+          "hi": "झुके खंड की एक ओर मंद ढलान और दूसरी ओर खड़ा भ्रंश-मुख होता है।"
+        },
+        {
+          "en": "Block mountains form under tension, or by vertical movement along faults.",
+          "hi": "खंड पर्वत तनाव में, या भ्रंशों के सहारे ऊर्ध्वाधर गति से बनते हैं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.fold-block-mountains:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.fold-block-mountains.block-mountains.rhine-graben-pair"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Rhine: the standard pair",
+        "hi": "राइन: मानक जोड़ी"
+      },
+      "body": {
+        "en": "The Vosges and the Black Forest are two horsts. The Rhine graben lies between them, a flat valley where the Rhine runs.\n\nIt is the textbook example of a horst and graben pair.",
+        "hi": "वॉसगेस और ब्लैक फ़ॉरेस्ट दो होर्स्ट हैं। उनके बीच राइन ग्रेबेन है, एक चपटी घाटी जिसमें राइन बहती है।\n\nहोर्स्ट-ग्रेबेन जोड़े का यह पाठ्यपुस्तकीय उदाहरण है।"
+      },
+      "media": "img.geomorphology.rhine-graben-scene"
+    },
+    {
+      "id": "geography.geomorphology.fold-block-mountains:dd:11",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.fold-block-mountains.block-mountains.sierra-nevada-tilted-block"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Sierra Nevada: one block, tilted",
+        "hi": "सिएरा नेवादा: एक खंड, झुका हुआ"
+      },
+      "body": {
+        "en": "The Sierra Nevada in California is a tilted fault block. One side is a gentle slope. The other side is a steep fault face.\n\nThe same block-mountain marks appear far from Europe.",
+        "hi": "कैलिफ़ोर्निया की सिएरा नेवादा एक झुका भ्रंश-खंड है। एक ओर मंद ढलान है। दूसरी ओर खड़ा भ्रंश-मुख।\n\nवही खंड-पर्वत के चिह्न यूरोप से दूर भी दिखते हैं।"
+      }
+    },
+    {
+      "id": "geography.geomorphology.fold-block-mountains:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.fold-block-mountains.indian-examples.satpura-narmada-tapi-blocks"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Satpura: a block, two rift valleys",
+        "hi": "सतपुड़ा: एक खंड, दो रिफ्ट घाटियाँ"
+      },
+      "body": {
+        "en": "The Satpura is a block range. The Narmada flows in a graben to its north, between the Vindhya and the Satpura. The Tapi flows in a separate graben to its south.\n\nBoth rivers run straight, along fault-shaped valleys.",
+        "hi": "सतपुड़ा एक खंड श्रेणी है। नर्मदा उसके उत्तर में एक ग्रेबेन में बहती है, जो विंध्य और सतपुड़ा के बीच है। ताप्ती उसके दक्षिण में एक अलग ग्रेबेन में बहती है।\n\nदोनों नदियाँ भ्रंशों से बनी घाटियों में सीधी बहती हैं।"
+      },
+      "media": "img.geomorphology.satpura-narmada-scene"
+    },
+    {
+      "id": "geography.geomorphology.fold-block-mountains:dd:13",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.fold-block-mountains.indian-examples.aravalli-old-fold-range",
+        "geography.geomorphology.fold-block-mountains.indian-examples.satpura-narmada-tapi-blocks"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Fold story: the Himalaya is young and high. The Aravalli is old and worn.",
+          "hi": "वलन की कहानी: हिमालय नया और ऊँचा है। अरावली पुरानी और घिसी हुई है।"
+        },
+        {
+          "en": "Block story: the Satpura stands between the Narmada and Tapi grabens.",
+          "hi": "खंड की कहानी: सतपुड़ा नर्मदा और ताप्ती ग्रेबेनों के बीच खड़ा है।"
+        },
+        {
+          "en": "Both the Narmada and the Tapi run straight in rift valleys.",
+          "hi": "नर्मदा और ताप्ती, दोनों रिफ्ट घाटियों में सीधी बहती हैं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.fold-block-mountains:dd:14",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.fold-block-mountains.bedding-test.bedding-test"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Read the bedding, not the shape",
+        "hi": "आकार नहीं, परतें पढ़िए"
+      },
+      "body": {
+        "en": "A hill can look like a fold or a block. Its shape can fool you.\n\nOpen the rock and read the layers. In a fold, the beds bend and can be traced over the crest. In a block, the beds break and are offset across a fault, so one bed sits at different heights on the two sides.",
+        "hi": "एक पहाड़ी वलन या खंड, दोनों जैसी दिख सकती है। उसका आकार धोखा दे सकता है।\n\nचट्टान की परतें पढ़िए। वलन में परतें मुड़ती हैं और शिखर पर क्रम से आगे पहचानी जा सकती हैं। खंड में परतें टूटती हैं और भ्रंश के पार विस्थापित होती हैं, इसलिए एक ही परत दोनों ओर अलग ऊँचाई पर मिलती है।"
+      }
+    },
+    {
+      "id": "geography.geomorphology.fold-block-mountains:dd:15",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.fold-block-mountains.bedding-test.bedding-test"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Bent and unbroken beds: fold.",
+          "hi": "मुड़ी और अटूट परतें: वलन।"
+        },
+        {
+          "en": "Broken beds, offset across a fault: block.",
+          "hi": "टूटी परतें, भ्रंश के पार विस्थापित: खंड।"
+        },
+        {
+          "en": "Hill shape alone does not decide it.",
+          "hi": "केवल पहाड़ी का आकार निर्णय नहीं करता।"
+        }
+      ]
+    }
+  ]
+}

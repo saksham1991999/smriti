@@ -1,0 +1,165 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "RBI, About us and Monetary Policy pages",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "RBI Monetary Policy Statement, 7 October 2026 (63rd MPC), reported by SCC Online",
+      "url": "https://www.scconline.com/blog/post/2026/10/09/rbi-hikes-repo-rate-to-5-50-percent-october-2026/",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 3 (central bank, instruments of credit control)",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (RBI, CRR, repo stems)",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "id": "economy.money-banking-institutions.rbi-functions-tools:quick_revision",
+  "topic": "economy.money-banking-institutions.rbi-functions-tools",
+  "mode": "quick_revision",
+  "estimated_minutes": 4,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.money-banking-institutions.rbi-functions-tools.establishment.rbi-setup",
+    "economy.money-banking-institutions.rbi-functions-tools.establishment.rbi-functions",
+    "economy.money-banking-institutions.rbi-functions-tools.corridor.repo-rate",
+    "economy.money-banking-institutions.rbi-functions-tools.corridor.policy-corridor",
+    "economy.money-banking-institutions.rbi-functions-tools.corridor.bank-rate",
+    "economy.money-banking-institutions.rbi-functions-tools.corridor.current-rates",
+    "economy.money-banking-institutions.rbi-functions-tools.tools.crr",
+    "economy.money-banking-institutions.rbi-functions-tools.tools.slr",
+    "economy.money-banking-institutions.rbi-functions-tools.tools.crr-slr-current",
+    "economy.money-banking-institutions.rbi-functions-tools.tools.open-market-operations",
+    "economy.money-banking-institutions.rbi-functions-tools.tools.quantitative-qualitative",
+    "economy.money-banking-institutions.rbi-functions-tools.role.governor"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "RBI: Functions and Tools",
+        "hi": "RBI: कार्य और उपकरण"
+      },
+      "subtopic": "economy.money-banking-institutions.rbi-functions-tools.establishment",
+      "card_ids": [
+        "economy.money-banking-institutions.rbi-functions-tools:qr:01",
+        "economy.money-banking-institutions.rbi-functions-tools:qr:02",
+        "economy.money-banking-institutions.rbi-functions-tools:qr:03",
+        "economy.money-banking-institutions.rbi-functions-tools:qr:04",
+        "economy.money-banking-institutions.rbi-functions-tools:qr:05",
+        "economy.money-banking-institutions.rbi-functions-tools:qr:06"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.money-banking-institutions.rbi-functions-tools:qr:01",
+      "type": "cheat_sheet_ref",
+      "concepts": [
+        "economy.money-banking-institutions.rbi-functions-tools.establishment.rbi-setup"
+      ],
+      "depth": 1,
+      "sheet": "cs.economy.money-banking-institutions.rbi-functions-tools"
+    },
+    {
+      "id": "economy.money-banking-institutions.rbi-functions-tools:qr:02",
+      "type": "question",
+      "concepts": [
+        "economy.money-banking-institutions.rbi-functions-tools.establishment.rbi-setup"
+      ],
+      "depth": 1,
+      "question": "q.economy.money-banking-institutions.rbi-functions-tools.0001"
+    },
+    {
+      "id": "economy.money-banking-institutions.rbi-functions-tools:qr:03",
+      "type": "question",
+      "concepts": [
+        "economy.money-banking-institutions.rbi-functions-tools.corridor.current-rates"
+      ],
+      "depth": 2,
+      "question": "q.economy.money-banking-institutions.rbi-functions-tools.0004"
+    },
+    {
+      "id": "economy.money-banking-institutions.rbi-functions-tools:qr:04",
+      "type": "question",
+      "concepts": [
+        "economy.money-banking-institutions.rbi-functions-tools.tools.quantitative-qualitative"
+      ],
+      "depth": 2,
+      "question": "q.economy.money-banking-institutions.rbi-functions-tools.0008"
+    },
+    {
+      "id": "economy.money-banking-institutions.rbi-functions-tools:qr:05",
+      "type": "summary",
+      "concepts": [
+        "economy.money-banking-institutions.rbi-functions-tools.corridor.policy-corridor"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "SDF floor, repo middle, MSF ceiling.",
+          "hi": "SDF निचली सीमा, रेपो बीच में, MSF ऊपरी सीमा।"
+        },
+        {
+          "en": "Repo 5.50% from 7 October 2026.",
+          "hi": "7 अक्टूबर 2026 से रेपो 5.50%।"
+        },
+        {
+          "en": "CRR 3%, SLR 18% (October 2026).",
+          "hi": "CRR 3%, SLR 18% (अक्टूबर 2026)।"
+        }
+      ]
+    },
+    {
+      "id": "economy.money-banking-institutions.rbi-functions-tools:qr:06",
+      "type": "common_traps",
+      "concepts": [
+        "economy.money-banking-institutions.rbi-functions-tools.establishment.rbi-setup"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Common traps",
+        "hi": "सामान्य जाल"
+      },
+      "traps": [
+        {
+          "mistake": {
+            "en": "The reverse repo is the floor of the corridor.",
+            "hi": "रिवर्स रेपो गलियारे की निचली सीमा है।"
+          },
+          "correct": {
+            "en": "Since April 2022 the SDF is the floor.",
+            "hi": "अप्रैल 2022 से SDF निचली सीमा है।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "The RBI sets CRR and SLR through the MPC.",
+            "hi": "RBI CRR और SLR MPC के माध्यम से तय करता है।"
+          },
+          "correct": {
+            "en": "The RBI sets CRR and SLR itself; the MPC sets the repo rate.",
+            "hi": "CRR और SLR RBI स्वयं तय करता है; रेपो दर MPC तय करती है।"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1616 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Britannica: Ocean current [facts.md S1]",
+      "url": "https://www.britannica.com/science/ocean-current",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "NOAA: Ocean currents facts [facts.md S2]",
+      "url": "https://oceanservice.noaa.gov/facts/current.html",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "NOAA: Tidal variations [facts.md S3]",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "NOAA: Types of tidal cycles [facts.md S4]",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "NOAA: Tides [facts.md S5]",
+      "url": "https://oceanservice.noaa.gov/facts/tides.html",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Tidal bore [facts.md S6]",
+      "url": "https://en.wikipedia.org/wiki/Tidal_bore",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Qiantang River [facts.md S7]",
+      "url": "https://en.wikipedia.org/wiki/Qiantang_River",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "SSC CGL style single-answer MCQs, English and Hindi, Run B (currents-tides). 15 questions; every one of the 12 concepts is covered at least once. Answer letters: a 4, b 4, c 4, d 3. Facts from facts.md F59901 to F59911 only. F59905 (warm and cold definition) and F59912 (perigean spring tide) are not used. Perigee and apogee effect is from NOAA S3 (fetched in Run A). Hindi numbers match English digit for digit.",
+  "topic": "geography.oceanography.currents-tides",
+  "questions": [
+    {
+      "id": "q.geography.oceanography.currents-tides.0001",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.oceanography.currents-tides.ocean-currents.definition-and-drivers",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What mainly moves surface ocean currents?",
+        "hi": "सतही सागरीय धाराओं को मुख्यतः कौन चलाता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Wind stress",
+            "hi": "पवन-प्रतिबल (wind stress)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Rainfall",
+            "hi": "वर्षा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Volcanic eruptions",
+            "hi": "ज्वालामुखी विस्फोट"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Sand deposition",
+            "hi": "रेत का जमाव"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think about what pushes the top of the sea.",
+          "hi": "सोचिए कि सागर की सतह को कौन धकेलता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Wind pushes the top layer of the sea, and the surface moves with it.",
+          "hi": "पवन सागर की ऊपरी परत को धकेलती है, और सतह उसके साथ चलती है।"
+        },
+        "steps": [
+          {
+            "en": "Surface currents are moved mainly by wind stress (F59901).",
+            "hi": "सतही धाराएँ मुख्यतः पवन-प्रतिबल से चलती हैं (F59901)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Rain changes salinity. It does not drive surface currents.",
+              "hi": "वर्षा लवणता बदलती है। यह सतही धाराओं को नहीं चलाती।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Volcanoes do not drive surface currents in this topic.",
+              "hi": "इस विषय में ज्वालामुखी सतही धाराओं को नहीं चलाते।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Sand deposition is a coastal process, not the main driver.",
+              "hi": "रेत का जमाव तटीय प्रक्रिया है, मुख्य कारक नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.oceanography.currents-tides.0002",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.oceanography.currents-tides.ocean-currents.coriolis-deflection",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In the Southern Hemisphere, the Coriolis effect deflects moving water to which side?",
+        "hi": "दक्षिणी गोलार्ध में कोरिओलिस प्रभाव (Coriolis effect) चलते जल को किस ओर मोड़ता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Right",
+            "hi": "दाईं ओर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Left",
+            "hi": "बाईं ओर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Not at all",
+            "hi": "बिल्कुल नहीं"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Upward",
+            "hi": "ऊपर की ओर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The Northern Hemisphere turns right. The Southern turns the other way.",
+          "hi": "उत्तरी गोलार्ध दाईं ओर मुड़ता है। दक्षिणी उसके विपरीत।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Earth spins, so the Southern Hemisphere bends moving water to the left.",
+          "hi": "पृथ्वी घूमती है, इसलिए दक्षिणी गोलार्ध चलते जल को बाईं ओर मोड़ता है।"
+        },
+        "steps": [
+          {
+            "en": "Northern: right. Southern: left. Equator: no deflection (F59902).",
+            "hi": "उत्तरी: दाएँ। दक्षिणी: बाएँ। भूमध्य रेखा: कोई विचलन नहीं (F59902)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Right is the Northern Hemisphere deflection.",
+              "hi": "दाईं ओर का विचलन उत्तरी गोलार्ध का है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Deflection is zero only at the equator.",
+              "hi": "विचलन केवल भूमध्य रेखा पर शून्य है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Coriolis deflects water sideways, not upward.",
+              "hi": "कोरिओलिस जल को पार्श्व में मोड़ता है, ऊपर नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.oceanography.currents-tides.0003",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.oceanography.currents-tides.ocean-currents.gyres",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In which direction does a subtropical gyre turn in the Southern Hemisphere?",
+        "hi": "दक्षिणी गोलार्ध में उपोष्ण गायर (subtropical gyre) किस दिशा में घूमता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Clockwise",
+            "hi": "घड़ी की सुई की दिशा में"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "In a straight line westward",
+            "hi": "सीधी रेखा में पश्चिम की ओर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Anticlockwise",
+            "hi": "घड़ी की सुई के विपरीत"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It stays still at the equator",
+            "hi": "भूमध्य रेखा पर स्थिर रहता है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Use the rule from the Coriolis deflection: it reverses in the south.",
+          "hi": "कोरिओलिस विचलन का नियम याद कीजिए: दक्षिण में यह उलट जाता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Northern gyres turn clockwise, so southern ones turn anticlockwise.",
+          "hi": "उत्तरी गायर घड़ी की दिशा में घूमते हैं, इसलिए दक्षिणी उसके विपरीत।"
+        },
+        "steps": [
+          {
+            "en": "Subtropical gyres: clockwise in the north, anticlockwise in the south (F59903).",
+            "hi": "उपोष्ण गायर: उत्तर में घड़ी की दिशा में, दक्षिण में उसके विपरीत (F59903)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Clockwise is the Northern Hemisphere pattern.",
+              "hi": "घड़ी की दिशा उत्तरी गोलार्ध का प्रतिरूप है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "A gyre is a closed circulation, not a straight path.",
+              "hi": "गायर एक बंद परिसंचरण है, सीधा मार्ग नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Gyres do not stay still at the equator.",
+              "hi": "गायर भूमध्य रेखा पर स्थिर नहीं रहते।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.oceanography.currents-tides.0004",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.oceanography.currents-tides.ocean-currents.boundary-currents",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which edge of an ocean gyre carries the strong, narrow, warm current?",
+        "hi": "किसी महासागरीय गायर के किस किनारे पर तेज़, सँकरी और गर्म धारा होती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Eastern edge",
+            "hi": "पूर्वी किनारा"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Equatorial edge",
+            "hi": "भूमध्यरेखीय किनारा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Polar edge",
+            "hi": "ध्रुवीय किनारा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Western edge",
+            "hi": "पश्चिमी किनारा"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Gyre centres are pushed west by the wind.",
+          "hi": "पवन गायर के केंद्र को पश्चिम की ओर धकेलती है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The gyre centre sits west of the middle, so the western edge is the strong, narrow one.",
+          "hi": "गायर का केंद्र मध्य से पश्चिम में होता है, इसलिए पश्चिमी किनारा तेज़ और सँकरा होता है।"
+        },
+        "steps": [
+          {
+            "en": "Western boundary: strong, narrow, warm, poleward. Eastern: broad, slow, cold (F59904).",
+            "hi": "पश्चिमी सीमा: तेज़, सँकरी, गर्म, ध्रुव की ओर। पूर्वी: चौड़ी, धीमी, ठंडी (F59904)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The eastern edge is broad, slow and cold.",
+              "hi": "पूर्वी किनारा चौड़ा, धीमा और ठंडा होता है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Gyre edges are named western and eastern in this topic.",
+              "hi": "इस विषय में गायर के किनारों को पश्चिमी और पूर्वी कहा जाता है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The polar edge is not the strong boundary of a gyre.",
+              "hi": "ध्रुवीय किनारा गायर की तेज़ सीमा नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.oceanography.currents-tides.0005",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.oceanography.currents-tides.ocean-currents.warm-and-cold-currents",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Bergen, in Norway, has milder winters than New York. Which current is the main reason?",
+        "hi": "नॉर्वे के बर्गन में न्यूयॉर्क से हल्की सर्दियाँ होती हैं। इसका मुख्य कारण कौन सी धारा है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Gulf Stream",
+            "hi": "गल्फ़ स्ट्रीम"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Peru Current",
+            "hi": "पेरू धारा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Benguela Current",
+            "hi": "बेंगुएला धारा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Oyashio Current",
+            "hi": "ओयाशियो धारा"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The warm current carries heat north across the Atlantic.",
+          "hi": "गर्म धारा अटलांटिक पार उत्तर की ओर ऊष्मा ले जाती है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Gulf Stream carries warm water north and warms the air over northern Europe.",
+          "hi": "गल्फ़ स्ट्रीम गर्म जल उत्तर ले जाती है और उत्तरी यूरोप की हवा को गर्म करती है।"
+        },
+        "steps": [
+          {
+            "en": "The Gulf Stream gives Bergen milder winters than New York (NOAA, facts.md S2).",
+            "hi": "गल्फ़ स्ट्रीम बर्गन को न्यूयॉर्क से हल्की सर्दियाँ देती है (NOAA, facts.md S2)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The Peru Current is a cold current on the eastern edge of the Pacific.",
+              "hi": "पेरू धारा प्रशांत के पूर्वी किनारे पर ठंडी धारा है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The Benguela Current is cold and lies off southern Africa.",
+              "hi": "बेंगुएला धारा ठंडी है और दक्षिणी अफ़्रीका के तट पर है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The Oyashio is a cold current off Japan, not in the Atlantic.",
+              "hi": "ओयाशियो जापान के पास की ठंडी धारा है, अटलांटिक की नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.oceanography.currents-tides.0006",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.oceanography.currents-tides.ocean-currents.thermohaline-circulation",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Thermohaline circulation is driven by differences in which two properties of seawater?",
+        "hi": "तापीय-लवणीय परिसंचरण (thermohaline circulation) सागर जल के किन दो गुणों के अंतर से चलता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Colour and clarity",
+            "hi": "रंग और पारदर्शिता"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Temperature and salinity",
+            "hi": "तापमान और लवणता"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Wind speed and cloud cover",
+            "hi": "पवन की गति और बादल"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Depth and sediment",
+            "hi": "गहराई और तलछट"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The name gives the two properties: thermo and haline.",
+          "hi": "नाम में ही दो गुण हैं: thermo और haline।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Cold and salty water is dense, so it sinks and drives the slow deep loop.",
+          "hi": "ठंडा और खारा जल घना होता है, इसलिए डूबता है और धीमा गहरा चक्र चलाता है।"
+        },
+        "steps": [
+          {
+            "en": "Density from temperature and salinity drives it (F59906).",
+            "hi": "तापमान और लवणता से बना घनत्व इसे चलाता है (F59906)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Colour and clarity do not drive the circulation.",
+              "hi": "रंग और पारदर्शिता परिसंचरण को नहीं चलातीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Wind drives the surface layer, not the thermohaline loop.",
+              "hi": "पवन सतही परत चलाती है, तापीय-लवणीय चक्र नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Depth and sediment are not the drivers.",
+              "hi": "गहराई और तलछट कारक नहीं हैं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.oceanography.currents-tides.0007",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.oceanography.currents-tides.tides.tidal-forces",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The tides are raised by the gravitational pull of which two bodies?",
+        "hi": "ज्वार किन दो खगोलीय पिंडों के गुरुत्वीय खिंचाव से उठते हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Earth and Mars",
+            "hi": "पृथ्वी और मंगल"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Sun and Jupiter",
+            "hi": "सूर्य और बृहस्पति"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Moon and Sun",
+            "hi": "चंद्रमा और सूर्य"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Earth and Venus",
+            "hi": "पृथ्वी और शुक्र"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think of the two bodies that pull the sea most, the nearest and the brightest.",
+          "hi": "उन दो पिंडों को सोचिए जो सागर को सबसे अधिक खींचते हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Moon and the Sun both pull on the sea, and the sea rises in response.",
+          "hi": "चंद्रमा और सूर्य दोनों सागर को खींचते हैं, और सागर उसके उत्तर में उठता है।"
+        },
+        "steps": [
+          {
+            "en": "Tides are long-period waves raised by the gravity of the Moon and the Sun (F59907).",
+            "hi": "ज्वार चंद्रमा और सूर्य के गुरुत्व से उठने वाली दीर्घ-आवर्ती तरंगें हैं (F59907)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Mars is not a tide-raising body in this topic.",
+              "hi": "इस विषय में मंगल ज्वार उठाने वाला पिंड नहीं है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Jupiter does not raise the tides on Earth in this topic.",
+              "hi": "इस विषय में बृहस्पति पृथ्वी पर ज्वार नहीं उठाता।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Venus is not a tide-raising body in this topic.",
+              "hi": "इस विषय में शुक्र ज्वार उठाने वाला पिंड नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.oceanography.currents-tides.0008",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.oceanography.currents-tides.tides.spring-tide",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "When do spring tides occur?",
+        "hi": "स्प्रिंग टाइड (spring tide) कब आते हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "At the first and last quarter of the Moon",
+            "hi": "चंद्रमा की प्रथम और अंतिम चतुर्थी पर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Only in summer",
+            "hi": "केवल गर्मियों में"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Only when the Moon is at apogee",
+            "hi": "केवल जब चंद्रमा apogee पर हो"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "At new Moon and full Moon",
+            "hi": "अमावस्या और पूर्णिमा पर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Spring tides need the Sun, Moon and Earth in line.",
+          "hi": "स्प्रिंग टाइड के लिए सूर्य, चंद्रमा और पृथ्वी एक रेखा में चाहिए।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "At new and full Moon the Sun, Moon and Earth line up, so their pulls add.",
+          "hi": "अमावस्या और पूर्णिमा पर सूर्य, चंद्रमा और पृथ्वी एक रेखा में होते हैं, इसलिए उनके खिंचाव जुड़ते हैं।"
+        },
+        "steps": [
+          {
+            "en": "At new and full Moon the solar tide adds to the lunar tide (F59908).",
+            "hi": "अमावस्या और पूर्णिमा पर सौर ज्वार चंद्र ज्वार में जुड़ता है (F59908)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Quarter Moon is when the neap tide forms, not the spring tide.",
+              "hi": "चतुर्थी पर नीप टाइड बनता है, स्प्रिंग टाइड नहीं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Spring tides come in any season.",
+              "hi": "स्प्रिंग टाइड किसी भी ऋतु में आते हैं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Apogee lowers the tidal range; it does not create spring tides.",
+              "hi": "Apogee ज्वारीय परिसर घटाता है; यह स्प्रिंग टाइड नहीं बनाता।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.oceanography.currents-tides.0009",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.oceanography.currents-tides.tides.neap-tide",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "About how long after a spring tide does a neap tide come?",
+        "hi": "स्प्रिंग टाइड के कितने समय बाद नीप टाइड (neap tide) आता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "About one week",
+            "hi": "लगभग एक सप्ताह"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "About one day",
+            "hi": "लगभग एक दिन"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "About one month",
+            "hi": "लगभग एक मास"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "About six months",
+            "hi": "लगभग छह मास"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Neap tides come at a right angle between the Sun and Moon.",
+          "hi": "नीप टाइड सूर्य और चंद्रमा के बीच समकोण पर आते हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "In about a week the Sun and Moon reach right angles, and the tides partly cancel.",
+          "hi": "लगभग एक सप्ताह में सूर्य और चंद्रमा समकोण पर आते हैं, और ज्वार आंशिक रूप से घटते हैं।"
+        },
+        "steps": [
+          {
+            "en": "Neap tide about one week after spring tide (F59909).",
+            "hi": "नीप टाइड स्प्रिंग टाइड के लगभग एक सप्ताह बाद (F59909)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "A day is too short for the Sun and Moon to reach right angles.",
+              "hi": "सूर्य और चंद्रमा के समकोण पर आने के लिए एक दिन बहुत कम है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "A month is a whole lunar cycle, not the gap between spring and neap.",
+              "hi": "एक मास पूरा चंद्र चक्र है, स्प्रिंग और नीप का अंतर नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Six months is a seasonal gap, not a tidal one.",
+              "hi": "छह मास ऋतु का अंतर है, ज्वार का नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.oceanography.currents-tides.0010",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.oceanography.currents-tides.tides.tidal-patterns",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A tide pattern with one high tide and one low tide each day is called what?",
+        "hi": "जिस ज्वार-पैटर्न में प्रतिदिन एक उच्च और एक निम्न ज्वार होता है, उसे क्या कहते हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Semidiurnal",
+            "hi": "अर्ध-दैनिक"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Diurnal",
+            "hi": "दैनिक"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Mixed semidiurnal",
+            "hi": "मिश्रित अर्ध-दैनिक"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Equinoctial",
+            "hi": "विषुव-कालीन"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Diurnal means once a day.",
+          "hi": "दैनिक का अर्थ है दिन में एक बार।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Diurnal: one high and one low, as in much of the Gulf of Mexico.",
+          "hi": "दैनिक: एक उच्च और एक निम्न, जैसा मैक्सिको की खाड़ी के बड़े हिस्से में।"
+        },
+        "steps": [
+          {
+            "en": "Diurnal: one high and one low (F59910, NOAA S4).",
+            "hi": "दैनिक: एक उच्च और एक निम्न (F59910, NOAA S4)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Semidiurnal has two highs and two lows each day.",
+              "hi": "अर्ध-दैनिक में प्रतिदिन दो उच्च और दो निम्न ज्वार होते हैं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Mixed semidiurnal has two highs and two lows of unequal height.",
+              "hi": "मिश्रित अर्ध-दैनिक में असमान ऊँचाई के दो उच्च और दो निम्न ज्वार होते हैं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Equinoctial is a seasonal term, not a tide-frequency type.",
+              "hi": "विषुव-कालीन एक ऋतु-संबंधी शब्द है, ज्वार की आवृत्ति का प्रकार नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.oceanography.currents-tides.0011",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.oceanography.currents-tides.tides.perigee-apogee",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "At which point of the Moon's orbit is the tidal range above average?",
+        "hi": "चंद्रमा की कक्षा के किस बिंदु पर ज्वारीय परिसर औसत से ऊपर होता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Apogee",
+            "hi": "apogee (दूरतम बिंदु)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "New Moon",
+            "hi": "अमावस्या"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Perigee",
+            "hi": "perigee (निकटतम बिंदु)"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Full Moon",
+            "hi": "पूर्णिमा"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Perigee is the closest point of the orbit.",
+          "hi": "Perigee कक्षा का निकटतम बिंदु है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "At perigee the Moon is closest, so its pull is stronger and the range rises above average.",
+          "hi": "Perigee पर चंद्रमा सबसे निकट होता है, इसलिए उसका खिंचाव अधिक होता है और परिसर औसत से ऊपर उठता है।"
+        },
+        "steps": [
+          {
+            "en": "Perigee: range above average. Apogee: range below average (NOAA, facts.md S3).",
+            "hi": "Perigee: परिसर औसत से ऊपर। Apogee: परिसर औसत से नीचे (NOAA, facts.md S3)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Apogee is the farthest point, where the range is below average.",
+              "hi": "Apogee सबसे दूर का बिंदु है, जहाँ परिसर औसत से नीचे होता है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "New Moon is a phase, not a point of the orbit.",
+              "hi": "अमावस्या एक कला है, कक्षा का बिंदु नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Full Moon is a phase, not a point of the orbit.",
+              "hi": "पूर्णिमा एक कला है, कक्षा का बिंदु नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.oceanography.currents-tides.0012",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.oceanography.currents-tides.tides.tidal-bore",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which river in China has the largest tidal bore in the world?",
+        "hi": "चीन की किस नदी में विश्व का सबसे बड़ा ज्वारीय बोर आता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Yangtze",
+            "hi": "यांग्त्से"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Mekong",
+            "hi": "मेकांग"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Irrawaddy",
+            "hi": "इरावदी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Qiantang",
+            "hi": "चियानतांग (Qiantang)"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "It drains into Hangzhou Bay.",
+          "hi": "यह हांग्झो खाड़ी में गिरती है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Qiantang's funnel-shaped estuary sends the tide up a narrow channel as a wall of water.",
+          "hi": "चियानतांग का फ़नल-आकार मुहाना ज्वार को सँकरे मार्ग में जल-दीवार के रूप में भेजता है।"
+        },
+        "steps": [
+          {
+            "en": "Qiantang: largest tidal bore in the world (F59911, S7).",
+            "hi": "चियानतांग: विश्व का सबसे बड़ा ज्वारीय बोर (F59911, S7)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The Yangtze is not the named site of the largest bore.",
+              "hi": "यांग्त्से सबसे बड़े बोर का नामित स्थान नहीं है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The Mekong is not the named site of the largest bore.",
+              "hi": "मेकांग सबसे बड़े बोर का नामित स्थान नहीं है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The Irrawaddy is not the named site of the largest bore.",
+              "hi": "इरावदी सबसे बड़े बोर का नामित स्थान नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.oceanography.currents-tides.0013",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.oceanography.currents-tides.tides.tidal-bore",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A tidal bore forms when the rising tide meets what?",
+        "hi": "ज्वारीय बोर (tidal bore) तब बनता है जब चढ़ता ज्वार किससे मिलता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "River flow",
+            "hi": "नदी के बहाव से"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Coral reef",
+            "hi": "प्रवाल भित्ति से"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Desert wind",
+            "hi": "मरुस्थलीय पवन से"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Deep trench",
+            "hi": "गहरे गर्त से"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "A bore runs upstream, so it meets a flow coming down the river.",
+          "hi": "बोर ऊपर की ओर चलता है, इसलिए वह नदी के नीचे आते बहाव से मिलता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "In a funnel-shaped estuary the rising tide runs into the river flow, and a wall of water forms.",
+          "hi": "फ़नल-आकार मुहाने में चढ़ता ज्वार नदी के बहाव से टकराता है, और जल-दीवार बनती है।"
+        },
+        "steps": [
+          {
+            "en": "A tidal bore is the wall of water upstream when the rising tide meets the river flow (F59911, S6).",
+            "hi": "ज्वारीय बोर वह जल-दीवार है जो चढ़ते ज्वार के नदी के बहाव से मिलने पर ऊपर बढ़ती है (F59911, S6)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Coral reefs are not part of bore formation.",
+              "hi": "प्रवाल भित्तियाँ बोर बनने में शामिल नहीं हैं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Desert wind is not the cause in this topic.",
+              "hi": "इस विषय में मरुस्थलीय पवन कारण नहीं है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Trenches are deep-sea features, not estuary features.",
+              "hi": "गर्त गहरे सागर की आकृतियाँ हैं, मुहाने की नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.oceanography.currents-tides.0014",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.oceanography.currents-tides.ocean-currents.thermohaline-circulation",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Roughly how deep does the wind-driven surface layer, the Ekman layer, reach?",
+        "hi": "पवन-चालित सतही परत, यानी एकमान परत (Ekman layer), लगभग कितनी गहराई तक जाती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "About 10 m",
+            "hi": "लगभग 10 मीटर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "About 100 m",
+            "hi": "लगभग 100 मीटर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "About 1,000 m",
+            "hi": "लगभग 1,000 मीटर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "About 4,000 m",
+            "hi": "लगभग 4,000 मीटर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The wind layer is shallow compared with the deep ocean.",
+          "hi": "पवन-परत गहरे सागर की तुलना में उथली है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Wind pushes only the top layer, about 100 m deep. The deep loop is much slower.",
+          "hi": "पवन केवल ऊपरी परत, लगभग 100 मीटर, को धकेलती है। गहरा चक्र कहीं धीमा है।"
+        },
+        "steps": [
+          {
+            "en": "Wind-driven motion reaches about 100 m, the Ekman layer (F59906, S1).",
+            "hi": "पवन-चालित गति लगभग 100 मीटर तक जाती है, यानी एकमान परत (F59906, S1)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "10 m is too shallow for the wind-driven layer.",
+              "hi": "पवन-चालित परत के लिए 10 मीटर बहुत उथला है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "1,000 m is far deeper than the wind-driven layer.",
+              "hi": "1,000 मीटर पवन-चालित परत से कहीं अधिक गहरा है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "4,000 m is the slope depth, not the wind layer.",
+              "hi": "4,000 मीटर ढाल की गहराई है, पवन-परत की नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.oceanography.currents-tides.0015",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.oceanography.currents-tides.tides.spring-tide",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How many spring tides and how many neap tides occur in each lunar month?",
+        "hi": "प्रत्येक चंद्र मास में कितने स्प्रिंग टाइड और कितने नीप टाइड आते हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "One of each",
+            "hi": "एक-एक"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Three of each",
+            "hi": "तीन-तीन"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Two of each",
+            "hi": "दो-दो"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Four of each",
+            "hi": "चार-चार"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Count the new Moon and full Moon in one month.",
+          "hi": "एक मास में अमावस्या और पूर्णिमा गिनिए।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A lunar month has one new Moon and one full Moon, so two springs; two quarter points give two neaps.",
+          "hi": "एक चंद्र मास में एक अमावस्या और एक पूर्णिमा होती है, इसलिए दो स्प्रिंग; दो चतुर्थी बिंदु दो नीप देते हैं।"
+        },
+        "steps": [
+          {
+            "en": "Each lunar month has two spring tides and two neap tides (F59909, F59908).",
+            "hi": "हर चंद्र मास में दो स्प्रिंग और दो नीप टाइड होते हैं (F59909, F59908)।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "One of each is too few for one lunar month.",
+              "hi": "एक चंद्र मास के लिए एक-एक बहुत कम है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Three of each is not the count in the pattern.",
+              "hi": "पैटर्न में तीन-तीन की गिनती नहीं है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Four of each is too many for one lunar month.",
+              "hi": "एक चंद्र मास के लिए चार-चार बहुत अधिक हैं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    }
+  ]
+}

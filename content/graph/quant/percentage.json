@@ -1,0 +1,1006 @@
+{
+ "schema": "chapter@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25): percentages, increase and decrease per cent, population growth",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum, percent change, sequential changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/formulas/quant-cheatcode.md section 1.2, not public); fact rows checked by the video pipeline [facts.md S1]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/concepts/quant/tricks.md, not public); fact rows checked by the video pipeline [facts.md S2]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/concepts/quant/index.md section 1.8, not public); fact rows checked by the video pipeline [facts.md S3]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "pyq",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/questions/by-subject/quant.jsonl, past papers 2022 to 2025, not public) [facts.md S4]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand [facts.md S5]",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:syllabus-mapper",
+ "reviewed_by": null,
+ "updated": "2026-11-05",
+ "hi_source": "translation",
+ "notes": "Topics follow the video curriculum (subjects/02-quantitative-aptitude/05-percentage/). Concepts group the fact rows of the chapter _shared/facts.md; the inventory maps every row to a concept. Syllabus lines are the SSC CGL Tier-2 Paper-1 Percentages line and the Tier-1 Quantitative Aptitude line. No NCERT chapter is the reference for SSC quant; NCERT Class 8 Comparing Quantities is cited for the core definitions.",
+ "id": "quant.percentage",
+ "subject": "quant",
+ "unit": "quant.core",
+ "name": {
+  "en": "Percentage",
+  "hi": "प्रतिशत"
+ },
+ "ncert_ref": null,
+ "topics": [
+  {
+   "id": "quant.percentage.percentage-basics",
+   "name": {
+    "en": "Percentage Basics (x% of y)",
+    "hi": "प्रतिशत के मूल सिद्धांत (y का x%)"
+   },
+   "summary": {
+    "en": "What percent means, finding a percent of a number, what percent one number is of another, fraction equivalents and the base trap.",
+    "hi": "प्रतिशत का अर्थ, किसी संख्या का प्रतिशत निकालना, एक संख्या दूसरी का कितना प्रतिशत है, भिन्नों के तुल्य प्रतिशत और आधार की भूल।"
+   },
+   "subtopics": [
+    {
+     "id": "quant.percentage.percentage-basics.meaning",
+     "name": {
+      "en": "What percent means",
+      "hi": "प्रतिशत का अर्थ"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.percentage-basics.meaning.percent-fraction",
+       "name": {
+        "en": "Percent as a fraction of 100",
+        "hi": "100 के भिन्न के रूप में प्रतिशत"
+       },
+       "kind": "definition",
+       "intrinsic_depth": 1,
+       "summary": {
+        "en": "Percent means per hundred, so x% is x/100. Divide by 100 to go from a percent to a fraction, and multiply by 100 to go back. A percent can be more than 100.",
+        "hi": "प्रतिशत का अर्थ है प्रति सौ, इसलिए x% यानी x/100। प्रतिशत से भिन्न के लिए 100 से भाग दें, और वापस जाने के लिए 100 से गुणा करें। प्रतिशत 100 से अधिक भी हो सकता है।"
+       },
+       "key_points": [
+        {
+         "en": "Percent comes from the Latin per centum, by the hundred: x% means x out of every 100.",
+         "hi": "प्रतिशत (percent) लैटिन per centum से बना है, यानी सौ पर: x% का अर्थ है हर 100 में x।"
+        },
+        {
+         "en": "Percent to fraction: divide by 100 and simplify; 40% is 2/5.",
+         "hi": "प्रतिशत से भिन्न: 100 से भाग देकर सरल करें; 40% यानी 2/5।"
+        },
+        {
+         "en": "Fraction to percent: multiply by 100; 3/4 is 75%.",
+         "hi": "भिन्न से प्रतिशत: 100 से गुणा करें; 3/4 यानी 75%।"
+        },
+        {
+         "en": "A percent above 100 means more than the whole: 150% of 40 is 60.",
+         "hi": "100 से अधिक प्रतिशत पूरे से अधिक है: 40 का 150% यानी 60।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-1:unit-3:item-1",
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quant.percentage.percentage-basics.calculation",
+     "name": {
+      "en": "Finding a percent",
+      "hi": "प्रतिशत निकालना"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.percentage-basics.calculation.percent-of-number",
+       "name": {
+        "en": "x% of y and what percent a is of b",
+        "hi": "y का x% और a, b का कितना प्रतिशत"
+       },
+       "kind": "formula",
+       "intrinsic_depth": 1,
+       "summary": {
+        "en": "x% of y is (x/100) × y, and a is (a/b) × 100 percent of b. The swap rule and multiplying fractions make mental work fast. Always find the base first.",
+        "hi": "y का x% = (x/100) × y, और a, b का (a/b) × 100 प्रतिशत है। अदला-बदली का नियम और भिन्नों का गुणा मन में हल को तेज़ बनाते हैं। सबसे पहले आधार पहचानें।"
+       },
+       "key_points": [
+        {
+         "en": "x% of y is (x/100) × y; 25% of 80 is 20.",
+         "hi": "y का x% = (x/100) × y; 80 का 25% = 20।"
+        },
+        {
+         "en": "a is (a/b) × 100 percent of b; 20 is 25% of 80.",
+         "hi": "a, b का (a/b) × 100 प्रतिशत है; 20, 80 का 25% है।"
+        },
+        {
+         "en": "Swap rule: x% of y equals y% of x; 8% of 50 is 50% of 8, which is 4.",
+         "hi": "अदला-बदली: y का x% = x का y%; 50 का 8% = 8 का 50% = 4।"
+        },
+        {
+         "en": "Percent of a percent: multiply the fractions; 25% of 40% of 600 is 60.",
+         "hi": "प्रतिशत का प्रतिशत: भिन्नों को गुणा करें; 600 के 40% का 25% = 60।"
+        },
+        {
+         "en": "Shortcuts: 10% moves the decimal one place left, 5% is half of that, 1% is y/100.",
+         "hi": "आसान तरीके: 10% के लिए दशमलव एक स्थान बाएँ, 5% उसका आधा, 1% यानी y/100।"
+        },
+        {
+         "en": "Base trap: always ask 'percent of what?' before calculating.",
+         "hi": "आधार की भूल: गणना से पहले पूछें 'किसका प्रतिशत?'"
+        }
+       ],
+       "prerequisites": [
+        "quant.percentage.percentage-basics.meaning.percent-fraction"
+       ],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-1:unit-3:item-1",
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quant.percentage.percentage-basics.equivalents",
+     "name": {
+      "en": "Fraction equivalents",
+      "hi": "भिन्नों के तुल्य प्रतिशत"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.percentage-basics.equivalents.fraction-equivalents",
+       "name": {
+        "en": "Fraction-percent equivalents from 1/2 to 1/12",
+        "hi": "1/2 से 1/12 तक भिन्न-प्रतिशत तुल्यांक"
+       },
+       "kind": "list",
+       "intrinsic_depth": 1,
+       "summary": {
+        "en": "1/n as a percent is 100/n. Learn 1/2 to 1/12 by heart; doubling the bottom halves the percent.",
+        "hi": "1/n का प्रतिशत 100/n है। 1/2 से 1/12 तक याद रखें; नीचे की संख्या दोगुनी करने पर प्रतिशत आधा हो जाता है।"
+       },
+       "key_points": [
+        {
+         "en": "1/2 = 50%, 1/3 = 33 1/3%, 2/3 = 66 2/3%, 1/4 = 25%, 3/4 = 75%, 1/5 = 20%.",
+         "hi": "1/2 = 50%, 1/3 = 33 1/3%, 2/3 = 66 2/3%, 1/4 = 25%, 3/4 = 75%, 1/5 = 20%।"
+        },
+        {
+         "en": "1/6 = 16 2/3%, 1/7 = 14 2/7%, 1/8 = 12.5%, 1/9 = 11 1/9%.",
+         "hi": "1/6 = 16 2/3%, 1/7 = 14 2/7%, 1/8 = 12.5%, 1/9 = 11 1/9%।"
+        },
+        {
+         "en": "1/10 = 10%, 1/11 = 9 1/11%, 1/12 = 8 1/3%.",
+         "hi": "1/10 = 10%, 1/11 = 9 1/11%, 1/12 = 8 1/3%।"
+        },
+        {
+         "en": "Double the bottom, halve the percent: 1/3, 1/6, 1/12 give 33 1/3%, 16 2/3%, 8 1/3%.",
+         "hi": "नीचे दोगुना, प्रतिशत आधा: 1/3, 1/6, 1/12 से 33 1/3%, 16 2/3%, 8 1/3%।"
+        }
+       ],
+       "prerequisites": [
+        "quant.percentage.percentage-basics.meaning.percent-fraction"
+       ],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-1:unit-3:item-1",
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.percentage-change",
+   "name": {
+    "en": "Increase, Decrease and Net Change",
+    "hi": "वृद्धि, कमी और शुद्ध परिवर्तन"
+   },
+   "summary": {
+    "en": "How to find a percent increase or decrease, why the base is always the old value, and how price changes affect buying.",
+    "hi": "प्रतिशत वृद्धि और कमी कैसे निकालें, आधार हमेशा पुराना मान क्यों होता है, और मूल्य बदलने पर खरीद पर क्या असर पड़ता है।"
+   },
+   "subtopics": [
+    {
+     "id": "quant.percentage.percentage-change.change",
+     "name": {
+      "en": "Percent increase and decrease",
+      "hi": "प्रतिशत वृद्धि और कमी"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.percentage-change.change.percent-increase-decrease",
+       "name": {
+        "en": "Percent increase and decrease",
+        "hi": "प्रतिशत वृद्धि और कमी"
+       },
+       "kind": "formula",
+       "intrinsic_depth": 1,
+       "summary": {
+        "en": "Percent increase is the rise divided by the old value, times 100. Percent decrease is the fall divided by the old value, times 100.",
+        "hi": "प्रतिशत वृद्धि = वृद्धि ÷ पुराना मान × 100। प्रतिशत कमी = कमी ÷ पुराना मान × 100।"
+       },
+       "key_points": [
+        {
+         "en": "Percent increase = (new - old) / old × 100. The rise is new minus old.",
+         "hi": "प्रतिशत वृद्धि = (नया - पुराना) / पुराना × 100; वृद्धि = नया घटा पुराना।"
+        },
+        {
+         "en": "Percent decrease = (old - new) / old × 100. Falling from 100 to 80 is a 20% decrease.",
+         "hi": "प्रतिशत कमी = (पुराना - नया) / पुराना × 100; 100 से घटकर 80 हो तो 20% कमी।"
+        },
+        {
+         "en": "Both formulas divide by the old value. A gap of 20 is 25% on 80 and 20% on 100.",
+         "hi": "दोनों सूत्र पुराने मान से भाग देते हैं। अंतर 20 है: 80 पर 25% और 100 पर 20%।"
+        }
+       ],
+       "prerequisites": [
+        "quant.percentage.percentage-basics.calculation.percent-of-number"
+       ],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      },
+      {
+       "id": "quant.percentage.percentage-change.change.base-old-value",
+       "name": {
+        "en": "The base is the old value",
+        "hi": "आधार पुराना मान होता है"
+       },
+       "kind": "fact",
+       "intrinsic_depth": 1,
+       "summary": {
+        "en": "The base of a percent change is always the old value. Dividing by the new value gives a wrong option.",
+        "hi": "प्रतिशत परिवर्तन का आधार हमेशा पुराना मान होता है। नए मान से भाग देने पर गलत विकल्प आता है।"
+       },
+       "key_points": [
+        {
+         "en": "Old value is the base, never the new value.",
+         "hi": "आधार हमेशा पुराना मान है, नया मान नहीं।"
+        },
+        {
+         "en": "50 to 60 is a rise of 10. Divide by 50: 20%. Dividing by 60 gives 16 2/3%, which is wrong.",
+         "hi": "50 से 60 पर वृद्धि 10 है। 50 से भाग दें तो 20%; 60 से भाग देने पर 16 2/3%, जो गलत है।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quant.percentage.percentage-change.new-value",
+     "name": {
+      "en": "New value after a change",
+      "hi": "बदलाव के बाद नया मान"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.percentage-change.new-value.new-value-after-change",
+       "name": {
+        "en": "New value after a percent change",
+        "hi": "प्रतिशत बदलाव के बाद नया मान"
+       },
+       "kind": "formula",
+       "intrinsic_depth": 1,
+       "summary": {
+        "en": "After an r% rise the new value is old × (1 + r/100). After an r% fall it is old × (1 - r/100).",
+        "hi": "r% वृद्धि के बाद नया मान = पुराना × (1 + r/100)। r% कमी के बाद = पुराना × (1 - r/100)।"
+       },
+       "key_points": [
+        {
+         "en": "200 up 10% is 200 × 1.1 = 220.",
+         "hi": "200 में 10% वृद्धि: 200 × 1.1 = 220।"
+        },
+        {
+         "en": "200 down 10% is 200 × 0.9 = 180.",
+         "hi": "200 में 10% कमी: 200 × 0.9 = 180।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quant.percentage.percentage-change.reverse-base",
+     "name": {
+      "en": "A is more or less than B",
+      "hi": "A, B से अधिक या कम"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.percentage-change.reverse-base.a-more-or-less-than-b",
+       "name": {
+        "en": "A is x% more or less than B",
+        "hi": "A, B से x% अधिक या कम"
+       },
+       "kind": "formula",
+       "intrinsic_depth": 2,
+       "summary": {
+        "en": "If A is x% more than B, then B is 100/(100 + x) × 100 % of A. If A is x% less than B, then B is 100/(100 - x) × 100 % of A.",
+        "hi": "यदि A, B से x% अधिक है, तो B, A का 100/(100 + x) × 100 % है। यदि A, B से x% कम है, तो B, A का 100/(100 - x) × 100 % है।"
+       },
+       "key_points": [
+        {
+         "en": "A is 25% more than B: B = 100/125 × 100 = 80% of A.",
+         "hi": "A, B से 25% अधिक: B = 100/125 × 100 = A का 80%।"
+        },
+        {
+         "en": "A is 5% less than B: B = 100/95 × 100 = 2000/19 % (about 105.26%) of A.",
+         "hi": "A, B से 5% कम: B = 100/95 × 100 = 2000/19 % (लगभग 105.26%) A का।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quant.percentage.percentage-change.price-consumption",
+     "name": {
+      "en": "Price up, buy less",
+      "hi": "कीमत बढ़ी, खरीद घटी"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.percentage-change.price-consumption.price-rise-buy-less",
+       "name": {
+        "en": "Price change and buying",
+        "hi": "कीमत बदलाव और खरीद"
+       },
+       "kind": "formula",
+       "intrinsic_depth": 2,
+       "summary": {
+        "en": "If price rises r%, cut buying by r/(100 + r) × 100 % to keep spending the same. If price falls x%, buying can rise by x/(100 - x) × 100 %.",
+        "hi": "कीमत r% बढ़े तो खर्च बराबर रखने के लिए खरीद r/(100 + r) × 100 % घटाएँ। कीमत x% घटे तो खरीद x/(100 - x) × 100 % बढ़ सकती है।"
+       },
+       "key_points": [
+        {
+         "en": "Price up 25%: cut 20%, because 125 × 0.8 = 100.",
+         "hi": "कीमत 25% बढ़े: 20% खरीद घटाएँ, क्योंकि 125 × 0.8 = 100।"
+        },
+        {
+         "en": "Price down 20%: buying can rise 25%, because 0.8 × 1.25 = 1.",
+         "hi": "कीमत 20% घटे: खरीद 25% बढ़ सकती है, क्योंकि 0.8 × 1.25 = 1।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quant.percentage.percentage-change.rise-then-fall",
+     "name": {
+      "en": "A rise then an equal fall",
+      "hi": "बराबर वृद्धि के बाद बराबर कमी"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.percentage-change.rise-then-fall.equal-rise-then-fall",
+       "name": {
+        "en": "An equal rise then an equal fall",
+        "hi": "बराबर वृद्धि और फिर बराबर कमी"
+       },
+       "kind": "fact",
+       "intrinsic_depth": 2,
+       "summary": {
+        "en": "An x% rise followed by an x% fall ends below the start, by x²/100 percent.",
+        "hi": "x% वृद्धि के बाद x% कमी हो तो अंत में मान शुरुआत से x²/100 % कम होता है।"
+       },
+       "key_points": [
+        {
+         "en": "10% up then 10% down: 100 → 110 → 99, a 1% loss.",
+         "hi": "10% वृद्धि, फिर 10% कमी: 100 → 110 → 99, यानी 1% हानि।"
+        },
+        {
+         "en": "The formula gives 10²/100 = 1%.",
+         "hi": "सूत्र से 10²/100 = 1%।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.successive-percentage",
+   "name": {
+    "en": "Successive Percentages",
+    "hi": "क्रमिक प्रतिशत"
+   },
+   "summary": {
+    "en": "How two or more percent changes combine, and why successive percentages are never added.",
+    "hi": "दो या अधिक प्रतिशत परिवर्तन कैसे मिलते हैं, और क्रमिक प्रतिशत को कभी सीधे क्यों नहीं जोड़ा जाता।"
+   },
+   "subtopics": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-change",
+     "name": {
+      "en": "Successive changes",
+      "hi": "क्रमिक परिवर्तन"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.successive-percentage.successive-change.successive-change",
+       "name": {
+        "en": "Two or three successive changes",
+        "hi": "दो या तीन क्रमिक परिवर्तन"
+       },
+       "kind": "formula",
+       "intrinsic_depth": 2,
+       "summary": {
+        "en": "For changes of a% then b%, the net change is a + b + ab/100 percent, keeping the signs. For three changes, multiply the factors, subtract 1 and multiply by 100.",
+        "hi": "a% और फिर b% परिवर्तन हो तो शुद्ध परिवर्तन a + b + ab/100 प्रतिशत है, चिह्न सहित। तीन परिवर्तनों में गुणनखंड गुणा करें, 1 घटाएँ और 100 से गुणा करें।"
+       },
+       "key_points": [
+        {
+         "en": "+8% then +5%: 8 + 5 + 0.4 = 13.4%.",
+         "hi": "+8% फिर +5%: 8 + 5 + 0.4 = 13.4%।"
+        },
+        {
+         "en": "1.1 × 1.05 × 1.15 = 1.32825, so the net change is +32.825%.",
+         "hi": "1.1 × 1.05 × 1.15 = 1.32825, यानी शुद्ध परिवर्तन +32.825%।"
+        },
+        {
+         "en": "20% then 20% is 44%, not 40%: 100 → 120 → 144.",
+         "hi": "20% फिर 20% = 44%, 40% नहीं: 100 → 120 → 144।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quant.percentage.successive-percentage.successive-discounts",
+     "name": {
+      "en": "Successive discounts",
+      "hi": "क्रमिक छूट"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.successive-percentage.successive-discounts.successive-discounts",
+       "name": {
+        "en": "Successive discounts as one discount",
+        "hi": "क्रमिक छूट को एक छूट के रूप में"
+       },
+       "kind": "formula",
+       "intrinsic_depth": 2,
+       "summary": {
+        "en": "Successive discounts of x% and y% equal one discount of x + y - xy/100 percent.",
+        "hi": "x% और y% की क्रमिक छूट एक छूट के बराबर है: x + y - xy/100 प्रतिशत।"
+       },
+       "key_points": [
+        {
+         "en": "15% then 5% gives one discount of 19.25%.",
+         "hi": "15% फिर 5% की छूट = एक बार में 19.25%।"
+        },
+        {
+         "en": "30% single discount against 25% then 5%: 25 + 5 - 1.25 = 28.75%. The difference of 1.25% on 3840 is 48.",
+         "hi": "30% की एक छूट बनाम 25% फिर 5%: 25 + 5 - 1.25 = 28.75%। 3840 पर 1.25% का अंतर 48 है।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.population-votes",
+   "name": {
+    "en": "Population Growth and Group Shares",
+    "hi": "जनसंख्या वृद्धि और समूहों के हिस्से"
+   },
+   "summary": {
+    "en": "How a percent growth compounds over years, and how group percents combine into an overall percent.",
+    "hi": "प्रतिशत वृद्धि वर्षों में कैसे चक्रवृद्धि होती है, और समूहों के प्रतिशत मिलकर कुल प्रतिशत कैसे बनते हैं।"
+   },
+   "subtopics": [
+    {
+     "id": "quant.percentage.population-votes.compound-growth",
+     "name": {
+      "en": "Compound growth and decline",
+      "hi": "चक्रवृद्धि वृद्धि और कमी"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.population-votes.compound-growth.compound-growth",
+       "name": {
+        "en": "Growth or decline over years",
+        "hi": "वर्षों में वृद्धि या कमी"
+       },
+       "kind": "formula",
+       "intrinsic_depth": 2,
+       "summary": {
+        "en": "Growth of r% a year for n years gives P × (1 + r/100)^n. Decline gives P × (1 - r/100)^n.",
+        "hi": "r% वार्षिक वृद्धि से n वर्ष बाद मान P × (1 + r/100)^n होता है। कमी में P × (1 - r/100)^n।"
+       },
+       "key_points": [
+        {
+         "en": "Each year's change is a percent of that year's value.",
+         "hi": "हर वर्ष का परिवर्तन उसी वर्ष के मान का प्रतिशत है।"
+        },
+        {
+         "en": "10,000 growing 10% a year for 2 years is 12,100.",
+         "hi": "10,000 में 10% वार्षिक वृद्धि, 2 वर्ष: 12,100।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quant.percentage.population-votes.group-share",
+     "name": {
+      "en": "Overall percent from groups",
+      "hi": "समूहों से कुल प्रतिशत"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.population-votes.group-share.overall-from-groups",
+       "name": {
+        "en": "Overall percent from group shares",
+        "hi": "समूह हिस्सों से कुल प्रतिशत"
+       },
+       "kind": "fact",
+       "intrinsic_depth": 2,
+       "summary": {
+        "en": "The overall percent is the sum of each group's share times that group's percent.",
+        "hi": "कुल प्रतिशत = हर समूह के हिस्से और उसके प्रतिशत के गुणनफल का योग।"
+       },
+       "key_points": [
+        {
+         "en": "60% of a town are adults. 40% of the adults vote: 0.6 × 0.4 = 24% of the town votes.",
+         "hi": "किसी कस्बे के 60% वयस्क हैं। वयस्कों के 40% वोट देते हैं: 0.6 × 0.4 = कस्बे का 24% वोट देता है।"
+        },
+        {
+         "en": "Take the percent of the whole group, not of the sub-group alone.",
+         "hi": "पूरे समूह का प्रतिशत लें, केवल उप-समूह का नहीं।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.percentage-applications",
+   "name": {
+    "en": "Salary, Tables and Pie Charts",
+    "hi": "वेतन, तालिकाएँ और पाई चार्ट"
+   },
+   "summary": {
+    "en": "How percent changes apply to salaries, how to find the base in a table, and how a pie chart turns a percent into a value.",
+    "hi": "प्रतिशत परिवर्तन वेतन पर कैसे लागू होते हैं, तालिका में आधार कैसे खोजें, और पाई चार्ट प्रतिशत को मान में कैसे बदलता है।"
+   },
+   "subtopics": [
+    {
+     "id": "quant.percentage.percentage-applications.salary-change",
+     "name": {
+      "en": "Salary changes",
+      "hi": "वेतन परिवर्तन"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.percentage-applications.salary-change.salary-change-order",
+       "name": {
+        "en": "Salary changes in order",
+        "hi": "वेतन में क्रम से परिवर्तन"
+       },
+       "kind": "fact",
+       "intrinsic_depth": 2,
+       "summary": {
+        "en": "A salary change is a percent of the current salary. Apply each change in order, on the new base.",
+        "hi": "वेतन का परिवर्तन चालू वेतन का प्रतिशत होता है। हर परिवर्तन क्रम से लागू करें, नए आधार पर।"
+       },
+       "key_points": [
+        {
+         "en": "Each change uses the salary after the previous change as its base.",
+         "hi": "हर परिवर्तन पिछले परिवर्तन के बाद के वेतन को आधार मानता है।"
+        },
+        {
+         "en": "Do not add two changes unless both apply to the same base.",
+         "hi": "दो परिवर्तन तभी जोड़ें जब दोनों एक ही आधार पर हों।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quant.percentage.percentage-applications.table-base",
+     "name": {
+      "en": "Percent from a table",
+      "hi": "तालिका से प्रतिशत"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.percentage-applications.table-base.table-base",
+       "name": {
+        "en": "Find the base in a table or chart",
+        "hi": "तालिका या चार्ट में आधार खोजें"
+       },
+       "kind": "fact",
+       "intrinsic_depth": 2,
+       "summary": {
+        "en": "For a percent from a table or chart, first find the base: a row total, a column total, the grand total or the previous year.",
+        "hi": "तालिका या चार्ट से प्रतिशत निकालने से पहले आधार खोजें: पंक्ति का योग, स्तंभ का योग, कुल योग या पिछला वर्ष।"
+       },
+       "key_points": [
+        {
+         "en": "Name the base before you divide.",
+         "hi": "भाग देने से पहले आधार का नाम तय करें।"
+        },
+        {
+         "en": "Check whether the question asks for a share of the row, the column or the whole table.",
+         "hi": "देखें कि प्रश्न पंक्ति, स्तंभ या पूरी तालिका का हिस्सा पूछ रहा है।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quant.percentage.percentage-applications.pie-chart",
+     "name": {
+      "en": "Pie charts",
+      "hi": "पाई चार्ट"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.percentage-applications.pie-chart.pie-sector-value",
+       "name": {
+        "en": "Value and angle of a pie sector",
+        "hi": "पाई खंड का मान और कोण"
+       },
+       "kind": "formula",
+       "intrinsic_depth": 2,
+       "summary": {
+        "en": "In a pie chart, value = (sector percent / 100) × total. The central angle = sector percent of 360 degrees.",
+        "hi": "पाई चार्ट में मान = (खंड का प्रतिशत / 100) × कुल। केंद्रीय कोण = खंड का प्रतिशत का 360 डिग्री।"
+       },
+       "key_points": [
+        {
+         "en": "A sector of 23% of income 54,000 is 0.23 × 54,000 = 12,420.",
+         "hi": "आय 54,000 का 23% वाला खंड: 0.23 × 54,000 = 12,420।"
+        },
+        {
+         "en": "A 23% sector has a central angle of 0.23 × 360 = 82.8 degrees.",
+         "hi": "23% खंड का केंद्रीय कोण 0.23 × 360 = 82.8 डिग्री है।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.election-margins",
+   "name": {
+    "en": "Election Vote Margins",
+    "hi": "चुनाव में मत अंतर"
+   },
+   "summary": {
+    "en": "How to find valid votes, votes polled and the winning margin from percent shares.",
+    "hi": "प्रतिशत हिस्सों से वैध मत, पड़े मत और जीत के अंतर का हिसाब कैसे लगाएँ।"
+   },
+   "subtopics": [
+    {
+     "id": "quant.percentage.election-margins.valid-votes",
+     "name": {
+      "en": "Valid and polled votes",
+      "hi": "वैध और पड़े मत"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.election-margins.valid-votes.valid-votes-base",
+       "name": {
+        "en": "Percent applies to valid votes",
+        "hi": "प्रतिशत वैध मतों पर लागू होता है"
+       },
+       "kind": "fact",
+       "intrinsic_depth": 2,
+       "summary": {
+        "en": "A candidate's percent applies to valid votes only, unless the question says otherwise. Votes polled = valid + invalid.",
+        "hi": "उम्मीदवार का प्रतिशत केवल वैध मतों पर लागू होता है, जब तक प्रश्न अन्यथा न कहे। पड़े मत = वैध + अवैध।"
+       },
+       "key_points": [
+        {
+         "en": "Cut the invalid votes first.",
+         "hi": "पहले अवैध मत घटाएँ।"
+        },
+        {
+         "en": "Voters who did not vote are not in votes polled.",
+         "hi": "जिन मतदाताओं ने मत नहीं दिया, वे पड़े मतों में नहीं गिने जाते।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quant.percentage.election-margins.winning-margin",
+     "name": {
+      "en": "Winning margin",
+      "hi": "जीत का अंतर"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.election-margins.winning-margin.winning-margin",
+       "name": {
+        "en": "Margin from percent shares",
+        "hi": "प्रतिशत हिस्सों से अंतर"
+       },
+       "kind": "formula",
+       "intrinsic_depth": 2,
+       "summary": {
+        "en": "Margin = winner's votes - loser's votes. For two candidates the margin is (2 × winner's percent - 100) percent of valid votes.",
+        "hi": "अंतर = विजेता के मत - हारने वाले के मत। दो उम्मीदवारों में अंतर = (2 × विजेता का प्रतिशत - 100) % वैध मत।"
+       },
+       "key_points": [
+        {
+         "en": "Winner has 55%: margin = (110 - 100) = 10% of valid votes.",
+         "hi": "विजेता 55%: अंतर = (110 - 100) = वैध मतों का 10%।"
+        },
+        {
+         "en": "A 3,000 margin at 10% means valid votes are 3,000 ÷ 0.10 = 30,000.",
+         "hi": "10% पर 3,000 का अंतर: वैध मत = 3,000 ÷ 0.10 = 30,000।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.income-expenditure-savings",
+   "name": {
+    "en": "Income, Expenditure and Savings",
+    "hi": "आय, व्यय और बचत"
+   },
+   "summary": {
+    "en": "How savings change when income and expenditure change by different percents.",
+    "hi": "आय और व्यय अलग-अलग प्रतिशत से बदलें तो बचत कैसे बदलती है।"
+   },
+   "subtopics": [
+    {
+     "id": "quant.percentage.income-expenditure-savings.savings-formula",
+     "name": {
+      "en": "Savings and percent changes",
+      "hi": "बचत और प्रतिशत परिवर्तन"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.income-expenditure-savings.savings-formula.savings-formula",
+       "name": {
+        "en": "Savings and its new value",
+        "hi": "बचत और उसका नया मान"
+       },
+       "kind": "formula",
+       "intrinsic_depth": 2,
+       "summary": {
+        "en": "Savings = income - expenditure. Apply percent changes to income and to expenditure separately, then find the new savings.",
+        "hi": "बचत = आय - व्यय। आय और व्यय पर प्रतिशत परिवर्तन अलग-अलग लगाएँ, फिर नई बचत निकालें।"
+       },
+       "key_points": [
+        {
+         "en": "Income 20,000 and expenditure 15,000 give savings of 5,000.",
+         "hi": "आय 20,000 और व्यय 15,000 से बचत 5,000।"
+        },
+        {
+         "en": "Income +10% gives 22,000. Expenditure +20% gives 18,000. New savings = 4,000.",
+         "hi": "आय +10% = 22,000। व्यय +20% = 18,000। नई बचत = 4,000।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quant.percentage.income-expenditure-savings.savings-change-trap",
+     "name": {
+      "en": "Savings can change more than income",
+      "hi": "बचत आय से अधिक बदल सकती है"
+     },
+     "concepts": [
+      {
+       "id": "quant.percentage.income-expenditure-savings.savings-change-trap.savings-percent-trap",
+       "name": {
+        "en": "Savings change by a different percent",
+        "hi": "बचत अलग प्रतिशत से बदलती है"
+       },
+       "kind": "fact",
+       "intrinsic_depth": 3,
+       "summary": {
+        "en": "Savings can change by a larger percent than income. Compare the new savings with the old savings, not with the income.",
+        "hi": "बचत का प्रतिशत परिवर्तन आय के प्रतिशत से बड़ा हो सकता है। नई बचत की तुलना पुरानी बचत से करें, आय से नहीं।"
+       },
+       "key_points": [
+        {
+         "en": "Income +10% and expenditure +10%: savings rise 10%.",
+         "hi": "आय +10% और व्यय +10%: बचत 10% बढ़ती है।"
+        },
+        {
+         "en": "Income +10% and expenditure +20%: savings fall 20%, from 5,000 to 4,000.",
+         "hi": "आय +10% और व्यय +20%: बचत 20% घटती है, 5,000 से 4,000।"
+        }
+       ],
+       "prerequisites": [],
+       "related": [],
+       "contrasts": [],
+       "applies_in": [],
+       "aliases": [],
+       "syllabus_refs": [
+        "ssc-cgl-2026:tier-2-paper-1:unit-1:item-2",
+        "ssc-cgl-2026:tier-1:unit-3:item-1"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

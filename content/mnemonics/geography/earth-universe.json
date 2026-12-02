@@ -1,0 +1,634 @@
+{
+  "schema": "mnemonics@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "NASA Science: Pluto & Dwarf Planets (IAU 2006 definition, three criteria)",
+      "url": "https://science.nasa.gov/dwarf-planets/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: IAU definition of planet (eight classical planets, in order from the Sun)",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NOAA: what is the international date line (line of demarcation; roughly 180 degrees; no legal international status; zigzags around political borders; one day later on crossing west)",
+      "url": "https://oceanservice.noaa.gov/facts/international-date-line.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: International Date Line (eastbound crossing decreases the date by 1 day; deviations around Kiribati, Samoa and the Diomede Islands at about 168 degrees 58 minutes west; cartographic convention; nautical date line of 1917; not drawn through Antarctica on most maps)",
+      "url": "https://en.wikipedia.org/wiki/International_Date_Line",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:mnemonic-maker",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run B. List concepts of the Solar System topic (eight-planets-order, inner-outer-families), one mnemonic per locale. Both are system-made (origin system). Each mnemonic encodes the planets in the order of the concept's facts. Hindi mnemonics use the initial letters of the Hindi planet names. Run B (2026-11-08) topic earth-origin-structure: system mnemonics for the list concepts (three layers, five mechanical layers, rival theories, other clues) and the date concept (4.6 billion years), one per locale. Each decodes to the facts row in order. Run B (2026-11-08): six items for the Solstice and Equinox Dates topic (june-solstice, december-solstice, equinoxes; en and hi each), merged by id. Existing items unchanged. Run B (2026-11-08): six items for the International Date Line topic (direction-rule, keep-country-date, convention; en and hi each), merged by id. Earlier items unchanged.",
+  "chapter": "geography.earth-universe",
+  "items": [
+    {
+      "id": "m.geography.earth-universe.solar-system.planets.eight-planets-order.1",
+      "concept": "geography.earth-universe.solar-system.planets.eight-planets-order",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "My Very Educated Mother Just Served Us Noodles",
+      "decodes_to": [
+        "Mercury",
+        "Venus",
+        "Earth",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "First letters M V E M J S U N give the 8 planets in order from the Sun."
+    },
+    {
+      "id": "m.geography.earth-universe.solar-system.planets.eight-planets-order.2",
+      "concept": "geography.earth-universe.solar-system.planets.eight-planets-order",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "बकरी शेर पर मत बैठो, शाम यहाँ नाचो",
+      "decodes_to": [
+        "बुध",
+        "शुक्र",
+        "पृथ्वी",
+        "मंगल",
+        "बृहस्पति",
+        "शनि",
+        "यूरेनस",
+        "नेपच्यून"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "First letters ब श प म ब श य न give the 8 Hindi planet names in order from the Sun."
+    },
+    {
+      "id": "m.geography.earth-universe.solar-system.planets.inner-outer-families.1",
+      "concept": "geography.earth-universe.solar-system.planets.inner-outer-families",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Mighty Vikings Eat Mangoes, Just Stop Under Newspapers",
+      "decodes_to": [
+        "Mercury",
+        "Venus",
+        "Earth",
+        "Mars",
+        "Jupiter",
+        "Saturn",
+        "Uranus",
+        "Neptune"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "First half (M V E M): the 4 inner rocky planets. Second half (J S U N): the 4 outer giant planets."
+    },
+    {
+      "id": "m.geography.earth-universe.solar-system.planets.inner-outer-families.2",
+      "concept": "geography.earth-universe.solar-system.planets.inner-outer-families",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "बच्चे शाम पार्क में, बकरी शेर यहाँ नाचो",
+      "decodes_to": [
+        "बुध",
+        "शुक्र",
+        "पृथ्वी",
+        "मंगल",
+        "बृहस्पति",
+        "शनि",
+        "यूरेनस",
+        "नेपच्यून"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "पहला भाग (ब श प म): 4 अंदरूनी चट्टानी ग्रह। दूसरा भाग (ब श य न): 4 बाहरी विशाल ग्रह।"
+    },
+    {
+      "id": "m.geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types.1",
+      "concept": "geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Tigers Pounce And Hunt",
+      "decodes_to": [
+        "Total",
+        "Partial",
+        "Annular",
+        "Hybrid"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "First letters T P A H give the 4 solar eclipse kinds in order. Lunar kinds (total, partial, penumbral) are on card dd:16, not in this hook."
+    },
+    {
+      "id": "m.geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types.2",
+      "concept": "geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "पवन आई, वर्षा सुहानी",
+      "decodes_to": [
+        "पूर्ण",
+        "आंशिक",
+        "वलयाकार",
+        "संकर"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "First letters प आ व स give the 4 Hindi solar eclipse kinds (पूर्ण, आंशिक, वलयाकार, संकर) in order. Made for Hindi, not translated from the English hook."
+    },
+    {
+      "id": "m.geography.earth-universe.lat-long-time.latitude.special-lines.1",
+      "concept": "geography.earth-universe.lat-long-time.latitude.special-lines",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Always Try Eating Tasty Apples",
+      "decodes_to": [
+        "Arctic Circle",
+        "Tropic of Cancer",
+        "Equator",
+        "Tropic of Capricorn",
+        "Antarctic Circle"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "First letters A T E T A give the lines from north to south: Arctic Circle (66 N), Tropic of Cancer (23 N), Equator (0), Tropic of Capricorn (23 S), Antarctic Circle (66 S)."
+    },
+    {
+      "id": "m.geography.earth-universe.lat-long-time.latitude.special-lines.2",
+      "concept": "geography.earth-universe.lat-long-time.latitude.special-lines",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "आ क भू म अ",
+      "decodes_to": [
+        "आर्कटिक वृत्त",
+        "कर्क रेखा",
+        "भूमध्य रेखा",
+        "मकर रेखा",
+        "अंटार्कटिक वृत्त"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "पहले अक्षर आ, क, भू, म, अ उत्तर से दक्षिण की रेखाओं के क्रम में हैं: आर्कटिक वृत्त, कर्क रेखा, भूमध्य रेखा, मकर रेखा, अंटार्कटिक वृत्त।"
+    },
+    {
+      "id": "m.geography.earth-universe.lat-long-time.time.east-ahead.1",
+      "concept": "geography.earth-universe.lat-long-time.time.east-ahead",
+      "technique": "rhyme",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "East is early, west is late.",
+      "decodes_to": [
+        "East is ahead",
+        "West is behind"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "The sun reaches the east first, so eastern clocks read later."
+    },
+    {
+      "id": "m.geography.earth-universe.lat-long-time.time.east-ahead.2",
+      "concept": "geography.earth-universe.lat-long-time.time.east-ahead",
+      "technique": "rhyme",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "पूर्व आगे, पश्चिम पीछे।",
+      "decodes_to": [
+        "पूर्व आगे है",
+        "पश्चिम पीछे है"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "सूर्य पहले पूर्व में उगता है, इसलिए पूर्वी घड़ियों पर समय आगे होता है।"
+    },
+    {
+      "id": "m.geography.earth-universe.earth-origin-structure.composition.three-layers.1",
+      "concept": "geography.earth-universe.earth-origin-structure.composition.three-layers",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Can Mom Cook?",
+      "decodes_to": [
+        "Crust",
+        "Mantle",
+        "Core"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "First letters C, M, C give the three composition layers, outside to inside."
+    },
+    {
+      "id": "m.geography.earth-universe.earth-origin-structure.composition.three-layers.2",
+      "concept": "geography.earth-universe.earth-origin-structure.composition.three-layers",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "भू-मै-क्रो",
+      "decodes_to": [
+        "भूपर्पटी",
+        "मैंटल",
+        "क्रोड"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "पहले अक्षर या अक्षर-समूह: भू, मै, क्रो। बाहर से भीतर तक के क्रम में।"
+    },
+    {
+      "id": "m.geography.earth-universe.earth-origin-structure.mechanical.five-layers.1",
+      "concept": "geography.earth-universe.earth-origin-structure.mechanical.five-layers",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Lazy Ants Mostly Obey Instructions",
+      "decodes_to": [
+        "Lithosphere",
+        "Asthenosphere",
+        "Mesosphere",
+        "Outer core",
+        "Inner core"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "First letters L, A, M, O, I give the five mechanical layers, from the top down."
+    },
+    {
+      "id": "m.geography.earth-universe.earth-origin-structure.mechanical.five-layers.2",
+      "concept": "geography.earth-universe.earth-origin-structure.mechanical.five-layers",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "स्थल, दुर्बल, मध्य, बाह्य, आंतरिक: पाँच तह",
+      "decodes_to": [
+        "स्थलमंडल",
+        "दुर्बलमंडल",
+        "मध्यमंडल",
+        "बाह्य क्रोड",
+        "आंतरिक क्रोड"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "पाँच समूह, ऊपर से नीचे। हर समूह का पहला शब्द परत का नाम है।"
+    },
+    {
+      "id": "m.geography.earth-universe.earth-origin-structure.origin.rival-theories.1",
+      "concept": "geography.earth-universe.earth-origin-structure.origin.rival-theories",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Nineteen-oh-one: planetesimals, Chamberlin and Moulton. Nineteen-seventeen: tides, Jeans.",
+      "decodes_to": [
+        "1901: Chamberlin and Moulton (planetesimal)",
+        "1917: James Jeans (tidal)"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "Two rival years, in order. The nebular hypothesis is the accepted model, so it is not in this pair."
+    },
+    {
+      "id": "m.geography.earth-universe.earth-origin-structure.origin.rival-theories.2",
+      "concept": "geography.earth-universe.earth-origin-structure.origin.rival-theories",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "1901: ग्रहाणु, चेम्बरलिन-मल्टन। 1917: ज्वारीय, जीन्स।",
+      "decodes_to": [
+        "1901: ग्रहाणु, चेम्बरलिन और मल्टन",
+        "1917: ज्वारीय, जेम्स जीन्स"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "दो प्रतिद्वंद्वी सिद्धांत, वर्ष के क्रम में। नेबुलर परिकल्पना इस जोड़ी में नहीं है।"
+    },
+    {
+      "id": "m.geography.earth-universe.earth-origin-structure.origin.age-of-solar-system.1",
+      "concept": "geography.earth-universe.earth-origin-structure.origin.age-of-solar-system",
+      "technique": "major_system",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Rush! Four is R, six is SH: the Solar System is 4.6 billion years old.",
+      "decodes_to": [
+        "4.6 billion years ago"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "Major system: 4 gives R, 6 gives SH, so RSH is read as RUSH."
+    },
+    {
+      "id": "m.geography.earth-universe.earth-origin-structure.origin.age-of-solar-system.2",
+      "concept": "geography.earth-universe.earth-origin-structure.origin.age-of-solar-system",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "चार-छह अरब वर्ष: सौरमंडल की उम्र।",
+      "decodes_to": [
+        "4.6 अरब वर्ष पहले"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "एक ही आँकड़ा, दो बार दोहराया गया: 4.6 अरब।"
+    },
+    {
+      "id": "m.geography.earth-universe.earth-origin-structure.evidence.other-clues.1",
+      "concept": "geography.earth-universe.earth-origin-structure.evidence.other-clues",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Great Magic Makes Dreams",
+      "decodes_to": [
+        "Gravity",
+        "Magnetic field",
+        "Meteorites",
+        "Deep drilling"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "First letters G, M, M, D give the four other clues, in the order of the facts row."
+    },
+    {
+      "id": "m.geography.earth-universe.earth-origin-structure.evidence.other-clues.2",
+      "concept": "geography.earth-universe.earth-origin-structure.evidence.other-clues",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "गुरुत्व, चुंबकीय क्षेत्र, उल्कापिंड, गहरी ड्रिलिंग",
+      "decodes_to": [
+        "गुरुत्व",
+        "चुंबकीय क्षेत्र",
+        "उल्कापिंड",
+        "गहरी ड्रिलिंग"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "चार सुराग, तथ्य-पंक्ति के क्रम में।"
+    },
+    {
+      "id": "m.geography.earth-universe.solstice-equinox-dates.dates.june-solstice.1",
+      "concept": "geography.earth-universe.solstice-equinox-dates.dates.june-solstice",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "June 21 means Cancer, the north's longest day.",
+      "decodes_to": [
+        "21 June",
+        "Tropic of Cancer",
+        "north's longest day"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "The date is around 21 June. Cancer is the overhead line on that day."
+    },
+    {
+      "id": "m.geography.earth-universe.solstice-equinox-dates.dates.june-solstice.2",
+      "concept": "geography.earth-universe.solstice-equinox-dates.dates.june-solstice",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "जून 21 का मतलब कर्क रेखा, उत्तर का सबसे लंबा दिन।",
+      "decodes_to": [
+        "जून 21",
+        "कर्क रेखा",
+        "उत्तर का सबसे लंबा दिन"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "The date is around 21 June. Cancer is the overhead line on that day."
+    },
+    {
+      "id": "m.geography.earth-universe.solstice-equinox-dates.dates.december-solstice.1",
+      "concept": "geography.earth-universe.solstice-equinox-dates.dates.december-solstice",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "December 22 means Capricorn, the south's longest day.",
+      "decodes_to": [
+        "22 December",
+        "Tropic of Capricorn",
+        "south's longest day"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "The date is around 22 December. Capricorn is the overhead line on that day."
+    },
+    {
+      "id": "m.geography.earth-universe.solstice-equinox-dates.dates.december-solstice.2",
+      "concept": "geography.earth-universe.solstice-equinox-dates.dates.december-solstice",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "दिसंबर 22 का मतलब मकर रेखा, दक्षिण का सबसे लंबा दिन।",
+      "decodes_to": [
+        "दिसंबर 22",
+        "मकर रेखा",
+        "दक्षिण का सबसे लंबा दिन"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "The date is around 22 December. Capricorn is the overhead line on that day."
+    },
+    {
+      "id": "m.geography.earth-universe.solstice-equinox-dates.dates.equinoxes.1",
+      "concept": "geography.earth-universe.solstice-equinox-dates.dates.equinoxes",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Two pairs: March 20 or 21, then September 22 or 23. Sun on the equator.",
+      "decodes_to": [
+        "March 20 or 21",
+        "September 22 or 23",
+        "equator"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "Dates are around. The exact day moves by about a day from year to year."
+    },
+    {
+      "id": "m.geography.earth-universe.solstice-equinox-dates.dates.equinoxes.2",
+      "concept": "geography.earth-universe.solstice-equinox-dates.dates.equinoxes",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "दो जोड़े: मार्च 20 या 21, फिर सितंबर 22 या 23। सूर्य भूमध्य रेखा पर।",
+      "decodes_to": [
+        "मार्च 20 या 21",
+        "सितंबर 22 या 23",
+        "भूमध्य रेखा"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "Dates are around. The exact day moves by about a day from year to year."
+    },
+    {
+      "id": "m.geography.earth-universe.date-line.crossing.direction-rule.1",
+      "concept": "geography.earth-universe.date-line.crossing.direction-rule",
+      "technique": "rhyme",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Go west, add a day; go east, drop a day.",
+      "decodes_to": [
+        "Crossing west adds 1 day",
+        "Crossing east subtracts 1 day"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "Two short clauses, one per direction, in the order of the facts row F58403."
+    },
+    {
+      "id": "m.geography.earth-universe.date-line.crossing.direction-rule.2",
+      "concept": "geography.earth-universe.date-line.crossing.direction-rule",
+      "technique": "rhyme",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "पश्चिम जाओ, दिन बढ़ाओ; पूर्व जाओ, दिन घटाओ।",
+      "decodes_to": [
+        "पश्चिम पार करने पर 1 दिन जुड़ता है",
+        "पूर्व पार करने पर 1 दिन घटता है"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "हिंदी में लिखा गया, अंग्रेज़ी से अनुवाद नहीं। दोनों दिशाएँ, तथ्य-पंक्ति F58403 के क्रम में।"
+    },
+    {
+      "id": "m.geography.earth-universe.date-line.zigzag.keep-country-date.1",
+      "concept": "geography.earth-universe.date-line.zigzag.keep-country-date",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "King Sized Dates: Kiribati, Samoa, Diomede.",
+      "decodes_to": [
+        "Kiribati",
+        "Samoa and American Samoa",
+        "Diomede Islands"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "First letters K, S, D give the three bends that keep islands on their country's date, in the order of the facts rows F58406, F58407 and F58410."
+    },
+    {
+      "id": "m.geography.earth-universe.date-line.zigzag.keep-country-date.2",
+      "concept": "geography.earth-universe.date-line.zigzag.keep-country-date",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "कि-सा-डा: किरिबाती, सामोआ, डायोमेड।",
+      "decodes_to": [
+        "किरिबाती",
+        "सामोआ और अमेरिकी सामोआ",
+        "डायोमेड द्वीप"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "तीन अक्षर-समूह, तीन मोड़ों के लिए, तथ्य-पंक्ति F58406, F58407 और F58410 के क्रम में।"
+    },
+    {
+      "id": "m.geography.earth-universe.date-line.status.convention.1",
+      "concept": "geography.earth-universe.date-line.status.convention",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Maps draw it, no law wrote it.",
+      "decodes_to": [
+        "The date line is a cartographic convention",
+        "No international law fixes it"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "Two short clauses that carry the legal status point of facts row F58409."
+    },
+    {
+      "id": "m.geography.earth-universe.date-line.status.convention.2",
+      "concept": "geography.earth-universe.date-line.status.convention",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "मानचित्र खींचता है, कानून नहीं लिखता।",
+      "decodes_to": [
+        "तिथि रेखा मानचित्रण परिपाटी है",
+        "कोई अंतर्राष्ट्रीय कानून इसे तय नहीं करता"
+      ],
+      "exam_style": null,
+      "media": null,
+      "audio": null,
+      "notes": "हिंदी में लिखा गया, अंग्रेज़ी से अनुवाद नहीं। तथ्य-पंक्ति F58409 का सार।"
+    }
+  ]
+}

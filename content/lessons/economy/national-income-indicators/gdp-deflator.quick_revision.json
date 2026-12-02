@@ -1,0 +1,161 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 2 National Income Accounting [facts.md S1]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S2]",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI press note, Provisional Estimates of GDP for 2025-26, 5 Jun 2026 [facts.md S3]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI, Monetary Policy Framework [facts.md S4]",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Quick Revision for this topic. Hindi written for this file.",
+  "id": "economy.national-income-indicators.gdp-deflator:quick_revision",
+  "topic": "economy.national-income-indicators.gdp-deflator",
+  "mode": "quick_revision",
+  "estimated_minutes": 4,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula",
+    "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi",
+    "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation",
+    "economy.national-income-indicators.gdp-deflator.india.implicit-deflator"
+  ],
+  "cards": [
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:qr:01",
+      "type": "cheat_sheet_ref",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula",
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi",
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation",
+        "economy.national-income-indicators.gdp-deflator.india.implicit-deflator"
+      ],
+      "depth": 1,
+      "sheet": "cs.economy.national-income-indicators.gdp-deflator"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:qr:02",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+      ],
+      "depth": 1,
+      "question": "q.economy.national-income-indicators.gdp-deflator.0002"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:qr:03",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.gdp-deflator.0006"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:qr:04",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.gdp-deflator.0010"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:qr:05",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.india.implicit-deflator"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.gdp-deflator.0014"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:qr:06",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula",
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "In the base year the deflator is 100. Above 100 means prices rose.",
+          "hi": "आधार वर्ष में अवमूल्यक 100 होता है। 100 से ऊपर का अर्थ है कीमतें बढ़ीं।"
+        },
+        {
+          "en": "The deflator covers domestic output. The CPI covers consumer purchases, imports included.",
+          "hi": "अवमूल्यक घरेलू उत्पादन लेता है। CPI उपभोक्ता खरीद लेता है, आयात सहित।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-deflator:qr:07",
+      "type": "common_traps",
+      "concepts": [
+        "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula",
+        "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi",
+        "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Common traps",
+        "hi": "आम गलतियाँ"
+      },
+      "traps": [
+        {
+          "mistake": {
+            "en": "Invert the deflator: real GDP over nominal GDP.",
+            "hi": "अवमूल्यक को उलटना: वास्तविक GDP ÷ नॉमिनल GDP।"
+          },
+          "correct": {
+            "en": "Nominal GDP goes on top, real GDP at the bottom.",
+            "hi": "नॉमिनल GDP ऊपर, वास्तविक GDP नीचे।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "Use the deflator to measure consumer prices.",
+            "hi": "उपभोक्ता कीमतें मापने के लिए अवमूल्यक लेना।"
+          },
+          "correct": {
+            "en": "Use the CPI for consumer prices. The deflator covers all domestic output.",
+            "hi": "उपभोक्ता कीमतों के लिए CPI लें। अवमूल्यक सारे घरेलू उत्पादन को लेता है।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "Think the deflator includes imports.",
+            "hi": "यह मानना कि अवमूल्यक में आयात शामिल हैं।"
+          },
+          "correct": {
+            "en": "The deflator leaves imports out. The CPI includes them.",
+            "hi": "अवमूल्यक आयात बाहर रखता है। CPI उन्हें शामिल करता है।"
+          }
+        }
+      ]
+    }
+  ]
+}

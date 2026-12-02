@@ -1,0 +1,155 @@
+{
+ "schema": "lesson@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:lesson-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "Quick Revision for the topic. Hindi written for this file.",
+ "id": "quant.percentage.election-margins:quick_revision",
+ "topic": "quant.percentage.election-margins",
+ "mode": "quick_revision",
+ "estimated_minutes": 4,
+ "min_depth": 1,
+ "max_depth": 3,
+ "concepts": [
+  "quant.percentage.election-margins.valid-votes.valid-votes-base",
+  "quant.percentage.election-margins.winning-margin.winning-margin"
+ ],
+ "cards": [
+  {
+   "id": "quant.percentage.election-margins:qr:01",
+   "type": "cheat_sheet_ref",
+   "concepts": [
+    "quant.percentage.election-margins.valid-votes.valid-votes-base",
+    "quant.percentage.election-margins.winning-margin.winning-margin"
+   ],
+   "depth": 1,
+   "sheet": "cs.quant.percentage.election-margins"
+  },
+  {
+   "id": "quant.percentage.election-margins:qr:02",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.election-margins.winning-margin.winning-margin"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.election-margins.0001"
+  },
+  {
+   "id": "quant.percentage.election-margins:qr:03",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.election-margins.valid-votes.valid-votes-base"
+   ],
+   "depth": 1,
+   "question": "q.quant.percentage.election-margins.0003"
+  },
+  {
+   "id": "quant.percentage.election-margins:qr:04",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.election-margins.winning-margin.winning-margin"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.election-margins.0004"
+  },
+  {
+   "id": "quant.percentage.election-margins:qr:05",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.election-margins.valid-votes.valid-votes-base"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.election-margins.0010"
+  },
+  {
+   "id": "quant.percentage.election-margins:qr:06",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.election-margins.winning-margin.winning-margin",
+    "quant.percentage.election-margins.valid-votes.valid-votes-base"
+   ],
+   "depth": 3,
+   "question": "q.quant.percentage.election-margins.0009"
+  },
+  {
+   "id": "quant.percentage.election-margins:qr:07",
+   "type": "summary",
+   "concepts": [
+    "quant.percentage.election-margins.valid-votes.valid-votes-base",
+    "quant.percentage.election-margins.winning-margin.winning-margin"
+   ],
+   "depth": 1,
+   "points": [
+    {
+     "en": "Percents apply to valid votes, not polled votes.",
+     "hi": "प्रतिशत वैध मतों पर लगते हैं, पड़े मतों पर नहीं।"
+    },
+    {
+     "en": "Margin = (2 × winner's percent - 100)% of valid votes.",
+     "hi": "अंतर = वैध मतों का (2 × विजेता का प्रतिशत - 100)%।"
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.election-margins:qr:08",
+   "type": "common_traps",
+   "concepts": [
+    "quant.percentage.election-margins.valid-votes.valid-votes-base",
+    "quant.percentage.election-margins.winning-margin.winning-margin"
+   ],
+   "depth": 2,
+   "title": {
+    "en": "Common traps",
+    "hi": "आम गलतियाँ"
+   },
+   "traps": [
+    {
+     "mistake": {
+      "en": "Using votes polled as the base.",
+      "hi": "पड़े मतों को आधार लेना।"
+     },
+     "correct": {
+      "en": "Use valid votes as the base.",
+      "hi": "वैध मतों को आधार लें।"
+     }
+    },
+    {
+     "mistake": {
+      "en": "Using the winner's percent as the margin.",
+      "hi": "विजेता के प्रतिशत को ही अंतर मानना।"
+     },
+     "correct": {
+      "en": "Margin percent = 2 × winner's percent - 100.",
+      "hi": "अंतर प्रतिशत = 2 × विजेता का प्रतिशत - 100।"
+     }
+    }
+   ]
+  }
+ ]
+}

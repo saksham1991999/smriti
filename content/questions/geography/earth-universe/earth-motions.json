@@ -1,0 +1,4073 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "NASA Earth Fact Sheet (NSSDC): orbital and bulk parameters",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: Pluto & Dwarf Planets (IAU 2006 definition, three criteria)",
+      "url": "https://science.nasa.gov/dwarf-planets/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: Asteroids (main belt between Mars and Jupiter)",
+      "url": "https://science.nasa.gov/solar-system/asteroids/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: The Kuiper Belt (icy region beyond Neptune, home to Pluto)",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Library of Congress, Everyday Mysteries: Why is Pluto no longer a planet?",
+      "url": "https://www.loc.gov/everyday-mysteries/astronomy/item/why-is-pluto-no-longer-a-planet/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Astronomy magazine, Today in the History of Astronomy: Aug. 24, 2006: Pluto is demoted (IAU vote on 24 Aug 2006)",
+      "url": "https://www.astronomy.com/today-in-the-history-of-astronomy/aug-24-2006-pluto-is-demoted/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: IAU definition of planet (vote scheduled for 24 August 2006; cites IAU resolutions)",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run B. 39 single-answer MCQs, 3 per concept of the Earth Motions topic, one concept each (13 concepts: rotation, revolution, seasons, eclipses). Answer letters rotate a, b, c, d (10, 10, 10, 9). Uses only facts F58001 to F58012. The orbit length (about 940 million km) is derived from the mean distance, as stated in the Run A notes. No lesson-use check questions in this run.",
+  "topic": "geography.earth-universe.earth-motions",
+  "questions": [
+    {
+      "id": "q.geography.earth-universe.earth-motions.0001",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.rotation.spin-west-to-east",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In which direction does the Earth spin on its own axis?",
+        "hi": "पृथ्वी अपनी धुरी पर किस दिशा में घूमती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "West to east",
+            "hi": "पश्चिम से पूर्व की ओर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "East to west",
+            "hi": "पूर्व से पश्चिम की ओर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "North to south",
+            "hi": "उत्तर से दक्षिण की ओर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "South to north",
+            "hi": "दक्षिण से उत्तर की ओर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think about which way the Sun seems to move.",
+          "hi": "सोचो सूर्य किस ओर चलता दिखता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Earth turns like a top, and the turning goes eastward.",
+          "hi": "पृथ्वी लट्टू की तरह घूमती है, और यह घूमना पूर्व की ओर है।"
+        },
+        "steps": [
+          {
+            "en": "The Earth's spin is eastward, from west to east.",
+            "hi": "पृथ्वी का घूर्णन पूर्व की ओर, पश्चिम से पूर्व है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The Sun appears to move east to west across the sky. That is the effect of the spin, not its direction.",
+              "hi": "आकाश में सूर्य पूर्व से पश्चिम चलता दिखता है। वह घूर्णन का प्रभाव है, घूर्णन की दिशा नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The axis runs from north to south. The spin is around the axis, not along it.",
+              "hi": "धुरी उत्तर से दक्षिण है। घूर्णन धुरी के चारों ओर होता है, उसके अनुदिश नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "This is also along the axis. A spin around the axis cannot move along it.",
+              "hi": "यह भी धुरी के अनुदिश है। धुरी के चारों ओर घूमने की दिशा यह नहीं हो सकती।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0002",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.rotation.spin-west-to-east",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Delhi lies east of Mumbai. Why does the Sun rise earlier in Delhi?",
+        "hi": "दिल्ली मुंबई के पूर्व में है। सूर्य दिल्ली में पहले क्यों उगता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Delhi is nearer the Sun.",
+            "hi": "दिल्ली सूर्य के अधिक निकट है।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Delhi is further east, and the Earth spins west to east, so the Sun reaches Delhi first.",
+            "hi": "दिल्ली पूर्व में है। पृथ्वी पश्चिम से पूर्व घूमती है, इसलिए सूर्य पहले दिल्ली पहुँचता है।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Sun moves faster over Delhi.",
+            "hi": "सूर्य दिल्ली के ऊपर अधिक तेज़ चलता है।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Delhi is in the Northern Hemisphere, so the Sun rises there first.",
+            "hi": "दिल्ली उत्तरी गोलार्ध में है, इसलिए वहाँ सूर्य पहले उगता है।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Which city is further east on the map?",
+          "hi": "नक्शे पर कौन सा शहर अधिक पूर्व में है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Sunrise order follows east to west position, because the spin is west to east.",
+          "hi": "सूर्योदय का क्रम पूर्व-पश्चिम स्थिति से चलता है, क्योंकि घूर्णन पश्चिम से पूर्व है।"
+        },
+        "steps": [
+          {
+            "en": "Places further east turn into sunlight first.",
+            "hi": "पूर्व के स्थान पहले सूर्य के प्रकाश में आते हैं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Sunrise time does not depend on distance from the Sun. Both cities are at about the same distance.",
+              "hi": "सूर्योदय का समय सूर्य से दूरी से तय नहीं होता। दोनों शहर सूर्य से लगभग एक ही दूरी पर हैं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The Sun's apparent motion comes from the Earth's spin, which is the same for both cities.",
+              "hi": "सूर्य की दिखने वाली गति घूर्णन से होती है। दोनों शहरों में वह एक जैसी है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The order of sunrise follows east and west position, not the hemisphere.",
+              "hi": "सूर्योदय का क्रम पूर्व-पश्चिम स्थिति से तय होता है, गोलार्ध से नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0003",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.rotation.spin-west-to-east",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Why does the Sun seem to move from east to west during the day?",
+        "hi": "दिन भर सूर्य पूर्व से पश्चिम चलता क्यों दिखता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The Sun moves round the Earth from east to west.",
+            "hi": "सूर्य पृथ्वी के चारों ओर पूर्व से पश्चिम घूमता है।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The Earth revolves round the Sun from east to west.",
+            "hi": "पृथ्वी सूर्य की परिक्रमा पूर्व से पश्चिम करती है।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Earth spins from west to east, so the sky seems to turn the other way.",
+            "hi": "पृथ्वी पश्चिम से पूर्व घूमती है, इसलिए आकाश उल्टी दिशा में घूमता दिखता है।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The Earth's axis points east.",
+            "hi": "पृथ्वी की धुरी पूर्व की ओर है।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Who moves: the Sun, or the Earth?",
+          "hi": "कौन चलता है: सूर्य या पृथ्वी?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The sky turns opposite to the Earth's spin, so the Sun seems to drift west.",
+          "hi": "आकाश घूर्णन की उल्टी दिशा में घूमता दिखता है, इसलिए सूर्य पश्चिम की ओर खिसकता लगता है।"
+        },
+        "steps": [
+          {
+            "en": "The Earth's spin makes the sky seem to turn.",
+            "hi": "पृथ्वी के घूर्णन से आकाश घूमता दिखता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The Sun does not circle the Earth each day. The Earth turns.",
+              "hi": "सूर्य हर दिन पृथ्वी का चक्कर नहीं लगाता। पृथ्वी घूमती है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Revolution takes one year. It is not the cause of the daily motion in the sky.",
+              "hi": "परिक्रमण में एक वर्ष लगता है। आकाश की दैनिक गति का कारण वह नहीं है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The axis points roughly north and south.",
+              "hi": "धुरी लगभग उत्तर-दक्षिण दिशा में है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0004",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.rotation.solar-day-length",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The Earth spins once in about 23 h 56 min 4 s against the stars. Why is the solar day about 24 hours?",
+        "hi": "पृथ्वी तारों के सापेक्ष लगभग 23 घंटे 56 मिनट 4 सेकंड में एक घूर्णन करती है। सौर दिन लगभग 24 घंटे का क्यों है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The solar day is a rounding error of 4 minutes.",
+            "hi": "सौर दिन 4 मिनट की गोलाई भूल है।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The Sun circles the Earth once a day.",
+            "hi": "सूर्य हर दिन पृथ्वी का एक चक्कर लगाता है।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Moon adds about 4 minutes each day.",
+            "hi": "चंद्रमा हर दिन लगभग 4 मिनट जोड़ता है।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The Earth also moves along its orbit, so it must turn a little more to bring the Sun back to the same place in the sky.",
+            "hi": "पृथ्वी अपनी कक्षा में भी चलती है, इसलिए सूर्य को आकाश में उसी स्थान पर लाने के लिए उसे थोड़ा अधिक घूमना पड़ता है।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Which way does the Earth move along its orbit?",
+          "hi": "पृथ्वी अपनी कक्षा में किस ओर चलती है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The solar day needs the Sun back in the same place, which takes a little more than one spin.",
+          "hi": "सौर दिन में सूर्य को उसी स्थान पर लौटना होता है, जिसमें एक घूर्णन से कुछ अधिक समय लगता है।"
+        },
+        "steps": [
+          {
+            "en": "Compare the star day with the solar day.",
+            "hi": "तारकीय दिन की तुलना सौर दिन से करो।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The 4 minutes is real. It comes from the Earth's motion along its orbit.",
+              "hi": "ये 4 मिनट वास्तविक हैं। ये पृथ्वी की कक्षीय गति से आते हैं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The Sun does not orbit the Earth daily.",
+              "hi": "सूर्य हर दिन पृथ्वी की परिक्रमा नहीं करता।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The Moon does not set the length of the solar day.",
+              "hi": "चंद्रमा सौर दिन की लंबाई तय नहीं करता।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0005",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.rotation.solar-day-length",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What is the length of the mean solar day?",
+        "hi": "औसत सौर दिन कितने घंटे का है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "24 hours",
+            "hi": "24 घंटे"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "23 hours 56 minutes",
+            "hi": "23 घंटे 56 मिनट"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "365.256 days",
+            "hi": "365.256 दिन"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "12 hours",
+            "hi": "12 घंटे"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think of a 24-hour clock day.",
+          "hi": "24 घंटे वाले घड़ी के दिन को सोचो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The mean solar day is 24 hours, from noon to noon on average.",
+          "hi": "औसत सौर दिन 24 घंटे का है, औसतन एक दोपहर से अगली दोपहर तक।"
+        },
+        "steps": [
+          {
+            "en": "Solar day is 24 hours.",
+            "hi": "सौर दिन 24 घंटे है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is the rotation period against the stars, not the solar day.",
+              "hi": "यह तारों के सापेक्ष घूर्णन काल है, सौर दिन नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "That is one revolution, the year.",
+              "hi": "यह एक परिक्रमण, यानी वर्ष, है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "12 hours is half a day, not the length of one spin.",
+              "hi": "12 घंटे आधा दिन है। एक घूर्णन की लंबाई यह नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0006",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.rotation.solar-day-length",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which is the Earth's spin period measured against the stars?",
+        "hi": "तारों के सापेक्ष पृथ्वी का घूर्णन काल कौन सा है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "24 hours",
+            "hi": "24 घंटे"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "23 hours 56 minutes 4 seconds",
+            "hi": "23 घंटे 56 मिनट 4 सेकंड"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "365.256 days",
+            "hi": "365.256 दिन"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "23 hours exactly",
+            "hi": "ठीक 23 घंटे"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The star period is shorter than the solar day.",
+          "hi": "तारकीय काल सौर दिन से छोटा है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The star-based spin period is a little shorter than 24 hours.",
+          "hi": "तारों के आधार पर घूर्णन काल 24 घंटे से थोड़ा कम है।"
+        },
+        "steps": [
+          {
+            "en": "Star period is 23 h 56 min 4 s.",
+            "hi": "तारकीय काल 23 घंटे 56 मिनट 4 सेकंड है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "24 hours is the solar day. It includes the Earth's motion along its orbit.",
+              "hi": "24 घंटे सौर दिन है। इसमें पृथ्वी की कक्षीय गति शामिल है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "This is the year, the revolution period.",
+              "hi": "यह वर्ष, यानी परिक्रमण काल, है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The figure is 56 minutes and 4 seconds past 23 hours.",
+              "hi": "यह 23 घंटे के बाद 56 मिनट 4 सेकंड है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0007",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.rotation.day-and-night",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "At any moment, how much of the Earth is in sunlight?",
+        "hi": "किसी भी क्षण पृथ्वी का कितना भाग सूर्य के प्रकाश में होता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The whole Earth",
+            "hi": "पूरी पृथ्वी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "One quarter",
+            "hi": "एक चौथाई"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "About half",
+            "hi": "लगभग आधा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "None",
+            "hi": "कोई नहीं"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think of a ball lit by a torch from one side.",
+          "hi": "टॉर्च से एक ओर से रोशन की गई गेंद को सोचो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Sunlight comes from one side, so one half of a ball is lit at a time.",
+          "hi": "सूर्य का प्रकाश एक ओर से आता है, इसलिए गेंद का एक समय में एक आधा भाग प्रकाशित होता है।"
+        },
+        "steps": [
+          {
+            "en": "Only the half facing the Sun is lit.",
+            "hi": "केवल सूर्य की ओर वाला आधा भाग प्रकाशित होता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Sunlight comes from one side only.",
+              "hi": "सूर्य का प्रकाश केवल एक ओर से आता है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "A quarter is too small. The lit part is a hemisphere.",
+              "hi": "एक चौथाई बहुत कम है। प्रकाशित भाग एक गोलार्ध है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Some part is always lit, because the Sun shines on one side.",
+              "hi": "हमेशा कुछ भाग प्रकाशित रहता है, क्योंकि सूर्य एक ओर से चमकता है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0008",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.rotation.day-and-night",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What causes day and night?",
+        "hi": "दिन और रात किस कारण होते हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Revolution of the Earth round the Sun",
+            "hi": "पृथ्वी का सूर्य की परिक्रमा करना"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Tilt of the axis",
+            "hi": "धुरी का झुकाव"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Distance from the Sun",
+            "hi": "सूर्य से दूरी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Rotation of the Earth on its axis",
+            "hi": "पृथ्वी का अपनी धुरी पर घूर्णन"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Which motion repeats every day?",
+          "hi": "कौन सी गति हर दिन दोहराई जाती है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The spin brings each place into sunlight and then out again.",
+          "hi": "घूर्णन हर स्थान को बारी-बारी से प्रकाश में लाता है और बाहर ले जाता है।"
+        },
+        "steps": [
+          {
+            "en": "Spin gives day and night.",
+            "hi": "घूर्णन से दिन-रात बनते हैं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Revolution takes one year, so it gives the year, not the day.",
+              "hi": "परिक्रमण में एक वर्ष लगता है। इससे वर्ष बनता है, दिन नहीं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Tilt causes seasons. Day and night come from the spin.",
+              "hi": "झुकाव से ऋतुएँ बनती हैं। दिन-रात घूर्णन से आते हैं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Distance does not cause day and night.",
+              "hi": "दूरी से दिन-रात नहीं बनते।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0009",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.rotation.day-and-night",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Why does the Sun seem to rise and set each day?",
+        "hi": "सूर्य हर दिन उगता और डूबता क्यों दिखता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The Earth turns, so an observer moves into and out of the sunlit half.",
+            "hi": "पृथ्वी घूमती है, इसलिए प्रेक्षक प्रकाशित भाग में आता और उससे बाहर जाता है।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The Sun circles the Earth once a day.",
+            "hi": "सूर्य हर दिन पृथ्वी का एक चक्कर लगाता है।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Earth moves round the Sun in one day.",
+            "hi": "पृथ्वी एक दिन में सूर्य का चक्कर लगाती है।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The axis points at the Sun each day.",
+            "hi": "धुरी हर दिन सूर्य की ओर होती है।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Who turns, the Sun or the Earth?",
+          "hi": "कौन घूमता है, सूर्य या पृथ्वी?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The turning of the Earth brings each place into and out of sunlight.",
+          "hi": "पृथ्वी का घूमना हर स्थान को प्रकाश में लाता और बाहर ले जाता है।"
+        },
+        "steps": [
+          {
+            "en": "The Earth turns, the Sun seems to rise and set.",
+            "hi": "पृथ्वी घूमती है, सूर्य उगता और डूबता दिखता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The Sun does not circle the Earth daily.",
+              "hi": "सूर्य हर दिन पृथ्वी का चक्कर नहीं लगाता।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "One orbit takes a year, not a day.",
+              "hi": "एक कक्षा एक वर्ष में पूरी होती है, एक दिन में नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The axis keeps its direction in space. It does not turn to face the Sun.",
+              "hi": "धुरी अंतरिक्ष में अपनी दिशा बनाए रखती है। वह सूर्य की ओर मुड़ती नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0010",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.revolution.orbit-one-lap",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How long does one revolution of the Earth round the Sun take?",
+        "hi": "पृथ्वी को सूर्य की एक परिक्रमा में कितना समय लगता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "365 days exactly",
+            "hi": "ठीक 365 दिन"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "365.256 days",
+            "hi": "365.256 दिन"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "24 hours",
+            "hi": "24 घंटे"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "30 days",
+            "hi": "30 दिन"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "One year is a little over 365 days.",
+          "hi": "एक वर्ष 365 दिन से थोड़ा अधिक है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "One lap of the orbit takes about 365 and a quarter days.",
+          "hi": "कक्षा का एक चक्कर लगभग 365 और एक चौथाई दिन में पूरा होता है।"
+        },
+        "steps": [
+          {
+            "en": "One orbit is one year: 365.256 days.",
+            "hi": "एक कक्षा एक वर्ष है: 365.256 दिन।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The 0.256 day is left out, so the year is not exactly 365 days.",
+              "hi": "0.256 दिन छूट जाता है, इसलिए वर्ष ठीक 365 दिन का नहीं है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "24 hours is one spin of the Earth.",
+              "hi": "24 घंटे पृथ्वी का एक घूर्णन है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "A month is about 30 days. The orbit takes a year.",
+              "hi": "एक माह लगभग 30 दिन का है। कक्षा एक वर्ष में पूरी होती है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0011",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.revolution.orbit-one-lap",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In which direction does the Earth revolve round the Sun, as seen from above the North Pole?",
+        "hi": "उत्तरी ध्रुव के ऊपर से देखने पर पृथ्वी सूर्य की परिक्रमा किस दिशा में करती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Clockwise",
+            "hi": "दक्षिणावर्त (clockwise)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It does not move; the Sun moves.",
+            "hi": "वह नहीं चलती; सूर्य चलता है।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Anticlockwise",
+            "hi": "वामावर्त (anticlockwise)"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "From north to south",
+            "hi": "उत्तर से दक्षिण"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think of the Earth going round the Sun as seen from above.",
+          "hi": "ऊपर से देखने पर पृथ्वी के सूर्य के चारों ओर घूमने को सोचो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Seen from above the North Pole, the Earth's orbit runs anticlockwise.",
+          "hi": "उत्तरी ध्रुव के ऊपर से देखने पर पृथ्वी की कक्षा वामावर्त है।"
+        },
+        "steps": [
+          {
+            "en": "Orbit is anticlockwise from the North Pole.",
+            "hi": "कक्षा उत्तरी ध्रुव से वामावर्त है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Clockwise is the opposite direction from this view.",
+              "hi": "इस दृष्टि से यह उल्टी दिशा है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The Earth moves along its orbit. Only its position changes.",
+              "hi": "पृथ्वी अपनी कक्षा में चलती है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "This describes the axis, not the orbit.",
+              "hi": "यह धुरी का वर्णन है, कक्षा का नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0012",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.revolution.orbit-one-lap",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which motion takes the Earth once round its orbit?",
+        "hi": "कौन सी गति पृथ्वी को उसकी कक्षा में एक चक्कर लगवाती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Rotation",
+            "hi": "घूर्णन (rotation)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Tilt",
+            "hi": "झुकाव"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Eclipse",
+            "hi": "ग्रहण"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Revolution",
+            "hi": "परिक्रमण (revolution)"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Orbit is the word for going round the Sun.",
+          "hi": "सूर्य के चारों ओर चक्कर लगाने के लिए कक्षा शब्द है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Revolution is the orbit round the Sun. Rotation is the spin.",
+          "hi": "परिक्रमण सूर्य के चारों ओर कक्षा है। घूर्णन घूमना है।"
+        },
+        "steps": [
+          {
+            "en": "Orbit round the Sun is revolution.",
+            "hi": "सूर्य के चारों ओर कक्षा परिक्रमण है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Rotation is the spin on the axis, once in about a day.",
+              "hi": "घूर्णन धुरी पर लगभग एक दिन में होता है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Tilt is the angle of the axis. It is not a motion round the Sun.",
+              "hi": "झुकाव धुरी का कोण है। यह सूर्य के चारों ओर गति नहीं है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "An eclipse is a shadow event, not the Earth's orbit.",
+              "hi": "ग्रहण छाया की घटना है, कक्षा की गति नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0013",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.revolution.orbit-path-length",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The Earth is about 149.6 million km from the Sun. About how far does it travel in one revolution?",
+        "hi": "पृथ्वी सूर्य से लगभग 149.6 मिलियन किमी दूर है। एक परिक्रमण में वह लगभग कितनी दूरी तय करती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "About 940 million km",
+            "hi": "लगभग 940 मिलियन किमी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "About 150 million km",
+            "hi": "लगभग 150 मिलियन किमी"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "About 300 million km",
+            "hi": "लगभग 300 मिलियन किमी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "About 1,500 million km",
+            "hi": "लगभग 1,500 मिलियन किमी"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Multiply the radius by 2 and by pi.",
+          "hi": "त्रिज्या को 2 और π से गुणा करो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Going round a circle is about 6.28 times the radius.",
+          "hi": "वृत्त का एक चक्कर त्रिज्या का लगभग 6.28 गुना है।"
+        },
+        "steps": [
+          {
+            "en": "Circumference = 2 x pi x 149.6 million km, which is about 940 million km.",
+            "hi": "परिधि = 2 x π x 149.6 मिलियन किमी, यानी लगभग 940 मिलियन किमी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is the distance from the Sun, the radius. The path is a circle round the Sun.",
+              "hi": "यह सूर्य से दूरी, यानी त्रिज्या, है। पथ सूर्य के चारों ओर एक वृत्त है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "That is the diameter of the circle, not its length.",
+              "hi": "यह वृत्त का व्यास है, उसकी लंबाई नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The length is 2 times pi times the radius, which is about 940 million km.",
+              "hi": "लंबाई 2 गुणा π गुणा त्रिज्या है, यानी लगभग 940 मिलियन किमी।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 90,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0014",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.revolution.orbit-path-length",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which quantity do you need to find the length of the Earth's orbit?",
+        "hi": "पृथ्वी की कक्षा की लंबाई ज्ञात करने के लिए कौन सी मात्रा चाहिए?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The axial tilt",
+            "hi": "अक्षीय झुकाव"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The mean distance from the Sun",
+            "hi": "सूर्य से औसत दूरी"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The length of the solar day",
+            "hi": "सौर दिन की लंबाई"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The Moon's distance from the Earth",
+            "hi": "पृथ्वी से चंद्रमा की दूरी"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Which number describes the size of the circle?",
+          "hi": "कौन सी संख्या वृत्त का आकार बताती है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The orbit is a circle of about this radius.",
+          "hi": "कक्षा लगभग इस त्रिज्या का एक वृत्त है।"
+        },
+        "steps": [
+          {
+            "en": "Length = 2 x pi x mean distance.",
+            "hi": "लंबाई = 2 x π x औसत दूरी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The tilt sets the seasons. It does not set the size of the orbit.",
+              "hi": "झुकाव ऋतुएँ तय करता है, कक्षा का आकार नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The day length is about rotation, not revolution.",
+              "hi": "दिन की लंबाई घूर्णन के बारे में है, परिक्रमण के बारे में नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The Moon's orbit is a different path. It does not set the Earth's orbit.",
+              "hi": "चंद्रमा की कक्षा अलग है। वह पृथ्वी की कक्षा तय नहीं करती।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0015",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.revolution.orbit-path-length",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which is the best description of the Earth's orbit?",
+        "hi": "पृथ्वी की कक्षा का सबसे सही वर्णन कौन सा है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A straight line",
+            "hi": "सीधी रेखा"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A square",
+            "hi": "वर्ग"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Nearly circular, with the Sun a little off its centre",
+            "hi": "लगभग वृत्ताकार, सूर्य उसके केंद्र से थोड़ा हटकर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Exactly a circle, with the Earth at the centre",
+            "hi": "ठीक-ठीक वृत्त, जिसके केंद्र में पृथ्वी है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Nearly round, not perfectly round.",
+          "hi": "लगभग गोल, पूरी तरह गोल नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The orbit is nearly round, but not perfectly round.",
+          "hi": "कक्षा लगभग गोल है, पर पूरी तरह गोल नहीं।"
+        },
+        "steps": [
+          {
+            "en": "The orbit is nearly circular.",
+            "hi": "कक्षा लगभग वृत्ताकार है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The Earth goes round the Sun, so its path curves.",
+              "hi": "पृथ्वी सूर्य के चारों ओर घूमती है, इसलिए उसका पथ मुड़ा हुआ है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Orbits are curved, not square.",
+              "hi": "कक्षाएँ मुड़ी हुई होती हैं, वर्गाकार नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The Sun is near the centre, not the Earth.",
+              "hi": "सूर्य केंद्र के पास है, पृथ्वी नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0016",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.seasons.distance-not-cause",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which statement is correct about distance and the seasons?",
+        "hi": "दूरी और ऋतुओं के बारे में कौन सा कथन सही है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Summer comes when the Earth is nearest the Sun.",
+            "hi": "गर्मी तब आती है जब पृथ्वी सूर्य के सबसे निकट होती है।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Winter comes when the Earth is farthest, in early July.",
+            "hi": "सर्दी तब आती है जब पृथ्वी सबसे दूर होती है, जुलाई के आरंभ में।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The distance changes by about 5 million km, and that changes the seasons.",
+            "hi": "दूरी लगभग 5 मिलियन किमी बदलती है, और इससे ऋतुएँ बदलती हैं।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Distance does not cause the seasons. The Earth is nearest the Sun in early January, in northern winter.",
+            "hi": "दूरी ऋतुएँ नहीं बनाती। पृथ्वी जनवरी के आरंभ में सूर्य के सबसे निकट होती है, जब उत्तरी गोलार्ध में सर्दी होती है।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Check the season in January in the north.",
+          "hi": "उत्तर में जनवरी की ऋतु जाँचो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Nearness in January gives winter in the north, so distance cannot be the cause.",
+          "hi": "जनवरी की निकटता उत्तर में सर्दी देती है, इसलिए दूरी कारण नहीं हो सकती।"
+        },
+        "steps": [
+          {
+            "en": "Closest in January, winter in the north.",
+            "hi": "जनवरी में सबसे निकट, उत्तर में सर्दी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The Earth is nearest in January, which is northern winter.",
+              "hi": "पृथ्वी जनवरी में सबसे निकट होती है, जो उत्तरी गोलार्ध की सर्दी है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The Earth is farthest in early July, which is northern summer, not winter.",
+              "hi": "पृथ्वी जुलाई के आरंभ में सबसे दूर होती है, जो उत्तरी गोलार्ध की गर्मी है, सर्दी नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The change is about 5 million km, but it is not the cause. The tilt is.",
+              "hi": "बदलाव लगभग 5 मिलियन किमी है, पर यह कारण नहीं है। कारण झुकाव है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0017",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.seasons.distance-not-cause",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The Earth is nearest the Sun in early January. What season is it in the Northern Hemisphere then?",
+        "hi": "पृथ्वी जनवरी के आरंभ में सूर्य के सबसे निकट होती है। तब उत्तरी गोलार्ध में कौन सी ऋतु होती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Winter",
+            "hi": "सर्दी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Summer",
+            "hi": "गर्मी"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Spring",
+            "hi": "वसंत"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Monsoon",
+            "hi": "वर्षा ऋतु"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Count the season, not the distance.",
+          "hi": "ऋतु गिनो, दूरी नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "January is winter in the north, even though the Earth is nearest the Sun.",
+          "hi": "जनवरी में उत्तर में सर्दी होती है, भले ही पृथ्वी सूर्य के सबसे निकट होती है।"
+        },
+        "steps": [
+          {
+            "en": "Early January: nearest, and northern winter.",
+            "hi": "जनवरी के आरंभ में: सबसे निकट, और उत्तर में सर्दी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Nearness would give summer, but January is winter there. So nearness is not the cause.",
+              "hi": "निकटता से गर्मी होती, पर जनवरी में वहाँ सर्दी है। इसलिए निकटता कारण नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Spring comes later in the year, not in early January.",
+              "hi": "वसंत वर्ष में बाद में आता है, जनवरी के आरंभ में नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The monsoon is a rainy season, not the season of early January in the north.",
+              "hi": "वर्षा ऋतु वर्षा का समय है, उत्तर में जनवरी के आरंभ की ऋतु नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0018",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.seasons.distance-not-cause",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which fact shows distance is not the main cause of seasons?",
+        "hi": "कौन सा तथ्य दिखाता है कि दूरी ऋतुओं का मुख्य कारण नहीं है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Summer is hotter than winter.",
+            "hi": "गर्मी सर्दी से गर्म होती है।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "When it is summer in the north, it is winter in the south, and the Earth has one distance from the Sun at that moment.",
+            "hi": "जब उत्तर में गर्मी होती है, तब दक्षिण में सर्दी होती है, और उस समय पृथ्वी की सूर्य से दूरी एक ही होती है।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Earth is closer to the Sun in summer.",
+            "hi": "गर्मी में पृथ्वी सूर्य के अधिक निकट होती है।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The Moon is closer in winter.",
+            "hi": "सर्दी में चंद्रमा अधिक निकट होता है।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Compare north and south at the same moment.",
+          "hi": "एक ही क्षण में उत्तर और दक्षिण की तुलना करो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Opposite seasons at one moment cannot come from one shared distance.",
+          "hi": "एक ही क्षण में विपरीत ऋतुएँ एक साझी दूरी से नहीं आ सकतीं।"
+        },
+        "steps": [
+          {
+            "en": "North summer and south winter at one distance.",
+            "hi": "एक ही दूरी पर उत्तर में गर्मी और दक्षिण में सर्दी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Heat differences are real, but this does not show the cause.",
+              "hi": "गर्मी का अंतर वास्तविक है, पर यह कारण नहीं दिखाता।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The Earth is nearest in January, which is northern winter.",
+              "hi": "पृथ्वी जनवरी में सबसे निकट होती है, जो उत्तरी गोलार्ध की सर्दी है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The Moon's distance does not set the Earth's seasons.",
+              "hi": "चंद्रमा की दूरी पृथ्वी की ऋतुएँ तय नहीं करती।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0019",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.seasons.tilt-with-revolution",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which two motions together cause the seasons?",
+        "hi": "कौन सी दो गतियाँ मिलकर ऋतुएँ बनाती हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Rotation and day length",
+            "hi": "घूर्णन और दिन की लंबाई"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Revolution and the Moon's orbit",
+            "hi": "परिक्रमण और चंद्रमा की कक्षा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Revolution and the tilt of the axis",
+            "hi": "परिक्रमण और धुरी का झुकाव"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Rotation and distance",
+            "hi": "घूर्णन और दूरी"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Which motion gives the year, and which gives the tilt effect?",
+          "hi": "कौन सी गति वर्ष देती है, और कौन सी झुकाव का प्रभाव?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Revolution alone is not enough. The tilt must be part of it.",
+          "hi": "अकेला परिक्रमण काफ़ी नहीं है। झुकाव भी उसका भाग होना चाहिए।"
+        },
+        "steps": [
+          {
+            "en": "Seasons = revolution plus tilt.",
+            "hi": "ऋतुएँ = परिक्रमण और झुकाव।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Rotation gives day and night. The tilt with revolution gives seasons.",
+              "hi": "घूर्णन से दिन-रात बनते हैं। परिक्रमण के साथ झुकाव से ऋतुएँ बनती हैं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The Moon's orbit causes eclipses, not seasons.",
+              "hi": "चंद्रमा की कक्षा ग्रहण बनाती है, ऋतुएँ नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Distance does not cause seasons.",
+              "hi": "दूरी से ऋतुएँ नहीं बनतीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0020",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.seasons.tilt-with-revolution",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The Earth's axis is tilted 23.44 degrees. What does the tilt do as the Earth revolves?",
+        "hi": "पृथ्वी की धुरी 23.44 डिग्री झुकी है। परिक्रमण के दौरान यह झुकाव क्या करता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It brings the Earth closer to the Sun in summer.",
+            "hi": "यह गर्मी में पृथ्वी को सूर्य के निकट लाता है।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It stops the Earth from spinning.",
+            "hi": "यह पृथ्वी को घूमने से रोकता है।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It makes the Moon eclipse the Sun every month.",
+            "hi": "यह हर महीने चंद्रमा से सूर्य को ढकवाता है।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It changes the angle at which sunlight strikes each hemisphere through the year.",
+            "hi": "यह वर्ष भर हर गोलार्ध पर सूर्य के प्रकाश के पड़ने का कोण बदलता है।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think about the angle of the sunlight.",
+          "hi": "सूर्य के प्रकाश के कोण को सोचो।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The tilt makes sunlight fall more directly on one half of the Earth, then the other.",
+          "hi": "झुकाव सूर्य के प्रकाश को पृथ्वी के एक आधे भाग पर, फिर दूसरे पर, अधिक सीधा डालता है।"
+        },
+        "steps": [
+          {
+            "en": "The tilt changes the angle of sunlight.",
+            "hi": "झुकाव सूर्य के प्रकाश का कोण बदलता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Tilt does not change the distance.",
+              "hi": "झुकाव दूरी नहीं बदलता।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The spin continues. The tilt does not stop it.",
+              "hi": "घूर्णन जारी रहता है। झुकाव उसे नहीं रोकता।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Eclipses need the Moon's inclined orbit. The axis tilt is a different thing.",
+              "hi": "ग्रहण के लिए चंद्रमा की झुकी कक्षा चाहिए। धुरी का झुकाव अलग बात है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0021",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.seasons.tilt-with-revolution",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "When the Northern Hemisphere is tilted towards the Sun, what season does it have?",
+        "hi": "जब उत्तरी गोलार्ध सूर्य की ओर झुका होता है, तब उसमें कौन सी ऋतु होती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Summer",
+            "hi": "गर्मी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Winter",
+            "hi": "सर्दी"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Spring",
+            "hi": "वसंत"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "No season at all",
+            "hi": "कोई ऋतु नहीं"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Which way does the hemisphere lean?",
+          "hi": "गोलार्ध किस ओर झुकता है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The tilted-towards hemisphere gets the more direct sunlight, so it has summer.",
+          "hi": "सूर्य की ओर झुके गोलार्ध को अधिक सीधा प्रकाश मिलता है, इसलिए उसमें गर्मी होती है।"
+        },
+        "steps": [
+          {
+            "en": "Tilted towards the Sun: summer.",
+            "hi": "सूर्य की ओर झुका: गर्मी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Winter is when the hemisphere is tilted away from the Sun.",
+              "hi": "सर्दी तब होती है जब गोलार्ध सूर्य से दूर झुका हो।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Spring is not the season of the hemisphere tilted most towards the Sun.",
+              "hi": "वसंत उस गोलार्ध की ऋतु नहीं है जो सूर्य की ओर सबसे अधिक झुका हो।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Every hemisphere has a season. The tilt changes which one.",
+              "hi": "हर गोलार्ध में एक ऋतु होती है। झुकाव बदलता है कि कौन सी।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0022",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.seasons.tilt-fixed-direction",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Through the year, the Earth's axis keeps pointing the same way in space. What does this cause?",
+        "hi": "वर्ष भर पृथ्वी की धुरी अंतरिक्ष में एक ही दिशा में रहती है। इसका क्या परिणाम है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The axis turns to face the Sun every day.",
+            "hi": "धुरी हर दिन सूर्य की ओर मुड़ती है।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Over the year, the hemisphere tilted towards the Sun changes between the two halves of the orbit.",
+            "hi": "पूरे वर्ष में सूर्य की ओर झुका गोलार्ध कक्षा के दो भागों में बदलता है।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The axis flips over every six months.",
+            "hi": "धुरी हर छह महीने में पलटती है।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Only the Moon's orbit changes the axis.",
+            "hi": "केवल चंद्रमा की कक्षा धुरी बदलती है।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Does the axis move, or does the Earth move round it?",
+          "hi": "धुरी चलती है, या पृथ्वी उसके चारों ओर चलती है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A fixed tilt in space, seen from different points of the orbit, gives opposite sides to the Sun.",
+          "hi": "अंतरिक्ष में एक स्थिर झुकाव, कक्षा के अलग बिंदुओं से देखने पर, सूर्य की ओर अलग-अलग पक्ष देता है।"
+        },
+        "steps": [
+          {
+            "en": "Fixed direction, changing side facing the Sun.",
+            "hi": "स्थिर दिशा, सूर्य की ओर बदलता पक्ष।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The axis keeps its direction in space. It does not turn to face the Sun.",
+              "hi": "धुरी अंतरिक्ष में अपनी दिशा बनाए रखती है। वह सूर्य की ओर नहीं मुड़ती।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The axis does not flip. Its direction stays the same.",
+              "hi": "धुरी नहीं पलटती। उसकी दिशा वही रहती है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The Moon's orbit causes eclipses. The axis direction is a separate fact.",
+              "hi": "चंद्रमा की कक्षा ग्रहण बनाती है। धुरी की दिशा अलग तथ्य है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 90,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0023",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.seasons.tilt-fixed-direction",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "When the North Pole is tilted towards the Sun, which hemisphere has summer?",
+        "hi": "जब उत्तरी ध्रुव सूर्य की ओर झुका होता है, तब किस गोलार्ध में गर्मी होती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The Southern Hemisphere",
+            "hi": "दक्षिणी गोलार्ध"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Both hemispheres at once",
+            "hi": "दोनों गोलार्ध एक साथ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Northern Hemisphere",
+            "hi": "उत्तरी गोलार्ध"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Neither hemisphere",
+            "hi": "कोई गोलार्ध नहीं"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Which hemisphere leans towards the Sun?",
+          "hi": "कौन सा गोलार्ध सूर्य की ओर झुकता है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The pole tilted to the Sun sits in the sunlit half, so that hemisphere is in summer.",
+          "hi": "सूर्य की ओर झुका ध्रुव प्रकाशित आधे में होता है, इसलिए उस गोलार्ध में गर्मी होती है।"
+        },
+        "steps": [
+          {
+            "en": "Tilted to the Sun: that hemisphere's summer.",
+            "hi": "सूर्य की ओर झुका: उस गोलार्ध की गर्मी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The Southern Hemisphere is then tilted away and has winter.",
+              "hi": "तब दक्षिणी गोलार्ध सूर्य से दूर झुका होता है और उसमें सर्दी होती है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The two hemispheres are on opposite sides of the tilt.",
+              "hi": "दोनों गोलार्ध झुकाव के विपरीत पक्षों पर होते हैं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Every part of the year gives one hemisphere summer.",
+              "hi": "वर्ष के हर भाग में एक गोलार्ध में गर्मी होती है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0024",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.seasons.tilt-fixed-direction",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Why does the Sun's apparent path across the sky change through the year?",
+        "hi": "वर्ष भर आकाश में सूर्य का दिखने वाला मार्ग क्यों बदलता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The Sun moves to a different orbit each month.",
+            "hi": "सूर्य हर महीने एक अलग कक्षा में जाता है।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The Earth's distance from the Sun changes the sky.",
+            "hi": "सूर्य से पृथ्वी की दूरी आकाश बदलती है।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Moon moves in front of the Sun.",
+            "hi": "चंद्रमा सूर्य के सामने चलता है।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The axis keeps its direction while the Earth moves round the Sun, so the Sun's apparent path changes.",
+            "hi": "धुरी अपनी दिशा बनाए रखती है और पृथ्वी सूर्य की परिक्रमा करती है, इसलिए सूर्य का दिखने वाला मार्ग बदलता है।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Fixed tilt plus orbit gives the yearly change.",
+          "hi": "स्थिर झुकाव और कक्षा से वार्षिक बदलाव होता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A fixed tilt plus the Earth's yearly orbit moves the Sun's apparent path up and down the sky.",
+          "hi": "स्थिर झुकाव और पृथ्वी की वार्षिक कक्षा सूर्य के दिखने वाले मार्ग को आकाश में ऊपर-नीचे खिसकाते हैं।"
+        },
+        "steps": [
+          {
+            "en": "Axis fixed, orbit moving: the Sun's path changes.",
+            "hi": "धुरी स्थिर, कक्षा गतिमान: सूर्य का मार्ग बदलता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The change in the Sun's path comes from the Earth's motion and tilt, not the Sun moving.",
+              "hi": "सूर्य के मार्ग का बदलाव पृथ्वी की गति और झुकाव से आता है, सूर्य के चलने से नहीं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Distance is not the cause. The tilt is.",
+              "hi": "दूरी कारण नहीं है। कारण झुकाव है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "That describes an eclipse, which is not the yearly path.",
+              "hi": "यह ग्रहण का वर्णन है, वार्षिक मार्ग का नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 90,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0025",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.geometry.solar-eclipse",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "When does a solar eclipse happen?",
+        "hi": "सूर्य ग्रहण कब होता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "At new moon, when the Moon comes between the Sun and the Earth.",
+            "hi": "अमावस्या को, जब चंद्रमा सूर्य और पृथ्वी के बीच आता है।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "At full moon, when the Earth comes between the Sun and the Moon.",
+            "hi": "पूर्णिमा को, जब पृथ्वी सूर्य और चंद्रमा के बीच आती है।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "At half moon, when the Moon is at the side.",
+            "hi": "अर्धचंद्र पर, जब चंद्रमा किनारे पर होता है।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "At midnight, every day.",
+            "hi": "हर दिन आधी रात को।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Where is the Moon at new moon?",
+          "hi": "अमावस्या को चंद्रमा कहाँ होता है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Moon blocks the Sun when it sits between the Sun and the Earth.",
+          "hi": "चंद्रमा सूर्य को तब ढकता है जब वह सूर्य और पृथ्वी के बीच होता है।"
+        },
+        "steps": [
+          {
+            "en": "New moon: Moon in the middle.",
+            "hi": "अमावस्या: चंद्रमा बीच में।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is a lunar eclipse.",
+              "hi": "यह चंद्र ग्रहण है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "At half moon the three bodies are not in a straight line.",
+              "hi": "अर्धचंद्र पर तीनों पिंड सीधी रेखा में नहीं होते।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Solar eclipses are rare and happen at new moon, not every day.",
+              "hi": "सूर्य ग्रहण दुर्लभ है और अमावस्या को होता है, हर दिन नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0026",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.geometry.solar-eclipse",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What falls on the Earth during a solar eclipse?",
+        "hi": "सूर्य ग्रहण में पृथ्वी पर क्या पड़ती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The Earth's shadow.",
+            "hi": "पृथ्वी की छाया।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The Moon's shadow.",
+            "hi": "चंद्रमा की छाया।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A cloud of dust.",
+            "hi": "धूल का बादल।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Only the Sun's light, with no shadow.",
+            "hi": "केवल सूर्य का प्रकाश, कोई छाया नहीं।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Which body casts the shadow?",
+          "hi": "छाया कौन डालता है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Moon casts its shadow on the Earth.",
+          "hi": "चंद्रमा अपनी छाया पृथ्वी पर डालता है।"
+        },
+        "steps": [
+          {
+            "en": "Moon's shadow on Earth.",
+            "hi": "पृथ्वी पर चंद्रमा की छाया।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The Earth's shadow falls on the Moon during a lunar eclipse.",
+              "hi": "चंद्र ग्रहण में पृथ्वी की छाया चंद्रमा पर पड़ती है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "A solar eclipse is a shadow event, not a dust event.",
+              "hi": "सूर्य ग्रहण छाया की घटना है, धूल की नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "A solar eclipse needs a shadow to form.",
+              "hi": "सूर्य ग्रहण बनने के लिए छाया चाहिए।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0027",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.geometry.solar-eclipse",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In a solar eclipse, which order do the three bodies follow?",
+        "hi": "सूर्य ग्रहण में तीनों पिंड किस क्रम में होते हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Sun, Earth, Moon",
+            "hi": "सूर्य, पृथ्वी, चंद्रमा"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Moon, Sun, Earth",
+            "hi": "चंद्रमा, सूर्य, पृथ्वी"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Sun, Moon, Earth",
+            "hi": "सूर्य, चंद्रमा, पृथ्वी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Three bodies in a triangle, not a line",
+            "hi": "तीन पिंड त्रिभुज में, रेखा में नहीं"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Which body is in the middle?",
+          "hi": "बीच में कौन सा पिंड है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Moon sits in the middle, between the Sun and the Earth.",
+          "hi": "चंद्रमा बीच में होता है, सूर्य और पृथ्वी के बीच।"
+        },
+        "steps": [
+          {
+            "en": "Moon in the middle.",
+            "hi": "चंद्रमा बीच में।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "This order gives a lunar eclipse, when the Earth is in the middle.",
+              "hi": "इस क्रम में चंद्र ग्रहण होता है, जिसमें पृथ्वी बीच में होती है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The Sun cannot sit between the Moon and the Earth in an eclipse.",
+              "hi": "ग्रहण में सूर्य चंद्रमा और पृथ्वी के बीच नहीं हो सकता।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "An eclipse needs the three bodies in a straight line.",
+              "hi": "ग्रहण के लिए तीनों पिंड सीधी रेखा में होने चाहिए।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0028",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.geometry.lunar-eclipse",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "When does a lunar eclipse happen?",
+        "hi": "चंद्र ग्रहण कब होता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "At new moon, when the Moon comes between the Sun and the Earth.",
+            "hi": "अमावस्या को, जब चंद्रमा सूर्य और पृथ्वी के बीच आता है।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "At half moon.",
+            "hi": "अर्धचंद्र पर।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "At sunrise, every day.",
+            "hi": "हर दिन सूर्योदय पर।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "At full moon, when the Earth comes between the Sun and the Moon.",
+            "hi": "पूर्णिमा को, जब पृथ्वी सूर्य और चंद्रमा के बीच आती है।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Where is the Earth at full moon?",
+          "hi": "पूर्णिमा को पृथ्वी कहाँ होती है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Earth's shadow falls on the Moon when the Earth is between it and the Sun.",
+          "hi": "जब पृथ्वी चंद्रमा और सूर्य के बीच होती है, तब पृथ्वी की छाया चंद्रमा पर पड़ती है।"
+        },
+        "steps": [
+          {
+            "en": "Full moon: Earth in the middle.",
+            "hi": "पूर्णिमा: पृथ्वी बीच में।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "That is a solar eclipse.",
+              "hi": "यह सूर्य ग्रहण है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "At half moon the three bodies are not in a straight line.",
+              "hi": "अर्धचंद्र पर तीनों पिंड सीधी रेखा में नहीं होते।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Eclipses do not happen at every sunrise.",
+              "hi": "ग्रहण हर सूर्योदय पर नहीं होते।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0029",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.geometry.lunar-eclipse",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What happens to the Moon during a lunar eclipse?",
+        "hi": "चंद्र ग्रहण में चंद्रमा के साथ क्या होता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It enters the Earth's shadow.",
+            "hi": "वह पृथ्वी की छाया में प्रवेश करता है।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It passes between the Earth and the Sun.",
+            "hi": "वह पृथ्वी और सूर्य के बीच से गुजरता है।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It becomes larger in the sky.",
+            "hi": "वह आकाश में बड़ा हो जाता है।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It stops moving in its orbit.",
+            "hi": "वह अपनी कक्षा में चलना बंद कर देता है।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Which shadow is the Moon in?",
+          "hi": "चंद्रमा किस छाया में होता है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Moon slides into the Earth's shadow.",
+          "hi": "चंद्रमा पृथ्वी की छाया में खिसकता है।"
+        },
+        "steps": [
+          {
+            "en": "Moon into Earth's shadow.",
+            "hi": "चंद्रमा पृथ्वी की छाया में।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That describes a solar eclipse.",
+              "hi": "यह सूर्य ग्रहण का वर्णन है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "An eclipse changes the light on the Moon, not its size.",
+              "hi": "ग्रहण चंद्रमा पर प्रकाश बदलता है, उसका आकार नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The Moon keeps moving in its orbit during an eclipse.",
+              "hi": "ग्रहण के दौरान चंद्रमा अपनी कक्षा में चलता रहता है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0030",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.geometry.lunar-eclipse",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which is the order of the bodies in a lunar eclipse?",
+        "hi": "चंद्र ग्रहण में तीनों पिंडों का क्रम क्या होता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Sun, Moon, Earth",
+            "hi": "सूर्य, चंद्रमा, पृथ्वी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Sun, Earth, Moon",
+            "hi": "सूर्य, पृथ्वी, चंद्रमा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Moon, Sun, Earth",
+            "hi": "चंद्रमा, सूर्य, पृथ्वी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Three bodies in a triangle, not a line",
+            "hi": "तीन पिंड त्रिभुज में, रेखा में नहीं"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Which body is in the middle?",
+          "hi": "बीच में कौन सा पिंड है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Earth is in the middle, and the Sun lights the Earth's far side.",
+          "hi": "पृथ्वी बीच में होती है, और सूर्य पृथ्वी के दूर वाले भाग को रोशन करता है।"
+        },
+        "steps": [
+          {
+            "en": "Earth in the middle.",
+            "hi": "पृथ्वी बीच में।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "This is the order for a solar eclipse.",
+              "hi": "यह सूर्य ग्रहण का क्रम है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The Sun is not between the Moon and the Earth in any eclipse.",
+              "hi": "किसी भी ग्रहण में सूर्य चंद्रमा और पृथ्वी के बीच नहीं होता।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "An eclipse needs a straight line of the three bodies.",
+              "hi": "ग्रहण के लिए तीनों पिंडों की सीधी रेखा चाहिए।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0031",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How many kinds of solar eclipse are there?",
+        "hi": "सूर्य ग्रहण के कितने प्रकार हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "3",
+            "hi": "3"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "5",
+            "hi": "5"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "4",
+            "hi": "4"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "2",
+            "hi": "2"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Count the solar kinds, not the lunar kinds.",
+          "hi": "सूर्य के प्रकार गिनो, चंद्र के नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Solar eclipses come in four kinds: total, partial, annular and hybrid.",
+          "hi": "सूर्य ग्रहण चार प्रकार के होते हैं: पूर्ण, आंशिक, वलयाकार और संकर।"
+        },
+        "steps": [
+          {
+            "en": "Solar: 4 kinds.",
+            "hi": "सूर्य: 4 प्रकार।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "3 is the number of lunar eclipse kinds.",
+              "hi": "3 चंद्र ग्रहण के प्रकारों की संख्या है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "There are 4 solar kinds: total, partial, annular and hybrid.",
+              "hi": "सूर्य ग्रहण के 4 प्रकार हैं: पूर्ण, आंशिक, वलयाकार और संकर।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Annular and hybrid are also kinds, so the count is more than 2.",
+              "hi": "वलयाकार और संकर भी प्रकार हैं, इसलिए संख्या 2 से अधिक है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0032",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which of these is NOT a kind of solar eclipse?",
+        "hi": "इनमें से कौन सा सूर्य ग्रहण का प्रकार नहीं है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Annular",
+            "hi": "वलयाकार (annular)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Hybrid",
+            "hi": "संकर (hybrid)"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Partial",
+            "hi": "आंशिक (partial)"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Penumbral",
+            "hi": "उपछाया (penumbral)"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Which list is the lunar list?",
+          "hi": "कौन सी सूची चंद्र ग्रहण की है?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Penumbral is a lunar kind. The solar kinds are total, partial, annular and hybrid.",
+          "hi": "उपछाया चंद्र ग्रहण का प्रकार है। सूर्य के प्रकार पूर्ण, आंशिक, वलयाकार और संकर हैं।"
+        },
+        "steps": [
+          {
+            "en": "Penumbral belongs to lunar eclipses.",
+            "hi": "उपछाया चंद्र ग्रहण से जुड़ा है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Annular is a solar kind.",
+              "hi": "वलयाकार सूर्य ग्रहण का प्रकार है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Hybrid is a solar kind.",
+              "hi": "संकर सूर्य ग्रहण का प्रकार है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Partial is a solar kind.",
+              "hi": "आंशिक सूर्य ग्रहण का प्रकार है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0033",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How many kinds of lunar eclipse are there?",
+        "hi": "चंद्र ग्रहण के कितने प्रकार हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "3",
+            "hi": "3"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "4",
+            "hi": "4"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "2",
+            "hi": "2"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "5",
+            "hi": "5"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Solar has 4, lunar has 3.",
+          "hi": "सूर्य में 4, चंद्र में 3।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Lunar eclipses come in three kinds: total, partial and penumbral.",
+          "hi": "चंद्र ग्रहण तीन प्रकार के होते हैं: पूर्ण, आंशिक और उपछाया।"
+        },
+        "steps": [
+          {
+            "en": "Lunar: 3 kinds.",
+            "hi": "चंद्र: 3 प्रकार।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "4 is the number of solar kinds.",
+              "hi": "4 सूर्य ग्रहण के प्रकारों की संख्या है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Total, partial and penumbral make 3.",
+              "hi": "पूर्ण, आंशिक और उपछाया मिलाकर 3 होते हैं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Lunar eclipses have 3 kinds, not 5.",
+              "hi": "चंद्र ग्रहण के 3 प्रकार हैं, 5 नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0034",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.timing.inclined-orbit",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Why is there no eclipse at every new moon and full moon?",
+        "hi": "हर अमावस्या और पूर्णिमा पर ग्रहण क्यों नहीं होता?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The Moon is too small to cast a shadow.",
+            "hi": "चंद्रमा इतना छोटा है कि छाया नहीं डाल सकता।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The Moon's orbit is tilted just over 5 degrees, so its shadow usually passes above or below.",
+            "hi": "चंद्रमा की कक्षा लगभग 5 डिग्री से थोड़ा अधिक झुकी है, इसलिए उसकी छाया अक्सर ऊपर या नीचे से निकल जाती है।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Clouds block most eclipses.",
+            "hi": "बादल अधिकांश ग्रहण रोक देते हैं।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The Sun moves away from the Earth each month.",
+            "hi": "सूर्य हर महीने पृथ्वी से दूर चला जाता है।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Would the shadow hit if the orbit were flat?",
+          "hi": "अगर कक्षा समतल होती तो क्या छाया लगती?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Moon's orbit is tilted, so most months its shadow misses the line.",
+          "hi": "चंद्रमा की कक्षा झुकी है, इसलिए अधिकतर महीनों में उसकी छाया रेखा से चूक जाती है।"
+        },
+        "steps": [
+          {
+            "en": "Tilted orbit: shadow misses.",
+            "hi": "झुकी कक्षा: छाया चूक जाती है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The Moon does cast a shadow. The problem is the line-up.",
+              "hi": "चंद्रमा छाया डालता है। समस्या पंक्ति में आने की है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Clouds have no role in the timing of eclipses.",
+              "hi": "ग्रहण के समय में बादलों की कोई भूमिका नहीं है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The Sun's distance does not decide eclipses.",
+              "hi": "सूर्य की दूरी ग्रहण तय नहीं करती।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 90,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0035",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.timing.inclined-orbit",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "About how much is the Moon's orbit tilted to the Earth's orbital plane?",
+        "hi": "चंद्रमा की कक्षा पृथ्वी की कक्षीय तल से लगभग कितने झुकी है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "23.44 degrees",
+            "hi": "23.44 डिग्री"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "90 degrees",
+            "hi": "90 डिग्री"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Just over 5 degrees",
+            "hi": "5 डिग्री से थोड़ा अधिक"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Zero degrees",
+            "hi": "शून्य डिग्री"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Small tilt, not a right angle.",
+          "hi": "छोटा झुकाव, समकोण नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Moon's orbit is a little tilted, so the shadow usually misses.",
+          "hi": "चंद्रमा की कक्षा थोड़ी झुकी है, इसलिए छाया अक्सर चूक जाती है।"
+        },
+        "steps": [
+          {
+            "en": "Just over 5 degrees.",
+            "hi": "5 डिग्री से थोड़ा अधिक।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "23.44 degrees is the Earth's axial tilt.",
+              "hi": "23.44 डिग्री पृथ्वी का अक्षीय झुकाव है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "90 degrees would be at right angles, which is not the case.",
+              "hi": "90 डिग्री समकोण होता, जो यहाँ सही नहीं है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Zero would mean the two orbits lie in one plane. The Moon's orbit is not in that plane.",
+              "hi": "शून्य का अर्थ है दोनों कक्षाएँ एक तल में हैं। चंद्रमा की कक्षा उस तल में नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0036",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.timing.inclined-orbit",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "If the Moon's orbit lay in the same plane as the Earth's orbit, what would happen?",
+        "hi": "अगर चंद्रमा की कक्षा पृथ्वी की कक्षा के ही तल में होती, तो क्या होता?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "No eclipse would ever happen.",
+            "hi": "कभी ग्रहण नहीं होता।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Eclipses would happen only in summer.",
+            "hi": "ग्रहण केवल गर्मी में होते।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Moon would fall into the Sun.",
+            "hi": "चंद्रमा सूर्य में गिर जाता।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "An eclipse would happen at every new moon and full moon.",
+            "hi": "हर अमावस्या और पूर्णिमा पर ग्रहण होता।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Would the shadow line up every month?",
+          "hi": "क्या छाया हर महीने पंक्ति में आती?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "In one plane, the shadow lines up every month.",
+          "hi": "एक ही तल में छाया हर महीने पंक्ति में आती।"
+        },
+        "steps": [
+          {
+            "en": "Same plane: eclipse every month.",
+            "hi": "एक ही तल: हर महीने ग्रहण।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "In one plane, the shadow would always hit the other body.",
+              "hi": "एक ही तल में छाया हमेशा दूसरे पिंड पर पड़ती।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Season does not decide eclipses.",
+              "hi": "ऋतु ग्रहण तय नहीं करती।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The orbit's plane does not make the Moon fall.",
+              "hi": "कक्षा का तल चंद्रमा को गिराता नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0037",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.timing.eclipse-seasons",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "About how far apart are eclipse seasons?",
+        "hi": "ग्रहण ऋतुएँ लगभग कितने दिन के अंतर पर आती हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "About 173.3 days",
+            "hi": "लगभग 173.3 दिन"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "About 365 days",
+            "hi": "लगभग 365 दिन"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "About 30 days",
+            "hi": "लगभग 30 दिन"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "About 7 days",
+            "hi": "लगभग 7 दिन"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Roughly half a year.",
+          "hi": "लगभग आधा वर्ष।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Eclipse seasons come about half a year apart.",
+          "hi": "ग्रहण ऋतुएँ लगभग आधे वर्ष के अंतर पर आती हैं।"
+        },
+        "steps": [
+          {
+            "en": "About 173.3 days apart.",
+            "hi": "लगभग 173.3 दिन के अंतर पर।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "365 days is one year, which is not the gap.",
+              "hi": "365 दिन एक वर्ष है, जो अंतर नहीं है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "A month is about 30 days. The gap is about 173 days.",
+              "hi": "एक माह लगभग 30 दिन का है। अंतर लगभग 173 दिन का है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Seven days is too short for the gap between eclipse seasons.",
+              "hi": "ग्रहण ऋतुओं के बीच का अंतर सात दिन के लिए बहुत छोटा है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0038",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.timing.eclipse-seasons",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How many solar eclipses can happen in one year?",
+        "hi": "एक वर्ष में अधिकतम कितने सूर्य ग्रहण हो सकते हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Exactly 12",
+            "hi": "ठीक 12"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "At least 2 and up to 5",
+            "hi": "कम से कम 2 और अधिकतम 5"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "0 to 2",
+            "hi": "0 से 2"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "6 to 10",
+            "hi": "6 से 10"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The count is a range, not a fixed number.",
+          "hi": "संख्या एक सीमा है, निश्चित संख्या नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Eclipse seasons repeat, and each can carry one or two solar eclipses.",
+          "hi": "ग्रहण ऋतुएँ दोहराती हैं, और हर एक में एक या दो सूर्य ग्रहण हो सकते हैं।"
+        },
+        "steps": [
+          {
+            "en": "Range: 2 to 5 a year.",
+            "hi": "सीमा: वर्ष में 2 से 5।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "There are 12 new moons, but eclipses happen only in eclipse seasons.",
+              "hi": "वर्ष में 12 अमावस्याएँ होती हैं, पर ग्रहण केवल ग्रहण ऋतुओं में होते हैं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "A year has at least 2 solar eclipses.",
+              "hi": "वर्ष में कम से कम 2 सूर्य ग्रहण होते हैं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "A year has at most 5 solar eclipses.",
+              "hi": "वर्ष में अधिकतम 5 सूर्य ग्रहण होते हैं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 90,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.earth-motions.0039",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.timing.eclipse-seasons",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "When can eclipses happen?",
+        "hi": "ग्रहण कब हो सकते हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "At every new moon.",
+            "hi": "हर अमावस्या को।"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Only in the rainy season.",
+            "hi": "केवल वर्षा ऋतु में।"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Only in eclipse seasons.",
+            "hi": "केवल ग्रहण ऋतुओं में।"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "At every full moon only.",
+            "hi": "केवल हर पूर्णिमा को।"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think about when the lines line up.",
+          "hi": "सोचो रेखाएँ कब पंक्ति में आती हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Eclipses need the Moon's orbit to line up, which happens only in eclipse seasons.",
+          "hi": "ग्रहण के लिए चंद्रमा की कक्षा का पंक्ति में आना चाहिए, जो केवल ग्रहण ऋतुओं में होता है।"
+        },
+        "steps": [
+          {
+            "en": "Eclipses: only in eclipse seasons.",
+            "hi": "ग्रहण: केवल ग्रहण ऋतुओं में।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Eclipses need the Moon to line up with the Sun and Earth. That happens only in eclipse seasons.",
+              "hi": "ग्रहण के लिए चंद्रमा का सूर्य और पृथ्वी के साथ पंक्ति में होना चाहिए। यह केवल ग्रहण ऋतुओं में होता है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Eclipses are not tied to the rainy season.",
+              "hi": "ग्रहण वर्षा ऋतु से बंधे नहीं हैं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "A lunar eclipse at full moon also needs an eclipse season.",
+              "hi": "पूर्णिमा पर चंद्र ग्रहण के लिए भी ग्रहण ऋतु चाहिए।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    }
+  ]
+}

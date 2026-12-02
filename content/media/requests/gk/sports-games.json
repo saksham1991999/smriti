@@ -1,0 +1,473 @@
+{
+  "schema": "media-requests@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "International Olympic Committee, olympics.com [facts.md S1]",
+      "url": "https://olympics.com",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Olympics.com: Asian Games 2026 results and medal tables [facts.md S2]",
+      "url": "https://olympics.com",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Commonwealth Sport (The Commonwealth Games Federation): Glasgow 2026 results [facts.md S3]",
+      "url": "https://thecgf.com",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "pyq",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S4]",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:visual-director",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Props are the video stills of each topic (work/images and content-img), reused; the mascot poses are shared across topics. Each still was checked for text and letters.",
+  "requests": [
+    {
+      "id": "img.sports-games.olympics-asian-cwg-prop",
+      "kind": "image",
+      "preset": "sunny-object",
+      "subject_family": "polity",
+      "brief": "A small pile of three medals (gold, silver and bronze, stacked) in flat cut-paper style on a deep teal ground. Reused video still.",
+      "must_show": [
+        "three medals stacked",
+        "gold, silver and bronze colours"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Three medals stacked on a teal background: gold, silver and bronze.",
+        "hi": "तीन पदक एक पर एक रखे हैं: स्वर्ण, रजत और कांस्य।"
+      },
+      "used_by": [
+        "gk.sports-games.olympics-asian-cwg:dd:01",
+        "gk.sports-games.olympics-asian-cwg:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "ec38da612e5a17c0154fe134c39c9a42531ef94ba03eed9becd573e30e35fb8a",
+        "mime": "image/webp",
+        "bytes": 6594,
+        "width": 1280,
+        "height": 718,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.sports-games.cricket-football-hockey-prop",
+      "kind": "image",
+      "preset": "sunny-object",
+      "subject_family": "polity",
+      "brief": "A hockey stick and a cricket bat with a small football, flat cut-paper style on a deep teal ground. Reused video still.",
+      "must_show": [
+        "hockey stick",
+        "cricket bat",
+        "football"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A hockey stick, a cricket bat and a football on a teal background.",
+        "hi": "एक हॉकी स्टिक, क्रिकेट बल्ला और एक फुटबॉल, टील पृष्ठभूमि पर।"
+      },
+      "used_by": [
+        "gk.sports-games.cricket-football-hockey:dd:01",
+        "gk.sports-games.cricket-football-hockey:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "41ee57245cee1fe69e2a36c070516dd9e7de45818fb6cc802c62fdaf6c4d46fc",
+        "mime": "image/webp",
+        "bytes": 6624,
+        "width": 1280,
+        "height": 718,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.sports-games.sports-terms-trophies-prop",
+      "kind": "image",
+      "preset": "sunny-object",
+      "subject_family": "polity",
+      "brief": "A shuttlecock, a tennis ball and a golf tee on a deep teal ground, flat cut-paper style. Reused video still.",
+      "must_show": [
+        "shuttlecock",
+        "tennis ball",
+        "golf tee"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A shuttlecock, a tennis ball and a golf tee on a teal background.",
+        "hi": "एक शटलकॉक, टेनिस गेंद और गोल्फ़ टी, टील पृष्ठभूमि पर।"
+      },
+      "used_by": [
+        "gk.sports-games.sports-terms-trophies:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "3c170c633710cbe84bc295990df4e10a866edf223424658abab86c21531b5cc0",
+        "mime": "image/webp",
+        "bytes": 10998,
+        "width": 1280,
+        "height": 718,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.sports-games.indian-sportspersons-prop",
+      "kind": "image",
+      "preset": "sunny-object",
+      "subject_family": "polity",
+      "brief": "A snowy mountain with a small red flag on top, flat cut-paper style on a deep teal ground. Reused video still.",
+      "must_show": [
+        "snowy mountain peak",
+        "small red flag"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A snowy mountain peak with a small red flag on top, on a teal background.",
+        "hi": "बर्फ़ीली चोटी, जिसके ऊपर एक छोटा लाल झंडा है, टील पृष्ठभूमि पर।"
+      },
+      "used_by": [
+        "gk.sports-games.indian-sportspersons:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "cc04655e23c61eb3d5c6785a6229a03b1bb8036ca212190ccd30d9c70dc33c7f",
+        "mime": "image/webp",
+        "bytes": 5834,
+        "width": 1280,
+        "height": 718,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.sports-games.womens-cricket-milestones-prop",
+      "kind": "image",
+      "preset": "sunny-object",
+      "subject_family": "polity",
+      "brief": "A pair of cricket stumps with bails and a small cricket ball, flat cut-paper style on a deep teal ground. Reused video still.",
+      "must_show": [
+        "cricket stumps",
+        "bails",
+        "cricket ball"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Cricket stumps with bails and a small ball on a teal background.",
+        "hi": "क्रिकेट स्टंप, बेल्स और एक छोटी गेंद, टील पृष्ठभूमि पर।"
+      },
+      "used_by": [
+        "gk.sports-games.womens-cricket-milestones:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "74f7366c6d29078744ea3ac0bd01dab1cab5e8380cb1f6305379490dc7b1be6d",
+        "mime": "image/webp",
+        "bytes": 6552,
+        "width": 1280,
+        "height": 718,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.sports-games.paralympics-india-prop",
+      "kind": "image",
+      "preset": "sunny-object",
+      "subject_family": "polity",
+      "brief": "A target with a bow and arrow beside it, flat cut-paper style on a deep teal ground. Reused video still.",
+      "must_show": [
+        "archery target",
+        "bow",
+        "arrow"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "An archery target with a bow and arrow on a teal background.",
+        "hi": "एक तीरंदाज़ी लक्ष्य, धनुष और तीर के साथ, टील पृष्ठभूमि पर।"
+      },
+      "used_by": [
+        "gk.sports-games.paralympics-india:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "2027110a252cbb1f949fe7526062f71c3a35e280354d040fcec66545923d0a1f",
+        "mime": "image/webp",
+        "bytes": 12306,
+        "width": 1280,
+        "height": 718,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.sports-games.stadiums-venues-prop",
+      "kind": "image",
+      "preset": "sunny-object",
+      "subject_family": "polity",
+      "brief": "A tennis racket with a yellow ball beside it, flat cut-paper style on a deep teal ground. Reused video still.",
+      "must_show": [
+        "tennis racket",
+        "yellow tennis ball"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A tennis racket and a yellow ball on a teal background.",
+        "hi": "एक टेनिस रैकेट और पीली गेंद, टील पृष्ठभूमि पर।"
+      },
+      "used_by": [
+        "gk.sports-games.stadiums-venues:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "fe877871ec9de75f7758bf838da2dcf7142d231d7289ff4499d365fa78035aaf",
+        "mime": "image/webp",
+        "bytes": 14020,
+        "width": 1280,
+        "height": 718,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.sports-games.sports-dimensions-players-prop",
+      "kind": "image",
+      "preset": "sunny-object",
+      "subject_family": "polity",
+      "brief": "A basketball and a volleyball side by side, flat cut-paper style on a deep teal ground. Reused video still.",
+      "must_show": [
+        "basketball",
+        "volleyball"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A basketball and a volleyball on a teal background.",
+        "hi": "एक बास्केटबॉल और एक वॉलीबॉल, टील पृष्ठभूमि पर।"
+      },
+      "used_by": [
+        "gk.sports-games.sports-dimensions-players:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "eec2258c4c7ef387a5abde77b370e485846cf82df07b64524d07bba38b0d387e",
+        "mime": "image/webp",
+        "bytes": 12956,
+        "width": 1280,
+        "height": 718,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.sports-games.mascot-idle",
+      "kind": "image",
+      "preset": "sunny-object",
+      "subject_family": "polity",
+      "brief": "The chapter mascot, a small round coral cricket ball with a chalk-white seam headband and dark green arms and legs, standing idle with a calm smile.",
+      "must_show": [
+        "cricket ball character",
+        "coral body",
+        "chalk-white seam"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot, a round cricket-ball character, stands calmly.",
+        "hi": "कोरल रंग की छोटी गोल क्रिकेट गेंद वाला पात्र, शांति से खड़ा है।"
+      },
+      "used_by": [
+        "gk.sports-games.olympics-asian-cwg:dd:02",
+        "gk.sports-games.cricket-football-hockey:dd:02",
+        "gk.sports-games.sports-terms-trophies:dd:02",
+        "gk.sports-games.indian-sportspersons:dd:02",
+        "gk.sports-games.womens-cricket-milestones:dd:02",
+        "gk.sports-games.paralympics-india:dd:02",
+        "gk.sports-games.stadiums-venues:dd:02",
+        "gk.sports-games.sports-dimensions-players:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "8d324dbd4f8fd78f8ecc2f847a5a6801d833c3c17e56b725dee61b76367bbe07",
+        "mime": "image/webp",
+        "bytes": 9716,
+        "width": 1280,
+        "height": 718,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.sports-games.mascot-celebrate",
+      "kind": "image",
+      "preset": "sunny-object",
+      "subject_family": "polity",
+      "brief": "The chapter mascot, same character, cheering with both arms up and small paper confetti around it.",
+      "must_show": [
+        "cricket ball character",
+        "coral body",
+        "chalk-white seam"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot cheers with confetti.",
+        "hi": "पात्र दोनों हाथ उठाकर खुश है, चारों ओर रंगीन कागज़ के टुकड़े हैं।"
+      },
+      "used_by": [
+        "gk.sports-games.olympics-asian-cwg:dd:07",
+        "gk.sports-games.cricket-football-hockey:dd:07",
+        "gk.sports-games.sports-terms-trophies:dd:06",
+        "gk.sports-games.indian-sportspersons:dd:06",
+        "gk.sports-games.womens-cricket-milestones:dd:06",
+        "gk.sports-games.paralympics-india:dd:06",
+        "gk.sports-games.stadiums-venues:dd:06",
+        "gk.sports-games.sports-dimensions-players:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5d207105a8c0d9cf10ceff442120d166360ef9d4266760c07fa824aa3021903a",
+        "mime": "image/webp",
+        "bytes": 12008,
+        "width": 1280,
+        "height": 718,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.sports-games.mascot-hello",
+      "kind": "image",
+      "preset": "sunny-object",
+      "subject_family": "polity",
+      "brief": "The chapter mascot, same character, waving one arm in a friendly hello.",
+      "must_show": [
+        "cricket ball character",
+        "coral body",
+        "chalk-white seam"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot waves hello.",
+        "hi": "पात्र दोस्ताना अंदाज़ में हाथ हिला रहा है।"
+      },
+      "used_by": [
+        "gk.sports-games.olympics-asian-cwg:dd:03",
+        "gk.sports-games.cricket-football-hockey:dd:03",
+        "gk.sports-games.sports-terms-trophies:dd:03",
+        "gk.sports-games.indian-sportspersons:dd:03",
+        "gk.sports-games.womens-cricket-milestones:dd:03",
+        "gk.sports-games.paralympics-india:dd:03",
+        "gk.sports-games.stadiums-venues:dd:03",
+        "gk.sports-games.sports-dimensions-players:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "992b7451ebe899794f7e284a62e324debf597dbec8a0c123dcc07942f4e69012",
+        "mime": "image/webp",
+        "bytes": 8098,
+        "width": 1280,
+        "height": 718,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    }
+  ]
+}

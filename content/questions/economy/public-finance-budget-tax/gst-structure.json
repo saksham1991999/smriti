@@ -1,0 +1,1306 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "Constitution of India, as published by the Legislative Department (Articles cited in the topic) [facts.md S1 or S2]",
+      "url": "https://lddashboard.legislative.gov.in/constitution-of-india",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "TaxGuru: GST 2.0 complete guide, 56th GST Council decisions [facts.md S2]",
+      "url": "https://taxguru.in/goods-and-service-tax/gst-2-0-complete-guide-decisions-56th-gst-council-meeting.html",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S3]"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "SSC CGL style single-answer MCQs. Every fact comes from the topic's facts block in _shared/facts.md. Hindi written for this file.",
+  "topic": "economy.public-finance-budget-tax.gst-structure",
+  "questions": [
+    {
+      "id": "q.economy.public-finance-budget-tax.gst-structure.0001",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.gst-structure.gst-basics.what-gst-is",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "On which date did GST begin?",
+        "hi": "GST किस तारीख को शुरू हुआ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1 April 2017",
+            "hi": "1 अप्रैल 2017"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "1 January 2013",
+            "hi": "1 जनवरी 2013"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "1 July 2017",
+            "hi": "1 जुलाई 2017"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "1 July 2016",
+            "hi": "1 जुलाई 2016"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "GST began on 1 July 2017 under the Constitution (101st Amendment) Act, 2016.",
+          "hi": "GST 1 जुलाई 2017 को संविधान (101वाँ संशोधन) अधिनियम, 2016 के तहत शुरू हुआ।"
+        },
+        "steps": [
+          {
+            "en": "Find the start date: 1 July 2017.",
+            "hi": "शुरू होने की तारीख खोजिए: 1 जुलाई 2017।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "d",
+            "why": {
+              "en": "1 July 2016 is the year the amendment was made, not the start date.",
+              "hi": "1 जुलाई 2016 वह वर्ष है जब संशोधन हुआ, शुरू होने की तारीख नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.gst-structure.0002",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.gst-structure.gst-basics.what-gst-is",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "GST replaced central excise, service tax and state VAT. Which of these was not replaced in that list?",
+        "hi": "GST ने केंद्रीय उत्पाद शुल्क, सेवा कर और राज्य वैट की जगह ली। इनमें से कौन-सा कर उस सूची में नहीं है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Central excise",
+            "hi": "केंद्रीय उत्पाद शुल्क"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Service tax",
+            "hi": "सेवा कर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "State VAT",
+            "hi": "राज्य वैट"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Customs duty",
+            "hi": "सीमा शुल्क"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "Customs duty is not on the list of taxes GST replaced. IGST covers imports, but customs duty stays a separate levy.",
+          "hi": "सीमा शुल्क उन करों की सूची में नहीं है जिनकी जगह GST ने ली। IGST आयात को कवर करता है, पर सीमा शुल्क अलग कर है।"
+        },
+        "steps": [
+          {
+            "en": "Check each tax against the list.",
+            "hi": "हर कर को सूची से मिलाइए।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Central excise was replaced by GST.",
+              "hi": "केंद्रीय उत्पाद शुल्क की जगह GST ने ली।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.gst-structure.0003",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.gst-structure.cgst-sgst-igst-and-utgst.three-parts-of-gst",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Who collects IGST on sales between states and on imports?",
+        "hi": "राज्यों के बीच बिक्री और आयात पर IGST कौन वसूलता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The Centre",
+            "hi": "केंद्र"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The state where the seller is",
+            "hi": "विक्रेता का राज्य"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The state where the buyer is",
+            "hi": "खरीदार का राज्य"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Municipal bodies",
+            "hi": "नगरपालिका निकाय"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "IGST covers sales between states and imports, and the Centre collects it.",
+          "hi": "IGST राज्यों के बीच बिक्री और आयात को कवर करता है, और केंद्र इसे वसूलता है।"
+        },
+        "steps": [
+          {
+            "en": "Inter-state sales carry IGST.",
+            "hi": "राज्यों के बीच बिक्री पर IGST लगता है।"
+          },
+          {
+            "en": "IGST is collected by the Centre.",
+            "hi": "IGST केंद्र वसूलता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "c",
+            "why": {
+              "en": "CGST and SGST cover sales within a state, not sales between states.",
+              "hi": "CGST और SGST राज्य के भीतर की बिक्री पर लगते हैं, राज्यों के बीच नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.gst-structure.0004",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.gst-structure.gst-council-composition-and-voting.gst-council",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Who chairs the GST Council?",
+        "hi": "GST परिषद की अध्यक्षता कौन करता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The Prime Minister",
+            "hi": "प्रधानमंत्री"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The Union Finance Minister",
+            "hi": "केंद्रीय वित्त मंत्री"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Chairman of the Finance Commission",
+            "hi": "वित्त आयोग के अध्यक्ष"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The RBI Governor",
+            "hi": "RBI गवर्नर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "Article 279A makes the Union Finance Minister the chair of the GST Council.",
+          "hi": "अनुच्छेद 279A के तहत केंद्रीय वित्त मंत्री GST परिषद के अध्यक्ष हैं।"
+        },
+        "steps": [
+          {
+            "en": "Article 279A names the chair.",
+            "hi": "अनुच्छेद 279A अध्यक्ष का नाम बताता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The Prime Minister does not chair the GST Council.",
+              "hi": "प्रधानमंत्री GST परिषद की अध्यक्षता नहीं करते।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.gst-structure.0005",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.gst-structure.gst-council-composition-and-voting.gst-council",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In the GST Council, what share of the vote does the Centre have, and what majority decides?",
+        "hi": "GST परिषद में केंद्र के पास मत का कितना हिस्सा है, और कितने बहुमत से निर्णय होता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Two-thirds; simple majority",
+            "hi": "दो-तिहाई; साधारण बहुमत"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "One-half; two-thirds",
+            "hi": "आधा; दो-तिहाई"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "One-third; three-fourths of weighted votes",
+            "hi": "एक-तिहाई; भारित मतों का तीन-चौथाई"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "One-third; simple majority",
+            "hi": "एक-तिहाई; साधारण बहुमत"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "The Centre has one-third of the vote and the states together two-thirds. A decision needs three-fourths of weighted votes.",
+          "hi": "केंद्र के पास एक-तिहाई मत है और राज्यों के पास मिलकर दो-तिहाई। निर्णय के लिए भारित मतों का तीन-चौथाई चाहिए।"
+        },
+        "steps": [
+          {
+            "en": "Centre: one-third.",
+            "hi": "केंद्र: एक-तिहाई।"
+          },
+          {
+            "en": "Decision: three-fourths of weighted votes.",
+            "hi": "निर्णय: भारित मतों का तीन-चौथाई।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The Centre has one-third, not two-thirds. The states hold two-thirds.",
+              "hi": "केंद्र के पास एक-तिहाई है, दो-तिहाई नहीं। दो-तिहाई राज्यों के पास है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.gst-structure.0006",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation.gst-2-0-rates",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Under GST 2.0, which two main slabs apply?",
+        "hi": "GST 2.0 के तहत कौन-से दो मुख्य स्लैब लागू हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "12% and 28%",
+            "hi": "12% और 28%"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "5% and 12%",
+            "hi": "5% और 12%"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "18% and 28%",
+            "hi": "18% और 28%"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "5% and 18%",
+            "hi": "5% और 18%"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "GST 2.0 keeps two main slabs, 5% and 18%. The 12% and 28% slabs were removed.",
+          "hi": "GST 2.0 में दो मुख्य स्लैब हैं, 5% और 18%। 12% और 28% स्लैब हटा दिए गए।"
+        },
+        "steps": [
+          {
+            "en": "Main slabs: 5% and 18%.",
+            "hi": "मुख्य स्लैब: 5% और 18%।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "12% and 28% were removed from GST 2.0.",
+              "hi": "12% और 28% GST 2.0 से हटा दिए गए।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.gst-structure.0007",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation.gst-2-0-rates",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which goods fall in the 40% slab under GST 2.0?",
+        "hi": "GST 2.0 में 40% स्लैब में कौन-सी वस्तुएँ आती हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Tobacco, pan masala, high-end cars and online gaming",
+            "hi": "तंबाकू, पान मसाला, महँगी कारें और ऑनलाइन गेमिंग"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Milk and paneer",
+            "hi": "दूध और पनीर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Gold and jewellery",
+            "hi": "सोना और आभूषण"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Individual life insurance",
+            "hi": "व्यक्तिगत जीवन बीमा"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "The 40% slab covers luxury and sin goods such as tobacco and online gaming.",
+          "hi": "40% स्लैब लग्ज़री और पाप वस्तुओं, जैसे तंबाकू और ऑनलाइन गेमिंग, पर है।"
+        },
+        "steps": [
+          {
+            "en": "Milk and paneer are at 0%.",
+            "hi": "दूध और पनीर 0% पर हैं।"
+          },
+          {
+            "en": "Gold is at 3%; life insurance is exempt.",
+            "hi": "सोना 3% पर है; जीवन बीमा कर-मुक्त है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Milk and paneer are at 0%, not 40%.",
+              "hi": "दूध और पनीर 0% पर हैं, 40% पर नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.gst-structure.0008",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation.gst-2-0-rates",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Under GST 2.0, what special rate applies to gold and jewellery?",
+        "hi": "GST 2.0 में सोने और आभूषणों पर कौन-सी विशेष दर लगती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "0%",
+            "hi": "0%"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "3%",
+            "hi": "3%"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "5%",
+            "hi": "5%"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "18%",
+            "hi": "18%"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "Gold and jewellery have a special rate of 3%, outside the main slabs.",
+          "hi": "सोने और आभूषणों की विशेष दर 3% है, जो मुख्य स्लैब से बाहर है।"
+        },
+        "steps": [
+          {
+            "en": "Special rates sit outside the main slabs.",
+            "hi": "विशेष दरें मुख्य स्लैब से बाहर हैं।"
+          },
+          {
+            "en": "Gold: 3%.",
+            "hi": "सोना: 3%।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "d",
+            "why": {
+              "en": "18% is the general main slab, not the gold rate.",
+              "hi": "18% सामान्य मुख्य स्लैब है, सोने की दर नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.gst-structure.0009",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.gst-structure.items-outside-gst.outside-gst",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which item is outside GST?",
+        "hi": "कौन-सी वस्तु GST से बाहर है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Petrol",
+            "hi": "पेट्रोल"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Natural gas",
+            "hi": "प्राकृतिक गैस"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Alcohol for human consumption",
+            "hi": "मानव उपभोग के लिए शराब"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Aviation fuel",
+            "hi": "विमानन ईंधन"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "Alcohol for human consumption is outside GST. The fuels are in GST law but not yet taxed under it.",
+          "hi": "मानव उपभोग के लिए शराब GST से बाहर है। ईंधन GST कानून में हैं पर अभी उसके तहत कर नहीं लगते।"
+        },
+        "steps": [
+          {
+            "en": "Alcohol is the item fully outside GST.",
+            "hi": "शराब पूरी तरह GST से बाहर है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Petrol is in GST law but not yet taxed under it.",
+              "hi": "पेट्रोल GST कानून में है पर अभी उसके तहत कर नहीं लगता।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.gst-structure.0010",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.gst-structure.compensation-cess.compensation-cess",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "For how many years were states promised compensation under the GST (Compensation to States) Act, 2017?",
+        "hi": "GST (राज्यों को मुआवज़ा) अधिनियम, 2017 के तहत राज्यों से कितने वर्षों के मुआवज़े का वादा था?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Three years",
+            "hi": "तीन वर्ष"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Ten years",
+            "hi": "दस वर्ष"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Seven years",
+            "hi": "सात वर्ष"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Five years",
+            "hi": "पाँच वर्ष"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "States were promised five years of compensation, from July 2017 to June 2022.",
+          "hi": "राज्यों से जुलाई 2017 से जून 2022 तक पाँच वर्ष के मुआवज़े का वादा था।"
+        },
+        "steps": [
+          {
+            "en": "July 2017 to June 2022 is five years.",
+            "hi": "जुलाई 2017 से जून 2022 तक पाँच वर्ष हैं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Ten years is not the period; the promise was five years.",
+              "hi": "दस वर्ष अवधि नहीं है; वादा पाँच वर्ष का था।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.gst-structure.0011",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.gst-structure.compensation-cess.compensation-cess",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What was the source of the compensation paid to states?",
+        "hi": "राज्यों को दिए गए मुआवज़े का स्रोत क्या था?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A cess on luxury and sin goods",
+            "hi": "लग्ज़री और पाप वस्तुओं पर उपकर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A surcharge on income tax",
+            "hi": "आयकर पर अधिभार"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Customs duty on imports",
+            "hi": "आयात पर सीमा शुल्क"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The RBI's surplus",
+            "hi": "RBI का अधिशेष"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "The compensation was paid from a compensation cess on luxury and sin goods.",
+          "hi": "मुआवज़ा लग्ज़री और पाप वस्तुओं पर लगे मुआवज़ा उपकर से दिया गया।"
+        },
+        "steps": [
+          {
+            "en": "The cess was levied on luxury and sin goods.",
+            "hi": "उपकर लग्ज़री और पाप वस्तुओं पर लगा।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "An income-tax surcharge is not the source of GST compensation.",
+              "hi": "आयकर अधिभार GST मुआवज़े का स्रोत नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.gst-structure.0012",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.gst-structure.gst-council-composition-and-voting.gst-council",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What is the quorum of the GST Council?",
+        "hi": "GST परिषद का कोरम क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Two-thirds of its members",
+            "hi": "इसके सदस्यों के दो-तिहाई"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Half of its members",
+            "hi": "इसके सदस्यों का आधा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "All its members",
+            "hi": "इसके सभी सदस्य"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The Union Finance Minister alone",
+            "hi": "अकेले केंद्रीय वित्त मंत्री"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "The quorum of the GST Council is half of its members.",
+          "hi": "GST परिषद का कोरम उसके सदस्यों का आधा है।"
+        },
+        "steps": [
+          {
+            "en": "Quorum is half the members.",
+            "hi": "कोरम सदस्यों का आधा है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Two-thirds is not the quorum; it is half.",
+              "hi": "दो-तिहाई कोरम नहीं है; कोरम आधा है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.gst-structure.0013",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.gst-structure.cgst-sgst-igst-and-utgst.three-parts-of-gst",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Within a state, how are CGST and SGST shared?",
+        "hi": "राज्य के भीतर CGST और SGST कैसे बाँटे जाते हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The Centre gets two-thirds",
+            "hi": "केंद्र को दो-तिहाई"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The state gets all of it",
+            "hi": "पूरा राज्य को"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Equally",
+            "hi": "बराबर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "By population",
+            "hi": "जनसंख्या के आधार पर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "CGST and SGST on sales within a state are shared equally.",
+          "hi": "राज्य के भीतर की बिक्री पर CGST और SGST बराबर बाँटे जाते हैं।"
+        },
+        "steps": [
+          {
+            "en": "Within a state: shared equally.",
+            "hi": "राज्य के भीतर: बराबर बाँटे जाते हैं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The Centre does not take two-thirds of intra-state GST.",
+              "hi": "राज्य के भीतर GST में केंद्र दो-तिहाई नहीं लेता।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.gst-structure.0014",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.gst-structure.gst-basics.what-gst-is",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which principle makes GST destination-based?",
+        "hi": "कौन-सा सिद्धांत GST को गंतव्य-आधारित बनाता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The tax goes to where the goods are made",
+            "hi": "कर वहाँ जाता है जहाँ वस्तुएँ बनती हैं"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The tax goes to the Centre only",
+            "hi": "कर केवल केंद्र को जाता है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The tax goes to the seller's bank",
+            "hi": "कर विक्रेता के बैंक में जाता है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The tax goes to the state where the goods are consumed",
+            "hi": "कर उस राज्य को जाता है जहाँ वस्तुएँ उपभोग होती हैं"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "Destination-based means the state where goods are consumed gets the tax.",
+          "hi": "गंतव्य-आधारित का अर्थ है कि जिस राज्य में वस्तुएँ उपभोग होती हैं, कर उसे मिलता है।"
+        },
+        "steps": [
+          {
+            "en": "Consumption state gets the tax.",
+            "hi": "उपभोग वाले राज्य को कर मिलता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Origin-based taxes go where goods are made. GST does not.",
+              "hi": "उद्गम-आधारित कर जहाँ वस्तु बनती है वहाँ जाता है। GST ऐसा नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.gst-structure.0015",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.gst-structure.gst-basics.what-gst-is",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What is input tax credit?",
+        "hi": "इनपुट टैक्स क्रेडिट क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Deducting the GST already paid on inputs",
+            "hi": "इनपुट पर पहले से चुकाए गए GST को घटाना"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "A refund for exported goods",
+            "hi": "निर्यात वस्तुओं पर वापसी"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "A penalty for late filing",
+            "hi": "देर से फ़ाइलिंग पर दंड"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "A tax on services only",
+            "hi": "केवल सेवाओं पर कर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "Input tax credit lets a seller deduct the GST already paid on inputs, so tax is not charged on tax.",
+          "hi": "इनपुट टैक्स क्रेडिट विक्रेता को इनपुट पर पहले चुकाया GST घटाने देता है, इसलिए कर पर कर नहीं लगता।"
+        },
+        "steps": [
+          {
+            "en": "Credit = tax already paid on inputs.",
+            "hi": "क्रेडिट = इनपुट पर पहले चुकाया कर।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "c",
+            "why": {
+              "en": "A late-filing penalty is not an input tax credit.",
+              "hi": "देर से फ़ाइलिंग का दंड इनपुट टैक्स क्रेडिट नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    }
+  ]
+}

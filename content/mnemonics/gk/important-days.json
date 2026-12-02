@@ -1,0 +1,699 @@
+{
+  "schema": "mnemonics@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "PIB and Government of India calendars; Constitution of India (facts.md S1, S2, S3 of the national and month chapters)",
+      "url": "https://pib.gov.in",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "United Nations, List of International Days and Weeks and UN observances (facts.md S1, S2)",
+      "url": "https://www.un.org/en/observances/list-days-weeks",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "WHO, FAO, UNESCO and UNWTO observance pages (facts.md S3)",
+      "url": "https://www.who.int",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "pyq",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) (facts.md S4)",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:mnemonic-maker",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "System mnemonics for Static GK. Each locale is written separately. decodes_to checked against the topic facts.",
+  "chapter": "gk.important-days",
+  "items": [
+    {
+      "id": "m.gk.important-days.national-days.nation-days.core.1",
+      "concept": "gk.important-days.national-days.nation-days.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "26 November adopted, 26 January in force: same date, two months apart.",
+      "decodes_to": [
+        "26 November 1949: Constitution adopted",
+        "26 January 1950: Constitution in force"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (block); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.national-days.nation-days.core.2",
+      "concept": "gk.important-days.national-days.nation-days.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "26 नवंबर अपनाया, 26 जनवरी लागू: एक ही तारीख़, दो महीने का अंतर।",
+      "decodes_to": [
+        "26 नवंबर 1949: संविधान अपनाया गया",
+        "26 जनवरी 1950: संविधान लागू"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.national-days.birthdays.core.1",
+      "concept": "gk.important-days.national-days.birthdays.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "12 Jan Youth, 5 Sep Teachers, 15 Sep Engineers, 14 Nov Children, 22 Dec Maths: five birthdays, five dates.",
+      "decodes_to": [
+        "12 January: National Youth Day",
+        "5 September: Teachers' Day",
+        "15 September: Engineers' Day",
+        "14 November: Children's Day",
+        "22 December: National Mathematics Day"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (authored); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.national-days.birthdays.core.2",
+      "concept": "gk.important-days.national-days.birthdays.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "12 जनवरी युवा, 5 सितंबर शिक्षक, 15 सितंबर अभियंता, 14 नवंबर बाल, 22 दिसंबर गणित: पाँच जयंतियाँ, पाँच तारीख़ें।",
+      "decodes_to": [
+        "12 जनवरी: राष्ट्रीय युवा दिवस",
+        "5 सितंबर: शिक्षक दिवस",
+        "15 सितंबर: अभियंता दिवस",
+        "14 नवंबर: बाल दिवस",
+        "22 दिसंबर: राष्ट्रीय गणित दिवस"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.national-days.armed-forces-days.core.1",
+      "concept": "gk.important-days.national-days.armed-forces-days.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Army 15, Air Force 8, Navy 4: the forces take the 15th, the 8th and the 4th.",
+      "decodes_to": [
+        "15 January: Army Day",
+        "8 October: Air Force Day",
+        "4 December: Navy Day"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (authored); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.national-days.armed-forces-days.core.2",
+      "concept": "gk.important-days.national-days.armed-forces-days.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "थलसेना 15, वायुसेना 8, नौसेना 4: सेनाओं के दिवस 15वीं, 8वीं और 4थी तारीख़ को।",
+      "decodes_to": [
+        "15 जनवरी: थलसेना दिवस",
+        "8 अक्टूबर: वायुसेना दिवस",
+        "4 दिसंबर: नौसेना दिवस"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.international-days.days-apr-to-jun.core.1",
+      "concept": "gk.important-days.international-days.days-apr-to-jun.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "22 March water, 22 April earth, 22 May biodiversity: three 22nds in a row.",
+      "decodes_to": [
+        "22 March: World Water Day",
+        "22 April: Earth Day",
+        "22 May: Biological Diversity Day"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (block); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.international-days.days-apr-to-jun.core.2",
+      "concept": "gk.important-days.international-days.days-apr-to-jun.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "22 मार्च जल, 22 अप्रैल पृथ्वी, 22 मई जैव विविधता: लगातार तीन 22।",
+      "decodes_to": [
+        "22 मार्च: विश्व जल दिवस",
+        "22 अप्रैल: पृथ्वी दिवस",
+        "22 मई: जैव विविधता दिवस"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.international-days.days-jan-to-mar.core.1",
+      "concept": "gk.important-days.international-days.days-jan-to-mar.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Feb 2 wetlands, Feb 21 mother tongue, Mar 3 wildlife: February and March open the list.",
+      "decodes_to": [
+        "2 February: World Wetlands Day",
+        "21 February: Mother Language Day",
+        "3 March: World Wildlife Day"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (authored); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.international-days.days-jan-to-mar.core.2",
+      "concept": "gk.important-days.international-days.days-jan-to-mar.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "2 फ़रवरी आर्द्रभूमि, 21 फ़रवरी मातृभाषा, 3 मार्च वन्यजीव: फ़रवरी और मार्च से सूची शुरू।",
+      "decodes_to": [
+        "2 फ़रवरी: विश्व आर्द्रभूमि दिवस",
+        "21 फ़रवरी: मातृभाषा दिवस",
+        "3 मार्च: विश्व वन्यजीव दिवस"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.international-days.days-oct-to-dec.core.1",
+      "concept": "gk.important-days.international-days.days-oct-to-dec.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "1 Dec AIDS, 3 Dec Disabilities, 10 Dec Human Rights: the three December days.",
+      "decodes_to": [
+        "1 December: World AIDS Day",
+        "3 December: Persons with Disabilities",
+        "10 December: Human Rights Day"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (authored); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.international-days.days-oct-to-dec.core.2",
+      "concept": "gk.important-days.international-days.days-oct-to-dec.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "1 दिसंबर एड्स, 3 दिसंबर विकलांग, 10 दिसंबर मानवाधिकार: दिसंबर के तीन दिवस।",
+      "decodes_to": [
+        "1 दिसंबर: विश्व एड्स दिवस",
+        "3 दिसंबर: विकलांग व्यक्तियों का दिवस",
+        "10 दिसंबर: मानवाधिकार दिवस"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.themes-rolling.who-sets-the-theme.core.1",
+      "concept": "gk.important-days.themes-rolling.who-sets-the-theme.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Key words for 2026: climate, gender, science, innovate, ageing.",
+      "decodes_to": [
+        "climate: Environment Day 2026",
+        "gender: Water Day 2026",
+        "science: Health Day 2026",
+        "innovate: Food Day 2026",
+        "ageing: Yoga Day 2026"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (block); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.themes-rolling.who-sets-the-theme.core.2",
+      "concept": "gk.important-days.themes-rolling.who-sets-the-theme.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "2026 के मुख्य शब्द: क्लाइमेट, जेंडर, साइंस, इनोवेट, एजिंग।",
+      "decodes_to": [
+        "climate: पर्यावरण दिवस 2026",
+        "gender: जल दिवस 2026",
+        "science: स्वास्थ्य दिवस 2026",
+        "innovate: खाद्य दिवस 2026",
+        "ageing: योग दिवस 2026"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.themes-rolling.who-sets-the-theme.core.3",
+      "concept": "gk.important-days.themes-rolling.who-sets-the-theme.core",
+      "technique": "acronym",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "UNEP, UN-Water, WHO, FAO: environment, water, health, food.",
+      "decodes_to": [
+        "UNEP: environment",
+        "UN-Water: water",
+        "WHO: health",
+        "FAO: food"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (authored); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.themes-rolling.who-sets-the-theme.core.4",
+      "concept": "gk.important-days.themes-rolling.who-sets-the-theme.core",
+      "technique": "acronym",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "UNEP, UN-Water, WHO, FAO: पर्यावरण, जल, स्वास्थ्य, भोजन।",
+      "decodes_to": [
+        "UNEP: पर्यावरण",
+        "UN-Water: जल",
+        "WHO: स्वास्थ्य",
+        "FAO: भोजन"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.themes-rolling.themes-of-2025.core.1",
+      "concept": "gk.important-days.themes-rolling.themes-of-2025.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Glacier in 2025, gender in 2026: the Water Day key word changed from glaciers to gender.",
+      "decodes_to": [
+        "2025: Glacier Preservation",
+        "2026: Water and Gender"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (authored); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.themes-rolling.themes-of-2025.core.2",
+      "concept": "gk.important-days.themes-rolling.themes-of-2025.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "2025 में ग्लेशियर, 2026 में लैंगिक: जल दिवस का मुख्य शब्द ग्लेशियर से लैंगिक हो गया।",
+      "decodes_to": [
+        "2025: ग्लेशियर संरक्षण",
+        "2026: Water and Gender"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.un-years-decades.2026-and-2027.core.1",
+      "concept": "gk.important-days.un-years-decades.2026-and-2027.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Millets 2023, camelids 2024, quantum 2025, rangelands 2026, tourism 2027.",
+      "decodes_to": [
+        "2023: Millets",
+        "2024: Camelids",
+        "2025: Quantum Science and Technology",
+        "2026: Rangelands and Pastoralists",
+        "2027: Sustainable and Resilient Tourism"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (block); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.un-years-decades.2026-and-2027.core.2",
+      "concept": "gk.important-days.un-years-decades.2026-and-2027.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "मिलेट्स 2023, ऊँट 2024, क्वांटम 2025, चरागाह 2026, पर्यटन 2027।",
+      "decodes_to": [
+        "2023: बाजरा",
+        "2024: ऊँटवंशी",
+        "2025: क्वांटम विज्ञान और प्रौद्योगिकी",
+        "2026: चारागाह और पशुचारक",
+        "2027: सतत और लचीला पर्यटन"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.un-years-decades.decades-to-2030.core.1",
+      "concept": "gk.important-days.un-years-decades.decades-to-2030.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Ocean, Ecosystem and Healthy Ageing: three decades that all run 2021 to 2030.",
+      "decodes_to": [
+        "Ocean Science: 2021 to 2030",
+        "Ecosystem Restoration: 2021 to 2030",
+        "Healthy Ageing: 2021 to 2030"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (authored); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.un-years-decades.decades-to-2030.core.2",
+      "concept": "gk.important-days.un-years-decades.decades-to-2030.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "महासागर, पारिस्थितिकी और स्वस्थ बुढ़ापा: तीनों दशक 2021 से 2030 तक।",
+      "decodes_to": [
+        "महासागर विज्ञान: 2021 से 2030",
+        "पारिस्थितिकी बहाली: 2021 से 2030",
+        "स्वस्थ बुढ़ापा: 2021 से 2030"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.un-years-decades.longer-decades.core.1",
+      "concept": "gk.important-days.un-years-decades.longer-decades.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Water 2018 and Family Farming 2019 both end in 2028: the two decades that close in 2028.",
+      "decodes_to": [
+        "Water Action: 2018 to 2028",
+        "Family Farming: 2019 to 2028"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (authored); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.un-years-decades.longer-decades.core.2",
+      "concept": "gk.important-days.un-years-decades.longer-decades.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "जल 2018 और पारिवारिक खेती 2019 दोनों 2028 में समाप्त: 2028 में बंद होने वाले दो दशक।",
+      "decodes_to": [
+        "जल कार्रवाई: 2018 से 2028",
+        "पारिवारिक खेती: 2019 से 2028"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.national-weeks.start-days.core.1",
+      "concept": "gk.important-days.national-weeks.start-days.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Weeks that start on a special day: 12 January, 4 March, 2 October, 4 October, 14 November.",
+      "decodes_to": [
+        "12 January: National Youth Week",
+        "4 March: National Safety Week",
+        "2 October: Wildlife Week",
+        "4 October: World Space Week",
+        "14 November: All India Cooperative Week"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (block); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.national-weeks.start-days.core.2",
+      "concept": "gk.important-days.national-weeks.start-days.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "विशेष दिन से शुरू होने वाले सप्ताह: 12 जनवरी, 4 मार्च, 2 अक्तूबर, 4 अक्तूबर, 14 नवंबर।",
+      "decodes_to": [
+        "12 जनवरी: राष्ट्रीय युवा सप्ताह",
+        "4 मार्च: राष्ट्रीय सुरक्षा सप्ताह",
+        "2 अक्टूबर: वन्यजीव सप्ताह",
+        "4 अक्टूबर: विश्व अंतरिक्ष सप्ताह",
+        "14 नवंबर: अखिल भारतीय सहकारिता सप्ताह"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.national-weeks.vigilance-and-safety.core.1",
+      "concept": "gk.important-days.national-weeks.vigilance-and-safety.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Vigilance Week sits in the week of 31 October, Patel's birthday.",
+      "decodes_to": [
+        "Week of 31 October: Vigilance Awareness Week",
+        "31 October: Sardar Patel's birth anniversary"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (authored); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.national-weeks.vigilance-and-safety.core.2",
+      "concept": "gk.important-days.national-weeks.vigilance-and-safety.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "सतर्कता सप्ताह 31 अक्टूबर वाले सप्ताह में आता है: पटेल की जयंती।",
+      "decodes_to": [
+        "31 अक्टूबर वाला सप्ताह: सतर्कता जागरूकता सप्ताह",
+        "31 अक्टूबर: सरदार पटेल की जयंती"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.national-weeks.health-weeks.core.1",
+      "concept": "gk.important-days.national-weeks.health-weeks.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Breastfeeding in August, nutrition in September: both weeks start on the 1st.",
+      "decodes_to": [
+        "1 to 7 August: World Breastfeeding Week",
+        "1 to 7 September: National Nutrition Week"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (authored); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.national-weeks.health-weeks.core.2",
+      "concept": "gk.important-days.national-weeks.health-weeks.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "अगस्त में स्तनपान, सितंबर में पोषण: दोनों सप्ताह 1 तारीख़ को शुरू।",
+      "decodes_to": [
+        "1 से 7 अगस्त: विश्व स्तनपान सप्ताह",
+        "1 से 7 सितंबर: राष्ट्रीय पोषण सप्ताह"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.days-by-month.same-date-days.core.1",
+      "concept": "gk.important-days.days-by-month.same-date-days.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "The 21sts: tongue, trees, yoga, peace.",
+      "decodes_to": [
+        "21 February: Mother Language Day",
+        "21 March: Forests Day",
+        "21 June: Yoga Day",
+        "21 September: Peace Day"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (block); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.days-by-month.same-date-days.core.2",
+      "concept": "gk.important-days.days-by-month.same-date-days.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "21 तारीख़: भाषा, वन, योग, शांति।",
+      "decodes_to": [
+        "21 फ़रवरी: मातृभाषा दिवस",
+        "21 मार्च: वन दिवस",
+        "21 जून: योग दिवस",
+        "21 सितंबर: शांति दिवस"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.days-by-month.same-date-days.core.3",
+      "concept": "gk.important-days.days-by-month.same-date-days.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Jan, Aug and Sep carry the 15th: Army in January, Independence in August, Engineers in September.",
+      "decodes_to": [
+        "January 15: Army Day",
+        "August 15: Independence Day",
+        "September 15: Engineers' Day"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (authored); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.days-by-month.same-date-days.core.4",
+      "concept": "gk.important-days.days-by-month.same-date-days.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "जनवरी, अगस्त और सितंबर की 15वीं: जनवरी में थलसेना, अगस्त में स्वतंत्रता, सितंबर में अभियंता।",
+      "decodes_to": [
+        "जनवरी 15: थलसेना दिवस",
+        "अगस्त 15: स्वतंत्रता दिवस",
+        "सितंबर 15: अभियंता दिवस"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    },
+    {
+      "id": "m.gk.important-days.days-by-month.october-to-december.core.1",
+      "concept": "gk.important-days.days-by-month.october-to-december.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "October's five dates: 2 Gandhi, 8 Air Force, 16 Food, 24 UN, 31 Unity.",
+      "decodes_to": [
+        "2 October: Gandhi Jayanti",
+        "8 October: Air Force Day",
+        "16 October: World Food Day",
+        "24 October: UN Day",
+        "31 October: Unity Day"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "From the video chapter (authored); decodes checked against the topic facts."
+    },
+    {
+      "id": "m.gk.important-days.days-by-month.october-to-december.core.2",
+      "concept": "gk.important-days.days-by-month.october-to-december.core",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "अक्टूबर की पाँच तारीख़ें: 2 गांधी, 8 वायु सेना, 16 खाद्य, 24 संयुक्त राष्ट्र, 31 एकता।",
+      "decodes_to": [
+        "2 अक्टूबर: गांधी जयंती",
+        "8 अक्टूबर: वायुसेना दिवस",
+        "16 अक्टूबर: विश्व खाद्य दिवस",
+        "24 अक्टूबर: संयुक्त राष्ट्र दिवस",
+        "31 अक्टूबर: एकता दिवस"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Written in Hindi from the English mnemonic."
+    }
+  ]
+}

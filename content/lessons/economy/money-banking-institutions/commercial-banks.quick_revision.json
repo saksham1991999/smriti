@@ -1,0 +1,165 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "RBI Master Circular, Prudential norms on income recognition, asset classification and provisioning",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI Master Directions, Priority Sector Lending",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "RBI Financial Stability Report, June 2026, as summarised by RMA India",
+      "url": "https://rmaindia.org/reserve-bank-of-india-rbi-releases-financial-stability-report-june-2026/",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "textbook",
+      "ref": "Indian Economy standard texts; Smriti study corpus exams/ssc-cgl/study/questions/by-subject/ga.jsonl",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "id": "economy.money-banking-institutions.commercial-banks:quick_revision",
+  "topic": "economy.money-banking-institutions.commercial-banks",
+  "mode": "quick_revision",
+  "estimated_minutes": 4,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.money-banking-institutions.commercial-banks.types.scheduled-bank",
+    "economy.money-banking-institutions.commercial-banks.types.bank-types",
+    "economy.money-banking-institutions.commercial-banks.role.nationalisation",
+    "economy.money-banking-institutions.commercial-banks.role.spread",
+    "economy.money-banking-institutions.commercial-banks.npa.npa-definition",
+    "economy.money-banking-institutions.commercial-banks.npa.npa-classes",
+    "economy.money-banking-institutions.commercial-banks.npa.net-npa",
+    "economy.money-banking-institutions.commercial-banks.npa.npa-trend-2026",
+    "economy.money-banking-institutions.commercial-banks.npa.resolution-laws",
+    "economy.money-banking-institutions.commercial-banks.priority.priority-target",
+    "economy.money-banking-institutions.commercial-banks.priority.priority-sectors"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Commercial Banks: NPA and Priority Sector",
+        "hi": "वाणिज्यिक बैंक: NPA और प्राथमिकता क्षेत्र"
+      },
+      "subtopic": "economy.money-banking-institutions.commercial-banks.types",
+      "card_ids": [
+        "economy.money-banking-institutions.commercial-banks:qr:01",
+        "economy.money-banking-institutions.commercial-banks:qr:02",
+        "economy.money-banking-institutions.commercial-banks:qr:03",
+        "economy.money-banking-institutions.commercial-banks:qr:04",
+        "economy.money-banking-institutions.commercial-banks:qr:05",
+        "economy.money-banking-institutions.commercial-banks:qr:06"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:qr:01",
+      "type": "cheat_sheet_ref",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.types.scheduled-bank"
+      ],
+      "depth": 1,
+      "sheet": "cs.economy.money-banking-institutions.commercial-banks"
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:qr:02",
+      "type": "question",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.npa.npa-definition"
+      ],
+      "depth": 1,
+      "question": "q.economy.money-banking-institutions.commercial-banks.0001"
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:qr:03",
+      "type": "question",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.npa.npa-trend-2026"
+      ],
+      "depth": 2,
+      "question": "q.economy.money-banking-institutions.commercial-banks.0004"
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:qr:04",
+      "type": "question",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.role.nationalisation"
+      ],
+      "depth": 2,
+      "question": "q.economy.money-banking-institutions.commercial-banks.0008"
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:qr:05",
+      "type": "summary",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.npa.npa-definition"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Overdue 90 days: NPA. Substandard, doubtful, loss.",
+          "hi": "90 दिन बकाया: NPA। अवमानक, संदिग्ध, हानि।"
+        },
+        {
+          "en": "Priority: 40% (domestic), 75% (RRB, SFB), agriculture 18%.",
+          "hi": "प्राथमिकता: 40% (घरेलू), 75% (RRB, SFB), कृषि 18%।"
+        },
+        {
+          "en": "NPA 2026: gross 1.8%, net 0.4%.",
+          "hi": "NPA 2026: सकल 1.8%, शुद्ध 0.4%।"
+        }
+      ]
+    },
+    {
+      "id": "economy.money-banking-institutions.commercial-banks:qr:06",
+      "type": "common_traps",
+      "concepts": [
+        "economy.money-banking-institutions.commercial-banks.types.scheduled-bank"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Common traps",
+        "hi": "सामान्य जाल"
+      },
+      "traps": [
+        {
+          "mistake": {
+            "en": "Net NPA is the same as gross NPA.",
+            "hi": "शुद्ध NPA सकल NPA के बराबर है।"
+          },
+          "correct": {
+            "en": "Net NPA is gross NPA minus provisions.",
+            "hi": "शुद्ध NPA = सकल NPA − प्रावधान।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "RRBs and small finance banks lend 40%.",
+            "hi": "क्षेत्रीय ग्रामीण और लघु वित्त बैंक 40% देते हैं।"
+          },
+          "correct": {
+            "en": "They must lend 75% of ANBC.",
+            "hi": "उन्हें ANBC का 75% देना होता है।"
+          }
+        }
+      ]
+    }
+  ]
+}

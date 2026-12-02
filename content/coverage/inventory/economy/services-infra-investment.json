@@ -1,0 +1,1252 @@
+{
+  "schema": "inventory@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "PIB release 2288851 on services exports 2025-26 (record USD 421.3 billion), 24 Jul 2026, via PIB Tracker",
+      "retrieved": "2026-10-24",
+      "url": "https://pibtracker.com/article/2026-07-24/india-services-exports-421-billion-fy26-2288851"
+    },
+    {
+      "kind": "other",
+      "ref": "Statistics Times, India GDP sector-wise, new series base 2022-23",
+      "retrieved": "2026-10-24",
+      "url": "https://www.statisticstimes.com/economy/country/india-gdp-sectorwise.php"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI National Accounts classification of tertiary sector; NCERT Class X Economics ch 2 (Sectors of the Indian Economy)",
+      "retrieved": "2026-10-24",
+      "url": "https://www.mospi.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (services sector stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "DD India, 'India crosses 300 GW non-fossil fuel power capacity' MNRE data as of 31 Jul 2026",
+      "retrieved": "2026-10-24",
+      "url": "https://ddindia.co.in/2026/08/india-crosses-300-gw-non-fossil-fuel-power-capacity-achieves-over-60-of-2030-target/"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Economic Affairs, Harmonised Master List of Infrastructure Sub-sectors",
+      "retrieved": "2026-10-24",
+      "url": "https://dea.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Ministry of Road Transport and Highways (Bharatmala), Ministry of Ports, Shipping and Waterways (Sagarmala), Ministry of Civil Aviation (UDAN)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (infrastructure stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Ministry of Road Transport and Highways / NHAI, Hybrid Annuity Model approved by the Cabinet in Jan 2016; Model Concession Agreements",
+      "retrieved": "2026-10-24",
+      "url": "https://morth.nic.in"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Economic Affairs, PPP cell and Viability Gap Funding scheme (2006, revised 2020)",
+      "retrieved": "2026-10-24",
+      "url": "https://www.pppinindia.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Report of the Committee on Revisiting and Revitalising the PPP Model of Infrastructure (Kelkar Committee), Nov 2015",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (BOT, HAM stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "SEBI (Real Estate Investment Trusts) Regulations 2014 and SEBI (Infrastructure Investment Trusts) Regulations 2014, as amended",
+      "retrieved": "2026-10-24",
+      "url": "https://www.sebi.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "SEBI framework for Small and Medium REITs, notified Mar 2024",
+      "retrieved": "2026-10-24",
+      "url": "https://www.sebi.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "NITI Aayog, National Monetisation Pipeline, Aug 2021",
+      "retrieved": "2026-10-24",
+      "url": "https://www.niti.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (REIT, InvIT stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Economic Affairs, Report of the Task Force on National Infrastructure Pipeline (Atanu Chakraborty), Dec 2019 and Apr 2020 India Investment Grid",
+      "retrieved": "2026-10-24",
+      "url": "https://dea.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Union Budget 2026-27, Budget at a Glance (capital expenditure Rs 12,21,821 crore; effective capex Rs 17,14,523 crore), via ORF",
+      "retrieved": "2026-10-24",
+      "url": "https://www.orfonline.org/expert-speak/union-budget-2026-27-spending-and-development-priorities"
+    },
+    {
+      "kind": "official",
+      "ref": "Union Budget 2025-26 speech (Asset Monetisation Plan 2025-30), 1 Feb 2025",
+      "retrieved": "2026-10-24",
+      "url": "https://www.indiabudget.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (NIP stems)",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "authored_by": "skill:syllabus-mapper",
+  "notes": "Built from the video curriculum chapter (subjects/08-economy/09-services-infra-investment). Facts are _shared/facts.md rows F34001-F34425. Conflicts are stated in the facts file (for example the services share depends on the GDP series).",
+  "chapter": "economy.services-infra-investment",
+  "items": [
+    {
+      "id": "services-share-f34001",
+      "kind": "fact",
+      "title": "The services sector, also called the tertiary sector, produces services rather than goods: trade, transport, banking, IT, health, education and government services.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34001",
+      "concepts": [
+        "economy.services-infra-investment.services-share.basics.sectors-definition"
+      ]
+    },
+    {
+      "id": "services-share-f34002",
+      "kind": "date",
+      "title": "Services make up over half of India's GVA: about 54% at current prices in 2025-26 in the new series with base 2022-23 (as of 2026-10).",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34002",
+      "concepts": [
+        "economy.services-infra-investment.services-share.output.gva-share"
+      ]
+    },
+    {
+      "id": "services-share-f34003",
+      "kind": "fact",
+      "title": "In national accounts, services are grouped in three: trade, hotels, transport and communication; finance, real estate and professional services; and public administration, defence and other services.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34003",
+      "concepts": [
+        "economy.services-infra-investment.services-share.basics.national-accounts-groups"
+      ]
+    },
+    {
+      "id": "services-share-f34004",
+      "kind": "fact",
+      "title": "Construction is part of the secondary (industry) sector, not services.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34004",
+      "concepts": [
+        "economy.services-infra-investment.services-share.basics.national-accounts-groups"
+      ]
+    },
+    {
+      "id": "services-share-f34005",
+      "kind": "date",
+      "title": "India's services exports reached a record USD 421.3 billion in 2025-26, up from USD 387.5 billion in 2024-25 (as of 2026-10).",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34005",
+      "concepts": [
+        "economy.services-infra-investment.services-share.exports.record-exports"
+      ]
+    },
+    {
+      "id": "services-share-f34006",
+      "kind": "date",
+      "title": "Computer, telecom and information services were USD 206.6 billion, about half of services exports in 2025-26 (as of 2026-10).",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34006",
+      "concepts": [
+        "economy.services-infra-investment.services-share.exports.record-exports"
+      ]
+    },
+    {
+      "id": "services-share-f34007",
+      "kind": "fact",
+      "title": "India has about 4.3% of world commercial services exports (WTO data for 2024).",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34007",
+      "concepts": [
+        "economy.services-infra-investment.services-share.exports.record-exports"
+      ]
+    },
+    {
+      "id": "services-share-f34008",
+      "kind": "fact",
+      "title": "Services are India's largest sector by output, but agriculture still employs more people.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34008",
+      "concepts": [
+        "economy.services-infra-investment.services-share.output.jobs-informal"
+      ]
+    },
+    {
+      "id": "services-share-f34009",
+      "kind": "fact",
+      "title": "India's growth has been called services-led: services grew large before manufacturing did, unlike East Asian economies.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34009",
+      "concepts": [
+        "economy.services-infra-investment.services-share.growth.services-led-path"
+      ]
+    },
+    {
+      "id": "services-share-f34010",
+      "kind": "date",
+      "title": "Services exports were USD 254.5 billion in 2021-22, so they grew by about two-thirds in four years (as of 2026-10).",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34010",
+      "concepts": [
+        "economy.services-infra-investment.services-share.exports.record-exports"
+      ]
+    },
+    {
+      "id": "services-share-f34011",
+      "kind": "fact",
+      "title": "India's goods trade is in deficit, but its services trade is in surplus, which helps the current account.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34011",
+      "concepts": [
+        "economy.services-infra-investment.services-share.exports.services-surplus"
+      ]
+    },
+    {
+      "id": "services-share-f34012",
+      "kind": "date",
+      "title": "Business services were USD 124.2 billion, about 29.5% of services exports in 2025-26 (as of 2026-10).",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34012",
+      "concepts": [
+        "economy.services-infra-investment.services-share.exports.record-exports"
+      ]
+    },
+    {
+      "id": "services-share-f34013",
+      "kind": "fact",
+      "title": "In the old 2011-12 series, the Economic Survey 2025-26 put the services share at 56.4% of GVA in 2025-26.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34013",
+      "concepts": [
+        "economy.services-infra-investment.services-share.output.gva-share"
+      ]
+    },
+    {
+      "id": "services-share-f34014",
+      "kind": "fact",
+      "title": "In the early 1950s, services made up under a third of India's output.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34014",
+      "concepts": [
+        "economy.services-infra-investment.services-share.output.gva-share"
+      ]
+    },
+    {
+      "id": "services-share-f34015",
+      "kind": "fact",
+      "title": "Software Technology Parks of India, set up in 1991, helped India's IT exports grow.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34015",
+      "concepts": [
+        "economy.services-infra-investment.services-share.growth.services-led-path"
+      ]
+    },
+    {
+      "id": "services-share-f34016",
+      "kind": "fact",
+      "title": "Primary activities use natural resources directly, secondary activities make goods, and tertiary activities support both with services.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34016",
+      "concepts": [
+        "economy.services-infra-investment.services-share.basics.sectors-definition"
+      ]
+    },
+    {
+      "id": "services-share-f34017",
+      "kind": "fact",
+      "title": "Some books call knowledge services such as research and IT the quaternary sector.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34017",
+      "concepts": [
+        "economy.services-infra-investment.services-share.basics.sectors-definition"
+      ]
+    },
+    {
+      "id": "services-share-f34018",
+      "kind": "fact",
+      "title": "Many services jobs in India are informal, such as small shops and street vending.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34018",
+      "concepts": [
+        "economy.services-infra-investment.services-share.output.jobs-informal"
+      ]
+    },
+    {
+      "id": "services-share-f34019",
+      "kind": "fact",
+      "title": "Global Capability Centres, offshore offices of foreign firms, are a fast-growing part of India's business services exports.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34019",
+      "concepts": [
+        "economy.services-infra-investment.services-share.exports.record-exports"
+      ]
+    },
+    {
+      "id": "services-share-f34020",
+      "kind": "fact",
+      "title": "Tourism earns foreign exchange as a services export when foreign visitors spend in India.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34020",
+      "concepts": [
+        "economy.services-infra-investment.services-share.exports.record-exports"
+      ]
+    },
+    {
+      "id": "services-share-f34021",
+      "kind": "fact",
+      "title": "The services PMI is a monthly survey that shows whether services activity is growing (above 50) or shrinking (below 50).",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34021",
+      "concepts": [
+        "economy.services-infra-investment.services-share.output.gva-share"
+      ]
+    },
+    {
+      "id": "services-share-f34022",
+      "kind": "fact",
+      "title": "Services imports were about USD 204 billion in 2025-26, giving a services surplus of over USD 200 billion.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34022",
+      "concepts": [
+        "economy.services-infra-investment.services-share.exports.services-surplus"
+      ]
+    },
+    {
+      "id": "services-share-f34023",
+      "kind": "fact",
+      "title": "Critics say services-led growth creates fewer jobs for low-skilled workers than factories do.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34023",
+      "concepts": [
+        "economy.services-infra-investment.services-share.output.jobs-informal"
+      ]
+    },
+    {
+      "id": "services-share-f34024",
+      "kind": "fact",
+      "title": "Electricity, gas and water supply are counted in industry, not services.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34024",
+      "concepts": [
+        "economy.services-infra-investment.services-share.basics.national-accounts-groups"
+      ]
+    },
+    {
+      "id": "services-share-f34025",
+      "kind": "fact",
+      "title": "Over half the output, 421 billion exported, but not construction.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34025",
+      "concepts": [
+        "economy.services-infra-investment.services-share.output.gva-share"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34101",
+      "kind": "fact",
+      "title": "Infrastructure is the basic physical system an economy runs on: roads, railways, ports, power, water and telecom, plus schools and hospitals.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34101",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.basics.infra-definition"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34102",
+      "kind": "fact",
+      "title": "India's Harmonised Master List puts infrastructure in five categories: transport and logistics, energy, water and sanitation, communication, and social and commercial infrastructure.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34102",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.basics.master-list-categories"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34103",
+      "kind": "fact",
+      "title": "Economic infrastructure, such as power and transport, helps production directly; social infrastructure, such as health and education, builds human capital.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34103",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.basics.infra-definition"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34104",
+      "kind": "fact",
+      "title": "Bharatmala Pariyojana (2017) builds highways and economic corridors; Sagarmala (2015) develops ports and coastal shipping.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34104",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.transport.national-schemes"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34105",
+      "kind": "fact",
+      "title": "UDAN (Ude Desh ka Aam Nagrik), launched in 2016, is a regional air connectivity scheme with capped fares.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34105",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.transport.national-schemes"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34106",
+      "kind": "date",
+      "title": "India's non-fossil power capacity crossed 300 GW: 300.50 GW at 31 July 2026, over 54% of total installed capacity of about 552 GW (as of 2026-10).",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34106",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.energy.non-fossil-capacity"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34107",
+      "kind": "date",
+      "title": "Solar is the largest non-fossil source at 164.59 GW, followed by wind at 58.14 GW and hydro at 57.24 GW (as of 2026-10).",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34107",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.energy.non-fossil-capacity"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34108",
+      "kind": "fact",
+      "title": "India's target is 500 GW of non-fossil power capacity by 2030.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34108",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.energy.non-fossil-capacity"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34109",
+      "kind": "fact",
+      "title": "Over half of India's installed capacity is non-fossil, but most of the electricity actually generated still comes from coal.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34109",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.energy.coal-still-largest"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34110",
+      "kind": "fact",
+      "title": "India has the world's second-largest road network, and Indian Railways is among the largest rail networks in the world.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34110",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.transport.network-and-waterways"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34111",
+      "kind": "list",
+      "title": "Social infrastructure schemes include Swachh Bharat (2014) for sanitation, PM Awas Yojana (2015) for housing and Jal Jeevan Mission (2019) for tap water.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34111",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.social.schemes-and-broadband"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34112",
+      "kind": "fact",
+      "title": "Infrastructure has a multiplier effect: building it creates jobs and demand, and using it lowers costs for every other sector.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34112",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.basics.infra-definition"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34113",
+      "kind": "fact",
+      "title": "Bio-power adds 11.75 GW and nuclear 8.78 GW to India's non-fossil capacity (31 July 2026).",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34113",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.energy.non-fossil-capacity"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34114",
+      "kind": "fact",
+      "title": "India added 55.3 GW of non-fossil capacity in 2025-26.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34114",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.energy.non-fossil-capacity"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34115",
+      "kind": "fact",
+      "title": "Inland waterways are run by the Inland Waterways Authority of India; National Waterway 1 is on the Ganga.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34115",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.transport.network-and-waterways"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34116",
+      "kind": "fact",
+      "title": "Dedicated Freight Corridors move goods trains on separate tracks, freeing passenger lines.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34116",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.transport.network-and-waterways"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34117",
+      "kind": "fact",
+      "title": "BharatNet aims to give broadband to every gram panchayat through optical fibre.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34117",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.social.schemes-and-broadband"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34118",
+      "kind": "fact",
+      "title": "PM Gati Shakti puts infrastructure projects of many ministries on one digital map for planning.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34118",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.transport.national-schemes"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34119",
+      "kind": "fact",
+      "title": "Infrastructure needs large money up front and pays back slowly, so it is often built by the government or through partnerships.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34119",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.why.money-and-logistics"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34120",
+      "kind": "fact",
+      "title": "Commercial infrastructure in the master list includes cold chains, warehouses and terminal markets.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34120",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.basics.master-list-categories"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34121",
+      "kind": "fact",
+      "title": "The non-fossil capacity of 300.50 GW is over 60% of the 2030 target of 500 GW.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34121",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.energy.non-fossil-capacity"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34122",
+      "kind": "fact",
+      "title": "India met its target of 50% non-fossil installed capacity in 2025, five years before 2030.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34122",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.energy.non-fossil-capacity"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34123",
+      "kind": "fact",
+      "title": "Poor infrastructure raises logistics costs, which makes Indian goods costlier abroad.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34123",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.why.money-and-logistics"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34124",
+      "kind": "fact",
+      "title": "Coal and lignite are still the largest single source of installed capacity.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34124",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.energy.coal-still-largest"
+      ]
+    },
+    {
+      "id": "infrastructure-sectors-f34125",
+      "kind": "fact",
+      "title": "Five boxes: move, power, water, talk, serve.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34125",
+      "concepts": [
+        "economy.services-infra-investment.infrastructure-sectors.basics.master-list-categories"
+      ]
+    },
+    {
+      "id": "ppp-models-f34201",
+      "kind": "fact",
+      "title": "A Public-Private Partnership (PPP) is a long-term contract in which a private firm builds or runs public infrastructure and shares the risks with the government.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34201",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.basics.ppp-definition"
+      ]
+    },
+    {
+      "id": "ppp-models-f34202",
+      "kind": "fact",
+      "title": "In BOT (Build-Operate-Transfer), a private firm builds the asset, runs it for a fixed concession period and then hands it back to the government.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34202",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.bot.build-operate-transfer"
+      ]
+    },
+    {
+      "id": "ppp-models-f34203",
+      "kind": "fact",
+      "title": "In BOT-Toll, the private firm collects tolls from users and bears the traffic risk.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34203",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.bot.build-operate-transfer"
+      ]
+    },
+    {
+      "id": "ppp-models-f34204",
+      "kind": "fact",
+      "title": "In BOT-Annuity, the government pays the private firm fixed annuities, so the firm bears no traffic risk.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34204",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.bot.build-operate-transfer"
+      ]
+    },
+    {
+      "id": "ppp-models-f34205",
+      "kind": "fact",
+      "title": "The Hybrid Annuity Model (HAM) for highways was approved in January 2016.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34205",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.ham.hybrid-annuity"
+      ]
+    },
+    {
+      "id": "ppp-models-f34206",
+      "kind": "fact",
+      "title": "In HAM, the government pays 40% of the project cost during construction, and the private firm raises the other 60%.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34206",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.ham.funding-split"
+      ]
+    },
+    {
+      "id": "ppp-models-f34207",
+      "kind": "fact",
+      "title": "In HAM, the private firm gets back its 60% with interest as annuities over about 15 years; the government collects the toll and bears the traffic risk.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34207",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.ham.hybrid-annuity"
+      ]
+    },
+    {
+      "id": "ppp-models-f34208",
+      "kind": "fact",
+      "title": "In EPC (Engineering, Procurement and Construction), the government pays the full cost and the contractor only builds the road.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34208",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.ham.funding-split"
+      ]
+    },
+    {
+      "id": "ppp-models-f34209",
+      "kind": "fact",
+      "title": "Viability Gap Funding (VGF), from 2006, is a grant that makes a useful but low-return PPP project viable; the Centre gives up to 20% of the project cost.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34209",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.tools.viability-gap"
+      ]
+    },
+    {
+      "id": "ppp-models-f34210",
+      "kind": "fact",
+      "title": "Under TOT (Toll-Operate-Transfer), a private firm pays the government up front for the right to collect tolls on an existing highway for a long period.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34210",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.tools.tot-swiss-airports"
+      ]
+    },
+    {
+      "id": "ppp-models-f34211",
+      "kind": "fact",
+      "title": "In BOO (Build-Own-Operate), the private firm keeps the asset; it is never transferred to the government.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34211",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.bot.other-variants"
+      ]
+    },
+    {
+      "id": "ppp-models-f34212",
+      "kind": "fact",
+      "title": "The Kelkar Committee (2015) reviewed India's PPP model and asked for fairer risk sharing between the government and private firms.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34212",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.tools.kelkar-committee"
+      ]
+    },
+    {
+      "id": "ppp-models-f34213",
+      "kind": "fact",
+      "title": "In 2020, VGF was raised for social sectors such as health and education: up to 30% from the Centre and 30% from the state or ministry.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34213",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.tools.viability-gap"
+      ]
+    },
+    {
+      "id": "ppp-models-f34214",
+      "kind": "fact",
+      "title": "In the classic VGF scheme, the sponsoring ministry or state may add another 20%, for up to 40% in total.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34214",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.tools.viability-gap"
+      ]
+    },
+    {
+      "id": "ppp-models-f34215",
+      "kind": "fact",
+      "title": "The PPP Appraisal Committee (PPPAC), chaired by the Secretary of Economic Affairs, appraises central PPP projects.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34215",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.basics.ppp-risks-appraisal"
+      ]
+    },
+    {
+      "id": "ppp-models-f34216",
+      "kind": "fact",
+      "title": "BOOT is Build-Own-Operate-Transfer: the firm owns the asset during the concession and then transfers it.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34216",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.bot.other-variants"
+      ]
+    },
+    {
+      "id": "ppp-models-f34217",
+      "kind": "fact",
+      "title": "DBFOT adds design and finance: Design-Build-Finance-Operate-Transfer.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34217",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.bot.other-variants"
+      ]
+    },
+    {
+      "id": "ppp-models-f34218",
+      "kind": "fact",
+      "title": "The Swiss Challenge method lets others beat an unsolicited private proposal before the project is awarded.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34218",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.tools.tot-swiss-airports"
+      ]
+    },
+    {
+      "id": "ppp-models-f34219",
+      "kind": "fact",
+      "title": "Airports at Delhi, Mumbai, Hyderabad and Bengaluru were built or upgraded through PPPs.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34219",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.tools.tot-swiss-airports"
+      ]
+    },
+    {
+      "id": "ppp-models-f34220",
+      "kind": "fact",
+      "title": "HAM was brought in after many BOT-Toll road projects stalled because traffic was lower than expected.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34220",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.ham.hybrid-annuity"
+      ]
+    },
+    {
+      "id": "ppp-models-f34221",
+      "kind": "fact",
+      "title": "In HAM, the government's 40% is paid in instalments linked to construction progress.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34221",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.ham.hybrid-annuity"
+      ]
+    },
+    {
+      "id": "ppp-models-f34222",
+      "kind": "fact",
+      "title": "The three main PPP risks are construction risk, traffic or demand risk, and financial risk.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34222",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.basics.ppp-risks-appraisal"
+      ]
+    },
+    {
+      "id": "ppp-models-f34223",
+      "kind": "fact",
+      "title": "In EPC, the government also bears the traffic risk, since it collects the toll.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34223",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.ham.funding-split"
+      ]
+    },
+    {
+      "id": "ppp-models-f34224",
+      "kind": "fact",
+      "title": "PPPs let the government build more without paying the full cost from the budget at once.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34224",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.basics.ppp-definition"
+      ]
+    },
+    {
+      "id": "ppp-models-f34225",
+      "kind": "fact",
+      "title": "EPC: all public. HAM: 40 public, 60 private. BOT-Toll: all private.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34225",
+      "concepts": [
+        "economy.services-infra-investment.ppp-models.ham.funding-split"
+      ]
+    },
+    {
+      "id": "invits-reits-f34301",
+      "kind": "fact",
+      "title": "A REIT (Real Estate Investment Trust) pools investors' money to own completed commercial property, such as offices and malls, that earns rent.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34301",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.basics.reit-vs-invit"
+      ]
+    },
+    {
+      "id": "invits-reits-f34302",
+      "kind": "fact",
+      "title": "An InvIT (Infrastructure Investment Trust) pools investors' money to own infrastructure assets, such as roads, power lines and pipelines, that earn tolls or fees.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34302",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.basics.reit-vs-invit"
+      ]
+    },
+    {
+      "id": "invits-reits-f34303",
+      "kind": "fact",
+      "title": "SEBI regulates both; the REIT and InvIT regulations were issued in 2014.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34303",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.sebi.units-and-income"
+      ]
+    },
+    {
+      "id": "invits-reits-f34304",
+      "kind": "fact",
+      "title": "REITs and InvITs must pay out at least 90% of their net distributable cash flows to unit holders.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34304",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.sebi.payout-and-assets"
+      ]
+    },
+    {
+      "id": "invits-reits-f34305",
+      "kind": "fact",
+      "title": "At least 80% of a REIT's or InvIT's assets must be in completed, revenue-earning projects.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34305",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.sebi.payout-and-assets"
+      ]
+    },
+    {
+      "id": "invits-reits-f34306",
+      "kind": "fact",
+      "title": "Investors buy units of the trust, which are listed and traded on stock exchanges, much like shares.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34306",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.sebi.units-and-income"
+      ]
+    },
+    {
+      "id": "invits-reits-f34307",
+      "kind": "fact",
+      "title": "India's first InvIT, IRB InvIT Fund, listed in May 2017; the first REIT, Embassy Office Parks REIT, listed in April 2019.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34307",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.milestones.listings-and-smreit"
+      ]
+    },
+    {
+      "id": "invits-reits-f34308",
+      "kind": "fact",
+      "title": "A trust has a sponsor who sets it up, a trustee who protects unit holders, and a manager who runs the investments.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34308",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.trust.structure-and-investors"
+      ]
+    },
+    {
+      "id": "invits-reits-f34309",
+      "kind": "fact",
+      "title": "InvITs help asset monetisation: the government or a developer sells finished assets to an InvIT and reuses the money for new projects.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34309",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.monetisation.pipeline"
+      ]
+    },
+    {
+      "id": "invits-reits-f34310",
+      "kind": "fact",
+      "title": "The National Monetisation Pipeline (August 2021) planned to raise about Rs 6 lakh crore from existing central assets over 2021-22 to 2024-25.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34310",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.monetisation.pipeline"
+      ]
+    },
+    {
+      "id": "invits-reits-f34311",
+      "kind": "fact",
+      "title": "NHAI and Power Grid have set up their own InvITs to monetise highways and transmission lines.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34311",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.monetisation.pipeline"
+      ]
+    },
+    {
+      "id": "invits-reits-f34312",
+      "kind": "fact",
+      "title": "SEBI's Small and Medium REIT (SM REIT) framework of 2024 covers smaller property pools of Rs 50 crore to under Rs 500 crore.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34312",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.milestones.listings-and-smreit"
+      ]
+    },
+    {
+      "id": "invits-reits-f34313",
+      "kind": "fact",
+      "title": "Monetisation does not sell ownership for ever: the assets usually return to the government after the lease or concession.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34313",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.monetisation.pipeline"
+      ]
+    },
+    {
+      "id": "invits-reits-f34314",
+      "kind": "fact",
+      "title": "Rental and toll income passes to unit holders as interest, dividend or repayment of debt.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34314",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.sebi.units-and-income"
+      ]
+    },
+    {
+      "id": "invits-reits-f34315",
+      "kind": "fact",
+      "title": "REITs let small investors earn from office rents without buying a whole building.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34315",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.basics.reit-vs-invit"
+      ]
+    },
+    {
+      "id": "invits-reits-f34316",
+      "kind": "fact",
+      "title": "Roads and power transmission are the largest asset types held by Indian InvITs.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34316",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.basics.reit-vs-invit"
+      ]
+    },
+    {
+      "id": "invits-reits-f34317",
+      "kind": "fact",
+      "title": "The REIT idea began in the United States in 1960.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34317",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.basics.reit-vs-invit"
+      ]
+    },
+    {
+      "id": "invits-reits-f34318",
+      "kind": "fact",
+      "title": "Units trade on the BSE and the NSE like shares, so prices go up and down.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34318",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.sebi.units-and-income"
+      ]
+    },
+    {
+      "id": "invits-reits-f34319",
+      "kind": "fact",
+      "title": "Developers use REITs and InvITs to free money stuck in finished projects and lower their debt.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34319",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.trust.structure-and-investors"
+      ]
+    },
+    {
+      "id": "invits-reits-f34320",
+      "kind": "fact",
+      "title": "Mutual funds, insurance companies and pension funds also invest in REITs and InvITs.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34320",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.trust.structure-and-investors"
+      ]
+    },
+    {
+      "id": "invits-reits-f34321",
+      "kind": "fact",
+      "title": "Because most cash is paid out, REITs and InvITs give steady income but grow slowly.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34321",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.sebi.units-and-income"
+      ]
+    },
+    {
+      "id": "invits-reits-f34322",
+      "kind": "fact",
+      "title": "Roads, railways, power, pipelines and telecom were the largest parts of the National Monetisation Pipeline.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34322",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.monetisation.pipeline"
+      ]
+    },
+    {
+      "id": "invits-reits-f34323",
+      "kind": "fact",
+      "title": "A unit holder owns a share of the trust, not a piece of any one building or road.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34323",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.sebi.units-and-income"
+      ]
+    },
+    {
+      "id": "invits-reits-f34324",
+      "kind": "fact",
+      "title": "REITs mostly hold office parks rented by IT and global firms.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34324",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.basics.reit-vs-invit"
+      ]
+    },
+    {
+      "id": "invits-reits-f34325",
+      "kind": "fact",
+      "title": "REIT rents, InvIT tolls; 90 paid out, 80 finished.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34325",
+      "concepts": [
+        "economy.services-infra-investment.invits-reits.sebi.payout-and-assets"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34401",
+      "kind": "fact",
+      "title": "The National Infrastructure Pipeline (NIP) is a list of infrastructure projects worth about Rs 111 lakh crore for 2019-20 to 2024-25.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34401",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.nip.definition-and-launch"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34402",
+      "kind": "fact",
+      "title": "NIP was launched on 31 December 2019, after the Prime Minister's Independence Day speech of 2019 promised Rs 100 lakh crore for infrastructure.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34402",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.nip.definition-and-launch"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34403",
+      "kind": "fact",
+      "title": "A task force led by Economic Affairs Secretary Atanu Chakraborty prepared the NIP.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34403",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.nip.definition-and-launch"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34404",
+      "kind": "fact",
+      "title": "Energy has the largest NIP share, about 24%, followed by roads at 18%, urban infrastructure at 17% and railways at 12%.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34404",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.shares.sector-shares"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34405",
+      "kind": "fact",
+      "title": "NIP funding was planned as about 39% from the Centre, 40% from the states and 21% from the private sector.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34405",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.shares.funding-split"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34406",
+      "kind": "fact",
+      "title": "NIP projects are tracked online on the India Investment Grid.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34406",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.nip.approach-and-tracking"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34407",
+      "kind": "date",
+      "title": "Budget 2026-27 sets central capital expenditure at Rs 12.22 lakh crore, about 3.1% of GDP (as of 2026-10).",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34407",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.capex.budget-figures"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34408",
+      "kind": "date",
+      "title": "Effective capital expenditure, which adds grants to states for building assets, is Rs 17.15 lakh crore in Budget 2026-27, about 4.4% of GDP (as of 2026-10).",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34408",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.capex.budget-figures"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34409",
+      "kind": "fact",
+      "title": "Central capital expenditure grew from about Rs 2 lakh crore in 2014-15 to Rs 11.21 lakh crore budgeted for 2025-26.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34409",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.capex.budget-figures"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34410",
+      "kind": "fact",
+      "title": "Capital expenditure builds assets such as roads and railways; revenue expenditure pays for running costs such as salaries and interest.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34410",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.capex.definition-vs-revenue"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34411",
+      "kind": "fact",
+      "title": "Budget 2025-26 announced a second Asset Monetisation Plan for 2025-30, aiming to raise about Rs 10 lakh crore for new projects.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34411",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.finance.monetisation-plans"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34412",
+      "kind": "fact",
+      "title": "Energy, roads, urban infrastructure and railways together make up about 70% of NIP.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34412",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.shares.sector-shares"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34413",
+      "kind": "fact",
+      "title": "The NIP began at about Rs 102 lakh crore in December 2019 and was raised to Rs 111 lakh crore in the April 2020 final report.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34413",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.nip.definition-and-launch"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34414",
+      "kind": "fact",
+      "title": "The NIP list covers thousands of projects across many sectors.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34414",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.nip.definition-and-launch"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34415",
+      "kind": "fact",
+      "title": "Public capital spending has a larger multiplier effect on growth than most revenue spending.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34415",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.capex.definition-vs-revenue"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34416",
+      "kind": "fact",
+      "title": "The first National Monetisation Pipeline (2021-22 to 2024-25) aimed at about Rs 6 lakh crore.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34416",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.finance.monetisation-plans"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34417",
+      "kind": "fact",
+      "title": "The task force also asked for reforms in contract enforcement, dispute resolution and financing to speed up projects.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34417",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.nip.approach-and-tracking"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34418",
+      "kind": "fact",
+      "title": "The National Bank for Financing Infrastructure and Development (NaBFID) was set up in 2021 to fund long-term infrastructure.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34418",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.finance.monetisation-plans"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34419",
+      "kind": "fact",
+      "title": "The Centre gives states 50-year interest-free loans for capital spending under a special assistance scheme.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34419",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.capex.budget-figures"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34420",
+      "kind": "fact",
+      "title": "Central capex rose about 11.5% in Budget 2026-27 over the 2025-26 revised estimate of Rs 10.97 lakh crore.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34420",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.capex.budget-figures"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34421",
+      "kind": "fact",
+      "title": "Projects in NIP include greenfield projects, which are new, and brownfield projects, which expand existing assets.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34421",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.nip.approach-and-tracking"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34422",
+      "kind": "fact",
+      "title": "Delays in land acquisition and approvals are a major cause of slow infrastructure projects.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34422",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.nip.approach-and-tracking"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34423",
+      "kind": "fact",
+      "title": "PM Gati Shakti, launched in 2021, helps plan NIP projects together on one digital map.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34423",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.nip.approach-and-tracking"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34424",
+      "kind": "fact",
+      "title": "The private share of NIP, 21%, is smaller than the Centre's and the states' shares.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34424",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.shares.funding-split"
+      ]
+    },
+    {
+      "id": "national-infra-pipeline-f34425",
+      "kind": "fact",
+      "title": "111 lakh crore; 24, 18, 17, 12; 39, 40, 21.",
+      "source_ref": "subjects/08-economy/09-services-infra-investment/_shared/facts.md F34425",
+      "concepts": [
+        "economy.services-infra-investment.national-infra-pipeline.shares.sector-shares"
+      ]
+    }
+  ]
+}

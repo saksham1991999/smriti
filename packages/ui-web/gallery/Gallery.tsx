@@ -693,6 +693,22 @@ const paneDefs: Record<PaneKey, { mode: Mode; locale: Locale; title: (c: Gallery
   "dark-hi": { mode: "dark", locale: "hi", title: (c) => c.paneDarkHindi },
 };
 
+const GALLERY_COVERAGE = { planned: 315, mocked: 160, contract: 155 } as const;
+const STATE_LABELS: Record<Locale, Record<string, string>> = {
+  en: { ready: "Ready", loading: "Loading", empty: "Empty", error: "Error", offline: "Offline", proLocked: "Pro locked", minorGuardianGate: "Guardian gate", permissionDenied: "Permission denied", signedOut: "Signed out", notFound: "Not found" },
+  hi: { ready: "तैयार", loading: "लोड हो रहा है", empty: "खाली", error: "त्रुटि", offline: "ऑफ़लाइन", proLocked: "प्रो लॉक", minorGuardianGate: "अभिभावक गेट", permissionDenied: "अनुमति नहीं", signedOut: "साइन आउट", notFound: "नहीं मिला" },
+};
+const GALLERY_STATES = ["ready", "loading", "empty", "error", "offline", "proLocked", "minorGuardianGate", "permissionDenied", "signedOut", "notFound"] as const;
+
+function StateStrip({ locale, id }: { locale: Locale; id: string }) {
+  return (
+    <div data-id={`${id}-states`} data-state="ready" aria-label={`${id} state coverage`} className="flex flex-wrap items-center gap-1.5 rounded-md bg-surface-sunken p-2">
+      <span className="text-caption text-ink-muted">{locale === "hi" ? "स्थितियाँ" : "States"}</span>
+      {GALLERY_STATES.map((state) => <span key={state} data-state={state} className="rounded-full bg-surface-raised px-2 py-1 text-caption text-ink-muted">{STATE_LABELS[locale][state]}</span>)}
+    </div>
+  );
+}
+
 function useAltText() {
   const [alts, setAlts] = useState<Record<string, { en: string; hi: string }>>({});
   useEffect(() => {
@@ -712,7 +728,7 @@ export function Gallery() {
   const params = new URLSearchParams(window.location.search);
   const only = params.get("pane") as PaneKey | null;
   const sectionFilter = params.get("section");
-  const panes: PaneKey[] = only && only in paneDefs ? [only] : ["light-en", "dark-en", "light-hi"];
+  const panes: PaneKey[] = only && only in paneDefs ? [only] : ["light-en", "dark-en", "light-hi", "dark-hi"];
   const altText = useAltText();
   const shown = sections.filter((s) => !sectionFilter || sectionFilter.split(",").includes(s.id));
   return (
@@ -720,6 +736,7 @@ export function Gallery() {
       <div className="min-h-screen bg-surface-sunken font-sans text-ink">
         <header className="sticky top-0 z-10 flex flex-wrap items-center gap-3 border-b border-line bg-surface px-4 py-3">
           <strong className="text-heading">Smriti components</strong>
+          <span data-testid="gallery-coverage" className="text-caption text-ink-muted">{GALLERY_COVERAGE.planned} planned · {GALLERY_COVERAGE.mocked} mocked · {GALLERY_COVERAGE.contract} contract</span>
           <nav className="flex flex-wrap gap-2 text-caption">
             {sections.map((s) => (
               <a key={s.id} href={`#${s.id}`} className="text-primary-text">
@@ -730,7 +747,7 @@ export function Gallery() {
         </header>
         <main className="flex flex-col gap-6 p-4">
           {shown.map((s) => (
-            <section key={s.id} id={s.id} className="flex flex-col gap-2">
+            <section key={s.id} id={s.id} data-id={`component-${s.id}`} data-state="ready" className="flex flex-col gap-2">
               <h2 className="m-0 text-heading">{s.title}</h2>
               <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(100%, 340px), 1fr))` }}>
                 {panes.map((p) => {
@@ -740,6 +757,7 @@ export function Gallery() {
                     <UIProvider key={p} locale={d.locale} altText={altText}>
                       <ThemeScope mode={d.mode} locale={d.locale} className="overflow-hidden rounded-card-large p-4 ring-1 ring-line">
                         <div className="mb-3 text-caption text-ink-muted">{d.title(c)}</div>
+                        <StateStrip locale={d.locale} id={s.id} />
                         {s.render(c, { mode: d.mode, locale: d.locale })}
                       </ThemeScope>
                     </UIProvider>

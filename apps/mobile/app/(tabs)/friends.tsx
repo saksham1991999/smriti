@@ -255,7 +255,7 @@ function Activity() {
                     kind="reaction"
                     icon={icon}
                     label={t(`tutor_social:SOC-01.reactions.${i}`)}
-                    count={f.reactions[r] ?? 0}
+                    count={f.reactions[r] || undefined}
                     sent={f.mine === r}
                     disabled={f.mine != null}
                     onPress={async () => {

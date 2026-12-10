@@ -72,7 +72,7 @@ export default function KeepAccount() {
       <Stack gap={16} style={styles.centre}>
         <Illustration name={pet?.species === 'dog' ? 'dog-celebrate' : 'cat-celebrate'} decorative width={200} height={200} />
         <Text variant="title" heading align="center" testID="auth17-title">
-          {kept ? t('auth:AUTH-17.kept_toast') : when ? t('auth:AUTH-17.title', { date: dateText(when, app.ui.getState().locale) }) : t('auth:AUTH-17.kept_toast')}
+          {kept ? t('auth:AUTH-17.kept_toast') : when ? t('auth:AUTH-17.title', { date: dateText(when, app.ui.getState().locale) }) : me.isError ? '' : t('auth:AUTH-17.kept_toast')}
         </Text>
         {!kept && when ? (
           <Text variant="body" align="center">

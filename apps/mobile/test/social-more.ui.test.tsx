@@ -12,6 +12,7 @@ import { startDuel } from '../src/features/social/services';
 import { provideAppForTests } from '../src/services/device';
 import { createTestApp, type TestRig } from './harness';
 import { onboardAdult } from './features.helpers';
+import { json } from '../src/dev/fake-api/http';
 
 jest.setTimeout(90_000);
 
@@ -70,6 +71,38 @@ test('SOC-09 says when there is no result yet', async () => {
   expect(await screen.findByTestId('soc09-title', {}, { timeout: 10_000 })).toHaveTextContent('No result from last week yet.');
 });
 
+/** `scope/period` for each board request the fake answered. */
+const boardRequests = (handle: jest.SpyInstance) =>
+  handle.mock.calls
+    .map(([url]) => new URL(String(url), 'http://fake.local'))
+    .filter((u) => u.pathname === '/v1/leaderboards')
+    .map((u) => `${u.searchParams.get('scope')}/${u.searchParams.get('period')}`);
+
+test('SOC-10 offers All time on the all-India board only, and asks for the week on other boards', async () => {
+  await setUp(rig);
+  const handle = jest.spyOn(rig.fake, 'handle');
+  await renderRouter(appDir, { initialUrl: '/social/leaderboards' });
+  await screen.findByTestId('soc10-rows', {}, { timeout: 10_000 });
+  expect(screen.queryByText('All time')).toBeNull();
+  await fireEvent.press(screen.getByText('All India'));
+  await fireEvent.press(await screen.findByText('All time'));
+  await fireEvent.press(screen.getByText('City'));
+  expect(screen.queryByText('All time')).toBeNull();
+  await waitFor(() => expect(boardRequests(handle)).toContain('city/week'));
+  expect(boardRequests(handle)).toContain('all_india/all_time');
+  expect(boardRequests(handle)).not.toContain('city/all_time');
+});
+
+test('SOC-09 shows no title when the result cannot load and nothing is cached', async () => {
+  await setUp(rig);
+  const handle = rig.fake.handle.bind(rig.fake);
+  jest.spyOn(rig.fake, 'handle').mockImplementation((url, init) => (new URL(url, 'http://fake.local').pathname === '/v1/leagues/result' ? Promise.resolve(json(500, { code: 'unavailable' })) : handle(url, init)));
+  await renderRouter(appDir, { initialUrl: '/social/league-result' });
+  expect(await screen.findByText('Duels need internet.', {}, { timeout: 15_000 })).toBeTruthy();
+  expect(screen.getByTestId('soc09-title')).toHaveTextContent('');
+  expect(screen.queryByText('No result from last week yet.')).toBeNull();
+});
+
 test('SOC-09 shows last week, opened from SOC-08', async () => {
   const { me } = await setUp(rig);
   rig.fake.features.socialMore.results.set(me, { first_view: true, rank: 3, result: 'promoted', tier_before: 1, tier_now: 2, tier_name: { en: 'Sprout', hi: 'अंकुर' }, week_start: '2026-10-19', xp: 120 });
@@ -100,6 +133,8 @@ test('SOC-01 friend activity with one preset reaction', async () => {
   rig.fake.features.socialMore.feed.push({ id: 'act-1', userId: ravi.id, kind: 'streak_milestone', ref: '7:2026-10-30', at: rig.clock.now });
   await renderRouter(appDir, { initialUrl: '/friends' });
   expect(await screen.findByTestId('soc01-activity-act-1', {}, { timeout: 10_000 })).toHaveTextContent(/Ravi Kumar reached a 7-day streak/);
+  // A reaction with no votes shows no count, not 0.
+  expect(within(screen.getByTestId('soc01-react-act-1-clap')).queryByText('0')).toBeNull();
   await fireEvent.press(screen.getByTestId('soc01-react-act-1-clap'));
   await waitFor(() => expect(rig.fake.log.some((l) => l.path === '/v1/social/reactions' && l.method === 'POST')).toBe(true));
 });

@@ -4,11 +4,15 @@ and the daily challenge (docs/flows/practice.md §5)."""
 from __future__ import annotations
 
 import uuid
+from typing import Any
 
 import httpx
+import pytest
 from sqlalchemy import text
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from smriti_api.core.deps import AppServices
+from smriti_api.services import question_bank as bank
 from tests.helpers import event, get_state, post_events
 from tests.practice_helpers import flags, learner, make_pro, opts
 
@@ -369,6 +373,31 @@ async def test_daily_challenge_lifecycle(
         assert board["you"]["is_you"] is True and board["you"]["correct"] is True
         mine = (await client.get("/v1/daily-challenge/today", headers=s.headers)).json()
         assert mine["result"]["rank"] is not None
+
+
+async def test_daily_challenge_media_waits_for_the_answer(
+    client: httpx.AsyncClient, content: str, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    real_find_body = bank.find_body
+
+    async def with_hint_media(session: AsyncSession, question_id: str) -> dict[str, Any] | None:
+        body = await real_find_body(session, question_id)
+        if body is not None and question_id == Q_DAILY:
+            body = {**body, "hints": [*(body.get("hints") or []), "img.fx.hint-only"]}
+        return body
+
+    monkeypatch.setattr(bank, "find_body", with_hint_media)
+    s = await learner(client, content)
+    ch = (await client.get("/v1/daily-challenge/today", headers=s.headers)).json()
+    started = (await client.post(f"/v1/daily-challenge/{ch['id']}/start", headers=s.headers)).json()
+    assert "img.fx.hint-only" not in started["media"]
+    answered = await client.post(
+        f"/v1/daily-challenge/{ch['id']}/answer",
+        json={"answer": opts("a"), "client_time_ms": 1000},
+        headers=s.headers,
+    )
+    assert answered.status_code == 200, answered.text
+    assert "img.fx.hint-only" in answered.json()["media"]
 
 
 async def test_hub_in_one_call(client: httpx.AsyncClient, content: str) -> None:

@@ -666,7 +666,7 @@ async def confirm(
                 {"u": learner},
             )
         ).one_or_none()
-        carried = set(_scopes_list(prev.scope)) - granted if prev else set()
+        carried = {s for s in _scopes_list(prev.scope) if s not in granted} if prev else set()
         granted |= carried
         row = await _write_consent(
             session,

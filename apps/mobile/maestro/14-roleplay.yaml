@@ -1,7 +1,8 @@
 # AI-21 role play inside a lesson (LES-01.16). Opens the fixture topic with a role-play card (the
 # seed pack's fx chapter, built from content/fixtures in dev), moves through the cards before it
-# without answering ("I don't know yet", "Skip task"), taps a reply chip, waits for the
-# character's answer, then leaves with [Continue lesson]. Needs the local API (or the in-app fake).
+# without answering ("I don't know yet", "Skip task"), skips the first-use demo, taps a reply
+# chip, waits for the character's answer, then leaves with [Continue lesson]. Needs the local API
+# (or the in-app fake).
 appId: ${APP_ID}
 name: Role play
 ---
@@ -56,6 +57,13 @@ name: Role play
           commands:
             - tapOn:
                 id: "lesson-continue"
+- runFlow:
+    when:
+      visible:
+        id: "roleplay-demo-skip"
+    commands:
+      - tapOn:
+          id: "roleplay-demo-skip"
 - assertVisible:
     id: "roleplay-goals"
 - tapOn:

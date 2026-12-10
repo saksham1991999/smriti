@@ -1,8 +1,10 @@
+import { ApiError } from '@smriti/api-client';
 import { fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import path from 'node:path';
 
 import { FakePhotoSource } from '../src/platform/photos';
 import { provideAppForTests } from '../src/services/device';
+import { readPhotoDoubt } from '../src/services/tutor';
 import { onboardAdult } from './features.helpers';
 import { createTestApp, type TestRig } from './harness';
 
@@ -165,4 +167,17 @@ test('a failed solution retries the same message without creating a duplicate', 
   await waitFor(() => expect(screen.getByTestId('photo-answer')).toHaveTextContent(/Hint/));
   expect(ids).toHaveLength(2);
   expect(ids[1]).toBe(ids[0]);
+});
+
+test('a non-JSON error from the photo upload is an ApiError with its status', async () => {
+  await makePro();
+  const source = new FakePhotoSource();
+  const cleanup = jest.fn();
+  jest.spyOn(source, 'prepare').mockResolvedValue({ body: new Blob(['image']), uri: 'file:///fake/prepared.jpg', cleanup });
+  rig.app.deps.photos = source;
+  rig.app.deps.photoUploadFetch = async () => new Response('Bad gateway', { status: 502, headers: { 'Content-Type': 'text/plain' } });
+  const error: unknown = await readPhotoDoubt(rig.app, { uri: 'file:///fake/photo.heic' } as never, 'key-1').catch((e: unknown) => e);
+  expect(error).toBeInstanceOf(ApiError);
+  expect(error).toMatchObject({ status: 502 });
+  expect(cleanup).toHaveBeenCalledTimes(1);
 });

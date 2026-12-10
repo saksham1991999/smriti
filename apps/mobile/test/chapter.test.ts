@@ -3,9 +3,12 @@ import { InMemoryStorage, MemoryKeyValueStore, type Fetch, type FileStore } from
 import { LessonSession, uuidv7, currentCard, type LessonState } from '@smriti/lesson-core';
 
 import { ContentDownloads } from '../src/content/downloads';
+import { LABS } from '../src/content/labs';
 import { ContentRepo } from '../src/content/repo';
 import { seedPacks } from '../src/seed/generated';
 import { checkItemCount, defaultChapterChoice, preparePlacement, prepareTestOut, testOutQuestions, resetChapter, savePlacement, saveTestOut, undoTestOut, type PreparedCheck, type PreparedPlacement } from '../src/services/checks';
+import { downloadSummary } from '../src/services/downloadSummary';
+import * as labs from '../src/services/labs';
 import { saveLessonResult } from '../src/services/progress';
 import { createTestApp, nodeCrypto } from './harness';
 import { rightAnswer } from './play';
@@ -256,6 +259,15 @@ test('LRN-06 defaults to Test out until most topics are learned', () => {
 });
 
 // ── LRN-15 downloads ─────────────────────────────────────────────────────────
+
+test('ME-21 counts cached lab bytes in used, and leaves the auto (evictable) bytes alone', async () => {
+  const { app } = createTestApp();
+  await app.boot();
+  app.deps.downloads = { configured: () => true, usage: async () => ({ totalBytes: 100, limitBytes: 1000, pinnedBytes: 40 }), downloadedChapters: async () => [] } as never;
+  jest.spyOn(labs, 'simCache').mockReturnValue({ cached: async () => [{ lab: LABS[0]!, bytes: 25 }] } as never);
+  expect(await downloadSummary(app)).toMatchObject({ used: 125, limit: 1000, autoBytes: 60 });
+  app.stop();
+});
 
 function memoryFiles(): FileStore & { size(): number } {
   const m = new Map<string, Uint8Array>();

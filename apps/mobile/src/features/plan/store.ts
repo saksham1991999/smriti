@@ -60,6 +60,9 @@ export async function localPlanInput(app: SmritiApp): Promise<LocalPlanInput> {
         .filter((t) => t.hasQuickRevision && status.get(t.id)?.status === 'learned')
         .sort((a, b) => status.get(a.id)!.updated_at.localeCompare(status.get(b.id)!.updated_at))[0] ?? null);
   const topic = next ?? oldest;
+  const mode = next ? modeOf(next)! : 'quick_revision';
+  // Contract "Lesson minutes": card count of the chosen mode's bundle, 20 s a card.
+  const cards = topic ? app.deps.content.load(locale, topic.id, mode, app.examProfileId())?.bundle.cards.length : undefined;
   return {
     day: app.today(),
     goalMinutes: app.store.getState().profile?.daily_goal_minutes ?? app.ui.getState().onboarding.dailyGoalMinutes ?? 10,
@@ -67,7 +70,7 @@ export async function localPlanInput(app: SmritiApp): Promise<LocalPlanInput> {
     comebackActive: queue.plan !== null,
     secondsPerCard: secondsPerCard(stats.durations, reviews.config.comeback),
     // Whole minutes, at least 1; 5 with no bundle on the device (contract "Lesson minutes").
-    newTopic: topic ? { topicId: topic.id, minutes: Math.max(1, Math.round(topic.minutes ?? 5)), mode: next ? modeOf(next)! : 'quick_revision' } : null,
+    newTopic: topic ? { topicId: topic.id, minutes: cards === undefined ? 5 : Math.max(1, Math.round((cards * 20) / 60)), mode } : null,
     drill: null,
     mock: null,
     dailyChallengeOpen: false,

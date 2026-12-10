@@ -56,7 +56,7 @@ function Invite() {
 
   const v = preview.data;
   // Once added, the refetched preview says `already_friends`: the added person stays on screen.
-  const state: Outcome | 'ok' | null = added ? 'ok' : (outcome ?? (preview.isError ? 'invalid' : v ? (v.state === 'ok' && !v.inviter ? 'invalid' : v.state) : null));
+  const state: Outcome | 'ok' | null = added ? 'ok' : (outcome ?? (preview.isError ? null : v ? (v.state === 'ok' && !v.inviter ? 'invalid' : v.state) : null));
   const person = added ?? v?.inviter ?? null;
   const done = added ? t('tutor_social:SOC-04.added_toast', { name: personName(added, t) }) : null;
   const footer = done ? (
@@ -68,7 +68,8 @@ function Invite() {
   return (
     <Screen testID="SOC-04-invite" footer={footer}>
       <BackHeader title={t('tutor_social:SOC-04.title')} backLabel={t('ui:common.back')} onBack={() => (router.canGoBack() ? router.back() : friends())} />
-      {state === null ? <Spinner label={t('tutor_social:SOC-04.title')} /> : null}
+      {state === null && !preview.isError ? <Spinner label={t('tutor_social:SOC-04.title')} /> : null}
+      {state === null && preview.isError ? <Banner tone="offline" icon="WifiSlash" text={t('tutor_social:SOC-15.offline')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void preview.refetch() }} testID="invite-offline" /> : null}
       {state === 'self' || state === 'already_friends' || state === 'invalid' ? (
         <EmptyState
           illustration="ui-search-empty"

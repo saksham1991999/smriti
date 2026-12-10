@@ -6,6 +6,8 @@ import { json } from './http';
 
 type Prefs = components['schemas']['NotificationPrefs'];
 const adultOnly = ['smart_timing', 'streak_saver', 'pet_plant_nudges', 'sleep_review', 'news'];
+// The API's bool fields read these as true. shortcut: only these spellings, add others when an API test needs them.
+const isOn = (v: unknown) => v === true || v === 1 || (typeof v === 'string' && ['1', 'true'].includes(v.toLowerCase()));
 
 export class NotificationPrefsFake implements FeatureModule {
   readonly rows = new Map<string, Prefs>();
@@ -23,7 +25,7 @@ export class NotificationPrefsFake implements FeatureModule {
       quiet_end: '07:00:00', school_hours: minor, focus_until: null, paused: false, adult_only: adultOnly,
     } satisfies Prefs;
     if (req.method === 'PATCH') {
-      if (minor && (adultOnly.some((k) => req.body[k] === true) || req.body.school_hours === false)) return json(403, { code: 'not_allowed_for_minors' });
+      if (minor && (adultOnly.some((k) => isOn(req.body[k])) || req.body.school_hours === false)) return json(403, { code: 'not_allowed_for_minors' });
       Object.assign(prefs, req.body);
     } else if (req.method !== 'GET') return null;
     this.rows.set(req.user.id, prefs);

@@ -11,6 +11,7 @@ import pytest
 from arq import Retry
 from smriti_api.core.config import AppEnv
 from smriti_api.schemas.sync import SyncEventIn
+from smriti_api.services import accounts
 from smriti_api.services.jobs import QUEUE_BY_JOB, QUEUES, JobDeps, arq_queue_name
 from smriti_api.services.sync import apply_batch
 from sqlalchemy import text
@@ -186,7 +187,7 @@ async def test_merge_worker_retries_transient_errors(monkeypatch: pytest.MonkeyP
     async def fail(_deps: object, _merge_id: str) -> dict[str, Any]:
         raise RuntimeError("temporary failure")
 
-    monkeypatch.setattr(jobs.accounts, "merge_guest_job", fail)
+    monkeypatch.setattr(accounts, "merge_guest_job", fail)
     with pytest.raises(Retry):
         await jobs.merge_guest({"deps": object(), "job_try": 1}, "merge")
     with pytest.raises(RuntimeError, match="temporary failure"):
@@ -272,14 +273,13 @@ async def test_merge_sweeper_recovers_stale_transient_attempts_only(
     assert (str(transient), f"merge_guest:{transient}:retry:3") in queue.calls
     assert all(arg not in {str(recent), str(permanent), str(exhausted)} for arg, _ in queue.calls)
     async with deps.db.admin_tx() as session:
-        states = dict(
-            (
-                await session.execute(
-                    text("select id, status from app.account_merges where id = any(:ids)"),
-                    {"ids": [running, transient, recent, permanent, exhausted]},
-                )
-            ).all()
-        )
+        rows = (
+            await session.execute(
+                text("select id, status from app.account_merges where id = any(:ids)"),
+                {"ids": [running, transient, recent, permanent, exhausted]},
+            )
+        ).all()
+        states = {row.id: row.status for row in rows}
     assert states == {
         running: "queued",
         transient: "queued",

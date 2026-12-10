@@ -47,8 +47,11 @@ export class AccountFakes implements FeatureModule {
       return json(200, me);
     }
     if (p !== '/v1/account/deletion') return null;
-    if (u.isAnonymous) return problem(401, 'login_required');
     if (m === 'POST') {
+      // As the API: a scheduled account gets 409 first (current_user), then a guest gets 401 (signed_in).
+      const held = this.scheduled.get(u.id);
+      if (held) return problem(409, 'account_deletion_scheduled', { scheduled_for: new Date(held).toISOString() });
+      if (u.isAnonymous) return problem(401, 'login_required');
       if (this.staleSignIn) {
         this.staleSignIn = false;
         return problem(401, 'reauth_required');

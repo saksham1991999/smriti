@@ -24,6 +24,7 @@ import { buildSeedPack, variantSeedSpecs } from "./seed.js";
 import { buildSiteIndex, SITE_INDEX_KEY } from "./site-index.js";
 import { generateSql } from "./sql.js";
 import { type ObjectStore } from "./store.js";
+import { buildFormulaIndex, formulaIndexPath } from "./formula-index.js";
 
 export interface PublishOptions {
   repoRoot: string;
@@ -235,6 +236,13 @@ export async function publish(opts: PublishOptions): Promise<PublishReport> {
       const paths = manifestPaths(plan.profileId, locale, m.hash);
       await store.put("content", paths.archived, m.bytes, { contentType: JSON_TYPE, immutable: true });
       await store.put("content", paths.current, m.bytes, { contentType: JSON_TYPE, immutable: false });
+      const formulaIndex = buildFormulaIndex(plan, locale, built.get(locale) ?? new Map());
+      await store.put(
+        "content",
+        formulaIndexPath(plan.profileId, locale),
+        Buffer.from(`${JSON.stringify(formulaIndex)}\n`, "utf8"),
+        { contentType: JSON_TYPE, immutable: false },
+      );
       recordManifest(history, key, m.hash, m.manifest.version, now);
       manifestReport.push({ exam_profile: plan.profileId, locale, version: m.manifest.version, hash: m.hash, path: paths.archived });
       const byProfile = manifestsByLocale.get(locale) ?? new Map();

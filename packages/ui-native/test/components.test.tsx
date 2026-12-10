@@ -431,6 +431,11 @@ describe("feedback and overlays", () => {
     await fireEvent.press(screen.getByRole("button", { name: "Add to formula vault" }));
     expect(onAdd).toHaveBeenCalled();
   });
+
+  it("FormulaBox keeps a readable fallback when KaTeX SVG is unavailable", async () => {
+    await renderUI(<FormulaBox latex="a/b" label="a over b" />);
+    expect(screen.getByText("a over b")).toBeTruthy();
+  });
 });
 
 describe("navigation", () => {

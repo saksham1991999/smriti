@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import katex from "katex";
 import type { ReactElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 import { iconNames } from "@smriti/tokens/ui";
@@ -269,6 +270,15 @@ describe("cards", () => {
     expect(container.querySelector(".katex")).not.toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Add to formula vault" }));
     expect(onAdd).toHaveBeenCalled();
+  });
+
+  it("FormulaBox keeps a readable fallback when typesetting is unavailable", () => {
+    const renderToString = vi.spyOn(katex, "renderToString").mockImplementation(() => {
+      throw new Error("renderer unavailable");
+    });
+    wrap(<FormulaBox latex="" label="a readable formula" />);
+    expect(screen.getByRole("img", { name: "a readable formula" })).toHaveTextContent("a readable formula");
+    renderToString.mockRestore();
   });
 });
 

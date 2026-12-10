@@ -63,6 +63,10 @@ describe("publishing the fixture course to a local folder", () => {
       expect(song).toMatchObject({ minutes: 1, cover: "img.chapter-a.fx-hook" });
       expect(typeof song.title).toBe("string");
       expect(a.activities[0].cover).not.toBeNull();
+
+      const formulaIndex = readJson(join(out, "indexes", "formulas", `fx-exam-2027.${locale}.json`));
+      expect(formulaIndex).toMatchObject({ schema: "formula-index@1", exam_profile: "fx-exam-2027", locale });
+      expect(Array.isArray(formulaIndex.formulas)).toBe(true);
     }
 
     // An activity bundle carries its items localised; a song carries only this locale's version.

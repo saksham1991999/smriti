@@ -12,6 +12,7 @@ export interface FakePayLink {
   expiresAt: number;
   status: "open" | "paid" | "cancelled";
   startedAt?: number;
+  approved?: boolean;
 }
 
 const PRICE = 9900;
@@ -28,12 +29,13 @@ export function createChildPayHandlers(o: { url: (p: string) => string; now: () 
       const found = lookup(params.token);
       if (!found) return o.problem(404, "not_found");
       const { link, user } = found;
-      if (link.status === "open" && link.startedAt) {
-        // ponytail: Pro turns on at the first view after checkout starts, even after a declined test payment; a real decline needs the API.
+      if (link.status === "open" && link.approved) {
+        // ponytail: Pro turns on at the first view after the test approve step; a real decline needs the API.
         user.entitlement = { plan: "pro", pro_until: new Date(o.now() + 30 * 86_400_000).toISOString(), status: "active", is_intro: !user.introClaimed, source: "razorpay", cancel_at_period_end: false };
         user.introClaimed = true;
         user.version += 1;
         delete link.startedAt;
+        delete link.approved;
         o.save();
       }
       const status = link.status !== "open" ? link.status : link.expiresAt <= o.now() ? "expired" : user.entitlement.plan === "pro" ? "already_pro" : "open";
@@ -69,6 +71,15 @@ export function createChildPayHandlers(o: { url: (p: string) => string; now: () 
         then_paise: PRICE,
       };
       return HttpResponse.json(out);
+    }),
+    // The local test approve step (rzp_test_fake) plays Razorpay's activation webhook; the next view grants Pro.
+    http.post(o.url("/v1/dev/billing/approve"), async ({ request }) => {
+      const body = (await request.json()) as { link_token?: string };
+      const found = lookup(body.link_token);
+      if (!found?.link.startedAt) return o.problem(404, "not_found");
+      found.link.approved = true;
+      o.save();
+      return HttpResponse.json({});
     }),
   ];
 }

@@ -296,6 +296,10 @@ export interface TextFieldContract extends BaseProps {
   keyboard?: "default" | "email" | "numeric";
   /** Called when the keyboard's return key is pressed (single-line fields). */
   onSubmit?: () => void;
+  /** Browser and native autofill hint for account fields. */
+  autoComplete?: "email" | "name" | "off";
+  /** Optional ID for the input when an existing automation contract names the control. */
+  inputTestID?: string;
 }
 
 // ---------- Containers ----------

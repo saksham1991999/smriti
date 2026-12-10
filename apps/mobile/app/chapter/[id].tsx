@@ -1,4 +1,4 @@
-import { Button, Card, Chip, Icon, IconButton, Illustration, PressableScale, ProgressBar, Sheet, Text, Toast, useTheme } from '@smriti/ui-native';
+import { Button, Card, Chip, EmptyState, Icon, IconButton, Illustration, PressableScale, ProgressBar, Sheet, Text, Toast, useTheme } from '@smriti/ui-native';
 import { subjectArtName, type IconName } from '@smriti/tokens/ui';
 import { router, useFocusEffect, useLocalSearchParams, type Href } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -57,6 +57,7 @@ export default function Chapter() {
     return (
       <Screen testID="LRN-02">
         <IconButton icon="CaretLeft" label={t('ui:common.back')} onPress={back} />
+        <EmptyState illustration="ui-search-empty" text={`${t('learn:WEB-01.not_found_title')}. ${t('learn:WEB-01.not_found_body')}`} action={{ label: t('learn:WEB-01.not_found_action'), onPress: back }} testID="chapter-not-found" />
       </Screen>
     );
   }

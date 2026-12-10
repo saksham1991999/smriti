@@ -86,9 +86,10 @@ export default function Memory() {
         </Card>
       ) : null}
       {rescue ? <Button variant="secondary" icon="Timer" label={t('memory_labs:MEM-01.rescue')} onPress={() => router.push({ pathname: '/review', params: { kind: 'rescue' } })} testID="mem-rescue" /> : null}
-      {/* Decks (MEM-07), Techniques and the focus timer (MEM-28) have no mobile screen yet, so their rows stay out. */}
+      {/* Techniques and the focus timer (MEM-28) still have no mobile screen, so their rows stay out. */}
       {!app.isLittleLearner() ? (
         <SettingsGroup>
+          <SettingsRow title={t('memory_labs:MEM-01.tool_decks')} icon="Cards" onPress={() => router.push('/decks' as Href)} testID="mem-decks" />
           <SettingsRow title={t('memory_labs:MEM-01.tool_palace')} icon="House" onPress={() => router.push('/palace' as Href)} testID="mem-palace" />
           <SettingsRow title={t('memory_labs:MEM-01.tool_metacog')} icon="Brain" onPress={() => router.push('/insights' as Href)} testID="mem-insights" />
         </SettingsGroup>

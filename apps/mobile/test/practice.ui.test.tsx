@@ -78,6 +78,15 @@ test('practice hub, mocks and a tutor answer through the screens', async () => {
   expect(answer).toHaveTextContent(/\[fake\] Explain a topic/);
 });
 
+test('tutor explains offline state and keeps a retry action visible', async () => {
+  await onboard(rig);
+  rig.network.set(false);
+  await renderRouter(appDir, { initialUrl: '/tutor' });
+  await screen.findByTestId('AI-02');
+  expect(screen.getByTestId('tutor-offline')).toBeTruthy();
+  expect(screen.getByText('Try again')).toBeTruthy();
+});
+
 test('history reports a partial failure and shows the empty state after retry succeeds', async () => {
   await onboard(rig);
   const handle = rig.fake.handle.bind(rig.fake);

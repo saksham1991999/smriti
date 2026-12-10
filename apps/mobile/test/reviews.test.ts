@@ -51,6 +51,18 @@ test('a due content card is queued, shown from the bundle, rated and sent', asyn
   app.stop();
 });
 
+test('a content card with no text and no back is not shown; one with only a back takes the topic name', async () => {
+  const { app } = createTestApp();
+  await app.boot();
+  const s = new SrsScheduler({ enableFuzz: false });
+  const bare = s.newCard('c:fx.chapter-a.topic-a:dd:01', 0);
+  const onlyBack = s.newCard('c:fx.chapter-a.topic-a:dd:02', 0);
+  jest.spyOn(app.deps.content, 'load').mockReturnValue({ bundle: { cards: [{ id: 'fx.chapter-a.topic-a:dd:01' }, { id: 'fx.chapter-a.topic-a:dd:02', body: 'Only a back' }], questions: {}, mnemonics: {}, topic: { name: 'Fixture topic' } } } as never);
+  expect(await cardFace(app, bare)).toBeNull();
+  expect(await cardFace(app, onlyBack)).toMatchObject({ kind: 'content', front: 'Fixture topic', back: 'Only a back' });
+  app.stop();
+});
+
 test('review cards queued by placement show readable questions, summaries and formulas', async () => {
   const { app, clock } = createTestApp();
   await app.boot();

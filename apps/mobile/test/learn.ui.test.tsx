@@ -3,10 +3,15 @@
  * the dev fake API and in-memory storage.
  */
 import { SrsScheduler } from '@smriti/app-core';
-import { act, fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
+import { UIProvider } from '@smriti/ui-native';
+import { render } from '@testing-library/react-native';
+import { act, fireEvent, renderRouter, screen, waitFor, within } from 'expo-router/testing-library';
 import path from 'node:path';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { AppProvider } from '../src/services/context';
 import { provideAppForTests } from '../src/services/device';
+import { DownloadSheet } from '../src/ui/ChapterSheets';
 import { createTestApp, type TestRig } from './harness';
 
 jest.setTimeout(60_000);
@@ -157,4 +162,27 @@ test('MEM-03 Undo drops the last rating before it reaches the outbox', async () 
   await fireEvent.press(within(await screen.findByTestId('review-rate', {}, { timeout: 10_000 })).getAllByRole('button')[2]!);
   await screen.findByTestId('MEM-04', {}, { timeout: 10_000 });
   await until(async () => (await rated()).length === 2);
+});
+
+test('LRN-15: [Manage downloads] is hidden while a chapter downloads', async () => {
+  await rig.app.boot();
+  rig.app.deps.downloads = {
+    configured: () => true,
+    plan: async () => ({ scope: 'chapter', state: 'not_downloaded', lessons: 2, totalBytes: 1000, missingBytes: 1000 }),
+    usage: async () => ({ totalBytes: 0, limitBytes: 10_000_000, pinnedBytes: 0 }),
+    download: () => new Promise(() => undefined),
+  } as never;
+  await render(
+    <SafeAreaProvider initialMetrics={{ frame: { x: 0, y: 0, width: 390, height: 844 }, insets: { top: 0, left: 0, right: 0, bottom: 0 } }}>
+      <AppProvider app={rig.app}>
+        <UIProvider mode="light">
+          <DownloadSheet open onOpenChange={() => undefined} chapter={{ id: CHAPTER } as never} subject={{ id: 'fx.subject', name: 'Fixture subject', chapters: [] } as never} onToast={() => undefined} />
+        </UIProvider>
+      </AppProvider>
+    </SafeAreaProvider>,
+  );
+  expect(await screen.findByTestId('download-manage')).toBeTruthy();
+  await waitFor(() => expect(screen.getByTestId('download-start')).not.toBeDisabled());
+  await fireEvent.press(screen.getByTestId('download-start'));
+  await waitFor(() => expect(screen.queryByTestId('download-manage')).toBeNull());
 });

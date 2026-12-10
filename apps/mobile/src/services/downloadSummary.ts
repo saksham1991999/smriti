@@ -25,5 +25,6 @@ export async function downloadSummary(app: SmritiApp): Promise<DownloadSummary |
   const locales: readonly ('en' | 'hi')[] = both ? ['en', 'hi'] : [app.ui.getState().locale];
   const usage = await downloads.usage();
   const [chapters, labs] = await Promise.all([downloads.downloadedChapters(locales, app.examProfileId()), simCache(app).cached(LABS)]);
-  return { used: usage.totalBytes, limit: usage.limitBytes, autoBytes: Math.max(0, usage.totalBytes - usage.pinnedBytes), chapters, labs };
+  // Labs live in SimCache files, not in the download manager's usage.
+  return { used: usage.totalBytes + labs.reduce((n, l) => n + l.bytes, 0), limit: usage.limitBytes, autoBytes: Math.max(0, usage.totalBytes - usage.pinnedBytes), chapters, labs };
 }

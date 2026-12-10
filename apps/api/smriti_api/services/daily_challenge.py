@@ -181,7 +181,7 @@ async def _view(
         started_at=started_at,
         result=result,
         solution=solution,
-        media=await bank.resolve_media(session, [body] if body is not None else []),
+        media=await bank.resolve_media(session, [x for x in (question, solution) if x is not None]),
         math=await bank.resolve_math(
             session, [row.question_id] if body is not None else [], [question, solution]
         ),

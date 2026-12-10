@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const simsDir = resolve(process.argv[3] ?? join(here, "..", "..", "..", "sims"));
-const out = resolve(process.argv[2] ?? join(here, "..", "public", "sims"));
+const out = resolve(process.argv[2] || join(here, "..", "public", "sims"));
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out, { recursive: true });
 
@@ -22,7 +22,7 @@ for (const id of readdirSync(simsDir).sort()) {
   if (id.startsWith("_") || !existsSync(join(simsDir, id, "manifest.json"))) continue;
   const dir = join(simsDir, id);
   const m = JSON.parse(readFileSync(join(dir, "manifest.json"), "utf8"));
-  if (m.id !== id || !/^[0-9A-Za-z.+-]+$/.test(String(m.version))) throw new Error(`sim ${id}: id or version (${m.version}) is not a safe folder name`);
+  if (m.id !== id || !/^(?=.*[0-9A-Za-z])[0-9A-Za-z.+-]+$/.test(String(m.version))) throw new Error(`sim ${id}: id or version (${m.version}) is not a safe folder name`);
   if (!m.licence || /(^|-)nc(-|$)/i.test(m.licence)) throw new Error(`sim ${id}: licence ${m.licence} is not allowed`);
   if (!existsSync(join(dir, "dist", "index.html"))) {
     const r = spawnSync("npx", ["vite", "build"], { cwd: dir, stdio: "inherit" });

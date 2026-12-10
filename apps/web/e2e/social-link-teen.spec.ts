@@ -19,6 +19,7 @@ for (const locale of ["en", "hi"] as Locale[]) {
     await expect(page.getByTestId("set-14-empty")).toBeVisible();
 
     await page.getByTestId("set-14-add-child").click();
+    await page.getByTestId("set-18-teen").click();
     await expect(page).toHaveURL(/\/parent\/link$/);
     await expect(page.getByTestId("set-18")).toBeVisible();
     // An email that isn't one can't be sent.

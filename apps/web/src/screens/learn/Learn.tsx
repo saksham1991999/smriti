@@ -6,7 +6,7 @@ import { useState } from "react";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { lessonAccess } from "@smriti/app-core";
-import { Button, Card, Chip, ChoiceChips, Dialog, Icon, ProgressBar, ProgressRing, Text, TopBar } from "@smriti/ui-web";
+import { Button, Card, Chip, ChoiceChips, Dialog, EmptyState, Icon, ProgressBar, ProgressRing, Text, TopBar } from "@smriti/ui-web";
 import { TutorButton } from "../tutor/TutorButton";
 import { useServices } from "../../boot/context";
 import { resetChapter, usePreparedCheck } from "../../lib/checks";
@@ -56,7 +56,14 @@ export function SubjectScreen() {
           value={[filter]}
           onChange={(v) => setFilter(v[0] ?? "all")}
         />
-        {shown.length === 0 && <Text tone="muted">{t("learn:LRN-01.empty_filter")}</Text>}
+        {shown.length === 0 && (
+          <EmptyState
+            illustration="ui-search-empty"
+            text={t("learn:LRN-01.empty_filter")}
+            action={filter === "all" ? { label: t("ui:common.back"), onPress: back } : { label: t("learn:LRN-01.filters.1"), onPress: () => setFilter("all") }}
+            testID="subject-empty"
+          />
+        )}
         {units.map((unit) => (
           // Grouped by unit; the manifest carries unit ids but no unit names yet, so no unit heading shows.
           <section key={unit} className="flex flex-col gap-2">

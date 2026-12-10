@@ -53,6 +53,7 @@ export default function Subject() {
     return (
       <Screen testID="LRN-01">
         <IconButton icon="CaretLeft" label={t('ui:common.back')} onPress={back} />
+        <EmptyState illustration="ui-search-empty" text={`${t('learn:WEB-01.not_found_title')}. ${t('learn:WEB-01.not_found_body')}`} action={{ label: t('learn:WEB-01.not_found_action'), onPress: back }} testID="subject-not-found" />
       </Screen>
     );
   }

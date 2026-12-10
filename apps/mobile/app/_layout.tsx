@@ -1,6 +1,7 @@
 import { AppStoreProvider } from '@smriti/app-core/react';
 import type { ExamKey } from '@smriti/tokens';
-import { UIProvider } from '@smriti/ui-native';
+import type { ScreenDescriptor } from '@smriti/tokens/ui';
+import { ScreenFrame, UIProvider } from '@smriti/ui-native';
 import { smritiFonts } from '@smriti/ui-native/fonts';
 import { hashKey, useQueryClient } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
@@ -30,6 +31,22 @@ const resolveAsset = (name: string) => bundledIllustrations[name];
 // 3D icon loops come from the content CDN ({CDN}/c/assets/{sha256}.webp); without a CDN the stills show.
 const cdn = readClientEnv().CDN_BASE_URL;
 const contentBaseUrl = cdn ? `${cdn.replace(/\/$/, '')}/c/` : undefined;
+const SHELL_DESCRIPTOR: ScreenDescriptor = {
+  id: 'MOBILE-SHELL',
+  area: 'Shared chrome',
+  phase: '1',
+  route: '/learn',
+  primaryAction: 'Navigate to a learning area',
+  entryRoutes: ['/'],
+  exitRoutes: ['/learn', '/labs', '/practice', '/me'],
+  platforms: ['mobile'],
+  locales: ['en', 'hi'],
+  localeKeys: [],
+  states: { ready: 'required', loading: 'optional', empty: 'optional', error: 'optional', offline: 'optional', proLocked: 'optional', minorGuardianGate: 'optional', permissionDenied: 'optional', signedOut: 'optional', notFound: 'optional' },
+  deepLinks: [],
+  analyticsEvents: [],
+  assetSlots: ['neutral', 'pet'],
+};
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts(smritiFonts);
@@ -102,16 +119,18 @@ function Themed({ variant }: { variant: ExamKey }) {
   const mode = pref === 'system' ? (system === 'dark' ? 'dark' : 'light') : pref;
   return (
     <UIProvider mode={mode} exam={variant} locale={locale} resolveAsset={resolveAsset} contentBaseUrl={contentBaseUrl}>
-      <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
-      <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
-        <Stack.Screen name="lesson/[topicId]" options={{ gestureEnabled: false, animation: 'slide_from_bottom' }} />
-        <Stack.Screen name="sign-in" options={{ presentation: 'transparentModal', animation: 'fade' }} />
-        <Stack.Screen name="paywall" options={{ presentation: 'modal' }} />
-      </Stack>
-      <TimeLimitGuard />
-      <DeletionGuard />
-      {/* SOC-20: a friend's live duel invite, over the tabs but never over a quiet screen. */}
-      <DuelInviteHost />
+      <ScreenFrame descriptor={SHELL_DESCRIPTOR} state="ready" testID="mobile-shell">
+        <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
+        <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
+          <Stack.Screen name="lesson/[topicId]" options={{ gestureEnabled: false, animation: 'slide_from_bottom' }} />
+          <Stack.Screen name="sign-in" options={{ presentation: 'transparentModal', animation: 'fade' }} />
+          <Stack.Screen name="paywall" options={{ presentation: 'modal' }} />
+        </Stack>
+        <TimeLimitGuard />
+        <DeletionGuard />
+        {/* SOC-20: a friend's live duel invite, over the tabs but never over a quiet screen. */}
+        <DuelInviteHost />
+      </ScreenFrame>
     </UIProvider>
   );
 }

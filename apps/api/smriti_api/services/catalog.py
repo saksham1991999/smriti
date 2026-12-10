@@ -306,7 +306,7 @@ def resolve_local_file(settings: Settings, rel_path: str) -> Path | str:
     key = path.relative_to(root).as_posix()
     if settings.cdn_base_url:
         base = settings.cdn_base_url.rstrip("/")
-        return f"{base}/{key}" if key.startswith("assets/") else f"{base}/c/{key}"
+        return f"{base}/{key}" if key.startswith(("assets/", "sims/")) else f"{base}/c/{key}"
     raise ApiError(
         404,
         "content_file_missing",

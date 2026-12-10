@@ -57,7 +57,8 @@ export async function queuedPhoto(app: SmritiApp): Promise<QueuedPhoto | null> {
 /** Keeps the re-encoded copy of `photo` (photos.ts `prepare`), never the picker's original file. */
 export async function queuePhoto(app: SmritiApp, photo: PickedPhoto, key: string, copy: CopyPhoto = copyToDocuments): Promise<QueuedPhoto | null> {
   const prev = await queuedPhoto(app);
-  if (prev && prev.source === photo.uri) return prev;
+  // The restore flow passes the already-copied photo back in, so match its copy too.
+  if (prev && (prev.source === photo.uri || prev.photo.uri === photo.uri)) return prev;
   if (prev) deleteFile(prev.photo.uri);
   if (!app.deps.photos) return null;
   const prepared = await app.deps.photos.prepare(photo);

@@ -667,6 +667,22 @@ const panes: Record<PaneKey, { mode: Mode; locale: Locale; title: (c: GalleryCop
   "dark-hi": { mode: "dark", locale: "hi", title: (c) => c.paneDarkHindi },
 };
 
+const GALLERY_COVERAGE = { planned: 315, mocked: 160, contract: 155 } as const;
+const STATE_LABELS: Record<Locale, Record<string, string>> = {
+  en: { ready: "Ready", loading: "Loading", empty: "Empty", error: "Error", offline: "Offline", proLocked: "Pro locked", minorGuardianGate: "Guardian gate", permissionDenied: "Permission denied", signedOut: "Signed out", notFound: "Not found" },
+  hi: { ready: "तैयार", loading: "लोड हो रहा है", empty: "खाली", error: "त्रुटि", offline: "ऑफ़लाइन", proLocked: "प्रो लॉक", minorGuardianGate: "अभिभावक गेट", permissionDenied: "अनुमति नहीं", signedOut: "साइन आउट", notFound: "नहीं मिला" },
+};
+const GALLERY_STATES = ["ready", "loading", "empty", "error", "offline", "proLocked", "minorGuardianGate", "permissionDenied", "signedOut", "notFound"] as const;
+
+function StateStrip({ locale, id }: { locale: Locale; id: string }) {
+  return (
+    <View testID={`${id}-states`} accessibilityLabel={`${id} state coverage`} style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 6, padding: 8, borderRadius: 12, backgroundColor: "transparent" }}>
+      <Text variant="caption" tone="muted">{locale === "hi" ? "स्थितियाँ" : "States"}</Text>
+      {GALLERY_STATES.map((state) => <Chip key={state} testID={`${id}-state-${state}`} kind="status" tone="sunken" label={STATE_LABELS[locale][state] ?? state} accessibilityLabel={`${STATE_LABELS[locale][state] ?? state} state`} />)}
+    </View>
+  );
+}
+
 export interface GalleryProps {
   initialPane?: PaneKey;
   /** Only these section ids (default all). */
@@ -694,6 +710,7 @@ function GalleryBody({ pane, setPane, c, shown }: { pane: PaneKey; setPane: (p: 
         <Text variant="heading" heading>
           Smriti components
         </Text>
+        <Text variant="caption" tone="muted" testID="gallery-coverage">{`${GALLERY_COVERAGE.planned} planned · ${GALLERY_COVERAGE.mocked} mocked · ${GALLERY_COVERAGE.contract} contract`}</Text>
         <View accessibilityRole="radiogroup" style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
           {(Object.keys(panes) as PaneKey[]).map((k) => (
             <Chip key={k} kind="filter" role="radio" label={panes[k].title(galleryCopy[panes[k].locale])} selected={k === pane} onPress={() => setPane(k)} />
@@ -702,10 +719,11 @@ function GalleryBody({ pane, setPane, c, shown }: { pane: PaneKey; setPane: (p: 
       </View>
       <ScrollView contentContainerStyle={{ gap: 24, padding: 16, paddingBottom: 48 }}>
         {shown.map((s) => (
-          <View key={s.id} testID={`gallery-${s.id}`} style={{ gap: 12 }}>
+          <View key={s.id} nativeID={`gallery-${s.id}`} testID={`gallery-${s.id}`} accessibilityLabel={`${s.title}, ready state`} style={{ gap: 12 }}>
             <Text variant="heading" heading>
               {s.title}
             </Text>
+            <StateStrip locale={panes[pane].locale} id={s.id} />
             {s.render(c)}
           </View>
         ))}

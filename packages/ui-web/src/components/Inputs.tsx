@@ -174,7 +174,7 @@ export interface TextFieldProps extends TextFieldContract {
 const INPUT_MODE = { default: "text", email: "email", numeric: "decimal" } as const;
 
 /** Labelled text field (TextFieldContract), the web twin of ui-native's TextField. */
-export function TextField({ label, value, onChange, placeholder, hint, error, maxLength, multiline, lines = 3, disabled, keyboard = "default", onSubmit, testID, className }: TextFieldProps) {
+export function TextField({ label, value, onChange, placeholder, hint, error, maxLength, multiline, lines = 3, disabled, keyboard = "default", onSubmit, autoComplete, testID, inputTestID, className }: TextFieldProps) {
   const { t } = useUI();
   const id = useId();
   const messageId = `${id}-msg`;
@@ -193,12 +193,13 @@ export function TextField({ label, value, onChange, placeholder, hint, error, ma
     placeholder,
     maxLength,
     disabled,
+    autoComplete,
     "aria-invalid": error ? true : undefined,
     "aria-describedby": message ? messageId : undefined,
-    "data-testid": testID ? `${testID}-input` : undefined,
+    "data-testid": inputTestID ?? (testID ? `${testID}-input` : undefined),
   };
   return (
-    <div data-testid={testID} className={cx("flex flex-col gap-1.5", className)}>
+    <div data-testid={inputTestID ? `${testID ?? inputTestID}-field` : testID} className={cx("flex flex-col gap-1.5", className)}>
       <label htmlFor={id} className="text-label text-ink-muted">
         {label}
       </label>

@@ -231,7 +231,7 @@ const KEYBOARD = { default: "default", email: "email-address", numeric: "numeric
  * Labelled text field (TextFieldContract): label above, the field on `surfaceSunken` at radius 16,
  * a 2 px `primary` border while focused and `error` with a Warning icon and message on error.
  */
-export function TextField({ label, value, onChange, placeholder, hint, error, maxLength, multiline, lines = 3, disabled, keyboard = "default", onSubmit, testID, style }: TextFieldProps) {
+export function TextField({ label, value, onChange, placeholder, hint, error, maxLength, multiline, lines = 3, disabled, keyboard = "default", onSubmit, autoComplete, testID, inputTestID, style }: TextFieldProps) {
   const theme = useTheme();
   const { t, locale } = useUI();
   const c = theme.colors;
@@ -243,12 +243,12 @@ export function TextField({ label, value, onChange, placeholder, hint, error, ma
   const showCounter = remaining !== null && maxLength !== undefined && remaining <= Math.ceil(maxLength * 0.2);
   const message = error ?? hint;
   return (
-    <View testID={testID} style={[{ gap: 6 }, style]}>
+    <View testID={inputTestID ? `${testID ?? inputTestID}-field` : testID} style={[{ gap: 6 }, style]}>
       <Text variant="label" tone="muted" importantForAccessibility="no">
         {label}
       </Text>
       <TextInput
-        testID={testID ? `${testID}-input` : undefined}
+        testID={inputTestID ?? (testID ? `${testID}-input` : undefined)}
         value={value}
         onChangeText={onChange}
         placeholder={placeholder}
@@ -258,6 +258,7 @@ export function TextField({ label, value, onChange, placeholder, hint, error, ma
         multiline={multiline}
         keyboardType={KEYBOARD[keyboard]}
         autoCapitalize={keyboard === "email" ? "none" : "sentences"}
+        autoComplete={autoComplete}
         returnKeyType={multiline ? "default" : "done"}
         onSubmitEditing={multiline ? undefined : onSubmit}
         onFocus={() => setFocused(true)}

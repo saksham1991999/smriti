@@ -17,7 +17,10 @@ export function ReadAloudButton({ text, label, size = 44, source = 'chat', testI
   const [note, setNote] = useState<SpeakResult | null>(null);
   // The phone has one audio player: stop what this button started when it goes away or the screen blurs.
   const playing = useRef(false);
+  // Counts stops, so a stop during a read-aloud request also cuts the clip that request starts.
+  const stops = useRef(0);
   const stop = useCallback(() => {
+    stops.current += 1;
     if (playing.current) speechFor(app).out.stop();
     playing.current = false;
   }, [app]);
@@ -25,10 +28,16 @@ export function ReadAloudButton({ text, label, size = 44, source = 'chat', testI
   useFocusEffect(useCallback(() => stop, [stop]));
   if (!speechFor(app).out.available) return null;
   const play = async () => {
+    const started = stops.current;
     setBusy(true);
     const r = await readAloud(app, text).catch((): SpeakResult => 'unavailable');
-    playing.current = r === 'played';
     setBusy(false);
+    if (stops.current !== started) {
+      // The button left or lost focus while the request ran: the clip must not play here.
+      if (r === 'played') speechFor(app).out.stop();
+      return;
+    }
+    playing.current = r === 'played';
     if (r === 'played') app.track('tutor_read_aloud_played', { source });
     else setNote(r);
   };

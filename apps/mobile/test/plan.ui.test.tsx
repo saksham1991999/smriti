@@ -18,6 +18,7 @@ import { finishLesson, openLesson } from '../src/services/lessons';
 import { loadHome } from '../src/services/progress';
 import { createTestApp, type TestRig } from './harness';
 import { playToEnd } from './play';
+import { localPlanInput } from '../src/features/plan/store';
 
 jest.setTimeout(60_000);
 
@@ -86,6 +87,13 @@ test('offline: HOME-02 shows the device plan with the footer, and opens the firs
   await fireEvent.press(screen.getByTestId(`plan-start-${topic.id}`));
   expect(track).toHaveBeenCalledWith('plan_item_started', { item_kind: 'learn', position: 1 });
   await waitFor(() => expect(r.getPathname()).toBe(`/lesson/${topic.ref.topicId}`));
+});
+
+test('the offline plan minutes come from the chosen mode bundle, 20 s a card', async () => {
+  await onboard(rig);
+  const topic = (await localPlanInput(rig.app)).newTopic!;
+  const bundle = rig.app.deps.content.load('en', topic.topicId, topic.mode, rig.app.examProfileId());
+  expect(topic.minutes).toBe(Math.max(1, Math.round((bundle!.bundle.cards.length * 20) / 60)));
 });
 
 test('online: HOME-02 shows the server plan with names, the countdown and every kind', async () => {

@@ -434,8 +434,9 @@ def _flag_caps(flags: dict[str, Any]) -> dict[str, dict[Audience, int]]:
     caps: dict[str, dict[Audience, int]] = {}
     for cls, default in DEFAULT_CAPS.items():
         value = flags.get(f"notify.cap.{cls}")
+        audiences: tuple[Audience, ...] = ("adult", "teen", "child")
         caps[cls] = (
-            {a: int(value.get(a, default[a])) for a in ("adult", "teen", "child")}
+            {a: int(value.get(a, default[a])) for a in audiences}
             if isinstance(value, dict)
             else dict(default)
         )

@@ -119,7 +119,11 @@ export class ExpoNotifier implements LocalNotifier {
     this.listeners.add(listener);
     const waiting = this.queued.splice(0);
     // After the subscriber's own effect has finished (it may still be mounting the navigator).
-    if (waiting.length) setTimeout(() => waiting.forEach((t) => listener(t)), 0);
+    // Goes to whoever is subscribed at that moment; with nobody, the taps wait for the next subscriber.
+    if (waiting.length) setTimeout(() => {
+      if (this.listeners.size) waiting.forEach((t) => this.listeners.forEach((l) => l(t)));
+      else this.queued.unshift(...waiting);
+    }, 0);
     return () => void this.listeners.delete(listener);
   }
 

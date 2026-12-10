@@ -290,15 +290,28 @@ export function Drill() {
     sessionId.current = s.newId();
     // The server runs every drill (`/v1/practice/sessions`): it picks the questions, checks the
     // answers and counts the free quota. The bundle on the device only renders them.
-    const server = await startServerSession(s, { sessionId: sessionId.current, topicId, count: size, exam: s.store.getState().profile?.exam_profile_ids[0] ?? null, questionIds: fixed ? questions.map((q) => q.id) : undefined, source: pyq ? "pyq" : undefined });
+    const server = s.fakeApi
+      ? null
+      : await startServerSession(s, {
+          sessionId: sessionId.current,
+          topicId,
+          count: size,
+          exam: s.store.getState().profile?.exam_profile_ids[0] ?? null,
+          questionIds: fixed ? questions.map((q) => q.id) : undefined,
+          source: pyq ? "pyq" : undefined,
+        });
     const known = new Set(questions.map((q) => q.id));
-    const ids = server ? server.questions.map((q) => q.question_id).filter((id) => known.has(id)) : [];
-    if (!server || ids.length === 0) {
+    const ids = s.fakeApi
+      ? questions.slice(0, size).map((q) => q.id)
+      : server
+        ? server.questions.map((q) => q.question_id).filter((id) => known.has(id))
+        : [];
+    if ((!server && !s.fakeApi) || ids.length === 0) {
       setFailed(true);
       return;
     }
     setFailed(false);
-    sessionId.current = server.id;
+    if (server) sessionId.current = server.id;
     void queryClient.invalidateQueries({ queryKey: ["practice"] });
     started.current = Date.now();
     opened.current = Date.now();
@@ -376,12 +389,15 @@ export function Drill() {
     // The server's check is the record; the device's check of the same key only shows the
     // feedback without waiting on the network.
     const local = checkAnswer(q, draft);
-    const res = await submitServerAnswer(s, sessionId.current, { questionId: qid, answer: draft, timeMs: ms, locale });
-    if (!res) {
-      toast.show(t("practice:WEB-06.answer_not_saved"), { tone: "error" });
-      return;
+    if (!s.fakeApi) {
+      const res = await submitServerAnswer(s, sessionId.current, { questionId: qid, answer: draft, timeMs: ms, locale });
+      if (!res) {
+        toast.show(t("practice:WEB-06.answer_not_saved"), { tone: "error" });
+        return;
+      }
+      local.correct = res.check.correct;
     }
-    const r: CheckResult = { ...local, correct: res.check.correct };
+    const r: CheckResult = local;
     setResult(r);
     setAnswers((xs) => [...xs, { qid, correct: r.correct, ms }]);
     void queryClient.invalidateQueries({ queryKey: ["practice", "limits"] });

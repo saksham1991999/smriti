@@ -354,7 +354,7 @@ The Pet line component (DESIGN §5): 40 px pet avatar plus a bubble on `surface`
 **Copy:**
 | Key | EN | HI |
 |---|---|---|
-| Placeholder | Search topics, formulas, PYQs, labs | टॉपिक, सूत्र, PYQ, लैब खोजें |
+| Placeholder | Search topics, formulas, PYQs, labs and elements | टॉपिक, सूत्र, PYQ, लैब और तत्व खोजें |
 | Cancel | Cancel | रद्द करें |
 | Scopes | All · Topics · Formulas · PYQs · Labs · Mine | सभी · टॉपिक · सूत्र · PYQ · लैब · मेरे |
 | Recent / Clear | Recent · Clear | हाल की खोजें · मिटाएँ |

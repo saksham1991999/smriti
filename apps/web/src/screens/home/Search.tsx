@@ -1,8 +1,8 @@
 /**
  * HOME-05 global search as a command palette: topics from the content catalogue, labs from the
- * sims index and the student's decks, all searched on this device. Topics and PYQs also come from
- * the server's full-text search (`/v1/search`) when the device is online. Formulas still wait for
- * a formula index, so that scope is not offered. Analytics get the query length only.
+ * sims index and the student's memory, notes and cards, all searched on this device. Topics and PYQs also come from
+ * the server's full-text search (`/v1/search`) when the device is online. Formulas use the
+ * published locale-specific formula index. Analytics use the stable catalogue event IDs.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
@@ -14,10 +14,13 @@ import {
   EmptyState,
   Icon,
   IconButton,
+  Spinner,
   Text,
   type IconName,
 } from "@smriti/ui-web";
 import { unwrap } from "@smriti/api-client";
+import { searchElements } from "@smriti/content-schema/elements";
+import type { FormulaSearchIndex } from "@smriti/content-schema/formulas";
 import { useServices } from "../../boot/context";
 import { useCatalog } from "../../lib/content";
 import { useI18n } from "../../lib/i18n";
@@ -26,8 +29,8 @@ import { useTutorUI } from "../../lib/tutor";
 import { prefs } from "../../platform/web";
 import { useSearchUI } from "../../shell/SearchHost";
 
-type Scope = "all" | "topics" | "pyq" | "labs" | "mine";
-type Group = "topics" | "pyq" | "labs" | "mine";
+type Scope = "all" | "topics" | "formulas" | "pyq" | "labs" | "mine";
+type Group = "topics" | "formulas" | "pyq" | "labs" | "memory" | "notes";
 
 interface Hit {
   id: string;
@@ -36,6 +39,16 @@ interface Hit {
   meta: string;
   icon: IconName;
   go: () => void;
+}
+
+function jsonText(value: unknown, locale: "en" | "hi"): string {
+  if (typeof value === "string") return value;
+  if (Array.isArray(value)) return value.map((item) => jsonText(item, locale)).filter(Boolean).join(" ");
+  if (value && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    return typeof record[locale] === "string" ? record[locale] : typeof record.en === "string" ? record.en : "";
+  }
+  return "";
 }
 
 const RECENT_KEY = "search.recent";
@@ -77,6 +90,36 @@ export function SearchPalette() {
   const close = useSearchUI((x) => x.close);
   const pet = useAppStore((x) => x.pet);
   const catalog = useCatalog();
+  const loadedManifest = catalog.data ?? null;
+  const formulaIndex = useQuery({
+    queryKey: ["search", "formulas", loadedManifest?.profile ?? "none", locale],
+    enabled: !!loadedManifest,
+    retry: false,
+    staleTime: Infinity,
+    queryFn: async () => {
+      const loaded = loadedManifest as NonNullable<typeof loadedManifest>;
+      const cacheKey = `search.formulas.${loaded.profile}.${locale}`;
+      const cached = () => {
+        try {
+          const raw = prefs.get(cacheKey);
+          return raw ? (JSON.parse(raw) as FormulaSearchIndex) : null;
+        } catch {
+          return null;
+        }
+      };
+      try {
+        const response = await s.fetch(`${loaded.baseUrl}indexes/formulas/${loaded.profile}.${locale}.json`);
+        if (!response.ok) throw new Error(`formula index ${response.status}`);
+        const data = (await response.json()) as FormulaSearchIndex;
+        prefs.set(cacheKey, JSON.stringify(data));
+        return data;
+      } catch (error) {
+        const fallback = cached();
+        if (fallback) return fallback;
+        throw error;
+      }
+    },
+  });
   const sims = useQuery({
     queryKey: ["sims", "index"],
     staleTime: Infinity,
@@ -90,12 +133,21 @@ export function SearchPalette() {
       ).sims;
     },
   });
-  const decks = useQuery({ queryKey: ["decks", "local"], queryFn: () => s.storage.decks.all() });
+  const local = useQuery({
+    queryKey: ["search", "local"],
+    queryFn: async () => ({
+      decks: await s.storage.decks.all(),
+      cards: await s.storage.cards.all(),
+      notes: await s.storage.notes.all(),
+      palaces: await s.storage.palaces.all(),
+    }),
+  });
   const [query, setQuery] = useState("");
   const [debounced, setDebounced] = useState("");
   const [scope, setScope] = useState<Scope>("all");
   const [recent, setRecent] = useState(readRecent);
   const [active, setActive] = useState(0);
+  const trackedQuery = useRef("");
   const input = useRef<HTMLInputElement>(null);
   const maxRecent = s.flags.get("search.recent_max");
 
@@ -152,6 +204,18 @@ export function SearchPalette() {
                 go: () =>
                   void navigate({ to: "/learn/topic/$topicId", params: { topicId: tp.id } }),
               });
+    if (scope === "all" || scope === "formulas")
+      for (const formula of formulaIndex.data?.formulas ?? []) {
+        if (!matches([formula.title, formula.latex, formula.spoken ?? "", formula.chapter_name].join(" "), q)) continue;
+        out.push({
+          id: `formula:${formula.topic_id}:${formula.id}`,
+          group: "formulas",
+          title: formula.title,
+          meta: formula.chapter_name,
+          icon: "FileText",
+          go: () => void navigate({ to: "/learn/topic/$topicId", params: { topicId: formula.topic_id } }),
+        });
+      }
     if (server.data) {
       const seen = new Set(out.map((h) => h.id));
       // Concept hits are left out: the web app has no concept screen to open them on yet.
@@ -189,38 +253,92 @@ export function SearchPalette() {
             go: () => void navigate({ to: "/labs/$simId", params: { simId: sim.id } }),
           });
       }
+    if (scope === "all" || scope === "labs")
+      for (const element of searchElements) {
+        if (!matches(element.name_en, q) && !matches(element.symbol, q) && !String(element.z).includes(q.trim())) continue;
+        out.push({
+          id: `element:${element.z}`,
+          group: "labs",
+          title: `${element.name_en} (${element.symbol})`,
+          meta: t("learn:HOME-05.element_meta", { number: element.z }),
+          icon: "FileText",
+          go: () => void navigate({ to: "/labs" }),
+        });
+      }
     if (scope === "all" || scope === "mine")
-      for (const d of decks.data ?? [])
+      for (const d of local.data?.decks ?? [])
         if (!d.deleted_at && matches(d.title, q))
           out.push({
             id: `deck:${d.id}`,
-            group: "mine",
+            group: "memory",
             title: d.title,
             meta: t("learn:HOME-05.group_headings.5"),
             icon: "Cards",
             go: () => void navigate({ to: "/review", search: { deck: d.id } }),
           });
+    if (scope === "all" || scope === "mine")
+      for (const palace of local.data?.palaces ?? [])
+        if (!palace.deleted_at && matches(palace.name, q))
+          out.push({
+            id: `palace:${palace.id}`,
+            group: "memory",
+            title: palace.name,
+            meta: t("learn:HOME-05.group_headings.5"),
+            icon: "Cards",
+            go: () => void navigate({ to: "/review" }),
+          });
+    if (scope === "all" || scope === "mine")
+      for (const note of local.data?.notes ?? [])
+        if (!note.deleted_at && matches(note.title, q))
+          out.push({
+            id: `note:${note.id}`,
+            group: "notes",
+            title: note.title,
+            meta: t("learn:HOME-05.group_headings.6"),
+            icon: "NotePencil",
+            go: () => void navigate({ to: "/learn" }),
+          });
+    if (scope === "all" || scope === "mine")
+      for (const card of local.data?.cards ?? []) {
+        const title = jsonText(card.front, locale);
+        if (!card.deleted_at && matches(title, q))
+          out.push({
+            id: `card:${card.id}`,
+            group: "notes",
+            title,
+            meta: t("learn:HOME-05.group_headings.6"),
+            icon: "NotePencil",
+            go: () => void navigate({ to: "/learn" }),
+          });
+      }
     return out;
-  }, [debounced, scope, catalog.subjects, sims.data, decks.data, server.data, locale, navigate, t]);
+  }, [debounced, scope, catalog.subjects, formulaIndex.data, sims.data, local.data, server.data, locale, navigate, t]);
 
   useEffect(() => {
     setActive(0);
-    if (!debounced.trim()) return;
+    const normalized = debounced.trim();
+    if (!normalized) {
+      trackedQuery.current = "";
+      return;
+    }
+    const trackingKey = `${normalized}|${online}`;
+    if (trackedQuery.current === trackingKey) return;
+    trackedQuery.current = trackingKey;
     s.analytics.track("search_performed", {
-      query_length: String(Math.min(debounced.trim().length, 20)),
+      query_length: String(Math.min(normalized.length, 20)),
       result_count: hits.length,
       groups_with_results: String(new Set(hits.map((h) => h.group)).size),
       is_offline: !online,
     });
-    // Only the query changes trigger this; hits follow it.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [debounced]);
+  }, [debounced, hits, online, s]);
 
   const groups: { key: Group; title: string }[] = [
     { key: "topics", title: t("learn:HOME-05.group_headings.1") },
+    { key: "formulas", title: t("learn:HOME-05.group_headings.2") },
     { key: "pyq", title: t("learn:HOME-05.group_headings.3") },
     { key: "labs", title: t("learn:HOME-05.group_headings.4") },
-    { key: "mine", title: t("learn:HOME-05.group_headings.5") },
+    { key: "memory", title: t("learn:HOME-05.group_headings.5") },
+    { key: "notes", title: t("learn:HOME-05.group_headings.6") },
   ];
   const flat = groups.flatMap((g) =>
     hits.filter((h) => h.group === g.key).slice(0, scope === "all" ? 3 : 50),
@@ -286,6 +404,7 @@ export function SearchPalette() {
           options={[
             { value: "all", label: t("learn:HOME-05.scopes.1") },
             { value: "topics", label: t("learn:HOME-05.scopes.2") },
+            { value: "formulas", label: t("learn:HOME-05.scopes.3") },
             { value: "pyq", label: t("learn:HOME-05.scopes.4") },
             { value: "labs", label: t("learn:HOME-05.scopes.5") },
             { value: "mine", label: t("learn:HOME-05.scopes.6") },
@@ -297,6 +416,16 @@ export function SearchPalette() {
         {!online && (
           <Text variant="caption" tone="muted">
             {t("learn:HOME-05.offline")}
+          </Text>
+        )}
+        {server.isError && (
+          <Text variant="caption" tone="error">
+            {t("learn:HOME-05.error")}
+          </Text>
+        )}
+        {formulaIndex.isError && (scope === "all" || scope === "formulas") && (
+          <Text variant="caption" tone="error">
+            {t("learn:HOME-05.error")}
           </Text>
         )}
         <div className="flex min-h-0 flex-col gap-4 overflow-y-auto">
@@ -313,17 +442,18 @@ export function SearchPalette() {
                     label={t("learn:HOME-05.clear")}
                     onPress={() => {
                       setRecent([]);
+                      s.analytics.track("search_recent_cleared", {});
                       prefs.set(RECENT_KEY, null);
                     }}
                   />
                 </span>
-                {recent.map((r, i) => (
+                {recent.map((r) => (
                   <button
                     key={r}
                     type="button"
                     className="flex items-center gap-2 rounded-md px-2 py-2 text-left text-body hover:bg-surface-sunken focus-visible:outline-[3px] focus-visible:outline-primary"
                     onClick={() => {
-                      s.analytics.track("search_recent_tapped", { group: "recent", position: i });
+                      s.analytics.track("search_recent_tapped", {});
                       setQuery(r);
                     }}
                   >
@@ -333,6 +463,8 @@ export function SearchPalette() {
                 ))}
               </section>
             )
+          ) : flat.length === 0 && ((server.isPending && online && serverQuery.length >= 2) || (formulaIndex.isPending && (scope === "all" || scope === "formulas"))) ? (
+            <Spinner label={t("learn:WEB-10.search")} />
           ) : flat.length === 0 ? (
             <div data-testid="search-empty">
               <EmptyState
@@ -400,7 +532,7 @@ export function SearchPalette() {
                       size="sm"
                       label={t("learn:HOME-05.see_all", { n: total })}
                       onPress={() =>
-                        setScope(g.key === "topics" ? "topics" : g.key === "labs" ? "labs" : "mine")
+                        setScope(g.key === "topics" ? "topics" : g.key === "formulas" ? "formulas" : g.key === "pyq" ? "pyq" : g.key === "labs" ? "labs" : "mine")
                       }
                     />
                   )}

@@ -24,8 +24,9 @@ const firstVisitShown = new Set<string>();
 export function Friends() {
   const { t } = useI18n();
   const g = useSocialGate();
+  const state = g.isPending ? "loading" : g.isError ? "error" : !g.gate ? "notFound" : g.ok ? "ready" : "minorGuardianGate";
   return (
-    <div className="flex flex-col gap-4 px-4 pt-3 pb-8 min-[600px]:px-6" data-testid="soc-01">
+    <div className="flex flex-col gap-4 px-4 pt-3 pb-8 min-[600px]:px-6" data-testid="soc-01" data-id="SOC-01" data-state={state}>
       <header className="flex min-h-14 items-center gap-2">
         <h1 className="m-0 flex-1 text-title">{t("tutor_social:SOC-01.title")}</h1>
         {g.ok && <HeaderActions />}

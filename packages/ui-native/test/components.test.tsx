@@ -436,6 +436,11 @@ describe("feedback and overlays", () => {
     await renderUI(<FormulaBox latex="a/b" label="a over b" />);
     expect(screen.getByText("a over b")).toBeTruthy();
   });
+
+  it("FormulaBox names the image from the LaTeX when the label is empty", async () => {
+    await renderUI(<FormulaBox latex="a/b" label="" />);
+    expect(screen.getByRole("image").props.accessibilityLabel).toBe("a/b");
+  });
 });
 
 describe("navigation", () => {
@@ -715,5 +720,10 @@ describe("gallery", () => {
     expect(screen.getByText("स्ट्रीक के लिए 4 और रिव्यू")).toBeTruthy();
     await fireEvent.press(screen.getByRole("radio", { name: "Night Colour · English" }));
     expect(screen.getByTestId("gallery-mock")).toBeTruthy();
+  });
+
+  it("state chips speak the localized state name alone", async () => {
+    await renderUI(<Gallery initialPane="light-hi" sections={["type"]} />);
+    expect(screen.getByTestId("type-state-ready").props.accessibilityLabel).toBe("तैयार");
   });
 });

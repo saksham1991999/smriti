@@ -72,6 +72,7 @@ import {
   UIProvider,
   type Locale,
 } from "../src";
+import { Gallery } from "../gallery/Gallery";
 
 const wrap = (ui: ReactElement, locale: Locale = "en") => render(<UIProvider locale={locale} assetBaseUrl="https://cdn.example/img/">{ui}</UIProvider>);
 
@@ -776,5 +777,17 @@ describe("social and palace", () => {
     );
     expect(screen.getByText("1 left this week")).toBeInTheDocument();
     expect(screen.getByText("Done for this week.")).toBeInTheDocument();
+  });
+});
+
+describe("gallery", () => {
+  it("gives each pane its own state strip marker", () => {
+    const original = window.location.href;
+    window.history.replaceState({}, "", "/?section=type");
+    const { container } = render(<Gallery />);
+    window.history.replaceState({}, "", original);
+    for (const pane of ["light-en", "dark-en", "light-hi", "dark-hi"]) {
+      expect(container.querySelectorAll(`[data-id="type-${pane}-states"]`)).toHaveLength(1);
+    }
   });
 });

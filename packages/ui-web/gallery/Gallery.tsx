@@ -700,9 +700,9 @@ const STATE_LABELS: Record<Locale, Record<string, string>> = {
 };
 const GALLERY_STATES = ["ready", "loading", "empty", "error", "offline", "proLocked", "minorGuardianGate", "permissionDenied", "signedOut", "notFound"] as const;
 
-function StateStrip({ locale, id }: { locale: Locale; id: string }) {
+function StateStrip({ locale, id, pane }: { locale: Locale; id: string; pane: PaneKey }) {
   return (
-    <div data-id={`${id}-states`} data-state="ready" aria-label={`${id} state coverage`} className="flex flex-wrap items-center gap-1.5 rounded-md bg-surface-sunken p-2">
+    <div data-id={`${id}-${pane}-states`} data-state="ready" aria-label={`${id} state coverage`} className="flex flex-wrap items-center gap-1.5 rounded-md bg-surface-sunken p-2">
       <span className="text-caption text-ink-muted">{locale === "hi" ? "स्थितियाँ" : "States"}</span>
       {GALLERY_STATES.map((state) => <span key={state} data-state={state} className="rounded-full bg-surface-raised px-2 py-1 text-caption text-ink-muted">{STATE_LABELS[locale][state]}</span>)}
     </div>
@@ -757,7 +757,7 @@ export function Gallery() {
                     <UIProvider key={p} locale={d.locale} altText={altText}>
                       <ThemeScope mode={d.mode} locale={d.locale} className="overflow-hidden rounded-card-large p-4 ring-1 ring-line">
                         <div className="mb-3 text-caption text-ink-muted">{d.title(c)}</div>
-                        <StateStrip locale={d.locale} id={s.id} />
+                        <StateStrip locale={d.locale} id={s.id} pane={p} />
                         {s.render(c, { mode: d.mode, locale: d.locale })}
                       </ThemeScope>
                     </UIProvider>

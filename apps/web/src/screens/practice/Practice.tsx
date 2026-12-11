@@ -332,6 +332,8 @@ export function Drill() {
     const correct = list.filter((a) => a.correct).length;
     const ms = Date.now() - started.current;
     await completeServerSession(s, sessionId.current, endedBy);
+    // The fake API has no completion route: the outbox keeps the drill's time and completion (as Mixed.tsx).
+    if (s.fakeApi && list.length) await s.record("practice_session_completed", { session_id: sessionId.current, kind: pyq ? "pyq" : "drill", answered: list.length, correct, ms_total: ms });
     if (list.length) void s.planStore.getState().markDoneLocal("drill");
     void queryClient.invalidateQueries({ queryKey: ["practice"] });
     s.analytics.track("drill_completed", { session_id: sessionId.current, answered: list.length, correct, duration_ms: ms, ended_by: endedBy, free_cap: quota.unlimited ? "none" : String(quota.limit) });

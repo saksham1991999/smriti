@@ -113,6 +113,17 @@ jobs:
           version: ${{ env.UV_VERSION }}
           python-version: ${{ env.PYTHON_VERSION }}
           enable-cache: true
+      # conftest.py runs pnpm to build the fixture content when metadata.sql is missing.
+      - if: steps.apps.outputs.dirs != ''
+        uses: pnpm/action-setup@v4.1.0
+      - if: steps.apps.outputs.dirs != ''
+        uses: actions/setup-node@v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - if: steps.apps.outputs.dirs != ''
+        name: Install JS dependencies for the fixture build
+        run: pnpm install --frozen-lockfile
       - if: steps.apps.outputs.dirs != ''
         name: uv sync
         run: uv sync --all-packages --all-groups

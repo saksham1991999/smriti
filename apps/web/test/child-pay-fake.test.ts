@@ -46,6 +46,8 @@ describe("PAY-17 fake link page", () => {
     const view = async () => (await (await call("/v1/billing/child-payment-links/tok"))!.json()) as { status: string };
 
     expect((await call("/v1/billing/child-payment-links/tok/subscription", "POST"))?.status).toBe(200);
+    expect((await call("/v1/dev/billing/approve", "POST", { link_token: "tok" }))?.status).toBe(422);
+    expect((await call("/v1/dev/billing/approve", "POST", { subscription_id: "ab", link_token: "tok" }))?.status).toBe(422);
     const res = await call("/v1/dev/billing/approve", "POST", { subscription_id: "sub_other", link_token: "tok" });
     expect(res?.status).toBe(404);
     expect(await res!.json()).toEqual({ code: "subscription_not_found" });

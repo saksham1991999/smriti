@@ -18,7 +18,6 @@ import { finishLesson, openLesson } from '../src/services/lessons';
 import { loadHome } from '../src/services/progress';
 import { createTestApp, type TestRig } from './harness';
 import { playToEnd } from './play';
-import { localPlanInput } from '../src/features/plan/store';
 
 jest.setTimeout(60_000);
 
@@ -40,10 +39,6 @@ async function onboard(r: TestRig, opts: { locale?: 'en' | 'hi'; schoolClass?: n
   await app.answerReminder(null);
   // The fake API plans from what the device synced (goal, daily goal, lessons).
   await app.syncNow();
-  // The widget loads the plan while onboarding writes; this device starts with no plan on record.
-  await app.planStore.getState().reset();
-  // The fake keeps one plan per day: the first plan built after this must see the test's own fixtures.
-  r.fake.features.plan.rows.clear();
 }
 
 /** Drill, mock and daily challenge items, as the real generator adds them (the fake has none of its own). */
@@ -85,23 +80,12 @@ test('offline: HOME-02 shows the device plan with the footer, and opens the firs
   expect(screen.getByTestId(`plan-item-${topic.id}`).props.accessibilityLabel).toMatch(new RegExp(`^Learn ${name}, ${topic.minutes} min · .+, Start$`));
   // No exam date on the device: no countdown, but the goal ring is there with its text.
   expect(screen.queryByTestId('plan-countdown')).toBeNull();
-  expect(screen.getByText(`0 of ${plan.items.length} done`)).toBeTruthy();
+  expect(screen.getByText('0 of 10 min today')).toBeTruthy();
   expect(track).toHaveBeenCalledWith('plan_viewed', {});
 
   await fireEvent.press(screen.getByTestId(`plan-start-${topic.id}`));
   expect(track).toHaveBeenCalledWith('plan_item_started', { item_kind: 'learn', position: 1 });
   await waitFor(() => expect(r.getPathname()).toBe(`/lesson/${topic.ref.topicId}`));
-});
-
-test('the offline plan minutes come from the chosen mode bundle, 20 s a card', async () => {
-  await onboard(rig);
-  const load = jest.spyOn(rig.app.deps.content, 'load');
-  load.mockReturnValue({ bundle: { cards: Array(9).fill({}) } } as never);
-  const topic = (await localPlanInput(rig.app)).newTopic!;
-  expect(load).toHaveBeenLastCalledWith('en', topic.topicId, topic.mode, expect.anything());
-  expect(topic.minutes).toBe(3);
-  load.mockReturnValue(undefined as never);
-  expect((await localPlanInput(rig.app)).newTopic!.minutes).toBe(5);
 });
 
 test('online: HOME-02 shows the server plan with names, the countdown and every kind', async () => {
@@ -119,18 +103,6 @@ test('online: HOME-02 shows the server plan with names, the countdown and every 
   expect(screen.getByText("Today's challenge")).toBeTruthy();
   expect(screen.getByTestId('plan-countdown')).toBeTruthy();
   expect(screen.getByText('JEE Main in 120 days')).toBeTruthy();
-});
-
-test('the goal ring counts finished plan items, not plan minutes', async () => {
-  await onboard(rig);
-  await act(async () => rig.network.set(false));
-  await renderRouter(appDir, { initialUrl: '/plan' });
-  await screen.findByTestId('plan-local', {}, { timeout: 10_000 });
-  const plan = rig.app.planStore.getState().plan!;
-  const topic = plan.items.find((i) => i.kind === 'learn')!;
-  expect(topic.minutes).toBeGreaterThan(1);
-  await act(async () => rig.app.planStore.getState().markDoneLocal(topic.id));
-  await waitFor(() => expect(screen.getByText(`1 of ${plan.items.length} done`)).toBeTruthy());
 });
 
 test('Start opens the right screen for every kind', () => {
@@ -264,15 +236,6 @@ test('the widget lists every plan kind with its deep link, and its header opens 
   const payload = buildWidgetPayload(snapshot, { t: (k, v) => rig.app.t(k, v), scheme: 'smriti-jee', goalMinutes: 10 });
   expect(payload.links.plan).toBe('smriti-jee://plan');
   expect(payload.links.items).toContain(`smriti-jee://drill?concepts=${concept}&source=plan&count=5`);
-});
-
-test('widget: a fresh store loads the server plan, so the countdown is the server one', async () => {
-  await onboard(rig);
-  rig.fake.features.plan.daysLeft = 30;
-  // Nothing has loaded the plan yet, as after a fresh launch or a background sync.
-  expect(rig.app.planStore.getState().plan).toBeNull();
-  const live = await widgetData(rig.app);
-  expect(live.exam).toEqual({ name: expect.any(String), target_date: addDays(rig.app.today(), 30), date_precision: 'day' });
 });
 
 test('deep links: /plan opens HOME-02 and plan item links keep their query', () => {

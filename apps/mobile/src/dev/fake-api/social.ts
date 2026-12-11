@@ -501,7 +501,7 @@ export class SocialFakes implements FeatureModule {
         status: d.status,
         opponent: them ? this.person(u, them.userId) : null,
         created_at: new Date(d.createdAt).toISOString(),
-        winner: d.status === 'finished' || d.status === 'abandoned' ? (d.winner === null ? 'draw' : d.winner === u.id ? 'me' : 'them') : null,
+        winner: null,
         my_turn: d.status === 'pending' && me.role === 'opponent',
       });
     }

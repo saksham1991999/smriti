@@ -45,9 +45,6 @@ export default function Subject() {
     if (subject) app.track('subject_map_viewed', {});
   }, [app, subject]);
   const progress = useMemo(() => (subject ? subjectProgress(subject, states) : null), [subject, states]);
-  // Memoised on the id, not the object: subjects() returns new objects on each call.
-  const subjectId = subject?.id;
-  const canFindLevel = useMemo(() => (subjectId ? preparePlacement(app, subjectId) !== null : false), [app, subjectId, locale, exam]);
   const back = () => (router.canGoBack() ? router.back() : router.replace('/learn' as Href));
   if (!subject || !progress) {
     return (
@@ -83,7 +80,7 @@ export default function Subject() {
         </View>
         <ProgressBar value={progress.percent / 100} tone="subject" subject={subject.colorFamily} label={t('learn:LRN-01.ring_a11y', { percent: progress.percent })} />
       </Card>
-      {canFindLevel ? <Button variant="ghost" label={t('learn:LRN-01.overflow.3')} onPress={() => { app.track('find_level_card_action', {}); router.push({ pathname: '/placement/[subjectId]', params: { subjectId: subject.id } }); }} testID="subject-find-level" /> : null}
+      {preparePlacement(app, subject.id) ? <Button variant="ghost" label={t('learn:LRN-01.overflow.3')} onPress={() => { app.track('find_level_card_action', {}); router.push({ pathname: '/placement/[subjectId]', params: { subjectId: subject.id } }); }} testID="subject-find-level" /> : null}
       <ChoiceChips
         label={t('learn:LRN-01.filters.1')}
         hideLabel

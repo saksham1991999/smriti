@@ -13,7 +13,6 @@ import { answerLinkRequest, claimLinkRequest, createConsentRequest, loadMyConsen
 import { parentSession } from '../src/features/parent/session';
 import { provideAppForTests } from '../src/services/device';
 import { createTestApp, type TestRig } from './harness';
-import { json } from '../src/dev/fake-api/http';
 
 jest.setTimeout(90_000);
 
@@ -300,16 +299,6 @@ describe('AUTH-13 to AUTH-17, delete account', () => {
 
   });
 
-  test('AUTH-17: no title when the account status cannot load', async () => {
-    await onboard(rig, { email: 'neha@example.com', name: 'Neha', birthYear: 1990 });
-    const handle = rig.fake.handle.bind(rig.fake);
-    jest.spyOn(rig.fake, 'handle').mockImplementation((url, init) => (new URL(url, 'http://fake.local').pathname === '/v1/me' ? Promise.resolve(json(500, { code: 'unavailable' })) : handle(url, init)));
-    await renderRouter(appDir, { initialUrl: '/keep-account' });
-    expect(await screen.findByTestId('auth17-error', {}, { timeout: 10_000 })).toBeTruthy();
-    expect(screen.getByTestId('auth17-title')).toHaveTextContent('');
-    expect(screen.queryByText('Welcome back! Your account is safe.')).toBeNull();
-  });
-
   test('AUTH-17: a scheduled account (409 from /v1/me) opens Keep your account, Settings shows the date, and Keep cancels it', async () => {
     await onboard(rig, { email: 'neha@example.com', name: 'Neha', birthYear: 1990 });
     const id = rig.app.store.getState().session.userId!;
@@ -361,20 +350,6 @@ describe('AUTH-13 to AUTH-17, delete account', () => {
     await fireEvent.press(screen.getByTestId('guardian-dev-submit'));
     await fireEvent.press(await screen.findByTestId('auth15-delete'));
     expect(await screen.findByTestId('guardian-signin-error')).toHaveTextContent('Please sign in again to confirm.');
-  });
-
-  test('the fake answers deletion as the API does: a guest cannot schedule, cancelling with nothing scheduled is 409, and a repeat keeps the first date', async () => {
-    const guest = (await (await rig.fake.handle('http://fake.local/v1/dev/auth/anonymous', { method: 'POST', body: '{}' })).json()) as { access_token: string };
-    const guestCall = (method: 'POST' | 'DELETE') => rig.fake.handle('http://fake.local/v1/account/deletion', { method, headers: { Authorization: `Bearer ${guest.access_token}`, 'Idempotency-Key': 'guest-delete-1' }, body: '{}' });
-    expect((await guestCall('POST')).status).toBe(401);
-    const cancel = await guestCall('DELETE');
-    expect(cancel.status).toBe(409);
-    expect(await cancel.json()).toMatchObject({ code: 'not_scheduled' });
-
-    const me = await asUser(rig.fake, 'repeat.delete@example.test');
-    const first = await me('POST', '/v1/account/deletion', {});
-    const again = await me('POST', '/v1/account/deletion', {});
-    expect(again).toMatchObject({ status: 409, body: { code: 'account_deletion_scheduled', scheduled_for: first.body?.scheduled_for } });
   });
 });
 

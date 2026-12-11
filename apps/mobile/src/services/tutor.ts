@@ -82,7 +82,7 @@ export async function readPhotoDoubt(app: SmritiApp, photo: PickedPhoto, key: st
       },
       body: prepared.body,
     });
-    const body: unknown = response.ok ? await response.json() : await response.json().catch(() => undefined);
+    const body: unknown = await response.json();
     if (!response.ok) throw ApiError.from(response, body);
     return body as PhotoDoubtResult;
   } finally {

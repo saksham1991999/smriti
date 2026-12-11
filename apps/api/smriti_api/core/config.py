@@ -106,9 +106,7 @@ class Settings(BaseSettings):
 
     @model_validator(mode="after")
     def _local_defaults(self) -> Settings:
-        if self.app_env is AppEnv.local and (
-            not self.ai_provider or "ai_provider" not in self.model_fields_set
-        ):
+        if self.app_env is AppEnv.local and "ai_provider" not in self.model_fields_set:
             self.ai_provider = "fake"
         if "allow_draft_blueprints" not in self.model_fields_set:
             self.allow_draft_blueprints = self.is_dev

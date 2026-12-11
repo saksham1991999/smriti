@@ -44,7 +44,7 @@ async def search(
             # PYQs are scoped by exam id (content.pyq_papers.exam_id), not by profile id.
             exam_id = await _exam_id(session, profile) if profile is not None else None
             passages = await tutor_retrieval.FullTextRetriever().search(
-                session, q, exam=profile, locale=locale or learner.locale, limit=limit
+                session, q, exam=exam_id, locale=locale or learner.locale, limit=limit
             )
             hits = [
                 s.SearchHit(
@@ -68,7 +68,7 @@ async def search(
                               join content.pyq_questions pq on pq.question_id = qq.id
                               join content.pyq_papers pp on pp.id = pq.paper_id, fts
                              where qq.search @@ fts.tsq and pp.exam_id = :exam
-                               and qq.status = 'published'
+                               and qq.status in ('review', 'published')
                              order by score desc, pp.year desc, pq.number
                              limit :n
                             """

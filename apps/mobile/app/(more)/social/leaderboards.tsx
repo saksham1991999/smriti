@@ -28,23 +28,21 @@ function Leaderboards() {
   const t = useT();
   const [scope, setScope] = useState<Board['scope']>('friends');
   const [period, setPeriod] = useState<Board['period']>('week');
-  // All time is offered on the all-India board only (docs/ux/tutor-social.md SOC-10).
-  const per = scope === 'all_india' ? period : 'week';
-  const board = useQuery({ queryKey: ['social', 'board', scope, per], queryFn: () => loadBoard(app, scope, per) });
+  const board = useQuery({ queryKey: ['social', 'board', scope, period], queryFn: () => loadBoard(app, scope, period) });
   useEffect(() => {
-    app.track('leaderboard_viewed', { scope, period: per });
-  }, [app, scope, per]);
+    app.track('leaderboard_viewed', { scope, period });
+  }, [app, scope, period]);
   const back = () => (router.canGoBack() ? router.back() : router.replace('/friends' as Href));
   const b = board.data;
-  const reason = b && !b.available ? (b.reason === 'school_not_set' ? t('tutor_social:SOC-10.pick_school') : b.reason === 'city_not_set' ? t('tutor_social:SOC-10.pick_city') : b.reason === 'no_squad' ? t('tutor_social:SOC-10.not_in_a_squad') : t('tutor_social:SOC-10.unavailable')) : null;
+  const reason = b && !b.available ? (b.reason === 'pick_school' ? t('tutor_social:SOC-10.pick_school') : b.reason === 'pick_city' ? t('tutor_social:SOC-10.pick_city') : b.reason === 'not_in_squad' ? t('tutor_social:SOC-10.not_in_a_squad') : t('tutor_social:SOC-10.unavailable')) : null;
 
   return (
     <Screen testID="SOC-10">
       <BackHeader title={t('tutor_social:SOC-10.title')} backLabel={t('ui:common.back')} onBack={back} />
       <ChoiceChips label={t('tutor_social:SOC-10.title')} hideLabel options={SCOPES.map((s, i) => ({ value: s, label: t(`tutor_social:SOC-10.scopes.${i + 1}` as never) }))} value={[scope]} onChange={(v) => v[0] && setScope(v[0] as Board['scope'])} testID="soc10-scope" />
-      <ChoiceChips label={t('tutor_social:SOC-10.periods')} hideLabel options={[{ value: 'week', label: t('tutor_social:SOC-10.periods.1') }, ...(scope === 'all_india' ? [{ value: 'all_time', label: t('tutor_social:SOC-10.periods.2') }] : [])]} value={[per]} onChange={(v) => v[0] && setPeriod(v[0] as Board['period'])} testID="soc10-period" />
+      <ChoiceChips label={t('tutor_social:SOC-10.periods')} hideLabel options={[{ value: 'week', label: t('tutor_social:SOC-10.periods.1') }, { value: 'all_time', label: t('tutor_social:SOC-10.periods.2') }]} value={[period]} onChange={(v) => v[0] && setPeriod(v[0] as Board['period'])} testID="soc10-period" />
       {board.isPending ? <Spinner label={t('tutor_social:SOC-10.title')} /> : null}
-      {board.isError ? <Banner tone="offline" icon="WifiSlash" text={t('tutor_social:SOC-10.unavailable')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void board.refetch() }} /> : null}
+      {board.isError ? <Banner tone="offline" icon="WifiSlash" text={t('tutor_social:SOC-15.offline')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void board.refetch() }} /> : null}
       {reason ? (
         <Text variant="body" tone="muted" testID="soc10-reason">
           {reason}

@@ -655,10 +655,8 @@ async def confirm(
         sub_hash = await _check_guardian(session, ints, auth, learner)
         await consent_notice.check_version(session, body.notice_version)
         granted = ({"account"} | set(body.scopes)) & set(r.scopes)
-        # The guardian's ticks decide the scopes this request asked for (auth flow §6.10). Scopes it
-        # did not ask for carry over from the active consent, so a new grant never narrows them.
-        # Turning one off is an explicit withdrawal (withdraw_scope). The superseded row stays as
-        # the earlier record.
+        # A new grant adds to the active consent, never narrows it: turning a scope off is an
+        # explicit withdrawal (withdraw_scope). The superseded row stays as the earlier record.
         prev = (
             await session.execute(
                 text(
@@ -668,7 +666,7 @@ async def confirm(
                 {"u": learner},
             )
         ).one_or_none()
-        carried = set(_scopes_list(prev.scope)) - set(r.scopes) if prev else set()
+        carried = set(_scopes_list(prev.scope)) - granted if prev else set()
         granted |= carried
         row = await _write_consent(
             session,
@@ -711,12 +709,6 @@ async def confirm(
             text("update app.profiles set guardian_consent_state = 'granted' where user_id = :u"),
             {"u": learner},
         )
-        if "social" not in granted:
-            # Matches withdraw_scope: without social consent the learner is not discoverable.
-            await session.execute(
-                text("update app.profiles set discoverable = false where user_id = :u"),
-                {"u": learner},
-            )
         await bump(session, learner, {"profile"})
         await notify.enqueue(
             session,

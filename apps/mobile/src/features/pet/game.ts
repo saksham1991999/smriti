@@ -38,32 +38,28 @@ type GameData<N extends GameName> = Awaited<ReturnType<(typeof GAME)[N]>>;
 
 const cacheKey = (name: GameName) => `game.${name}.v1`;
 
-async function readCache<N extends GameName>(app: SmritiApp, name: N, requester: string | null): Promise<Cached<GameData<N>> | null> {
+async function readCache<N extends GameName>(app: SmritiApp, name: N): Promise<Cached<GameData<N>> | null> {
   const row = await app.deps.stores.storage.session_state.get(cacheKey(name)).catch(() => undefined);
   const saved = row?.data as { userId?: string; at?: number; data?: GameData<N> } | undefined;
-  if (!saved?.data || saved.userId !== requester) return null;
+  if (!saved?.data || saved.userId !== app.store.getState().session.userId) return null;
   return { data: saved.data, at: saved.at ?? 0, cached: true };
 }
 
-export async function load<N extends GameName>(app: SmritiApp, name: N): Promise<Cached<GameData<N>>> {
-  const requester = app.store.getState().session.userId;
+async function load<N extends GameName>(app: SmritiApp, name: N): Promise<Cached<GameData<N>>> {
   if (!app.deps.network.isOnline()) {
-    const saved = await readCache(app, name, requester);
+    const saved = await readCache(app, name);
     if (saved) return saved;
   }
   try {
     const data = (await GAME[name](app)) as GameData<N>;
     const at = app.now();
-    // A reply that lands after a sign-out or a switch is not saved for the next account.
-    if (app.store.getState().session.userId === requester) {
-      const row = { userId: requester, at, data };
-      await app.deps.stores.storage.session_state.put({ key: cacheKey(name), data: row as never, updated_at: new Date(at).toISOString() }).catch(() => undefined);
-    }
+    const row = { userId: app.store.getState().session.userId, at, data };
+    await app.deps.stores.storage.session_state.put({ key: cacheKey(name), data: row as never, updated_at: new Date(at).toISOString() }).catch(() => undefined);
     return { data, at, cached: false };
   } catch (err) {
     // A refused request (4xx) is an answer; only a network failure falls back to the saved copy.
     if (err instanceof ApiError && err.status > 0 && err.status < 500) throw err;
-    const saved = await readCache(app, name, requester);
+    const saved = await readCache(app, name);
     if (saved) return saved;
     throw err;
   }

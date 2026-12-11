@@ -73,7 +73,7 @@ async def list_exports(
     auth: CurrentUser,
     kind: Annotated[Literal["pdf_book", "data_export"] | None, Query()] = None,
 ) -> x.ExportList:
-    return await exports.list_exports(services.db, services.integrations, auth, kind)
+    return await exports.list_exports(services.db, auth, kind)
 
 
 @dev_router.get("/files/{bucket}/{key:path}", include_in_schema=False)

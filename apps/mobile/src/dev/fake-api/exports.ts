@@ -16,7 +16,7 @@ type ExportOut = components['schemas']['ExportOut'];
 export class ExportsFake implements FeatureModule {
   /** Per user: their exports, oldest first. */
   readonly rows = new Map<string, ExportOut[]>();
-  /** The data exports already made, by person and request key (the header's replay answer). */
+  /** The data exports already made, by request key (the header's replay answer). */
   private readonly byKey = new Map<string, ExportOut>();
   private seq = 0;
 
@@ -59,14 +59,10 @@ export class ExportsFake implements FeatureModule {
     }
     if (m === 'POST' && p === '/v1/exports/data') {
       const key = req.headers?.['Idempotency-Key'] ?? req.headers?.['idempotency-key'] ?? null;
-      if (key === null) return json(400, { code: 'idempotency_key_required' });
-      if (!/^[A-Za-z0-9_.:-]{8,128}$/.test(key)) return json(400, { code: 'idempotency_key_invalid' });
-      // Keyed by person too: the API's idempotency store is per subject.
-      const slot = `${user.id}:${key}`;
-      const made = this.byKey.get(slot);
+      const made = key ? this.byKey.get(key) : undefined;
       if (made) return json(202, made);
       const row = this.add(user.id, { kind: 'data_export', status: 'queued' });
-      this.byKey.set(slot, row);
+      if (key) this.byKey.set(key, row);
       return json(202, row);
     }
     const r = /^\/v1\/exports\/([^/]+)$/.exec(p);

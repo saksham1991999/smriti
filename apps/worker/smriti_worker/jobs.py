@@ -123,10 +123,7 @@ async def merge_guest(ctx: Ctx, merge_id: str) -> dict[str, Any]:
 
 
 async def recover_queued_merges(ctx: Ctx) -> int:
-    """Recover unqueued, interrupted and transiently failed merge jobs.
-
-    A stalled running merge at the retry limit is failed, so its guest's sync gate releases.
-    """
+    """Recover unqueued, interrupted and transiently failed merge jobs."""
     pool = ctx.get("redis")
     if pool is None:
         return 0
@@ -142,19 +139,6 @@ async def recover_queued_merges(ctx: Ctx) -> int:
                 "order by coalesce(last_attempt_at, created_at) limit 100 for update skip locked)"
             )
         )
-        # A stale running row at the retry limit is never requeued. Fail it so the guest's
-        # sync gate releases.
-        failed = (
-            await session.execute(
-                text(
-                    "update app.account_merges set status = 'failed', failure_code = 'merge_error', finished_at = now() "
-                    "where id in (select id from app.account_merges "
-                    "where status = 'running' and attempts >= 9 "
-                    "and coalesce(last_attempt_at, created_at) < now() - interval '15 minutes' "
-                    "order by coalesce(last_attempt_at, created_at) limit 100 for update skip locked)"
-                )
-            )
-        ).rowcount or 0  # type: ignore[attr-defined]
         rows = (
             await session.execute(
                 text(
@@ -162,8 +146,6 @@ async def recover_queued_merges(ctx: Ctx) -> int:
                 )
             )
         ).all()
-    if failed > 0:
-        log.warning("merges_failed_at_retry_limit", count=failed)
     queued = 0
     for merge_id, attempts in rows:
         job_id = f"merge_guest:{merge_id}" + (f":retry:{attempts}" if attempts else "")

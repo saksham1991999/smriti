@@ -202,7 +202,7 @@ The Pet line component (DESIGN §5): 40 px pet avatar plus a bubble on `surface`
 
 **Layout (top to bottom):**
 1. Top bar: back, title "Today's plan", right: [Change plan] ghost (opens HOME-03).
-2. **Countdown card:** `primaryTint`, radius 20, `CalendarBlank` 32 in `primary`, "{exam_name} in {days} days" in `heading` (only when a target date exists; hidden for "Not sure yet" and "Just curious"), and the progress ring 56 (stroke 10, `primary`) with "{done}/{total} done", where done and total count plan items. Mobile keeps no measured study minutes yet, so the daily-goal minutes ring waits for that data (see `docs/PARITY.md`).
+2. **Countdown card:** `primaryTint`, radius 20, `CalendarBlank` 32 in `primary`, "{exam_name} in {days} days" in `heading` (only when a target date exists; hidden for "Not sure yet" and "Just curious"), and the daily-goal ring 56 (stroke 10, `primary`) with "{done}/{goal} min".
 3. Pet line: one line about the plan ("Reviews first, then something new.").
 4. **Plan list:** ordered items, each a 72 tall row on `surface`, radius 16, 8 apart: leading kind icon 32 in a tint circle (review `Cards` in `primary` on `primaryTint`; learn `BookOpen` and revise `Lightning` in subject `text` on subject tint; drill `Target`, mock `Timer` and daily challenge `CalendarStar`, each in `primary` on `primaryTint`), title `label`, meta `caption` ("{minutes} min · {subject_name}"), trailing either [Start] (Button secondary 40; the first unfinished item gets Button primary 40) or a `Check` in a `successTint` circle with "Done" caption.
 5. Footer: when the plan was built on the device, `caption` `inkMuted` "Plan made on this device". For ONB-07 "Know the basics" or "Revising" students who have not done it: ghost link "Find my level" → HOME-08.

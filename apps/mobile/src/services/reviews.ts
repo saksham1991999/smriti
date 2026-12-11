@@ -107,10 +107,9 @@ export async function cardFace(app: SmritiApp, row: SrsCardRow): Promise<CardFac
       }
       const mnemonic = typeof card.mnemonic === 'string' ? b?.bundle.mnemonics[card.mnemonic] : undefined;
       const steps = Array.isArray(card.steps) ? card.steps.map((step) => typeof step === 'object' && step ? text((step as Record<string, unknown>).latex) || text((step as Record<string, unknown>).say) : text(step)).filter(Boolean).join('\n') : '';
-      const own = text(card.title) || text(card.front) || text(card.prompt) || text(card.hook) || text(card.problem);
-      const front = own || b?.bundle.topic.name || '';
+      const front = text(card.title) || text(card.front) || text(card.prompt) || text(card.hook) || text(card.problem) || b?.bundle.topic.name || '';
       const back = text(card.body) || text(card.back) || text(card.summary) || text(card.text) || text(card.points) || text(card.latex) || text(card.answer) || steps || text(mnemonic?.text);
-      if (own || back) return { kind: 'content', front: front || back, back: front ? back : '', topicId, question: null };
+      if (front || back) return { kind: 'content', front: front || back, back: front ? back : '', topicId, question: null };
     }
   }
   return null;

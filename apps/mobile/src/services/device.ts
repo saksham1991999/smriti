@@ -55,13 +55,6 @@ export function provideAppForTests(app: SmritiApp | null): void {
   singleton = app ? Promise.resolve(app) : null;
 }
 
-let expoNotifier: ExpoNotifier | undefined;
-// One per process: a retry after a failed boot must not read the launch response again.
-function nativeNotifier(): ExpoNotifier {
-  if (!expoNotifier) expoNotifier = new ExpoNotifier();
-  return expoNotifier;
-}
-
 async function createDeviceApp(): Promise<SmritiApp> {
   const extraVariant = (Constants.expoConfig?.extra as { variantId?: string } | undefined)?.variantId;
   const env = readClientEnv();
@@ -122,14 +115,9 @@ async function createDeviceApp(): Promise<SmritiApp> {
       },
     } }),
     clock: () => Date.now(),
-    logger: {
-      debug() {},
-      warn: (message, fields) => console.warn(message, fields),
-      error: (message, fields) => console.error(message, fields),
-    },
     scheduler: realScheduler,
     timeZone: deviceTimeZone,
-    notifier: Platform.OS === 'web' ? new MemoryNotifier() : nativeNotifier(),
+    notifier: Platform.OS === 'web' ? new MemoryNotifier() : new ExpoNotifier(),
     google:
       switches.googleSignIn === 'native' && !useFake
         ? new NativeGoogleSignIn({ webClientId: env.GOOGLE_WEB_CLIENT_ID, iosClientId: env.GOOGLE_IOS_CLIENT_ID })

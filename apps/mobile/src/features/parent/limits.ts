@@ -53,19 +53,16 @@ export function parentSettingsFrom(l: MyLimits | null): ParentSettings {
 export class DeviceLimits {
   readonly store: StoreApi<DeviceLimitsState> = createStore<DeviceLimitsState>()(() => ({ limits: null, use: null, request: null }));
   private loaded: Promise<void> | null = null;
-  /** Bumped by reset(); a load or refresh that began earlier must not write. */
-  private generation = 0;
 
   constructor(private readonly app: SmritiApp) {}
 
   load(): Promise<void> {
     if (!this.loaded) {
       this.loaded = (async () => {
-        const gen = this.generation;
         const kv = this.app.deps.stores.kv;
         const limits = parse<MyLimits>(await kv.get(LIMITS_KEY));
         const use = parse<TimeUse>(await kv.get(USE_KEY));
-        if (gen === this.generation) this.store.setState({ limits, use: timeUseFor(use, this.app.today()), request: limits?.request ?? null });
+        this.store.setState({ limits, use: timeUseFor(use, this.app.today()), request: limits?.request ?? null });
       })();
     }
     return this.loaded;
@@ -73,20 +70,16 @@ export class DeviceLimits {
 
   /** `GET /v1/me/limits`. Offline keeps the cached answer. */
   async refresh(): Promise<MyLimits | null> {
-    const gen = this.generation;
     await this.load();
     try {
       const limits = await unwrap(this.app.api.GET('/v1/me/limits'));
-      if (gen !== this.generation) return null;
       await this.app.deps.stores.kv.set(LIMITS_KEY, JSON.stringify(limits));
       // The server counts synced minutes from every device; the device counts unsynced ones.
-      if (gen !== this.generation) return null;
       await this.updateUse((use) => ({
         ...use,
         usedMinutes: Math.max(use.usedMinutes, limits.minutes_today),
         extraMinutes: Math.max(use.extraMinutes, limits.extra_minutes),
       }));
-      if (gen !== this.generation) return null;
       this.store.setState({ limits, request: limits.request ?? null });
       return limits;
     } catch {
@@ -96,7 +89,6 @@ export class DeviceLimits {
 
   /** AUTH-25: the next profile on this phone starts with no limits and no minutes until it refreshes. */
   async reset(): Promise<void> {
-    this.generation += 1;
     for (const k of [LIMITS_KEY, USE_KEY]) await this.app.deps.stores.kv.delete(k);
     this.loaded = null;
     this.store.setState({ limits: null, use: null, request: null });

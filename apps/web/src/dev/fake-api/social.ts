@@ -699,10 +699,10 @@ export function createSocialHandlers(ctx: Phase2Context): RequestHandler[] {
       const q = new URL(request.url).searchParams;
       const scope = (q.get("scope") ?? "friends") as S["Leaderboard"]["scope"];
       const period = (q.get("period") ?? "week") as S["Leaderboard"]["period"];
-      if (scope === "school" || scope === "city") return HttpResponse.json({ scope, period, rows: [], me: null, available: false, reason: scope === "school" ? "school_not_set" : "city_not_set" } satisfies S["Leaderboard"]);
+      if (scope === "school" || scope === "city") return HttpResponse.json({ scope, period, rows: [], me: null, available: false, reason: scope === "school" ? "pick_school" : "pick_city" } satisfies S["Leaderboard"]);
       const squadId = q.get("squad_id");
       const ids = scope === "friends" ? friendIds(v) : scope === "squad" ? (squadId ? (v.s.squads[squadId]?.members ?? []) : []) : PEOPLE.slice(0, 20).map((p) => p.id);
-      if (scope === "squad" && !squadId) return HttpResponse.json({ scope, period, rows: [], me: null, available: false, reason: "no_squad" } satisfies S["Leaderboard"]);
+      if (scope === "squad" && !squadId) return HttpResponse.json({ scope, period, rows: [], me: null, available: false, reason: "not_in_a_squad" } satisfies S["Leaderboard"]);
       const all = [...ids.map((id) => ({ id, xp: (fx(id)?.xp ?? 0) * (period === "all_time" ? 9 : 1) })), { id: v.u.id, xp: myXp(v.u) * (period === "all_time" ? 9 : 1) }].sort((a, b) => b.xp - a.xp);
       const rows: S["BoardRow"][] = all.map((r, i) => ({ rank: i + 1, person: r.id === v.u.id ? self(v) : person(r.id, v), xp: r.xp }));
       return HttpResponse.json({ scope, period, rows, me: rows.find((r) => r.person.is_self) ?? null, available: true, reason: null } satisfies S["Leaderboard"]);

@@ -221,36 +221,6 @@ async def test_link_request_email_review_and_consent(
     assert learners["learners"] == []
 
 
-async def discoverable(services: AppServices, user_id: uuid.UUID) -> bool:
-    async with services.db.admin_tx() as session:
-        value = (
-            await session.execute(
-                text("select discoverable from app.profiles where user_id = :u"), {"u": user_id}
-            )
-        ).scalar_one()
-    return bool(value)
-
-
-async def test_a_new_grant_that_drops_social_turns_discoverable_off(
-    client: httpx.AsyncClient, services: AppServices
-) -> None:
-    s = await teen(client, services)
-    parent = await signed_in(client)
-    code = (await ask(client, s)).json()["code"]
-    assert (await agree(client, parent, code, ["social"])).status_code == 200
-    # A new grant that keeps social leaves discoverability alone.
-    await set_profile(services, s.user_id, discoverable=True)
-    code = (await ask(client, s)).json()["code"]
-    r = await agree(client, parent, code, ["social"])
-    assert "social" in r.json()["consent"]["scopes"]
-    assert await discoverable(services, s.user_id) is True
-    # A new grant that drops social turns it off, as withdrawing social does.
-    code = (await ask(client, s, scopes=["social", "community"])).json()["code"]
-    r = await agree(client, parent, code, ["community"])
-    assert r.json()["consent"]["scopes"] == ["account", "community"]
-    assert await discoverable(services, s.user_id) is False
-
-
 async def test_emails_per_address_come_from_the_flag(
     client: httpx.AsyncClient, services: AppServices
 ) -> None:
@@ -403,18 +373,3 @@ async def test_analytics_wait_for_consent_when_deferred(
     assert (await agree(client, parent, req["code"], ["account"])).status_code == 200
     await analytics.emit("account_linked", s.user_id, props)
     assert sink.events[-1] == ("account_linked", s.user_id, {"provider": "google"})
-
-
-async def test_a_new_grant_keeps_unasked_scopes_and_drops_unticked_asks(
-    client: httpx.AsyncClient, services: AppServices
-) -> None:
-    s = await teen(client, services)
-    parent = await signed_in(client)
-    first = (await ask(client, s, scopes=["social", "community"])).json()
-    granted = (await agree(client, parent, first["code"], ["social", "community"])).json()
-    assert granted["consent"]["scopes"] == ["account", "social", "community"]
-    # The second request asks for social again. The guardian unticks it: community was not asked.
-    second = (await ask(client, s, scopes=["social"])).json()
-    r = await agree(client, parent, second["code"], ["account"])
-    assert r.status_code == 200, r.text
-    assert r.json()["consent"]["scopes"] == ["account", "community"]

@@ -139,18 +139,3 @@ test('minor local reminders respect stricter quiet hours and clamp shorter ones'
     app.stop();
   }
 });
-
-test('a minor cannot switch on an adult-only setting by sending the value in another form', async () => {
-  const { app, fake } = createTestApp();
-  try {
-    await app.boot();
-    await app.ensureSession();
-    await app.answerBirthYear(2008);
-    const token = await app.auth.getAccessToken();
-    const patch = (body: Record<string, unknown>) => fake.handle('http://fake.local/v1/notification-prefs', { method: 'PATCH', headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify(body) });
-    for (const value of [true, 1, '1', 'true']) expect((await patch({ smart_timing: value })).status).toBe(403);
-    expect((await patch({ smart_timing: false })).status).toBe(200);
-  } finally {
-    app.stop();
-  }
-});

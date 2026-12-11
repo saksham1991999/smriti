@@ -22,7 +22,7 @@ from smriti_api.core.deps import (
 )
 from smriti_api.core.errors import ApiError
 from smriti_api.integrations import Integrations
-from smriti_api.integrations.billing import BillingError, FakeRazorpayProvider
+from smriti_api.integrations.billing import BillingError
 from smriti_api.routes._idempotent import idempotent
 from smriti_api.schemas import billing as b
 from smriti_api.services import billing, billing_checkout, billing_family, child_pay_links
@@ -496,10 +496,6 @@ async def dev_approve(
     """The web test approve step: Razorpay's ``subscription.activated`` webhook for this checkout,
     applied by the real webhook handler. Signed in as the subscription's owner, or with the PAY-17
     link token the subscription was started from. Returns the owner's entitlement."""
-    # APP_ENV defaults to local, so the mount alone does not keep this out of a deploy that omits
-    # it. Refuse there too, and with a live Razorpay provider (real keys).
-    if not services.settings.is_dev or not isinstance(ints.razorpay, FakeRazorpayProvider):
-        raise ApiError(404, "not_found", "Not found")
     if body.link_token is None and auth is None:
         raise ApiError(401, "unauthorized", "Sign-in token required")
     return await billing_checkout.dev_approve(

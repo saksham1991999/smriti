@@ -322,7 +322,7 @@ export function DownloadSheet({
             <Text variant="caption" tone="muted" numeric testID="download-storage">
               {t('learn:LRN-15.storage.1', { x: `${size(usage.total)} MB`, y: `${size(usage.limit)} MB` })}
             </Text>
-            {phase !== 'downloading' ? <Button variant="ghost" label={t('learn:LRN-15.storage.2')} onPress={() => { onOpenChange(false); router.push('/downloads' as Href); }} testID="download-manage" /> : null}
+            <Button variant="ghost" label={t('learn:LRN-15.storage.2')} onPress={() => { onOpenChange(false); router.push('/downloads' as Href); }} testID="download-manage" />
           </>
         ) : null}
         {unavailable && !builtIn ? <Banner tone="info" icon="WifiSlash" text={t('learn:LRN-15.offline')} testID="download-offline" /> : null}

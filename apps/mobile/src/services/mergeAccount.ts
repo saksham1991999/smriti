@@ -44,7 +44,6 @@ export class MobileMergeAccount {
         return (await unwrap(app.api.POST('/v1/account/merge-intents', { body: { has_unsent_events: false } }))).merge_intent;
       },
       isGuardianError: (error) => error instanceof ApiError && error.code === 'account_is_guardian',
-      isExpiredIntentError: (error) => error instanceof ApiError && error.code === 'merge_intent_invalid',
       async start(intent, key, token, convertGuardian) {
         return (await unwrap(client(token).POST('/v1/account/merges', {
           body: { merge_intent: intent, include_progress: true, convert_guardian: convertGuardian },

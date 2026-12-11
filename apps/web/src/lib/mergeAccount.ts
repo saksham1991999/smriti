@@ -63,7 +63,6 @@ export function createWebMergeAccount(s: Services): WebMergeAccount {
       return (await unwrap(s.client.POST("/v1/account/merge-intents", { body: { has_unsent_events: false } }), s.client)).merge_intent;
     },
     isGuardianError: (error) => error instanceof ApiError && error.code === "account_is_guardian",
-    isExpiredIntentError: (error) => error instanceof ApiError && error.code === "merge_intent_invalid",
     async start(intent, key, token, convertGuardian) {
       const client = targetClient(token);
       return (await unwrap(client.POST("/v1/account/merges", {

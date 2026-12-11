@@ -20,7 +20,6 @@ from datetime import UTC, datetime, timedelta
 
 import structlog
 from sqlalchemy import text
-from sqlalchemy.ext.asyncio import AsyncSession
 
 from smriti_api.core.auth import AuthContext, JwtVerifier
 from smriti_api.core.config import Settings
@@ -49,30 +48,6 @@ def internal_email(settings: Settings, child_id: uuid.UUID) -> str:
             raise ApiError(503, "managed_accounts_unavailable", "Child accounts are not set up yet")
         domain = DEV_MANAGED_DOMAIN
     return f"{child_id}@{domain}"
-
-
-async def _check_child_limit(session: AsyncSession, guardian_id: uuid.UUID) -> None:
-    """The owner-set limit (auth flow §6.11); unset means no limit. Call it with the guardian's row
-    lock held (`guardian._check_guardian`), so concurrent creates count each other's links."""
-    max_children = (await flag_service.server_flags(session)).get("auth.max_children_per_guardian")
-    if max_children is None:
-        return
-    children = (
-        await session.execute(
-            text(
-                "select count(*) from app.guardian_links"
-                " where guardian_user_id = :g and kind = 'managed' and revoked_at is null"
-            ),
-            {"g": guardian_id},
-        )
-    ).scalar_one()
-    if int(children) >= int(max_children):
-        raise ApiError(
-            403,
-            "child_limit_reached",
-            f"You can add up to {int(max_children)} children.",
-            limit=int(max_children),
-        )
 
 
 async def create_child(
@@ -104,7 +79,26 @@ async def create_child(
     async with db.system_tx() as session:
         await guardian._check_guardian(session, ints, parent, child_id)
         await consent_notice.check_version(session, body.notice_version)
-        await _check_child_limit(session, parent.user_id)
+        max_children = (await flag_service.server_flags(session)).get(
+            "auth.max_children_per_guardian"
+        )
+        if max_children is not None:
+            children = (
+                await session.execute(
+                    text(
+                        "select count(*) from app.guardian_links"
+                        " where guardian_user_id = :g and kind = 'managed' and revoked_at is null"
+                    ),
+                    {"g": parent.user_id},
+                )
+            ).scalar_one()
+            if int(children) >= int(max_children):
+                raise ApiError(
+                    403,
+                    "child_limit_reached",
+                    f"You can add up to {int(max_children)} children.",
+                    limit=int(max_children),
+                )
     try:
         await auth_admin.make_managed(child_id, email, adopt=adopted)
     except AuthAdminError as exc:
@@ -112,76 +106,56 @@ async def create_child(
     granted = {"account"} | set(body.scopes)
     if body.age_band == "u10":
         granted.discard("voice")  # voice is off for little learners (auth flow §6.11)
-    try:
-        async with db.system_tx() as session:
-            sub_hash = await guardian._check_guardian(session, ints, parent, child_id)
-            # Recount under the guardian's row lock, held until the link below is written. A create
-            # that ran in parallel may have linked a child since the first check.
-            await _check_child_limit(session, parent.user_id)
-            sets = (
-                "account_kind = 'managed', age_band = :band, age_source = 'guardian',"
-                " display_name = :name, guardian_consent_state = 'granted'"
-            )
-            if body.locale is not None:
-                sets += ", locale = :locale"
-            if body.school_class is not None:
-                # The AUTH-26 class picker value lives in the profile's settings blob; the age band
-                # stays the authoritative age field (auth ux §AUTH-26).
-                sets += (
-                    ", settings = coalesce(settings, '{}'::jsonb) || cast(:school_class as jsonb)"
-                )
-            params: dict[str, object] = {
-                "u": child_id,
-                "band": body.age_band,
-                "name": body.first_name,
-                "locale": body.locale,
-            }
-            if body.school_class is not None:
-                params["school_class"] = json.dumps({"school_class": body.school_class})
-            await session.execute(
-                text(f"update app.profiles set {sets} where user_id = :u"),  # noqa: S608
-                params,
-            )
-            await session.execute(
-                text(
-                    "insert into app.guardian_links (guardian_user_id, learner_user_id, kind)"
-                    " values (:g, :l, 'managed') on conflict (guardian_user_id, learner_user_id)"
-                    " do update set kind = 'managed', revoked_at = null"
-                ),
-                {"g": parent.user_id, "l": child_id},
-            )
-            row = await guardian._write_consent(
-                session,
-                learner=child_id,
-                guardian=parent.user_id,
-                sub_hash=sub_hash,
-                request_id=None,
-                method="parent_created",
-                age_assurance="self_declared",
-                scope=guardian._scope_map(granted),
-                notice_version=body.notice_version,
-                evidence={
-                    "declaration_version": body.notice_version,
-                    "declared_adult_guardian": True,
-                    "adopted_guest": adopted,
-                },
-                now=now,
-            )
-            await bump(session, child_id, {"profile"})
-    except ApiError as exc:
-        if exc.code == "child_limit_reached" and not adopted:
-            # A new account this request just made. An adopted guest keeps its progress.
-            try:
-                await auth_admin.delete_user(child_id)
-            except Exception as cleanup_exc:
-                # Best effort. The admin client raises httpx and database errors too, and the
-                # limit error still wins.
-                log.warning(
-                    "managed_child_cleanup_failed",
-                    child=hash_user_id(child_id),
-                    error=type(cleanup_exc).__name__,
-                )
-        raise
+    async with db.system_tx() as session:
+        sub_hash = await guardian._check_guardian(session, ints, parent, child_id)
+        sets = (
+            "account_kind = 'managed', age_band = :band, age_source = 'guardian',"
+            " display_name = :name, guardian_consent_state = 'granted'"
+        )
+        if body.locale is not None:
+            sets += ", locale = :locale"
+        if body.school_class is not None:
+            # The AUTH-26 class picker value lives in the profile's settings blob; the age band
+            # stays the authoritative age field (auth ux §AUTH-26).
+            sets += ", settings = coalesce(settings, '{}'::jsonb) || cast(:school_class as jsonb)"
+        params: dict[str, object] = {
+            "u": child_id,
+            "band": body.age_band,
+            "name": body.first_name,
+            "locale": body.locale,
+        }
+        if body.school_class is not None:
+            params["school_class"] = json.dumps({"school_class": body.school_class})
+        await session.execute(
+            text(f"update app.profiles set {sets} where user_id = :u"),  # noqa: S608
+            params,
+        )
+        await session.execute(
+            text(
+                "insert into app.guardian_links (guardian_user_id, learner_user_id, kind)"
+                " values (:g, :l, 'managed') on conflict (guardian_user_id, learner_user_id)"
+                " do update set kind = 'managed', revoked_at = null"
+            ),
+            {"g": parent.user_id, "l": child_id},
+        )
+        row = await guardian._write_consent(
+            session,
+            learner=child_id,
+            guardian=parent.user_id,
+            sub_hash=sub_hash,
+            request_id=None,
+            method="parent_created",
+            age_assurance="self_declared",
+            scope=guardian._scope_map(granted),
+            notice_version=body.notice_version,
+            evidence={
+                "declaration_version": body.notice_version,
+                "declared_adult_guardian": True,
+                "adopted_guest": adopted,
+            },
+            now=now,
+        )
+        await bump(session, child_id, {"profile"})
     log.info(
         "managed_child_created",
         guardian=hash_user_id(parent.user_id),

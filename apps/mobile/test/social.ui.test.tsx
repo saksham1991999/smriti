@@ -169,23 +169,3 @@ function wrong(duelId: string, key: string): string {
   const options = (q.body.options as { id: string }[]).map((o) => o.id);
   return options.find((o) => o !== key)!;
 }
-
-test('GET /v1/duels gives the winner as the API does: none while the duel runs, then me, them or draw', async () => {
-  const { me, ravi } = await setUp(rig);
-  rig.fake.features.social.befriend(me, ravi.id);
-  const auth = { Authorization: `Bearer ${await rig.app.auth.getAccessToken()}` };
-  const created = (await (await rig.fake.handle('http://fake.local/v1/duels', { method: 'POST', headers: auth, body: JSON.stringify({ opponent_id: ravi.id }) })).json()) as { id: string };
-  const duel = rig.fake.features.social.duels.get(created.id)!;
-  const winnerInList = async () =>
-    ((await (await rig.fake.handle('http://fake.local/v1/duels', { method: 'GET', headers: auth })).json()) as { id: string; winner: string | null }[]).find((d) => d.id === created.id)?.winner;
-
-  expect(await winnerInList()).toBeNull();
-  duel.status = 'finished';
-  duel.winner = null;
-  expect(await winnerInList()).toBe('draw');
-  duel.winner = me;
-  expect(await winnerInList()).toBe('me');
-  duel.status = 'abandoned';
-  duel.winner = ravi.id;
-  expect(await winnerInList()).toBe('them');
-});

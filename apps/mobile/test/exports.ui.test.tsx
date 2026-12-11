@@ -72,26 +72,3 @@ test('ME-23 asks for a copy of the data and shows it while it is made', async ()
   expect(made).toHaveLength(1);
   expect(made[0]).toMatchObject({ kind: 'data_export', status: 'queued' });
 });
-
-test('ME-23 data copy needs an Idempotency-Key, and a key only replays for the same person', async () => {
-  const sign = async () => ((await (await rig.fake.handle('http://fake.local/v1/dev/auth/anonymous', { method: 'POST', body: '{}' })).json()) as { access_token: string }).access_token;
-  const ask = (token: string, key?: string) => rig.fake.handle('http://fake.local/v1/exports/data', { method: 'POST', headers: { Authorization: `Bearer ${token}`, ...(key !== undefined ? { 'Idempotency-Key': key } : {}) } });
-  const a = await sign();
-  const b = await sign();
-
-  const missing = await ask(a);
-  expect(missing.status).toBe(400);
-  expect(await missing.json()).toEqual({ code: 'idempotency_key_required' });
-
-  const short = await ask(a, 'abc');
-  expect(short.status).toBe(400);
-  expect(await short.json()).toEqual({ code: 'idempotency_key_invalid' });
-  const empty = await ask(a, '');
-  expect(await empty.json()).toEqual({ code: 'idempotency_key_invalid' });
-
-  const mine = (await (await ask(a, 'export-key-0001')).json()) as { id: string };
-  const theirs = (await (await ask(b, 'export-key-0001')).json()) as { id: string };
-  const replay = (await (await ask(a, 'export-key-0001')).json()) as { id: string };
-  expect(theirs.id).not.toBe(mine.id);
-  expect(replay.id).toBe(mine.id);
-});

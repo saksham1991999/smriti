@@ -14,7 +14,7 @@ export type SignInOutcome = 'ok' | 'cancelled' | 'offline' | 'error';
  */
 export interface EphemeralSession {
   readonly api: ApiClient;
-  signIn(dev?: DevIdentity): Promise<SignInOutcome>;
+  signIn(dev?: DevIdentity, expectedUserId?: string): Promise<SignInOutcome>;
   /** Sign in with Apple (iOS): the outcome and Apple's single-use authorization code. */
   signInApple(): Promise<{ outcome: SignInOutcome; authorizationCode: string | null }>;
   userId(): Promise<string | null>;
@@ -37,12 +37,12 @@ export function createEphemeralSession(app: SmritiApp): EphemeralSession {
   });
   return {
     api,
-    async signIn(dev) {
+    async signIn(dev, expectedUserId) {
       if (!deps.network.isOnline()) return 'offline';
       try {
         if (deps.google.kind === 'native' && auth instanceof SupabaseAuthClient && deps.oauthBrowser) {
           deps.oauthBrowser.ensureSecureCrypto();
-          const r = await auth.googleOAuth({ redirectTo: `${variant.scheme}://auth/callback`, open: deps.oauthBrowser.open, link: false });
+          const r = await auth.googleOAuth({ redirectTo: `${variant.scheme}://auth/callback`, open: deps.oauthBrowser.open, link: false, ...(expectedUserId ? { expectedUserId } : {}) });
           if (r.status === 'cancelled') return 'cancelled';
           return r.status === 'signed_in' ? 'ok' : 'error';
         }

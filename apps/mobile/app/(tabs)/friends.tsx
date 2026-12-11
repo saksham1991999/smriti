@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { joinLeague, loadFeed, loadOverview, personName, react, type FeedItem, type FriendRow as Friend } from '../../src/features/social/services';
-import { avatarOf, CheerSheet, crestFor, GatePanel, SocialToast, socialKeys, useGate, useLocale } from '../../src/features/social/ui';
+import { avatarOf, CheerSheet, crestFor, GatePanel, socialKeys, useGate, useLocale } from '../../src/features/social/ui';
 import { useApp, useT } from '../../src/services/context';
 import { Screen, Stack } from '../../src/ui/Screen';
 
@@ -22,7 +22,6 @@ export default function Friends() {
       void qc.invalidateQueries({ queryKey: socialKeys.all });
     }, [qc]),
   );
-  const [toast, setToast] = useState<string | null>(null);
   const ok = gate.data?.state === 'ok';
   // SOC-03 on the first visit (the server's flag clears once that screen has been shown).
   const first = ok && gate.data?.first_visit === true;
@@ -30,7 +29,7 @@ export default function Friends() {
     if (first) router.push('/social/username' as Href);
   }, [first]);
   return (
-    <Screen testID="SOC-01" edges="top" overlay={<SocialToast tone="error" message={toast} onDismiss={() => setToast(null)} testID="soc01-toast" />}>
+    <Screen testID="SOC-01" edges="top">
       <TopBar
         title={t('tutor_social:SOC-01.title')}
         trailing={
@@ -45,7 +44,7 @@ export default function Friends() {
       {gate.isPending ? <Spinner label={t('tutor_social:SOC-01.title')} /> : null}
       {gate.isError ? <Banner tone="offline" icon="WifiSlash" text={t('tutor_social:SOC-15.offline')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void gate.refetch() }} /> : null}
       {gate.data && !ok ? <GatePanel gate={gate.data} /> : null}
-      {ok ? <Hub onToast={setToast} /> : null}
+      {ok ? <Hub /> : null}
     </Screen>
   );
 }
@@ -70,7 +69,7 @@ function InboxButton() {
   );
 }
 
-function Hub({ onToast }: { onToast: (message: string) => void }) {
+function Hub() {
   const app = useApp();
   const t = useT();
   const locale = useLocale();
@@ -137,7 +136,7 @@ function Hub({ onToast }: { onToast: (message: string) => void }) {
       )}
 
       {has('league') ? <Button size="sm" variant="ghost" icon="Star" label={t('tutor_social:SOC-01.leaderboards')} onPress={() => router.push('/social/leaderboards' as Href)} testID="soc01-boards" /> : null}
-      {friends.length ? <Activity onToast={onToast} /> : null}
+      {friends.length ? <Activity /> : null}
 
       {has('duo') ? (
         <Stack gap={8}>
@@ -224,7 +223,7 @@ const REACTIONS = [
 ] as const;
 
 /** SOC-01 friend activity: streak milestones and league promotions, with one preset reaction each. */
-function Activity({ onToast }: { onToast: (message: string) => void }) {
+function Activity() {
   const app = useApp();
   const t = useT();
   const locale = useLocale();
@@ -256,11 +255,11 @@ function Activity({ onToast }: { onToast: (message: string) => void }) {
                     kind="reaction"
                     icon={icon}
                     label={t(`tutor_social:SOC-01.reactions.${i}`)}
-                    count={f.reactions[r] || undefined}
+                    count={f.reactions[r] ?? 0}
                     sent={f.mine === r}
                     disabled={f.mine != null}
                     onPress={async () => {
-                      await react(app, f.id, r).catch(() => onToast(t('me_money:SET-14.decision_failed')));
+                      await react(app, f.id, r).catch(() => undefined);
                       await qc.invalidateQueries({ queryKey: ['social', 'feed'] });
                     }}
                     testID={`soc01-react-${f.id}-${r}`}

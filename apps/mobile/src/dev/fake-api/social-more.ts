@@ -46,12 +46,12 @@ export class SocialMoreFakes implements FeatureModule {
 
   private board(u: FakeUser, scope: S['Leaderboard']['scope'], period: S['Leaderboard']['period']): S['Leaderboard'] {
     const base = { scope, period, rows: [] as S['BoardRow'][], me: null };
-    if (scope === 'school' || scope === 'city') return { ...base, available: false, reason: scope === 'school' ? 'school_not_set' : 'city_not_set' };
+    if (scope === 'school' || scope === 'city') return { ...base, available: false, reason: scope === 'school' ? 'pick_school' : 'pick_city' };
     let ids: string[];
     if (scope === 'friends') ids = [u.id, ...(this.social.friends.get(u.id)?.keys() ?? [])];
     else if (scope === 'squad') {
       const squad = this.social.squads.find((s) => s.members.some((m) => m.userId === u.id));
-      if (!squad) return { ...base, available: false, reason: 'no_squad' };
+      if (!squad) return { ...base, available: false, reason: 'not_in_squad' };
       ids = squad.members.map((m) => m.userId);
     } else ids = [...this.ctx.users()].filter((x) => !x.isAnonymous && this.adult(x) === this.adult(u)).map((x) => x.id);
     const rows = ids

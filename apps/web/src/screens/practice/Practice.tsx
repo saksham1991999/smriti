@@ -225,10 +225,7 @@ interface Answered {
 export function Drill() {
   const { topicId } = useParams({ strict: false }) as { topicId: string };
   // AI-19 "Similar questions": a fixed set of ids instead of the whole topic (PRC-03 scope row).
-  // A planned drill (HOME-02) carries its concept ids and question count in the same search.
-  const search = useSearch({ strict: false }) as { questions?: string; concepts?: string; count?: number };
-  const fixed = search.questions?.split(",").filter(Boolean) ?? null;
-  const planned = search.concepts?.split(",").filter(Boolean) ?? [];
+  const fixed = (useSearch({ strict: false }) as { questions?: string }).questions?.split(",").filter(Boolean) ?? null;
   const s = useServices();
   const { t } = useI18n();
   const navigate = useNavigate();
@@ -287,7 +284,7 @@ export function Drill() {
   if (!loc || !bundle.data || !merged) return <NotFound />;
   const b = merged;
   const back = () => void navigate({ to: "/practice" });
-  const size = sizePracticeSession(search.count ?? questions.length, quota);
+  const size = sizePracticeSession(questions.length, quota);
 
   const start = async () => {
     sessionId.current = s.newId();
@@ -325,7 +322,7 @@ export function Drill() {
     setDraft(initialDraft(questions.find((q) => q.id === ids[0]) ?? null));
     setResult(null);
     setPhase("run");
-    s.analytics.track("drill_started", { session_id: sessionId.current, scope: planned.length ? "concepts" : "topic", concept_count: planned.length, question_count: ids.length, difficulty_mode: "adaptive", timed: false, feedback_mode: "after_each" });
+    s.analytics.track("drill_started", { session_id: sessionId.current, scope: "topic", concept_count: 0, question_count: ids.length, difficulty_mode: "adaptive", timed: false, feedback_mode: "after_each" });
   };
 
   const finish = async (endedBy: "finished" | "closed", list: Answered[]) => {

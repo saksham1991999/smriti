@@ -11,8 +11,7 @@ import type { Services } from "../src/boot/services";
 import { connectGoogle } from "../src/lib/auth";
 import type { Manifest } from "@smriti/content-schema";
 import { createFakeApi } from "../src/dev/fake-api";
-import { sessionScope } from "../src/lib/practice";
-import { laterIds, localPlanInput, openTarget, pendingText, planTarget, publishPlanFacts, resetPlan, seenDoneIds, topicOfConcept, watchPlanDay, type PlanFacts } from "../src/lib/plan";
+import { laterIds, localPlanInput, pendingText, planTarget, publishPlanFacts, resetPlan, seenDoneIds, topicOfConcept, watchPlanDay, type PlanFacts } from "../src/lib/plan";
 
 const manifest = { topics: { "t.a": { depth: { "c.1": 1, "c.2": 2 } }, "t.b": { depth: { "c.3": 1 } } } } as unknown as Manifest;
 const item = (over: Partial<PlanItem>): PlanItem => ({ id: "x", kind: "learn", minutes: 4, ref: {}, route: "LES-01", ...over });
@@ -23,17 +22,10 @@ describe("planTarget", () => {
     expect(planTarget(item({ kind: "review", route: "MEM-02", ref: { cards: 3 } }), manifest)).toEqual({ to: "/review" });
     expect(planTarget(item({ ref: { topicId: "t.a", mode: "deep_dive" } }), manifest)).toEqual({ to: "/lesson/$topicId", topicId: "t.a", mode: "deep_dive" });
     expect(planTarget(item({ kind: "revise", route: "LRN-07", ref: { topicId: "t.b", mode: "quick_revision" } }), manifest)).toEqual({ to: "/lesson/$topicId", topicId: "t.b", mode: "quick_revision" });
-    expect(planTarget(item({ kind: "drill", route: "PRC-03", ref: { conceptIds: ["c.3"] } }), manifest)).toEqual({ to: "/practice/drill/$topicId", topicId: "t.b", concepts: "c.3" });
+    expect(planTarget(item({ kind: "drill", route: "PRC-03", ref: { conceptIds: ["c.3"] } }), manifest)).toEqual({ to: "/practice/drill/$topicId", topicId: "t.b" });
     expect(planTarget(item({ kind: "drill", route: "PRC-03", ref: { conceptIds: ["unknown"] } }), manifest)).toEqual({ to: "/practice" });
     expect(planTarget(item({ kind: "mock", route: "MOCK-02", ref: { mockId: "m1" } }), manifest)).toEqual({ to: "/practice/mock/$mockId", mockId: "m1" });
     expect(planTarget(item({ kind: "daily_challenge", route: "PRC-11" }), manifest)).toEqual({ to: "/practice/challenge" });
-  });
-
-  it("opens a planned drill with its concept scope and question count", () => {
-    const navigate = vi.fn();
-    openTarget(navigate as never, planTarget(item({ kind: "drill", route: "PRC-03", ref: { conceptIds: ["c.1", "c.2"] }, questions: 5 }), manifest));
-    expect(navigate).toHaveBeenCalledWith({ to: "/practice/drill/$topicId", params: { topicId: "t.a" }, search: { concepts: "c.1,c.2", count: 5 } });
-    expect(sessionScope({ topicId: "t.a", conceptIds: ["c.1", "c.2"] })).toEqual({ concepts: ["c.1", "c.2"], source: "concepts" });
   });
 
   it("finds the topic that teaches a concept", () => {

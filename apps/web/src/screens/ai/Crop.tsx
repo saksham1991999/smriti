@@ -120,7 +120,7 @@ export function Crop({ photo, onUse, onRetake, onError }: { photo: Blob; onUse: 
           {/* The padding keeps the corner handles whole at the photo's edges. */}
           <div className="rounded-card bg-surface-sunken p-3">
             {out ? (
-              <div ref={box} role="group" aria-label={w2("AI-17.crop_area")} className="relative mx-auto" style={{ width: `min(100%, calc(60vh * ${out.width / out.height}))`, aspectRatio: `${out.width} / ${out.height}` }} data-testid="photo-preview" data-turns={turns}>
+              <div ref={box} role="group" aria-label={w2("AI-17.crop_area")} className="relative mx-auto" style={{ width: `min(100%, calc(60vh * ${out.width / out.height}))`, aspectRatio: `${out.width} / ${out.height}` }} data-turns={turns}>
                 <canvas ref={canvas} role="img" aria-label={ai("AI-18.photo_alt")} className="absolute inset-0 size-full" data-testid="photo-crop-canvas" />
                 <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
                   <div className="absolute border-2 border-primary shadow-[0_0_0_100vmax_var(--sm-scrim)]" style={{ left: `${rect.x * 100}%`, top: `${rect.y * 100}%`, width: `${rect.w * 100}%`, height: `${rect.h * 100}%` }} data-testid="photo-crop-box" />

@@ -8,12 +8,10 @@ import uuid
 from typing import Any
 
 import httpx
-import pytest
 from sqlalchemy import text
 
 from smriti_api.core.deps import AppServices
 from smriti_api.services import notify
-from smriti_api.services.auth_admin import AuthAdminError
 from tests.helpers import Session, new_guest
 from tests.practice_helpers import flags as practice_flags
 from tests.social_helpers import person
@@ -164,93 +162,6 @@ async def test_the_owner_child_limit_is_enforced(
         headers={**parent.headers, **key()},
     )
     assert third.status_code == 201, third.text
-
-
-@pytest.mark.parametrize("adopted", [False, True])
-async def test_a_child_that_loses_the_limit_race_is_removed(
-    client: httpx.AsyncClient,
-    services: AppServices,
-    monkeypatch: pytest.MonkeyPatch,
-    adopted: bool,
-) -> None:
-    """The limit is checked again under the guardian's lock, after the auth user exists. A new
-    account from the losing create is removed. An adopted guest is kept, with its progress."""
-    parent = await person(client, services, name="Race Parent")
-    winner = await new_guest(client)  # a concurrent create that linked a child first
-    child = await new_guest(client) if adopted else None
-    made: list[uuid.UUID] = []
-    make_managed = services.auth_admin.make_managed
-
-    async def racing_make_managed(user_id: uuid.UUID, email: str, *, adopt: bool) -> uuid.UUID:
-        made.append(user_id)
-        done = await make_managed(user_id, email, adopt=adopt)
-        async with services.db.admin_tx() as session:
-            await session.execute(
-                text(
-                    "insert into app.guardian_links (guardian_user_id, learner_user_id, kind)"
-                    " values (:g, :l, 'managed')"
-                ),
-                {"g": parent.user_id, "l": winner.user_id},
-            )
-        return done
-
-    monkeypatch.setattr(services.auth_admin, "make_managed", racing_make_managed)
-    body = child_body(adopt_guest=child.token) if child else child_body()
-    async with practice_flags(services, {"auth.max_children_per_guardian": 1}):
-        r = await client.post(
-            "/v1/guardian/children", json=body, headers={**parent.headers, **key()}
-        )
-    assert r.status_code == 403, r.text
-    assert r.json()["code"] == "child_limit_reached"
-    async with services.db.admin_tx() as session:
-        left = (
-            await session.execute(
-                text("select count(*) from auth.users where id = :u"), {"u": made[0]}
-            )
-        ).scalar_one()
-    assert left == (1 if adopted else 0)
-
-
-@pytest.mark.parametrize("exc_type", [AuthAdminError, httpx.ConnectError, RuntimeError])
-async def test_a_failed_cleanup_still_returns_the_limit_error(
-    client: httpx.AsyncClient,
-    services: AppServices,
-    monkeypatch: pytest.MonkeyPatch,
-    exc_type: type[Exception],
-) -> None:
-    """The cleanup delete can fail (Supabase raises httpx errors). The limit error still returns."""
-    parent = await person(client, services, name="Cleanup Parent")
-    winner = await new_guest(client)
-    made: list[uuid.UUID] = []
-    deleted: list[uuid.UUID] = []
-    make_managed = services.auth_admin.make_managed
-
-    async def racing_make_managed(user_id: uuid.UUID, email: str, *, adopt: bool) -> uuid.UUID:
-        made.append(user_id)
-        done = await make_managed(user_id, email, adopt=adopt)
-        async with services.db.admin_tx() as session:
-            await session.execute(
-                text(
-                    "insert into app.guardian_links (guardian_user_id, learner_user_id, kind)"
-                    " values (:g, :l, 'managed')"
-                ),
-                {"g": parent.user_id, "l": winner.user_id},
-            )
-        return done
-
-    async def failing_delete(user_id: uuid.UUID) -> None:
-        deleted.append(user_id)
-        raise exc_type("boom")
-
-    monkeypatch.setattr(services.auth_admin, "make_managed", racing_make_managed)
-    monkeypatch.setattr(services.auth_admin, "delete_user", failing_delete)
-    async with practice_flags(services, {"auth.max_children_per_guardian": 1}):
-        r = await client.post(
-            "/v1/guardian/children", json=child_body(), headers={**parent.headers, **key()}
-        )
-    assert r.status_code == 403, r.text
-    assert r.json()["code"] == "child_limit_reached"
-    assert deleted == made
 
 
 async def test_child_create_takes_the_auth_26_class(

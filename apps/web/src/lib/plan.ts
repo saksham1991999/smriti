@@ -202,7 +202,7 @@ export function planLookup(subjects: CatalogSubject[], manifest: Manifest | unde
 
 export type PlanTarget =
   | { to: "/lesson/$topicId"; topicId: string; mode: "deep_dive" | "quick_revision" }
-  | { to: "/practice/drill/$topicId"; topicId: string; concepts?: string; count?: number }
+  | { to: "/practice/drill/$topicId"; topicId: string }
   | { to: "/practice/mock/$mockId"; mockId: string }
   | { to: "/review" | "/practice/challenge" | "/practice" | "/practice/mocks" | "/learn" };
 
@@ -218,10 +218,9 @@ export function planTarget(item: PlanItem, manifest: Manifest | undefined): Plan
         ? { to: "/lesson/$topicId", topicId: item.ref.topicId, mode: item.route === "LRN-07" || item.ref.mode === "quick_revision" ? "quick_revision" : "deep_dive" }
         : { to: "/learn" };
     case "PRC-03": {
-      // The drill keeps the plan's concepts and question count (route search, comma-joined ids).
+      // ponytail: the web drill starts per topic; a concept drill opens its topic's drill.
       const topicId = topicOfItem(item, manifest);
-      const concepts = item.ref.conceptIds?.length ? item.ref.conceptIds.join(",") : undefined;
-      return topicId ? { to: "/practice/drill/$topicId", topicId, concepts, count: item.questions ?? undefined } : { to: "/practice" };
+      return topicId ? { to: "/practice/drill/$topicId", topicId } : { to: "/practice" };
     }
     case "MOCK-02":
       return item.ref.mockId ? { to: "/practice/mock/$mockId", mockId: item.ref.mockId } : { to: "/practice/mocks" };
@@ -232,7 +231,7 @@ export function planTarget(item: PlanItem, manifest: Manifest | undefined): Plan
 
 export function openTarget(navigate: ReturnType<typeof useNavigate>, t: PlanTarget): void {
   if (t.to === "/lesson/$topicId") void navigate({ to: t.to, params: { topicId: t.topicId }, search: { mode: t.mode } });
-  else if (t.to === "/practice/drill/$topicId") void navigate({ to: t.to, params: { topicId: t.topicId }, search: { concepts: t.concepts, count: t.count } });
+  else if (t.to === "/practice/drill/$topicId") void navigate({ to: t.to, params: { topicId: t.topicId } });
   else if (t.to === "/practice/mock/$mockId") void navigate({ to: t.to, params: { mockId: t.mockId } });
   else void navigate({ to: t.to });
 }

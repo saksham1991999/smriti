@@ -54,10 +54,7 @@ export default function DuelSetup() {
         .catch(() => undefined)
         .finally(() => { polling = false; });
     }, 1000);
-    return () => {
-      matched = true;
-      clearInterval(timer);
-    };
+    return () => clearInterval(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [app, queue?.state, queue?.timed_out]);
 

@@ -303,12 +303,7 @@ const drillRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/practice/drill/$topicId",
   // `questions`: a fixed set of question ids, comma-separated (AI-19 "Similar questions").
-  // `concepts` and `count`: a planned drill's concept ids, comma-separated, and its question count (HOME-02).
-  validateSearch: (s: Record<string, unknown>): { questions?: string; concepts?: string; count?: number } => ({
-    questions: typeof s.questions === "string" && s.questions ? s.questions : undefined,
-    concepts: typeof s.concepts === "string" && s.concepts ? s.concepts : undefined,
-    count: Number.isInteger(Number(s.count)) && Number(s.count) > 0 ? Number(s.count) : undefined,
-  }),
+  validateSearch: (s: Record<string, unknown>): { questions?: string } => ({ questions: typeof s.questions === "string" && s.questions ? s.questions : undefined }),
   component: lazyRouteComponent(
     withNamespaces(["practice", "tutor_social"], () => import("./screens/practice/Practice")),
     "Drill",

@@ -73,7 +73,6 @@ DATA_EXPORT_TABLES: tuple[tuple[str, tuple[str, ...] | None, int, str | None], .
     ("learn.emotion_tags", ("user_id",), 2000, None),
     ("learn.mind_maps", ("user_id",), 500, None),
     ("learn.decks", ("owner_user_id",), 500, None),
-    ("learn.cards", ("owner_user_id",), 5000, None),
     ("learn.user_mnemonics", ("user_id",), 2000, None),
     ("learn.palaces", ("user_id",), 200, None),
     (
@@ -424,23 +423,12 @@ async def get_export(
     url = None
     if row.status == "ready" and row.r2_key and ints is not None:
         if row.expires_at is not None and row.expires_at <= datetime.now(UTC):
-            return _out(row).model_copy(update={"status": "expired"})
+            return _out(row._replace(status="expired"))
         url = ints.storage.signed_url("uploads", row.r2_key, SIGNED_URL_TTL_S)
     return _out(row, url)
 
 
-def _listed(ints: Integrations | None, row: Any) -> x.ExportOut:
-    """A list row with its signed link, as get_export gives it."""
-    if row.status != "ready" or not row.r2_key or ints is None:
-        return _out(row)
-    if row.expires_at is not None and row.expires_at <= datetime.now(UTC):
-        return _out(row).model_copy(update={"status": "expired"})
-    return _out(row, ints.storage.signed_url("uploads", row.r2_key, SIGNED_URL_TTL_S))
-
-
-async def list_exports(
-    db: Database, ints: Integrations | None, auth: AuthContext, kind: str | None
-) -> x.ExportList:
+async def list_exports(db: Database, auth: AuthContext, kind: str | None) -> x.ExportList:
     async with db.user_tx(auth.claims) as session:
         rows = (
             await session.execute(
@@ -451,7 +439,7 @@ async def list_exports(
                 {"u": auth.user_id, "k": kind},
             )
         ).all()
-    return x.ExportList(exports=[_listed(ints, r) for r in rows])
+    return x.ExportList(exports=[_out(r) for r in rows])
 
 
 # --- the job ----------------------------------------------------------------------------------------

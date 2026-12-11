@@ -80,9 +80,10 @@ function TodayPlan() {
   };
 
   const all = plan?.items ?? [];
-  // Finished plan items, as the Home plan row counts them. The device keeps no measured minutes: acknowledged outbox rows are deleted on sync.
-  const doneCount = all.filter((i) => doneIds.has(i.id)).length;
-  const goalText = t('learn:HOME-01.plan_row.2', { done: doneCount, total: all.length });
+  const goal = plan?.goalMinutes ?? 0;
+  // ponytail: minutes of finished plan items stand in for "minutes studied today" until the device keeps a real count.
+  const doneMinutes = Math.min(goal, all.filter((i) => doneIds.has(i.id)).reduce((n, i) => n + i.minutes, 0));
+  const goalText = t('learn:HOME-01.daily_goal', { done: doneMinutes, goal });
   const finished = plan ? planDone(plan, doneIds) : false;
 
   return (
@@ -105,7 +106,7 @@ function TodayPlan() {
             </View>
           ) : null}
           <View style={styles.cardRow}>
-            <GoalRing value={all.length > 0 ? doneCount / all.length : 0} size={56} stroke={10} label={goalText} valueText={goalText} testID="plan-goal-ring" />
+            <GoalRing value={goal > 0 ? doneMinutes / goal : 0} size={56} stroke={10} label={goalText} valueText={goalText} testID="plan-goal-ring" />
             <Text variant="label" numeric style={styles.grow} importantForAccessibility="no">
               {goalText}
             </Text>

@@ -63,6 +63,7 @@ import type { PhotoSource } from '../platform/photos';
 import type { SimFiles } from './labs';
 import { addPendingStrings } from '../i18n/pending';
 import type { MobileSwitches } from '../env';
+import { DEVICE_ID_KEY } from '../platform/deviceId';
 import { applyNotificationPlan, type LocalNotifier } from '../platform/notifications';
 import type { ProfileStores } from '../platform/profileDb';
 import { NativeWidgetBridge, type WidgetBridge } from '../platform/widget';
@@ -1142,7 +1143,9 @@ export class SmritiApp {
     await this.reminderPlan.catch(() => undefined);
     await this.deps.notifier.replacePlan([]).catch(() => undefined);
     await this.widget.clear().catch(() => undefined);
-    await this.deps.stores.kv.delete(WIPE_KEY);
+    // Every other key this profile wrote (labs, reviews, tutor, drill, mocks, ...) goes too. Kept: the
+    // install's id, the clock baseline (it stops a rolled-back clock) and the public content manifests.
+    await this.deps.stores.kv.clearExcept((k) => k === DEVICE_ID_KEY || k === LATEST_SEEN_KEY || k.startsWith('content.manifest.v1:'));
   }
 
   // ── Pro (PAY-01, PAY-08, PAY-09) ──────────────────────────────────────────

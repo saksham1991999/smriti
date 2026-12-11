@@ -4,10 +4,15 @@ import * as SQLite from 'expo-sqlite';
 import { SecureKeyValueStore } from './secureStore';
 import { SqliteKeyValueStore, SqliteStorage, type SqlDb } from './sqliteStorage';
 
+/** The profile's key-value store. A sign-out clears it down to the keys it keeps. */
+export interface ProfileKeyValueStore extends KeyValueStore {
+  clearExcept(keep: (key: string) => boolean): Promise<void>;
+}
+
 export interface ProfileStores {
   storage: Storage;
   /** Non-secret key-value data: onboarding state, soft-prompt budget, settings. */
-  kv: KeyValueStore;
+  kv: ProfileKeyValueStore;
   /** Tokens (Keychain / Keystore). */
   secure: KeyValueStore;
   /** "sqlite" on device; "memory" in the web preview. */

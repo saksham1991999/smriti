@@ -228,4 +228,7 @@ export class MemoryKeyValueStore implements KeyValueStore {
   async delete(key: string) {
     this.data.delete(key);
   }
+  async clearExcept(keep: (key: string) => boolean) {
+    for (const key of [...this.data.keys()]) if (!keep(key)) this.data.delete(key);
+  }
 }

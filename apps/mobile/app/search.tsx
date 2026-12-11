@@ -157,7 +157,9 @@ export default function SearchScreen() {
             for (const card of bundle?.bundle.cards ?? []) {
               if (card.type !== 'formula') continue;
               const title = localized((card as { title?: unknown }).title, locale) || localized((card as { latex?: unknown }).latex, locale);
-              if (!matches(title, q) && !matches(chapter.name, q)) continue;
+              const latex = localized((card as { latex?: unknown }).latex, locale);
+              const spoken = localized((card as { spoken?: unknown }).spoken, locale);
+              if (!matches([title, latex, spoken, chapter.name].join(' '), q)) continue;
               result.push({ id: `formula:${topic.id}:${card.id}`, group: 'formulas', title, meta: `${subject.name} · ${chapter.name}`, icon: 'FileText', onPress: () => router.push({ pathname: '/lesson/[topicId]', params: { topicId: topic.id } }) });
             }
           }

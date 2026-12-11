@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { TopBar } from "@smriti/ui-web";
+import { TopBar, PageMain } from "@smriti/ui-web";
 import type { IconName } from "@smriti/ui-web";
 
 /**
@@ -33,9 +33,9 @@ export function Page({
     <div className="flex min-h-dvh flex-col bg-bg" data-testid={testID}>
       <div className={`mx-auto flex w-full flex-1 flex-col px-4 ${max}`}>
         <TopBar className="-mx-3" title={title} onBack={onBack} backIcon={backIcon} actions={actions} trailing={trailing} />
-        <main id="main" className="flex flex-1 flex-col gap-4 pb-6">
+        <PageMain id="main" className="flex flex-1 flex-col gap-4 pb-6">
           {children}
-        </main>
+        </PageMain>
         {footer && <div className="sticky bottom-0 flex flex-col gap-2 bg-bg pt-2 pb-[max(16px,env(safe-area-inset-bottom))]">{footer}</div>}
       </div>
     </div>

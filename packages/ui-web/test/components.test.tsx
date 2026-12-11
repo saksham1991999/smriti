@@ -1,8 +1,9 @@
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import katex from "katex";
 import type { ReactElement } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { iconNames } from "@smriti/tokens/ui";
+import { iconNames, type ScreenFrameProps } from "@smriti/tokens/ui";
 import {
   AppleButton,
   Banner,
@@ -34,6 +35,7 @@ import {
   NumericKeypad,
   OmrBubbleRow,
   OptionCard,
+  PageMain,
   PetLine,
   PetView,
   Picker,
@@ -46,6 +48,7 @@ import {
   RoomCard,
   SaveStateChip,
   ScoreRing,
+  ScreenFrame,
   SectionTabs,
   SegmentedProgress,
   SettingsGroup,
@@ -71,6 +74,7 @@ import {
   UIProvider,
   type Locale,
 } from "../src";
+import { Gallery } from "../gallery/Gallery";
 
 const wrap = (ui: ReactElement, locale: Locale = "en") => render(<UIProvider locale={locale} assetBaseUrl="https://cdn.example/img/">{ui}</UIProvider>);
 
@@ -269,6 +273,71 @@ describe("cards", () => {
     expect(container.querySelector(".katex")).not.toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Add to formula vault" }));
     expect(onAdd).toHaveBeenCalled();
+  });
+
+  it("FormulaBox keeps a readable fallback when typesetting is unavailable", () => {
+    const spy = vi.spyOn(katex, "render").mockImplementation(() => {
+      throw new Error("renderer unavailable");
+    });
+    try {
+      wrap(<FormulaBox latex="\\frac{a}{b}" label="a readable formula" />);
+      expect(screen.getByRole("img", { name: "a readable formula" })).toHaveTextContent("a readable formula");
+    } finally {
+      spy.mockRestore();
+    }
+  });
+});
+
+describe("formula and screen safety", () => {
+  // Elements and attributes that would run script or navigate from the DOM.
+  function live(root: Element) {
+    return [...root.querySelectorAll("*")].filter(
+      (el) =>
+        ["script", "iframe", "foreignobject", "svg", "object", "embed", "a"].includes(el.tagName.toLowerCase()) ||
+        [...el.attributes].some((attr) => /^on/i.test(attr.name) || /^\s*javascript:/i.test(attr.value)),
+    );
+  }
+
+  it.each([
+    '<svg onload="alert(1)"></svg>',
+    '<svg><a href="javascript:alert(1)"><text>x</text></a></svg>',
+    '<svg><a href="JavaScript:alert(1)"><text>x</text></a></svg>',
+    '<svg><a href="&#106;avascript:alert(1)"><text>x</text></a></svg>',
+    '<svg><rect/onmouseover="alert(1)" width="100" height="100"/></svg>',
+  ])("FormulaBox draws no executable markup from bundle SVG: %s", (svg) => {
+    const { container } = wrap(<FormulaBox latex="x" label="x" svg={svg} />);
+    expect(live(container)).toEqual([]);
+  });
+
+  it("FormulaBox renders LaTeX without trust, so a formula cannot add a link", () => {
+    const { container } = wrap(<FormulaBox latex="\\href{javascript:alert(1)}{x}" label="x" />);
+    expect(live(container)).toEqual([]);
+  });
+});
+
+describe("screen landmarks", () => {
+  const descriptor = { id: "TEST-01" } as ScreenFrameProps["descriptor"];
+
+  it("keeps one main landmark when a screen renders PageMain inside the frame", () => {
+    const { container } = wrap(
+      <ScreenFrame descriptor={descriptor} id="main" tabIndex={-1}>
+        <PageMain id="main" data-testid="screen">
+          <p>Body</p>
+        </PageMain>
+      </ScreenFrame>,
+    );
+    expect(container.querySelectorAll("main")).toHaveLength(1);
+    expect(container.querySelectorAll("#main")).toHaveLength(1);
+    expect(screen.getByTestId("screen").tagName).toBe("DIV");
+  });
+
+  it("keeps PageMain as the main landmark, with its id, outside a frame", () => {
+    const { container } = wrap(
+      <PageMain id="main">
+        <p>Body</p>
+      </PageMain>,
+    );
+    expect(container.querySelector("main#main")).not.toBeNull();
   });
 });
 
@@ -766,5 +835,19 @@ describe("social and palace", () => {
     );
     expect(screen.getByText("1 left this week")).toBeInTheDocument();
     expect(screen.getByText("Done for this week.")).toBeInTheDocument();
+  });
+});
+
+describe("gallery", () => {
+  it("gives each pane its own state strip marker", () => {
+    const original = window.location.href;
+    window.history.replaceState({}, "", "/?section=type");
+    const { container } = render(<Gallery />);
+    window.history.replaceState({}, "", original);
+    for (const pane of ["light-en", "dark-en", "light-hi", "dark-hi"]) {
+      expect(container.querySelectorAll(`[data-id="type-${pane}-states"]`)).toHaveLength(1);
+    }
+    // Only the ready state is listed, because sections render only that state.
+    expect(container.querySelector('[data-id="type-light-en-states"]')?.querySelectorAll("span[data-state]")).toHaveLength(1);
   });
 });

@@ -24,6 +24,15 @@ async function publishLocal(root: string, out: string, now = NOW): Promise<Publi
   return publish({ repoRoot, contentRoot: root, store: new LocalDirStore(out), environment: "local", reportDir: out, now });
 }
 
+/** Records the order of object keys, so a test can check what readers see first. */
+class RecordingStore extends MemoryStore {
+  readonly keys: string[] = [];
+  override put(...args: Parameters<MemoryStore["put"]>): Promise<void> {
+    this.keys.push(args[1]);
+    return super.put(...args);
+  }
+}
+
 describe("publishing the fixture course to a local folder", () => {
   it("writes bundles, manifests, seed packs, the site index, history and SQL", async () => {
     const out = tempDir();
@@ -63,6 +72,14 @@ describe("publishing the fixture course to a local folder", () => {
       expect(song).toMatchObject({ minutes: 1, cover: "img.chapter-a.fx-hook" });
       expect(typeof song.title).toBe("string");
       expect(a.activities[0].cover).not.toBeNull();
+
+      const formulaIndex = readJson(join(out, "indexes", "formulas", `fx-exam-2027.${locale}.json`));
+      expect(formulaIndex).toMatchObject({ schema: "formula-index@1", exam_profile: "fx-exam-2027", locale });
+      expect(formulaIndex.formulas).toEqual(
+        expect.arrayContaining([
+          expect.objectContaining({ id: "fx.chapter-a.topic-a:dd:06", topic_id: "fx.chapter-a.topic-a", latex: "y = 2x + 1" }),
+        ]),
+      );
     }
 
     // An activity bundle carries its items localised; a song carries only this locale's version.
@@ -126,6 +143,18 @@ describe("publishing the fixture course to a local folder", () => {
       d.max_bytes = 1000;
     });
     await expect(publishLocal(root, tempDir())).rejects.toMatchObject({ code: "seed_too_large" });
+  });
+
+  it("uploads the formula index before the current manifest pointer", async () => {
+    const store = new RecordingStore();
+    await publish({ repoRoot, contentRoot: fixtures, store, environment: "local", reportDir: tempDir(), now: NOW });
+    for (const locale of ["en", "hi"]) {
+      const index = store.keys.indexOf(`indexes/formulas/fx-exam-2027.${locale}.json`);
+      const current = store.keys.indexOf(`manifests/fx-exam-2027.${locale}.json`);
+      expect(index).toBeGreaterThanOrEqual(0);
+      expect(current).toBeGreaterThanOrEqual(0);
+      expect(index).toBeLessThan(current);
+    }
   });
 });
 

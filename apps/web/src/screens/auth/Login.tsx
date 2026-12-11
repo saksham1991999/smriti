@@ -3,7 +3,7 @@
  * sign-in page. The Google step is shared with AUTH-01; on success the student goes to `next`.
  */
 import { useNavigate, useSearch } from "@tanstack/react-router";
-import { Button, Chip, IconButton, Illustration, Text, TrustLine } from "@smriti/ui-web";
+import { Button, Chip, IconButton, Illustration, Text, TrustLine, PageMain } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
 import { GoogleStep, useSignedInToast } from "../../components/SignIn";
 import { useI18n } from "../../lib/i18n";
@@ -43,7 +43,7 @@ export function Login() {
       <div>
         <IconButton icon="CaretLeft" label={t("auth:AUTH-02.back")} onPress={back} testID="login-back" />
       </div>
-      <main id="main" className="flex flex-col items-center gap-4 text-center">
+      <PageMain id="main" className="flex flex-col items-center gap-4 text-center">
         <Illustration name="scene-welcome" width={280} height={180} decorative />
         <Text variant="title" heading as="h1" align="center">
           {copy.title}
@@ -66,7 +66,7 @@ export function Login() {
         {!reason && (
           <Button variant="ghost" label={t("auth:AUTH-29.new_here")} onPress={() => void navigate({ to: "/welcome" })} testID="login-new" />
         )}
-      </main>
+      </PageMain>
     </div>
   );
 }

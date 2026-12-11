@@ -16,6 +16,7 @@ import {
   StatTile,
   Text,
   TopBar,
+  PageMain,
 } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
 import { useI18n } from "../../lib/i18n";
@@ -128,7 +129,7 @@ export function FocusScreen() {
         data-testid="mem-30"
       >
         <TopBar onBack={() => void navigate({ to: "/learn" })} backIcon="X" />
-        <main id="main" className="flex flex-col gap-4">
+        <PageMain id="main" className="flex flex-col gap-4">
           <Text variant="title" heading as="h1">
             {t("memory_labs:MEM-30.title")}
           </Text>
@@ -158,7 +159,7 @@ export function FocusScreen() {
             onPress={() => setDone(null)}
             testID="focus-another"
           />
-        </main>
+        </PageMain>
       </div>
     );
 
@@ -173,7 +174,7 @@ export function FocusScreen() {
           title={t("memory_labs:MEM-28.title")}
           onBack={() => void navigate({ to: "/learn" })}
         />
-        <main id="main" className="flex flex-col gap-4">
+        <PageMain id="main" className="flex flex-col gap-4">
           <ChoiceChips
             label={t("memory_labs:MEM-28.title")}
             hideLabel
@@ -236,7 +237,7 @@ export function FocusScreen() {
             }}
             testID="focus-start"
           />
-        </main>
+        </PageMain>
       </div>
     );
   }
@@ -259,7 +260,7 @@ export function FocusScreen() {
         backIcon="X"
         title={t("memory_labs:MEM-29.round", { r: run.round, total: run.rounds })}
       />
-      <main id="main" className="flex flex-col items-center gap-6">
+      <PageMain id="main" className="flex flex-col items-center gap-6">
         <Text variant="label" tone="muted">
           {run.phase === "focus"
             ? t("memory_labs:MEM-29.focus")
@@ -311,7 +312,7 @@ export function FocusScreen() {
             testID="focus-review"
           />
         </div>
-      </main>
+      </PageMain>
       <Dialog
         open={confirm}
         onOpenChange={setConfirm}

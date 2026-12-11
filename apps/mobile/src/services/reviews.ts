@@ -4,6 +4,7 @@ import {
   buildRescueSet,
   comebackChunkFor,
   comebackStartedPayload,
+  dueInDeck,
   localDate,
   memoryConfigFromFlags,
   parseCardRef,
@@ -49,6 +50,11 @@ interface DayStats {
   reviewed: number;
   introduced: number;
   durations: number[];
+}
+
+interface QueueInputs {
+  stats: DayStats;
+  plan: ComebackPlan | null;
 }
 
 function text(v: unknown): string {
@@ -136,13 +142,15 @@ export class Reviews {
     return this.app.deps.stores.storage.srs_cards.all();
   }
 
-  /** Today's queue (MEM-01): due by the end of today, new up to the daily limit, capped. */
-  async queue(): Promise<DailyQueue & { plan: ComebackPlan | null }> {
-    const s = await this.stats();
-    const plan = await this.plan();
-    const cards = await this.cards();
+  /** The reads every queue of one pass shares: the day's stats and the comeback plan. */
+  private async queueInputs(): Promise<QueueInputs> {
+    return { stats: await this.stats(), plan: await this.plan() };
+  }
+
+  /** Today's queue over `pool` (all cards, or one topic's), from `inputs`. */
+  private queueFrom(pool: SrsCardRow[], { stats: s, plan }: QueueInputs): DailyQueue & { plan: ComebackPlan | null } {
     const q = buildDailyQueue({
-      cards,
+      cards: pool,
       now: this.app.now(),
       timeZone: this.app.deps.timeZone(),
       scheduler: this.scheduler,
@@ -154,16 +162,43 @@ export class Reviews {
     if (plan) {
       const chunk = comebackChunkFor(plan, this.today());
       const refs = new Set(chunk?.cardRefs ?? []);
-      return { ...q, cards: cards.filter((c) => refs.has(c.card_ref)), plan };
+      return { ...q, cards: pool.filter((c) => refs.has(c.card_ref)), plan };
     }
     return { ...q, plan: null };
   }
 
-  /** One session's cards: the queue sliced to `memory.session_size`; `topic` keeps one topic's (LRN-02 review row). */
-  async session(kind: 'normal' | 'rescue', topic?: string): Promise<SrsCardRow[]> {
+  /** Today's queue (MEM-01) over `cards`: due by the end of today, new up to the daily limit, capped. A `topic` keeps that topic's cards before the cap, so other topics cannot push them out. */
+  async queueOf(cards: SrsCardRow[], topic?: string): Promise<DailyQueue & { plan: ComebackPlan | null }> {
+    return this.queueFrom(topic ? cards.filter((c) => cardTopic(c) === topic) : cards, await this.queueInputs());
+  }
+
+  /** MEM-07 counts in one pass. `all` is the queue /review opens with no scope; `byTopic` is each topic's queue, as queueOf gives it. */
+  async queueCounts(cards: SrsCardRow[]): Promise<{ all: number; byTopic: Map<string, number> }> {
+    const inputs = await this.queueInputs();
+    const pools = new Map<string, SrsCardRow[]>();
+    for (const row of cards) {
+      const topic = cardTopic(row);
+      if (!topic) continue;
+      const pool = pools.get(topic) ?? [];
+      pool.push(row);
+      pools.set(topic, pool);
+    }
+    return {
+      all: this.queueFrom(cards, inputs).cards.length,
+      byTopic: new Map([...pools].map(([topic, pool]): [string, number] => [topic, this.queueFrom(pool, inputs).cards.length])),
+    };
+  }
+
+  /** Today's queue (MEM-01) from the device's cards, or one topic's part of it (see queueOf). */
+  async queue(topic?: string): Promise<DailyQueue & { plan: ComebackPlan | null }> {
+    return this.queueOf(await this.cards(), topic);
+  }
+
+  /** One session's cards, sliced to `memory.session_size`. `deck` takes the deck's live, unburied cards due now (what its Study button counts); `topic` takes that topic's part of today's queue (LRN-02 review row, MEM-07). */
+  async session(kind: 'normal' | 'rescue', scope: { topic?: string; deck?: string } = {}): Promise<SrsCardRow[]> {
     if (kind === 'rescue') return buildRescueSet(await this.cards(), this.app.now(), this.scheduler, this.config.rescueCards);
-    const cards = (await this.queue()).cards;
-    return sessionSlice(topic ? cards.filter((c) => cardTopic(c) === topic) : cards, this.config.sessionSize);
+    if (scope.deck) return sessionSlice(dueInDeck(await this.cards(), scope.deck, this.app.now(), this.app.deps.timeZone()), this.config.sessionSize);
+    return sessionSlice((await this.queue(scope.topic)).cards, this.config.sessionSize);
   }
 
   preview(row: SrsCardRow): IntervalPreview[] {

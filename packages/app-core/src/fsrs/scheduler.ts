@@ -185,6 +185,14 @@ export function parseCardRef(ref: string): { kind: 'content' | 'user' | 'questio
   return { kind, id: m[2] };
 }
 
+/** MEM-07 "known": the share (0 to 100) of a deck's live cards in review state that still recall at 90% or more. */
+export function knownPercent(rows: readonly SrsCardRow[], now: Instant, scheduler: SrsScheduler): number {
+  const live = rows.filter((c) => !c.suspended);
+  if (live.length === 0) return 0;
+  const known = live.filter((c) => c.state === 2 && scheduler.retrievability(c, now) >= 0.9).length;
+  return Math.round((known / live.length) * 100);
+}
+
 export const LEECH_SEEN_FLAG = 1;
 
 /** A leech at `memory.leech_lapses` lapses, and again at every further multiple of half of it. */

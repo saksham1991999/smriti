@@ -1,4 +1,4 @@
-import { Card, Chip, Illustration, Text } from '@smriti/ui-native';
+import { Banner, Card, Chip, Illustration, Spinner, Text } from '@smriti/ui-native';
 import { useQuery } from '@tanstack/react-query';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo } from 'react';
@@ -9,12 +9,14 @@ import { useApp, useT, useUiState } from '../../src/services/context';
 import { labProgress, simCache } from '../../src/services/labs';
 import { BuddyLine } from '../../src/ui/Onboarding';
 import { Screen } from '../../src/ui/Screen';
+import { useOnline } from '../../src/ui/hooks';
 
 /** LAB-01: every sim in the repo (sims/*), from their manifests. Free in Labs (R46). */
 export default function Labs() {
   const app = useApp();
   const t = useT();
   const locale = useUiState((s) => s.locale);
+  const online = useOnline();
   const cache = useMemo(() => simCache(app), [app]);
   const progress = useQuery({
     queryKey: ['smriti', 'lab-progress', 'all'],
@@ -31,8 +33,10 @@ export default function Labs() {
       <Text variant="display" heading>
         {t('memory_labs:LAB-01.title')}
       </Text>
+      {!online ? <Banner tone="offline" icon="WifiSlash" text={t('memory_labs:LAB-05.reason_offline')} testID="labs-offline" /> : null}
       <BuddyLine text={t('memory_labs:LAB-01.pet')} />
       <Text variant="heading">{t('memory_labs:LAB-01.featured')}</Text>
+      {progress.isPending ? <Spinner label={t('ui:common.loading')} /> : null}
       <View style={styles.grid}>
         {LABS.map((lab) => (
           <View key={lab.id} style={styles.tile}>

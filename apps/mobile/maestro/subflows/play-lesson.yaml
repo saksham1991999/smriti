@@ -36,13 +36,13 @@ appId: ${APP_ID}
           commands:
             - tapOn:
                 id: "option-c|option-0"
-            - runFlow:
-                when:
-                  visible:
-                    id: "lesson-check"
-                commands:
-                  - tapOn:
-                      id: "lesson-check"
+      - runFlow:
+          when:
+            visible:
+              id: "lesson-check"
+          commands:
+            - tapOn:
+                id: "lesson-check"
       - runFlow:
           when:
             visible:

@@ -24,4 +24,5 @@ export * from "./components/Practice";
 export * from "./components/Chat";
 export * from "./components/Social";
 export * from "./components/Palace";
+export * from "./components/ScreenFrame";
 export type * from "@smriti/tokens/ui";

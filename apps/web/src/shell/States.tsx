@@ -1,7 +1,7 @@
 import { Component, type ErrorInfo, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useAppStore } from "@smriti/app-core/react";
-import { Button, EmptyState, Spinner, Text } from "@smriti/ui-web";
+import { Button, EmptyState, Spinner, Text, PageMain } from "@smriti/ui-web";
 import { useT } from "../lib/i18n";
 
 /** The learner's pet species, defaulting to the cat — for the pet-drawn status screens below. */
@@ -25,7 +25,7 @@ export function NotFound() {
   const navigate = useNavigate();
   const species = usePetSpecies();
   return (
-    <main
+    <PageMain
       id="main"
       className="mx-auto flex min-h-dvh max-w-[480px] flex-col justify-center gap-4 px-4"
       data-testid="not-found"
@@ -41,7 +41,7 @@ export function NotFound() {
           onPress: () => void navigate({ to: "/" }),
         }}
       />
-    </main>
+    </PageMain>
   );
 }
 
@@ -50,7 +50,7 @@ export function ErrorView({ onRetry }: { onRetry?: () => void }) {
   const t = useT();
   const species = usePetSpecies();
   return (
-    <main
+    <PageMain
       id="main"
       role="alert"
       className="mx-auto flex min-h-[60dvh] max-w-[480px] flex-col justify-center gap-4 px-4"
@@ -67,7 +67,7 @@ export function ErrorView({ onRetry }: { onRetry?: () => void }) {
           onPress: onRetry ?? (() => location.reload()),
         }}
       />
-    </main>
+    </PageMain>
   );
 }
 

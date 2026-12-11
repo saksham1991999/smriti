@@ -1,6 +1,6 @@
 import { subjectArtName } from '@smriti/tokens/ui';
 import { useAppStore } from '@smriti/app-core/react';
-import { Banner, Button, Card, Chip, ContinueCard, Icon, PetAvatar, StreakCard, StreakPill, SubjectTile, Text, useTheme } from '@smriti/ui-native';
+import { Banner, Button, Card, Chip, ContinueCard, Icon, IconButton, PetAvatar, StreakCard, StreakPill, SubjectTile, Text, useTheme } from '@smriti/ui-native';
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
@@ -93,6 +93,7 @@ function Home01() {
           kind="filter"
           label={curious ? t('learn:HOME-01.exam_chip_just_curious') : (examName(app, exam) ?? app.appName())}
           accessibilityLabel={t('learn:HOME-01.exam_chip_a11y', { exam_name: examName(app, exam) ?? app.appName() })}
+          style={styles.examChip}
           testID="exam-chip"
         />
         <View style={styles.pills}>
@@ -104,6 +105,7 @@ function Home01() {
             </Text>
           </View>
         </View>
+        <IconButton icon="MagnifyingGlass" label={t('learn:WEB-10.search')} onPress={() => router.push('/search' as Href)} testID="open-search" />
       </View>
 
       <View style={styles.greet}>
@@ -293,7 +295,8 @@ function Hero({
 }
 
 const styles = StyleSheet.create({
-  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+  examChip: { flexShrink: 1 },
   pills: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   gem: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 12, minHeight: 36 },
   greet: { flexDirection: 'row', alignItems: 'center', gap: 12 },

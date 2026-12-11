@@ -53,6 +53,7 @@ export default function Subject() {
     return (
       <Screen testID="LRN-01">
         <IconButton icon="CaretLeft" label={t('ui:common.back')} onPress={back} />
+        <EmptyState illustration="ui-search-empty" text={`${t('learn:WEB-01.not_found_title')}. ${t('learn:WEB-01.not_found_body')}`} action={{ label: t('learn:WEB-01.not_found_action'), onPress: () => router.replace('/learn' as Href) }} testID="subject-not-found" />
       </Screen>
     );
   }
@@ -63,7 +64,7 @@ export default function Subject() {
   const shown = filterChapters(subject, progress, active, weak);
   const sections = unitSections(subject, shown);
   const filterLabels: Record<ChapterFilter, string> = { all: t('learn:LRN-01.filters.1'), in_progress: t('learn:LRN-01.filters.2'), not_started: t('learn:LRN-01.filters.3'), weak: t('learn:LRN-01.filters.4') };
-  const emptyText = active === 'weak' ? t('learn:LRN-01.weak_filter_empty') : t('learn:LRN-01.empty_filter');
+  const emptyText = active === 'weak' ? t('learn:LRN-01.weak_filter_empty') : active === 'all' ? t('learn:LRN-01.empty_subject') : t('learn:LRN-01.empty_filter');
 
   return (
     <Screen testID="LRN-01">

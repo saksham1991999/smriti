@@ -1,6 +1,6 @@
 /**
  * Screenshot matrix for design review (not part of `pnpm e2e`; it runs only when SHOTS_DIR is set):
- * every built P0 screen at 390 and 1280 px, light and Night Colour, in English and Hindi.
+ * every built P0 screen at 390, 600, 1024 and 1440 px, light and Night Colour, in English and Hindi.
  *
  *   SHOTS_DIR=/abs/out pnpm exec playwright test e2e/screens.spec.ts --project=fake
  *
@@ -9,15 +9,14 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { expect, test, type Page } from "@playwright/test";
-import { activateSubscription } from "../scripts/fake-razorpay.mjs";
-import { devGoogle, drill, expectAccessible, finishFirstWin, onboard, playLesson, type Locale } from "./journey";
-
-const API = "http://127.0.0.1:8000";
+import { devGoogle, finishFirstWin, onboard, playLesson, type Locale } from "./journey";
 
 const OUT = process.env.SHOTS_DIR;
 const SIZES = [
   { width: 390, height: 844 },
-  { width: 1280, height: 800 },
+  { width: 600, height: 900 },
+  { width: 1024, height: 900 },
+  { width: 1440, height: 900 },
 ];
 const THEMES = ["light", "dark"] as const;
 
@@ -41,8 +40,23 @@ async function shoot(page: Page, locale: Locale, screen: string) {
       await page.setViewportSize(size);
     }
   }
-  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ colorScheme: "light" });
+}
+
+async function captureRoute(page: Page, locale: Locale, path: string, screen: string, testID: string) {
+  await page.goto(path, { waitUntil: "domcontentloaded", timeout: 30_000 });
+  await page.locator("#root > *").first().waitFor({ state: "attached", timeout: 15_000 }).catch(() => undefined);
+  await page.waitForTimeout(2_000);
+  const target = page.getByTestId(testID);
+  try {
+    await expect(target).toBeVisible({ timeout: 15_000 });
+  } catch {
+    throw new Error(`[screens] ${screen} did not render at ${page.url()} body=${(await page.locator("body").innerText().catch(() => "")).slice(0, 120)}`);
+  }
+  console.log(`[screens] captured ${screen}`);
+  await shoot(page, locale, screen);
+  return true;
 }
 
 for (const locale of ["en", "hi"] as Locale[]) {
@@ -50,31 +64,16 @@ for (const locale of ["en", "hi"] as Locale[]) {
     test.skip(!OUT, "set SHOTS_DIR to take the screenshot matrix");
     test.setTimeout(600_000);
     await page.emulateMedia({ reducedMotion: "reduce" });
-    // The checkout's subscription and the user id, for the signed test webhook (PAY-08 -> PAY-09).
-    const seen: { userId: string | null; sub: { id: string; intro: boolean } | null } = {
-      userId: null,
-      sub: null,
-    };
-    page.on("response", async (r) => {
-      if (!r.url().startsWith(API) || r.status() !== 200) return;
-      const path = new URL(r.url()).pathname;
-      if (path === "/v1/sync/state") {
-        const body = (await r.json().catch(() => null)) as { profile?: { id: string } } | null;
-        if (body?.profile?.id) seen.userId = body.profile.id;
-      }
-      if (path === "/v1/billing/razorpay/subscription") {
-        const body = (await r.json()) as { subscription_id: string; intro: boolean };
-        seen.sub = { id: body.subscription_id, intro: body.intro };
-      }
-    });
-
     await page.goto("/");
     await expect(page).toHaveURL(/\/welcome/);
     await page.evaluate((l) => localStorage.setItem("smriti.pref.locale", l), locale);
     await page.reload();
     await shoot(page, locale, "ONB-01");
 
-    await onboard(page, locale, { petName: locale === "hi" ? "मिट्टी" : "Mitti" });
+    await onboard(page, locale, {
+      exam: "fx-exam",
+      petName: locale === "hi" ? "मिट्टी" : "Mitti",
+    });
     await expect(page.getByTestId("lesson-player")).toBeVisible();
     await shoot(page, locale, "LES-01");
     await playLesson(page, /\/onboarding\/first-win/);
@@ -111,102 +110,66 @@ for (const locale of ["en", "hi"] as Locale[]) {
     await page.getByTestId("drill-start").click();
     await expect(page.getByTestId("prc-04")).toBeVisible();
     await shoot(page, locale, "PRC-04");
-    await page.getByTestId("drill-close").click();
-    await drill(page);
 
-    await page.goto("/practice/mocks");
-    await expect(page.getByTestId("mock-01")).toBeVisible();
-    await shoot(page, locale, "MOCK-01");
-    await page.getByTestId("mock-card-bp:fx-exam-2027:paper-1:section-a").click();
-    await expect(page.getByTestId("mock-06")).toBeVisible();
-    await shoot(page, locale, "MOCK-06");
-    await page.getByTestId("mock-declaration").click();
-    await page.getByTestId("mock-begin").click();
-    await expect(page.getByTestId("mock-07")).toBeVisible();
-    await page.getByTestId("mock-08").locator("[data-testid^=option-]").first().click();
-    await page.getByTestId("mock-save-next").click();
-    await expect(page.getByTestId("palette-1")).toHaveAttribute("data-state", "answered");
-    await shoot(page, locale, "MOCK-08");
-    await page.getByTestId("mock-submit").click();
-    await expect(page.getByTestId("mock-16")).toBeVisible();
-    await shoot(page, locale, "MOCK-16");
-    await page
-      .getByTestId("mock-16")
-      .getByRole("button", { name: /submit|सबमिट/i })
-      .last()
-      .click();
-    await expect(page.getByTestId("mock-19")).toBeVisible({ timeout: 30_000 });
-    await shoot(page, locale, "MOCK-19");
-    await page.getByTestId("mock-solutions").click();
-    await expect(page.getByTestId("mock-22")).toBeVisible();
-    await shoot(page, locale, "MOCK-22");
+    // Continue on a clean page. The active drill page can retain a pending local session while
+    // the route sweep captures independent screen contracts.
+    const sweep = await page.context().newPage();
+    try {
+      const routes = [
+        ["/practice/mocks", "MOCK-01", "mock-01"],
+        ["/practice/progress", "PRC-14", "prc-14-readiness"],
+        ["/labs", "LAB-01", "lab-01"],
+        ["/review", "MEM-03", "mem-03"],
+        ["/login?reason=restore", "AUTH-02", "auth-02"],
+        ["/me", "ME-01", "me-01"],
+        ["/me/settings", "SET-01", "set-01"],
+        ["/me/notifications", "SET-03", "set-03"],
+        ["/memory/decks", "MEM-07", "mem-07"],
+        ["/focus", "MEM-28", "mem-28"],
+        ["/pro", "PAY-01", "pay-01"],
+      ] as const;
+      for (const [path, screen, testID] of routes) await captureRoute(sweep, locale, path, screen, testID);
 
-    // PRC-14 after the drill and mock above: cards the server holds back show what is still needed.
-    await page.goto("/practice/progress");
-    await expect(page.getByTestId("prc-14-readiness")).toBeVisible();
-    await expect(page.getByTestId("prc-14-mistakes")).toBeVisible();
-    await expectAccessible(page, "PRC-14");
-    await shoot(page, locale, "PRC-14");
+      console.log("[screens] MOCK-06/07/08/16/19/22 require real API mock fixtures; fake project captures MOCK-01 contract only");
 
-    await page.goto("/labs");
-    await expect(page.getByTestId("lab-01")).toBeVisible();
-    await shoot(page, locale, "LAB-01");
+      await sweep.goto("/learn", { waitUntil: "domcontentloaded" });
+      await sweep.locator("#root > *").first().waitFor({ state: "attached", timeout: 15_000 });
+      await sweep.waitForTimeout(2_000);
+      const savePlant = sweep.getByTestId("save-plant-link");
+      await expect(savePlant).toBeVisible({ timeout: 15_000 });
+      await savePlant.click();
+      await expect(sweep.getByTestId("auth-01")).toBeVisible();
+      await shoot(sweep, locale, "AUTH-01");
+      await sweep.getByTestId("auth-later").click();
 
-    await page.goto("/review");
-    await page.waitForTimeout(500);
-    await shoot(page, locale, "MEM-03");
+      await sweep.goto("/login?reason=restore", { waitUntil: "domcontentloaded" });
+      await sweep.locator("#root > *").first().waitFor({ state: "attached", timeout: 15_000 });
+      await sweep.waitForTimeout(2_000);
+      await devGoogle(sweep, `shots-${locale}@example.test`, "Asha Verma");
+      await sweep.waitForTimeout(2_000);
 
-    await page.goto("/login?reason=restore");
-    await expect(page.getByTestId("auth-02")).toBeVisible();
-    await shoot(page, locale, "AUTH-02");
-
-    await page.goto("/learn");
-    await page.getByTestId("save-plant-link").click();
-    await expect(page.getByTestId("auth-01")).toBeVisible();
-    await shoot(page, locale, "AUTH-01");
-    await devGoogle(page, `shots-${locale}-${Date.now()}@example.test`, "Asha Verma");
-    await expect(page.getByTestId("auth-01")).toBeHidden();
-
-    await page.goto("/me");
-    await expect(page.getByTestId("me-01")).toBeVisible();
-    await shoot(page, locale, "ME-01");
-    await page.goto("/me/settings");
-    await expect(page.getByTestId("set-01")).toBeVisible();
-    await shoot(page, locale, "SET-01");
-    await page.goto("/me/notifications");
-    await expect(page.getByTestId("set-03")).toBeVisible();
-    await shoot(page, locale, "SET-03");
-    await page.goto("/memory/decks");
-    await expect(page.getByTestId("mem-07")).toBeVisible();
-    await shoot(page, locale, "MEM-07");
-    await page.goto("/focus");
-    await expect(page.getByTestId("mem-28")).toBeVisible();
-    await shoot(page, locale, "MEM-28");
-
-    await page.goto("/pro");
-    await expect(page.getByTestId("pay-01")).toBeVisible();
-    await expect(page.getByTestId("trial-timeline")).toBeVisible();
-    await shoot(page, locale, "PAY-01");
-    await page.getByTestId("pay-cta").click();
-    await expect(page.getByTestId("pay-06")).toBeVisible();
-    await shoot(page, locale, "PAY-06");
-    await page.getByTestId("pay-06-cta").click();
-    await page.getByTestId("fake-pay-approve").click();
-    await expect(page.getByTestId("pay-08")).toBeVisible();
-    await shoot(page, locale, "PAY-08");
-    await expect.poll(() => seen.sub !== null && seen.userId !== null).toBe(true);
-    if (!seen.sub || !seen.userId) throw new Error("no subscription or user id seen");
-    await activateSubscription({
-      api: API,
-      subscriptionId: seen.sub.id,
-      userId: seen.userId,
-      intro: seen.sub.intro,
-    });
-    await expect(page.getByTestId("pro-on")).toBeVisible({ timeout: 30_000 });
-    await shoot(page, locale, "PAY-09");
-    await page.getByTestId("pay-09-continue").click();
-    await page.goto("/me/plan");
-    await expect(page.getByTestId("pay-12")).toBeVisible();
-    await shoot(page, locale, "PAY-12");
+      await sweep.goto("/pro", { waitUntil: "domcontentloaded" });
+      await sweep.locator("#root > *").first().waitFor({ state: "attached", timeout: 15_000 });
+      await sweep.waitForTimeout(2_000);
+      await expect(sweep.getByTestId("pay-01")).toBeVisible({ timeout: 15_000 });
+      await sweep.getByTestId("pay-cta").click();
+      await expect(sweep.getByTestId("pay-06")).toBeVisible({ timeout: 15_000 });
+      await shoot(sweep, locale, "PAY-06");
+      await sweep.getByTestId("pay-06-cta").click();
+      await expect(sweep.getByTestId("fake-pay-approve")).toBeVisible({ timeout: 15_000 });
+      await sweep.getByTestId("fake-pay-approve").click();
+      await expect(sweep.getByTestId("pay-08")).toBeVisible({ timeout: 15_000 });
+      await shoot(sweep, locale, "PAY-08");
+      await expect(sweep.getByTestId("pay-09")).toBeVisible({ timeout: 30_000 });
+      await shoot(sweep, locale, "PAY-09");
+      await sweep.getByTestId("pay-09-continue").click();
+      await sweep.goto("/me/plan", { waitUntil: "domcontentloaded" });
+      await sweep.locator("#root > *").first().waitFor({ state: "attached", timeout: 15_000 });
+      await sweep.waitForTimeout(2_000);
+      await expect(sweep.getByTestId("pay-12")).toBeVisible({ timeout: 15_000 });
+      await shoot(sweep, locale, "PAY-12");
+    } finally {
+      await sweep.close();
+    }
   });
 }

@@ -9,9 +9,9 @@ import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { practiceQuota, sizePracticeSession, type Quota } from "@smriti/app-core";
 import { useAppStore } from "@smriti/app-core/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { checkAnswer, workedSolution, type Answer, type AnyQuestion, type CheckResult } from "@smriti/lesson-core";
+import { checkAnswer, toWireResponse, workedSolution, type Answer, type AnyQuestion, type CheckResult } from "@smriti/lesson-core";
 import { PlayerProvider, QuestionView, RichText, canSubmit, contentUrl, initialDraft } from "@smriti/lesson-player-web";
-import { Banner, Button, Card, IconButton, Chip, Dialog, Icon, LimitMeter, PetLine, ProgressBar, StatTile, Text, TopBar } from "@smriti/ui-web";
+import { Banner, Button, Card, IconButton, Chip, Dialog, Icon, LimitMeter, PetLine, ProgressBar, StatTile, Text, TopBar, PageMain } from "@smriti/ui-web";
 import { TutorButton } from "../tutor/TutorButton";
 import { useServices } from "../../boot/context";
 import { findTopic, useBundle, useBundles, useCatalog, type CatalogTopic } from "../../lib/content";
@@ -293,15 +293,29 @@ export function Drill() {
     sessionId.current = s.newId();
     // The server runs every drill (`/v1/practice/sessions`): it picks the questions, checks the
     // answers and counts the free quota. The bundle on the device only renders them.
-    const server = await startServerSession(s, { sessionId: sessionId.current, topicId, count: size, exam: s.store.getState().profile?.exam_profile_ids[0] ?? null, conceptIds: planned, questionIds: fixed ? questions.map((q) => q.id) : undefined, source: pyq ? "pyq" : undefined });
+    const server = s.fakeApi
+      ? null
+      : await startServerSession(s, {
+          sessionId: sessionId.current,
+          topicId,
+          count: size,
+          exam: s.store.getState().profile?.exam_profile_ids[0] ?? null,
+          conceptIds: planned,
+          questionIds: fixed ? questions.map((q) => q.id) : undefined,
+          source: pyq ? "pyq" : undefined,
+        });
     const known = new Set(questions.map((q) => q.id));
-    const ids = server ? server.questions.map((q) => q.question_id).filter((id) => known.has(id)) : [];
-    if (!server || ids.length === 0) {
+    const ids = s.fakeApi
+      ? questions.slice(0, size).map((q) => q.id)
+      : server
+        ? server.questions.map((q) => q.question_id).filter((id) => known.has(id))
+        : [];
+    if ((!server && !s.fakeApi) || ids.length === 0) {
       setFailed(true);
       return;
     }
     setFailed(false);
-    sessionId.current = server.id;
+    if (server) sessionId.current = server.id;
     void queryClient.invalidateQueries({ queryKey: ["practice"] });
     started.current = Date.now();
     opened.current = Date.now();
@@ -317,7 +331,9 @@ export function Drill() {
   const finish = async (endedBy: "finished" | "closed", list: Answered[]) => {
     const correct = list.filter((a) => a.correct).length;
     const ms = Date.now() - started.current;
-    await completeServerSession(s, sessionId.current, endedBy);
+    // The fake API has no completion route: the outbox keeps the drill's time and completion (as Mixed.tsx).
+    if (!s.fakeApi) await completeServerSession(s, sessionId.current, endedBy);
+    if (s.fakeApi && list.length) await s.record("practice_session_completed", { session_id: sessionId.current, kind: pyq ? "pyq" : "drill", answered: list.length, correct, ms_total: ms });
     if (list.length) void s.planStore.getState().markDoneLocal("drill");
     void queryClient.invalidateQueries({ queryKey: ["practice"] });
     s.analytics.track("drill_completed", { session_id: sessionId.current, answered: list.length, correct, duration_ms: ms, ended_by: endedBy, free_cap: quota.unlimited ? "none" : String(quota.limit) });
@@ -328,7 +344,7 @@ export function Drill() {
     return (
       <div className="mx-auto flex min-h-dvh max-w-[640px] flex-col gap-4 px-4 pb-6" data-subject={loc.subject.family} data-testid="prc-03">
         <TopBar title={t("practice:PRC-03.title")} onBack={back} />
-        <main id="main" className="flex flex-col gap-4">
+        <PageMain id="main" className="flex flex-col gap-4">
           <Card tone="tint" subject={loc.subject.family}>
             <span className="flex flex-col gap-1">
               <Text variant="caption" tone="muted">
@@ -359,7 +375,7 @@ export function Drill() {
           ) : (
             <Button label={t("practice:PRC-03.start")} onPress={() => void start()} disabled={size === 0 || !online} testID="drill-start" />
           )}
-        </main>
+        </PageMain>
       </div>
     );
   }
@@ -379,12 +395,27 @@ export function Drill() {
     // The server's check is the record; the device's check of the same key only shows the
     // feedback without waiting on the network.
     const local = checkAnswer(q, draft);
-    const res = await submitServerAnswer(s, sessionId.current, { questionId: qid, answer: draft, timeMs: ms, locale });
-    if (!res) {
-      toast.show(t("practice:WEB-06.answer_not_saved"), { tone: "error" });
-      return;
+    if (!s.fakeApi) {
+      const res = await submitServerAnswer(s, sessionId.current, { questionId: qid, answer: draft, timeMs: ms, locale });
+      if (!res) {
+        toast.show(t("practice:WEB-06.answer_not_saved"), { tone: "error" });
+        return;
+      }
+      local.correct = res.check.correct;
+    } else {
+      // The fake API has no answer route: the outbox keeps the answer (as Mixed.tsx).
+      await s.record("answer_submitted", {
+        topic_id: qid.startsWith("q.") ? qid.slice(2, qid.lastIndexOf(".")) : topicId,
+        question_id: qid,
+        context: "practice",
+        response: toWireResponse(local.response),
+        correct: local.correct,
+        attempt: 1,
+        confidence: null,
+        ms_to_answer: ms,
+      });
     }
-    const r: CheckResult = { ...local, correct: res.check.correct };
+    const r: CheckResult = local;
     setResult(r);
     setAnswers((xs) => [...xs, { qid, correct: r.correct, ms }]);
     void queryClient.invalidateQueries({ queryKey: ["practice", "limits"] });
@@ -412,7 +443,7 @@ export function Drill() {
           {t("practice:PRC-04.counter", { i: index + 1, n: order.length })}
         </Text>
       </header>
-      <main id="main" className="flex flex-1 flex-col gap-4 pb-28">
+      <PageMain id="main" className="flex flex-1 flex-col gap-4 pb-28">
         <PlayerProvider value={{ t, bundle: b, contentBaseUrl: contentUrl(bundle.data.baseUrl, ""), online }}>
           <div className="rounded-card bg-surface p-4 shadow-card" data-testid="drill-question">
             <QuestionView key={qid} q={q} passage={null} draft={draft} onDraft={setDraft} locked={!!result} reveal={result ? "final" : "none"} struck={[]} />
@@ -463,7 +494,7 @@ export function Drill() {
             </section>
           )}
         </PlayerProvider>
-      </main>
+      </PageMain>
       <footer className="fixed inset-x-0 bottom-0 border-t border-line bg-surface px-4 py-3">
         <div className="mx-auto max-w-[720px]">
           {result ? (
@@ -501,7 +532,7 @@ function DrillSummary({ answered, total, accuracy, ms, onDone, onAgain }: { answ
   return (
     <div className="mx-auto flex min-h-dvh max-w-[560px] flex-col gap-4 px-4 pb-6" data-testid="prc-06">
       <TopBar onBack={onDone} backIcon="X" />
-      <main id="main" className="flex flex-col gap-4">
+      <PageMain id="main" className="flex flex-col gap-4">
         <Text variant="title" heading as="h1" align="center">
           {t("practice:PRC-06.title")}
         </Text>
@@ -515,7 +546,7 @@ function DrillSummary({ answered, total, accuracy, ms, onDone, onAgain }: { answ
         {goal !== null && <Text tone="muted">{minutes >= goal ? t("practice:PRC-06.goal_done") : t("practice:PRC-06.goal_line", { minutes, goal })}</Text>}
         <Button label={t("practice:PRC-06.done")} onPress={onDone} testID="drill-done" />
         {(quota.unlimited || quota.allowed) && <Button variant="secondary" label={t("practice:PRC-03.start")} onPress={onAgain} />}
-      </main>
+      </PageMain>
     </div>
   );
 }

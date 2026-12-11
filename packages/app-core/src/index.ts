@@ -59,6 +59,8 @@ export * from './entitlements/price';
 export * from './store/appStore';
 
 export * from './content/manager';
+export * from './content/search';
+export * from './content/searchRows';
 export * from './notify/planner';
 export * from './notify/widget';
 

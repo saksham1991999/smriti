@@ -4,7 +4,7 @@
  */
 import { useEffect, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { buildDailyQueue, localDate, planHeroInputs, selectHero, selectSecondary, type BiteInProgress, type DailyQueue, type Hero, type SecondaryRow, type TopicRef } from "@smriti/app-core";
+import { buildDailyQueue, localDate, planHeroInputs, selectHero, selectSecondary, type BiteInProgress, type ComebackPlan, type DailyQueue, type Hero, type SecondaryRow, type TopicRef } from "@smriti/app-core";
 import { useAppStore } from "@smriti/app-core/react";
 import { useServices } from "../boot/context";
 import { timeZone } from "../platform/web";
@@ -148,4 +148,23 @@ export function useHomeModel(): HomeModel | null {
     if (model && publishPlanFacts(model.planFacts)) void s.planStore.getState().load();
   }, [model, s]);
   return model;
+}
+
+/** The comeback plan key in session_state (written when a plan starts, MEM-02). */
+export const PLAN_KEY = "comeback_plan";
+
+export interface StoredPlan {
+  plan: ComebackPlan;
+  daysAway: number;
+}
+
+/** The stored comeback plan, or null when none is active. */
+export function useComebackPlan() {
+  const s = useServices();
+  return useQuery({
+    queryKey: ["comeback-plan"],
+    queryFn: async () =>
+      ((await s.storage.session_state.get(PLAN_KEY))?.data as unknown as StoredPlan | undefined) ??
+      null,
+  });
 }

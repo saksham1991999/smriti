@@ -36,7 +36,7 @@ const REASON_LABEL: Record<FeedbackReason, number> = { wrong: 1, confusing: 2, t
 export default function Tutor() {
   const app = useApp();
   const t = useT();
-  const params = useLocalSearchParams<{ context?: string; session?: string }>();
+  const params = useLocalSearchParams<{ context?: string; session?: string; query?: string }>();
   const scope = useQueryScope();
   const pet = useAppStore((s) => s.pet);
   useUiState((s) => s.locale);
@@ -44,6 +44,7 @@ export default function Tutor() {
   const exam = app.examProfileId();
   const context = typeof params.context === 'string' ? params.context : null;
   const reopen = typeof params.session === 'string' ? params.session : null;
+  const initialQuery = typeof params.query === 'string' ? params.query : '';
   const session = useQuery({
     queryKey: ['smriti', 'tutor', 'session', scope, exam, context, reopen],
     queryFn: () => (reopen ? fetchTutorSession(app, reopen) : openTutorSession(app, context)),
@@ -52,7 +53,7 @@ export default function Tutor() {
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
   const [quota, setQuota] = useState<Quota | null>(null);
   const [capped, setCapped] = useState(false);
-  const [draft, setDraft] = useState('');
+  const [draft, setDraft] = useState(initialQuery.slice(0, MAX_CHARS));
   const [sending, setSending] = useState(false);
   const [feedbackFor, setFeedbackFor] = useState<Bubble | null>(null);
   const [toast, setToast] = useState<string | null>(null);
@@ -187,7 +188,7 @@ export default function Tutor() {
           )
         }
       />
-      {!online ? <Banner tone="offline" icon="WifiSlash" text={t('tutor_social:AI-02.offline_pet_line')} testID="tutor-offline" /> : null}
+      {!online ? <Banner tone="offline" icon="WifiSlash" text={t('tutor_social:AI-02.offline_pet_line')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void session.refetch() }} testID="tutor-offline" /> : null}
       {session.isPending ? <Spinner label={t('tutor_social:AI-02.thinking', { pet_name: petName })} /> : null}
       {session.isError ? <Banner tone="warning" icon="Warning" text={t('tutor_social:AI-02.server_error')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void session.refetch() }} testID="tutor-error" /> : null}
       {session.data?.context?.title ? <Chip label={t('tutor_social:AI-02.context_chip', { context_title: session.data.context.title[app.ui.getState().locale] ?? session.data.context.title.en ?? '' })} tone="primary" /> : null}

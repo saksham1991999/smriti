@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import katex from "katex";
 import type { FormulaBoxContract } from "@smriti/tokens/ui";
 import { useUI } from "../provider";
@@ -11,30 +11,31 @@ export interface FormulaBoxProps extends FormulaBoxContract {
 }
 
 /**
- * Subject tint, the formula typeset with KaTeX (never faked as plain text, DESIGN.md §3), tappable
- * symbols and "Add to formula vault". Uses the bundle's pre-rendered SVG when given, else renders the
- * KaTeX source. Import "katex/dist/katex.min.css" once (styles.css does).
+ * Subject tint, the formula typeset with KaTeX from its LaTeX source (never faked as plain text, DESIGN.md §3), tappable
+ * symbols and "Add to formula vault". KaTeX runs with trust off, so a formula cannot add a link or raw HTML. The bundle's
+ * SVG is not drawn: inline SVG is markup this component does not run, and an image would show its currentColor fill as black.
+ * Import "katex/dist/katex.min.css" once (styles.css does).
  */
-export function FormulaBox({ latex, svg, subject, label, symbols, onSymbolPress, inVault, onAddToVault, testID, className }: FormulaBoxProps) {
+export function FormulaBox({ latex, subject, label, symbols, onSymbolPress, inVault, onAddToVault, testID, className }: FormulaBoxProps) {
   const { t } = useUI();
-  const html = useMemo(() => {
-    if (svg) return null;
+  const math = useRef<HTMLSpanElement>(null);
+  const [typeset, setTypeset] = useState(false);
+  useLayoutEffect(() => {
+    const el = math.current;
+    if (!el) return;
     try {
-      return katex.renderToString(latex, { displayMode: true, throwOnError: false, output: "htmlAndMathml", strict: "ignore" });
+      katex.render(latex, el, { displayMode: true, throwOnError: false, output: "htmlAndMathml", strict: "ignore", trust: false });
+      setTypeset(el.childElementCount > 0);
     } catch {
-      return null;
+      el.textContent = "";
+      setTypeset(false);
     }
-  }, [latex, svg]);
+  }, [latex]);
   return (
     <figure data-testid={testID} {...subjectAttr(subject)} className={cx("m-0 flex flex-col gap-3 rounded-md bg-subject-tint p-[18px] text-ink", className)}>
-      <div role="img" aria-label={label} className="overflow-x-auto text-center text-title font-normal">
-        {svg ? (
-          <span aria-hidden className="inline-block [&_svg]:inline-block [&_svg]:max-w-full [&_svg]:fill-current" dangerouslySetInnerHTML={{ __html: svg }} />
-        ) : html ? (
-          <span aria-hidden dangerouslySetInnerHTML={{ __html: html }} />
-        ) : (
-          <span className="text-label text-ink-muted">{t("formula.loading")}</span>
-        )}
+      <div role="img" aria-label={label || latex || t("formula.loading")} className="overflow-x-auto text-center text-title font-normal">
+        <span aria-hidden ref={math} />
+        {!typeset && <span className="text-label text-ink-muted">{label || latex || t("formula.loading")}</span>}
       </div>
       {symbols && symbols.length > 0 && (
         <div className="flex flex-col gap-2">

@@ -10,10 +10,13 @@ import {
   canonicalCardRef,
   cardsQueuedSource,
   comebackChunkFor,
+  comebackSessionCards,
   comebackStartedPayload,
   displayInterval,
+  dueInDeck,
   interleaveTopics,
   isLeechMoment,
+  knownPercent,
   median,
   parseCardRef,
   queueCardsForConcepts,
@@ -26,6 +29,7 @@ import {
   shouldOfferComeback,
   shouldOfferRescue,
   type ComebackConfig,
+  type ComebackPlan,
   type SrsCardRow,
 } from '../src';
 
@@ -270,6 +274,24 @@ describe('comeback plan (R22)', () => {
     expect(plan.total).toBe(60);
   });
 
+  it('a long break leaves no card out: the first session is day 1, the rest spreads over the other days', () => {
+    const backlog = Array.from({ length: 60 }, (_, i) => reviewCard(`c:${i}`, { s: 60, daysAgo: 5, topic: 'kin' }));
+    const plan = buildComebackPlan({ backlog, now: NOW, today: '2026-10-29', scheduler: sched, goalMinutes: 5, secondsPerCard: 10, isCore: () => false, longBreak: true, config: cfg });
+    const refs = plan.chunks.flatMap((c) => c.cardRefs);
+    expect(plan.planDays).toBe(3);
+    expect(plan.chunks[0]?.cardRefs).toEqual(plan.firstSession);
+    expect(refs).toHaveLength(60);
+    expect(new Set(refs).size).toBe(60);
+  });
+
+  it('a card buried past today stays out of the plan, so no chunk shows a card that the session would hide', () => {
+    const backlog = Array.from({ length: 6 }, (_, i) => reviewCard(`c:${i}`, { s: 60, daysAgo: 5, topic: 'kin' })).map((c, i) => (i === 0 ? { ...c, buried_until: '2026-10-31' } : c));
+    const plan = buildComebackPlan({ backlog, now: NOW, today: '2026-10-29', scheduler: sched, goalMinutes: 5, secondsPerCard: 10, isCore: () => false, config: cfg });
+    const refs = plan.chunks.flatMap((c) => c.cardRefs);
+    expect(refs).not.toContain('c:0');
+    expect(refs).toHaveLength(5);
+  });
+
   it('a backlog too big for 7 days still uses 7 days, and the student can choose', () => {
     const backlog = Array.from({ length: 1000 }, (_, i) => reviewCard(`c:${i}`, { s: 20, daysAgo: 3 }));
     const base = { backlog, now: NOW, today: '2026-10-29', scheduler: sched, goalMinutes: 5, secondsPerCard: 10, isCore: () => false, config: cfg };
@@ -309,4 +331,65 @@ describe('2-minute rescue', () => {
 
 it('addDays sanity for plan chunks', () => {
   expect(addDays('2026-10-29', 4)).toBe('2026-11-02');
+});
+
+describe('deck summary and session', () => {
+  it('knownPercent counts live review cards that still recall at 90% or more', () => {
+    const rows = [
+      reviewCard('c:strong', { s: 100, daysAgo: 1 }),
+      reviewCard('c:weak', { s: 2, daysAgo: 30 }),
+      reviewCard('c:learning', { s: 100, daysAgo: 1, state: 1 }),
+      { ...reviewCard('c:gone', { s: 100, daysAgo: 1 }), suspended: true },
+    ];
+    expect(knownPercent(rows, NOW, sched)).toBe(33);
+    expect(knownPercent([], NOW, sched)).toBe(0);
+  });
+
+  it('dueInDeck takes one deck live, unburied cards due now, oldest due first', () => {
+    const rows = [
+      { ...reviewCard('d:late'), deck_id: 'a', due_at: '2026-10-28T00:00:00.000Z' },
+      { ...reviewCard('d:early'), deck_id: 'a', due_at: '2026-10-27T00:00:00.000Z' },
+      { ...reviewCard('d:future'), deck_id: 'a', due_at: '2026-11-05T00:00:00.000Z' },
+      { ...reviewCard('d:other'), deck_id: 'b', due_at: '2026-10-27T00:00:00.000Z' },
+      { ...reviewCard('d:off'), deck_id: 'a', due_at: '2026-10-27T00:00:00.000Z', suspended: true },
+      { ...reviewCard('d:buried'), deck_id: 'a', due_at: '2026-10-27T00:00:00.000Z', buried_until: '2026-10-30' }, // buried past 29 Oct IST
+    ];
+    expect(dueInDeck(rows, 'a', NOW, TZ).map((c) => c.card_ref)).toEqual(['d:early', 'd:late']);
+  });
+});
+
+describe('comeback session cards (the cards /review opens for the chunk)', () => {
+  const now = Date.parse('2026-10-29T12:00:00.000Z');
+  const card = (ref: string, extra: Record<string, unknown> = {}) =>
+    ({ card_ref: ref, suspended: false, buried_until: null, due_at: '2026-10-28T00:00:00.000Z', ...extra }) as unknown as SrsCardRow;
+  const plan: ComebackPlan = {
+    startDay: '2026-10-29',
+    planDays: 3,
+    dailyChunk: 2,
+    chunks: [
+      { day: '2026-10-29', cardRefs: ['a', 'b'] },
+      { day: '2026-10-30', cardRefs: ['c', 'd', 'e', 'g'] },
+    ],
+    relearnTopics: [],
+    firstSession: ['a'],
+    total: 6,
+  };
+
+  it('day 1 opens the first session, not the whole chunk', () => {
+    expect(comebackSessionCards(plan, '2026-10-29', [card('a'), card('b')], now)?.map((c) => c.card_ref)).toEqual(['a']);
+  });
+
+  it('a later day opens its chunk, leaving out suspended, buried and not-yet-due cards', () => {
+    const cards = [
+      card('c'),
+      card('d', { suspended: true }),
+      card('e', { buried_until: '2026-10-31' }),
+      card('g', { due_at: '2026-11-05T00:00:00.000Z' }),
+    ];
+    expect(comebackSessionCards(plan, '2026-10-30', cards, Date.parse('2026-10-30T12:00:00.000Z'))?.map((c) => c.card_ref)).toEqual(['c']);
+  });
+
+  it('returns null when no chunk is due today', () => {
+    expect(comebackSessionCards(plan, '2026-11-05', [card('c')], now)).toBeNull();
+  });
 });

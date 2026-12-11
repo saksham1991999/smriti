@@ -82,7 +82,10 @@ export interface ComebackPlan {
 
 export function buildComebackPlan(input: ComebackInput): ComebackPlan {
   const cfg = input.config;
-  const scored = input.backlog.map((c) => ({ c, r: input.scheduler.retrievability(c, input.now), core: input.isCore(c) }));
+  // Cards buried past today stay out of the plan, as the daily queue leaves them out.
+  const scored = input.backlog
+    .filter((c) => !(c.buried_until && c.buried_until > input.today))
+    .map((c) => ({ c, r: input.scheduler.retrievability(c, input.now), core: input.isCore(c) }));
 
   const relearn = new Map<string, string[]>();
   const keep: typeof scored = [];
@@ -101,20 +104,29 @@ export function buildComebackPlan(input: ComebackInput): ComebackPlan {
   const lengths = [...cfg.planLengths].sort((a, b) => a - b);
   const fitting = lengths.find((l) => Math.ceil(keep.length / l) <= dailyChunk);
   const planDays = input.chosenDays ?? fitting ?? lengths[lengths.length - 1] ?? 7;
-  const perDay = Math.max(1, Math.ceil(keep.length / planDays));
+  const firstSession =
+    input.longBreak && planDays > 1
+      ? keep
+          .filter((s) => s.core)
+          .concat(keep.filter((s) => !s.core))
+          .slice(0, cfg.firstSession)
+          .map((s) => s.c.card_ref)
+      : null;
+  // A short first session is day 1's whole chunk. The rest of the backlog spreads over the other
+  // days, so no card is left out.
+  const firstSet = new Set(firstSession ?? []);
+  const rest = keep.filter((s) => !firstSet.has(s.c.card_ref));
+  const offset = firstSession ? 1 : 0;
+  const perDay = Math.max(1, Math.ceil(rest.length / (planDays - offset)));
 
   const chunks: ComebackPlan['chunks'] = [];
   for (let i = 0; i < planDays; i++) {
-    chunks.push({ day: addDays(input.today, i), cardRefs: keep.slice(i * perDay, (i + 1) * perDay).map((s) => s.c.card_ref) });
+    const j = i - offset;
+    chunks.push({
+      day: addDays(input.today, i),
+      cardRefs: j < 0 ? (firstSession ?? []) : rest.slice(j * perDay, (j + 1) * perDay).map((s) => s.c.card_ref),
+    });
   }
-
-  const firstSession = input.longBreak
-    ? keep
-        .filter((s) => s.core)
-        .concat(keep.filter((s) => !s.core))
-        .slice(0, cfg.firstSession)
-        .map((s) => s.c.card_ref)
-    : null;
 
   return {
     startDay: input.today,
@@ -125,6 +137,17 @@ export function buildComebackPlan(input: ComebackInput): ComebackPlan {
     firstSession,
     total: input.backlog.length,
   };
+}
+
+/** The cards /review opens for today's chunk (day 1 opens the first session): due now, not suspended, not buried past today. Null when no chunk is active. */
+export function comebackSessionCards(plan: ComebackPlan, today: LocalDate, cards: readonly SrsCardRow[], now: number): SrsCardRow[] | null {
+  const chunk = comebackChunkFor(plan, today);
+  if (!chunk) return null;
+  const refs = plan.firstSession && chunk.dayIndex === 1 ? plan.firstSession : chunk.cardRefs;
+  const byRef = new Map(cards.map((c) => [c.card_ref, c]));
+  return refs
+    .map((r) => byRef.get(r))
+    .filter((c): c is SrsCardRow => !!c && !c.suspended && !(c.buried_until && c.buried_until > today) && Date.parse(c.due_at) <= now);
 }
 
 /** Today's chunk of an active plan (Home shows only this count). */

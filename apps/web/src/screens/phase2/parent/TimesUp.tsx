@@ -9,7 +9,7 @@ import { useNavigate, useRouterState } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { newIdempotencyKey, unwrap } from "@smriti/api-client";
 import { useAppStore } from "@smriti/app-core/react";
-import { Button, Icon, PetView, Spinner } from "@smriti/ui-web";
+import { Button, Icon, PetView, Spinner, PageMain } from "@smriti/ui-web";
 import { useServices } from "../../../boot/context";
 import { useAgeBand } from "../../../components/SignIn";
 import { useI18n } from "../../../lib/i18n";
@@ -109,7 +109,7 @@ export function TimesUp() {
 
   return (
     <div className="flex min-h-dvh items-center justify-center bg-bg px-4 py-8" data-testid="set-19" data-reason={reason}>
-      <main id="main" className="flex w-full max-w-[560px] flex-col items-center gap-4 text-center min-[600px]:rounded-card-large min-[600px]:bg-surface min-[600px]:p-8">
+      <PageMain id="main" className="flex w-full max-w-[560px] flex-col items-center gap-4 text-center min-[600px]:rounded-card-large min-[600px]:bg-surface min-[600px]:p-8">
         <PetView species={pet?.species ?? "cat"} mood="sleepy" size={160} alt={w3("SET-19.pet_alt", { pet: petName ?? w3("SET-19.buddy") })} />
         <h1 ref={title} tabIndex={-1} className="m-0 text-display outline-none">
           {t("me_money:SET-19.title", { pet: petName ?? w3("SET-19.buddy") })}
@@ -135,7 +135,7 @@ export function TimesUp() {
           {canAsk && <Button label={t("me_money:SET-19.ask")} variant="ghost" loading={asking} disabled={!online} onPress={() => void ask()} testID="set-19-ask" />}
           <Button label={t("me_money:SET-19.parent_unlock")} variant="ghost" onPress={() => void navigate({ to: "/parent" })} testID="set-19-parent" />
         </div>
-      </main>
+      </PageMain>
     </div>
   );
 }

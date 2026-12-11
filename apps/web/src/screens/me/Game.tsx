@@ -38,6 +38,7 @@ import {
   Text,
   TopBar,
   type IconName,
+  PageMain,
 } from "@smriti/ui-web";
 import type { MessageKey } from "@smriti/i18n/core";
 import { useServices } from "../../boot/context";
@@ -181,7 +182,7 @@ export function PetRoom() {
         title={t("me_money:ME-04.title", { pet: pet.name })}
         onBack={() => void navigate({ to: "/me" })}
       />
-      <main id="main" className="grid gap-6 md:grid-cols-[minmax(0,640px)_1fr]">
+      <PageMain id="main" className="grid gap-6 md:grid-cols-[minmax(0,640px)_1fr]">
         <div
           className="flex flex-col items-center gap-3 rounded-card-large bg-primary-tint p-6"
           data-testid="pet-scene"
@@ -266,7 +267,7 @@ export function PetRoom() {
             </Text>
           )}
         </div>
-      </main>
+      </PageMain>
     </Page>
   );
 }
@@ -319,7 +320,7 @@ export function Revival() {
   return (
     <Page testID="me-08">
       <TopBar onBack={back} backIcon="X" />
-      <main id="main" className="mx-auto flex w-full max-w-[560px] flex-col gap-4">
+      <PageMain id="main" className="mx-auto flex w-full max-w-[560px] flex-col gap-4">
         <div className="flex items-end justify-center gap-4">
           {pet && <PetView species={pet.species} mood="sadButHopeful" size={120} decorative />}
           <PlantView
@@ -369,7 +370,7 @@ export function Revival() {
           onPress={back}
           testID="revival-later"
         />
-      </main>
+      </PageMain>
     </Page>
   );
 }

@@ -12,7 +12,7 @@ import { newIdempotencyKey, readSse, unwrap, type Schemas } from "@smriti/api-cl
 import type { Answer } from "@smriti/lesson-core";
 import { PlayerProvider, QuestionView, contentUrl } from "@smriti/lesson-player-web";
 import { useAppStore } from "@smriti/app-core/react";
-import { Banner, Button, ChoiceChips, Dialog, DuelScoreBar, EmptyState, FriendRow, Icon, IconButton, PetAvatar, Sheet, Text, Timer, cx } from "@smriti/ui-web";
+import { Banner, Button, ChoiceChips, Dialog, DuelScoreBar, EmptyState, FriendRow, Icon, IconButton, PetAvatar, Sheet, Text, Timer, cx, PageMain } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
 import { useCatalog } from "../../lib/content";
 import { useI18n } from "../../lib/i18n";
@@ -441,7 +441,7 @@ function Countdown({ d, left }: { d: Duel; left: number }) {
   const shown = n > 3 ? t("tutor_social:SOC-17.get_ready") : n >= 1 ? String(n) : t("tutor_social:SOC-17.go");
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center gap-8 bg-primary px-4 text-center text-on-primary" data-testid="soc-17">
-      <main id="main" className="flex w-full max-w-[720px] flex-col items-center gap-8">
+      <PageMain id="main" className="flex w-full max-w-[720px] flex-col items-center gap-8">
         <div className="flex items-center justify-center gap-6">
           {me && <PlayerPet person={me.person} size={72} className="text-on-primary" />}
           {them && <PlayerPet person={them.person} size={72} className="text-on-primary" />}
@@ -451,7 +451,7 @@ function Countdown({ d, left }: { d: Duel; left: number }) {
           {shown}
         </p>
         <p className="m-0 text-label">{t("tutor_social:SOC-15.rules.1", { count: d.question_count })}</p>
-      </main>
+      </PageMain>
     </div>
   );
 }
@@ -537,7 +537,7 @@ function Live({ d, now, offset }: { d: Duel; now: number; offset: number }) {
           </span>
           {cur && !answered && <Timer mode="countdown" endsAt={closes} warnAtMs={5000} size="compact" announce="warnings" hideCaption testID="soc-18-timer" />}
         </header>
-        <main id="main" className={cx("flex flex-col gap-4", (!online || them?.away) && "pb-28")}>
+        <PageMain id="main" className={cx("flex flex-col gap-4", (!online || them?.away) && "pb-28")}>
           {me && (
             <DuelScoreBar
               count={d.question_count}
@@ -568,7 +568,7 @@ function Live({ d, now, offset }: { d: Duel; now: number; offset: number }) {
               <span className="text-ink-muted">{t("tutor_social:SOC-18.time_up")}</span>
             ) : null}
           </div>
-        </main>
+        </PageMain>
       </div>
       {/* Connection banners float over the page foot, so they never move the options under a finger. */}
       {(!online || them?.away) && (

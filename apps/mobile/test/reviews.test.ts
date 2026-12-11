@@ -3,6 +3,7 @@
  * bundles, a rating that moves the FSRS schedule and writes `review_rated`, and the rescue set.
  */
 import { SrsScheduler } from '@smriti/app-core';
+import { createFlags } from '@smriti/config';
 
 import { cardFace, Reviews, topicOfRef } from '../src/services/reviews';
 import { createTestApp } from './harness';
@@ -74,4 +75,55 @@ test('review cards queued by placement show readable questions, summaries and fo
       expect(face?.back).toBeTruthy();
     }
   } finally { app.stop(); }
+});
+
+const DAY_MS = 86_400_000;
+
+test('a topic session takes its own cards before the daily cap', async () => {
+  const { app, clock } = createTestApp();
+  await app.boot();
+  app.flags = createFlags({ 'memory.daily_review_cap': 2 });
+  const s = new SrsScheduler({ enableFuzz: false });
+  const review = (ref: string, stability: number, lastDaysAgo: number) => ({
+    ...s.newCard(ref, clock.now),
+    state: 2 as const,
+    stability,
+    difficulty: 5,
+    reps: 3,
+    due_at: new Date(clock.now - DAY_MS).toISOString(),
+    last_review_at: new Date(clock.now - lastDaysAgo * DAY_MS).toISOString(),
+  });
+  // Topic b's weak cards sort first in the day's order, so a cap of 2 fills with them.
+  await app.deps.stores.storage.srs_cards.putMany([
+    review('c:fx.chapter-a.topic-b:dd:01', 2, 6),
+    review('c:fx.chapter-a.topic-b:dd:02', 2, 6),
+    review('c:fx.chapter-a.topic-a:dd:01', 300, 1),
+    review('c:fx.chapter-a.topic-a:dd:02', 300, 1),
+  ]);
+  const reviews = new Reviews(app);
+  expect((await reviews.queue()).cards.map((c) => c.card_ref)).toEqual(['c:fx.chapter-a.topic-b:dd:01', 'c:fx.chapter-a.topic-b:dd:02']);
+  expect((await reviews.session('normal', { topic: 'fx.chapter-a.topic-a' })).map((c) => c.card_ref).sort()).toEqual(['c:fx.chapter-a.topic-a:dd:01', 'c:fx.chapter-a.topic-a:dd:02']);
+  app.stop();
+});
+
+test('a deck session leaves out a card buried until tomorrow', async () => {
+  const { app, clock } = createTestApp();
+  await app.boot();
+  const s = new SrsScheduler({ enableFuzz: false });
+  const card = (ref: string, buriedUntil: string | null) => ({
+    ...s.newCard(ref, clock.now),
+    deck_id: 'deck-1',
+    state: 2 as const,
+    stability: 3,
+    difficulty: 5,
+    reps: 3,
+    due_at: new Date(clock.now - DAY_MS).toISOString(),
+    last_review_at: new Date(clock.now - 4 * DAY_MS).toISOString(),
+    buried_until: buriedUntil,
+  });
+  // The clock is 30 Oct 2026, 10:00 IST, so "tomorrow" is 31 Oct.
+  await app.deps.stores.storage.srs_cards.putMany([card('d:card-a', null), card('d:card-b', '2026-10-31')]);
+  const reviews = new Reviews(app);
+  expect((await reviews.session('normal', { deck: 'deck-1' })).map((c) => c.card_ref)).toEqual(['d:card-a']);
+  app.stop();
 });

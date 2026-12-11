@@ -1,9 +1,11 @@
 import { useEffect, useMemo } from "react";
 import { Outlet, useNavigate, useRouterState } from "@tanstack/react-router";
 import { createFlags } from "@smriti/config";
+import type { ScreenDescriptor } from "@smriti/tokens/ui";
 import {
   IconButton,
   SidebarNav,
+  ScreenFrame,
   StreakPill,
   TabBar,
   Text,
@@ -25,6 +27,22 @@ const TABS = [
 ] as const;
 /** The Friends tab (SOC-01), between Practice and Me, while `feature.friends` is on (R46, as mobile). */
 const FRIENDS_TAB = { key: "friends", to: "/friends", icon: "UsersThree", label: "tutor_social:SOC-01.title" } as const;
+const SHELL_DESCRIPTOR: ScreenDescriptor = {
+  id: "WEB-SHELL",
+  area: "Shared chrome",
+  phase: "1",
+  route: "/",
+  primaryAction: "Navigate to a learning area",
+  entryRoutes: ["/"],
+  exitRoutes: TABS.map((x) => x.to),
+  platforms: ["web"],
+  locales: ["en", "hi"],
+  localeKeys: [],
+  states: { ready: "required", loading: "optional", empty: "optional", error: "optional", offline: "optional", proLocked: "optional", minorGuardianGate: "optional", permissionDenied: "optional", signedOut: "optional", notFound: "optional" },
+  deepLinks: [],
+  analyticsEvents: [],
+  assetSlots: ["neutral", "pet"],
+};
 
 /** EN/HI and light/Night Colour switches (WEB-01), on every shell screen. */
 export function LocaleThemeToggles({ className }: { className?: string }) {
@@ -59,7 +77,7 @@ export function LocaleThemeToggles({ className }: { className?: string }) {
   );
 }
 
-/** The four-tab shell (R46): bottom tabs under 768 px, a sidebar from 768 px. */
+/** The four-tab shell (R46): bottom tabs under 600 px, a sidebar from 600 px. */
 export function AppShell() {
   const { t, locale, translator } = useI18n();
   const navigate = useNavigate();
@@ -75,6 +93,8 @@ export function AppShell() {
   }, [friends]);
   // Social pages without the Friends tab (flag off) mark no tab rather than Learn.
   const active = tabs.find((x) => path.startsWith(x.to))?.key ?? (path.startsWith("/friends") ? "" : "learn");
+  // The exit routes follow the tabs, so the Friends route is listed while its tab is shown.
+  const descriptor: ScreenDescriptor = { ...SHELL_DESCRIPTOR, exitRoutes: tabs.map((x) => x.to) };
   const items: NavItem[] = tabs.map((x) => ({ key: x.key, label: x.key === "friends" && !translator.exists(x.label) ? "" : t(x.label), icon: x.icon }));
   const go = (key: string) => {
     const tab = tabs.find((x) => x.key === key);
@@ -83,7 +103,7 @@ export function AppShell() {
   return (
     <div className="flex min-h-dvh bg-bg">
       <SidebarNav
-        className="sticky top-0 hidden h-dvh md:flex"
+        className="sticky top-0 hidden h-dvh min-[600px]:flex"
         items={items}
         activeKey={active}
         onSelect={go}
@@ -99,13 +119,13 @@ export function AppShell() {
         }
         footer={<LocaleThemeToggles />}
       />
-      <div className="min-w-0 flex-1 pb-[104px] md:pb-0">
-        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[960px] outline-none">
+      <div className="min-w-0 flex-1 pb-[104px] min-[600px]:pb-0">
+        <ScreenFrame descriptor={descriptor} locale={locale} testID="web-shell" id="main" tabIndex={-1} className="mx-auto w-full max-w-[960px] outline-none">
           <Outlet />
-        </main>
+        </ScreenFrame>
       </div>
       <TabBar
-        className="fixed inset-x-0 bottom-0 z-30 md:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 min-[600px]:hidden"
         items={items}
         activeKey={active}
         onSelect={go}

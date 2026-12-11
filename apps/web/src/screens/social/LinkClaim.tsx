@@ -8,7 +8,7 @@ import { useNavigate, useParams } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { unwrap } from "@smriti/api-client";
 import { useAppStore } from "@smriti/app-core/react";
-import { Button, Illustration, Text, TopBar } from "@smriti/ui-web";
+import { Button, Illustration, Text, TopBar, PageMain } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
 import { useI18n } from "../../lib/i18n";
 import { useOnline } from "../../lib/network";
@@ -55,7 +55,7 @@ export function LinkClaim() {
   return (
     <div className="flex min-h-dvh flex-col bg-bg" data-testid="link-claim">
       <TopBar onBack={() => void navigate({ to: "/learn" })} />
-      <main id="main" className="mx-auto flex w-full max-w-[560px] flex-col gap-4 px-4 pb-8">
+      <PageMain id="main" className="mx-auto flex w-full max-w-[560px] flex-col gap-4 px-4 pb-8">
         <Illustration name="scene-grown-up-first" decorative fit="cover" className="aspect-[3/2] w-full rounded-card-large" />
         <Text variant="title" heading as="h1" testID="link-claim-line">
           {!online ? t("auth:AUTH-27.offline") : problem === "teen_only" ? p("AUTH-27.teen_only") : problem === "expired" ? p("AUTH-27.expired") : t("auth:AUTH-27.failed")}
@@ -64,7 +64,7 @@ export function LinkClaim() {
             setProblem(null);
             setAttempt((n) => n + 1);
           }} testID="link-claim-retry" />
-      </main>
+      </PageMain>
     </div>
   );
 }

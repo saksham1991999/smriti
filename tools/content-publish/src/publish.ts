@@ -24,6 +24,7 @@ import { buildSeedPack, variantSeedSpecs } from "./seed.js";
 import { buildSiteIndex, SITE_INDEX_KEY } from "./site-index.js";
 import { generateSql } from "./sql.js";
 import { type ObjectStore } from "./store.js";
+import { buildFormulaIndex, formulaIndexPath } from "./formula-index.js";
 
 export interface PublishOptions {
   repoRoot: string;
@@ -222,7 +223,7 @@ export async function publish(opts: PublishOptions): Promise<PublishReport> {
     questionVersions.set(id, recordItem(history, id, { all: hashed(e.question).hash }, now).version);
   }
 
-  // 6. Manifests: archived copy first, then the current pointer.
+  // 6. Manifests: archived copy first, then the search index, then the current pointer (readers see the index first).
   const manifestReport: PublishReport["manifests"] = [];
   const manifestsByLocale = new Map<string, Map<string, { path: string; hash: string; version: number; bytes: Uint8Array }>>();
   for (const plan of plans) {
@@ -234,6 +235,13 @@ export async function publish(opts: PublishOptions): Promise<PublishReport> {
       if (last && m.hash !== last.hash) m = buildManifest(inputs, last.version + 1);
       const paths = manifestPaths(plan.profileId, locale, m.hash);
       await store.put("content", paths.archived, m.bytes, { contentType: JSON_TYPE, immutable: true });
+      const formulaIndex = buildFormulaIndex(plan, locale, built.get(locale) ?? new Map());
+      await store.put(
+        "content",
+        formulaIndexPath(plan.profileId, locale),
+        Buffer.from(`${JSON.stringify(formulaIndex)}\n`, "utf8"),
+        { contentType: JSON_TYPE, immutable: false },
+      );
       await store.put("content", paths.current, m.bytes, { contentType: JSON_TYPE, immutable: false });
       recordManifest(history, key, m.hash, m.manifest.version, now);
       manifestReport.push({ exam_profile: plan.profileId, locale, version: m.manifest.version, hash: m.hash, path: paths.archived });

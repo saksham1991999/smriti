@@ -12,7 +12,7 @@ import { newIdempotencyKey, unwrap } from "@smriti/api-client";
 import type { TypedBundle } from "@smriti/content-schema";
 import { checkAnswer, type Answer, type AnyQuestion, type CheckResult } from "@smriti/lesson-core";
 import { PlayerProvider, QuestionView, canSubmit, contentUrl, initialDraft } from "@smriti/lesson-player-web";
-import { Banner, Button, Chip, ConfidenceRow, IconButton, ProgressBar, StatTile, Text } from "@smriti/ui-web";
+import { Banner, Button, Chip, ConfidenceRow, IconButton, ProgressBar, StatTile, Text, PageMain } from "@smriti/ui-web";
 import type { Confidence } from "@smriti/ui-web";
 import { useServices } from "../../../boot/context";
 import type { Services } from "../../../boot/services";
@@ -237,7 +237,7 @@ function Runner({ session, onDone, onClose }: { session: ServerSession; onDone: 
           {counter}
         </Text>
       </header>
-      <main id="main" className="flex flex-1 flex-col gap-4 pb-28">
+      <PageMain id="main" className="flex flex-1 flex-col gap-4 pb-28">
         <h1 className="sr-only">{t("practice:PRC-03.mixed_title")}</h1>
         <PlayerProvider value={{ t, bundle: b, contentBaseUrl: contentUrl(bundles.baseUrl, ""), online }}>
           <div className="rounded-card bg-surface p-4 shadow-card" data-testid="mixed-question" data-topic={item.topicId}>
@@ -252,7 +252,7 @@ function Runner({ session, onDone, onClose }: { session: ServerSession; onDone: 
             </section>
           )}
         </PlayerProvider>
-      </main>
+      </PageMain>
       <footer className="fixed inset-x-0 bottom-0 border-t border-line bg-surface px-4 py-3">
         <div className="mx-auto max-w-[720px]">
           {result ? (

@@ -10,11 +10,11 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   buildComebackPlan,
   comebackChunkFor,
+  comebackSessionCards,
   comebackStartedPayload,
   localDate,
   sessionSlice,
   shouldOfferComeback,
-  type ComebackPlan,
   type ReviewRating,
   type SrsCardRow,
 } from "@smriti/app-core";
@@ -37,11 +37,12 @@ import {
   StatTile,
   Text,
   TopBar,
+  PageMain,
 } from "@smriti/ui-web";
 import type { Rating } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
 import { bundleEntry, useBundle, useCatalog } from "../../lib/content";
-import { useReviewQueue } from "../../lib/home";
+import { PLAN_KEY, type StoredPlan, useComebackPlan, useReviewQueue } from "../../lib/home";
 import { formatDate, useI18n } from "../../lib/i18n";
 import { rateCard } from "../../lib/learner";
 import { useOnline } from "../../lib/network";
@@ -53,27 +54,11 @@ import { timeZone } from "../../platform/web";
 import { RouteLoading } from "../../shell/States";
 
 const RATING: Record<Rating, ReviewRating> = { again: 1, hard: 2, good: 3, easy: 4 };
-const PLAN_KEY = "comeback_plan";
 
 export interface ReviewSearch {
   mode?: "normal";
   deck?: string;
   topic?: string;
-}
-
-interface StoredPlan {
-  plan: ComebackPlan;
-  daysAway: number;
-}
-
-function useComebackPlan() {
-  const s = useServices();
-  return useQuery({
-    queryKey: ["comeback-plan"],
-    queryFn: async () =>
-      ((await s.storage.session_state.get(PLAN_KEY))?.data as unknown as StoredPlan | undefined) ??
-      null,
-  });
 }
 
 /** Cards due now in one deck (system decks are a topic's content cards) or topic. */
@@ -158,15 +143,9 @@ export function Review() {
       />
     );
 
-  const byRef = new Map(all.map((c) => [c.card_ref, c]));
   const fromPlan =
-    active && !skipPlan && !filtered
-      ? (stored.data?.plan.firstSession && active.dayIndex === 1
-          ? stored.data.plan.firstSession
-          : active.cardRefs
-        )
-          .map((r) => byRef.get(r))
-          .filter((c): c is SrsCardRow => !!c && !c.suspended)
+    stored.data && active && !skipPlan && !filtered
+      ? comebackSessionCards(stored.data.plan, today, all, Date.now())
       : null;
   const session =
     cards ??
@@ -228,7 +207,7 @@ export function Review() {
           label={t("ui:progress.segments", { done: index + 1, total: session.length })}
         />
       </header>
-      <main id="main" className="flex flex-1 flex-col gap-4 pb-6">
+      <PageMain id="main" className="flex flex-1 flex-col gap-4 pb-6">
         <ReviewCard
           key={row.card_ref}
           row={row}
@@ -242,7 +221,7 @@ export function Review() {
             text={t("memory_labs:MEM-03.pet_half")}
           />
         )}
-      </main>
+      </PageMain>
     </div>
   );
 }
@@ -335,7 +314,7 @@ function ComebackPlanView({
       data-testid="mem-02"
     >
       <TopBar onBack={onClose} backIcon="X" />
-      <main id="main" className="flex flex-col gap-4">
+      <PageMain id="main" className="flex flex-col gap-4">
         <Illustration
           name={pet?.species === "dog" ? "dog-wave" : "cat-watering"}
           width={200}
@@ -411,7 +390,7 @@ function ComebackPlanView({
           }}
           testID="comeback-normal"
         />
-      </main>
+      </PageMain>
     </div>
   );
 }
@@ -494,7 +473,7 @@ function ReviewComplete({
       data-testid="mem-04"
     >
       <TopBar onBack={onDone} backIcon="X" />
-      <main id="main" className="flex flex-col items-center gap-4 text-center">
+      <PageMain id="main" className="flex flex-col items-center gap-4 text-center">
         <Illustration
           name={
             ratings.length
@@ -566,7 +545,7 @@ function ReviewComplete({
           )}
         </div>
         {fresh.isPending && <Spinner label={t("learn:WEB-01.loading")} />}
-      </main>
+      </PageMain>
     </div>
   );
 }

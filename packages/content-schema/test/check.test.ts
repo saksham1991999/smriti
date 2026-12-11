@@ -52,7 +52,7 @@ describe("content check on the fixture course", () => {
     const report = runContentCheck({ repoRoot });
     expect(report.ok).toBe(true);
     expect(report.roots.map((r) => r.root)).toEqual(["content", "content/fixtures"]);
-  });
+  }, 120_000); // Reads the whole real content root: about 20 s to 35 s on the CI runner, above the 30 s default.
 });
 
 describe("content check fails on a broken copy", () => {

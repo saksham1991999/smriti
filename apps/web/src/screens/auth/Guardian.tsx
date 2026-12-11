@@ -27,6 +27,7 @@ import {
   TopBar,
   TrustLine,
   type IconName,
+  PageMain,
 } from "@smriti/ui-web";
 // Below 48 px the mark drops its rays: the favicon version (DESIGN.md §12, brand/logo/README.md).
 import faviconMark from "../../../../../brand/logo/svg/smriti-favicon.svg?url";
@@ -131,9 +132,9 @@ function GuardianFrame({
           {t("auth:AUTH-19.guardian_kicker")}
         </Text>
       </div>
-      <main id="main" className="flex flex-col gap-4">
+      <PageMain id="main" className="flex flex-col gap-4">
         {children}
-      </main>
+      </PageMain>
     </div>
   );
 }
@@ -255,7 +256,7 @@ export function ConsentAsk() {
       data-testid="auth-18"
     >
       <TopBar onBack={() => void navigate({ to: from })} />
-      <main id="main" className="flex flex-col gap-4">
+      <PageMain id="main" className="flex flex-col gap-4">
         <Text variant="title" heading as="h1">
           {t("auth:AUTH-18.title")}
         </Text>
@@ -315,7 +316,7 @@ export function ConsentAsk() {
           onPress={() => void navigate({ to: from })}
           testID="consent-not-now"
         />
-      </main>
+      </PageMain>
     </div>
   );
 }
@@ -675,7 +676,7 @@ export function ConsentHandoff() {
         data-testid="auth-19"
         data-view="student"
       >
-        <main id="main" className="flex flex-col items-center gap-6">
+        <PageMain id="main" className="flex flex-col items-center gap-6">
           <Illustration name="logo-mark" width={96} height={96} decorative />
           <Text variant="title" heading as="h1" align="center">
             {t("auth:AUTH-19.student_title")}
@@ -691,7 +692,7 @@ export function ConsentHandoff() {
             onPress={() => void navigate({ to: held.from })}
             testID="handoff-cancel"
           />
-        </main>
+        </PageMain>
       </div>
     );
 
@@ -700,7 +701,7 @@ export function ConsentHandoff() {
     const result = st === "granted" ? "granted" : st === "declined" ? "declined" : "expired";
     return (
       <div className="mx-auto flex min-h-dvh w-full max-w-[560px] flex-col justify-center px-4 py-6">
-        <main id="main">
+        <PageMain id="main">
           <ConsentResult
             status={result}
             scopes={(decision?.consent?.scopes ?? status.data?.granted_scopes ?? []) as Scope[]}
@@ -716,7 +717,7 @@ export function ConsentHandoff() {
               })
             }
           />
-        </main>
+        </PageMain>
       </div>
     );
   }
@@ -876,7 +877,7 @@ export function ConsentLink() {
   if (st === "granted" || st === "declined" || expired)
     return (
       <div className="mx-auto flex min-h-dvh w-full max-w-[560px] flex-col justify-center px-4 py-6">
-        <main id="main">
+        <PageMain id="main">
           <ConsentResult
             status={st === "granted" ? "granted" : st === "declined" ? "declined" : "expired"}
             scopes={status.data?.granted_scopes ?? []}
@@ -884,7 +885,7 @@ export function ConsentLink() {
             onContinue={() => void finish(held.from)}
             onSendNew={sendNew}
           />
-        </main>
+        </PageMain>
       </div>
     );
 
@@ -917,7 +918,7 @@ export function ConsentLink() {
       data-testid="auth-21"
     >
       <TopBar onBack={() => void navigate({ to: held.from })} />
-      <main id="main" className="flex flex-col gap-4">
+      <PageMain id="main" className="flex flex-col gap-4">
         <Text variant="title" heading as="h1">
           {t("auth:AUTH-21.title")}
         </Text>
@@ -979,7 +980,7 @@ export function ConsentLink() {
           }}
           testID="consent-cancel"
         />
-      </main>
+      </PageMain>
     </div>
   );
 }

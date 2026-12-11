@@ -1,0 +1,297 @@
+import type { DeckRow, NoteRow, PalaceRow, UserCardRow } from '@smriti/app-core';
+import {
+  buildSearchGroups,
+  SEARCH_GROUP_ORDER,
+  searchGroupInScope,
+  type SearchFormula,
+  type SearchGroupRows,
+  type SearchRow,
+  type SearchScope,
+} from '@smriti/app-core';
+import { unwrap } from '@smriti/api-client';
+import { searchElements } from '@smriti/content-schema/elements';
+import {
+  Button,
+  Card,
+  ChoiceChips,
+  EmptyState,
+  Icon,
+  IconButton,
+  Spinner,
+  Text,
+  TextField,
+} from '@smriti/ui-native';
+import { useQuery } from '@tanstack/react-query';
+import { router, type Href } from 'expo-router';
+import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
+
+import { LABS } from '../src/content/labs';
+import { useApp, useQueryScope, useT, useUiState } from '../src/services/context';
+import { useOnline } from '../src/ui/hooks';
+import { Screen } from '../src/ui/Screen';
+
+type ResultIcon = 'BookBookmark' | 'FileText' | 'Question' | 'Flask' | 'Cards' | 'NotePencil';
+interface Presented {
+  icon: ResultIcon;
+  meta: string;
+  onPress: () => void;
+}
+type ResultRow = SearchRow & Presented;
+
+interface LocalSearchData {
+  decks: DeckRow[];
+  cards: UserCardRow[];
+  notes: NoteRow[];
+  palaces: PalaceRow[];
+}
+
+function localized(value: unknown, locale: 'en' | 'hi'): string {
+  if (typeof value === 'string') return value;
+  if (value && typeof value === 'object') {
+    const record = value as Record<string, unknown>;
+    if (typeof record[locale] === 'string') return record[locale] as string;
+    if (typeof record.en === 'string') return record.en as string;
+  }
+  return '';
+}
+
+function jsonText(value: unknown, locale: 'en' | 'hi'): string {
+  if (typeof value === 'string') return value;
+  if (Array.isArray(value)) return value.map((item) => jsonText(item, locale)).filter(Boolean).join(' ');
+  if (value && typeof value === 'object') {
+    const text = (value as Record<string, unknown>).text;
+    return localized(value, locale) || (typeof text === 'string' ? text : '');
+  }
+  return '';
+}
+
+/** HOME-05: global search with local content, device memory and online PYQ results. */
+export default function SearchScreen() {
+  const app = useApp();
+  const t = useT();
+  const locale = useUiState((s) => s.locale);
+  const online = useOnline();
+  const scope = useQueryScope();
+  const [query, setQuery] = useState('');
+  const [debounced, setDebounced] = useState('');
+  const [filter, setFilter] = useState<SearchScope>('all');
+  const [recent, setRecent] = useState<string[]>([]);
+  const trackedQuery = useRef('');
+  const activeQuery = query.trim();
+  const deferredQuery = useDeferredValue(activeQuery);
+  const remoteQuery = debounced.trim();
+  const recentMax = app.flags.get('search.recent_max') ?? 0; // owner flag: no recents until it is set
+
+  useEffect(() => {
+    app.track('search_opened', { query_length: '0', result_count: 0 });
+  }, [app]);
+
+  useEffect(() => {
+    void app.deps.stores.kv
+      .get('search.recent')
+      .then((raw) => {
+        const stored = raw ? (JSON.parse(raw) as unknown[]).filter((item): item is string => typeof item === 'string') : [];
+        const trimmed = stored.slice(0, recentMax);
+        setRecent(trimmed);
+        // Skip while the flag is unset (0): it may not have loaded yet, and a write now would drop the stored list.
+        if (recentMax > 0 && trimmed.length < stored.length) void app.deps.stores.kv.set('search.recent', JSON.stringify(trimmed));
+      })
+      .catch(() => undefined);
+  }, [app, recentMax]);
+
+  useEffect(() => {
+    const id = setTimeout(() => setDebounced(query), 250);
+    return () => clearTimeout(id);
+  }, [query]);
+
+  const server = useQuery({
+    queryKey: ['search', scope, remoteQuery, locale],
+    enabled: online && remoteQuery.length >= 2,
+    retry: false,
+    staleTime: 60_000,
+    queryFn: () =>
+      unwrap(
+        app.api.GET('/v1/search', {
+          params: { query: { q: remoteQuery, locale, exam: app.examProfileId() } },
+        }),
+      ),
+  });
+
+  const local = useQuery<LocalSearchData>({
+    queryKey: ['search', 'local', scope, locale],
+    queryFn: async () => ({
+      decks: await app.deps.stores.storage.decks.all(),
+      cards: await app.deps.stores.storage.cards.all(),
+      notes: await app.deps.stores.storage.notes.all(),
+      palaces: await app.deps.stores.storage.palaces.all(),
+    }),
+    staleTime: 30_000,
+  });
+
+  const tryTopics = useMemo(() => {
+    const first = app.deps.content.subjects(locale, app.examProfileId())[0];
+    return first?.chapters.flatMap((chapter) => chapter.topics).slice(0, 5) ?? [];
+  }, [app, locale]);
+
+  const groups = useMemo<SearchGroupRows[]>(() => {
+    const q = deferredQuery;
+    if (!q) return [];
+    const subjects = app.deps.content.subjects(locale, app.examProfileId());
+    // Formulas come from downloaded bundles, so load them only when the scope shows them.
+    const formulas: SearchFormula[] = [];
+    if (searchGroupInScope(filter, 'formulas')) {
+      for (const subject of subjects)
+        for (const chapter of subject.chapters)
+          for (const topic of chapter.topics) {
+            const bundle = app.deps.content.load(locale, topic.id, 'deep_dive', app.examProfileId());
+            for (const card of bundle?.bundle.cards ?? []) {
+              if (card.type !== 'formula') continue;
+              const rawTitle = localized((card as { title?: unknown }).title, locale);
+              const latex = localized((card as { latex?: unknown }).latex, locale);
+              const spoken = localized((card as { spoken?: unknown }).spoken, locale);
+              formulas.push({ topicId: topic.id, id: card.id, title: rawTitle, label: rawTitle || latex, latex, spoken, chapterName: chapter.name, meta: `${subject.name} · ${chapter.name}` });
+            }
+          }
+    }
+    return buildSearchGroups(
+      {
+        subjects,
+        formulas,
+        // Mobile shows the server's PYQ hits. Its topics come from the local catalogue.
+        serverHits: (server.data?.hits ?? []).filter((hit) => hit.ref_kind === 'pyq'),
+        labs: LABS.map((lab) => ({ id: lab.id, title: lab.title[locale] ?? lab.title.en, subject: lab.subject })),
+        elements: searchElements,
+        decks: local.data?.decks ?? [],
+        palaces: local.data?.palaces ?? [],
+        notes: local.data?.notes ?? [],
+        cards: (local.data?.cards ?? []).map((card) => ({ id: card.id, title: jsonText(card.front, locale), deleted_at: card.deleted_at })),
+      },
+      filter,
+      q,
+    );
+  }, [app, deferredQuery, filter, local.data, locale, server.data]);
+
+  const present = (row: SearchRow): Presented => {
+    const lesson = () => router.push({ pathname: '/lesson/[topicId]', params: { topicId: row.refId } });
+    switch (row.kind) {
+      case 'topic':
+        return { icon: 'BookBookmark', meta: row.meta ?? '', onPress: lesson };
+      case 'serverTopic':
+        return { icon: 'BookBookmark', meta: t('learn:HOME-05.group_headings.1'), onPress: lesson };
+      case 'formula':
+        return { icon: 'FileText', meta: row.meta ?? '', onPress: lesson };
+      case 'pyq':
+        return { icon: 'Question', meta: row.meta ?? '', onPress: () => router.push('/pyq' as Href) };
+      case 'lab':
+        return { icon: 'Flask', meta: t('learn:HOME-05.group_headings.4'), onPress: () => router.push({ pathname: '/lab/[id]', params: { id: row.refId } }) };
+      case 'element':
+        return { icon: 'FileText', meta: t('learn:HOME-05.element_meta', { number: Number(row.refId) }), onPress: () => router.push('/labs' as Href) };
+      case 'deck': {
+        const cards = local.data?.cards.filter((card) => card.deck_id === row.refId && !card.deleted_at).length ?? 0;
+        return { icon: 'Cards', meta: t('learn:HOME-05.deck_meta', { n: cards }), onPress: () => router.push({ pathname: '/review', params: { deck: row.refId } }) };
+      }
+      case 'palace':
+        return { icon: 'Cards', meta: t('learn:HOME-05.group_headings.5'), onPress: () => router.push(`/palace/${row.refId}` as Href) };
+      default:
+        // Note and card rows.
+        return { icon: 'NotePencil', meta: t('learn:HOME-05.group_headings.6'), onPress: () => router.push('/memory' as Href) };
+    }
+  };
+
+  useEffect(() => {
+    if (!remoteQuery) {
+      trackedQuery.current = '';
+      return;
+    }
+    if (server.isFetching || local.isFetching) return;
+    const trackingKey = `${remoteQuery}|${online}`;
+    if (trackedQuery.current === trackingKey) return;
+    trackedQuery.current = trackingKey;
+    app.track('search_performed', { query_length: String(Math.min(remoteQuery.length, 20)), result_count: groups.reduce((n, entry) => n + entry.total, 0), groups_with_results: String(groups.length), is_offline: !online });
+  }, [app, online, remoteQuery, groups, server.isFetching, local.isFetching]);
+
+  const remember = (value: string) => {
+    const next = [value, ...recent.filter((item) => item !== value)].slice(0, recentMax);
+    setRecent(next);
+    void app.deps.stores.kv.set('search.recent', JSON.stringify(next));
+  };
+  const clearRecent = () => {
+    setRecent([]);
+    app.track('search_recent_cleared', {});
+    void app.deps.stores.kv.set('search.recent', JSON.stringify([]));
+  };
+  const removeRecent = (value: string) => {
+    const next = recent.filter((item) => item !== value);
+    setRecent(next);
+    void app.deps.stores.kv.set('search.recent', JSON.stringify(next));
+  };
+  const openRecent = (value: string) => {
+    app.track('search_recent_tapped', {});
+    setQuery(value);
+  };
+  const open = (row: ResultRow, position: number) => {
+    app.track('search_result_tapped', { group: row.group, position });
+    if (activeQuery) remember(activeQuery);
+    row.onPress();
+  };
+  const petName = app.store.getState().pet?.name ?? '';
+  const views = groups.map((entry) => ({ ...entry, rows: entry.rows.map((row): ResultRow => ({ ...row, ...present(row) })) }));
+
+  return (
+    <Screen testID="HOME-05">
+      <View style={styles.header}>
+        <IconButton icon="CaretLeft" label={t('ui:common.back')} onPress={() => (router.canGoBack() ? router.back() : router.replace('/learn' as Href))} />
+        <Text variant="title" heading style={styles.grow}>{t('learn:WEB-10.search')}</Text>
+      </View>
+      <TextField label={t('learn:WEB-10.search')} value={query} onChange={setQuery} placeholder={t('learn:HOME-05.placeholder')} testID="search-input" />
+      <ChoiceChips
+        label={t('learn:WEB-10.search')}
+        hideLabel
+        options={[
+          { value: 'all', label: t('learn:HOME-05.scopes.1') },
+          { value: 'topics', label: t('learn:HOME-05.scopes.2') },
+          { value: 'formulas', label: t('learn:HOME-05.scopes.3') },
+          { value: 'pyq', label: t('learn:HOME-05.scopes.4') },
+          { value: 'labs', label: t('learn:HOME-05.scopes.5') },
+          { value: 'mine', label: t('learn:HOME-05.scopes.6') },
+        ]}
+        value={[filter]}
+        onChange={(values) => setFilter((values[0] as SearchScope | undefined) ?? 'all')}
+        testID="search-scopes"
+      />
+      {!online ? <Text variant="caption" tone="muted">{t('learn:HOME-05.offline')}</Text> : null}
+      {server.isError ? <Text variant="caption" tone="error">{t('learn:HOME-05.error')}</Text> : null}
+      {!activeQuery ? (
+        <View style={styles.stack} testID="search-recent">
+          {recent.length ? <View style={styles.recentHeader}><Text variant="label">{t('learn:HOME-05.recent')}</Text><Button size="sm" variant="ghost" label={t('learn:HOME-05.clear')} onPress={clearRecent} /></View> : null}
+          {recent.map((item) => <View key={item} style={styles.recentRow}><Button size="sm" variant="ghost" label={item} onPress={() => openRecent(item)} /><IconButton icon="X" label={`${t('learn:HOME-05.clear')} ${item}`} onPress={() => removeRecent(item)} /></View>)}
+          <Text variant="label">{t('learn:HOME-05.try')}</Text>
+          <View style={styles.chips}>{tryTopics.map((topic) => <Button key={topic.id} size="sm" variant="ghost" label={topic.name} onPress={() => setQuery(topic.name)} />)}</View>
+          {!recent.length && !tryTopics.length ? <EmptyState illustration="ui-search-empty" text={t('learn:HOME-05.placeholder')} testID="search-empty" /> : null}
+        </View>
+      ) : server.isPending && online && remoteQuery.length >= 2 && remoteQuery === activeQuery && !groups.length ? (
+        <Spinner label={t('learn:WEB-10.search')} />
+      ) : !groups.length ? (
+        <EmptyState illustration="ui-search-empty" text={t('learn:HOME-05.no_results', { pet_name: petName })} action={{ label: t('learn:HOME-05.no_results_cta', { pet_name: petName }), onPress: () => router.push({ pathname: '/tutor', params: { query: activeQuery } }) }} testID="search-no-results" />
+      ) : (
+        <View style={styles.stack} testID="search-results">
+          {views.map(({ group, total, rows: groupRows }) => (
+            <View key={group} style={styles.stack} testID={`search-group-${group}`}>
+              <Text variant="heading">{t(`learn:HOME-05.group_headings.${SEARCH_GROUP_ORDER.indexOf(group) + 1}` as never)}</Text>
+              {groupRows.map((row, index) => (
+                <Card key={row.id} outlined onPress={() => open(row, index)} testID={`search-result-${row.id}`} accessibilityLabel={`${row.title}, ${row.meta}`}>
+                  <View style={styles.row}><Icon name={row.icon} color="primary" /><View style={styles.grow}><Text variant="body">{row.title}</Text><Text variant="caption" tone="muted">{row.meta}</Text></View><Icon name="CaretRight" color="inkMuted" size={20} /></View>
+                </Card>
+              ))}
+              {filter === 'all' && total > groupRows.length ? <Text variant="caption" tone="muted">{t('learn:HOME-05.see_all', { n: total })}</Text> : null}
+            </View>
+          ))}
+        </View>
+      )}
+      <Button variant="ghost" label={t('learn:HOME-05.cancel')} onPress={() => (router.canGoBack() ? router.back() : router.replace('/learn' as Href))} testID="search-cancel" />
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({ header: { flexDirection: 'row', alignItems: 'center', gap: 8 }, grow: { flex: 1 }, list: { gap: 8 }, stack: { gap: 8 }, chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 }, recentHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, recentRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }, row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 56 } });

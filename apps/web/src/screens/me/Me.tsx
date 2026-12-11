@@ -83,7 +83,7 @@ export function Me() {
             <Icon name="UserCircle" size={32} color="inkMuted" />
           )}
           <span className="flex min-w-0 flex-1 flex-col items-start gap-2">
-            <Text variant="heading" testID="me-name" className="max-w-full truncate">
+            <Text variant="heading" testID="me-name" className="max-w-full break-words">
               {name}
             </Text>
             {/* AUTH-33 save state: where this progress lives (a guest's is a warning, never green). */}

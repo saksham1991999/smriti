@@ -1,9 +1,9 @@
 import { DevAuthClient, SupabaseAuthClient } from '@smriti/app-core';
 import { useAppStore } from '@smriti/app-core/react';
-import { AppleButton, Button, Chip, GoogleButton, Illustration, Text, TrustLine, useTheme } from '@smriti/ui-native';
+import { AppleButton, Button, Chip, GoogleButton, Illustration, Text, TextField, TrustLine, useTheme } from '@smriti/ui-native';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Platform, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
+import { Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import type { LinkOutcome } from '../src/services/app';
@@ -137,7 +137,6 @@ export default function SignIn() {
   const title = soft ? t(`auth:AUTH-01.title_${reason === 'lesson_3' || reason === 'streak_day_2' ? reason : 'save_progress'}`, { pet_name: petName }) : t(`auth:AUTH-02.title_${reason === 'start_trial' ? 'start_trial' : 'restore'}`);
   const line = soft ? t(`auth:AUTH-01.reason_${reason === 'lesson_3' || reason === 'streak_day_2' ? reason : 'save_progress'}`, { pet_name: petName }) : t(`auth:AUTH-02.reason_${reason === 'start_trial' ? 'start_trial' : 'restore'}`);
 
-  const input = [styles.input, { backgroundColor: theme.colors.surfaceSunken, color: theme.colors.ink, borderRadius: theme.radius.md }];
   // Locally there is no Google: the dev form stands in for the account picker (sync contract "Dev auth").
   const devForm = (
     <View style={styles.form} testID="dev-google">
@@ -145,13 +144,18 @@ export default function SignIn() {
       <Text variant="caption" tone="muted">
         {app.t('learn:WEB-01.dev_sign_in_body')}
       </Text>
-      <TextInput value={email} onChangeText={setEmail} autoCapitalize="none" autoComplete="email" keyboardType="email-address" placeholder={app.t('learn:WEB-01.dev_email')} placeholderTextColor={theme.colors.inkMuted} accessibilityLabel={app.t('learn:WEB-01.dev_email')} style={input} testID="dev-email" />
-      {email && !email.includes('@') ? (
-        <Text variant="caption" tone="error">
-          {app.t('learn:WEB-01.dev_email_error')}
-        </Text>
-      ) : null}
-      <TextInput value={name} onChangeText={setName} placeholder={app.t('learn:WEB-01.dev_name')} placeholderTextColor={theme.colors.inkMuted} accessibilityLabel={app.t('learn:WEB-01.dev_name')} style={input} testID="dev-name" />
+      <TextField
+        label={app.t('learn:WEB-01.dev_email')}
+        value={email}
+        onChange={setEmail}
+        placeholder={app.t('learn:WEB-01.dev_email')}
+        keyboard="email"
+        autoComplete="email"
+        error={email && !email.includes('@') ? app.t('learn:WEB-01.dev_email_error') : undefined}
+        testID="dev-email"
+        inputTestID="dev-email"
+      />
+      <TextField label={app.t('learn:WEB-01.dev_name')} value={name} onChange={setName} placeholder={app.t('learn:WEB-01.dev_name')} autoComplete="name" testID="dev-name" inputTestID="dev-name" />
       <Button label={app.t('learn:WEB-01.dev_submit')} disabled={!email.includes('@')} onPress={submitDev} fullWidth testID="dev-submit" />
       <Button variant="ghost" size="sm" label={t('ui:common.back')} onPress={() => setDevOpen(false)} fullWidth />
     </View>
@@ -237,5 +241,4 @@ const styles = StyleSheet.create({
   sheet: { borderTopLeftRadius: 28, borderTopRightRadius: 28, maxHeight: '92%' },
   grabber: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, marginTop: 8 },
   sheetBody: { padding: 20, gap: 14 },
-  input: { minHeight: 52, paddingHorizontal: 16, fontSize: 18 },
 });

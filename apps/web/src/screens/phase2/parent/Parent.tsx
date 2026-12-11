@@ -9,7 +9,7 @@ import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { unwrap, type Schemas } from "@smriti/api-client";
 import { useAppStore } from "@smriti/app-core/react";
-import { Banner, Button, Chip, ChoiceChips, Dialog, EmptyState, Icon, IconButton, Illustration, PetLine, SettingsGroup, SettingsRow, StatTile, Switch, Toast, cx, focusRing, useUI } from "@smriti/ui-web";
+import { Banner, Button, Chip, ChoiceChips, Dialog, EmptyState, Icon, IconButton, Illustration, PetLine, SettingsGroup, SettingsRow, StatTile, Switch, Toast, cx, focusRing, useUI, PageMain } from "@smriti/ui-web";
 import { useServices } from "../../../boot/context";
 import { GoogleIdentityStep } from "../../../components/SignIn";
 import { useF2Text } from "../../../lib/f2";
@@ -160,7 +160,7 @@ function Gate({ returning = false }: { returning?: boolean }) {
   const kept = useParentSession((x) => (x.persisted ? x.session : null));
   return (
     <div className="flex min-h-dvh items-center justify-center bg-surface px-4 py-8 min-[600px]:bg-bg" data-testid="set-13" data-returning={returning || undefined}>
-      <main id="main" className="flex w-full max-w-[560px] flex-col gap-4 min-[600px]:rounded-card-large min-[600px]:bg-surface min-[600px]:p-8 min-[600px]:shadow-card">
+      <PageMain id="main" className="flex w-full max-w-[560px] flex-col gap-4 min-[600px]:rounded-card-large min-[600px]:bg-surface min-[600px]:p-8 min-[600px]:shadow-card">
         <div className="flex overflow-hidden rounded-card-large bg-primary-tint">
           <Illustration name="scene-grown-up-first" alt={altFor("scene-grown-up-first")} fit="cover" className="aspect-[3/2] w-full" />
         </div>
@@ -196,7 +196,7 @@ function Gate({ returning = false }: { returning?: boolean }) {
         {!returning && <p className="m-0 text-caption text-ink-muted">{t("auth:AUTH-24.child_note")}</p>}
         <p className="m-0 text-center text-caption text-ink-muted">{t("me_money:SET-13.trust_line_r40")}</p>
         <Button label={pet?.name ? t("me_money:SET-13.back", { pet: pet.name }) : t("me_money:SET-14.exit")} variant="ghost" onPress={() => void navigate({ to: "/learn" })} testID="set-13-back" />
-      </main>
+      </PageMain>
     </div>
   );
 }
@@ -278,7 +278,7 @@ function ChoosePin() {
   };
   return (
     <div className="flex min-h-dvh items-center justify-center bg-surface px-4 py-8 min-[600px]:bg-bg" data-testid="set-13-choose-pin">
-      <main id="main" className="flex w-full max-w-[560px] flex-col gap-4 min-[600px]:rounded-card-large min-[600px]:bg-surface min-[600px]:p-8 min-[600px]:shadow-card">
+      <PageMain id="main" className="flex w-full max-w-[560px] flex-col gap-4 min-[600px]:rounded-card-large min-[600px]:bg-surface min-[600px]:p-8 min-[600px]:shadow-card">
         <Icon name="LockSimple" size={32} color="primary" />
         <h1 className="m-0 text-title">{t("me_money:SET-13.set_pin_title")}</h1>
         <p className="m-0 text-body text-ink">{w3("SET-13.set_pin_body")}</p>
@@ -295,7 +295,7 @@ function ChoosePin() {
         <p className="m-0 text-caption text-ink-muted">{w3("SET-14.pin_browser")}</p>
         <Button label={w3("SET-13.save_pin")} loading={busy} disabled={pin.length !== 4 || again.length !== 4} onPress={() => void save()} testID="set-13-save-pin" />
         <Button label={t("me_money:SET-13.skip_pin")} variant="ghost" onPress={() => parentLock.choosePin(false)} testID="set-13-skip-pin" />
-      </main>
+      </PageMain>
     </div>
   );
 }

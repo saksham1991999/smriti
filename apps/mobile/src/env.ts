@@ -5,12 +5,17 @@ import { getVariant, parseClientEnv, type ClientEnv, type Variant } from '@smrit
  * name is written out in full, so they are listed one by one. Nothing here is a secret
  * (AGENTS.md rule 5): `findLeakedSecrets` runs in CI over the same names.
  */
+function localApp(appEnv: string | undefined): boolean {
+  return !appEnv || appEnv === 'local' || appEnv === 'test';
+}
+
 export function readClientEnv(): ClientEnv {
   return parseClientEnv({
     EXPO_PUBLIC_APP_ENV: process.env.EXPO_PUBLIC_APP_ENV,
     EXPO_PUBLIC_APP_VARIANT: process.env.EXPO_PUBLIC_APP_VARIANT,
-    // Local default: the API on the developer's machine (apps/api, `uv run fastapi dev`).
-    EXPO_PUBLIC_API_BASE_URL: process.env.EXPO_PUBLIC_API_BASE_URL ?? 'http://localhost:8000',
+    // Local default: the API on the developer's machine (apps/api, `uv run fastapi dev`). Other builds
+    // must set it, so a missing release URL fails validation instead of reaching localhost.
+    EXPO_PUBLIC_API_BASE_URL: process.env.EXPO_PUBLIC_API_BASE_URL ?? (localApp(process.env.EXPO_PUBLIC_APP_ENV) ? 'http://localhost:8000' : undefined),
     EXPO_PUBLIC_CDN_BASE_URL: process.env.EXPO_PUBLIC_CDN_BASE_URL,
     EXPO_PUBLIC_AUTH_MODE: process.env.EXPO_PUBLIC_AUTH_MODE,
     EXPO_PUBLIC_SUPABASE_URL: process.env.EXPO_PUBLIC_SUPABASE_URL,

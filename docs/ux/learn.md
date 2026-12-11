@@ -334,8 +334,8 @@ The Pet line component (DESIGN §5): 40 px pet avatar plus a bubble on `surface`
 ---
 
 ### HOME-05 · Global search
-**Purpose:** Find any topic, formula, PYQ, lab, element, deck or own note fast. **Main action:** tap a result.
-**Entry → exits:** search icon on any main screen, "/" on web → LRN-03 (topic), LRN-10 (formula), PRC-07 at that question (PYQ; PRC-17 when the free daily cap is used), LAB-03 (lab), LAB-14 (element), MEM-08 (deck), MEM-17 (palace, Phase 2), LRN-13 (note, Phase 2), LES-01 (saved card in context), AI-02 with the query pre-filled (no results), back.
+**Purpose:** Find any topic, formula, PYQ, lab, deck or own note fast. **Main action:** tap a result.
+**Entry → exits:** search icon on any main screen, "/" on web → LRN-03 (topic), LRN-10 (formula), PRC-07 at that question (PYQ; PRC-17 when the free daily cap is used), LAB-03 (lab), MEM-08 (deck), MEM-17 (palace, Phase 2), LRN-13 (note, Phase 2), LES-01 (saved card in context), AI-02 with the query pre-filled (no results), back.
 
 **Layout (top to bottom):**
 1. Search field pinned at the top (input radius 16, `surfaceSunken`, 48 tall, `MagnifyingGlass` leading, clear `X` trailing), keyboard opens on entry. Cancel text button on the right.
@@ -345,7 +345,7 @@ The Pet line component (DESIGN §5): 40 px pet avatar plus a bubble on `surface`
    - Topics: row with subject-tint square 40 (`sunny-object` thumbnail), topic title with the matched part in `ink` 700, "{subject_name} · {chapter_title}" `caption`.
    - Formulas: row with a mini Formula box (KaTeX SVG, max height 40), name, chapter.
    - PYQs: row with "{exam_name} {year} · {session_label}" and the first line of the stem. No Pro chip (R25).
-   - Labs: lab rows with the lab thumbnail and name. Element rows are not shown until the licence review and the Hindi element names are signed off.
+   - Labs: lab rows with the lab thumbnail and name. Element rows are not shown until the licence review and the Hindi element names are signed off. The Element meta copy below is not used until then.
    - Memory: deck rows (`Cards`, deck name, "{n} cards") and palace rows (`Buildings`, palace name; Phase 2).
    - Your notes and cards: row with `NotePencil` or `BookmarkSimple` icon, title.
 5. Offline: caption above results "Showing results on this device".
@@ -2205,7 +2205,7 @@ The placement chip matches the string onboarding defined for ONB-13 ("छोट�
 | Screen | States to mock |
 |---|---|
 | HOME-01 Home | Default (exam chip top left, hero `continue`, path strip with a review node and [Cheat sheet], grid with "Next:" lines, Memory and Library tiles); new user (`start_here`); streak at risk (`streak_saver`, warning streak card, freeze slots); offline banner |
-| HOME-05 Search | Grouped results (with Labs and elements, Memory); no results with "Ask {pet_name}" |
+| HOME-05 Search | Grouped results (with Labs, Memory); no results with "Ask {pet_name}" |
 | LRN-01 Subject map | Default with Free / Pro chips on chapters |
 | LRN-02 Chapter | Header card with "Open cheat sheet"; rail with done, next (expanded), review row, in progress and Pro rows; pinned CTA |
 | LRN-03 Topic card | New topic (Deep dive selected); Pro-gated Deep dive with Quick revision selected; subject-tint memory trick |

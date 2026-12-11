@@ -1827,7 +1827,7 @@ Technique names: Spaced repetition (अंतराल पर दोहराव
 
 ### LAB-14 · Element sheet
 **Purpose:** show one element's key facts, uses, hook and 3D atom. **Main action:** read; secondary [3D atom].
-**Entry → exits:** LAB-13, HOME-05 search, LES-01 → LAB-08 (3D atom), MEM-21 and MEM-19 (group mnemonic), ME-11 Card album ([Collect card]), AI-02, back (swipe left and right for neighbours).
+**Entry → exits:** LAB-13, LES-01 → LAB-08 (3D atom), MEM-21 and MEM-19 (group mnemonic), ME-11 Card album ([Collect card]), AI-02, back (swipe left and right for neighbours). HOME-05 search does not open this sheet until element search is signed off.
 **Layout (top to bottom):** Sheet at 60% (drag to full).
 1. **Header tile:** a large element tile in the block tint: number, symbol in `display`, name in both languages ("{name_en} · {name_hi}"), block letter and family chip.
 2. Illustration (3:2) of where the element is found or used.

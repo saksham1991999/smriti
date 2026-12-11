@@ -115,11 +115,17 @@ test('MEM-07 Study all shows the capped queue count, not the sum of deck counts'
 test('MEM-07 hides Study all once the daily cap is used up, and a deck still opens its own cards', async () => {
   await onboardAdult(rig);
   await leaveUnderCap(0);
-  await seedDeckCards('deck-e', 1);
+  const stamp = new Date(rig.clock.now).toISOString();
+  const scheduler = new SrsScheduler({ enableFuzz: false });
+  await rig.app.deps.stores.storage.decks.put({ id: 'deck-e', owner_user_id: null, source: 'user', title: 'Deck E', topic_id: null, share_code: null, is_public: false, started_at: null, created_at: stamp, updated_at: stamp, deleted_at: null });
+  await rig.app.deps.stores.storage.cards.put({ id: 'card-deck-e', deck_id: 'deck-e', kind: 'basic', front: 'Deck E card', back: 'Answer', image_asset_id: null, concept_id: null, source_ref: null, created_at: stamp, updated_at: stamp, deleted_at: null });
+  await rig.app.deps.stores.storage.srs_cards.put({ ...scheduler.newCard('d:card-deck-e', rig.app.now()), deck_id: 'deck-e', topic_id: null, due_at: '2000-01-01T00:00:00.000Z' });
   await renderRouter(appDir, { initialUrl: '/decks' });
   expect(await screen.findByTestId('deck-study-deck-e', {}, { timeout: 10_000 })).toBeTruthy();
   expect(screen.queryByTestId('decks-study-all')).toBeNull();
   expect(screen.queryByTestId('decks-due')).toBeNull();
+  await fireEvent.press(screen.getByTestId('deck-study-deck-e'));
+  expect(await screen.findByText('Deck E card', {}, { timeout: 10_000 })).toBeTruthy();
 });
 
 test("MEM-07 topic counts are each topic's own queue", async () => {

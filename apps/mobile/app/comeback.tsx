@@ -40,6 +40,7 @@ export default function Comeback() {
     router.replace('/review' as Href);
   };
   const first = profile?.display_name?.split(' ')[0];
+  const topicName = (topicId: string) => app.deps.content.topic(app.ui.getState().locale, topicId, app.examProfileId())?.name ?? topicId;
 
   return (
     <Screen
@@ -72,11 +73,17 @@ export default function Comeback() {
           {p.relearnTopics.length ? (
             <View style={styles.gap}>
               <Text variant="body">{t('memory_labs:MEM-02.relearn', { r: p.relearnTopics.reduce((s, x) => s + x.cardRefs.length, 0), t: p.relearnTopics.length })}</Text>
-              <Button
-                variant="secondary"
-                label={t('memory_labs:MEM-02.relearn_cta')}
-                onPress={() => router.push({ pathname: '/lesson/[topicId]', params: { topicId: p.relearnTopics[0]!.topicId, mode: 'quick_revision' } })}
-              />
+              {p.relearnTopics.map((g) => (
+                <View key={g.topicId} style={styles.gap}>
+                  <Text variant="label">{topicName(g.topicId)}</Text>
+                  <Button
+                    variant="secondary"
+                    label={t('memory_labs:MEM-02.relearn_cta')}
+                    onPress={() => router.push({ pathname: '/lesson/[topicId]', params: { topicId: g.topicId, mode: 'quick_revision' } })}
+                    testID={`comeback-relearn-${g.topicId}`}
+                  />
+                </View>
+              ))}
             </View>
           ) : null}
           <BuddyLine text={t('memory_labs:MEM-02.pet_plant', { plant_days: p.planDays })} />

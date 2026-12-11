@@ -93,7 +93,7 @@ export function SearchPalette() {
   const catalog = useCatalog();
   const loadedManifest = catalog.data ?? null;
   const formulaIndex = useQuery({
-    queryKey: ["search", "formulas", loadedManifest?.profile ?? "none", locale],
+    queryKey: ["search", "formulas", loadedManifest?.profile ?? "none", catalog.manifest?.version ?? "none", locale],
     enabled: !!loadedManifest,
     retry: false,
     staleTime: Infinity,

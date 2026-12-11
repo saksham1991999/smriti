@@ -49,7 +49,9 @@ async function captureRoute(page: Page, locale: Locale, path: string, screen: st
   await page.locator("#root > *").first().waitFor({ state: "attached", timeout: 15_000 }).catch(() => undefined);
   await page.waitForTimeout(2_000);
   const target = page.getByTestId(testID);
-  if (!(await target.isVisible({ timeout: 15_000 }).catch(() => false))) {
+  try {
+    await expect(target).toBeVisible({ timeout: 15_000 });
+  } catch {
     throw new Error(`[screens] ${screen} did not render at ${page.url()} body=${(await page.locator("body").innerText().catch(() => "")).slice(0, 120)}`);
   }
   console.log(`[screens] captured ${screen}`);

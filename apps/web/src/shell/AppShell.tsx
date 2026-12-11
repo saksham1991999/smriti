@@ -34,7 +34,7 @@ const SHELL_DESCRIPTOR: ScreenDescriptor = {
   route: "/",
   primaryAction: "Navigate to a learning area",
   entryRoutes: ["/"],
-  exitRoutes: ["/learn", "/labs", "/practice", "/me"],
+  exitRoutes: TABS.map((x) => x.to),
   platforms: ["web"],
   locales: ["en", "hi"],
   localeKeys: [],
@@ -93,6 +93,8 @@ export function AppShell() {
   }, [friends]);
   // Social pages without the Friends tab (flag off) mark no tab rather than Learn.
   const active = tabs.find((x) => path.startsWith(x.to))?.key ?? (path.startsWith("/friends") ? "" : "learn");
+  // The exit routes follow the tabs, so the Friends route is listed while its tab is shown.
+  const descriptor: ScreenDescriptor = { ...SHELL_DESCRIPTOR, exitRoutes: tabs.map((x) => x.to) };
   const items: NavItem[] = tabs.map((x) => ({ key: x.key, label: x.key === "friends" && !translator.exists(x.label) ? "" : t(x.label), icon: x.icon }));
   const go = (key: string) => {
     const tab = tabs.find((x) => x.key === key);
@@ -118,7 +120,7 @@ export function AppShell() {
         footer={<LocaleThemeToggles />}
       />
       <div className="min-w-0 flex-1 pb-[104px] min-[600px]:pb-0">
-        <ScreenFrame descriptor={SHELL_DESCRIPTOR} locale={locale} testID="web-shell" id="main" tabIndex={-1} className="mx-auto w-full max-w-[960px] outline-none">
+        <ScreenFrame descriptor={descriptor} locale={locale} testID="web-shell" id="main" tabIndex={-1} className="mx-auto w-full max-w-[960px] outline-none">
           <Outlet />
         </ScreenFrame>
       </div>

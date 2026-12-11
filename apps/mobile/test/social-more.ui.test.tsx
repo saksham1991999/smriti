@@ -147,6 +147,7 @@ test('SOC-12 keeps the Nudge button outside the Duo card, so a screen reader rea
   // The card is a plain view. Its one button is the open control, which does not contain the nudge.
   expect(screen.getByTestId('soc12-duo-duo-2').props.accessibilityRole).toBeUndefined();
   expect(screen.getByTestId('soc12-open-duo-2').props.accessibilityLabel).toBe('Duo with Asha Rao');
+  expect(within(screen.getByTestId('soc12-open-duo-2')).queryByTestId('soc12-nudge-duo-2')).toBeNull();
 });
 
 test('SOC-01 friend activity with one preset reaction', async () => {
@@ -168,6 +169,7 @@ test('SOC-01 a reaction that does not send says so', async () => {
   await renderRouter(appDir, { initialUrl: '/friends' });
   await fireEvent.press(await screen.findByTestId('soc01-react-act-1-clap', {}, { timeout: 10_000 }));
   expect(await screen.findByText("That didn't go through. Try again.", {}, { timeout: 15_000 })).toBeTruthy();
+  expect(screen.getByTestId('soc01-toast').props.accessibilityRole).toBe('alert');
 });
 
 test('SOC-03: a taken username offers free ones, and Continue saves the pick', async () => {

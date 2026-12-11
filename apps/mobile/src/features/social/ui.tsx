@@ -175,8 +175,8 @@ export async function shareOrCopy(message: string, link: string): Promise<'share
   return r ? 'shared' : 'failed';
 }
 
-export function SocialToast({ message, onDismiss, testID = 'social-toast' }: { message: string | null; onDismiss: () => void; testID?: string }) {
-  return <Toast open={message !== null} message={message ?? ''} icon="CheckCircle" onDismiss={onDismiss} testID={testID} />;
+export function SocialToast({ message, onDismiss, tone = 'default', testID = 'social-toast' }: { message: string | null; onDismiss: () => void; tone?: 'default' | 'error'; testID?: string }) {
+  return <Toast open={message !== null} message={message ?? ''} tone={tone} icon={tone === 'error' ? 'WarningCircle' : 'CheckCircle'} onDismiss={onDismiss} testID={testID} />;
 }
 
 export function useLocale() {

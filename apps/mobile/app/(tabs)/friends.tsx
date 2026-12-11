@@ -22,6 +22,7 @@ export default function Friends() {
       void qc.invalidateQueries({ queryKey: socialKeys.all });
     }, [qc]),
   );
+  const [toast, setToast] = useState<string | null>(null);
   const ok = gate.data?.state === 'ok';
   // SOC-03 on the first visit (the server's flag clears once that screen has been shown).
   const first = ok && gate.data?.first_visit === true;
@@ -29,7 +30,7 @@ export default function Friends() {
     if (first) router.push('/social/username' as Href);
   }, [first]);
   return (
-    <Screen testID="SOC-01" edges="top">
+    <Screen testID="SOC-01" edges="top" overlay={<SocialToast tone="error" message={toast} onDismiss={() => setToast(null)} testID="soc01-toast" />}>
       <TopBar
         title={t('tutor_social:SOC-01.title')}
         trailing={
@@ -44,7 +45,7 @@ export default function Friends() {
       {gate.isPending ? <Spinner label={t('tutor_social:SOC-01.title')} /> : null}
       {gate.isError ? <Banner tone="offline" icon="WifiSlash" text={t('tutor_social:SOC-15.offline')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void gate.refetch() }} /> : null}
       {gate.data && !ok ? <GatePanel gate={gate.data} /> : null}
-      {ok ? <Hub /> : null}
+      {ok ? <Hub onToast={setToast} /> : null}
     </Screen>
   );
 }
@@ -69,7 +70,7 @@ function InboxButton() {
   );
 }
 
-function Hub() {
+function Hub({ onToast }: { onToast: (message: string) => void }) {
   const app = useApp();
   const t = useT();
   const locale = useLocale();
@@ -136,7 +137,7 @@ function Hub() {
       )}
 
       {has('league') ? <Button size="sm" variant="ghost" icon="Star" label={t('tutor_social:SOC-01.leaderboards')} onPress={() => router.push('/social/leaderboards' as Href)} testID="soc01-boards" /> : null}
-      {friends.length ? <Activity /> : null}
+      {friends.length ? <Activity onToast={onToast} /> : null}
 
       {has('duo') ? (
         <Stack gap={8}>
@@ -223,12 +224,11 @@ const REACTIONS = [
 ] as const;
 
 /** SOC-01 friend activity: streak milestones and league promotions, with one preset reaction each. */
-function Activity() {
+function Activity({ onToast }: { onToast: (message: string) => void }) {
   const app = useApp();
   const t = useT();
   const locale = useLocale();
   const qc = useQueryClient();
-  const [toast, setToast] = useState<string | null>(null);
   const feed = useQuery({ queryKey: ['social', 'feed'], queryFn: () => loadFeed(app) });
   const tiers = app.flags.get('league.tier_names') as { en: string; hi: string }[] | null;
   const line = (f: FeedItem): string | null => {
@@ -260,7 +260,7 @@ function Activity() {
                     sent={f.mine === r}
                     disabled={f.mine != null}
                     onPress={async () => {
-                      await react(app, f.id, r).catch(() => setToast(t('me_money:SET-14.decision_failed')));
+                      await react(app, f.id, r).catch(() => onToast(t('me_money:SET-14.decision_failed')));
                       await qc.invalidateQueries({ queryKey: ['social', 'feed'] });
                     }}
                     testID={`soc01-react-${f.id}-${r}`}
@@ -271,7 +271,6 @@ function Activity() {
           </Stack>
         </Card>
       ))}
-      <SocialToast message={toast} onDismiss={() => setToast(null)} testID="soc01-toast" />
     </Stack>
   );
 }

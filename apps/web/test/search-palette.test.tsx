@@ -12,7 +12,7 @@ import { AppStoreProvider } from "@smriti/app-core/react";
 import { ServicesProvider } from "../src/boot/context";
 import type { Services } from "../src/boot/services";
 import { ensureNamespaces, I18nProvider, preloadLocale } from "../src/lib/i18n";
-import { SearchPalette } from "../src/screens/home/Search";
+import { jsonText, SearchPalette } from "../src/screens/home/Search";
 
 const navigate = vi.hoisted(() => vi.fn());
 const catalog = vi.hoisted(() => ({ data: { profile: "test", baseUrl: "http://fixture.test/" }, subjects: [] }));
@@ -24,6 +24,8 @@ interface Fixture {
   userId: string;
   decks?: unknown[];
   palaces?: unknown[];
+  notes?: unknown[];
+  cards?: unknown[];
   pyqHits?: unknown[];
   server?: Promise<void>;
 }
@@ -46,8 +48,8 @@ function harness(f: Fixture) {
     flags: { get: () => 0 },
     storage: {
       decks: { all: async () => (store.getState().session.userId === "u1" ? f.decks ?? [] : []) },
-      cards: { all: async () => [] },
-      notes: { all: async () => [] },
+      cards: { all: async () => f.cards ?? [] },
+      notes: { all: async () => f.notes ?? [] },
       palaces: { all: async () => (store.getState().session.userId === "u1" ? f.palaces ?? [] : []) },
     },
   } as unknown as Services;
@@ -73,6 +75,24 @@ beforeEach(async () => {
 });
 
 describe("the search palette (HOME-05)", () => {
+  it("does not offer notes or cards, which have no web screen to open them on", async () => {
+    const h = harness({
+      userId: "u1",
+      decks: [{ id: "d1", title: "Osmosis deck", deleted_at: null }],
+      notes: [{ id: "n1", title: "Osmosis note", deleted_at: null }],
+      cards: [{ id: "c1", front: { text: "Osmosis card" }, deleted_at: null }],
+    });
+    const view = render(<SearchPalette />, { wrapper: h.wrap });
+    await userEvent.type(view.getByTestId("search-input"), "Osmosis");
+    await view.findByTestId("search-hit-deck:d1");
+    expect(view.queryByTestId("search-hit-note:n1")).toBeNull();
+    expect(view.queryByTestId("search-hit-card:c1")).toBeNull();
+  });
+
+  it("reads the text of a copied shared card", () => {
+    expect(jsonText({ text: "Mitochondria" }, "en")).toBe("Mitochondria");
+  });
+
   it("opens a palace result on that palace", async () => {
     const h = harness({ userId: "u1", palaces: [{ id: "p1", name: "Ancient Rome", deleted_at: null }] });
     const view = render(<SearchPalette />, { wrapper: h.wrap });

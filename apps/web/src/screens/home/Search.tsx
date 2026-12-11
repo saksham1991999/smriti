@@ -1,6 +1,6 @@
 /**
  * HOME-05 global search as a command palette: topics from the content catalogue, labs from the
- * sims index and the student's memory, notes and cards, all searched on this device. Topics and PYQs also come from
+ * sims index and the student's memory, all searched on this device. Topics and PYQs also come from
  * the server's full-text search (`/v1/search`) when the device is online. Formulas use the
  * published locale-specific formula index. Analytics use the stable catalogue event IDs.
  */
@@ -30,7 +30,7 @@ import { prefs } from "../../platform/web";
 import { useSearchUI } from "../../shell/SearchHost";
 
 type Scope = "all" | "topics" | "formulas" | "pyq" | "labs" | "mine";
-type Group = "topics" | "formulas" | "pyq" | "labs" | "memory" | "notes";
+type Group = "topics" | "formulas" | "pyq" | "labs" | "memory";
 
 interface Hit {
   id: string;
@@ -41,12 +41,12 @@ interface Hit {
   go: () => void;
 }
 
-function jsonText(value: unknown, locale: "en" | "hi"): string {
+export function jsonText(value: unknown, locale: "en" | "hi"): string {
   if (typeof value === "string") return value;
   if (Array.isArray(value)) return value.map((item) => jsonText(item, locale)).filter(Boolean).join(" ");
   if (value && typeof value === "object") {
     const record = value as Record<string, unknown>;
-    return typeof record[locale] === "string" ? record[locale] : typeof record.en === "string" ? record.en : "";
+    return typeof record[locale] === "string" ? record[locale] : typeof record.en === "string" ? record.en : typeof record.text === "string" ? record.text : "";
   }
   return "";
 }
@@ -288,30 +288,6 @@ export function SearchPalette() {
             icon: "Cards",
             go: () => void navigate({ to: "/memory/palaces/$palaceId", params: { palaceId: palace.id } }),
           });
-    if (scope === "all" || scope === "mine")
-      for (const note of local.data?.notes ?? [])
-        if (!note.deleted_at && matches(note.title, q))
-          out.push({
-            id: `note:${note.id}`,
-            group: "notes",
-            title: note.title,
-            meta: t("learn:HOME-05.group_headings.6"),
-            icon: "NotePencil",
-            go: () => void navigate({ to: "/learn" }),
-          });
-    if (scope === "all" || scope === "mine")
-      for (const card of local.data?.cards ?? []) {
-        const title = jsonText(card.front, locale);
-        if (!card.deleted_at && matches(title, q))
-          out.push({
-            id: `card:${card.id}`,
-            group: "notes",
-            title,
-            meta: t("learn:HOME-05.group_headings.6"),
-            icon: "NotePencil",
-            go: () => void navigate({ to: "/learn" }),
-          });
-      }
     return out;
   }, [debounced, scope, catalog.subjects, formulaIndex.data, sims.data, local.data, server.data, locale, navigate, t]);
 
@@ -341,7 +317,6 @@ export function SearchPalette() {
     { key: "pyq", title: t("learn:HOME-05.group_headings.3") },
     { key: "labs", title: t("learn:HOME-05.group_headings.4") },
     { key: "memory", title: t("learn:HOME-05.group_headings.5") },
-    { key: "notes", title: t("learn:HOME-05.group_headings.6") },
   ];
   const flat = groups.flatMap((g) =>
     hits.filter((h) => h.group === g.key).slice(0, scope === "all" ? 3 : 50),

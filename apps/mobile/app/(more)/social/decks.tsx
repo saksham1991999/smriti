@@ -43,7 +43,7 @@ export default function SharedDecks() {
         hideLabel
         options={[
           { value: 'friends', label: t('tutor_social:SOC-21.scopes.1') },
-          { value: 'exam', label: t('tutor_social:SOC-21.scopes.2', { exam }) },
+          ...(app.flags.get('social.deck_listing') ? [{ value: 'exam', label: t('tutor_social:SOC-21.scopes.2', { exam }) }] : []),
         ]}
         value={[scope]}
         onChange={(v) => setScope(v[0] === 'exam' ? 'exam' : 'friends')}

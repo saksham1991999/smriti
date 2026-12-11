@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Banner, Button, Card, Chip, EmptyState, Icon, Spinner, Text } from '@smriti/ui-native';
 import { useApp, useT, useUiState } from '../src/services/context';
+import { cardTopic } from '../src/services/reviews';
 import { BackHeader, Screen } from '../src/ui/Screen';
 import { useOnline } from '../src/ui/hooks';
 
@@ -32,7 +33,10 @@ export default function Decks() {
     const byDeck = new Map<string, SrsCardRow[]>();
     for (const row of query.data.cards) {
       if (row.deck_id) byDeck.set(row.deck_id, [...(byDeck.get(row.deck_id) ?? []), row]);
-      else if (row.topic_id) byTopic.set(row.topic_id, [...(byTopic.get(row.topic_id) ?? []), row]);
+      else {
+        const topic = cardTopic(row);
+        if (topic) byTopic.set(topic, [...(byTopic.get(topic) ?? []), row]);
+      }
     }
     const system = [...byTopic].map(([topic, rows]) => ({
       id: `topic:${topic}`,

@@ -466,7 +466,7 @@ export function SearchPalette() {
                 ))}
               </section>
             )
-          ) : flat.length === 0 && ((server.isPending && online && serverQuery.length >= 2) || (formulaIndex.isPending && (scope === "all" || scope === "formulas"))) ? (
+          ) : flat.length === 0 && ((server.isPending && online && serverQuery.length >= 2) || (formulaIndex.isLoading && (scope === "all" || scope === "formulas"))) ? (
             <Spinner label={t("learn:WEB-10.search")} />
           ) : flat.length === 0 ? (
             <div data-testid="search-empty">

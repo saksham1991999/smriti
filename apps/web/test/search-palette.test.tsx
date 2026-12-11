@@ -45,10 +45,10 @@ function harness(f: Fixture) {
     fetch: async () => new Response(JSON.stringify({ sims: [] }), { status: 200 }),
     flags: { get: () => 0 },
     storage: {
-      decks: { all: async () => (f.userId === "u1" ? f.decks ?? [] : []) },
+      decks: { all: async () => (store.getState().session.userId === "u1" ? f.decks ?? [] : []) },
       cards: { all: async () => [] },
       notes: { all: async () => [] },
-      palaces: { all: async () => (f.userId === "u1" ? f.palaces ?? [] : []) },
+      palaces: { all: async () => (store.getState().session.userId === "u1" ? f.palaces ?? [] : []) },
     },
   } as unknown as Services;
   const store = createAppStore();
@@ -104,5 +104,18 @@ describe("the search palette (HOME-05)", () => {
     await view.findByTestId("search-hit-pyq:x1");
     await waitFor(() => expect(performed()).toHaveLength(1));
     expect(performed()[0]?.[1]).toMatchObject({ result_count: 1 });
+  });
+
+  it("shows the no-results state when no manifest is published", async () => {
+    const saved = catalog.data;
+    catalog.data = null as never;
+    try {
+      const h = harness({ userId: "u1" });
+      const view = render(<SearchPalette />, { wrapper: h.wrap });
+      await userEvent.type(view.getByTestId("search-input"), "xyz");
+      expect(await view.findByTestId("search-empty")).toBeTruthy();
+    } finally {
+      catalog.data = saved;
+    }
   });
 });

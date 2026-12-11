@@ -26,12 +26,24 @@ export default function Settings() {
   const analyticsOn = profileSettings(profile)['analytics_opt_out'] !== true;
   const [askOut, setAskOut] = useState(false);
   const [signOutError, setSignOutError] = useState<'pending' | 'generic' | null>(null);
+  const [unsaved, setUnsaved] = useState<{ lessons: number; reviews: number } | null>(null);
   const version = Constants.expoConfig?.version ?? '0.0.0';
   const band = app.ageBand();
 
-  const signOut = async () => {
+  // AUTH-12: sign-out wipes the profile, so unsent lessons and reviews are sent first and the
+  // learner decides about any that remain.
+  const signOut = async (anyway = false) => {
     setAskOut(false);
+    setUnsaved(null);
     try {
+      if (!anyway) {
+        await app.syncNow().catch(() => undefined);
+        const left = await app.unsynced();
+        if (left.total > 0) {
+          setUnsaved({ lessons: left.lessons, reviews: left.reviews });
+          return;
+        }
+      }
       await app.signOut();
       router.replace('/' as Href);
     } catch (error) {
@@ -151,6 +163,15 @@ export default function Settings() {
         confirm={{ label: t('auth:AUTH-12.sign_out'), onPress: () => void signOut(), destructive: true }}
         cancel={{ label: t('ui:common.back'), onPress: () => setAskOut(false) }}
         testID="AUTH-12"
+      />
+      <Dialog
+        open={unsaved !== null}
+        onOpenChange={(o) => !o && setUnsaved(null)}
+        title={t('auth:AUTH-12.title', { app_name: app.appName() })}
+        description={t('auth:AUTH-12.unsynced_counts', { n: unsaved?.lessons ?? 0, m: unsaved?.reviews ?? 0 })}
+        confirm={{ label: t('auth:AUTH-12.sign_out_anyway'), onPress: () => void signOut(true), destructive: true }}
+        cancel={{ label: t('auth:AUTH-12.stay_signed_in'), onPress: () => setUnsaved(null) }}
+        testID="AUTH-12-unsynced"
       />
     </Screen>
   );

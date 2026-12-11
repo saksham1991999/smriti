@@ -22,6 +22,7 @@ import {
   stageForPoints,
   nextStageAt,
   widgetSnapshot,
+  unsyncedSummary,
   healthByMissedDays,
   type AppStore,
   type AuthClient,
@@ -1050,6 +1051,11 @@ export class SmritiApp {
       // A failure before the account changed boots this profile again with sync running.
       await this.afterAccountChange(paused, stopped);
     }
+  }
+
+  /** AUTH-12: lessons and reviews this profile has not yet sent to the server. */
+  unsynced(): Promise<{ total: number; lessons: number; reviews: number }> {
+    return unsyncedSummary(this.deps.stores.storage);
   }
 
   /**

@@ -163,10 +163,11 @@ async def apply_batch(
             await session.execute(text("select app.lock_merge_guest(:u)"), {"u": user_id})
         ).scalar_one()
         if anonymous:
+            # Same retry rule as the worker sweeper (jobs.recover_queued_merges): 9 attempts.
             merging = (
                 await session.execute(
                     text(
-                        "select exists(select 1 from app.account_merges where source_user_id = :u and status in ('queued', 'running', 'failed'))"
+                        "select exists(select 1 from app.account_merges where source_user_id = :u and (status in ('queued', 'running') or (status = 'failed' and failure_code = 'merge_error' and attempts < 9)))"
                     ),
                     {"u": user_id},
                 )

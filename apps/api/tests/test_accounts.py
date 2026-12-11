@@ -545,6 +545,33 @@ async def test_only_one_merge_can_claim_a_guest_and_late_sync_is_kept(
             )
 
 
+async def test_guest_sync_waits_only_while_a_merge_can_still_run(
+    client: httpx.AsyncClient, services: AppServices
+) -> None:
+    account = await signed_in(client)
+    # (status, code, attempts, sync status). The sweeper retries merge_error below 9 attempts.
+    for status, code, attempts, expected in (
+        ("failed", "merge_error", 3, 409),
+        ("failed", "merge_error", 9, 200),
+        ("failed", "target_unavailable", 1, 200),
+    ):
+        guest = await new_guest(client)
+        async with services.db.admin_tx() as session:
+            await session.execute(
+                text(
+                    "insert into app.account_merges (source_user_id, target_user_id, status,"
+                    " failure_code, attempts) values (:a, :b, :s, :c, :n)"
+                ),
+                {"a": guest.user_id, "b": account.user_id, "s": status, "c": code, "n": attempts},
+            )
+        late = await client.post(
+            "/v1/sync/events",
+            json={"device_id": str(guest.device_id), "events": [lesson_completed()]},
+            headers=guest.headers,
+        )
+        assert late.status_code == expected, (code, attempts, late.text)
+
+
 async def test_link_waiting_on_merge_lock_cannot_upgrade_the_guest(
     client: httpx.AsyncClient, services: AppServices
 ) -> None:

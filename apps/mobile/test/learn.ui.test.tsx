@@ -8,8 +8,11 @@ import { render } from '@testing-library/react-native';
 import { router, type Href } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, waitFor, within } from 'expo-router/testing-library';
 import path from 'node:path';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { AppProvider } from '../src/services/context';
 import { provideAppForTests } from '../src/services/device';
+import { DownloadSheet } from '../src/ui/ChapterSheets';
 import { createTestApp, type TestRig } from './harness';
 
 jest.setTimeout(60_000);

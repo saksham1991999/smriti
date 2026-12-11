@@ -11333,7 +11333,6 @@ export interface operations {
     parameters: {
       query?: never;
       header?: {
-        "content-length"?: number | null;
         "x-app-variant"?: string | null;
         "x-app-version"?: string | null;
         "x-device-id"?: string | null;

@@ -13,6 +13,7 @@ import httpx
 import pytest
 from sqlalchemy import text
 
+from smriti_api.core.body_limit import BodyLimit
 from smriti_api.core.deps import AppServices
 from smriti_api.integrations.event_store import FileEventStore, MemoryEventStore
 from smriti_api.schemas.analytics_ingest import MAX_BODY_BYTES, MAX_EVENTS
@@ -261,3 +262,30 @@ def test_the_catalogue_is_the_package_export() -> None:
     assert len(cat.events) > 100
     assert "share_target" in cat.minor_stripped
     assert "email" in cat.blocked_names and "gaid" in cat.blocked_names
+
+
+async def _refused(headers: list[tuple[bytes, bytes]]) -> dict[str, Any]:
+    """The first message the body limit sends for a batch POST, without reading the body."""
+
+    async def app(scope: Any, receive: Any, send: Any) -> None:
+        raise AssertionError("the route must not run")
+
+    async def receive() -> dict[str, Any]:
+        raise AssertionError("the body must not be read")
+
+    sent: list[dict[str, Any]] = []
+
+    async def send(message: dict[str, Any]) -> None:
+        sent.append(message)
+
+    scope = {"type": "http", "method": "POST", "path": "/v1/analytics/events", "headers": headers}
+    limit = BodyLimit(app, path="/v1/analytics/events", max_bytes=MAX_BODY_BYTES)
+    await limit(scope, receive, send)
+    return sent[0]
+
+
+async def test_batch_is_refused_by_its_length_before_the_body_is_read() -> None:
+    assert (await _refused([(b"content-length", str(MAX_BODY_BYTES + 1).encode())]))[
+        "status"
+    ] == 413
+    assert (await _refused([]))["status"] == 411

@@ -14,6 +14,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from smriti_api.ai.factory import build_gateway
 from smriti_api.core.auth import JwtVerifier
+from smriti_api.core.body_limit import BodyLimit
 from smriti_api.core.config import JobsMode, Settings, get_settings
 from smriti_api.core.db import Database
 from smriti_api.core.deps import AppServices
@@ -51,6 +52,7 @@ from smriti_api.routes import shared_decks as shared_deck_routes
 from smriti_api.routes import social as social_routes
 from smriti_api.routes import tutor as tutor_routes
 from smriti_api.routes import voice as voice_routes
+from smriti_api.schemas.analytics_ingest import MAX_BODY_BYTES
 from smriti_api.services.analytics import LogAnalyticsSink
 from smriti_api.services.auth_admin import build_auth_admin
 from smriti_api.services.jobs import ArqJobQueue, InlineJobQueue, JobDeps, JobQueue, job_registry
@@ -161,6 +163,7 @@ def create_app(settings: Settings | None = None, services: AppServices | None = 
     if services is not None:
         app.state.services = services
     install_error_handlers(app)
+    app.add_middleware(BodyLimit, path="/v1/analytics/events", max_bytes=MAX_BODY_BYTES)
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,

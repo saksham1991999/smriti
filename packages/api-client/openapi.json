@@ -7324,15 +7324,6 @@
         "operationId": "post_events_v1_analytics_events_post",
         "parameters": [
           {
-            "name": "content-length",
-            "in": "header",
-            "required": false,
-            "schema": {
-              "anyOf": [{ "type": "integer" }, { "type": "null" }],
-              "title": "Content-Length"
-            }
-          },
-          {
             "name": "x-app-variant",
             "in": "header",
             "required": false,

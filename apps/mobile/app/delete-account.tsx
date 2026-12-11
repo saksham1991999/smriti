@@ -70,7 +70,7 @@ export default function DeleteAccount() {
   };
   const reauth = async (dev?: { email: string; name: string }) => {
     setError(null);
-    const r = await g.signIn(dev, userId ?? undefined);
+    const r = await g.signIn(dev);
     if (r === 'ok') await confirmSame('google', null);
     return r;
   };

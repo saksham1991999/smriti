@@ -14,7 +14,7 @@ export type SignInOutcome = 'ok' | 'cancelled' | 'offline' | 'error';
  */
 export interface EphemeralSession {
   readonly api: ApiClient;
-  signIn(dev?: DevIdentity, expectedUserId?: string): Promise<SignInOutcome>;
+  signIn(dev?: DevIdentity): Promise<SignInOutcome>;
   /** Sign in with Apple (iOS): the outcome and Apple's single-use authorization code. */
   signInApple(): Promise<{ outcome: SignInOutcome; authorizationCode: string | null }>;
   userId(): Promise<string | null>;

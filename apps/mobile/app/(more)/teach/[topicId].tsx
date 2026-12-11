@@ -6,6 +6,7 @@ import { useRef, useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { bandOf, conceptFor, submitExplanation, wordCount, type Band, type FeynmanOut } from '../../../src/features/feynman/services';
+import { CrisisCard } from '../../../src/features/roleplay/RolePlayView';
 import { ReadAloudButton } from '../../../src/features/speech/ReadAloudButton';
 import { speechFor, transcribe } from '../../../src/features/speech/speech';
 import type { Recording } from '../../../src/platform/audio';
@@ -42,6 +43,7 @@ export default function TeachBack() {
   const [recording, setRecording] = useState(false);
   const [transcribing, setTranscribing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [crisis, setCrisis] = useState<Record<string, unknown>[] | null>(null);
   const [result, setResult] = useState<FeynmanOut | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const rec = useRef<Recording | null>(null);
@@ -84,6 +86,7 @@ export default function TeachBack() {
     if (!conceptId) return;
     setBusy(true);
     setError(null);
+    setCrisis(null);
     app.track('feynman_submitted', { input: input === 'voice' ? 'voice' : 'typed' });
     const out = await submitExplanation(app, conceptId, text.trim(), input);
     setBusy(false);
@@ -98,6 +101,9 @@ export default function TeachBack() {
         gaps_count: gaps,
         followups_answered: 0,
       });
+    } else if (out.kind === 'refused') {
+      if (out.crisis) setCrisis(out.helplines);
+      else setError(t('tutor_social:AI-08.refusal'));
     } else if (out.kind === 'offline') setError(t('tutor_social:AI-10.offline'));
     else setError(t('tutor_social:AI-11.grading_error'));
   };
@@ -177,6 +183,7 @@ export default function TeachBack() {
         </View>
       </View>
       {error ? <Banner tone="warning" icon="Warning" text={error} testID="ai10-error" /> : null}
+      {crisis ? <CrisisCard helplines={crisis} petName={petName} /> : null}
       {busy ? <Spinner label={t('tutor_social:AI-11.grading')} /> : null}
       {pet ? <PetLine pet={{ species: pet.species === 'dog' ? 'dog' : 'cat', mood: 'thinking' }} petName={petName} text={t('tutor_social:AI-10.tip_pet_line')} /> : null}
     </Screen>

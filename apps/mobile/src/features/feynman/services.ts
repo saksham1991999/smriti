@@ -28,7 +28,12 @@ export function wordCount(text: string): number {
   return text.trim() ? text.trim().split(/\s+/).length : 0;
 }
 
-export type FeynmanResult = { kind: 'graded'; out: FeynmanOut } | { kind: 'offline' } | { kind: 'unavailable' } | { kind: 'limit' } | { kind: 'refused' };
+export type FeynmanResult =
+  | { kind: 'graded'; out: FeynmanOut }
+  | { kind: 'offline' }
+  | { kind: 'unavailable' }
+  | { kind: 'limit' }
+  | { kind: 'refused'; crisis: boolean; helplines: Record<string, unknown>[] };
 
 /**
  * `POST /v1/feynman/attempts`. The explanation is sent to be graded and never to analytics (AGENTS
@@ -41,6 +46,10 @@ export async function submitExplanation(app: SmritiApp, conceptId: string, expla
     .POST('/v1/feynman/attempts', { body: { client_attempt_id: app.newId(), concept_id: conceptId, explanation, input_mode: input, follow_up_of: followUpOf }, headers: { 'Idempotency-Key': app.newId() } })
     .catch(() => null);
   if (!res) return { kind: 'offline' };
-  if (res.data) return res.data.status === 'graded' ? { kind: 'graded', out: res.data } : { kind: 'refused' };
-  return res.response.status === 429 ? { kind: 'limit' } : { kind: 'unavailable' };
+  if (res.data) return res.data.status === 'graded' ? { kind: 'graded', out: res.data } : { kind: 'refused', crisis: false, helplines: [] };
+  if (res.response.status === 429) return { kind: 'limit' };
+  // 422 feynman_safety: the API's crisis or refusal answer, with the helplines to show (AI-08).
+  const problem = res.error as unknown as { code?: string; kind?: string; helplines?: Record<string, unknown>[] } | undefined;
+  if (res.response.status === 422 && problem?.code === 'feynman_safety') return { kind: 'refused', crisis: problem.kind === 'crisis', helplines: problem.helplines ?? [] };
+  return { kind: 'unavailable' };
 }

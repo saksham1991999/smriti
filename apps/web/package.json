@@ -17,7 +17,7 @@
     "typecheck": "tsc --noEmit -p .",
     "lint": "eslint .",
     "test": "vitest run",
-    "e2e": "pnpm run build:e2e && playwright test",
+    "e2e": "pnpm run build:e2e && playwright test --project=fake",
     "build:e2e-google": "pnpm --filter @smriti/tokens build && pnpm run assets && VITE_APP_ENV=test VITE_AUTH_MODE=supabase VITE_FAKE_API=0 VITE_API_BASE_URL=http://api.smriti.test VITE_SUPABASE_URL=https://auth.smriti.test VITE_SUPABASE_ANON_KEY=public-test-key VITE_GOOGLE_WEB_CLIENT_ID=test.apps.googleusercontent.com vite build --mode e2e --outDir dist-e2e-google",
     "e2e:google": "pnpm run build:e2e-google && playwright test --config playwright.google.config.ts",
     "assets": "node scripts/copy-assets.mjs && node scripts/copy-sims.mjs",

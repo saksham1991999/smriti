@@ -71,6 +71,9 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Install Chromium
         run: pnpm --filter @smriti/web exec playwright install --with-deps chromium
+      # vite.config.ts serves the fixture content at /c/ and the sims come from public/sims; both are gitignored.
+      - name: Build the fixture content and sims for the e2e build
+        run: pnpm --filter @smriti/content-publish publish:fixtures && node apps/web/scripts/copy-sims.mjs
       - name: Web e2e (fake API build)
         run: pnpm --filter @smriti/web e2e
       - name: Site build (fixture content index)

@@ -9,7 +9,7 @@ import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { practiceQuota, sizePracticeSession, type Quota } from "@smriti/app-core";
 import { useAppStore } from "@smriti/app-core/react";
 import { useQueryClient } from "@tanstack/react-query";
-import { checkAnswer, workedSolution, type Answer, type AnyQuestion, type CheckResult } from "@smriti/lesson-core";
+import { checkAnswer, toWireResponse, workedSolution, type Answer, type AnyQuestion, type CheckResult } from "@smriti/lesson-core";
 import { PlayerProvider, QuestionView, RichText, canSubmit, contentUrl, initialDraft } from "@smriti/lesson-player-web";
 import { Banner, Button, Card, IconButton, Chip, Dialog, Icon, LimitMeter, PetLine, ProgressBar, StatTile, Text, TopBar, PageMain } from "@smriti/ui-web";
 import { TutorButton } from "../tutor/TutorButton";
@@ -331,8 +331,8 @@ export function Drill() {
   const finish = async (endedBy: "finished" | "closed", list: Answered[]) => {
     const correct = list.filter((a) => a.correct).length;
     const ms = Date.now() - started.current;
-    await completeServerSession(s, sessionId.current, endedBy);
     // The fake API has no completion route: the outbox keeps the drill's time and completion (as Mixed.tsx).
+    if (!s.fakeApi) await completeServerSession(s, sessionId.current, endedBy);
     if (s.fakeApi && list.length) await s.record("practice_session_completed", { session_id: sessionId.current, kind: pyq ? "pyq" : "drill", answered: list.length, correct, ms_total: ms });
     if (list.length) void s.planStore.getState().markDoneLocal("drill");
     void queryClient.invalidateQueries({ queryKey: ["practice"] });
@@ -402,6 +402,18 @@ export function Drill() {
         return;
       }
       local.correct = res.check.correct;
+    } else {
+      // The fake API has no answer route: the outbox keeps the answer (as Mixed.tsx).
+      await s.record("answer_submitted", {
+        topic_id: qid.startsWith("q.") ? qid.slice(2, qid.lastIndexOf(".")) : topicId,
+        question_id: qid,
+        context: "practice",
+        response: toWireResponse(local.response),
+        correct: local.correct,
+        attempt: 1,
+        confidence: null,
+        ms_to_answer: ms,
+      });
     }
     const r: CheckResult = local;
     setResult(r);

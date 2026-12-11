@@ -132,12 +132,15 @@ export function nextStep(step: OnboardingStep, s: OnboardingState): OnboardingSt
 
 /** Age band from the answers (onboarding §6.2). Unknown is treated as a minor everywhere. */
 export function ageBandFrom(s: Pick<OnboardingState, 'schoolClass' | 'birthYear'>, nowMs: number): 'u10' | '10_12' | '13_17' | '18p' | null {
+  // A known birth year decides first, then the class, as app-core's resolveAgeBand does.
+  if (s.birthYear !== null && s.birthYear !== 'declined') {
+    const age = new Date(nowMs).getUTCFullYear() - s.birthYear;
+    if (age > 18) return '18p';
+    if (age >= 13) return '13_17';
+    if (age >= 10) return '10_12';
+    return 'u10';
+  }
   if (s.schoolClass !== null) return s.schoolClass <= 5 ? 'u10' : s.schoolClass <= 7 ? '10_12' : '13_17';
   if (s.birthYear === 'declined') return '13_17';
-  if (s.birthYear === null) return null;
-  const age = new Date(nowMs).getUTCFullYear() - s.birthYear;
-  if (age > 18) return '18p';
-  if (age >= 13) return '13_17';
-  if (age >= 10) return '10_12';
-  return 'u10';
+  return null;
 }

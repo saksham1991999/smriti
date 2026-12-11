@@ -32,23 +32,12 @@ async def create(db: Database, auth: AuthContext, body: t.ContentReportIn) -> t.
     double tap files one report."""
     note = body.note.strip() if body.note and body.note.strip() else None
     async with db.user_tx(auth.claims) as session:
-        existing = (
-            await session.execute(
-                text(
-                    "select id, kind, item_ref, reason, status, created_at from learn.content_reports"
-                    " where user_id = :u and kind = :k and item_ref = :i and reason = :r"
-                    " and status = 'open' limit 1"
-                ),
-                {"u": auth.user_id, "k": body.kind, "i": body.item_ref, "r": body.reason},
-            )
-        ).one_or_none()
-        if existing is not None:
-            return _out(existing)
         row = (
             await session.execute(
                 text(
                     "insert into learn.content_reports (user_id, kind, item_ref, bundle_hash, locale,"
                     " reason, note) values (:u, :k, :i, :b, :l, :r, :n)"
+                    " on conflict (user_id, kind, item_ref, reason) where status = 'open' do nothing"
                     " returning id, kind, item_ref, reason, status, created_at"
                 ),
                 {
@@ -61,7 +50,19 @@ async def create(db: Database, auth: AuthContext, body: t.ContentReportIn) -> t.
                     "n": note,
                 },
             )
-        ).one()
+        ).one_or_none()
+        if row is None:
+            # The same report is already open (a double tap): return it.
+            row = (
+                await session.execute(
+                    text(
+                        "select id, kind, item_ref, reason, status, created_at from learn.content_reports"
+                        " where user_id = :u and kind = :k and item_ref = :i and reason = :r"
+                        " and status = 'open' limit 1"
+                    ),
+                    {"u": auth.user_id, "k": body.kind, "i": body.item_ref, "r": body.reason},
+                )
+            ).one()
     return _out(row)
 
 

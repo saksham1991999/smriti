@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import uuid
 from collections.abc import AsyncIterator, Iterator, Sequence
@@ -352,6 +353,26 @@ async def test_content_reports(client: httpx.AsyncClient, student: Session) -> N
     assert r.status_code == 422
     mine = (await client.get("/v1/content/reports", headers=student.headers)).json()
     assert [x["id"] for x in mine] == [first["id"]]
+
+
+async def test_content_report_double_tap_files_one_row(
+    client: httpx.AsyncClient, student: Session, services: AppServices
+) -> None:
+    body = {"kind": "question", "item_ref": f"q.race.{uuid.uuid4().hex[:8]}", "reason": "wrong"}
+    first, second = await asyncio.gather(
+        client.post("/v1/content/reports", json=body, headers=student.headers),
+        client.post("/v1/content/reports", json=body, headers=student.headers),
+    )
+    assert first.status_code == 201 and second.status_code == 201, (first.text, second.text)
+    assert first.json()["id"] == second.json()["id"]
+    async with services.db.admin_tx() as session:
+        filed = (
+            await session.execute(
+                text("select count(*) from learn.content_reports where item_ref = :i"),
+                {"i": body["item_ref"]},
+            )
+        ).scalar_one()
+    assert filed == 1
 
 
 def test_safety_lists() -> None:

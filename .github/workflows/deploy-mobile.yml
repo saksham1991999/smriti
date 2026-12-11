@@ -106,6 +106,15 @@ jobs:
       # app.config.ts is evaluated locally before upload, so the workspace must be installed.
       - if: steps.secrets.outputs.ready == 'true'
         run: pnpm install --frozen-lockfile
+      # Store builds use RevenueCat (apps/mobile/src/env.ts). While RevenueCatBilling still throws
+      # (apps/mobile/src/billing/fake.ts), every purchase fails, so the build stops here.
+      - name: RevenueCat is linked
+        if: steps.secrets.outputs.ready == 'true'
+        run: |
+          if grep -q revenuecat_module_not_linked apps/mobile/src/billing/fake.ts; then
+            echo "::error::RevenueCat is not linked (apps/mobile/src/billing/fake.ts). Implement RevenueCatBilling before a store build."
+            exit 1
+          fi
       - name: Build
         if: steps.secrets.outputs.ready == 'true'
         working-directory: apps/mobile

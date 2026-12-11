@@ -16,7 +16,6 @@ import { CrisisCard } from '../src/features/roleplay/RolePlayView';
 import type { PhotoResult, PickedPhoto } from '../src/platform/photos';
 import { useApp, useT, useUiState } from '../src/services/context';
 import { saveTutorCard } from '../src/services/tutor';
-import { withPrices } from '../src/ui/FreeLimitSheet';
 import { BackHeader, Screen } from '../src/ui/Screen';
 import { useOnline } from '../src/ui/hooks';
 
@@ -177,7 +176,7 @@ export default function PhotoDoubt() {
         </Card>
         {offer?.introEligible ? (
           <Text variant="caption" tone="muted" align="center" testID="teaser-price">
-            {withPrices(t('tutor_social:AI-07.price_line'), intro, monthly)}
+            {t('tutor_social:AI-07.price_line', { intro_price: intro, price: monthly })}
           </Text>
         ) : null}
       </Screen>

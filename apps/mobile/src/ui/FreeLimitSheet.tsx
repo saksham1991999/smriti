@@ -9,15 +9,6 @@ import { BuddyLine } from './Onboarding';
 
 const rupees = (paise: number) => `₹${(paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 
-/**
- * The catalogue's PRC-17 lines carry the prices as text. Until the i18n owner moves them to
- * placeholders, the amounts are swapped for the store's and the config's (R38): never a price
- * that the server or the store didn't give.
- */
-export function withPrices(text: string, intro: string, monthly: string): string {
-  return text.replace(/₹99\b/g, monthly).replace(/₹1\b/g, intro);
-}
-
 export type LimitKind = 'daily_cap' | 'sectional_mock' | 'locked_mock' | 'report_section';
 
 /**
@@ -72,10 +63,10 @@ export function FreeLimitSheet({ open, onOpenChange, kind, limit, weekday, trigg
         ) : (
           <>
             <Text variant="body">{t('practice:PRC-17.benefit')}</Text>
-            <Button label={offer?.introEligible ? withPrices(t('practice:PRC-17.try_pro'), intro, monthly) : t('practice:PRC-01.pro_link')} onPress={() => go({ pathname: '/paywall', params: { from: trigger } })} testID="limit-pro" />
+            <Button label={offer?.introEligible ? t('practice:PRC-17.try_pro', { intro_price: intro }) : t('practice:PRC-01.pro_link')} onPress={() => go({ pathname: '/paywall', params: { from: trigger } })} testID="limit-pro" />
             {offer?.introEligible ? (
               <Text variant="caption" tone="muted" align="center">
-                {withPrices(t('practice:PRC-17.fine_print'), intro, monthly)}
+                {t('practice:PRC-17.fine_print', { price: monthly })}
               </Text>
             ) : null}
           </>

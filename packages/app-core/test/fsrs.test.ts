@@ -10,6 +10,7 @@ import {
   canonicalCardRef,
   cardsQueuedSource,
   comebackChunkFor,
+  comebackSessionCards,
   comebackStartedPayload,
   displayInterval,
   dueInDeck,
@@ -28,6 +29,7 @@ import {
   shouldOfferComeback,
   shouldOfferRescue,
   type ComebackConfig,
+  type ComebackPlan,
   type SrsCardRow,
 } from '../src';
 
@@ -335,5 +337,33 @@ describe('deck summary and session', () => {
       { ...reviewCard('d:buried'), deck_id: 'a', due_at: '2026-10-27T00:00:00.000Z', buried_until: '2026-10-30' }, // buried past 29 Oct IST
     ];
     expect(dueInDeck(rows, 'a', NOW, TZ).map((c) => c.card_ref)).toEqual(['d:early', 'd:late']);
+  });
+});
+
+describe('comeback session cards (the cards /review opens for the chunk)', () => {
+  const card = (ref: string, suspended = false) => ({ card_ref: ref, suspended }) as unknown as SrsCardRow;
+  const plan: ComebackPlan = {
+    startDay: '2026-10-29',
+    planDays: 3,
+    dailyChunk: 2,
+    chunks: [
+      { day: '2026-10-29', cardRefs: ['a', 'b'] },
+      { day: '2026-10-30', cardRefs: ['c', 'd'] },
+    ],
+    relearnTopics: [],
+    firstSession: ['a'],
+    total: 4,
+  };
+
+  it('day 1 opens the first session, not the whole chunk', () => {
+    expect(comebackSessionCards(plan, '2026-10-29', [card('a'), card('b')])?.map((c) => c.card_ref)).toEqual(['a']);
+  });
+
+  it('a later day opens its chunk and leaves out suspended cards', () => {
+    expect(comebackSessionCards(plan, '2026-10-30', [card('c'), card('d', true)])?.map((c) => c.card_ref)).toEqual(['c']);
+  });
+
+  it('returns null when no chunk is due today', () => {
+    expect(comebackSessionCards(plan, '2026-11-05', [card('c')])).toBeNull();
   });
 });

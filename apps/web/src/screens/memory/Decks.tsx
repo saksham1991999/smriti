@@ -7,14 +7,15 @@
 import { useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import type { DeckRow, SrsCardRow } from "@smriti/app-core";
+import { comebackSessionCards, localDate, type DeckRow, type SrsCardRow } from "@smriti/app-core";
 import { Button, Card, ChoiceChips, EmptyState, Icon, Text, TopBar } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
 import { findTopic, useCatalog } from "../../lib/content";
 import { useI18n } from "../../lib/i18n";
 import { useSrsCards } from "../../lib/queries";
 import { RouteLoading } from "../../shell/States";
-import { useReviewQueue } from "../../lib/home";
+import { timeZone } from "../../platform/web";
+import { useComebackPlan, useReviewQueue } from "../../lib/home";
 
 type Filter = "all" | "system" | "mine" | "shared";
 
@@ -53,6 +54,7 @@ export function Decks() {
   const [filter, setFilter] = useState<Filter>("all");
   // The Study all count is the capped queue /review opens, not the sum of the deck rows.
   const queue = useReviewQueue();
+  const stored = useComebackPlan();
 
   const decks = useMemo<DeckView[]>(() => {
     if (!srs.data || !own.data) return [];
@@ -80,9 +82,12 @@ export function Decks() {
     return [...mine, ...system].sort((a, b) => b.due - a.due || a.title.localeCompare(b.title));
   }, [srs.data, own.data, s, catalog.subjects]);
 
-  if (srs.isPending || own.isPending) return <RouteLoading />;
+  if (srs.isPending || own.isPending || stored.isPending) return <RouteLoading />;
   const shown = decks.filter((d) => filter === "all" || d.kind === filter);
-  const due = queue?.cards.length ?? 0;
+  // While a comeback plan is active, Study all opens today's chunk (as /review does), so it counts that chunk's due cards.
+  const chunk = stored.data && srs.data ? comebackSessionCards(stored.data.plan, localDate(Date.now(), timeZone()), srs.data) : null;
+  const now = Date.now();
+  const due = chunk ? chunk.filter((c) => Date.parse(c.due_at) <= now).length : (queue?.cards.length ?? 0);
   const study = (deck: string) => void navigate({ to: "/review", search: { deck } });
 
   return (

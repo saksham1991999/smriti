@@ -127,6 +127,15 @@ export function buildComebackPlan(input: ComebackInput): ComebackPlan {
   };
 }
 
+/** The cards /review opens for today's chunk (day 1 opens the first session), without suspended cards; null when no chunk is active. */
+export function comebackSessionCards(plan: ComebackPlan, today: LocalDate, cards: readonly SrsCardRow[]): SrsCardRow[] | null {
+  const chunk = comebackChunkFor(plan, today);
+  if (!chunk) return null;
+  const refs = plan.firstSession && chunk.dayIndex === 1 ? plan.firstSession : chunk.cardRefs;
+  const byRef = new Map(cards.map((c) => [c.card_ref, c]));
+  return refs.map((r) => byRef.get(r)).filter((c): c is SrsCardRow => !!c && !c.suspended);
+}
+
 /** Today's chunk of an active plan (Home shows only this count). */
 export function comebackChunkFor(plan: ComebackPlan, today: LocalDate): { dayIndex: number; cardRefs: string[] } | null {
   const i = plan.chunks.findIndex((c) => c.day === today);

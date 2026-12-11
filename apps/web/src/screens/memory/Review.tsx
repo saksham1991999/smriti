@@ -10,11 +10,11 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   buildComebackPlan,
   comebackChunkFor,
+  comebackSessionCards,
   comebackStartedPayload,
   localDate,
   sessionSlice,
   shouldOfferComeback,
-  type ComebackPlan,
   type ReviewRating,
   type SrsCardRow,
 } from "@smriti/app-core";
@@ -42,7 +42,7 @@ import {
 import type { Rating } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
 import { bundleEntry, useBundle, useCatalog } from "../../lib/content";
-import { useReviewQueue } from "../../lib/home";
+import { PLAN_KEY, type StoredPlan, useComebackPlan, useReviewQueue } from "../../lib/home";
 import { formatDate, useI18n } from "../../lib/i18n";
 import { rateCard } from "../../lib/learner";
 import { useOnline } from "../../lib/network";
@@ -54,27 +54,11 @@ import { timeZone } from "../../platform/web";
 import { RouteLoading } from "../../shell/States";
 
 const RATING: Record<Rating, ReviewRating> = { again: 1, hard: 2, good: 3, easy: 4 };
-const PLAN_KEY = "comeback_plan";
 
 export interface ReviewSearch {
   mode?: "normal";
   deck?: string;
   topic?: string;
-}
-
-interface StoredPlan {
-  plan: ComebackPlan;
-  daysAway: number;
-}
-
-function useComebackPlan() {
-  const s = useServices();
-  return useQuery({
-    queryKey: ["comeback-plan"],
-    queryFn: async () =>
-      ((await s.storage.session_state.get(PLAN_KEY))?.data as unknown as StoredPlan | undefined) ??
-      null,
-  });
 }
 
 /** Cards due now in one deck (system decks are a topic's content cards) or topic. */
@@ -159,15 +143,9 @@ export function Review() {
       />
     );
 
-  const byRef = new Map(all.map((c) => [c.card_ref, c]));
   const fromPlan =
-    active && !skipPlan && !filtered
-      ? (stored.data?.plan.firstSession && active.dayIndex === 1
-          ? stored.data.plan.firstSession
-          : active.cardRefs
-        )
-          .map((r) => byRef.get(r))
-          .filter((c): c is SrsCardRow => !!c && !c.suspended)
+    stored.data && active && !skipPlan && !filtered
+      ? comebackSessionCards(stored.data.plan, today, all)
       : null;
   const session =
     cards ??

@@ -289,6 +289,58 @@ async def test_merge_sweeper_recovers_stale_transient_attempts_only(
     }
 
 
+async def test_merge_sweeper_fails_stale_running_merges_at_the_retry_limit(
+    ctx: dict[str, Any], deps: JobDeps
+) -> None:
+    target = await new_user(deps, "UTC")
+    exhausted, running, in_flight = (uuid.uuid4() for _ in range(3))
+    async with deps.db.admin_tx() as session:
+        for merge_id, attempts, age in ((exhausted, 9, 20), (running, 3, 20), (in_flight, 9, 2)):
+            await session.execute(
+                text(
+                    "insert into app.account_merges (id, source_user_id, target_user_id, status, attempts, created_at, last_attempt_at) "
+                    "values (:id, :source, :target, 'running', :attempts, now() - interval '1 hour', now() - make_interval(mins => :age))"
+                ),
+                {
+                    "id": merge_id,
+                    "source": uuid.uuid4(),
+                    "target": target,
+                    "attempts": attempts,
+                    "age": age,
+                },
+            )
+
+    class Queue:
+        def __init__(self) -> None:
+            self.calls: list[tuple[str, str]] = []
+
+        async def enqueue_job(
+            self, _name: str, arg: str, *, _job_id: str, _queue_name: str
+        ) -> object:
+            self.calls.append((arg, _job_id))
+            return object()
+
+    queue = Queue()
+    await jobs.recover_queued_merges({**ctx, "redis": queue})
+    assert (str(running), f"merge_guest:{running}:retry:3") in queue.calls
+    assert all(arg not in {str(exhausted), str(in_flight)} for arg, _ in queue.calls)
+    async with deps.db.admin_tx() as session:
+        rows = (
+            await session.execute(
+                text(
+                    "select id, status, failure_code, finished_at from app.account_merges where id = any(:ids)"
+                ),
+                {"ids": [exhausted, running, in_flight]},
+            )
+        ).all()
+    by_id = {row.id: row for row in rows}
+    assert by_id[exhausted].status == "failed"
+    assert by_id[exhausted].failure_code == "merge_error"
+    assert by_id[exhausted].finished_at is not None
+    assert by_id[running].status == "queued"
+    assert by_id[in_flight].status == "running"
+
+
 async def test_content_publish_is_skipped_without_the_tool(
     ctx: dict[str, Any], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

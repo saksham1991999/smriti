@@ -139,6 +139,17 @@ async def recover_queued_merges(ctx: Ctx) -> int:
                 "order by coalesce(last_attempt_at, created_at) limit 100 for update skip locked)"
             )
         )
+        # A stale running row at the retry limit is never requeued. Fail it so the guest's
+        # sync gate releases.
+        await session.execute(
+            text(
+                "update app.account_merges set status = 'failed', failure_code = 'merge_error', finished_at = now() "
+                "where id in (select id from app.account_merges "
+                "where status = 'running' and attempts >= 9 "
+                "and coalesce(last_attempt_at, created_at) < now() - interval '15 minutes' "
+                "order by coalesce(last_attempt_at, created_at) limit 100 for update skip locked)"
+            )
+        )
         rows = (
             await session.execute(
                 text(

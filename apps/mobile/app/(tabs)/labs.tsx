@@ -37,7 +37,6 @@ export default function Labs() {
       <BuddyLine text={t('memory_labs:LAB-01.pet')} />
       <Text variant="heading">{t('memory_labs:LAB-01.featured')}</Text>
       {progress.isPending ? <Spinner label={t('ui:saveState.saving')} /> : null}
-      {progress.isError ? <Banner tone="warning" icon="Warning" text={t('learn:LES-11.error')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void progress.refetch() }} testID="labs-error" /> : null}
       <View style={styles.grid}>
         {LABS.map((lab) => (
           <View key={lab.id} style={styles.tile}>

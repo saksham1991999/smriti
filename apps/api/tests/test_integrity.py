@@ -19,6 +19,7 @@ from cryptography.hazmat.primitives.asymmetric import ec, rsa
 from cryptography.x509.oid import NameOID
 from sqlalchemy import text
 
+from smriti_api.core.config import REPO_ROOT
 from smriti_api.core.deps import AppServices
 from smriti_api.integrations import attestation as att
 from tests.helpers import Session, event, lesson_completed, new_guest
@@ -346,6 +347,22 @@ async def test_android_sync_needs_play_integrity_when_the_flag_is_on(
         ("attestation", "attestation_failed", "nonce_invalid"),
         ("attestation", "attestation_failed", "nonce_invalid"),
     ]
+
+
+async def test_activity_completed_needs_play_integrity_when_the_flag_is_on(
+    client: httpx.AsyncClient, services: AppServices
+) -> None:
+    s = await new_guest(client)
+    vector = json.loads(
+        (
+            REPO_ROOT / "packages" / "app-core" / "test-vectors" / "activity_completed.json"
+        ).read_text()
+    )
+    payload = vector["cases"][1]["payload"]
+    ev = event("activity_completed", payload, at=datetime.fromisoformat(payload["completed_at"]))
+    async with flags(services, {"security.attestation_required": True}):
+        r = await _sync(client, _hdr(s, "android"), [ev])
+        assert r.status_code == 403 and r.json()["code"] == "attestation_required"
 
 
 async def test_ios_app_attest_key_then_assertions(

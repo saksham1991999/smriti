@@ -16,6 +16,7 @@ XP_HEAVY_TYPES = frozenset(
         "practice_session_completed",
         "daily_challenge_completed",
         "mock_section_submitted",
+        "activity_completed",
     }
 )
 

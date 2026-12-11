@@ -1,15 +1,16 @@
 #!/usr/bin/env node
 // Copies built sims (sims/<id>/dist, from `pnpm --filter "./sims/*" build`) into <out>/<id>/<version>/,
 // the layout the CDN uses (R2 sims/{id}/{version}/, TRD §7.3). For local runs: serve <out> and set
-// EXPO_PUBLIC_SIM_BASE_URL to its URL. Production sims are published by the content pipeline.
+// EXPO_PUBLIC_SIM_BASE_URL to its URL. Production sims are published by deploy-content.yml from
+// apps/web/scripts/copy-sims.mjs, which writes the same layout.
 //
-//   node scripts/stage-sims.mjs dist-web/sims
+//   node scripts/stage-sims.mjs dist-web/sims [sims]     (default sims: the repo's sims/)
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const sims = join(here, '..', '..', '..', 'sims');
+const sims = resolve(process.argv[3] ?? join(here, '..', '..', '..', 'sims'));
 const out = resolve(process.argv[2] ?? join(here, '..', 'dist-sims'));
 
 let staged = 0;

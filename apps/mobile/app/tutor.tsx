@@ -10,6 +10,7 @@ import { openTutorSession, streamTutorMessage, type Helpline, type Quota, type T
 import { FEEDBACK_REASONS, fetchTutorSession, saveTutorCard, tutorFeedback, type FeedbackReason } from '../src/services/tutor';
 import { BuddyLine } from '../src/ui/Onboarding';
 import { BackHeader, Screen } from '../src/ui/Screen';
+import { useOnline } from '../src/ui/hooks';
 
 interface Bubble {
   id: string;
@@ -39,6 +40,7 @@ export default function Tutor() {
   const scope = useQueryScope();
   const pet = useAppStore((s) => s.pet);
   useUiState((s) => s.locale);
+  useUiState((s) => s.config.flags);
   const exam = app.examProfileId();
   const context = typeof params.context === 'string' ? params.context : null;
   const reopen = typeof params.session === 'string' ? params.session : null;
@@ -55,7 +57,7 @@ export default function Tutor() {
   const [feedbackFor, setFeedbackFor] = useState<Bubble | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const stopped = useRef(false);
-  const online = app.deps.network.isOnline();
+  const online = useOnline();
   const petName = pet?.name ?? '';
   const back = () => (router.canGoBack() ? router.back() : router.replace('/practice' as Href));
 
@@ -143,7 +145,7 @@ export default function Tutor() {
   const chips = context
     ? [t('tutor_social:AI-02.starter_chips.1'), t('tutor_social:AI-02.starter_chips.2'), t('tutor_social:AI-02.starter_chips.3')]
     : [t('tutor_social:AI-02.starter_chips_no_context.1'), t('tutor_social:AI-02.starter_chips_no_context.2'), t('tutor_social:AI-02.starter_chips_no_context.3')];
-  const canPhoto = !app.isLittleLearner() && app.ageBand() !== '10_12' && app.ageBand() !== 'u10';
+  const canPhoto = app.flags.get('feature.photo_doubt') === true && !app.isLittleLearner() && app.ageBand() !== '10_12' && app.ageBand() !== 'u10';
 
   const footer = (
     <View style={styles.footer}>

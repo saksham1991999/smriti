@@ -1,0 +1,1439 @@
+{
+  "schema": "chapter@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Smriti video curriculum: subjects/08-economy/10-foreign-trade-bop/_shared/facts.md (chapter facts file and its source list)",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:syllabus-mapper",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Topics follow the video curriculum (subjects/08-economy/10-foreign-trade-bop/index.json). Concepts group the fact rows of each topic's block in _shared/facts.md; the inventory file maps every fact row to its concept.",
+  "id": "economy.foreign-trade-bop",
+  "subject": "economy",
+  "unit": "economy.core",
+  "name": {
+    "en": "Foreign Trade and BoP",
+    "hi": "विदेशी व्यापार और भुगतान संतुलन"
+  },
+  "ncert_ref": null,
+  "topics": [
+    {
+      "id": "economy.foreign-trade-bop.bop-components",
+      "name": {
+        "en": "Current vs Capital Account",
+        "hi": "चालू बनाम पूँजी खाता"
+      },
+      "summary": {
+        "en": "Balance of payments: current account, capital account and forex reserves.",
+        "hi": "भुगतान संतुलन: चालू खाता, पूँजी खाता और विदेशी मुद्रा भंडार।"
+      },
+      "subtopics": [
+        {
+          "id": "economy.foreign-trade-bop.bop-components.basics",
+          "name": {
+            "en": "What the balance of payments is",
+            "hi": "भुगतान संतुलन क्या है"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.bop-components.basics.bop",
+              "name": {
+                "en": "Balance of payments: what it records",
+                "hi": "भुगतान संतुलन: यह क्या दर्ज करता है"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The BoP records all transactions between residents and the rest of the world in a period. Overall BoP is the current account, the capital account and errors and omissions.",
+                "hi": "BoP किसी अवधि में निवासियों और बाक़ी दुनिया के बीच सभी लेन-देन दर्ज करता है। कुल BoP चालू खाता, पूँजी खाता और त्रुटियाँ व चूक से बनता है।"
+              },
+              "key_points": [
+                {
+                  "en": "BoP covers all transactions of residents with the rest of the world in a period.",
+                  "hi": "BoP किसी अवधि में निवासियों के बाक़ी दुनिया के साथ सभी लेन-देन लेता है।"
+                },
+                {
+                  "en": "Overall BoP = current account + capital account + errors and omissions.",
+                  "hi": "कुल BoP चालू खाता, पूँजी खाता और त्रुटियाँ व चूक से बनता है।"
+                },
+                {
+                  "en": "RBI and exams say capital account; BPM6 says financial account.",
+                  "hi": "RBI और परीक्षाएँ पूँजी खाता कहती हैं; BPM6 इसे वित्तीय खाता कहता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.bop-components.accounts",
+          "name": {
+            "en": "Current and capital accounts",
+            "hi": "चालू और पूँजी खाते"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.bop-components.accounts.current",
+              "name": {
+                "en": "Current account and invisibles",
+                "hi": "चालू खाता और अदृश्य मदें"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The current account records trade in goods and services, income and transfers. Invisibles are the current account items other than goods.",
+                "hi": "चालू खाता वस्तु और सेवा व्यापार, आय और अंतरण दर्ज करता है। अदृश्य मदें चालू खाते की वे मदें हैं जो वस्तुएँ नहीं हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Current account = goods and services trade, income and transfers.",
+                  "hi": "चालू खाते में वस्तु और सेवा व्यापार, आय और अंतरण आते हैं।"
+                },
+                {
+                  "en": "Invisibles are services, income and transfers.",
+                  "hi": "अदृश्य मदें हैं: सेवाएँ, आय और अंतरण।"
+                },
+                {
+                  "en": "India's goods deficit is partly offset by services and remittances.",
+                  "hi": "भारत के वस्तु घाटे की आंशिक भरपाई सेवाओं और प्रेषण से होती है।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.bop-components.basics.bop"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.foreign-trade-bop.bop-components.accounts.capital",
+              "name": {
+                "en": "Capital account and convertibility",
+                "hi": "पूँजी खाता और परिवर्तनीयता"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The capital account records flows that change assets and liabilities: FDI, FPI, loans, banking capital and NRI deposits. The rupee is only partly convertible on it.",
+                "hi": "पूँजी खाता उन प्रवाहों को दर्ज करता है जो संपत्तियाँ और देनदारियाँ बदलते हैं: FDI, FPI, ऋण, बैंकिंग पूँजी और NRI जमा। इस पर रुपया केवल आंशिक रूप से परिवर्तनीय है।"
+              },
+              "key_points": [
+                {
+                  "en": "Capital account covers FDI, FPI, loans, banking capital and NRI deposits.",
+                  "hi": "पूँजी खाते में FDI, FPI, ऋण, बैंकिंग पूँजी और NRI जमा आते हैं।"
+                },
+                {
+                  "en": "A current account deficit is paid for by capital inflows or by reserves.",
+                  "hi": "चालू खाता घाटे की भरपाई पूँजी अंतर्वाह या भंडार से होती है।"
+                },
+                {
+                  "en": "Current account: fully convertible since August 1994. Capital account: partly.",
+                  "hi": "चालू खाता: अगस्त 1994 से पूरी तरह परिवर्तनीय। पूँजी खाता: आंशिक।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.bop-components.basics.bop"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.bop-components.india-numbers",
+          "name": {
+            "en": "India's numbers, deficit and reserves",
+            "hi": "भारत के आँकड़े, घाटा और भंडार"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.bop-components.india-numbers.cad",
+              "name": {
+                "en": "Current account deficit and the 1991 crisis",
+                "hi": "चालू खाता घाटा और 1991 का संकट"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "India's CAD was USD 25.2 billion, about 0.6% of GDP, in 2025-26. A CAD of about 2 to 2.5% of GDP is seen as safe. The 1991 crisis came from a large CAD and falling reserves.",
+                "hi": "2025-26 में भारत का CAD USD 25.2 अरब, GDP का लगभग 0.6%, था। GDP के लगभग 2 से 2.5% तक का CAD सुरक्षित माना जाता है। 1991 का संकट बड़े CAD और गिरते भंडार से आया।"
+              },
+              "key_points": [
+                {
+                  "en": "CAD 2025-26: USD 25.2 billion, about 0.6% of GDP (as of October 2026).",
+                  "hi": "CAD 2025-26: USD 25.2 अरब, GDP का लगभग 0.6% (अक्तूबर 2026 तक)।"
+                },
+                {
+                  "en": "Safe range: about 2 to 2.5% of GDP.",
+                  "hi": "सुरक्षित सीमा: GDP का लगभग 2 से 2.5%।"
+                },
+                {
+                  "en": "RBI releases BoP data every quarter.",
+                  "hi": "RBI BoP आँकड़े हर तिमाही जारी करता है।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.bop-components.basics.bop"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.foreign-trade-bop.bop-components.india-numbers.reserves",
+              "name": {
+                "en": "Forex reserves",
+                "hi": "विदेशी मुद्रा भंडार"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Forex reserves include foreign currency assets, gold, SDRs and the IMF reserve position. They also move with currency and gold prices.",
+                "hi": "विदेशी मुद्रा भंडार में विदेशी मुद्रा संपत्तियाँ, सोना, SDR और IMF की आरक्षित स्थिति आती है। यह मुद्रा और सोने की कीमतों से भी बदलता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Reserves = foreign currency assets, gold, SDRs and the IMF reserve position.",
+                  "hi": "भंडार में विदेशी मुद्रा संपत्तियाँ, सोना, SDR और IMF की आरक्षित स्थिति आती है।"
+                },
+                {
+                  "en": "Record about USD 785.7 billion (week of 4 Sep 2026); about USD 721 billion (16 Oct 2026).",
+                  "hi": "रिकॉर्ड लगभग USD 785.7 अरब (4 सितंबर 2026 का सप्ताह); लगभग USD 721 अरब (16 अक्तूबर 2026)।"
+                },
+                {
+                  "en": "Reserves change with currency and gold prices, not only RBI dollar sales.",
+                  "hi": "भंडार मुद्रा और सोने की कीमतों से भी बदलता है, केवल RBI की डॉलर बिक्री से नहीं।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.bop-components.basics.bop"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.foreign-trade-bop.trade-policy-ftp",
+      "name": {
+        "en": "Foreign Trade Policy",
+        "hi": "विदेश व्यापार नीति"
+      },
+      "summary": {
+        "en": "Foreign Trade Policy 2023: remission, export promotion and trade numbers.",
+        "hi": "विदेश व्यापार नीति 2023: छूट, निर्यात संवर्धन और व्यापार के आँकड़े।"
+      },
+      "subtopics": [
+        {
+          "id": "economy.foreign-trade-bop.trade-policy-ftp.basics",
+          "name": {
+            "en": "The policy in brief",
+            "hi": "नीति एक नज़र में"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.trade-policy-ftp.basics.policy",
+              "name": {
+                "en": "FTP 2023: start, aim and agency",
+                "hi": "FTP 2023: आरंभ, लक्ष्य और एजेंसी"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "FTP 2023 came into force on 1 April 2023 and has no end date. It aims at USD 2 trillion of exports by 2030. DGFT runs it under the 1992 Act.",
+                "hi": "FTP 2023 1 अप्रैल 2023 से लागू हुई और इसकी कोई अंत तिथि नहीं है। इसका लक्ष्य 2030 तक USD 2 ट्रिलियन का निर्यात है। DGFT इसे 1992 के अधिनियम के तहत चलाता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Announced 31 March 2023; in force 1 April 2023; no end date.",
+                  "hi": "31 मार्च 2023 को घोषित; 1 अप्रैल 2023 से लागू; कोई अंत तिथि नहीं।"
+                },
+                {
+                  "en": "Target: USD 2 trillion of goods and services exports by 2030.",
+                  "hi": "लक्ष्य: 2030 तक वस्तुओं और सेवाओं का USD 2 ट्रिलियन निर्यात।"
+                },
+                {
+                  "en": "DGFT, under the Ministry of Commerce, runs the FTP under the 1992 Act.",
+                  "hi": "DGFT, वाणिज्य मंत्रालय के अंतर्गत, 1992 के अधिनियम के तहत FTP चलाता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.trade-policy-ftp.incentives",
+          "name": {
+            "en": "Remission instead of rewards",
+            "hi": "इनाम की जगह छूट"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.trade-policy-ftp.incentives.remission",
+              "name": {
+                "en": "Remission, EPCG and Advance Authorisation",
+                "hi": "छूट, EPCG और अग्रिम प्राधिकरण"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "FTP 2023 gives remission of taxes paid, not cash rewards. RoDTEP replaced MEIS from 1 January 2021. EPCG and Advance Authorisation allow duty-free imports under export conditions.",
+                "hi": "FTP 2023 नकद इनाम की जगह चुकाए गए करों की छूट देती है। 1 जनवरी 2021 से RoDTEP ने MEIS की जगह ली। EPCG और अग्रिम प्राधिकरण निर्यात की शर्तों पर शुल्क-मुक्त आयात देते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "RoDTEP replaced MEIS from 1 January 2021.",
+                  "hi": "1 जनवरी 2021 से RoDTEP ने MEIS की जगह ली।"
+                },
+                {
+                  "en": "EPCG: export six times the duty saved, within six years.",
+                  "hi": "EPCG: बचाए गए शुल्क का छह गुना निर्यात, छह वर्ष के भीतर।"
+                },
+                {
+                  "en": "MEIS and SEIS were found inconsistent with WTO rules.",
+                  "hi": "MEIS और SEIS WTO नियमों से मेल नहीं खाते पाए गए।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.trade-policy-ftp.basics.policy"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.trade-policy-ftp.exporter-support",
+          "name": {
+            "en": "Support for exporters",
+            "hi": "निर्यातकों का सहयोग"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.trade-policy-ftp.exporter-support.promotion",
+              "name": {
+                "en": "Export hubs, towns and status holders",
+                "hi": "निर्यात केंद्र, नगर और स्टेटस होल्डर"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Districts are Export Hubs. Four towns are Towns of Export Excellence. Courier exports up to Rs 10 lakh per consignment. Status holders get faster clearances.",
+                "hi": "ज़िले निर्यात केंद्र हैं। चार नगर उत्कृष्ट निर्यात नगर हैं। कूरियर निर्यात की सीमा प्रति खेप Rs 10 लाख है। स्टेटस होल्डर को तेज़ मंज़ूरी मिलती है।"
+              },
+              "key_points": [
+                {
+                  "en": "Towns of Export Excellence: Faridabad, Mirzapur, Moradabad and Varanasi.",
+                  "hi": "उत्कृष्ट निर्यात नगर: फ़रीदाबाद, मिर्ज़ापुर, मुरादाबाद और वाराणसी।"
+                },
+                {
+                  "en": "Courier export value limit: Rs 5 lakh raised to Rs 10 lakh per consignment.",
+                  "hi": "कूरियर निर्यात की सीमा: Rs 5 लाख से बढ़ाकर प्रति खेप Rs 10 लाख।"
+                },
+                {
+                  "en": "Export Promotion Councils help exporters in each sector.",
+                  "hi": "निर्यात संवर्धन परिषदें हर क्षेत्र के निर्यातकों की मदद करती हैं।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.trade-policy-ftp.basics.policy"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.foreign-trade-bop.trade-policy-ftp.exporter-support.codes",
+              "name": {
+                "en": "IEC, SCOMET and rupee settlement",
+                "hi": "IEC, SCOMET और रुपये में निपटान"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The IEC is needed by every importer and exporter. SCOMET controls sensitive exports. FTP 2023 allows trade to be settled in rupees.",
+                "hi": "IEC हर आयातक और निर्यातक के लिए ज़रूरी है। SCOMET संवेदनशील निर्यात को नियंत्रित करता है। FTP 2023 व्यापार का निपटान रुपये में करने की अनुमति देती है।"
+              },
+              "key_points": [
+                {
+                  "en": "IEC: issued by DGFT, needed by every importer and exporter.",
+                  "hi": "IEC: DGFT जारी करता है; हर आयातक और निर्यातक को चाहिए।"
+                },
+                {
+                  "en": "SCOMET: controls special chemicals, materials and technology with possible military use.",
+                  "hi": "SCOMET: विशेष रसायन, सामग्री और तकनीक को नियंत्रित करता है जिनका सैन्य उपयोग हो सकता है।"
+                },
+                {
+                  "en": "Trade can be settled in Indian rupees.",
+                  "hi": "व्यापार का निपटान भारतीय रुपये में हो सकता है।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.trade-policy-ftp.basics.policy"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.trade-policy-ftp.numbers",
+          "name": {
+            "en": "Trade numbers",
+            "hi": "व्यापार के आँकड़े"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.trade-policy-ftp.numbers.trade-numbers",
+              "name": {
+                "en": "Export and import totals, 2025-26",
+                "hi": "निर्यात और आयात के कुल आँकड़े, 2025-26"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "India's exports reached a record USD 863.11 billion in 2025-26, with imports of about USD 979.4 billion. Services grew faster than merchandise.",
+                "hi": "2025-26 में भारत का निर्यात रिकॉर्ड USD 863.11 अरब पर पहुँचा; आयात लगभग USD 979.4 अरब रहा। सेवा निर्यात वस्तु निर्यात से तेज़ बढ़ा।"
+              },
+              "key_points": [
+                {
+                  "en": "2025-26 exports: USD 863.11 billion (goods USD 441.8 billion; services USD 421.3 billion).",
+                  "hi": "2025-26 निर्यात: USD 863.11 अरब (वस्तु USD 441.8 अरब; सेवा USD 421.3 अरब)।"
+                },
+                {
+                  "en": "Imports about USD 979.4 billion, so the overall trade balance was a deficit.",
+                  "hi": "आयात लगभग USD 979.4 अरब, इसलिए कुल व्यापार संतुलन घाटे में रहा।"
+                },
+                {
+                  "en": "Merchandise exports grew about 0.9%; services exports grew about 8.7%.",
+                  "hi": "वस्तु निर्यात लगभग 0.9% बढ़ा; सेवा निर्यात लगभग 8.7% बढ़ा।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.trade-policy-ftp.basics.policy"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.foreign-trade-bop.fdi-fpi",
+      "name": {
+        "en": "FDI and FPI: routes and limits",
+        "hi": "FDI और FPI: मार्ग और सीमाएँ"
+      },
+      "summary": {
+        "en": "FDI and FPI: the 10% line, the routes and the sector caps.",
+        "hi": "FDI और FPI: 10% की रेखा, मार्ग और क्षेत्र-सीमाएँ।"
+      },
+      "subtopics": [
+        {
+          "id": "economy.foreign-trade-bop.fdi-fpi.definitions",
+          "name": {
+            "en": "FDI and FPI",
+            "hi": "FDI और FPI"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.fdi-fpi.definitions.fdi-vs-fpi",
+              "name": {
+                "en": "FDI versus FPI and the 10% line",
+                "hi": "FDI बनाम FPI और 10% की रेखा"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "FDI is 10% or more of equity with a lasting interest and some control. FPI is under 10%, mainly for returns, and SEBI regulates it. Both are in the capital account.",
+                "hi": "FDI में इक्विटी का 10% या अधिक, स्थायी हित और कुछ नियंत्रण होता है। FPI 10% से कम होता है, मुख्यतः लाभ के लिए, और इसे SEBI नियंत्रित करता है। दोनों पूँजी खाते में हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "FDI: 10% or more of equity, lasting interest and some control.",
+                  "hi": "FDI: इक्विटी का 10% या अधिक, स्थायी हित और कुछ नियंत्रण।"
+                },
+                {
+                  "en": "FPI: under 10% of a listed company, mainly for returns; SEBI regulates it.",
+                  "hi": "FPI: सूचीबद्ध कंपनी में 10% से कम, मुख्यतः लाभ के लिए; इसे SEBI नियंत्रित करता है।"
+                },
+                {
+                  "en": "FDI is stable money; FPI is hot money that can leave quickly.",
+                  "hi": "FDI स्थिर धन है; FPI 'हॉट मनी' है जो जल्दी निकल सकता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.fdi-fpi.routes",
+          "name": {
+            "en": "Routes and approvals",
+            "hi": "मार्ग और मंज़ूरी"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.fdi-fpi.routes.routes",
+              "name": {
+                "en": "Automatic and government routes",
+                "hi": "स्वचालित और सरकारी मार्ग"
+              },
+              "kind": "process",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "FDI comes by the automatic route, with no prior approval, or the government route, which needs ministry approval. The FIPB was abolished in 2017. DPIIT frames the policy under FEMA.",
+                "hi": "FDI स्वचालित मार्ग से आता है, जिसमें पूर्व मंज़ूरी नहीं चाहिए, या सरकारी मार्ग से, जिसमें मंत्रालय की मंज़ूरी चाहिए। FIPB 2017 में समाप्त हुआ। DPIIT FEMA के तहत नीति बनाता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Automatic route: no prior approval. Government route: ministry approval.",
+                  "hi": "स्वचालित मार्ग: पूर्व मंज़ूरी नहीं। सरकारी मार्ग: मंत्रालय की मंज़ूरी।"
+                },
+                {
+                  "en": "FIPB abolished in 2017; proposals go through the Foreign Investment Facilitation Portal.",
+                  "hi": "FIPB 2017 में समाप्त; प्रस्ताव विदेशी निवेश सुविधा पोर्टल से जाते हैं।"
+                },
+                {
+                  "en": "Greenfield builds new plants; brownfield buys existing firms.",
+                  "hi": "ग्रीनफ़ील्ड नए संयंत्र बनाता है; ब्राउनफ़ील्ड मौजूदा फ़र्में खरीदता है।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.fdi-fpi.definitions.fdi-vs-fpi"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.fdi-fpi.limits",
+          "name": {
+            "en": "Sector limits and banned areas",
+            "hi": "क्षेत्र-सीमाएँ और प्रतिबंधित क्षेत्र"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.fdi-fpi.limits.caps",
+              "name": {
+                "en": "Sector caps and the 2025 insurance change",
+                "hi": "क्षेत्र-सीमाएँ और 2025 का बीमा बदलाव"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Telecom allows 100% automatic. Defence allows 74% automatic and 100% by government route. Insurance is 100% after the December 2025 Act. Bank and print media caps are lower.",
+                "hi": "दूरसंचार में 100% स्वचालित। रक्षा में 74% स्वचालित और सरकारी मार्ग से 100%। दिसंबर 2025 के अधिनियम के बाद बीमा में 100%। बैंक और प्रिंट मीडिया की सीमाएँ कम हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Telecom 100% automatic; defence 74% automatic and 100% government route.",
+                  "hi": "दूरसंचार 100% स्वचालित; रक्षा 74% स्वचालित और 100% सरकारी मार्ग।"
+                },
+                {
+                  "en": "Public sector banks 20%, private sector banks 74% (government route); print media 26%.",
+                  "hi": "सार्वजनिक क्षेत्र के बैंक 20%, निजी बैंक 74% (सरकारी मार्ग); प्रिंट मीडिया 26%।"
+                },
+                {
+                  "en": "Insurance FDI 100% after the Sabka Bima Sabki Raksha Act, 17 December 2025.",
+                  "hi": "बीमा FDI 100%, सबका बीमा सबकी रक्षा अधिनियम, 17 दिसंबर 2025 के बाद।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.fdi-fpi.definitions.fdi-vs-fpi"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.foreign-trade-bop.fdi-fpi.limits.banned",
+              "name": {
+                "en": "Banned sectors and the land-border rule",
+                "hi": "प्रतिबंधित क्षेत्र और भूमि-सीमा नियम"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "FDI is banned in seven named sectors. Under Press Note 3 of 2020, investment from a land-border country needs approval.",
+                "hi": "सात नामित क्षेत्रों में FDI प्रतिबंधित है। प्रेस नोट 3, 2020 के तहत भूमि-सीमा वाले देश से निवेश को मंज़ूरी चाहिए।"
+              },
+              "key_points": [
+                {
+                  "en": "Banned: lottery, gambling and betting, chit funds, Nidhi companies, real estate business, cigarette making and atomic energy.",
+                  "hi": "प्रतिबंधित: लॉटरी, जुआ और बेटिंग, चिट फ़ंड, निधि कंपनियाँ, रियल एस्टेट व्यवसाय, सिगरेट निर्माण और परमाणु ऊर्जा।"
+                },
+                {
+                  "en": "Press Note 3 of 2020: land-border countries need government approval.",
+                  "hi": "प्रेस नोट 3, 2020: भूमि-सीमा वाले देशों को सरकारी मंज़ूरी चाहिए।"
+                },
+                {
+                  "en": "Land-border countries include China, Pakistan, Bangladesh, Nepal, Bhutan, Myanmar and Afghanistan.",
+                  "hi": "भूमि-सीमा वाले देशों में चीन, पाकिस्तान, बांग्लादेश, नेपाल, भूटान, म्यांमार और अफ़ग़ानिस्तान शामिल हैं।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.fdi-fpi.definitions.fdi-vs-fpi"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.fdi-fpi.numbers",
+          "name": {
+            "en": "Inflows and sources",
+            "hi": "प्रवाह और स्रोत"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.fdi-fpi.numbers.inflows",
+              "name": {
+                "en": "FDI inflows and their sources, 2025-26",
+                "hi": "FDI प्रवाह और स्रोत, 2025-26"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "FDI equity inflows were about USD 58.9 billion in 2025-26, up about 18%. Singapore was the largest source. Total FDI is larger than equity inflows alone.",
+                "hi": "2025-26 में FDI इक्विटी प्रवाह लगभग USD 58.9 अरब रहा, लगभग 18% अधिक। सिंगापुर सबसे बड़ा स्रोत था। कुल FDI इक्विटी प्रवाह से बड़ा है।"
+              },
+              "key_points": [
+                {
+                  "en": "FDI equity inflows 2025-26: about USD 58.9 billion, up about 18% (as of October 2026).",
+                  "hi": "2025-26 FDI इक्विटी प्रवाह: लगभग USD 58.9 अरब, लगभग 18% अधिक (अक्तूबर 2026 तक)।"
+                },
+                {
+                  "en": "Singapore was the largest source, with about USD 19.8 billion, then the United States.",
+                  "hi": "सिंगापुर सबसे बड़ा स्रोत था, लगभग USD 19.8 अरब; फिर अमेरिका।"
+                },
+                {
+                  "en": "Total FDI includes reinvested earnings and other capital.",
+                  "hi": "कुल FDI में पुनर्निवेशित आय और अन्य पूँजी शामिल है।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.fdi-fpi.definitions.fdi-vs-fpi"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate",
+      "name": {
+        "en": "Exchange Rate: NEER and REER",
+        "hi": "विनिमय दर: NEER और REER"
+      },
+      "summary": {
+        "en": "Exchange rates, the managed float, NEER and REER, and the rupee in 2026.",
+        "hi": "विनिमय दर, प्रबंधित फ़्लोट, NEER और REER, और 2026 में रुपया।"
+      },
+      "subtopics": [
+        {
+          "id": "economy.foreign-trade-bop.exchange-rate.basics",
+          "name": {
+            "en": "What an exchange rate is",
+            "hi": "विनिमय दर क्या है"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.exchange-rate.basics.terms",
+              "name": {
+                "en": "Exchange rate and its moves",
+                "hi": "विनिमय दर और उसके बदलाव"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "An exchange rate is the price of one currency in another. Depreciation and appreciation are market moves; devaluation and revaluation are government actions.",
+                "hi": "विनिमय दर एक मुद्रा का दूसरी मुद्रा में मूल्य है। मूल्यह्रास और मूल्यवृद्धि बाज़ार की चाल हैं; अवमूल्यन और पुनर्मूल्यांकन सरकारी कदम हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "An exchange rate is the price of one currency in terms of another.",
+                  "hi": "विनिमय दर एक मुद्रा का दूसरी मुद्रा के रूप में मूल्य है।"
+                },
+                {
+                  "en": "Depreciation: market fall. Devaluation: government cut in a fixed system.",
+                  "hi": "मूल्यह्रास: बाज़ार में गिरावट। अवमूल्यन: स्थिर प्रणाली में सरकारी कटौती।"
+                },
+                {
+                  "en": "A rise in rupees per dollar is a depreciation, even though the number goes up.",
+                  "hi": "प्रति डॉलर रुपये की संख्या बढ़ना मूल्यह्रास है, भले ही संख्या ऊपर जाती है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.exchange-rate.regimes",
+          "name": {
+            "en": "Floats, pegs and history",
+            "hi": "फ़्लोट, पेग और इतिहास"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.exchange-rate.regimes.regimes",
+              "name": {
+                "en": "Managed float and the history of pegs",
+                "hi": "प्रबंधित फ़्लोट और पेग का इतिहास"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "India follows a managed float since March 1993. Before 1971 most currencies were pegged to the US dollar. India devalued the rupee in 1966 and in July 1991.",
+                "hi": "भारत मार्च 1993 से प्रबंधित फ़्लोट अपनाए है। 1971 से पहले अधिकतर मुद्राएँ अमेरिकी डॉलर से जुड़ी थीं। भारत ने 1966 और जुलाई 1991 में रुपये का अवमूल्यन किया।"
+              },
+              "key_points": [
+                {
+                  "en": "Managed float: the market sets the rate; the RBI curbs sharp swings.",
+                  "hi": "प्रबंधित फ़्लोट: बाज़ार दर तय करता है; RBI तेज़ उतार-चढ़ाव रोकता है।"
+                },
+                {
+                  "en": "Market rate since March 1993, after the dual-rate LERMS of 1992.",
+                  "hi": "मार्च 1993 से बाज़ार-निर्धारित दर, 1992 की दोहरी-दर LERMS के बाद।"
+                },
+                {
+                  "en": "Devaluations: 1966 by 36.5%; July 1991 by about 18 to 19%.",
+                  "hi": "अवमूल्यन: 1966 में 36.5%; जुलाई 1991 में लगभग 18 से 19%।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.exchange-rate.basics.terms"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.exchange-rate.indices",
+          "name": {
+            "en": "NEER and REER",
+            "hi": "NEER और REER"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.exchange-rate.indices.neer-reer",
+              "name": {
+                "en": "NEER and REER indices",
+                "hi": "NEER और REER सूचकांक"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 3,
+              "summary": {
+                "en": "NEER is a weighted average of the rupee against partners' currencies. REER adjusts NEER for the inflation gap. A REER above 100 means the rupee is overvalued against the base year.",
+                "hi": "NEER साझेदार मुद्राओं के सापेक्ष रुपये का भारित औसत है। REER NEER को मुद्रास्फीति के अंतर से समायोजित करता है। 100 से ऊपर REER का अर्थ है आधार वर्ष के सापेक्ष रुपये का अधिमूल्यन।"
+              },
+              "key_points": [
+                {
+                  "en": "NEER: weighted average against a basket of partners' currencies.",
+                  "hi": "NEER: साझेदार मुद्राओं की बास्केट के सापेक्ष भारित औसत।"
+                },
+                {
+                  "en": "REER: NEER adjusted for the difference between India's and partners' inflation.",
+                  "hi": "REER: NEER, जो भारत और साझेदारों की मुद्रास्फीति के अंतर से समायोजित है।"
+                },
+                {
+                  "en": "RBI publishes 6-currency and 40-currency baskets; REER above 100 means overvalued.",
+                  "hi": "RBI 6-मुद्रा और 40-मुद्रा बास्केट प्रकाशित करता है; 100 से ऊपर REER अधिमूल्यन है।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.exchange-rate.basics.terms"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.exchange-rate.rupee-moves",
+          "name": {
+            "en": "Why the rupee moves, and 2026",
+            "hi": "रुपया क्यों बदलता है, और 2026"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.exchange-rate.rupee-moves.drivers",
+              "name": {
+                "en": "What pushes the rupee down",
+                "hi": "रुपये को नीचे कौन धकेलता है"
+              },
+              "kind": "process",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "A weaker rupee makes exports cheaper and imports costlier. Higher oil prices and FPI outflows push the rupee down. The RBI sells dollars from reserves to support it.",
+                "hi": "कमज़ोर रुपया निर्यात सस्ता और आयात महँगा करता है। ऊँचे तेल दाम और FPI निकासी रुपये को नीचे धकेलते हैं। RBI उसे सहारा देने के लिए भंडार से डॉलर बेचता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Higher oil prices raise dollar demand, which pushes the rupee down.",
+                  "hi": "ऊँचे तेल दाम डॉलर की माँग बढ़ाते हैं, जो रुपये को नीचे धकेलता है।"
+                },
+                {
+                  "en": "FPI outflows: investors sell rupees to take dollars out.",
+                  "hi": "FPI निकासी: निवेशक डॉलर निकालने के लिए रुपये बेचते हैं।"
+                },
+                {
+                  "en": "RBI sells dollars from reserves when the rupee is weak and buys when strong.",
+                  "hi": "कमज़ोर रुपये पर RBI भंडार से डॉलर बेचता है और मज़बूत होने पर खरीदता है।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.exchange-rate.basics.terms"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.foreign-trade-bop.exchange-rate.rupee-moves.rbi-2026",
+              "name": {
+                "en": "The rupee's 2026 record low and recovery",
+                "hi": "रुपये का 2026 का रिकॉर्ड निचला स्तर और सुधार"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The rupee hit a record low of about 96.96 per dollar in May 2026. After RBI steps on 10 October 2026 it recovered to about 94.91 by 19 October 2026.",
+                "hi": "रुपया मई 2026 में प्रति डॉलर लगभग 96.96 के रिकॉर्ड निचले स्तर पर पहुँचा। 10 अक्तूबर 2026 के RBI कदमों के बाद 19 अक्तूबर 2026 तक यह लगभग 94.91 तक सुधरा।"
+              },
+              "key_points": [
+                {
+                  "en": "Record low: about 96.96 per US dollar in May 2026 (as of October 2026).",
+                  "hi": "रिकॉर्ड निचला स्तर: मई 2026 में प्रति USD लगभग 96.96 (अक्तूबर 2026 तक)।"
+                },
+                {
+                  "en": "10 October 2026: special dollar window for state-run oil companies; tighter forex derivative rules.",
+                  "hi": "10 अक्तूबर 2026: सरकारी तेल कंपनियों के लिए विशेष डॉलर विंडो; सख़्त विदेशी मुद्रा डेरिवेटिव नियम।"
+                },
+                {
+                  "en": "About 94.91 per dollar by 19 October 2026 (as of October 2026).",
+                  "hi": "19 अक्तूबर 2026 तक प्रति डॉलर लगभग 94.91 (अक्तूबर 2026 तक)।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.exchange-rate.basics.terms"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.foreign-trade-bop.rupee-internationalisation",
+      "name": {
+        "en": "Rupee Internationalisation",
+        "hi": "रुपये का अंतरराष्ट्रीयकरण"
+      },
+      "summary": {
+        "en": "Rupee trade, Vostro and Nostro accounts, masala bonds and the limits of rupee use.",
+        "hi": "रुपये में व्यापार, Vostro और Nostro खाते, मसाला बॉन्ड और रुपये के उपयोग की सीमाएँ।"
+      },
+      "subtopics": [
+        {
+          "id": "economy.foreign-trade-bop.rupee-internationalisation.basics",
+          "name": {
+            "en": "What rupee internationalisation is",
+            "hi": "रुपये का अंतरराष्ट्रीयकरण क्या है"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.rupee-internationalisation.basics.meaning",
+              "name": {
+                "en": "Rupee use abroad, Vostro and Nostro",
+                "hi": "विदेश में रुपये का उपयोग, Vostro और Nostro"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Rupee internationalisation means more use of the rupee by non-residents. Rupee trade runs through Vostro accounts; the Nostro account is the reverse.",
+                "hi": "रुपये के अंतरराष्ट्रीयकरण का अर्थ है अनिवासियों द्वारा रुपये का अधिक उपयोग। रुपये का व्यापार Vostro खातों से चलता है; Nostro खाता उसका उल्टा है।"
+              },
+              "key_points": [
+                {
+                  "en": "Internationalisation: more use of the rupee by non-residents for trade, investment and reserves.",
+                  "hi": "अंतरराष्ट्रीयकरण: अनिवासियों द्वारा व्यापार, निवेश और भंडार के लिए रुपये का अधिक उपयोग।"
+                },
+                {
+                  "en": "SRVA: Special Rupee Vostro Account, opened by a foreign bank with an Indian bank.",
+                  "hi": "SRVA: विशेष रुपया Vostro खाता, जिसे विदेशी बैंक भारतीय बैंक में खोलता है।"
+                },
+                {
+                  "en": "Vostro: a foreign bank's rupee account with a domestic bank. Nostro: the reverse.",
+                  "hi": "Vostro: घरेलू बैंक में विदेशी बैंक का रुपया खाता। Nostro: उसका उल्टा।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.rupee-internationalisation.agreements",
+          "name": {
+            "en": "Trade in rupees, agreements and links",
+            "hi": "रुपये में व्यापार, समझौते और कड़ियाँ"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.rupee-internationalisation.agreements.mou-links",
+              "name": {
+                "en": "Rupee trade rules, agreements and UPI links",
+                "hi": "रुपये में व्यापार के नियम, समझौते और UPI कड़ियाँ"
+              },
+              "kind": "process",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "RBI allowed rupee trade on 11 July 2022. India signed local currency agreements with the UAE in July 2023 and Indonesia in March 2024. UPI was linked with Singapore's PayNow in February 2023.",
+                "hi": "RBI ने 11 जुलाई 2022 को रुपये में व्यापार की अनुमति दी। भारत ने जुलाई 2023 में UAE और मार्च 2024 में इंडोनेशिया के साथ स्थानीय मुद्रा समझौते किए। फ़रवरी 2023 में UPI को सिंगापुर के PayNow से जोड़ा गया।"
+              },
+              "key_points": [
+                {
+                  "en": "11 July 2022: RBI allowed invoicing and settlement of trade in rupees.",
+                  "hi": "11 जुलाई 2022: RBI ने रुपये में चालान और व्यापार निपटान की अनुमति दी।"
+                },
+                {
+                  "en": "Local currency agreements: UAE (July 2023), Indonesia (March 2024).",
+                  "hi": "स्थानीय मुद्रा समझौते: UAE (जुलाई 2023), इंडोनेशिया (मार्च 2024)।"
+                },
+                {
+                  "en": "UPI linked with Singapore's PayNow in February 2023, the first such link.",
+                  "hi": "फ़रवरी 2023 में UPI को सिंगापुर के PayNow से जोड़ा गया, ऐसी पहली कड़ी।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.rupee-internationalisation.basics.meaning"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.rupee-internationalisation.bonds",
+          "name": {
+            "en": "Masala bonds",
+            "hi": "मसाला बॉन्ड"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.rupee-internationalisation.bonds.masala",
+              "name": {
+                "en": "Masala bonds",
+                "hi": "मसाला बॉन्ड"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Masala bonds are rupee-denominated bonds sold abroad, so the foreign investor bears the currency risk. IFC issued the first in November 2014. HDFC was the first Indian company, in 2016.",
+                "hi": "मसाला बॉन्ड विदेश में बेचे गए रुपया-मूल्यांकित बॉन्ड हैं, इसलिए मुद्रा जोखिम विदेशी निवेशक पर होता है। पहला IFC ने नवंबर 2014 में जारी किया। HDFC 2016 में पहली भारतीय कंपनी थी।"
+              },
+              "key_points": [
+                {
+                  "en": "Masala bonds are rupee-denominated; the foreign investor bears the currency risk.",
+                  "hi": "मसाला बॉन्ड रुपया-मूल्यांकित हैं; मुद्रा जोखिम विदेशी निवेशक पर होता है।"
+                },
+                {
+                  "en": "First masala bond: IFC, November 2014. First Indian company: HDFC, 2016.",
+                  "hi": "पहला मसाला बॉन्ड: IFC, नवंबर 2014। पहली भारतीय कंपनी: HDFC, 2016।"
+                },
+                {
+                  "en": "Masala bonds are listed abroad, for example on the London Stock Exchange.",
+                  "hi": "मसाला बॉन्ड विदेश में सूचीबद्ध होते हैं, जैसे लंदन स्टॉक एक्सचेंज पर।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.rupee-internationalisation.basics.meaning"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.rupee-internationalisation.limits",
+          "name": {
+            "en": "Limits and benefits",
+            "hi": "सीमाएँ और लाभ"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.rupee-internationalisation.limits.limits",
+              "name": {
+                "en": "Limits of rupee use: convertibility and the dollar",
+                "hi": "रुपये के उपयोग की सीमाएँ: परिवर्तनीयता और डॉलर"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 3,
+              "summary": {
+                "en": "Full internationalisation needs fuller capital account convertibility. The US dollar is still the main currency of trade and reserves, and the rupee is not in the SDR basket.",
+                "hi": "पूर्ण अंतरराष्ट्रीयकरण के लिए पूँजी खाते की अधिक परिवर्तनीयता चाहिए। अमेरिकी डॉलर अब भी व्यापार और भंडार की मुख्य मुद्रा है, और रुपया SDR बास्केट में नहीं है।"
+              },
+              "key_points": [
+                {
+                  "en": "Full internationalisation needs fuller capital account convertibility, not yet allowed.",
+                  "hi": "पूर्ण अंतरराष्ट्रीयकरण के लिए अधिक पूँजी खाता परिवर्तनीयता चाहिए, जो अभी अनुमत नहीं।"
+                },
+                {
+                  "en": "The US dollar is the main currency of world trade and reserves; the rupee's share is small.",
+                  "hi": "अमेरिकी डॉलर विश्व व्यापार और भंडार की मुख्य मुद्रा है; रुपये का हिस्सा छोटा है।"
+                },
+                {
+                  "en": "SDR basket: US dollar, euro, Chinese yuan, Japanese yen and British pound; no rupee.",
+                  "hi": "SDR बास्केट: अमेरिकी डॉलर, यूरो, चीनी युआन, जापानी येन और ब्रिटिश पाउंड; रुपया नहीं।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.rupee-internationalisation.basics.meaning"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.foreign-trade-bop.rupee-internationalisation.limits.benefits",
+              "name": {
+                "en": "Benefits of rupee trade and SRVA balances",
+                "hi": "रुपये में व्यापार और SRVA शेष के लाभ"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Trading in rupees cuts the need for dollars and conversion costs and risk. SRVA balances can be invested in Indian government securities. Rupee loans to non-residents were suggested.",
+                "hi": "रुपये में व्यापार से डॉलर की ज़रूरत, विनिमय लागत और जोखिम घटते हैं। SRVA शेष भारतीय सरकारी प्रतिभूतियों में लगाए जा सकते हैं। अनिवासियों को रुपया ऋण देने का सुझाव दिया गया।"
+              },
+              "key_points": [
+                {
+                  "en": "Rupee trade reduces the need for dollars, conversion costs and currency risk.",
+                  "hi": "रुपये में व्यापार से डॉलर की ज़रूरत, विनिमय लागत और मुद्रा जोखिम घटते हैं।"
+                },
+                {
+                  "en": "SRVA balances can be invested in Indian government securities.",
+                  "hi": "SRVA शेष भारतीय सरकारी प्रतिभूतियों में लगाए जा सकते हैं।"
+                },
+                {
+                  "en": "The IDG report suggested rupee loans to non-residents and a global rupee bond market.",
+                  "hi": "IDG रिपोर्ट ने अनिवासियों को रुपया ऋण और वैश्विक रुपया बॉन्ड बाज़ार का सुझाव दिया।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.rupee-internationalisation.basics.meaning"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.foreign-trade-bop.fta-list-india",
+      "name": {
+        "en": "FTA List of India",
+        "hi": "भारत की FTA सूची"
+      },
+      "summary": {
+        "en": "Free trade agreements: the types, the older deals, the recent deals with dates, and the EU and RCEP position.",
+        "hi": "मुक्त व्यापार समझौते: प्रकार, पुराने समझौते, तिथियों वाले हाल के समझौते, और EU और RCEP की स्थिति।"
+      },
+      "subtopics": [
+        {
+          "id": "economy.foreign-trade-bop.fta-list-india.basics",
+          "name": {
+            "en": "What an FTA is",
+            "hi": "FTA क्या है"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.fta-list-india.basics.basics",
+              "name": {
+                "en": "FTA, CEPA and the rules of origin",
+                "hi": "FTA, CEPA और उत्पत्ति के नियम"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "A free trade agreement cuts or removes tariffs on most trade between members. CEPA and CECA also cover services and investment. Rules of origin decide which goods get the lower tariff.",
+                "hi": "मुक्त व्यापार समझौता सदस्यों के बीच अधिकांश व्यापार पर शुल्क घटाता या हटाता है। CEPA और CECA सेवाएँ और निवेश भी कवर करते हैं। उत्पत्ति के नियम तय करते हैं कि कौन-सी वस्तु कम शुल्क पाएगी।"
+              },
+              "key_points": [
+                {
+                  "en": "FTA: cuts or removes tariffs on most trade between member countries.",
+                  "hi": "FTA: सदस्य देशों के बीच अधिकांश व्यापार पर शुल्क घटाता या हटाता है।"
+                },
+                {
+                  "en": "CEPA and CECA cover services and investment as well as goods.",
+                  "hi": "CEPA और CECA वस्तुओं के साथ सेवाएँ और निवेश भी कवर करते हैं।"
+                },
+                {
+                  "en": "PTA cuts tariffs on only some goods; rules of origin decide the lower tariff.",
+                  "hi": "PTA केवल कुछ वस्तुओं पर शुल्क घटाता है; उत्पत्ति के नियम कम शुल्क तय करते हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.fta-list-india.older-deals",
+          "name": {
+            "en": "The older deals",
+            "hi": "पुराने समझौते"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.fta-list-india.older-deals.older",
+              "name": {
+                "en": "Older FTAs: Sri Lanka, SAFTA and ASEAN",
+                "hi": "पुराने FTA: श्रीलंका, SAFTA और ASEAN"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "India's first FTA was with Sri Lanka, signed in 1998. Older deals include SAFTA, Singapore CECA, the ASEAN goods agreement and Japan CEPA. The ASEAN deal is under review.",
+                "hi": "भारत का पहला FTA श्रीलंका के साथ था, जिस पर 1998 में हस्ताक्षर हुए। पुराने समझौतों में SAFTA, सिंगापुर CECA, ASEAN वस्तु समझौता और जापान CEPA हैं। ASEAN समझौते की समीक्षा हो रही है।"
+              },
+              "key_points": [
+                {
+                  "en": "First FTA: Sri Lanka, signed 1998, in force from 2000.",
+                  "hi": "पहला FTA: श्रीलंका, 1998 में हस्ताक्षर, 2000 से लागू।"
+                },
+                {
+                  "en": "Older deals: SAFTA (2006), Singapore CECA (2005), ASEAN goods (2010), Korea CEPA (2010), Japan CEPA (2011), Malaysia CECA (2011).",
+                  "hi": "पुराने समझौते: SAFTA (2006), सिंगापुर CECA (2005), ASEAN वस्तु (2010), कोरिया CEPA (2010), जापान CEPA (2011), मलेशिया CECA (2011)।"
+                },
+                {
+                  "en": "ASEAN goods agreement signed 2009, in force 2010; under review as the deficit grew.",
+                  "hi": "ASEAN वस्तु समझौता 2009 में हस्ताक्षर, 2010 में लागू; घाटा बढ़ने से समीक्षा में।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.fta-list-india.basics.basics"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.fta-list-india.recent-deals",
+          "name": {
+            "en": "Deals in force, 2022 to 2026",
+            "hi": "2022 से 2026 के लागू समझौते"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.fta-list-india.recent-deals.recent",
+              "name": {
+                "en": "UAE, Australia, EFTA and the 2026 dates",
+                "hi": "UAE, ऑस्ट्रेलिया, EFTA और 2026 की तिथियाँ"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The India-UAE CEPA came into force on 1 May 2022 and the India-Australia ECTA on 29 December 2022. The India-EFTA TEPA came into force on 1 October 2025, with a USD 100 billion investment pledge.",
+                "hi": "भारत-UAE CEPA 1 मई 2022 को और भारत-ऑस्ट्रेलिया ECTA 29 दिसंबर 2022 को लागू हुआ। भारत-EFTA TEPA 1 अक्तूबर 2025 को लागू हुआ, USD 100 अरब निवेश के वादे के साथ।"
+              },
+              "key_points": [
+                {
+                  "en": "UAE CEPA: signed 18 February 2022; in force 1 May 2022.",
+                  "hi": "UAE CEPA: 18 फ़रवरी 2022 को हस्ताक्षर; 1 मई 2022 को लागू।"
+                },
+                {
+                  "en": "Australia ECTA: in force 29 December 2022.",
+                  "hi": "ऑस्ट्रेलिया ECTA: 29 दिसंबर 2022 को लागू।"
+                },
+                {
+                  "en": "EFTA TEPA: in force 1 October 2025; USD 100 billion investment and 1 million direct jobs over 15 years.",
+                  "hi": "EFTA TEPA: 1 अक्तूबर 2025 को लागू; 15 वर्षों में USD 100 अरब निवेश और 1 मिलियन प्रत्यक्ष रोज़गार।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.fta-list-india.basics.basics"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.foreign-trade-bop.fta-list-india.recent-deals.uk-oman",
+              "name": {
+                "en": "India-UK CETA and India-Oman CEPA",
+                "hi": "भारत-UK CETA और भारत-Oman CEPA"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The India-UK CETA was signed on 24 July 2025 and came into force on 15 July 2026. The India-Oman CEPA was signed on 18 December 2025 and came into force on 1 June 2026.",
+                "hi": "भारत-UK CETA पर 24 जुलाई 2025 को हस्ताक्षर हुए और यह 15 जुलाई 2026 को लागू हुआ। भारत-Oman CEPA पर 18 दिसंबर 2025 को हस्ताक्षर हुए और यह 1 जून 2026 को लागू हुआ।"
+              },
+              "key_points": [
+                {
+                  "en": "UK CETA: signed 24 July 2025; in force 15 July 2026; about 99% of Indian tariff lines duty-free in the UK.",
+                  "hi": "UK CETA: 24 जुलाई 2025 को हस्ताक्षर; 15 जुलाई 2026 को लागू; UK में भारतीय शुल्क रेखाओं के लगभग 99% पर शुल्क-मुक्त।"
+                },
+                {
+                  "en": "Oman CEPA: signed 18 December 2025; in force 1 June 2026; about 99.38% of exports duty-free.",
+                  "hi": "Oman CEPA: 18 दिसंबर 2025 को हस्ताक्षर; 1 जून 2026 को लागू; लगभग 99.38% निर्यात शुल्क-मुक्त।"
+                },
+                {
+                  "en": "The UK deal has a Double Contribution Convention for temporary workers.",
+                  "hi": "UK समझौते में अस्थायी कर्मचारियों के लिए दोहरे अंशदान से बचाव का समझौता है।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.fta-list-india.basics.basics"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.foreign-trade-bop.fta-list-india.eu-and-rcep",
+          "name": {
+            "en": "The EU and RCEP",
+            "hi": "EU और RCEP"
+          },
+          "concepts": [
+            {
+              "id": "economy.foreign-trade-bop.fta-list-india.eu-and-rcep.eu-rcep",
+              "name": {
+                "en": "India-EU talks and India's exit from RCEP",
+                "hi": "भारत-EU वार्ता और RCEP से भारत का बाहर होना"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "India and the EU concluded FTA talks on 27 January 2026; the deal is not yet in force. India left the RCEP talks in November 2019.",
+                "hi": "भारत और EU ने 27 जनवरी 2026 को FTA वार्ता पूरी की; समझौता अभी लागू नहीं है। भारत नवंबर 2019 में RCEP वार्ता से बाहर हुआ।"
+              },
+              "key_points": [
+                {
+                  "en": "India-EU FTA talks concluded 27 January 2026; not yet in force (as of October 2026).",
+                  "hi": "भारत-EU FTA वार्ता 27 जनवरी 2026 को पूरी; अभी लागू नहीं (अक्तूबर 2026 तक)।"
+                },
+                {
+                  "en": "Signing expected 16 December 2026, followed by European Parliament approval.",
+                  "hi": "हस्ताक्षर की उम्मीद 16 दिसंबर 2026, उसके बाद यूरोपीय संसद की मंज़ूरी।"
+                },
+                {
+                  "en": "India left the RCEP talks, a 15-country Asia-Pacific bloc, in November 2019.",
+                  "hi": "भारत नवंबर 2019 में RCEP वार्ता से बाहर हुआ, 15 देशों का एशिया-प्रशांत समूह।"
+                }
+              ],
+              "prerequisites": [
+                "economy.foreign-trade-bop.fta-list-india.basics.basics"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

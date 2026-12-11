@@ -6,12 +6,26 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ApiError } from "@smriti/api-client";
-import { derivePetState, type PetCareAction } from "@smriti/app-core";
+import {
+  careLeft,
+  careUsed,
+  derivePetState,
+  petRoomState,
+  PET_ROOM_MOOD,
+  questBoard,
+  questReward,
+  questTitle,
+  shopBlock,
+  shopHeld,
+  shopShelf,
+  untilReset,
+  type PetCareAction,
+  type PurchaseBlockReason,
+} from "@smriti/app-core";
 import { useAppStore } from "@smriti/app-core/react";
 import {
   Button,
   Card,
-  Chip,
   DayDots,
   Dialog,
   EmptyState,
@@ -31,11 +45,8 @@ import { useAgeBand } from "../../components/SignIn";
 import {
   buyItem,
   careForPet,
-  careLeft,
-  careUsed,
   claimQuest,
   revivalLevel,
-  timeLeft,
   useGameRefresh,
   usePet,
   usePlant,
@@ -49,20 +60,8 @@ import { useI18n, type T } from "../../lib/i18n";
 import { useOnline } from "../../lib/network";
 import { useIsPro } from "../../lib/pro";
 import { toast } from "../../lib/toast";
+import { timeZone } from "../../platform/web";
 import { LoadError, RouteLoading } from "../../shell/States";
-
-const PET_STATE = ["happy", "content", "sleepy", "tired", "missing_you", "resting"] as const;
-type PetStateWord = (typeof PET_STATE)[number];
-const asState = (s: string | undefined): PetStateWord =>
-  (PET_STATE as readonly string[]).includes(s ?? "") ? (s as PetStateWord) : "content";
-const PET_MOOD = {
-  happy: "happy",
-  content: "happy",
-  sleepy: "sleepy",
-  tired: "tired",
-  missing_you: "sadButHopeful",
-  resting: "resting",
-} as const;
 
 function Page({ testID, children }: { testID: string; children: React.ReactNode }) {
   return (
@@ -118,10 +117,10 @@ export function PetRoom() {
 
   const species = pet.species;
   const state = under10
-    ? asState(derivePetState({ mood: pet.mood, energy: pet.energy }, { under10: true }))
-    : asState(pet.state);
+    ? petRoomState(derivePetState({ mood: pet.mood, energy: pet.energy }, { under10: true }))
+    : petRoomState(pet.state);
   const stateWord = t(`me_money:ME-04.state_${state}` as MessageKey);
-  const left = careLeft(careUsed(q.data), {
+  const left = careLeft(careUsed(q.data.care_today), {
     moodCap: s.flags.get("game.pet.care_mood_cap_per_day"),
     petGain: s.flags.get("game.pet.pet_mood_gain"),
     plays: s.flags.get("game.pet.plays_per_day"),
@@ -188,7 +187,7 @@ export function PetRoom() {
           data-testid="pet-scene"
         >
           <PetLine
-            pet={{ species, mood: PET_MOOD[state] }}
+            pet={{ species, mood: PET_ROOM_MOOD[state] }}
             petName={pet.name}
             text={
               capLine
@@ -201,7 +200,7 @@ export function PetRoom() {
           />
           <PetView
             species={species}
-            mood={PET_MOOD[state]}
+            mood={PET_ROOM_MOOD[state]}
             under10={under10}
             size={200}
             alt={`${pet.name}: ${stateWord}`}
@@ -232,7 +231,7 @@ export function PetRoom() {
             value={pet.energy}
             testID="meter-energy"
           />
-          <div className="grid grid-cols-3 gap-2" data-testid="care-row">
+          <div className="flex flex-col gap-3" data-testid="care-row">
             {careButton("pet", "Smiley", t("me_money:ME-04.care_pet"))}
             {careButton("play", "Star", t("me_money:ME-04.care_play"))}
             {careButton("treat", "Gift", t("me_money:ME-04.care_treat", { n: treats }))}
@@ -405,29 +404,34 @@ export function Shop() {
   if (q.isPending) return <RouteLoading />;
   if (q.isError || !q.data) return <LoadError onRetry={() => void q.refetch()} />;
   const gems = q.data.gems;
-  const held = (it: ShopItem) =>
-    it.kind === "freeze"
-      ? (streak?.freezes_available ?? 0) + (streak?.freezes_equipped ?? 0)
-      : it.kind === "treat"
-        ? (petQ.data?.treats_held ?? it.owned)
-        : it.owned;
+  const facts = {
+    gems,
+    isPro: pro,
+    online,
+    freezesEquipped: streak?.freezes_equipped ?? 0,
+    freezesAvailable: streak?.freezes_available ?? 0,
+    treatsHeld:
+      petQ.data?.treats_held ?? q.data.items.find((it) => it.kind === "treat")?.owned ?? 0,
+  };
+  const held = (it: ShopItem) => shopHeld(it, facts);
   const name = (it: ShopItem) =>
     it.kind === "freeze"
       ? t("me_money:ME-17.freeze")
       : t("me_money:ME-17.treats", { pet: pet?.name ?? "" });
-  // Under-10s can't buy freezes (ME-17 states); other kinds have no names or art yet.
-  const items = q.data.items.filter(
-    (it) =>
-      (it.kind === "treat" || it.kind === "freeze") && !(band === "u10" && it.kind === "freeze"),
-  );
+  // Named kinds only, and no freezes for under-10s (ME-17 states).
+  const items = shopShelf(q.data.items, { under10: band === "u10" });
+  const BLOCK_TEXT: Record<PurchaseBlockReason, (it: ShopItem) => string> = {
+    offline: () => t("me_money:ME-17.offline"),
+    pro_only: () => t("me_money:ME-17.pro_only"),
+    cap: (it) =>
+      it.kind === "freeze" ? t("me_money:ME-17.slots_full") : t("me_money:ME-18.cap_reached"),
+    balance: (it) => t("me_money:ME-18.not_enough", { n: it.price_gems - gems }),
+    owned: () => t("me_money:ME-18.cap_reached"),
+    inactive: () => t("me_money:WEB-09.shop_more_soon"),
+  };
   const blocked = (it: ShopItem): string | null => {
-    if (!online) return t("me_money:ME-17.offline");
-    if (it.pro_only && !pro) return t("me_money:ME-17.pro_only");
-    if (it.kind === "freeze" && (streak?.freezes_equipped ?? 0) >= slots)
-      return t("me_money:ME-17.slots_full");
-    if (it.kind === "treat" && held(it) >= treatsCap) return t("me_money:ME-18.cap_reached");
-    if (gems < it.price_gems) return t("me_money:ME-18.not_enough", { n: it.price_gems - gems });
-    return null;
+    const why = shopBlock(it, facts, { freezeSlotsMax: slots, treatsMaxHeld: treatsCap });
+    return why ? BLOCK_TEXT[why](it) : null;
   };
 
   const buy = async (it: ShopItem) => {
@@ -456,12 +460,11 @@ export function Shop() {
   return (
     <Page testID="me-17">
       <TopBar title={t("me_money:ME-17.title")} onBack={() => void navigate({ to: "/me" })} />
-      <span
-        className="flex items-center gap-2 self-start rounded-full bg-surface px-3 py-1.5 text-label font-bold shadow-card"
-        data-testid="shop-balance"
-      >
-        <Icon name="Diamond" size={20} color="primary" weight="fill" />
-        {t("me_money:ME-17.balance", { n: gems })}
+      <span className="flex items-center gap-2" data-testid="shop-balance">
+        <Icon name="Diamond" size={24} weight="fill" className="text-gem" />
+        <Text variant="title" as="span" numeric>
+          {t("me_money:ME-17.balance", { n: gems })}
+        </Text>
       </span>
       <Card tone="sunken">
         <span className="flex items-center gap-3">
@@ -503,8 +506,12 @@ export function Shop() {
                         </Text>
                       )}
                     </span>
-                    <Chip kind="status" icon="Diamond" label={String(it.price_gems)} />
-                    {it.pro_only && <Chip kind="status" label={t("me_money:ME-17.pro_only")} />}
+                    <span className="flex shrink-0 items-center gap-1">
+                      <Icon name="Diamond" size={16} weight="fill" className="text-gem" />
+                      <Text variant="label" numeric>
+                        {t("me_money:ME-17.balance", { n: it.price_gems })}
+                      </Text>
+                    </span>
                   </span>
                 </Card>
               </li>
@@ -519,12 +526,10 @@ export function Shop() {
         open={pick !== null}
         onOpenChange={(o) => !o && setPick(null)}
         title={pick ? name(pick) : ""}
+        // "balance → after" only for a purchase that can happen: never an invented number (DESIGN.md §11).
         description={
-          pick
-            ? t("me_money:ME-18.balance", {
-                balance: gems,
-                after: Math.max(0, gems - pick.price_gems),
-              })
+          pick && !blocked(pick)
+            ? t("me_money:ME-18.balance", { balance: gems, after: gems - pick.price_gems })
             : undefined
         }
         confirm={
@@ -562,34 +567,13 @@ export function Shop() {
   );
 }
 
-function questText(t: T, q: Quest): string {
-  const n = q.target;
-  switch (q.counter) {
-    case "lessons_completed":
-      return t("me_money:ME-20.template_lessons", { n });
-    case "reviews":
-      return t("me_money:ME-20.template_reviews", { n });
-    case "minutes":
-      return t("me_money:ME-20.template_minutes", { n });
-    case "mock_sections":
-      return t("me_money:ME-20.template_mock");
-    case "practice_questions":
-      return t("me_money:WEB-09.quest_practice", { n });
-    case "correct_answers":
-      return t("me_money:WEB-09.quest_correct", { n });
-    case "daily_challenge":
-      return t("me_money:WEB-09.quest_challenge");
-    case "focus_sessions":
-      return t("me_money:WEB-09.quest_focus", { n });
-    case "xp":
-      return t("me_money:WEB-09.quest_xp", { n });
-    default:
-      return t("me_money:WEB-09.quest_other");
-  }
-}
+/** A shared quest copy (`questTitle`, `questReward`) in the learner's language. */
+const copy = (t: T, c: { key: string; values: Record<string, number> }) =>
+  t(c.key as MessageKey, c.values);
 
 const QUEST_ICON: Record<string, IconName> = {
   lessons_completed: "BookBookmark",
+  cards_reviewed: "Cards",
   reviews: "Cards",
   minutes: "Timer",
   mock_sections: "Exam",
@@ -623,12 +607,14 @@ export function Quests() {
   if (q.isPending) return <RouteLoading />;
   if (q.isError || !q.data) return <LoadError onRetry={() => void q.refetch()} />;
   // Under-10s see only daily quests (ME-20 states).
-  const all = q.data.filter((x) => band !== "u10" || x.period === "daily");
-  const daily = all.filter((x) => x.period === "daily");
-  const weekly = all.filter((x) => x.period === "weekly");
-  const events = all.filter((x) => x.period === "event");
-  const claimable = all.some((x) => x.completed && !x.claimed);
-  const allDone = all.length > 0 && all.every((x) => x.claimed);
+  const { daily, weekly, event: events, claimable, allClaimed: allDone } = questBoard(q.data, {
+    under10: band === "u10",
+  });
+  const empty = daily.length + weekly.length + events.length === 0;
+  const reward = (quest: Quest) => {
+    const r = questReward(quest);
+    return r ? copy(t, r) : null;
+  };
 
   const claim = async (quest: Quest) => {
     setBusy(quest.id);
@@ -644,17 +630,8 @@ export function Quests() {
     }
   };
 
-  const reward = (quest: Quest) => {
-    const g = quest.reward.gems ?? 0;
-    const x = quest.reward.xp ?? 0;
-    if (g && x) return t("me_money:ME-20.reward", { n: g, x });
-    if (g) return t("me_money:ME-20.reward.1", { n: g });
-    if (x) return t("me_money:ME-20.reward.2", { x });
-    return null;
-  };
-
   const card = (quest: Quest) => {
-    const text = questText(t, quest);
+    const text = copy(t, questTitle(quest));
     const r = reward(quest);
     const progress = Math.min(quest.progress, quest.target);
     return (
@@ -666,24 +643,28 @@ export function Quests() {
               <Text variant="label" className="flex-1">
                 {text}
               </Text>
-              {r && <Chip kind="status" icon="Diamond" label={r} />}
             </span>
+            {r && (
+              <Text variant="caption" tone="muted" testID={`quest-reward-${quest.id}`}>
+                {r}
+              </Text>
+            )}
             <ProgressBar
               value={quest.target ? progress / quest.target : 0}
               label={text}
               valueText={t("me_money:WEB-09.quest_progress", { x: progress, y: quest.target })}
             />
             <span className="flex items-center gap-2">
-              <Text variant="caption" tone="muted" className="flex-1">
+              <Text variant="caption" tone="muted" numeric className="flex-1">
                 {t("me_money:WEB-09.quest_progress", { x: progress, y: quest.target })}
               </Text>
               {quest.claimed ? (
-                <Chip
-                  kind="status"
-                  tone="success"
-                  icon="Check"
-                  label={t("me_money:ME-20.claimed")}
-                />
+                <span className="flex items-center gap-1">
+                  <Icon name="Check" size={20} color="successText" />
+                  <Text variant="label" tone="success">
+                    {t("me_money:ME-20.claimed")}
+                  </Text>
+                </span>
               ) : quest.completed ? (
                 <Button
                   size="sm"
@@ -713,11 +694,11 @@ export function Quests() {
     );
 
   const dailyEnd = daily[0]?.period_end;
-  const left = dailyEnd ? timeLeft(dailyEnd) : null;
+  const left = dailyEnd ? untilReset(dailyEnd, Date.now(), timeZone()) : null;
   return (
     <Page testID="me-20">
       <TopBar title={t("me_money:ME-20.title")} onBack={() => void navigate({ to: "/me" })} />
-      {all.length === 0 ? (
+      {empty ? (
         <EmptyState illustration="ui-all-caught-up" text={t("me_money:WEB-09.quests_empty")} />
       ) : (
         <div className="grid gap-6 md:grid-cols-2">

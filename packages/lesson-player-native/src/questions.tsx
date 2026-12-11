@@ -8,7 +8,8 @@ import { Chip, NumericKeypad, OptionCard, Text, useTheme } from "@smriti/ui-nati
 import type { OptionState } from "@smriti/tokens/ui";
 import { StyleSheet, TextInput, View } from "react-native";
 
-import { sharedKey, usePlayer } from "./context";
+import { usePlayer } from "./context";
+import { Media } from "./Media";
 import { RichText } from "./RichText";
 
 const KEYS = ["A", "B", "C", "D", "E", "F", "G", "H"];
@@ -93,11 +94,12 @@ export function QuestionView({ question: q, passage, draft, onChange, result, st
       {passage ? (
         <View style={styles.stack}>
           <Text variant="label" tone="muted">
-            {t(sharedKey("passage"))}
+            {t("learn:WEB-02.passage")}
           </Text>
           <RichText text={passage} />
         </View>
       ) : null}
+      {q.media ? <Media mediaRef={q.media} testID="question-media" /> : null}
       {q.type !== "fill_blank" ? <RichText text={q.stem} variant="heading" testID="question-stem" /> : null}
       <QuestionBody q={q} draft={draft} onChange={onChange} result={result} struck={struck} disabled={disabled} shown={shown} />
     </View>
@@ -119,7 +121,7 @@ function QuestionBody({ q, draft, onChange, result, struck, disabled, shown }: {
             allowDecimal={q.type === "numerical"}
             allowNegative
             disabled={disabled}
-            label={t(sharedKey("your_answer"))}
+            label={t("learn:WEB-02.your_answer")}
             testID="keypad"
           />
           {unit ? (
@@ -143,15 +145,15 @@ function QuestionBody({ q, draft, onChange, result, struck, disabled, shown }: {
       return (
         <View style={styles.stack}>
           <Text variant="caption" tone="muted">
-            {t(sharedKey("order_hint"))}
+            {t("learn:WEB-02.order_hint")}
           </Text>
           {order.map((id, i) => (
             <View key={id} style={styles.row}>
               <View style={styles.grow}>
                 <OptionCard label={byId.get(id) ?? id} keyLabel={String(i + 1)} kind="choice" disabled={disabled} testID={`order-${id}`} />
               </View>
-              <Chip label="↑" accessibilityLabel={t(sharedKey("move_up_a11y"), { step: byId.get(id) ?? id })} onPress={disabled ? undefined : () => move(i, -1)} />
-              <Chip label="↓" accessibilityLabel={t(sharedKey("move_down_a11y"), { step: byId.get(id) ?? id })} onPress={disabled ? undefined : () => move(i, 1)} />
+              <Chip label="↑" accessibilityLabel={t("learn:WEB-02.move_up_a11y", { step: byId.get(id) ?? id })} onPress={disabled ? undefined : () => move(i, -1)} />
+              <Chip label="↓" accessibilityLabel={t("learn:WEB-02.move_down_a11y", { step: byId.get(id) ?? id })} onPress={disabled ? undefined : () => move(i, 1)} />
             </View>
           ))}
         </View>
@@ -170,7 +172,7 @@ function QuestionBody({ q, draft, onChange, result, struck, disabled, shown }: {
       return (
         <View style={styles.stack}>
           <Text variant="caption" tone="muted">
-            {t(sharedKey("matrix_hint"))}
+            {t("learn:WEB-02.matrix_hint")}
           </Text>
           {q.rows.map((r) => (
             <View key={r.id} style={styles.stackTight}>
@@ -205,8 +207,8 @@ function QuestionBody({ q, draft, onChange, result, struck, disabled, shown }: {
     case "assertion_reason":
       return (
         <View style={styles.stack}>
-          <Labelled label={t(sharedKey("assertion"))} text={q.assertion} />
-          <Labelled label={t(sharedKey("reason"))} text={q.reason} />
+          <Labelled label={t("learn:WEB-02.assertion")} text={q.assertion} />
+          <Labelled label={t("learn:WEB-02.reason")} text={q.reason} />
           <Options q={q} options={q.options} draft={draft} onChange={onChange} result={result} struck={struck} disabled={disabled} shown={shown} />
         </View>
       );
@@ -214,7 +216,7 @@ function QuestionBody({ q, draft, onChange, result, struck, disabled, shown }: {
       return (
         <View style={styles.stack}>
           {q.statements.map((s, i) => (
-            <Labelled key={i} label={t(sharedKey("statement_n"), { n: i + 1 })} text={s} />
+            <Labelled key={i} label={t("learn:WEB-02.statement_n", { n: i + 1 })} text={s} />
           ))}
           <Options q={q} options={q.options} draft={draft} onChange={onChange} result={result} struck={struck} disabled={disabled} shown={shown} />
         </View>
@@ -297,7 +299,7 @@ function MatchLists({ q }: { q: Extract<AnyQuestion, { type: "match_list" }> }) 
     <View style={styles.row}>
       <View style={[styles.grow, styles.stackTight]}>
         <Text variant="label" tone="muted">
-          {t(sharedKey("list_one"))}
+          {t("learn:WEB-02.list_one")}
         </Text>
         {q.list_i.map((x) => (
           <Text key={x.id} variant="body">{`${x.id.toUpperCase()}. ${x.text}`}</Text>
@@ -305,7 +307,7 @@ function MatchLists({ q }: { q: Extract<AnyQuestion, { type: "match_list" }> }) 
       </View>
       <View style={[styles.grow, styles.stackTight]}>
         <Text variant="label" tone="muted">
-          {t(sharedKey("list_two"))}
+          {t("learn:WEB-02.list_two")}
         </Text>
         {q.list_ii.map((x) => (
           <Text key={x.id} variant="body">{`${x.id}. ${x.text}`}</Text>
@@ -323,7 +325,7 @@ function MatchPairs({ q, draft, onChange, disabled }: { q: Extract<AnyQuestion, 
     <View style={styles.stack}>
       {q.list_i.map((l) => (
         <View key={l.id} style={styles.stackTight}>
-          <Text variant="label">{t(sharedKey("pick_match"), { item: l.text })}</Text>
+          <Text variant="label">{t("learn:WEB-02.pick_match", { item: l.text })}</Text>
           <View style={styles.wrap}>
             {q.list_ii.map((r) => (
               <Chip key={r.id} kind="filter" label={r.text} selected={pairs.some((p) => p.left === l.id && p.right === r.id)} onPress={disabled ? undefined : () => set(l.id, r.id)} />
@@ -348,7 +350,7 @@ function FillBlank({ q, draft, onChange, disabled }: { q: Extract<AnyQuestion, {
       {q.blanks.map((b, i) => (
         <View key={b.id} style={styles.stackTight}>
           <Text variant="label" tone="muted">
-            {t(sharedKey("blank_n"), { n: i + 1 })}
+            {t("learn:WEB-02.blank_n", { n: i + 1 })}
           </Text>
           {b.choices ? (
             <View style={styles.wrap}>
@@ -361,7 +363,7 @@ function FillBlank({ q, draft, onChange, disabled }: { q: Extract<AnyQuestion, {
               editable={!disabled}
               value={blanks.find((x) => x.blank === b.id)?.text ?? ""}
               onChangeText={(text) => set(b.id, { text })}
-              accessibilityLabel={t(sharedKey("blank_n"), { n: i + 1 })}
+              accessibilityLabel={t("learn:WEB-02.blank_n", { n: i + 1 })}
               autoCorrect={false}
               autoCapitalize="none"
               style={[styles.input, { borderColor: theme.colors.line, color: theme.colors.ink, backgroundColor: theme.colors.surface, borderRadius: theme.radius.sm }]}

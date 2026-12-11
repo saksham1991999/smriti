@@ -89,6 +89,9 @@ const robots = site.noindex || noindex ? "noindex, nofollow" : "index, follow, m
     <link rel="icon" href="/brand/smriti-favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/brand/apple-touch-icon-180.png" />
 
+    <!-- The plush mascot runtime (brand/MASCOTS.md): drives the live <mascot-view> characters. -->
+    <script is:inline type="module" src="/mascots/mascot.js"></script>
+
     <link rel="preload" href={plusJakartaLatin} as="font" type="font/woff2" crossorigin />
     {lang === "hi" && <link rel="preload" href={notoDevanagari} as="font" type="font/woff2" crossorigin />}
 

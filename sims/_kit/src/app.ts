@@ -56,7 +56,8 @@ export interface SimController {
   summary(): string;
   /** What to announce after a change. Defaults to `summary()`. */
   announcement?(): string;
-  record?(): RecordedMeasurement | null;
+  /** A reading to record. `taskId` is the task the host records for, when it names one. */
+  record?(taskId?: string): RecordedMeasurement | null;
   reset(): void;
   snapshot(): JsonObject;
   restore(data: JsonObject): void;
@@ -253,8 +254,8 @@ export function mountSim(def: SimDefinition, host: HTMLElement = document.getEle
         root.dataset.paused = 'false';
         ctrl?.resume?.();
       },
-      record() {
-        return ctrl?.record?.() ?? null;
+      record(taskId) {
+        return ctrl?.record?.(taskId) ?? null;
       },
       snapshot() {
         return { v: SNAPSHOT_VERSION, data: snapshot() ?? {} };
@@ -272,12 +273,28 @@ export function mountSim(def: SimDefinition, host: HTMLElement = document.getEle
   });
 
   if (typeof ResizeObserver === 'function') {
+    // At most one measure per frame. The client keeps a size sent before the handshake and
+    // passes it on after `ready`, so the host always learns the first height.
     let lastHeight = 0;
-    new ResizeObserver(() => {
+    let queued = false;
+    const measure = (): void => {
+      queued = false;
       const height = Math.ceil(layout.getBoundingClientRect().height);
-      if (Math.abs(height - lastHeight) < 2) return;
-      lastHeight = height;
-      client.resize(height);
+      if (Math.abs(height - lastHeight) >= 2) {
+        lastHeight = height;
+        client.resize(height);
+      }
+      // Scene units per CSS px, so sim CSS can keep label text at a readable size at any width:
+      // font-size: calc(12.5px * var(--sv-unit, 1)).
+      const svgEl = scene.querySelector('svg');
+      const width = svgEl?.getBoundingClientRect().width ?? 0;
+      const vb = svgEl?.viewBox.baseVal;
+      if (vb && vb.width > 0 && width > 0) scene.style.setProperty('--sv-unit', (vb.width / width).toFixed(4));
+    };
+    new ResizeObserver(() => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(measure);
     }).observe(layout);
   }
 

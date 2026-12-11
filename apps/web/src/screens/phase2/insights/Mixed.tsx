@@ -253,7 +253,7 @@ function Runner({ session, onDone, onClose }: { session: ServerSession; onDone: 
           )}
         </PlayerProvider>
       </main>
-      <footer className="fixed inset-x-0 bottom-0 border-t border-hairline bg-surface px-4 py-3">
+      <footer className="fixed inset-x-0 bottom-0 border-t border-line bg-surface px-4 py-3">
         <div className="mx-auto max-w-[720px]">
           {result ? (
             <Button label={last ? t("practice:PRC-05.see_summary") : t("practice:PRC-05.next")} onPress={next} testID="mixed-next" />

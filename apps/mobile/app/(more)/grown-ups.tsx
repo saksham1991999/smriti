@@ -3,12 +3,13 @@ import { useAppStore, useStoreSelector } from '@smriti/app-core/react';
 import { Banner, Button, GoogleButton, Illustration, Text, TrustLine, useTheme } from '@smriti/ui-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useState } from 'react';
-import { Platform, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { parentSession, type PinResult } from '../../src/features/parent/session';
 import { Field } from '../../src/features/shared/Field';
 import { useApp, useT } from '../../src/services/context';
 import { Screen, Stack } from '../../src/ui/Screen';
+import { useOnline } from '../../src/ui/hooks';
 
 type View_ = 'gate' | 'dev' | 'pin' | 'set_pin';
 
@@ -31,7 +32,7 @@ export default function GrownUps() {
   const [error, setError] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [name, setName] = useState('');
-  const online = app.deps.network.isOnline();
+  const online = useOnline();
   const separate = session.mode() === 'separate';
 
   useEffect(() => {
@@ -97,13 +98,13 @@ export default function GrownUps() {
   if (view === 'dev') {
     actions = (
       <Stack gap={12} style={{}}>
-        <Text variant="heading">{app.tPending('learn:WEB-01.dev_sign_in_title')}</Text>
+        <Text variant="heading">{app.t('learn:WEB-01.dev_sign_in_title')}</Text>
         <Text variant="caption" tone="muted">
-          {app.tPending('learn:WEB-01.dev_sign_in_body')}
+          {app.t('learn:WEB-01.dev_sign_in_body')}
         </Text>
-        <Field label={app.tPending('learn:WEB-01.dev_email')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" testID="set13-dev-email" />
-        <Field label={app.tPending('learn:WEB-01.dev_name')} value={name} onChangeText={setName} testID="set13-dev-name" />
-        <Button label={app.tPending('learn:WEB-01.dev_submit')} disabled={!email.includes('@') || busy} loading={busy} onPress={() => void google({ email, name })} fullWidth testID="set13-dev-submit" />
+        <Field label={app.t('learn:WEB-01.dev_email')} value={email} onChangeText={setEmail} autoCapitalize="none" keyboardType="email-address" testID="set13-dev-email" />
+        <Field label={app.t('learn:WEB-01.dev_name')} value={name} onChangeText={setName} testID="set13-dev-name" />
+        <Button label={app.t('learn:WEB-01.dev_submit')} disabled={!email.includes('@') || busy} loading={busy} onPress={() => void google({ email, name })} fullWidth testID="set13-dev-submit" />
         <Button variant="ghost" label={t('ui:common.back')} onPress={() => setView('gate')} fullWidth />
       </Stack>
     );
@@ -141,7 +142,7 @@ export default function GrownUps() {
     actions = (
       <Stack gap={12}>
         {!online ? <Banner tone="offline" icon="WifiSlash" text={t('me_money:SET-13.needs_internet')} testID="set13-offline" /> : null}
-        <GoogleButton loading={busy} disabled={busy || !online} onPress={() => void google()} platform={Platform.OS === 'web' ? 'web' : Platform.OS === 'ios' ? 'ios' : 'android'} testID="set13-google" />
+        <GoogleButton loading={busy} disabled={busy || !online} onPress={() => void google()} platform={app.deps.platform} testID="set13-google" />
         <TrustLine />
       </Stack>
     );

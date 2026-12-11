@@ -157,7 +157,8 @@ class ExamProfileOut(BaseModel):
     cycle: str
     name: I18nText
     locales: list[str]
-    schedule: dict[str, Any] | None
+    # Content writes a list of dated stages; older rows hold an object.
+    schedule: dict[str, Any] | list[Any] | None
     is_active: bool
 
 

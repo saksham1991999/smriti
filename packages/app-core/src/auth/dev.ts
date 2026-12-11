@@ -5,13 +5,15 @@ import {
   type AuthClient,
   type AuthEvent,
   type AuthSession,
+  type AuthUser,
   type IdTokenCredential,
   type LinkResult,
 } from './types';
 
 /**
- * A dev identity used in place of a Google ID token. Locally there is no Google: the dev API's
- * `POST /v1/dev/auth/google` takes `{ email, name }` (sync contract "Dev auth").
+ * A dev identity used in place of a Google or Apple ID token. Locally there is neither: the dev
+ * API's `POST /v1/dev/auth/{provider}` (`google`, or the local-only `apple`) takes `{ email, name }`
+ * (sync contract "Dev auth").
  */
 export interface DevIdentity {
   email: string;
@@ -78,6 +80,11 @@ export class DevAuthClient implements AuthClient {
     return (await this.getSession())?.accessToken ?? null;
   }
 
+  async reloadSession() {
+    this.cached = undefined;
+    return this.getSession();
+  }
+
   async signInAnonymously() {
     const session = await this.request('/v1/dev/auth/anonymous', {}, null);
     await this.save(session, 'SIGNED_IN');
@@ -89,7 +96,7 @@ export class DevAuthClient implements AuthClient {
     if (!current) throw new AuthError('not_signed_in');
     let session: AuthSession;
     try {
-      session = await this.request('/v1/dev/auth/google', parseDevIdToken(c.idToken), current.accessToken);
+      session = await this.request(`/v1/dev/auth/${c.provider}`, parseDevIdToken(c.idToken), current.accessToken);
     } catch (err) {
       if (err instanceof AuthError && err.code === 'identity_already_exists') return { status: 'identity_already_exists' };
       throw err;
@@ -103,7 +110,18 @@ export class DevAuthClient implements AuthClient {
   }
 
   async signInWithIdToken(c: IdTokenCredential) {
-    const session = await this.request('/v1/dev/auth/google', parseDevIdToken(c.idToken), null);
+    const session = await this.request(`/v1/dev/auth/${c.provider}`, parseDevIdToken(c.idToken), null);
+    await this.save(session, 'SIGNED_IN');
+    return session;
+  }
+
+  async adoptSession(source: AuthClient, expected: AuthUser): Promise<AuthSession> {
+    if (source === this) throw new AuthError('invalid_credentials', 'separate session required');
+    const session = await source.refreshSession();
+    if (!session?.refreshToken) throw new AuthError('session_ended');
+    if (session.user.id !== expected.id || session.user.isAnonymous !== expected.isAnonymous) {
+      throw new AuthError('invalid_credentials', 'account did not match');
+    }
     await this.save(session, 'SIGNED_IN');
     return session;
   }

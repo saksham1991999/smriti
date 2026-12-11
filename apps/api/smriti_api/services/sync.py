@@ -51,6 +51,8 @@ MAX_AGE = timedelta(days=400)
 CONFIDENCE_DB = {"sure": "sure", "fifty_fifty": "fifty", "guess": "guess"}
 ANSWER_CONTEXT_DB = {
     "lesson": "lesson",
+    "check": "practice",
+    "fix": "practice",
     "practice": "practice",
     "review": "practice",
     "challenge": "daily",
@@ -157,6 +159,23 @@ async def apply_batch(
 ) -> BatchResult:
     now = now or datetime.now(UTC)
     async with db.system_tx() as session:
+        anonymous = (
+            await session.execute(text("select app.lock_merge_guest(:u)"), {"u": user_id})
+        ).scalar_one()
+        if anonymous:
+            # Same retry rule as the worker sweeper (jobs.recover_queued_merges): 9 attempts.
+            merging = (
+                await session.execute(
+                    text(
+                        "select exists(select 1 from app.account_merges where source_user_id = :u and (status in ('queued', 'running') or (status = 'failed' and failure_code = 'merge_error' and attempts < 9)))"
+                    ),
+                    {"u": user_id},
+                )
+            ).scalar_one()
+            if merging:
+                raise DomainError(
+                    "guest_merge_in_progress", "Progress is being moved to your account", 409
+                )
         await lock_state(session, user_id)
         facts = await load_user_facts(session, user_id)
         if facts is None:
@@ -622,7 +641,7 @@ async def _lesson_started(ctx: BatchContext, event: s.SyncEventIn, p: BaseModel)
             ),
             {"u": ctx.facts.user_id, "t": p.topic_id, "m": mode, "h": p.bundle_version},
         )
-    await _topic_status(ctx, p.topic_id, "in_progress", None)
+        await _topic_status(ctx, p.topic_id, "in_progress", None)
 
 
 async def _lesson_card_viewed(ctx: BatchContext, event: s.SyncEventIn, p: BaseModel) -> None:
@@ -680,6 +699,18 @@ async def _lesson_completed(ctx: BatchContext, event: s.SyncEventIn, p: BaseMode
             },
         )
         await _topic_status(ctx, p.topic_id, "learned", "lesson")
+    if p.mode == "onboarding":
+        # ONB-14 (onboarding flow §5.3 step 10): the first lesson ends onboarding. The first
+        # value stays, so a replay or a second onboarding lesson changes nothing.
+        done = await ctx.session.execute(
+            text(
+                "update app.profiles set onboarding_completed_at = :at"
+                " where user_id = :u and onboarding_completed_at is null returning 1"
+            ),
+            {"u": ctx.facts.user_id, "at": event.occurred_at},
+        )
+        if done.first() is not None:
+            ctx.sections.add("profile")
 
 
 async def _activity_completed(ctx: BatchContext, event: s.SyncEventIn, p: BaseModel) -> None:

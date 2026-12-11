@@ -408,9 +408,11 @@ export function reducePlay(s: PlayState, action: PlayAction & { now: number }): 
 export type AudioEvent = { type: "position"; ms: number } | { type: "ended" } | { type: "error" };
 
 /**
- * How the players play sound (song tracks, story narration, play prompts). The host injects it:
- * an HTMLAudioElement on the web, expo-audio or similar on the phone. One track at a time;
- * `play` replaces whatever was playing.
+ * How the players play sound: lesson card narration (LES-01 [Listen], see `narration.ts`), song
+ * tracks, story narration and play prompts. The one audio type for both players: the host injects
+ * it as the `audio` prop, an HTMLAudioElement on the web, expo-audio or similar on the phone.
+ * Without it the players are silent and fully usable. One track at a time; `play` replaces
+ * whatever was playing. Mute is the host's `muted` prop, not part of the port.
  */
 export interface AudioPort {
   /** Start the track at `src` from the beginning. */

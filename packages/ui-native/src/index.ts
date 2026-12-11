@@ -5,6 +5,7 @@
 export * from "./theme";
 export * from "./components/Text";
 export * from "./components/Icon";
+export * from "./components/Icon3D";
 export * from "./components/Pressable";
 export * from "./components/Illustration";
 export * from "./components/Button";

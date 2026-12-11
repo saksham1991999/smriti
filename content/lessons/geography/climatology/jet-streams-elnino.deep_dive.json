@@ -1,0 +1,402 @@
+{
+  "schema": "lesson@1",
+  "id": "geography.climatology.jet-streams-elnino:deep_dive",
+  "topic": "geography.climatology.jet-streams-elnino",
+  "mode": "deep_dive",
+  "estimated_minutes": 15,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.climatology.jet-streams-elnino.jet-streams.definition",
+    "geography.climatology.jet-streams-elnino.jet-streams.polar-front-jet",
+    "geography.climatology.jet-streams-elnino.jet-streams.subtropical-jet",
+    "geography.climatology.jet-streams-elnino.jet-streams.tropical-easterly-jet",
+    "geography.climatology.jet-streams-elnino.walker-enso.walker-circulation",
+    "geography.climatology.jet-streams-elnino.walker-enso.el-nino",
+    "geography.climatology.jet-streams-elnino.walker-enso.la-nina",
+    "geography.climatology.jet-streams-elnino.walker-enso.southern-oscillation",
+    "geography.climatology.jet-streams-elnino.indian-ocean-dipole.iod"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Jet streams: what they are and which ones matter",
+        "hi": "जेट धाराएँ: वे क्या हैं और कौन-सी मायने रखती हैं"
+      },
+      "subtopic": "geography.climatology.jet-streams-elnino.jet-streams",
+      "card_ids": [
+        "geography.climatology.jet-streams-elnino:dd:01",
+        "geography.climatology.jet-streams-elnino:dd:02",
+        "geography.climatology.jet-streams-elnino:dd:03",
+        "geography.climatology.jet-streams-elnino:dd:04",
+        "geography.climatology.jet-streams-elnino:dd:05"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "The Pacific cycle and El Nino",
+        "hi": "प्रशांत चक्र और एल नीनो"
+      },
+      "subtopic": "geography.climatology.jet-streams-elnino.walker-enso",
+      "card_ids": [
+        "geography.climatology.jet-streams-elnino:dd:06",
+        "geography.climatology.jet-streams-elnino:dd:07",
+        "geography.climatology.jet-streams-elnino:dd:08"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "La Nina, ENSO and the Indian Ocean Dipole",
+        "hi": "ला नीना, ENSO और हिंद महासागर द्विध्रुव"
+      },
+      "subtopic": "geography.climatology.jet-streams-elnino.walker-enso",
+      "card_ids": [
+        "geography.climatology.jet-streams-elnino:dd:09",
+        "geography.climatology.jet-streams-elnino:dd:10",
+        "geography.climatology.jet-streams-elnino:dd:11",
+        "geography.climatology.jet-streams-elnino:dd:12"
+      ],
+      "estimated_minutes": 5
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.climatology.jet-streams-elnino:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.jet-streams.definition"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A ribbon of wind high in the sky",
+        "hi": "आसमान में पवन की एक पट्टी"
+      },
+      "body": {
+        "en": "Far above the clouds, the wind does not blow evenly. It runs in a narrow band, much faster than the wind near the ground. Why does this band form, and why does it shift north and south with the seasons? This topic answers both. Then it moves to the Pacific Ocean, where a change in the wind can warm a whole stretch of sea.",
+        "hi": "बादलों के काफ़ी ऊपर हवा समान रूप से नहीं बहती। वह एक संकरी पट्टी में बहती है, जो ज़मीन के पास की पवन से कहीं तेज़ होती है। यह पट्टी क्यों बनती है, और मौसम के साथ उत्तर-दक्षिण क्यों खिसकती है? यह विषय दोनों का उत्तर देता है। फिर हम प्रशांत महासागर पहुँचते हैं, जहाँ पवन का एक बदलाव समुद्र के एक बड़े हिस्से को गर्म कर सकता है।"
+      }
+    },
+    {
+      "id": "geography.climatology.jet-streams-elnino:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.jet-streams.definition"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "What a jet stream is",
+        "hi": "जेट धारा क्या है"
+      },
+      "body": {
+        "en": "A jet stream is a narrow band of very high speed wind in the upper troposphere, near the tropopause. It sits at 20,000 to 40,000 feet or more, and it flows generally from west to east. Its core winds are usually 100 to 150 knots, and sometimes they reach 250 knots.",
+        "hi": "जेट धारा ऊपरी क्षोभमंडल में, क्षोभसीमा (tropopause) के पास, बहुत तेज़ पवन की एक संकरी पट्टी है। यह 20,000 से 40,000 फ़ीट या उससे अधिक ऊँचाई पर होती है, और आम तौर पर पश्चिम से पूर्व की ओर बहती है। इसकी केंद्रीय पवन सामान्यतः 100 से 150 नॉट होती है, और कभी-कभी 250 नॉट तक पहुँचती है।"
+      },
+      "highlights": [
+        {
+          "term": { "en": "Core winds", "hi": "केंद्रीय पवन" },
+          "definition": { "en": "The fastest part of the band, usually 100 to 150 knots.", "hi": "पट्टी का सबसे तेज़ भाग, सामान्यतः 100 से 150 नॉट।" }
+        }
+      ],
+      "media": "img.climatology.jet-stream-ribbon"
+    },
+    {
+      "id": "geography.climatology.jet-streams-elnino:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.jet-streams.polar-front-jet",
+        "geography.climatology.jet-streams-elnino.jet-streams.subtropical-jet"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Two jets in the middle latitudes",
+        "hi": "मध्य अक्षांशों में दो जेट धाराएँ"
+      },
+      "body": {
+        "en": "The polar front jet follows the polar front in the middle latitudes. The subtropical jet lies nearer 30 degrees latitude. It is not tied to fronts. It forms where rising tropical air turns poleward, and it is strongest in winter.",
+        "hi": "ध्रुवीय वाताग्र जेट (polar front jet) मध्य अक्षांशों में ध्रुवीय वाताग्र के साथ चलती है। उपोष्ण जेट (subtropical jet) लगभग 30° अक्षांश के पास रहती है। वह वाताग्रों से बंधी नहीं होती। वह तब बनती है जब उठती उष्णकटिबंधीय हवा ध्रुव की ओर मुड़ती है, और सर्दियों में सबसे प्रबल होती है।"
+      },
+      "media": "img.climatology.jet-stream-latitudes"
+    },
+    {
+      "id": "geography.climatology.jet-streams-elnino:dd:04",
+      "type": "interactive",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.jet-streams.polar-front-jet",
+        "geography.climatology.jet-streams-elnino.jet-streams.subtropical-jet",
+        "geography.climatology.jet-streams-elnino.jet-streams.tropical-easterly-jet"
+      ],
+      "depth": 1,
+      "prompt": {
+        "en": "Tap each tile. Which jet is which?",
+        "hi": "हर टाइल छुएँ। कौन-सी जेट कौन-सी है?"
+      },
+      "widget": "tap_reveal",
+      "config": {
+        "tiles": [
+          {
+            "id": "t1",
+            "label": { "en": "Polar front jet", "hi": "ध्रुवीय वाताग्र जेट" },
+            "text": { "en": "Middle latitudes, along the polar front.", "hi": "मध्य अक्षांश, ध्रुवीय वाताग्र के साथ।" }
+          },
+          {
+            "id": "t2",
+            "label": { "en": "Subtropical jet", "hi": "उपोष्ण जेट" },
+            "text": { "en": "Near 30 degrees latitude, strongest in winter, not tied to fronts.", "hi": "लगभग 30° अक्षांश के पास, सर्दियों में सबसे प्रबल, वाताग्रों से बंधी नहीं।" }
+          },
+          {
+            "id": "t3",
+            "label": { "en": "Tropical easterly jet", "hi": "उष्णकटिबंधीय पूर्वी जेट" },
+            "text": { "en": "Blows from the east, over southern Asia in summer.", "hi": "पूर्व से बहती है, गर्मियों में दक्षिण एशिया के ऊपर।" }
+          }
+        ]
+      }
+    },
+    {
+      "id": "geography.climatology.jet-streams-elnino:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.jet-streams.tropical-easterly-jet"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The exception: the tropical easterly jet",
+        "hi": "अपवाद: उष्णकटिबंधीय पूर्वी जेट"
+      },
+      "body": {
+        "en": "Most jets blow from the west. The tropical easterly jet is the exception: it blows from the east, over southern Asia in summer. It is linked to the formation and duration of the Indian summer monsoon, so it is the jet that matters most for India.",
+        "hi": "ज़्यादातर जेट पश्चिम से बहती हैं। उष्णकटिबंधीय पूर्वी जेट अपवाद है: वह पूर्व से बहती है, और गर्मियों में दक्षिण एशिया के ऊपर होती है। इसका संबंध भारतीय ग्रीष्म मानसून के बनने और उसकी अवधि से है, इसलिए भारत के लिए यही जेट सबसे अधिक मायने रखती है।"
+      },
+      "media": "img.climatology.tropical-easterly-jet"
+    },
+    {
+      "id": "geography.climatology.jet-streams-elnino:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.walker-enso.walker-circulation"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A normal year: the Walker circulation",
+        "hi": "सामान्य वर्ष: वॉकर परिसंचरण (Walker circulation)"
+      },
+      "body": {
+        "en": "Trade winds blow from east to west along the equator. They push warm surface water to the west, so warm water and moist air pile up over the western Pacific. The air rises there and brings heavy rain over Indonesia, then returns east at height. Cold water rises off the Peruvian coast, so the eastern Pacific stays cool and dry.",
+        "hi": "व्यापारिक पवनें भूमध्य रेखा के साथ पूर्व से पश्चिम बहती हैं। वे गर्म सतही जल को पश्चिम की ओर धकेलती हैं, इसलिए पश्चिमी प्रशांत पर गर्म जल और नम हवा जमा होती है। वहाँ हवा ऊपर उठती है और इंडोनेशिया में भारी वर्षा लाती है, फिर ऊँचाई पर पूर्व की ओर लौटती है। पेरू के तट से ठंडा जल ऊपर आता है, इसलिए पूर्वी प्रशांत ठंडा और शुष्क रहता है।"
+      },
+      "media": "img.climatology.walker-normal-year"
+    },
+    {
+      "id": "geography.climatology.jet-streams-elnino:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.walker-enso.el-nino"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "El Nino: the cycle breaks",
+        "hi": "एल नीनो: चक्र टूटता है"
+      },
+      "body": {
+        "en": "El Nino is unusually warm water in the central and eastern equatorial Pacific, off Peru. It replaces the cold Peruvian current. The trade winds weaken or reverse, and the rain belt shifts east. The Peruvian coast, which is normally dry, gets heavy rain, while Indonesia and Australia get drought. The Indian monsoon is often weak. El Nino raises that chance; it does not decide it.",
+        "hi": "एल नीनो मध्य और पूर्वी भूमध्यरेखीय प्रशांत में, पेरू के पास, असामान्य रूप से गर्म जल है। यह ठंडी पेरू धारा की जगह लेता है। व्यापारिक पवनें कमज़ोर होती हैं या उलट जाती हैं, और वर्षा की पट्टी पूर्व की ओर खिसकती है। सामान्यतः शुष्क पेरू के तट पर भारी वर्षा होती है, जबकि इंडोनेशिया और ऑस्ट्रेलिया में सूखा पड़ता है। भारतीय मानसून अक्सर कमज़ोर रहता है। एल नीनो इसकी संभावना बढ़ाता है; यह इसे तय नहीं करता।"
+      },
+      "media": "img.climatology.el-nino-year"
+    },
+    {
+      "id": "geography.climatology.jet-streams-elnino:dd:08",
+      "type": "interactive",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.walker-enso.el-nino"
+      ],
+      "depth": 1,
+      "prompt": {
+        "en": "Put the El Nino chain in order, from the first change to the last effect.",
+        "hi": "एल नीनो की कड़ी को पहले बदलाव से अंतिम असर तक क्रम में रखें।"
+      },
+      "widget": "order_steps",
+      "config": {
+        "steps": [
+          { "id": "s1", "text": { "en": "The trade winds weaken or reverse.", "hi": "व्यापारिक पवनें कमज़ोर होती हैं या उलट जाती हैं।" } },
+          { "id": "s2", "text": { "en": "Warm water spreads east along the equator.", "hi": "गर्म जल भूमध्य रेखा के साथ पूर्व की ओर फैलता है।" } },
+          { "id": "s3", "text": { "en": "Cold water stops rising off Peru, and the water there warms.", "hi": "पेरू के पास ठंडा जल ऊपर आना बंद करता है, और वहाँ का जल गर्म होता है।" } },
+          { "id": "s4", "text": { "en": "Rain shifts to the Peruvian coast, and Indonesia and Australia dry out.", "hi": "वर्षा पेरू के तट पर खिसकती है, और इंडोनेशिया तथा ऑस्ट्रेलिया सूखने लगते हैं।" } },
+          { "id": "s5", "text": { "en": "The Indian monsoon is often weak.", "hi": "भारतीय मानसून अक्सर कमज़ोर रहता है।" } }
+        ]
+      },
+      "feedback": {
+        "correct": { "en": "Yes. Each step causes the next.", "hi": "सही। हर चरण अगले चरण का कारण बनता है।" },
+        "wrong": { "en": "Start from the wind. The wind change comes first.", "hi": "पवन से शुरू करें। पवन का बदलाव पहले आता है।" }
+      }
+    },
+    {
+      "id": "geography.climatology.jet-streams-elnino:dd:09",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.walker-enso.southern-oscillation"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "The Southern Oscillation is a see-saw of air pressure across the tropical Pacific, measured as the pressure difference between Tahiti and Darwin.",
+          "hi": "दक्षिणी दोलन (Southern Oscillation) उष्णकटिबंधीय प्रशांत के आर-पार वायुदाब का झूला है, जिसे टाहिती और डार्विन के बीच वायुदाब के अंतर से मापा जाता है।"
+        },
+        {
+          "en": "El Nino together with the Southern Oscillation is called ENSO.",
+          "hi": "एल नीनो और दक्षिणी दोलन मिलकर ENSO कहलाते हैं।"
+        },
+        {
+          "en": "The name El Nino, 'the little boy', came from Peruvian fishermen for a warm current that peaked around Christmas.",
+          "hi": "एल नीनो नाम, जिसका अर्थ है 'छोटा लड़का', पेरू के मछुआरों ने उस गर्म धारा के लिए दिया जो क्रिसमस के आसपास चरम पर होती थी।"
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.jet-streams-elnino:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.walker-enso.la-nina"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "La Nina: the opposite phase",
+        "hi": "ला नीना: विपरीत चरण"
+      },
+      "body": {
+        "en": "La Nina is the opposite phase. The central and eastern equatorial Pacific is colder than normal, and the trade winds are stronger than normal. Think of the normal year with the pattern turned up, not turned over.",
+        "hi": "ला नीना विपरीत चरण है। मध्य और पूर्वी भूमध्यरेखीय प्रशांत सामान्य से ठंडा रहता है, और व्यापारिक पवनें सामान्य से तेज़ होती हैं। इसे सामान्य वर्ष के पैटर्न का तेज़ रूप समझें, उसका उलटा नहीं।"
+      },
+      "media": "img.climatology.walker-normal-year"
+    },
+    {
+      "id": "geography.climatology.jet-streams-elnino:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.indian-ocean-dipole.iod"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The Indian Ocean Dipole",
+        "hi": "हिंद महासागर द्विध्रुव (IOD)"
+      },
+      "body": {
+        "en": "The Indian Ocean Dipole is a see-saw of sea surface temperature between the western and eastern tropical Indian Ocean. In a positive phase the west is warmer and the east is cooler. It is watched alongside ENSO because it can affect the strength of the Indian monsoon.",
+        "hi": "हिंद महासागर द्विध्रुव (IOD) उष्णकटिबंधीय हिंद महासागर के पश्चिमी और पूर्वी भागों के बीच समुद्री सतह तापमान का झूला है। सकारात्मक चरण में पश्चिमी भाग गर्म और पूर्वी भाग ठंडा होता है। इसे ENSO के साथ देखा जाता है, क्योंकि यह भारतीय मानसून की प्रबलता को प्रभावित कर सकता है।"
+      },
+      "media": "img.climatology.indian-ocean-dipole"
+    },
+    {
+      "id": "geography.climatology.jet-streams-elnino:dd:12",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.jet-streams-elnino.jet-streams.definition",
+        "geography.climatology.jet-streams-elnino.jet-streams.tropical-easterly-jet",
+        "geography.climatology.jet-streams-elnino.walker-enso.walker-circulation",
+        "geography.climatology.jet-streams-elnino.walker-enso.el-nino",
+        "geography.climatology.jet-streams-elnino.walker-enso.la-nina",
+        "geography.climatology.jet-streams-elnino.indian-ocean-dipole.iod"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Jet streams are narrow, fast wind bands near the tropopause. The polar front and subtropical jets blow west to east; the tropical easterly jet blows from the east over southern Asia in summer.",
+          "hi": "जेट धाराएँ क्षोभसीमा के पास संकरी, तेज़ पवन-पट्टियाँ हैं। ध्रुवीय वाताग्र और उपोष्ण जेट पश्चिम से पूर्व बहती हैं; उष्णकटिबंधीय पूर्वी जेट गर्मियों में दक्षिण एशिया के ऊपर पूर्व से बहती है।"
+        },
+        {
+          "en": "Normal Pacific: trade winds blow west, warm water and rain sit over Indonesia, and cold water upwells off Peru.",
+          "hi": "सामान्य प्रशांत: व्यापारिक पवनें पश्चिम की ओर बहती हैं, इंडोनेशिया पर गर्म जल और वर्षा रहती है, और पेरू के पास ठंडा जल ऊपर आता है।"
+        },
+        {
+          "en": "El Nino: warm water off Peru, rain on the Peruvian coast, drought in Indonesia and Australia, and often a weak Indian monsoon.",
+          "hi": "एल नीनो: पेरू के पास गर्म जल, पेरू के तट पर वर्षा, इंडोनेशिया और ऑस्ट्रेलिया में सूखा, और अक्सर कमज़ोर भारतीय मानसून।"
+        },
+        {
+          "en": "La Nina is the opposite phase, with colder than normal water in the central and eastern equatorial Pacific.",
+          "hi": "ला नीना विपरीत चरण है, जिसमें मध्य और पूर्वी भूमध्यरेखीय प्रशांत में सामान्य से ठंडा जल होता है।"
+        },
+        {
+          "en": "Indian Ocean Dipole, positive phase: warmer water in the west and cooler water in the east of the tropical Indian Ocean.",
+          "hi": "हिंद महासागर द्विध्रुव, सकारात्मक चरण: उष्णकटिबंधीय हिंद महासागर के पश्चिम में गर्म और पूर्व में ठंडा जल।"
+        }
+      ]
+    }
+  ],
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Fundamentals of Physical Geography, Class 11, Ch 9 'Atmospheric Circulation and Weather Systems' (2026-27 reprint) [facts.md S1]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy209.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "BharatNotes: NCERT Ch 9 text reproduction, read for jet streams, the tropical easterly jet, Walker circulation and El Nino [facts.md S1]",
+      "url": "https://bharatnotes.com/ncert/class-11/fundamentals-of-physical-geography/atmospheric-circulation-weather/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "official",
+      "ref": "US National Weather Service, 'Flight Environment: The Jet Stream' [facts.md S2]",
+      "url": "https://www.weather.gov/source/zhu/ZHU_Training_Page/winds/Wx_Terms/Flight_Environment.htm",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia, 'Walker circulation' [facts.md S3]",
+      "url": "https://en.wikipedia.org/wiki/Walker_circulation",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia, 'Indian Ocean Dipole' [facts.md S4]",
+      "url": "https://en.wikipedia.org/wiki/Indian_Ocean_Dipole",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica, 'El Nino' (Peruvian fishermen's name and its Christmas timing; Walker and Southern Oscillation; upwelling; effects on Peru, Indonesia and Australia; the monsoon link via the tropical easterly jet)",
+      "url": "https://www.britannica.com/science/El-Nino",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica, 'La Nina' (colder surface water; stronger trade winds)",
+      "url": "https://www.britannica.com/science/La-Nina",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "Australian Bureau of Meteorology, 'Southern Oscillation Index' (Tahiti and Darwin pressure difference)",
+      "url": "https://www.bom.gov.au/climate/enso/soi/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "Australian Bureau of Meteorology, 'Indian Ocean and Australian climate' (positive and negative IOD phases)",
+      "url": "https://www.bom.gov.au/climate/iod/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NOAA PMEL, 'What is La Nina?' (unusually cold ocean temperatures)",
+      "url": "https://www.pmel.noaa.gov/elnino/what-is-la-nina/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NOAA National Weather Service, 'ENSO basics' (weaker trade winds reduce upwelling and warm the coast off South America)",
+      "url": "https://www.weather.gov/fwd/basics",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Deep Dive. Run A: question cards are not added here; Run B adds them from the questions file. No video card (no ledger row). Image for dd:10 reuses img.climatology.walker-normal-year on purpose (La Nina is the stronger form of the normal pattern). F59604 (aviation, clear air turbulence eastbound) is not used: one source only. The IOD and Southern Oscillation facts cite BOM and Wikipedia."
+}

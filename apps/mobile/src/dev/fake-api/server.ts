@@ -16,6 +16,7 @@ import {
   NEW_PLANT,
   activityByDay,
   addDays,
+  applyTopicMark,
   derivePetState,
   localDate,
   nextStageAt,
@@ -33,11 +34,22 @@ import {
   type SyncEventPayloads,
   type SyncStateResponse,
   type TopicProgress,
+  type TopicMarkContext,
+  type TopicMarkEvent,
+  type TopicMarkRow,
   type WireEvent,
 } from '@smriti/app-core';
 
+import type { components } from '@smriti/api-client';
+
 import { CATALOGUE_SNAPSHOT, type CatalogueExam } from '../../content/catalogue';
+import { ContentRepo } from '../../content/repo';
+import { seedPacks } from '../../seed/generated';
 import { FeatureFakes } from './features';
+import { json, raw } from './http';
+export { json, raw } from './http';
+
+type S = components['schemas'];
 
 export interface FakeUser {
   id: string;
@@ -50,6 +62,7 @@ export interface FakeUser {
   entitlement: EntitlementSection;
   introUsed: boolean;
   createdAt: number;
+  signedUpAt: number | null;
   /** Last answer and version per state section, for `?since=`. */
   sections: Record<string, { json: string; version: number }>;
 }
@@ -87,12 +100,15 @@ const ANSWER_CONTEXTS = new Set(['lesson', 'check', 'fix', 'practice', 'review',
 
 export class FakeApiServer {
   readonly users = new Map<string, FakeUser>();
+  readonly guardianOnly = new Set<string>();
   readonly log: FakeRequestLog[] = [];
   /** Every refused event, by type and code (tests assert this stays empty). */
   readonly rejections: { type: string; code: string }[] = [];
   private tokens = new Map<string, FakeToken>();
   private refreshTokens = new Map<string, string>();
   private byEmail = new Map<string, string>();
+  private mergeIntents = new Map<string, { sourceId: string; deviceId: string; mergeId?: string; key?: string; targetId?: string }>();
+  private merges = new Map<string, { targetId: string; stats: Record<string, unknown> }>();
   private seq = 0;
   private readonly clock: () => number;
   private readonly ttl: number;
@@ -102,6 +118,8 @@ export class FakeApiServer {
   /** Devices registered with `POST /v1/devices`, by user id. */
   readonly devices = new Map<string, { pushToken: string | null; permission: string }>();
   failSyncWith: number | null;
+  failLinkedWith: number | null = null;
+  loseNextMergeResponse = false;
   /** `/v1/config` flags (tests and demos turn Phase 2 and 3 features on here). */
   flags: Record<string, unknown> = {};
   /** Phase 2 and 3 endpoints (parent mode, social, speech, voice, insights, live mocks): ./features. */
@@ -140,7 +158,10 @@ export class FakeApiServer {
     const p = u.pathname;
 
     if (method === 'POST' && p === '/v1/dev/auth/anonymous') return json(200, this.issue(this.createUser(true)));
-    if (method === 'POST' && p === '/v1/dev/auth/google') return this.google(body, bearer);
+    if (method === 'POST' && p === '/v1/dev/auth/google') return this.google(body as Partial<S['DevGoogleRequest']>, bearer);
+    // The API's local-only Sign in with Apple stand-in (not in the OpenAPI document): Google's dev
+    // flow with an Apple identity, so the iOS Apple button signs in, links and restores here too.
+    if (method === 'POST' && p === '/v1/dev/auth/apple') return this.google(body as Partial<S['DevGoogleRequest']>, bearer);
     if (method === 'POST' && p === '/v1/dev/auth/refresh') {
       const userId = this.refreshTokens.get(String(body.refresh_token ?? ''));
       const user = userId ? this.users.get(userId) : undefined;
@@ -155,6 +176,57 @@ export class FakeApiServer {
 
     const user = bearer ? this.userByToken(bearer) : null;
     if (!user) return json(401, { code: 'unauthorized' });
+
+    if (method === 'POST' && p === '/v1/auth/linked') {
+      if (this.failLinkedWith) return json(this.failLinkedWith, { code: 'unavailable' });
+      if (user.isAnonymous) return json(403, { code: 'sign_in_required' });
+      if (!(init.headers?.['Idempotency-Key'] ?? init.headers?.['idempotency-key'])) return json(422, { code: 'idempotency_key_required' });
+      user.signedUpAt ??= this.clock();
+      return json(200, { profile: this.state(user).profile, consent_needed: false, show_shared_phone_check: false });
+    }
+
+    if (method === 'POST' && p === '/v1/account/merge-intents') {
+      if (!user.isAnonymous) return json(409, { code: 'not_a_guest' });
+      const intent = `merge-intent-${fakeUuid(++this.seq)}`;
+      const deviceId = init.headers?.['x-device-id'] ?? init.headers?.['X-Device-Id'] ?? '';
+      this.mergeIntents.set(intent, { sourceId: user.id, deviceId });
+      return json(200, { merge_intent: intent, expires_at: new Date(this.clock() + 600_000).toISOString() });
+    }
+    if (method === 'POST' && p === '/v1/account/merges') {
+      const intent = this.mergeIntents.get(String(body.merge_intent ?? ''));
+      const deviceId = init.headers?.['x-device-id'] ?? init.headers?.['X-Device-Id'] ?? '';
+      const key = init.headers?.['idempotency-key'] ?? init.headers?.['Idempotency-Key'] ?? '';
+      if (user.isAnonymous || !intent || !key || intent.deviceId !== deviceId) return json(409, { code: 'merge_intent_invalid' });
+      if (intent.mergeId) {
+        if (intent.key !== key || intent.targetId !== user.id) return json(410, { code: 'merge_intent_invalid' });
+        return json(202, { merge_id: intent.mergeId, status: 'queued' });
+      }
+      const guest = this.users.get(intent.sourceId);
+      if (!guest || !guest.isAnonymous || guest.id === user.id) return json(409, { code: 'source_not_guest' });
+      if (this.guardianOnly.has(user.id) && body.convert_guardian !== true) {
+        return json(409, { status: 409, type: 'account_is_guardian', title: 'Parent account', code: 'account_is_guardian' });
+      }
+      if (body.convert_guardian === true) this.guardianOnly.delete(user.id);
+      const lessons = guest.events.filter((event) => event.type === 'lesson_completed').length;
+      if (body.include_progress !== false) for (const event of guest.events) {
+        if (!user.eventIds.has(event.event_id)) { user.events.push(event); user.eventIds.add(event.event_id); }
+      }
+      user.stateVersion = ++this.seq;
+      this.users.delete(guest.id);
+      const mergeId = fakeUuid(++this.seq);
+      intent.mergeId = mergeId;
+      intent.key = key;
+      intent.targetId = user.id;
+      this.merges.set(mergeId, { targetId: user.id, stats: { lessons_added: lessons } });
+      if (this.loseNextMergeResponse) { this.loseNextMergeResponse = false; return json(503, { code: 'unavailable' }); }
+      return json(202, { merge_id: mergeId, status: 'queued' });
+    }
+    if (method === 'GET' && p.startsWith('/v1/account/merges/')) {
+      const mergeId = p.slice('/v1/account/merges/'.length);
+      const merge = this.merges.get(mergeId);
+      if (!merge || merge.targetId !== user.id) return json(404, { code: 'merge_not_found' });
+      return json(200, { merge_id: mergeId, status: 'done', include_progress: true, attempts: 1, failure_code: null, stats: merge.stats, created_at: new Date(this.clock()).toISOString(), finished_at: new Date(this.clock()).toISOString() });
+    }
 
     if (p.startsWith('/v1/sync/') && this.failSyncWith) return json(this.failSyncWith, { code: 'unavailable' });
     if (method === 'POST' && p === '/v1/sync/events') return this.events(user, body);
@@ -219,7 +291,13 @@ export class FakeApiServer {
       const text = sse('delta', { text: `[fake] ${String(body.text ?? '')}` }) + sse('quota', { used: 0, limit: null, remaining: null, unlimited: true }) + sse('done', {});
       return raw(200, text, 'text/event-stream');
     }
-    const feature = await this.features.route({ method, path: p, url: u, body, user });
+    // A `/duel/{code}` link (SOC-20). The fake's duels carry no share code, so a duel's id is its code.
+    const duelCode = method === 'GET' ? /^\/v1\/duels\/code\/([^/]+)$/.exec(p) : null;
+    if (duelCode) {
+      const found = await this.features.route({ method, path: `/v1/duels/${duelCode[1]}`, url: u, body, user, headers: init.headers });
+      return found && found.status !== 404 ? found : json(404, { code: 'duel_not_found' });
+    }
+    const feature = await this.features.route({ method, path: p, url: u, body, user, headers: init.headers });
     if (feature) return feature;
     return json(404, { code: 'not_found' });
   }
@@ -245,7 +323,7 @@ export class FakeApiServer {
     return json(200, { status: 'applied' });
   }
 
-  private google(body: Record<string, unknown>, bearer: string | null): HttpResponse {
+  private google(body: Partial<S['DevGoogleRequest']>, bearer: string | null): HttpResponse {
     const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
     const name = typeof body.name === 'string' ? body.name.trim() : '';
     if (!email.includes('@')) return json(400, { code: 'invalid_credentials' });
@@ -284,6 +362,7 @@ export class FakeApiServer {
       stateVersion: ++this.seq,
       entitlement: { plan: 'free', pro_until: null, status: 'active' },
       introUsed: false,
+      signedUpAt: null,
       sections: {},
       createdAt: this.clock(),
     };
@@ -313,14 +392,14 @@ export class FakeApiServer {
     return user;
   }
 
-  private issue(user: FakeUser) {
+  private issue(user: FakeUser): S['DevSession'] {
     const exp = Math.floor(this.clock() / 1000) + this.ttl;
     const claims = { sub: user.id, role: 'authenticated', aud: 'authenticated', is_anonymous: user.isAnonymous, exp, amr: [{ method: user.isAnonymous ? 'anonymous' : 'oauth' }] };
     const access = `fakehdr.${b64url(JSON.stringify(claims))}.fakesig${++this.seq}`;
     const refresh = `fake-refresh-${this.seq}`;
     this.tokens.set(access, { userId: user.id, expiresAt: exp });
     this.refreshTokens.set(refresh, user.id);
-    return { access_token: access, token_type: 'bearer', expires_in: this.ttl, refresh_token: refresh, user: { id: user.id, is_anonymous: user.isAnonymous } };
+    return { access_token: access, token_type: 'bearer', expires_in: this.ttl, expires_at: exp, refresh_token: refresh, user: { id: user.id, is_anonymous: user.isAnonymous, email: user.email } };
   }
 
   private events(user: FakeUser, body: Record<string, unknown>): HttpResponse {
@@ -428,6 +507,9 @@ export class FakeApiServer {
     const dailyGoal = Number(last('daily_goal') ?? 10);
     const settings = user.events.filter((e) => e.type === 'settings_changed') as WireEvent<'settings_changed'>[];
     const locale = [...settings].reverse().find((s) => s.payload.key === 'content_locale')?.payload.value;
+    // The API upserts each `settings_changed` key into `profiles.settings`; the last answer wins.
+    const prefs: Record<string, unknown> = {};
+    for (const s of settings) prefs[s.payload.key] = s.payload.value;
     return {
       id: user.id,
       display_name: user.displayName,
@@ -437,6 +519,7 @@ export class FakeApiServer {
       exam_profile_ids: goals.filter((g) => g !== 'school' && g !== 'curious'),
       daily_goal_minutes: Number.isFinite(dailyGoal) ? dailyGoal : 10,
       timezone: tz,
+      settings: prefs,
     };
   }
 
@@ -466,21 +549,31 @@ export class FakeApiServer {
   }
 
   private topics(user: FakeUser): TopicProgress[] {
-    const out = new Map<string, TopicProgress>();
+    const rows: Record<string, TopicMarkRow> = {};
+    const ctx: TopicMarkContext = { chapterTopics: {}, subjectTopics: {}, checks: {}, placements: {} };
+    const chapters: Record<string, string[]> = {};
+    const subjects: Record<string, string[]> = {};
+    const repo = new ContentRepo(seedPacks);
+    for (const manifest of seedPacks.en.pack.manifests) {
+      for (const subject of repo.subjects('en', manifest.exam_profile)) {
+        subjects[subject.id] = [...new Set([...(subjects[subject.id] ?? []), ...subject.chapters.flatMap((c) => c.topics.map((t) => t.id))])];
+        for (const chapter of subject.chapters) chapters[chapter.id] = chapter.topics.map((t) => t.id);
+      }
+    }
+    ctx.chapterTopics = chapters;
+    ctx.subjectTopics = subjects;
     for (const e of user.events) {
       if (e.type === 'lesson_started') {
         const p = (e as WireEvent<'lesson_started'>).payload;
         if (p.mode === 'quick_check') continue;
-        if (!out.has(p.topic_id)) out.set(p.topic_id, { topic_id: p.topic_id, status: 'in_progress', percent: 0 });
+        if (!rows[p.topic_id]) rows[p.topic_id] = { status: 'in_progress', learned_via: null };
       }
-      if (e.type === 'lesson_completed') {
-        const p = (e as WireEvent<'lesson_completed'>).payload;
-        if (p.mode === 'quick_check') continue;
-        // The real server knows each bite; the fake marks the topic learned on its first completion.
-        out.set(p.topic_id, { topic_id: p.topic_id, status: 'learned', percent: 100, learned_via: 'lesson' });
+      if (e.type === 'lesson_completed' || e.type === 'topic_tested_out' || e.type === 'topic_test_out_undone' || e.type === 'chapter_reset' || e.type === 'placement_checked') {
+        // The real server tracks lesson bites; this fake marks the first completion as learned.
+        applyTopicMark(rows, e as TopicMarkEvent, ctx);
       }
     }
-    return [...out.values()];
+    return Object.entries(rows).map(([topic_id, row]) => ({ topic_id, ...row, percent: row.status === 'learned' ? 100 : 0 }));
   }
 
   private config() {
@@ -601,25 +694,4 @@ function b64url(text: string): string {
     if (i + 2 < bytes.length) out += alphabet[n & 63]!;
   }
   return out;
-}
-
-export function raw(status: number, text: string, contentType: string): HttpResponse {
-  return {
-    status,
-    ok: status >= 200 && status < 300,
-    json: async () => JSON.parse(text) as unknown,
-    text: async () => text,
-    headers: { get: (n: string) => (n.toLowerCase() === 'content-type' ? contentType : null) },
-  };
-}
-
-export function json(status: number, data: unknown): HttpResponse {
-  const text = JSON.stringify(data);
-  return {
-    status,
-    ok: status >= 200 && status < 300,
-    json: async () => JSON.parse(text) as unknown,
-    text: async () => text,
-    headers: { get: (n: string) => (n.toLowerCase() === 'content-type' ? 'application/json' : null) },
-  };
 }

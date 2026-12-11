@@ -2,7 +2,7 @@ import { ContentError } from '@smriti/app-core';
 import type { IconName } from '@smriti/tokens/ui';
 import { Banner, Button, Chip, Icon, PressableScale, ProgressBar, Sheet, Switch, Text, useTheme } from '@smriti/ui-native';
 import { useQuery } from '@tanstack/react-query';
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
@@ -11,6 +11,7 @@ import type { ChapterView, ContentLocale, SubjectView, TopicView } from '../cont
 import { checkItemCount, checkMinutes, testOutQuestions } from '../services/checks';
 import { useApp, useQueryScope, useT, useUiState } from '../services/context';
 import { fetchPracticeHub, practiceKeys } from '../services/practice';
+import { useOnline } from './hooks';
 
 /**
  * LRN-02's sheets: LRN-06 (chapter test), LRN-15 (download for offline), the reset confirm (X13)
@@ -178,7 +179,7 @@ export function DownloadSheet({
   const app = useApp();
   const t = useT();
   const locale = useUiState((s) => s.locale);
-  const online = useUiState(() => app.deps.network.isOnline());
+  const online = useOnline();
   const downloads = app.deps.downloads ?? null;
   const exam = app.examProfileId();
   const [scope, setScope] = useState<'chapter' | 'subject'>('chapter');
@@ -191,6 +192,13 @@ export function DownloadSheet({
   const [tick, setTick] = useState(0);
   const cancel = useRef({ cancelled: false });
   const locales = useMemo<ContentLocale[]>(() => (both ? [locale, otherLocale(locale)] : [locale]), [both, locale]);
+
+  useEffect(() => {
+    if (!open) return;
+    // The sheet starts from ME-21's saved preferences and writes changes back to them.
+    setWifiOnly(app.ui.getState().downloadWifiOnly);
+    setBoth(app.ui.getState().downloadBothLanguages);
+  }, [open, app]);
 
   useEffect(() => {
     if (!open || !downloads) return;
@@ -253,6 +261,15 @@ export function DownloadSheet({
   };
 
   const size = (bytes: number) => megabytesLabel(bytes);
+  /** Both switches persist to ME-21's preferences, so the next download starts from them. */
+  const saveWifi = (v: boolean) => {
+    setWifiOnly(v);
+    void app.savePrefs({ downloadWifiOnly: v });
+  };
+  const saveBoth = (v: boolean) => {
+    setBoth(v);
+    void app.savePrefs({ downloadBothLanguages: v });
+  };
   const footer =
     phase === 'downloading' ? (
       <View style={styles.gap}>
@@ -298,12 +315,15 @@ export function DownloadSheet({
         />
         {builtIn ? <Chip icon="CheckCircle" tone="success" label={t('learn:LRN-15.built_in')} testID="download-state-built-in" /> : null}
         {downloaded ? <Chip icon="CloudCheck" tone="success" label={t('learn:LRN-15.downloaded_chip')} testID="download-state-downloaded" /> : null}
-        <Switch label={t('learn:LRN-15.wi_fi')} checked={wifiOnly} onCheckedChange={setWifiOnly} testID="download-wifi-only" />
-        <Switch label={t('learn:LRN-15.language', { other_language: otherLocale(locale) === 'en' ? t('learn:LRN-15.language_names.1') : t('learn:LRN-15.language_names.2') })} checked={both} onCheckedChange={setBoth} testID="download-both-languages" />
+        <Switch label={t('learn:LRN-15.wi_fi')} checked={wifiOnly} onCheckedChange={saveWifi} testID="download-wifi-only" />
+        <Switch label={t('learn:LRN-15.language', { other_language: otherLocale(locale) === 'en' ? t('learn:LRN-15.language_names.1') : t('learn:LRN-15.language_names.2') })} checked={both} onCheckedChange={saveBoth} testID="download-both-languages" />
         {usage ? (
-          <Text variant="caption" tone="muted" numeric testID="download-storage">
-            {t('learn:LRN-15.storage.1', { x: `${size(usage.total)} MB`, y: `${size(usage.limit)} MB` })}
-          </Text>
+          <>
+            <Text variant="caption" tone="muted" numeric testID="download-storage">
+              {t('learn:LRN-15.storage.1', { x: `${size(usage.total)} MB`, y: `${size(usage.limit)} MB` })}
+            </Text>
+            {phase !== 'downloading' ? <Button variant="ghost" label={t('learn:LRN-15.storage.2')} onPress={() => { onOpenChange(false); router.push('/downloads' as Href); }} testID="download-manage" /> : null}
+          </>
         ) : null}
         {unavailable && !builtIn ? <Banner tone="info" icon="WifiSlash" text={t('learn:LRN-15.offline')} testID="download-offline" /> : null}
         {phase === 'waiting' ? <Banner tone="info" icon="WifiSlash" text={t('learn:LRN-15.waiting')} testID="download-waiting" /> : null}

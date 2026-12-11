@@ -32,8 +32,8 @@
               "kind": "formula",
               "intrinsic_depth": 3,
               "summary": {
-                "en": "The centre of mass is the mass-weighted average position, $R = \\Sigma m_{i}r_{i}/M$, and for a continuous body $R = \\int r dm/M$.",
-                "hi": "द्रव्यमान केंद्र द्रव्यमान-भारित औसत स्थिति है, $R = \\Sigma m_{i}r_{i}/M$, और संतत पिंड के लिए $R = \\int r dm/M$।"
+                "en": "The centre of mass is the mass-weighted average position, $\\vec{R} = \\Sigma m_{i}\\vec{r}_{i}/M$, and for a continuous body $\\vec{R} = \\int \\vec{r}\\,dm/M$.",
+                "hi": "द्रव्यमान केंद्र द्रव्यमान-भारित औसत स्थिति है, $\\vec{R} = \\Sigma m_{i}\\vec{r}_{i}/M$, और संतत पिंड के लिए $\\vec{R} = \\int \\vec{r}\\,dm/M$।"
               },
               "key_points": [
                 {
@@ -85,8 +85,8 @@
               "kind": "formula",
               "intrinsic_depth": 2,
               "summary": {
-                "en": "The vector product $A\\times B$ has magnitude $AB \\sin \\theta$ and direction given by the right-hand rule, perpendicular to both vectors.",
-                "hi": "सदिश गुणनफल $A\\times B$ का परिमाण $AB \\sin \\theta$ होता है और इसकी दिशा दाहिने हाथ के नियम से दोनों सदिशों के लंबवत होती है।"
+                "en": "The vector product $\\vec{A}\\times\\vec{B}$ has magnitude $AB \\sin \\theta$ and direction given by the right-hand rule, perpendicular to both vectors.",
+                "hi": "सदिश गुणनफल $\\vec{A}\\times\\vec{B}$ का परिमाण $AB \\sin \\theta$ होता है और इसकी दिशा दाहिने हाथ के नियम से दोनों सदिशों के लंबवत होती है।"
               },
               "key_points": [
                 {
@@ -94,8 +94,8 @@
                   "hi": "एकांक सदिशों के सारणिक से सदिश गुणनफल निकालिए।"
                 },
                 {
-                  "en": "State that $A\\times B = -B\\times A$ and that the product is zero for parallel vectors.",
-                  "hi": "बताइए कि $A\\times B = -B\\times A$ और समांतर सदिशों के लिए गुणनफल शून्य होता है।"
+                  "en": "State that $\\vec{A}\\times\\vec{B} = -\\vec{B}\\times\\vec{A}$ and that the product is zero for parallel vectors.",
+                  "hi": "बताइए कि $\\vec{A}\\times\\vec{B} = -\\vec{B}\\times\\vec{A}$ और समांतर सदिशों के लिए गुणनफल शून्य होता है।"
                 }
               ],
               "prerequisites": [
@@ -134,8 +134,8 @@
               "kind": "definition",
               "intrinsic_depth": 2,
               "summary": {
-                "en": "In rotation about a fixed axis every particle moves in a circle with the same angular velocity $\\omega$, and its linear velocity is $v = \\omega \\times r$.",
-                "hi": "किसी अचल अक्ष के परितः घूर्णन में हर कण एक ही कोणीय वेग $\\omega$ से वृत्त में चलता है, और उसका रेखीय वेग $v = \\omega \\times r$ होता है।"
+                "en": "In rotation about a fixed axis every particle moves in a circle with the same angular velocity $\\omega$, and its linear velocity is $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$.",
+                "hi": "किसी अचल अक्ष के परितः घूर्णन में हर कण एक ही कोणीय वेग $\\omega$ से वृत्त में चलता है, और उसका रेखीय वेग $\\vec{v} = \\vec{\\omega} \\times \\vec{r}$ होता है।"
               },
               "key_points": [
                 {
@@ -183,8 +183,8 @@
               "kind": "formula",
               "intrinsic_depth": 3,
               "summary": {
-                "en": "Torque $\\tau = r \\times F$ measures the turning effect of a force about a point; its magnitude is the force times the perpendicular distance from the axis.",
-                "hi": "बल आघूर्ण $\\tau = r \\times F$ किसी बिंदु के परितः बल के घुमाने के प्रभाव को मापता है; इसका परिमाण बल और अक्ष से लंबवत दूरी का गुणनफल है।"
+                "en": "Torque $\\vec{\\tau} = \\vec{r} \\times \\vec{F}$ measures the turning effect of a force about a point; its magnitude is the force times the perpendicular distance from the axis.",
+                "hi": "बल आघूर्ण $\\vec{\\tau} = \\vec{r} \\times \\vec{F}$ किसी बिंदु के परितः बल के घुमाने के प्रभाव को मापता है; इसका परिमाण बल और अक्ष से लंबवत दूरी का गुणनफल है।"
               },
               "key_points": [
                 {
@@ -215,8 +215,8 @@
               "kind": "formula",
               "intrinsic_depth": 3,
               "summary": {
-                "en": "Angular momentum $L = r \\times p$ obeys $\\tau = dL/dt$, so with no external torque it is conserved; for a rigid body about a fixed axis $L = I\\omega$.",
-                "hi": "कोणीय संवेग $L = r \\times p$, $\\tau = dL/dt$ का पालन करता है, इसलिए बाह्य बल आघूर्ण न होने पर यह संरक्षित रहता है; अचल अक्ष के परितः दृढ़ पिंड के लिए $L = I\\omega$।"
+                "en": "Angular momentum $\\vec{L} = \\vec{r} \\times \\vec{p}$ obeys $\\vec{\\tau} = d\\vec{L}/dt$, so with no external torque it is conserved; for a rigid body about a fixed axis $L = I\\omega$.",
+                "hi": "कोणीय संवेग $\\vec{L} = \\vec{r} \\times \\vec{p}$, $\\vec{\\tau} = d\\vec{L}/dt$ का पालन करता है, इसलिए बाह्य बल आघूर्ण न होने पर यह संरक्षित रहता है; अचल अक्ष के परितः दृढ़ पिंड के लिए $L = I\\omega$।"
               },
               "key_points": [
                 {
@@ -516,6 +516,6 @@
   ],
   "authored_by": "skill:syllabus-mapper",
   "reviewed_by": null,
-  "updated": "2026-10-30",
+  "updated": "2026-11-01",
   "notes": "NCERT class 11. Chapter name in Hindi: NCERT Hindi-medium contents page. Topic names in Hindi taken from the NCERT Hindi-medium contents: vector-product (§6.5, khph1 contents prelims p.xiv), angular-velocity (§6.6, khph1 contents prelims p.xiv), rigid-equilibrium (§6.8, khph1 contents prelims p.xiv), moment-of-inertia-topic (§6.9, khph1 contents prelims p.xiv). Other topic, subtopic and concept text is written by skill:syllabus-mapper from the cited NCERT chapter and translated into Hindi. The NCERT section each concept teaches is recorded in coverage/inventory/phy/rotational-motion.json."
 }

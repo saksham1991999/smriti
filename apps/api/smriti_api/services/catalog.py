@@ -286,14 +286,30 @@ async def get_manifest(
     )
 
 
-def resolve_local_file(settings: Settings, rel_path: str) -> Path:
-    """A file under CONTENT_LOCAL_DIR, local/test only, with path traversal refused."""
+def resolve_local_file(settings: Settings, rel_path: str) -> Path | str:
+    """A file under CONTENT_LOCAL_DIR, local/test only, with path traversal refused.
+
+    A file the local publish does not have (approved media lives only in R2) is the CDN URL
+    to redirect to when CDN_BASE_URL is set: media at ``/{key}``, content at ``/c/{key}``,
+    as the CDN Worker maps them (tools/deploy/src/cdn.ts).
+    """
     if not (settings.is_dev and settings.content_local_dir):
         raise ApiError(404, "not_found", "Not found")
     root = Path(settings.content_local_dir).resolve()
     if "\x00" in rel_path or rel_path.startswith("/"):
         raise ApiError(404, "not_found", "Not found")
     path = (root / rel_path).resolve()
-    if not path.is_relative_to(root) or not path.is_file():
+    if not path.is_relative_to(root):
         raise ApiError(404, "not_found", "Not found")
-    return path
+    if path.is_file():
+        return path
+    key = path.relative_to(root).as_posix()
+    if settings.cdn_base_url:
+        base = settings.cdn_base_url.rstrip("/")
+        return f"{base}/{key}" if key.startswith(("assets/", "sims/")) else f"{base}/c/{key}"
+    raise ApiError(
+        404,
+        "content_file_missing",
+        "Not in the local content publish",
+        detail=f"{key} is not in CONTENT_LOCAL_DIR; set CDN_BASE_URL to fetch it from the CDN",
+    )

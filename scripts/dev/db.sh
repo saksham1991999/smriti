@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Local Postgres 16 + Redis for Smriti development (docs/TRD.md §17 "local").
+# Local Postgres (16 or later) + Redis for Smriti development (docs/TRD.md §17 "local").
 #
 #   scripts/dev/db.sh up      start Postgres (port 54322) and Redis (port 56379); create the DBs on first run
 #   scripts/dev/db.sh reset   drop and recreate `smriti` and `smriti_test`, apply every migration and the seed
@@ -11,6 +11,9 @@
 # REDIS_PORT (CI's containers) instead of starting local ones; `up` and `reset` then only
 # build the databases. PGBIN must hold psql (for example PGBIN=/usr/bin).
 #
+# PGBIN, when unset, is `pg_config --bindir`, then Homebrew's postgresql@17, then Debian's
+# Postgres 16; the first that holds pg_ctl wins.
+#
 # There is no Supabase stack here, so supabase/local/*.sql adds the Supabase roles and a
 # small `auth` schema shim before the migrations run. Those files never go to production.
 set -euo pipefail
@@ -21,7 +24,15 @@ PGDATA="$DEV/pg"
 PGRUN="$DEV/run"
 PGLOG="$DEV/postgres.log"
 REDIS_DIR="$DEV/redis"
-PGBIN="${PGBIN:-/usr/lib/postgresql/16/bin}"
+if [ -z "${PGBIN:-}" ]; then
+  PGBIN=/usr/lib/postgresql/16/bin
+  for dir in "$(pg_config --bindir 2>/dev/null)" /opt/homebrew/opt/postgresql@17/bin; do
+    if [ -n "$dir" ] && [ -x "$dir/pg_ctl" ]; then
+      PGBIN="$dir"
+      break
+    fi
+  done
+fi
 PGPORT="${PGPORT:-54322}"
 REDIS_PORT="${REDIS_PORT:-56379}"
 # SMRITI_DB_NAME lets two worktrees share one Postgres without dropping each other's databases

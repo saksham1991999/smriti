@@ -10,19 +10,26 @@ import {
   SoftPromptBudget,
   SrsScheduler,
   SyncClient,
+  UUID_RE,
   createAppStore,
   createIdGenerator,
+  createPlanStore,
   hydrateAppStore,
+  localDate,
+  planHttpApi,
   realScheduler,
   silentLogger,
   type AppStore,
   type AuthClient,
+  type AuthSession,
   type Fetch,
   type Logger,
   type NewOutboxRow,
+  type PlanStore,
   type StorageTables,
   type SyncEventPayloads,
   type SyncEventType,
+  supabaseConfig,
 } from "@smriti/app-core";
 import {
   AnalyticsClient,
@@ -53,20 +60,26 @@ import {
   type RequestInterceptor,
 } from "../platform/web";
 import { createApi, type Api } from "../lib/api";
-import { createApiClient, type ApiClient } from "@smriti/api-client";
+import { createApiClient, unwrap, type ApiClient, type Schemas } from "@smriti/api-client";
 import { createBillingProvider, type BillingProvider } from "../lib/billing";
 import { contentBase } from "../lib/content";
+import { createWebMergeAccount, type WebMergeAccount } from "../lib/mergeAccount";
+import { localPlanInput, watchPlanDay } from "../lib/plan";
 
 export interface Services {
   env: ClientEnv;
   variant: Variant;
+  deviceId: string;
   flags: Flags;
   storage: DexieStorage;
   kv: LocalStorageKeyValueStore;
   outbox: Outbox;
   sync: SyncClient;
   auth: AuthClient;
+  merge: WebMergeAccount;
   store: AppStore;
+  /** Today's plan (HOME-02, HOME-03): the server's, else the device's (app-core planService). */
+  planStore: PlanStore;
   analytics: AnalyticsClient;
   analyticsTransport: Transport;
   /** Our small REST helper (billing and account routes not in the OpenAPI document yet). */
@@ -100,6 +113,10 @@ export interface Services {
   ): Promise<void>;
   /** Makes sure there is a guest or signed-in session; never blocks the UI on failure. */
   ensureSession(): Promise<void>;
+  prepareLinkFinalisation(userId: string): Promise<void>;
+  finalisePendingLink(session: AuthSession): Promise<Schemas["LinkedResponse"] | null>;
+  pendingConsentUser(): Promise<string | null>;
+  acknowledgeConsentPrompt(userId: string): Promise<void>;
   /** Pull the full server state into storage and the store. */
   refreshState(full?: boolean): Promise<void>;
 }
@@ -110,6 +127,86 @@ const devLogger: Logger = {
   warn: (m, f) => console.warn(`[smriti] ${m}`, f ?? ""),
   error: (m, f) => console.error(`[smriti] ${m}`, f ?? ""),
 };
+
+interface TurnstileApi {
+  render(
+    el: HTMLElement,
+    o: {
+      sitekey: string;
+      action: string;
+      appearance: "interaction-only";
+      callback: (token: string) => void;
+      "error-callback": () => boolean;
+      "timeout-callback": () => void;
+    },
+  ): string | undefined;
+  remove(widgetId: string): void;
+}
+let turnstileScript: Promise<TurnstileApi> | null = null;
+
+/** Cloudflare Turnstile's script, loaded once and only when VITE_TURNSTILE_SITE_KEY is set. */
+function loadTurnstile(): Promise<TurnstileApi> {
+  turnstileScript ??= new Promise<TurnstileApi>((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+    script.async = true;
+    const fail = () => {
+      script.remove();
+      turnstileScript = null;
+      reject(new AuthError("network", "captcha unavailable"));
+    };
+    script.onerror = fail;
+    script.onload = () => {
+      const api = (window as Window & { turnstile?: TurnstileApi }).turnstile;
+      if (api) resolve(api);
+      else fail();
+    };
+    document.head.appendChild(script);
+  });
+  return turnstileScript;
+}
+
+/**
+ * A Turnstile token for the guest sign-in (Supabase captcha, DEPLOY.md §3.6). The widget stays
+ * hidden unless Cloudflare needs a tap; then it shows at the bottom of the page.
+ */
+async function captchaToken(siteKey: string): Promise<string> {
+  const box = document.createElement("div");
+  // Above the tab bar on phones, where the toasts sit (RootLayout).
+  box.className = "fixed inset-x-0 bottom-[96px] z-50 flex justify-center px-4 md:bottom-6";
+  document.body.appendChild(box);
+  let widget: string | undefined;
+  let api: TurnstileApi | undefined;
+  try {
+    api = await loadTurnstile();
+    const turnstile = api;
+    return await new Promise<string>((resolve, reject) => {
+      const fail = () => reject(new AuthError("unknown", "captcha failed"));
+      const timer = setTimeout(fail, 120_000);
+      widget = turnstile.render(box, {
+        sitekey: siteKey,
+        action: "guest_sign_in",
+        appearance: "interaction-only",
+        callback: (token) => {
+          clearTimeout(timer);
+          resolve(token);
+        },
+        "error-callback": () => {
+          clearTimeout(timer);
+          fail();
+          return true;
+        },
+        "timeout-callback": () => {
+          clearTimeout(timer);
+          fail();
+        },
+      });
+    });
+  } finally {
+    if (api && widget) api.remove(widget);
+    box.remove();
+  }
+}
 
 export interface CreateServicesOptions {
   interceptor?: RequestInterceptor;
@@ -126,6 +223,13 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
   let flags = createFlags();
   const kv = new LocalStorageKeyValueStore();
   const storage = new DexieStorage(opts.dbName ?? "smriti-local");
+  const installId = await storage.transaction(async (tx) => {
+    const saved = await tx.session_state.get("device.id");
+    const candidate = typeof saved?.data === "string" ? saved.data : deviceId();
+    const id = UUID_RE.test(candidate) ? candidate : crypto.randomUUID();
+    await tx.session_state.put({ key: "device.id", data: id, updated_at: new Date().toISOString() });
+    return id;
+  });
   const fetchImpl = createFetch(opts.interceptor);
   const network = new BrowserNetwork();
   const clock = () => Date.now();
@@ -134,10 +238,10 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
   const outbox = new Outbox({ crypto: globalThis.crypto, clock, timeZone });
 
   let auth: AuthClient;
-  if (env.AUTH_MODE === "supabase" && env.SUPABASE_URL && env.SUPABASE_ANON_KEY) {
+  const sb = supabaseConfig(env);
+  if (sb) {
     auth = new LazySupabaseAuthClient({
-      url: env.SUPABASE_URL,
-      anonKey: env.SUPABASE_ANON_KEY,
+      ...sb,
       storage: kv,
       storageKey: "smriti-web-auth",
       detectSessionInUrl: true,
@@ -160,7 +264,7 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
       getAccessToken: () => auth.getAccessToken(),
       refresh: async () => (await auth.refreshSession())?.accessToken ?? null,
     },
-    deviceId: deviceId(),
+    deviceId: installId,
     variant: variant.id,
     scheduler: realScheduler,
     clock,
@@ -180,7 +284,7 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
     baseUrl: env.API_BASE_URL,
     getAccessToken: () => auth.getAccessToken(),
     appVariant: variant.id,
-    deviceId: deviceId(),
+    deviceId: installId,
     platform: "web",
     fetch: requestFetch(opts.interceptor),
   });
@@ -197,6 +301,42 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
       })
     : new MemoryTransport();
   const newId = createIdGenerator(globalThis.crypto, clock);
+  const pendingLinkKey = "auth.pending-link.v1";
+  const pendingConsentKey = "auth.pending-consent.v1";
+  let finalisation: Promise<Schemas["LinkedResponse"] | null> | null = null;
+  let retryTimer: ReturnType<typeof setTimeout> | null = null;
+  const finalisePendingLink = (session: AuthSession): Promise<Schemas["LinkedResponse"] | null> => {
+    if (finalisation) return finalisation;
+    const task = (async () => {
+      try {
+        const raw = await kv.get(pendingLinkKey);
+        if (!raw || session.user.isAnonymous || !network.isOnline()) return null;
+        const pending = JSON.parse(raw) as { userId?: string; key?: string };
+        if (pending.userId !== session.user.id || !pending.key) return null;
+        const capturedClient = createApiClient({
+          baseUrl: env.API_BASE_URL, getAccessToken: async () => session.accessToken,
+          appVariant: variant.id, deviceId: installId, platform: "web", fetch: requestFetch(opts.interceptor),
+        });
+        const result = await unwrap(capturedClient.POST("/v1/auth/linked", { body: {}, params: { header: { "Idempotency-Key": pending.key } } }));
+        if (result.consent_needed && await kv.get(pendingLinkKey) === raw) {
+          await kv.set(pendingConsentKey, session.user.id);
+          if (await kv.get(pendingLinkKey) === raw) window.dispatchEvent(new Event("smriti:guardian-consent-needed"));
+          else if (await kv.get(pendingConsentKey) === session.user.id) await kv.delete(pendingConsentKey);
+        }
+        if (await kv.get(pendingLinkKey) === raw) await kv.delete(pendingLinkKey);
+        return result;
+      } catch {
+        logger.warn("auth.linked_finalise_failed", { code: "linked" });
+        if (!retryTimer) retryTimer = setTimeout(() => {
+          retryTimer = null;
+          void auth.getSession().then((current) => current && finalisePendingLink(current)).catch(() => undefined);
+        }, 30_000);
+        return null;
+      }
+    })();
+    finalisation = task.finally(() => { finalisation = null; });
+    return finalisation;
+  };
   const analytics = new AnalyticsClient({
     transport: analyticsTransport,
     clock,
@@ -223,6 +363,27 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
     },
   });
 
+  const planStore = createPlanStore({
+    api: planHttpApi({
+      fetch: fetchImpl,
+      baseUrl: env.API_BASE_URL,
+      tokens: { getAccessToken: () => auth.getAccessToken() },
+      headers: () => ({ "X-App-Variant": variant.id, "X-Device-Id": installId, "X-Platform": "web" }),
+    }),
+    storage,
+    today: () => localDate(Date.now(), timeZone()),
+    clock,
+    isOnline: () => network.isOnline(),
+    newId,
+    localInput: () => localPlanInput(),
+    onChangeSent: (kind, minutes) => analytics.track("plan_changed", { change_kind: kind, minutes }),
+    logger,
+  });
+  network.subscribe((online) => {
+    if (online) void planStore.getState().flushPendingChanges();
+  });
+  if (typeof document !== "undefined") watchPlanDay(planStore);
+
   let flushTimer: ReturnType<typeof setTimeout> | null = null;
   const scheduleFlush = () => {
     if (flushTimer) clearTimeout(flushTimer);
@@ -232,13 +393,16 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
   const services: Services = {
     env,
     variant,
+    deviceId: installId,
     flags,
     storage,
     kv,
     outbox,
     sync,
     auth,
+    get merge() { return merge; },
     store,
+    planStore,
     analytics,
     analyticsTransport,
     api,
@@ -271,8 +435,13 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
       scheduleFlush();
     },
     async ensureSession() {
+      if (await merge.hasPending()) {
+        void merge.recover().catch(() => undefined);
+        return;
+      }
       const existing = await auth.getSession().catch(() => null);
       if (existing) {
+        if (!existing.user.isAnonymous) void finalisePendingLink(existing);
         store
           .getState()
           .setSession({
@@ -283,7 +452,9 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
         return;
       }
       try {
-        const s = await auth.signInAnonymously();
+        // Without a site key (local, e2e) nothing loads and the sign-in sends no token.
+        const key = env.TURNSTILE_SITE_KEY;
+        const s = await auth.signInAnonymously(key ? { captchaToken: await captchaToken(key) } : undefined);
         store.getState().setSession({ status: "guest", userId: s.user.id, isGuest: true });
         void sync.resume();
       } catch (err) {
@@ -294,6 +465,19 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
         store.getState().setSession({ status: "local_guest", isGuest: true });
       }
     },
+    async prepareLinkFinalisation(userId) {
+      await kv.set(pendingLinkKey, JSON.stringify({ userId, key: newId() }));
+    },
+    finalisePendingLink,
+    async pendingConsentUser() {
+      const userId = await kv.get(pendingConsentKey);
+      if (!userId) return null;
+      const session = await auth.getSession();
+      return session && !session.user.isAnonymous && session.user.id === userId ? userId : null;
+    },
+    async acknowledgeConsentPrompt(userId) {
+      if (await kv.get(pendingConsentKey) === userId) await kv.delete(pendingConsentKey);
+    },
     async refreshState(full = false) {
       try {
         await sync.pullState({ full });
@@ -303,6 +487,11 @@ export async function createServices(opts: CreateServicesOptions = {}): Promise<
     },
   };
 
+  const merge = createWebMergeAccount(services);
   await hydrateAppStore(store, storage).catch(() => undefined);
+  if (await merge.hasPending()) {
+    await sync.pause();
+    void merge.recover().catch(() => undefined);
+  }
   return services;
 }

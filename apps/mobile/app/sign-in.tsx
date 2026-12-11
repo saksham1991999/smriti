@@ -1,3 +1,4 @@
+import { DevAuthClient, SupabaseAuthClient } from '@smriti/app-core';
 import { useAppStore } from '@smriti/app-core/react';
 import { AppleButton, Button, Chip, GoogleButton, Illustration, Text, TrustLine, useTheme } from '@smriti/ui-native';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
@@ -28,6 +29,7 @@ export default function SignIn() {
   const pet = useAppStore((s) => s.pet);
   const streak = useAppStore((s) => s.streak);
   const lessons = useUiState((s) => s.lessonsCompleted);
+  const lastAuth = useUiState((s) => s.lastAuth);
   const [busy, setBusy] = useState(false);
   const [outcome, setOutcome] = useState<LinkOutcome | null>(null);
   const [devOpen, setDevOpen] = useState(false);
@@ -35,11 +37,27 @@ export default function SignIn() {
   const [name, setName] = useState('');
   const [apple, setApple] = useState(false);
   const dev = app.deps.google.kind === 'dev';
+  const supabase = app.auth instanceof SupabaseAuthClient;
+  const devAuth = app.auth instanceof DevAuthClient;
+  // Google: the dev form on dev auth, or Supabase's system-browser flow (SmritiApp.continueWithGoogle).
+  // The native Google module is not linked (NativeGoogleSignIn always fails), so any other pairing
+  // would be a dead button.
+  const showGoogle = dev ? devAuth : supabase && Boolean(app.deps.oauthBrowser);
+  // Apple: iOS only, with an auth client that can take its token (dev Apple or Supabase).
+  const appleAuth = Platform.OS === 'ios' && (supabase || devAuth);
   const petName = pet?.name ?? '';
 
   useEffect(() => {
-    if (Platform.OS === 'ios') void app.deps.apple.isAvailable().then(setApple).catch(() => setApple(false));
-  }, [app]);
+    if (appleAuth) void app.deps.apple.isAvailable().then(setApple).catch(() => setApple(false));
+  }, [app, appleAuth]);
+
+  useEffect(() => {
+    if (lastAuth?.kind === 'restored' && (outcome === null || outcome.status === 'merge_pending')) {
+      const recovered = app.merge.consumeRecoveredCompletion();
+      if (recovered || outcome?.status === 'merge_pending') setOutcome({ status: 'restored' });
+    }
+    if ((outcome === null || outcome.status === 'merge_pending') && lastAuth?.kind === 'guardian_merge') setOutcome({ status: 'guardian_merge' });
+  }, [app, lastAuth, outcome]);
 
   const close = () => (params.from !== 'lesson_end' && router.canGoBack() ? router.back() : router.replace('/learn' as Href));
   const done = () => {
@@ -48,7 +66,7 @@ export default function SignIn() {
   };
   const run = async (fn: () => Promise<LinkOutcome>) => {
     setBusy(true);
-    const r = await fn();
+    const r = await fn().catch((): LinkOutcome => ({ status: 'error', code: 'unknown' }));
     setBusy(false);
     setOutcome(r);
   };
@@ -91,14 +109,26 @@ export default function SignIn() {
     );
   }
 
-  if (outcome?.status === 'merge_needed') {
+  if (outcome?.status === 'merge_needed' || outcome?.status === 'merge_pending' || outcome?.status === 'guardian_merge') {
+    const pending = outcome.status === 'merge_pending';
+    const guardian = outcome.status === 'guardian_merge';
     return (
-      <Screen testID="AUTH-08" footer={<Button label={t('auth:AUTH-08.great')} onPress={done} fullWidth />}>
+      <Screen testID={guardian ? 'AUTH-09' : pending ? 'AUTH-08' : 'AUTH-07'} footer={
+        <View style={styles.form}>
+          {guardian ? <>
+            <Button label={t('auth:AUTH-09.parent_secondary')} loading={busy} disabled={busy} onPress={() => void run(() => app.resolveGuardianMerge(true))} fullWidth testID="auth-09-learn" />
+            <Button label={t('auth:AUTH-09.parent_primary')} variant="secondary" disabled={busy} onPress={() => void run(() => app.resolveGuardianMerge(false))} fullWidth testID="auth-09-different" />
+          </> : <>
+            {!pending ? <Button label={t('auth:AUTH-07.yes')} loading={busy} disabled={busy} onPress={() => void run(() => app.mergeGuestProgress())} fullWidth testID="auth-07-add" /> : null}
+            <Button label={t('ui:common.back')} variant="secondary" disabled={busy} onPress={pending ? close : () => setOutcome(null)} fullWidth />
+          </>}
+        </View>
+      }>
         <Text variant="display" heading>
-          {t('auth:AUTH-08.pending_title')}
+          {t(guardian ? 'auth:AUTH-09.parent_title' : pending ? 'auth:AUTH-08.pending_title' : 'auth:AUTH-07.title')}
         </Text>
         <Text variant="body" tone="muted">
-          {t('auth:AUTH-08.pending_line')}
+          {t(guardian ? 'auth:AUTH-09.parent_body_without_count' : pending ? 'auth:AUTH-08.pending_line' : 'auth:AUTH-07.confirm_without_counts')}
         </Text>
       </Screen>
     );
@@ -111,18 +141,18 @@ export default function SignIn() {
   // Locally there is no Google: the dev form stands in for the account picker (sync contract "Dev auth").
   const devForm = (
     <View style={styles.form} testID="dev-google">
-      <Text variant="heading">{app.tPending('learn:WEB-01.dev_sign_in_title')}</Text>
+      <Text variant="heading">{app.t('learn:WEB-01.dev_sign_in_title')}</Text>
       <Text variant="caption" tone="muted">
-        {app.tPending('learn:WEB-01.dev_sign_in_body')}
+        {app.t('learn:WEB-01.dev_sign_in_body')}
       </Text>
-      <TextInput value={email} onChangeText={setEmail} autoCapitalize="none" autoComplete="email" keyboardType="email-address" placeholder={app.tPending('learn:WEB-01.dev_email')} placeholderTextColor={theme.colors.inkMuted} accessibilityLabel={app.tPending('learn:WEB-01.dev_email')} style={input} testID="dev-email" />
+      <TextInput value={email} onChangeText={setEmail} autoCapitalize="none" autoComplete="email" keyboardType="email-address" placeholder={app.t('learn:WEB-01.dev_email')} placeholderTextColor={theme.colors.inkMuted} accessibilityLabel={app.t('learn:WEB-01.dev_email')} style={input} testID="dev-email" />
       {email && !email.includes('@') ? (
         <Text variant="caption" tone="error">
-          {app.tPending('learn:WEB-01.dev_email_error')}
+          {app.t('learn:WEB-01.dev_email_error')}
         </Text>
       ) : null}
-      <TextInput value={name} onChangeText={setName} placeholder={app.tPending('learn:WEB-01.dev_name')} placeholderTextColor={theme.colors.inkMuted} accessibilityLabel={app.tPending('learn:WEB-01.dev_name')} style={input} testID="dev-name" />
-      <Button label={app.tPending('learn:WEB-01.dev_submit')} disabled={!email.includes('@')} onPress={submitDev} fullWidth testID="dev-submit" />
+      <TextInput value={name} onChangeText={setName} placeholder={app.t('learn:WEB-01.dev_name')} placeholderTextColor={theme.colors.inkMuted} accessibilityLabel={app.t('learn:WEB-01.dev_name')} style={input} testID="dev-name" />
+      <Button label={app.t('learn:WEB-01.dev_submit')} disabled={!email.includes('@')} onPress={submitDev} fullWidth testID="dev-submit" />
       <Button variant="ghost" size="sm" label={t('ui:common.back')} onPress={() => setDevOpen(false)} fullWidth />
     </View>
   );
@@ -130,8 +160,8 @@ export default function SignIn() {
     devForm
   ) : (
     <>
-      <GoogleButton loading={busy} disabled={busy} onPress={google} platform={Platform.OS === 'web' ? 'web' : Platform.OS === 'ios' ? 'ios' : 'android'} testID="google-button" />
-      {apple ? <AppleButton loading={busy} disabled={busy} onPress={() => void run(() => app.continueWithApple())} testID="apple-button" /> : null}
+      {showGoogle ? <GoogleButton loading={busy} disabled={busy} onPress={google} platform={app.deps.platform} testID="google-button" /> : null}
+      {appleAuth && apple ? <AppleButton loading={busy} disabled={busy} onPress={() => void run(() => app.continueWithApple())} testID="apple-button" /> : null}
       <Button variant="secondary" label={soft ? t('auth:AUTH-01.later') : t('auth:AUTH-02.back')} onPress={() => void later()} fullWidth testID="auth-later" />
       <TrustLine />
       <Text variant="caption" tone="muted" align="center">

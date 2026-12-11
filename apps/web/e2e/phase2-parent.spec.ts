@@ -27,6 +27,8 @@ for (const locale of ["en", "hi"] as Locale[]) {
     // Kept signed in, so the reloads below keep the grown-up's separate session.
     await page.getByTestId("parent-stay").click();
     await devGoogle(page, `parent-${locale}-${Date.now()}@example.test`, "E2E Parent");
+    // A kept sign-in offers a parent PIN (SET-13); not this test's subject.
+    await page.getByTestId("set-13-skip-pin").click();
     await expect(page).toHaveURL(/\/parent$/);
 
     // SET-14 with no children yet.

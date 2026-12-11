@@ -1,0 +1,399 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "MoSPI, Household Consumption Expenditure Survey 2023-24, press note of 27 December 2024 [facts.md S1]",
+      "url": "https://www.mospi.gov.in/sites/default/files/press_release/HCES_Press_Note_2023-24_27122024_rev.pdf",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "World Bank, Poverty and Equity Brief: India (Spring 2025), consumption Gini 25.5 for 2022-23 [facts.md S2]",
+      "url": "https://www.worldbank.org/en/country/india",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Bharti, Chancel, Piketty and Somanchi, Income and Wealth Inequality in India, 1922-2023, World Inequality Lab, March 2024 [facts.md S3]",
+      "url": "https://wid.world",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: SSC CGL and UPSC CSE General Awareness and Economy question stems (not public); fact rows checked by the video pipeline [facts.md S4]",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive written from the video content.json sections (card text, English and Hindi from the same file), the shared facts block for this topic, and new story, formula, summary and memory cards.",
+  "id": "economy.poverty-unemployment-hdi.inequality-gini:deep_dive",
+  "topic": "economy.poverty-unemployment-hdi.inequality-gini",
+  "mode": "deep_dive",
+  "estimated_minutes": 17,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.poverty-unemployment-hdi.inequality-gini.india-data.hces-consumption-gini",
+    "economy.poverty-unemployment-hdi.inequality-gini.india-data.income-wealth-inequality",
+    "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient",
+    "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve",
+    "economy.poverty-unemployment-hdi.inequality-gini.other-measures.kuznets-and-palma"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Reading the curve",
+        "hi": "वक्र पढ़ना"
+      },
+      "subtopic": "economy.poverty-unemployment-hdi.inequality-gini.lorenz",
+      "card_ids": [
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:01",
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:02",
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:03",
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:04"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Gini in one number",
+        "hi": "एक संख्या में गिनी"
+      },
+      "subtopic": "economy.poverty-unemployment-hdi.inequality-gini.lorenz",
+      "card_ids": [
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:05",
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:06",
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:07"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Inequality in India",
+        "hi": "भारत में असमानता"
+      },
+      "subtopic": "economy.poverty-unemployment-hdi.inequality-gini.india-data",
+      "card_ids": [
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:08",
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:09",
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:10",
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:11",
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:12"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Check and remember",
+        "hi": "जाँचें और याद रखें"
+      },
+      "subtopic": "economy.poverty-unemployment-hdi.inequality-gini.other-measures",
+      "card_ids": [
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:13",
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:14",
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:15",
+        "economy.poverty-unemployment-hdi.inequality-gini:dd:16"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:01",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve"
+      ],
+      "depth": 1,
+      "type": "story",
+      "title": {
+        "en": "Sharing the coins",
+        "hi": "सिक्कों का बँटवारा"
+      },
+      "body": {
+        "en": "A clay pot must share a pile of coins among a group of people. If every person gets the same, the sharing is equal. If one person takes most of the coins, the sharing is unequal. Economists need a way to measure how far a sharing is from equal.",
+        "hi": "एक मिट्टी के घड़े को सिक्कों का ढेर लोगों के एक समूह में बाँटना है। अगर हर व्यक्ति को बराबर मिले, तो बँटवारा बराबर है। अगर एक व्यक्ति ज़्यादातर सिक्के ले ले, तो बँटवारा असमान है। अर्थशास्त्रियों को यह मापने का तरीका चाहिए कि बँटवारा बराबरी से कितना दूर है।"
+      },
+      "media": "img.poverty-unemployment-hdi.inequality-gini-hook"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:02",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "The Lorenz curve",
+        "hi": "लॉरेंज़ वक्र"
+      },
+      "body": {
+        "en": "The Lorenz curve plots the share of income held against the share of people, from poorest to richest. The Lorenz curve was devised by Max O. Lorenz in 1905.",
+        "hi": "लॉरेंज़ वक्र आय के हिस्से को लोगों के हिस्से के सामने, सबसे गरीब से सबसे अमीर तक, दिखाता है। लॉरेंज़ वक्र मैक्स ओ. लॉरेंज़ ने 1905 में बनाया।"
+      },
+      "media": "img.poverty-unemployment-hdi.inequality-gini-scene"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:03",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "The Lorenz curve",
+        "hi": "लॉरेंज़ वक्र"
+      },
+      "body": {
+        "en": "If income were shared equally, the Lorenz curve would be a straight diagonal: the line of equality. The further the Lorenz curve sags below the line of equality, the greater the inequality.",
+        "hi": "अगर आय बराबर बँटी होती, तो लॉरेंज़ वक्र एक सीधी विकर्ण रेखा होता: समानता की रेखा। लॉरेंज़ वक्र समानता की रेखा से जितना नीचे झुकता है, असमानता उतनी अधिक होती है।"
+      },
+      "media": "img.poverty-unemployment-hdi.inequality-gini-stack"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:04",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "The Gini coefficient",
+        "hi": "गिनी गुणांक"
+      },
+      "body": {
+        "en": "The Gini coefficient is the area between the line of equality and the Lorenz curve, divided by the whole area under the line. The Gini coefficient is named after the Italian statistician Corrado Gini, who gave it in 1912.",
+        "hi": "गिनी गुणांक समानता की रेखा और लॉरेंज़ वक्र के बीच का क्षेत्र है, रेखा के नीचे के पूरे क्षेत्र से भाग देकर। गिनी गुणांक इतालवी सांख्यिकीविद् कोराडो गिनी के नाम पर है, जिन्होंने इसे 1912 में दिया।"
+      },
+      "media": "img.poverty-unemployment-hdi.inequality-gini-hook"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:05",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient"
+      ],
+      "depth": 2,
+      "type": "formula",
+      "title": {
+        "en": "Gini coefficient",
+        "hi": "गिनी गुणांक"
+      },
+      "latex": "\\text{Gini} = \\frac{A}{A + B}",
+      "symbols": [
+        {
+          "symbol": "A",
+          "meaning": {
+            "en": "Area between the line of equality and the Lorenz curve",
+            "hi": "समानता रेखा और लॉरेंज़ वक्र के बीच का क्षेत्र"
+          },
+          "unit": null
+        },
+        {
+          "symbol": "B",
+          "meaning": {
+            "en": "Area under the Lorenz curve",
+            "hi": "लॉरेंज़ वक्र के नीचे का क्षेत्र"
+          },
+          "unit": null
+        }
+      ],
+      "spoken": {
+        "en": "Gini equals A divided by A plus B. A is the area between the line of equality and the Lorenz curve. A plus B is the whole area under the line of equality.",
+        "hi": "गिनी, A को (A + B) से भाग देने के बराबर है। A समानता रेखा और लॉरेंज़ वक्र के बीच का क्षेत्र है। A + B समानता रेखा के नीचे का पूरा क्षेत्र है।"
+      },
+      "conditions": {
+        "en": "Gini runs from 0 (perfect equality) to 1 (one person has everything).",
+        "hi": "गिनी 0 (पूर्ण समानता) से 1 (एक व्यक्ति के पास सब कुछ) तक होता है।"
+      }
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:06",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "The Gini coefficient",
+        "hi": "गिनी गुणांक"
+      },
+      "body": {
+        "en": "A Gini of 0 means perfect equality and a Gini of 1 means one person has everything. Gini is often shown as a percentage, so 0.255 and 25.5 mean the same. A lower Gini means a more equal spread.",
+        "hi": "गिनी 0 का अर्थ पूर्ण समानता है और गिनी 1 का अर्थ है एक व्यक्ति के पास सब कुछ है। गिनी को अक्सर प्रतिशत में दिखाया जाता है, इसलिए 0.255 और 25.5 का अर्थ एक ही है। कम गिनी का अर्थ अधिक बराबर वितरण है।"
+      },
+      "media": "img.poverty-unemployment-hdi.inequality-gini-cheer"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:07",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient"
+      ],
+      "depth": 3,
+      "type": "explainer",
+      "title": {
+        "en": "The Gini coefficient",
+        "hi": "गिनी गुणांक"
+      },
+      "body": {
+        "en": "The Gini compares countries, but consumption and income Ginis must not be mixed in one comparison.",
+        "hi": "गिनी देशों की तुलना करता है, पर उपभोग और आय गिनी को एक तुलना में नहीं मिलाना चाहिए।"
+      },
+      "media": "img.poverty-unemployment-hdi.inequality-gini-worry"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:08",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.india-data.hces-consumption-gini"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Inequality in India",
+        "hi": "भारत में असमानता"
+      },
+      "body": {
+        "en": "In 2011-12 the consumption Gini was 0.283 in rural areas and 0.363 in urban areas. In 2022-23 the consumption Gini was 0.266 in rural areas and 0.314 in urban areas. In HCES 2023-24, India's consumption Gini fell to 0.237 in rural areas and 0.284 in urban areas.",
+        "hi": "2011-12 में उपभोग गिनी ग्रामीण क्षेत्रों में 0.283 और शहरी क्षेत्रों में 0.363 था। 2022-23 में उपभोग गिनी ग्रामीण क्षेत्रों में 0.266 और शहरी क्षेत्रों में 0.314 था। HCES 2023-24 में भारत का उपभोग गिनी ग्रामीण क्षेत्रों में घटकर 0.237 और शहरी क्षेत्रों में 0.284 हुआ।"
+      },
+      "media": "img.poverty-unemployment-hdi.inequality-gini-stack"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:09",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.india-data.hces-consumption-gini"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Inequality in India",
+        "hi": "भारत में असमानता"
+      },
+      "body": {
+        "en": "Urban areas are more unequal than rural areas in India. The gap between average urban and rural spending fell from 84% in 2011-12 to 70% in 2023-24.",
+        "hi": "भारत में शहरी क्षेत्र ग्रामीण क्षेत्रों से अधिक असमान हैं। औसत शहरी और ग्रामीण ख़र्च का अंतर 2011-12 के 84% से घटकर 2023-24 में 70% हुआ।"
+      },
+      "media": "img.poverty-unemployment-hdi.inequality-gini-scene"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:10",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.india-data.hces-consumption-gini"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Inequality in India",
+        "hi": "भारत में असमानता"
+      },
+      "body": {
+        "en": "HCES 2023-24 surveyed about 2.6 lakh households, from August 2023 to July 2024. HCES data come from MoSPI's National Statistical Office. The World Bank put India's consumption Gini at 25.5 for 2022-23, on a 0 to 100 scale.",
+        "hi": "HCES 2023-24 ने अगस्त 2023 से जुलाई 2024 तक लगभग 2.6 लाख परिवारों का सर्वेक्षण किया। HCES आँकड़े सांख्यिकी मंत्रालय के राष्ट्रीय सांख्यिकी कार्यालय से आते हैं। विश्व बैंक ने 2022-23 के लिए भारत का उपभोग गिनी 0 से 100 के पैमाने पर 25.5 आँका।"
+      },
+      "media": "img.poverty-unemployment-hdi.inequality-gini-worry"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:11",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.india-data.income-wealth-inequality"
+      ],
+      "depth": 3,
+      "type": "explainer",
+      "title": {
+        "en": "Inequality in India",
+        "hi": "भारत में असमानता"
+      },
+      "body": {
+        "en": "Consumption is less unequal than income, because the rich save a larger share of what they earn. Income and wealth are far more unequal: the top 1% held about 22.6% of national income and 40.1% of wealth in 2022-23. The top 10% held about 57.7% of India's national income in 2022-23.",
+        "hi": "उपभोग आय से कम असमान है, क्योंकि अमीर अपनी कमाई का बड़ा हिस्सा बचाते हैं। आय और संपत्ति कहीं अधिक असमान हैं: 2022-23 में शीर्ष 1% के पास राष्ट्रीय आय का लगभग 22.6% और संपत्ति का 40.1% था। 2022-23 में शीर्ष 10% के पास भारत की राष्ट्रीय आय का लगभग 57.7% था।"
+      },
+      "media": "img.poverty-unemployment-hdi.inequality-gini-hook"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:12",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.other-measures.kuznets-and-palma"
+      ],
+      "depth": 3,
+      "type": "explainer",
+      "title": {
+        "en": "Other measures",
+        "hi": "अन्य माप"
+      },
+      "body": {
+        "en": "The Kuznets curve, from Simon Kuznets in 1955, says inequality first rises and then falls as a country grows richer. The Kuznets curve has an inverted U shape. The Palma ratio divides the income share of the top 10% by that of the bottom 40%.",
+        "hi": "कुज़नेट्स वक्र, 1955 में साइमन कुज़नेट्स का, कहता है कि देश अमीर होने पर असमानता पहले बढ़ती है फिर घटती है। कुज़नेट्स वक्र का आकार उल्टे U जैसा है। पाल्मा अनुपात शीर्ष 10% के आय हिस्से को निचले 40% के हिस्से से भाग देता है।"
+      },
+      "media": "img.poverty-unemployment-hdi.inequality-gini-scene"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:13",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve"
+      ],
+      "depth": 1,
+      "type": "question",
+      "question": "q.economy.poverty-unemployment-hdi.inequality-gini.0001"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:14",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve"
+      ],
+      "depth": 2,
+      "type": "question",
+      "question": "q.economy.poverty-unemployment-hdi.inequality-gini.0002"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:15",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve",
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient"
+      ],
+      "depth": 2,
+      "type": "memory_hook",
+      "mnemonic": {
+        "en": "m.economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient.1",
+        "hi": "m.economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient.2"
+      },
+      "media": "img.poverty-unemployment-hdi.inequality-gini-cheer"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:dd:16",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve",
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient",
+        "economy.poverty-unemployment-hdi.inequality-gini.india-data.hces-consumption-gini",
+        "economy.poverty-unemployment-hdi.inequality-gini.india-data.income-wealth-inequality",
+        "economy.poverty-unemployment-hdi.inequality-gini.other-measures.kuznets-and-palma"
+      ],
+      "depth": 1,
+      "type": "summary",
+      "points": [
+        {
+          "en": "Lorenz curve: income share against people share. Line of equality is the diagonal.",
+          "hi": "लॉरेंज़ वक्र: आय-हिस्सा बनाम लोगों का हिस्सा। समानता रेखा विकर्ण है।"
+        },
+        {
+          "en": "Gini: 0 is equal, 1 is one person has all. Gini 0.255 equals 25.5.",
+          "hi": "गिनी: 0 बराबरी है, 1 एक व्यक्ति के पास सब। गिनी 0.255 = 25.5।"
+        },
+        {
+          "en": "HCES 2023-24 consumption Gini: rural 0.237, urban 0.284.",
+          "hi": "HCES 2023-24 उपभोग गिनी: ग्रामीण 0.237, शहरी 0.284।"
+        },
+        {
+          "en": "Kuznets curve: inverted U. Palma ratio: top 10% over bottom 40%.",
+          "hi": "कुज़नेट्स वक्र: उल्टा U। पामा अनुपात: शीर्ष 10% ÷ निचला 40%।"
+        }
+      ]
+    }
+  ]
+}

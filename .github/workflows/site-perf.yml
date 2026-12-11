@@ -1,0 +1,43 @@
+# Site performance budget (TRD §15: Astro pages LCP under 2.0 s on 4G, CLS under 0.05).
+# Builds the marketing site with the fixture content index (stable page list) and runs
+# apps/site/scripts/lcp-check.mjs: home, one exam page and one topic page in English and Hindi,
+# phone emulation, Slow 4G and 4× CPU, median of 3 cold loads. Fails when a page is over budget.
+name: Site performance
+
+on:
+  pull_request:
+    paths:
+      - "apps/site/**"
+      - "packages/config/**"
+      - "packages/tokens/**"
+      - ".github/workflows/site-perf.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: site-perf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lcp:
+    name: Site LCP and CLS budget
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4.2.2
+      # Reads the pnpm version from package.json "packageManager".
+      - uses: pnpm/action-setup@v4.1.0
+      - uses: actions/setup-node@v4.4.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Install Chromium
+        run: pnpm --filter @smriti/site exec playwright install --with-deps chromium
+      - name: Site build (fixture content index)
+        env:
+          CONTENT_INDEX_PATH: fixture
+        run: pnpm --filter @smriti/site build
+      - name: LCP and CLS budget
+        run: pnpm --filter @smriti/site lcp:check

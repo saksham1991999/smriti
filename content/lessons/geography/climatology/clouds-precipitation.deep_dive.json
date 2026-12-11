@@ -1,0 +1,394 @@
+{
+  "schema": "lesson@1",
+  "id": "geography.climatology.clouds-precipitation:deep_dive",
+  "topic": "geography.climatology.clouds-precipitation",
+  "mode": "deep_dive",
+  "estimated_minutes": 15,
+  "min_depth": 1,
+  "max_depth": 1,
+  "concepts": [
+    "geography.climatology.clouds-precipitation.humidity-condensation.humidity-measures",
+    "geography.climatology.clouds-precipitation.humidity-condensation.relative-humidity-temperature",
+    "geography.climatology.clouds-precipitation.humidity-condensation.condensation-nuclei",
+    "geography.climatology.clouds-precipitation.ground-forms.dew-frost-fog-mist",
+    "geography.climatology.clouds-precipitation.cloud-families.cloud-heights",
+    "geography.climatology.clouds-precipitation.cloud-families.cloud-forms",
+    "geography.climatology.clouds-precipitation.precipitation-types.precipitation-forms",
+    "geography.climatology.clouds-precipitation.precipitation-types.convectional-rain",
+    "geography.climatology.clouds-precipitation.precipitation-types.orographic-rain",
+    "geography.climatology.clouds-precipitation.precipitation-types.cyclonic-frontal-rain",
+    "geography.climatology.clouds-precipitation.precipitation-types.imd-rainfall-categories"
+  ],
+  "bites": [
+    {
+      "id": "air-and-water",
+      "title": {
+        "en": "Air, vapour and the speck",
+        "hi": "हवा, वाष्प और कण"
+      },
+      "subtopic": "geography.climatology.clouds-precipitation.humidity-condensation",
+      "card_ids": [
+        "geography.climatology.clouds-precipitation:dd:01",
+        "geography.climatology.clouds-precipitation:dd:02",
+        "geography.climatology.clouds-precipitation:dd:03",
+        "geography.climatology.clouds-precipitation:dd:04",
+        "geography.climatology.clouds-precipitation:dd:05"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "ground-and-cloud",
+      "title": {
+        "en": "Ground forms and cloud families",
+        "hi": "भूतल के रूप और बादल समूह"
+      },
+      "subtopic": "geography.climatology.clouds-precipitation.ground-forms",
+      "card_ids": [
+        "geography.climatology.clouds-precipitation:dd:06",
+        "geography.climatology.clouds-precipitation:dd:07",
+        "geography.climatology.clouds-precipitation:dd:08",
+        "geography.climatology.clouds-precipitation:dd:09"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "rain-types",
+      "title": {
+        "en": "Three rainfall types",
+        "hi": "वर्षा के तीन प्रकार"
+      },
+      "subtopic": "geography.climatology.clouds-precipitation.precipitation-types",
+      "card_ids": [
+        "geography.climatology.clouds-precipitation:dd:10",
+        "geography.climatology.clouds-precipitation:dd:11",
+        "geography.climatology.clouds-precipitation:dd:12",
+        "geography.climatology.clouds-precipitation:dd:13",
+        "geography.climatology.clouds-precipitation:dd:14",
+        "geography.climatology.clouds-precipitation:dd:15"
+      ],
+      "estimated_minutes": 7
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.climatology.clouds-precipitation:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.humidity-condensation.humidity-measures"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A cloud starts with a speck",
+        "hi": "बादल एक कण से शुरू होता है"
+      },
+      "body": {
+        "en": "A cloud is not water vapour. It is water that has already condensed. It can form only because a speck of dust, smoke or sea salt is waiting for it. Keep this in mind. The rest of the topic explains why.",
+        "hi": "बादल जल-वाष्प नहीं है। यह वह पानी है जो पहले ही संघनित हो चुका है। वह तभी बन पाता है जब धूल, धुएँ या समुद्री नमक का एक कण उसके लिए मौजूद हो। इसे याद रखें। बाकी विषय इसका कारण बताता है।"
+      },
+      "media": "img.climatology.cloud-nuclei"
+    },
+    {
+      "id": "geography.climatology.clouds-precipitation:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.humidity-condensation.humidity-measures"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Humidity: how much vapour, how full",
+        "hi": "आर्द्रता: कितनी वाष्प, कितनी भरी"
+      },
+      "body": {
+        "en": "Absolute humidity is the amount of water vapour in a unit volume of air. Relative humidity is that amount as a percentage of what the air can hold at that temperature. Dew point is the temperature at which the air becomes saturated.",
+        "hi": "निरपेक्ष आर्द्रता हवा के एकक आयतन में जल-वाष्प की मात्रा है। सापेक्ष आर्द्रता वही मात्रा है, जो उस तापमान पर हवा धारण कर सकती है, उसका प्रतिशत है। ओसांक (dew point) वह तापमान है जिस पर हवा संतृप्त हो जाती है।"
+      },
+      "media": "img.climatology.cold-glass-dew",
+      "highlights": [
+        {
+          "term": {
+            "en": "Dew point",
+            "hi": "ओसांक (dew point)"
+          },
+          "definition": {
+            "en": "The temperature at which air becomes saturated.",
+            "hi": "वह तापमान जिस पर हवा संतृप्त हो जाती है।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.clouds-precipitation:dd:03",
+      "type": "story",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.humidity-condensation.relative-humidity-temperature"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Same vapour, different humidity",
+        "hi": "समान वाष्प, अलग आर्द्रता"
+      },
+      "body": {
+        "en": "Take the same amount of vapour in the air. Warm the air and the relative humidity falls. Cool the air and it rises. Warm air holds more vapour than cold air, so the same vapour fills less of its capacity. This is why relative humidity is highest over the oceans and lowest over the continents.",
+        "hi": "हवा में वाष्प की मात्रा वही रखें। हवा गरम करें तो सापेक्ष आर्द्रता घटती है। हवा ठंडी करें तो वह बढ़ती है। गरम हवा ठंडी हवा से अधिक वाष्प धारण करती है, इसलिए वही वाष्प उसकी क्षमता का कम भाग भरती है। इसी कारण सापेक्ष आर्द्रता महासागरों के ऊपर सबसे अधिक और महाद्वीपों के ऊपर सबसे कम होती है।"
+      }
+    },
+    {
+      "id": "geography.climatology.clouds-precipitation:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.humidity-condensation.condensation-nuclei"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Condensation needs cooling and a nucleus",
+        "hi": "संघनन के लिए ठंडा होना और केंद्रक चाहिए"
+      },
+      "body": {
+        "en": "Condensation needs two things. First, the air must cool to the dew point. Second, it needs hygroscopic nuclei: dust, smoke and sea salt particles. Water vapour does not condense readily on its own.",
+        "hi": "संघनन के लिए दो बातें चाहिए। पहली, हवा का ओसांक तक ठंडा होना। दूसरी, हाइग्रोस्कोपिक केंद्रक (hygroscopic nuclei): धूल, धुएँ और समुद्री नमक के कण। जल-वाष्प अपने आप आसानी से संघनित नहीं होती।"
+      },
+      "media": "img.climatology.cloud-nuclei"
+    },
+    {
+      "id": "geography.climatology.clouds-precipitation:dd:05",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.humidity-condensation.humidity-measures",
+        "geography.climatology.clouds-precipitation.humidity-condensation.relative-humidity-temperature",
+        "geography.climatology.clouds-precipitation.humidity-condensation.condensation-nuclei"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Absolute humidity: vapour per unit volume.",
+          "hi": "निरपेक्ष आर्द्रता: प्रति एकक आयतन वाष्प।"
+        },
+        {
+          "en": "Relative humidity: percentage of capacity at that temperature; it falls when air warms.",
+          "hi": "सापेक्ष आर्द्रता: उस तापमान पर धारण क्षमता का प्रतिशत; हवा गरम होने पर घटती है।"
+        },
+        {
+          "en": "Condensation needs cooling to the dew point and a nucleus (dust, smoke, sea salt).",
+          "hi": "संघनन के लिए ओसांक तक ठंडा होना और एक केंद्रक (धूल, धुआँ, समुद्री नमक) चाहिए।"
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.clouds-precipitation:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.ground-forms.dew-frost-fog-mist"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Dew, frost, fog and mist at the ground",
+        "hi": "भूतल पर ओस, पाला, कोहरा और धुंध"
+      },
+      "body": {
+        "en": "If the dew point is above freezing, condensation at the ground gives dew. If it is at or below freezing, it gives frost. Condensation in the air near the ground gives fog, where visibility is below 1 km, or mist, where visibility is reduced less.",
+        "hi": "यदि ओसांक हिमांक से ऊपर हो, तो भूतल पर संघनन से ओस बनती है। यदि वह हिमांक पर या नीचे हो, तो पाला बनता है। भूतल के पास हवा में संघनन से कोहरा बनता है, जिसमें दृश्यता 1 km से कम होती है, या धुंध, जिसमें दृश्यता कम घटती है।"
+      },
+      "media": "img.climatology.dew-fog-morning"
+    },
+    {
+      "id": "geography.climatology.clouds-precipitation:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.cloud-families.cloud-heights"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Clouds by height",
+        "hi": "ऊँचाई के अनुसार बादल"
+      },
+      "body": {
+        "en": "High clouds are cirrus, cirrostratus and cirrocumulus. Middle clouds are altostratus and altocumulus. Low clouds are stratocumulus and nimbostratus. Cumulus and cumulonimbus form a fourth group of vertical development.",
+        "hi": "उच्च बादल हैं सिरस, सिरोस्ट्रेटस और सिरोक्यूमुलस। मध्य बादल हैं ऑल्टोस्ट्रेटस और ऑल्टोक्यूमुलस। निम्न बादल हैं स्ट्रेटोक्यूमुलस और निम्बोस्ट्रेटस। क्यूमुलस और क्यूमुलोनिंबस ऊर्ध्वाधर विकास का चौथा समूह बनाते हैं।"
+      },
+      "media": "img.climatology.cloud-levels"
+    },
+    {
+      "id": "geography.climatology.clouds-precipitation:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.cloud-families.cloud-forms"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Four cloud forms",
+        "hi": "बादलों के चार रूप"
+      },
+      "body": {
+        "en": "Cirrus is thin, detached and feathery, a high cloud of ice crystals. Cumulus is heap-like with a flat base. Stratus is a layered sheet over much of the sky. Nimbus is a dark, dense, rain-bearing mass.",
+        "hi": "सिरस पतला, अलग-थलग और पंखनुमा उच्च बादल है, जो बर्फ़ के क्रिस्टलों से बनता है। क्यूमुलस ढेर जैसा है, जिसका आधार सपाट होता है। स्ट्रेटस आकाश के बड़े भाग पर परतदार चादर है। निम्बस गहरा, सघन और वर्षा देने वाला पुंज है।"
+      },
+      "media": "img.climatology.cloud-shapes"
+    },
+    {
+      "id": "geography.climatology.clouds-precipitation:dd:09",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.cloud-families.cloud-heights",
+        "geography.climatology.clouds-precipitation.cloud-families.cloud-forms"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "High: cirrus group. Middle: altostratus, altocumulus. Low: stratocumulus, nimbostratus.",
+          "hi": "उच्च: सिरस समूह। मध्य: ऑल्टोस्ट्रेटस, ऑल्टोक्यूमुलस। निम्न: स्ट्रेटोक्यूमुलस, निम्बोस्ट्रेटस।"
+        },
+        {
+          "en": "Cumulus: heap-like, flat base. Stratus: layered sheet. Nimbus: dark, rain-bearing.",
+          "hi": "क्यूमुलस: ढेर जैसा, सपाट आधार। स्ट्रेटस: परतदार चादर। निम्बस: गहरा, वर्षा देने वाला।"
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.clouds-precipitation:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.precipitation-types.precipitation-forms"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Rain, snow, sleet and hail",
+        "hi": "वर्षा, हिम, स्लीट और ओले"
+      },
+      "body": {
+        "en": "Precipitation leaves the cloud as rain, snow, sleet or hail. Hail forms in cumulonimbus clouds, where strong updraughts carry drops up into layers below freezing. So hail is a sign of a deep convective cloud.",
+        "hi": "वर्षण बादल से वर्षा, हिम, स्लीट या ओले के रूप में निकलता है। ओले क्यूमुलोनिंबस बादलों में बनते हैं, जहाँ तेज़ ऊर्ध्वगामी हवाएँ बूंदों को हिमांक से नीचे की परतों तक ऊपर ले जाती हैं। इसलिए ओले गहरे संवहनी बादल का संकेत हैं।"
+      },
+      "media": "img.climatology.hail-storm"
+    },
+    {
+      "id": "geography.climatology.clouds-precipitation:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.precipitation-types.convectional-rain"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Convectional rain: heated ground",
+        "hi": "संवहनी वर्षा: गरम भूतल"
+      },
+      "body": {
+        "en": "The sun heats the surface. Moist air rises, expands and cools, and condenses into cumulonimbus. The result is a short, heavy shower with thunder. It is typical of the equatorial belt and of summer afternoons over land.",
+        "hi": "सूर्य सतह को गरम करता है। नम हवा ऊपर उठती है, फैलती और ठंडी होती है, और क्यूमुलोनिंबस में संघनित होती है। परिणाम गरज के साथ छोटी, भारी बौछार है। यह भूमध्यरेखीय क्षेत्र और स्थल पर गर्मी की दोपहर की विशेषता है।"
+      },
+      "media": "img.climatology.convectional-rain"
+    },
+    {
+      "id": "geography.climatology.clouds-precipitation:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.precipitation-types.orographic-rain"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Orographic rain: the mountain wall",
+        "hi": "पर्वतीय वर्षा: पर्वत की दीवार"
+      },
+      "body": {
+        "en": "A mountain forces moist air up its windward slope, and it rains there. The leeward side stays dry, in a rain shadow. Do not confuse this with convectional rain, which needs heating from below, not a mountain.",
+        "hi": "पर्वत नम हवा को उसकी पवनमुखी ढलान पर ऊपर धकेलता है, और वहीं वर्षा होती है। पवनविमुख ओर वृष्टिछाया में सूखी रहती है। इसे संवहनी वर्षा से न मिलाएँ, जिसके लिए नीचे से गरमी चाहिए, पर्वत नहीं।"
+      },
+      "media": "img.climatology.orographic-rain"
+    },
+    {
+      "id": "geography.climatology.clouds-precipitation:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.precipitation-types.cyclonic-frontal-rain"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Cyclonic rain: warm air over cold",
+        "hi": "चक्रवाती वर्षा: ठंडी हवा के ऊपर गरम हवा"
+      },
+      "body": {
+        "en": "Along a front, warm air rises over cold air. The result is gentle, widespread rain over a large area. It is not a short local burst like convectional rain.",
+        "hi": "किसी अग्र के साथ गरम हवा ठंडी हवा के ऊपर उठती है। परिणाम किसी बड़े क्षेत्र पर हल्की, व्यापक वर्षा है। यह संवहनी वर्षा की तरह स्थानीय तेज़ बौछार नहीं है।"
+      },
+      "media": "img.climatology.frontal-rain"
+    },
+    {
+      "id": "geography.climatology.clouds-precipitation:dd:14",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.precipitation-types.imd-rainfall-categories"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "IMD, 24 hours at a station: light 2.5 to 15.5 mm; moderate 15.6 to 64.4 mm; heavy 64.5 to 115.5 mm; very heavy 115.6 to 204.4 mm; extremely heavy above 204.5 mm.",
+          "hi": "IMD, 24 घंटे, किसी केंद्र पर: हल्की 2.5 से 15.5 mm; मध्यम 15.6 से 64.4 mm; भारी 64.5 से 115.5 mm; अति भारी 115.6 से 204.4 mm; अत्यधिक भारी 204.5 mm से अधिक।"
+        },
+        {
+          "en": "Area: isolated below 25%; scattered 26 to 50%; fairly widespread 51 to 75%; widespread 76 to 100%.",
+          "hi": "क्षेत्र: पृथक 25% से कम; बिखरी 26 से 50%; काफ़ी व्यापक 51 से 75%; व्यापक 76 से 100%।"
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.clouds-precipitation:dd:15",
+      "type": "worked_example",
+      "concepts": [
+        "geography.climatology.clouds-precipitation.precipitation-types.imd-rainfall-categories"
+      ],
+      "depth": 1,
+      "problem": {
+        "en": "IMD records 120 mm of rain at a station in 24 hours. Which IMD band is it?",
+        "hi": "IMD ने किसी केंद्र पर 24 घंटे में 120 mm वर्षा दर्ज की। यह कौन-सा IMD वर्ग है?"
+      },
+      "solution_steps": [
+        {
+          "en": "Check the bands: heavy is 64.5 to 115.5 mm; very heavy is 115.6 to 204.4 mm.",
+          "hi": "वर्ग देखें: भारी 64.5 से 115.5 mm; अति भारी 115.6 से 204.4 mm।"
+        },
+        {
+          "en": "120 lies between 115.6 and 204.4, so it is very heavy.",
+          "hi": "120, 115.6 और 204.4 के बीच है, इसलिए यह अति भारी है।"
+        }
+      ],
+      "answer": {
+        "en": "Very heavy (115.6 to 204.4 mm).",
+        "hi": "अति भारी (115.6 से 204.4 mm)।"
+      },
+      "common_trap": {
+        "en": "120 mm is not heavy. Heavy stops at 115.5 mm.",
+        "hi": "120 mm भारी नहीं है। भारी 115.5 mm पर रुकता है।"
+      }
+    }
+  ],
+  "status": "review",
+  "reviewed_by": null,
+  "authored_by": "skill:lesson-author",
+  "hi_source": "translation",
+  "updated": "2026-11-08",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Fundamentals of Physical Geography, Class 11, Ch 10 'Water in the Atmosphere' (2026-27 reprint) [facts.md S1]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy210.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "BharatNotes: NCERT Ch 10 text reproduction [facts.md S1]",
+      "url": "https://bharatnotes.com/ncert/class-11/fundamentals-of-physical-geography/water-in-atmosphere/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "official",
+      "ref": "World Meteorological Organization, International Cloud Atlas, cloud classification summary [facts.md S2]",
+      "url": "https://cloudatlas.wmo.int/en/cloud-classification-summary.html",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "official",
+      "ref": "India Meteorological Department, RSMC New Delhi, 'Terminology on Cyclonic disturbances over the North Indian Ocean' [facts.md S3]",
+      "url": "https://rsmcnewdelhi.imd.gov.in/images/pdf/terminology.pdf",
+      "retrieved": "2026-10-26"
+    }
+  ]
+}

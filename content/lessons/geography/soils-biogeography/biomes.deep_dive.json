@@ -1,0 +1,518 @@
+{
+  "schema": "lesson@1",
+  "id": "geography.soils-biogeography.biomes:deep_dive",
+  "topic": "geography.soils-biogeography.biomes",
+  "mode": "deep_dive",
+  "estimated_minutes": 24,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.soils-biogeography.biomes.concept.biome-definition",
+    "geography.soils-biogeography.biomes.concept.biome-vs-ecosystem",
+    "geography.soils-biogeography.biomes.concept.biome-types",
+    "geography.soils-biogeography.biomes.terrestrial.grassland",
+    "geography.soils-biogeography.biomes.terrestrial.desert-steppe",
+    "geography.soils-biogeography.biomes.terrestrial.tundra",
+    "geography.soils-biogeography.biomes.india-forests.evergreen",
+    "geography.soils-biogeography.biomes.india-forests.rainfall-bands",
+    "geography.soils-biogeography.biomes.india-forests.deciduous-widespread",
+    "geography.soils-biogeography.biomes.classification.champion-seth-groups",
+    "geography.soils-biogeography.biomes.classification.group-sequence",
+    "geography.soils-biogeography.biomes.himalaya.altitude-zones"
+  ],
+  "bites": [
+    {
+      "id": "concept",
+      "title": {
+        "en": "Biome and ecosystem",
+        "hi": "बायोम और पारितंत्र"
+      },
+      "subtopic": "geography.soils-biogeography.biomes.concept",
+      "card_ids": [
+        "geography.soils-biogeography.biomes:dd:01",
+        "geography.soils-biogeography.biomes:dd:02",
+        "geography.soils-biogeography.biomes:dd:03",
+        "geography.soils-biogeography.biomes:dd:04",
+        "geography.soils-biogeography.biomes:dd:05"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "terrestrial",
+      "title": {
+        "en": "Grassland, desert and tundra",
+        "hi": "घास-भूमि, मरुस्थल और टुंड्रा"
+      },
+      "subtopic": "geography.soils-biogeography.biomes.terrestrial",
+      "card_ids": [
+        "geography.soils-biogeography.biomes:dd:06",
+        "geography.soils-biogeography.biomes:dd:07",
+        "geography.soils-biogeography.biomes:dd:08",
+        "geography.soils-biogeography.biomes:dd:09",
+        "geography.soils-biogeography.biomes:dd:10"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "india-forests",
+      "title": {
+        "en": "Indian forest types",
+        "hi": "भारत के वन प्रकार"
+      },
+      "subtopic": "geography.soils-biogeography.biomes.india-forests",
+      "card_ids": [
+        "geography.soils-biogeography.biomes:dd:11",
+        "geography.soils-biogeography.biomes:dd:12",
+        "geography.soils-biogeography.biomes:dd:13",
+        "geography.soils-biogeography.biomes:dd:14"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "classification",
+      "title": {
+        "en": "Champion and Seth classification",
+        "hi": "चैंपियन और सेठ वर्गीकरण"
+      },
+      "subtopic": "geography.soils-biogeography.biomes.classification",
+      "card_ids": [
+        "geography.soils-biogeography.biomes:dd:15",
+        "geography.soils-biogeography.biomes:dd:16",
+        "geography.soils-biogeography.biomes:dd:17"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "himalaya",
+      "title": {
+        "en": "Himalayan forests by altitude",
+        "hi": "हिमालय के वन ऊँचाई के अनुसार"
+      },
+      "subtopic": "geography.soils-biogeography.biomes.himalaya",
+      "card_ids": [
+        "geography.soils-biogeography.biomes:dd:18",
+        "geography.soils-biogeography.biomes:dd:19",
+        "geography.soils-biogeography.biomes:dd:20"
+      ],
+      "estimated_minutes": 3
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.soils-biogeography.biomes:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.soils-biogeography.biomes.concept.biome-definition"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Four landscapes, one idea",
+        "hi": "चार भूदृश्य, एक विचार"
+      },
+      "body": {
+        "en": "Picture four landscapes side by side: a dense forest, a golden grassland, a sand desert and a cold, snowy plain. Each one is a biome. A biome is a large community of plants and animals that share similar life forms and conditions. Why does each look so different? Start with the plants that dominate it.",
+        "hi": "चार भूदृश्य साथ-साथ सोचिए: घना वन, सुनहरी घास-भूमि, रेत का मरुस्थल और ठंडा बर्फ़ीला मैदान। हर एक बायोम (biome) है। बायोम समान जीव-रूपों और परिस्थितियों वाले पौधों और जीवों का बड़ा समुदाय है। हर एक इतना अलग क्यों दिखता है? उस पर हावी पौधों से शुरू कीजिए।"
+      },
+      "media": "img.biomes.biome-overview"
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.soils-biogeography.biomes.concept.biome-vs-ecosystem"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Biome or ecosystem?",
+        "hi": "बायोम या पारितंत्र?"
+      },
+      "body": {
+        "en": "An ecosystem is living things and their surroundings, working together in a defined space. A pond can be one. A biome is much larger and holds many ecosystems. So a pond is an ecosystem, not a biome.",
+        "hi": "पारितंत्र (ecosystem) परिभाषित स्थान में जीवों और उनके आसपास के भौतिक पर्यावरण का आपसी संबंध है। एक तालाब भी पारितंत्र हो सकता है। बायोम इससे कहीं बड़ा है और इसमें कई पारितंत्र होते हैं। इसलिए तालाब पारितंत्र है, बायोम नहीं।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Ecosystem",
+            "hi": "पारितंत्र (ecosystem)"
+          },
+          "definition": {
+            "en": "Living organisms, their physical environment and their interrelations within a defined unit of space.",
+            "hi": "परिभाषित स्थान की इकाई में जीव, उनका भौतिक पर्यावरण और उनका आपसी संबंध।"
+          }
+        }
+      ],
+      "media": "img.biomes.pond-ecosystem"
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:03",
+      "type": "summary",
+      "concepts": [
+        "geography.soils-biogeography.biomes.concept.biome-definition",
+        "geography.soils-biogeography.biomes.concept.biome-vs-ecosystem"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "A biome is the largest geographic biotic unit, named for its dominant vegetation.",
+          "hi": "बायोम सबसे बड़ी भौगोलिक जैविक इकाई है, जिसका नाम उसकी प्रमुख वनस्पति पर है।"
+        },
+        {
+          "en": "A biome contains many ecosystems. A pond is an ecosystem, not a biome.",
+          "hi": "बायोम में कई पारितंत्र होते हैं। तालाब पारितंत्र है, बायोम नहीं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.soils-biogeography.biomes.concept.biome-types"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Five major types",
+        "hi": "पाँच प्रमुख प्रकार"
+      },
+      "body": {
+        "en": "Most schemes recognise five major biome types: aquatic, grassland, forest, desert and tundra. Finer schemes divide the land surface into 14 types.",
+        "hi": "अधिकांश योजनाएँ पाँच प्रमुख बायोम प्रकार मानती हैं: जलीय, घास-भूमि, वन, मरुस्थल और टुंड्रा। सूक्ष्म योजनाएँ स्थल सतह को 14 प्रकारों में बाँटती हैं।"
+      },
+      "media": "img.biomes.biome-overview"
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:05",
+      "type": "summary",
+      "concepts": [
+        "geography.soils-biogeography.biomes.concept.biome-types"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Five major biome types: aquatic, grassland, forest, desert, tundra.",
+          "hi": "पाँच प्रमुख बायोम प्रकार: जलीय, घास-भूमि, वन, मरुस्थल, टुंड्रा।"
+        },
+        {
+          "en": "Finer schemes divide the land surface into 14 types.",
+          "hi": "सूक्ष्म योजनाएँ स्थल सतह को 14 प्रकारों में बाँटती हैं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "geography.soils-biogeography.biomes.terrestrial.grassland"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Grassland: rain without a closed forest",
+        "hi": "घास-भूमि: वर्षा है, पर बंद वन नहीं"
+      },
+      "body": {
+        "en": "Grassland gets enough rain for a continuous grass cover, generally 600 to 1500 mm a year, but not enough for a closed forest. It stays open only where grazing, cutting or fire stop tree seedlings from establishing.",
+        "hi": "घास-भूमि में लगातार घास के लिए पर्याप्त वर्षा होती है, सामान्यतः वार्षिक 600 से 1500 mm, पर बंद वन के लिए पर्याप्त नहीं। यह केवल वहीं खुली रहती है जहाँ चराई, कटाई या आग पेड़ों के पौधों को जमने नहीं देती।"
+      },
+      "media": "img.biomes.grassland"
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:07",
+      "type": "summary",
+      "concepts": [
+        "geography.soils-biogeography.biomes.terrestrial.grassland"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Grassland: 600 to 1500 mm of rain, enough for grass but not a closed forest.",
+          "hi": "घास-भूमि: 600 से 1500 mm वर्षा, घास के लिए पर्याप्त पर बंद वन के लिए नहीं।"
+        },
+        {
+          "en": "Mean annual temperature is about minus 5 to 20 degrees Celsius.",
+          "hi": "औसत वार्षिक तापमान लगभग माइनस 5 से 20 डिग्री सेल्सियस है।"
+        },
+        {
+          "en": "Grazing, cutting and fire keep grasslands open.",
+          "hi": "चराई, कटाई और आग घास-भूमि को खुला रखती हैं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.soils-biogeography.biomes.terrestrial.desert-steppe"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Desert and steppe: two dry lands",
+        "hi": "मरुस्थल और स्टेपी: शुष्क भूमि के दो रूप"
+      },
+      "body": {
+        "en": "A desert is very dry, with little plant cover. Its streams dry up unless water is fed in from outside it. Deserts can be hot or cold. A steppe is the semi-arid version of this dry land, with more rain, more vegetation and higher humidity.",
+        "hi": "मरुस्थल बहुत शुष्क होता है, जहाँ वनस्पति बहुत कम होती है। उसकी धाराएँ तब तक सूख जाती हैं जब तक बाहर से पानी न आए। मरुस्थल गर्म भी हो सकते हैं और ठंडे भी। स्टेपी इसी शुष्क भूमि का अर्ध-शुष्क रूप है, जिसमें अधिक वर्षा, अधिक वनस्पति और अधिक आर्द्रता होती है।"
+      },
+      "media": "img.biomes.desert-steppe"
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.soils-biogeography.biomes.terrestrial.tundra"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Tundra: cold stops the trees",
+        "hi": "टुंड्रा: ठंड पेड़ों को रोकती है"
+      },
+      "body": {
+        "en": "In tundra, very cold temperature and a short growing season block tree growth. The subsoil is permafrost, ground that stays frozen. Precipitation is only about 150 to 250 mm a year. The plants are dwarf shrubs, sedges, grasses, mosses and lichens.",
+        "hi": "टुंड्रा में बहुत ठंड और छोटा वृद्धि-काल पेड़ों के बढ़ने को रोकते हैं। उपमृदा पर्माफ़्रॉस्ट (permafrost) है, यानी वह ज़मीन जो स्थायी रूप से जमी रहती है। वार्षिक वर्षा केवल लगभग 150 से 250 mm है। यहाँ के पौधे हैं बौनी झाड़ियाँ, सेज, घास, काई और लाइकेन।"
+      },
+      "media": "img.biomes.tundra"
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:10",
+      "type": "summary",
+      "concepts": [
+        "geography.soils-biogeography.biomes.terrestrial.desert-steppe",
+        "geography.soils-biogeography.biomes.terrestrial.tundra"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Desert: very dry, little cover. Its streams dry up unless fed from outside.",
+          "hi": "मरुस्थल: बहुत शुष्क, कम आवरण। बाहर से पानी न आए तो धाराएँ सूख जाती हैं।"
+        },
+        {
+          "en": "Steppe: a semi-arid variant with more rain and vegetation.",
+          "hi": "स्टेपी: अर्ध-शुष्क रूप, जिसमें अधिक वर्षा और वनस्पति है।"
+        },
+        {
+          "en": "Tundra: cold blocks trees. Permafrost lies under the surface.",
+          "hi": "टुंड्रा: ठंड पेड़ों को रोकती है। सतह के नीचे पर्माफ़्रॉस्ट होता है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.soils-biogeography.biomes.india-forests.evergreen"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The Indian evergreen forest",
+        "hi": "भारत का सदाबहार वन"
+      },
+      "body": {
+        "en": "Tropical evergreen forest in India needs more than 200 cm of rain a year and a mean annual temperature above 22 degrees Celsius. Look for it on the western slopes of the Western Ghats, in the north-eastern hills, and in the Andaman and Nicobar Islands.",
+        "hi": "भारत में उष्णकटिबंधीय सदाबहार वन को वार्षिक 200 cm से अधिक वर्षा और 22 डिग्री सेल्सियस से ऊपर औसत वार्षिक तापमान चाहिए। इसे पश्चिमी घाट की पश्चिमी ढलानों, उत्तर-पूर्वी पहाड़ियों और अंडमान व निकोबार द्वीपों में देखें।"
+      },
+      "media": "img.biomes.india-rain-bands"
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.soils-biogeography.biomes.india-forests.rainfall-bands"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Read the rain, name the forest",
+        "hi": "वर्षा पढ़िए, वन का नाम पहचानिए"
+      },
+      "body": {
+        "en": "Indian forest types follow rainfall. Above 200 cm a year is evergreen. 100 to 200 cm is moist deciduous. 70 to 100 cm is dry deciduous. Below 50 cm is thorn forest.",
+        "hi": "भारतीय वन प्रकार वर्षा के अनुसार बदलते हैं। वार्षिक 200 cm से अधिक पर सदाबहार वन। 100 से 200 cm पर नम पर्णपाती। 70 से 100 cm पर शुष्क पर्णपाती। 50 cm से कम पर काँटेदार वन।"
+      },
+      "media": "img.biomes.india-rain-bands"
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "geography.soils-biogeography.biomes.india-forests.deciduous-widespread"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Deciduous: the widest forest",
+        "hi": "पर्णपाती: सबसे व्यापक वन"
+      },
+      "body": {
+        "en": "Deciduous forest takes 70 to 200 cm of rain, so it is the most widespread forest type in India. Teak and sal are its dominant species. Moist deciduous and dry deciduous are its two parts.",
+        "hi": "पर्णपाती वन 70 से 200 cm वर्षा लेता है, इसलिए भारत में यह सबसे व्यापक वन प्रकार है। सागौन (teak) और साल (sal) इसकी प्रमुख प्रजातियाँ हैं। नम पर्णपाती और शुष्क पर्णपाती इसके दो भाग हैं।"
+      },
+      "media": "img.biomes.india-rain-bands"
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:14",
+      "type": "summary",
+      "concepts": [
+        "geography.soils-biogeography.biomes.india-forests.evergreen",
+        "geography.soils-biogeography.biomes.india-forests.rainfall-bands",
+        "geography.soils-biogeography.biomes.india-forests.deciduous-widespread"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Above 200 cm: evergreen. 100 to 200 cm: moist deciduous. 70 to 100 cm: dry deciduous. Below 50 cm: thorn.",
+          "hi": "200 cm से अधिक: सदाबहार। 100 से 200 cm: नम पर्णपाती। 70 से 100 cm: शुष्क पर्णपाती। 50 cm से कम: काँटेदार।"
+        },
+        {
+          "en": "Deciduous forest is India's most widespread type, with teak and sal.",
+          "hi": "पर्णपाती वन भारत का सबसे व्यापक प्रकार है, जिसमें सागौन और साल प्रमुख हैं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.soils-biogeography.biomes.classification.champion-seth-groups"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Sixteen groups, one method",
+        "hi": "सोलह समूह, एक पद्धति"
+      },
+      "body": {
+        "en": "In 1968, Champion and Seth classified Indian forests into 16 forest type groups and about 221 subtypes. They used climate, physiognomy (the outward look of the forest), species composition, phenology (the seasonal timing of growth), topography, soil, altitude, aspect (the direction a slope faces) and biotic pressure.",
+        "hi": "1968 में चैंपियन और सेठ ने भारतीय वनों को 16 वन प्रकार-समूहों और लगभग 221 उपप्रकारों में बाँटा। उन्होंने जलवायु, physiognomy (वन का बाहरी रूप), प्रजाति-संघटन, phenology (वृद्धि का ऋतु-चक्र), उच्चावच, मिट्टी, ऊँचाई, aspect (ढलान किस दिशा में है) और जैविक दबाव का उपयोग किया।"
+      },
+      "media": "img.biomes.india-rain-bands"
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "geography.soils-biogeography.biomes.classification.group-sequence"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "From wet to alpine",
+        "hi": "नम से अल्पाइन तक"
+      },
+      "body": {
+        "en": "The groups run in a sequence. Moist tropical groups come first: wet evergreen, semi-evergreen, moist deciduous, littoral and swamp. Then dry tropical: dry deciduous, thorn and dry evergreen. Then montane subtropical, then montane temperate, sub-alpine and alpine scrub.",
+        "hi": "समूह एक क्रम में चलते हैं। पहले नम उष्णकटिबंधीय: आर्द्र सदाबहार, अर्ध-सदाबहार, नम पर्णपाती, तटीय और दलदली। फिर शुष्क उष्णकटिबंधीय: शुष्क पर्णपाती, काँटेदार और शुष्क सदाबहार। फिर पर्वतीय उपोष्णकटिबंधीय, फिर पर्वतीय शीतोष्ण, उप-अल्पाइन और अल्पाइन झाड़ी।"
+      },
+      "media": "img.biomes.himalaya-altitude"
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:17",
+      "type": "summary",
+      "concepts": [
+        "geography.soils-biogeography.biomes.classification.champion-seth-groups",
+        "geography.soils-biogeography.biomes.classification.group-sequence"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Champion and Seth (1968): 16 forest type groups, about 221 subtypes.",
+          "hi": "चैंपियन और सेठ (1968): 16 वन प्रकार-समूह, लगभग 221 उपप्रकार।"
+        },
+        {
+          "en": "The groups run from moist tropical to dry tropical, then montane, then alpine scrub.",
+          "hi": "समूह नम उष्णकटिबंधीय से शुरू होकर शुष्क उष्णकटिबंधीय, फिर पर्वतीय और फिर अल्पाइन झाड़ी तक चलते हैं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:18",
+      "type": "story",
+      "concepts": [
+        "geography.soils-biogeography.biomes.himalaya.altitude-zones"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Climb, and the forest changes",
+        "hi": "चढ़िए, तो वन बदल जाता है"
+      },
+      "body": {
+        "en": "Climb a Himalayan slope and the forest changes with height. Why not with latitude? In the Himalaya, altitude sets the forest more than latitude does. The bands run from wet temperate forest up to alpine pasture.",
+        "hi": "हिमालयी ढलान पर चढ़िए तो वन हर ऊँचाई पर बदलता है। अक्षांश पर क्यों नहीं? हिमालय में ऊँचाई वन को अक्षांश से अधिक तय करती है। क्रम नम शीतोष्ण वन से शुरू होकर अल्पाइन चरागाह तक जाता है।"
+      },
+      "media": "img.biomes.himalaya-altitude"
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:19",
+      "type": "explainer",
+      "concepts": [
+        "geography.soils-biogeography.biomes.himalaya.altitude-zones"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Altitude bands",
+        "hi": "ऊँचाई के क्षेत्र"
+      },
+      "body": {
+        "en": "Wet temperate forest grows at 1000 to 2000 m. Chir pine is found around 1500 to 1750 m. Blue pine and spruce grow at 2225 to 3048 m. Silver fir, juniper, birch and rhododendron grow at 3000 to 4000 m. Alpine pasture lies above.",
+        "hi": "नम शीतोष्ण वन 1000 से 2000 m पर उगता है। चीड़ (chir pine) लगभग 1500 से 1750 m के आसपास मिलता है। ब्लू पाइन (blue pine) और स्प्रूस 2225 से 3048 m पर उगते हैं। सिल्वर फ़र, जुनिपर, भोजपत्र (birch) और बुरांश (rhododendron) 3000 से 4000 m पर उगते हैं। इसके ऊपर अल्पाइन चरागाह है।"
+      },
+      "media": "img.biomes.himalaya-altitude"
+    },
+    {
+      "id": "geography.soils-biogeography.biomes:dd:20",
+      "type": "summary",
+      "concepts": [
+        "geography.soils-biogeography.biomes.himalaya.altitude-zones"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Himalayan forest changes with altitude, not latitude.",
+          "hi": "हिमालय का वन अक्षांश से नहीं, ऊँचाई से बदलता है।"
+        },
+        {
+          "en": "Wet temperate 1000 to 2000 m; blue pine and spruce 2225 to 3048 m; alpine pasture above.",
+          "hi": "नम शीतोष्ण 1000 से 2000 m; ब्लू पाइन और स्प्रूस 2225 से 3048 m; ऊपर अल्पाइन चरागाह।"
+        }
+      ]
+    }
+  ],
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Encyclopaedia Britannica: Biome (largest biotic unit; five major biome types; 14 finer types) [facts.md S1]",
+      "url": "https://www.britannica.com/science/biome",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class 11, India Physical Environment, Chapter 5 Natural Vegetation (rainfall bands; Himalayan altitude succession; teak and sal) [facts.md S2]; text cross-checked at learncbse.in",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy105.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Centre for Environment Education: Forest Types of India (Champion and Seth 1968: 16 type groups, about 221 subtypes) [facts.md S3]",
+      "url": "https://www.ceeindia.org/CEE-Academy-resouce/PDF/Forest%20ecosystem%20Forest%20Types%20of%20India.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Grassland (rainfall, temperature, maintenance by grazing and fire) [facts.md S5]",
+      "url": "https://en.wikipedia.org/wiki/Grassland",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Desert (dryness, sparse cover, hot and cold deserts, steppe) [facts.md S5]",
+      "url": "https://en.wikipedia.org/wiki/Desert",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Tundra (cold, short growing season, permafrost, dwarf shrub, sedge, grass, moss and lichen) [facts.md S5]",
+      "url": "https://en.wikipedia.org/wiki/Tundra",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Deep Dive, Run A. Card ids dd:01 to dd:20 are fixed. Run B adds questions and memory_hook cards (needs mnemonics): memory hooks are owed for the five biome types list (dd:04 to dd:05), the rainfall bands (dd:12, dd:14) and the Champion and Seth sequence (dd:16). No video card: no ledger row for this folder. Savanna is not a separate card: facts.md has no sourced row for it."
+}

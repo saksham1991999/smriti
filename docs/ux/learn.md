@@ -124,7 +124,7 @@ The Pet line component (DESIGN §5): 40 px pet avatar plus a bubble on `surface`
 | Secondary, weak spot | Practise {concept_name} | {concept_name} का अभ्यास करें |
 | Plan row | Today's plan · {done} of {total} done | आज की योजना · {total} में से {done} पूरे |
 | All caught up | All caught up! Next review in {duration} | सब दोहरा लिया! अगला रिव्यू {duration} में |
-| Find my level card | Already know some of this? · Find your level in {count} quick questions. Nothing gets locked. · [Start] · [Not now] | इसमें से कुछ पहले से आता है? · {count} छोटे सवालों में अपना लेवल जानें। कुछ भी लॉक नहीं होगा। · [शुरू करें] · [अभी नहीं] |
+| Find my level card | Already know some of this? · Find your level in {count, plural, one {# quick question} other {# quick questions}}. Nothing gets locked. · [Start] · [Not now] | इसमें से कुछ पहले से आता है? · {count} छोटे सवालों में अपना लेवल जानें। कुछ भी लॉक नहीं होगा। · [शुरू करें] · [अभी नहीं] |
 | Subjects heading | Your subjects | आपके विषय |
 | Tile next | Next: {topic_title} | अगला: {topic_title} |
 | Tile meta | {n} chapters | {n} अध्याय |
@@ -202,7 +202,7 @@ The Pet line component (DESIGN §5): 40 px pet avatar plus a bubble on `surface`
 
 **Layout (top to bottom):**
 1. Top bar: back, title "Today's plan", right: [Change plan] ghost (opens HOME-03).
-2. **Countdown card:** `primaryTint`, radius 20, `CalendarBlank` 32 in `primary`, "{exam_name} in {days} days" in `heading` (only when a target date exists; hidden for "Not sure yet" and "Just curious"), and the daily-goal ring 56 (stroke 10, `primary`) with "{done}/{goal} min".
+2. **Countdown card:** `primaryTint`, radius 20, `CalendarBlank` 32 in `primary`, "{exam_name} in {days} days" in `heading` (only when a target date exists; hidden for "Not sure yet" and "Just curious"), and the progress ring 56 (stroke 10, `primary`) with "{done}/{total} done", where done and total count plan items. Mobile keeps no measured study minutes yet, so the daily-goal minutes ring waits for that data (see `docs/PARITY.md`).
 3. Pet line: one line about the plan ("Reviews first, then something new.").
 4. **Plan list:** ordered items, each a 72 tall row on `surface`, radius 16, 8 apart: leading kind icon 32 in a tint circle (review `Cards` in `primary` on `primaryTint`; learn `BookOpen` and revise `Lightning` in subject `text` on subject tint; drill `Target`, mock `Timer` and daily challenge `CalendarStar`, each in `primary` on `primaryTint`), title `label`, meta `caption` ("{minutes} min · {subject_name}"), trailing either [Start] (Button secondary 40; the first unfinished item gets Button primary 40) or a `Check` in a `successTint` circle with "Done" caption.
 5. Footer: when the plan was built on the device, `caption` `inkMuted` "Plan made on this device". For ONB-07 "Know the basics" or "Revising" students who have not done it: ghost link "Find my level" → HOME-08.
@@ -270,6 +270,10 @@ The Pet line component (DESIGN §5): 40 px pet avatar plus a bubble on `surface`
 | Swap | Swap | बदलें |
 | Update | Update plan | योजना अपडेट करें |
 | Note | Your daily goal stays the same. | आपका रोज़ का लक्ष्य वही रहेगा। |
+| Later | Later | बाद में |
+| Minutes a11y | {n, plural, one {# minute} other {# minutes}} | {n, plural, one {# मिनट} other {# मिनट}} |
+| Options a11y | {n, plural, one {# option} other {# options}} | {n, plural, one {# विकल्प} other {# विकल्प}} |
+| Swap options a11y | {n, plural, one {# option} other {# options}} | {n} विकल्प |
 
 **Illustration slots:** none.
 
@@ -479,10 +483,11 @@ The little learner break screen moved to **SET-19 "Time's up"** (me+money), whic
 |---|---|---|
 | Pet line | Let's see where to start. | चलिए देखें, कहाँ से शुरू करें। |
 | Title | Find my level | अपना लेवल जानें |
-| Body | {count} quick questions · about {minutes} min. | {count} छोटे सवाल · लगभग {minutes} मिनट। |
+| Body | {count, plural, one {# quick question} other {# quick questions}} · about {minutes} min. | {count} छोटे सवाल · लगभग {minutes} मिनट। |
 | Reassurance | Nothing gets locked. You can redo it anytime. | कुछ भी लॉक नहीं होगा। इसे कभी भी दोबारा किया जा सकता है। |
 | Subject label | Subject | विषय |
 | Last result | Last time: start from {chapter_title} | पिछली बार: {chapter_title} से शुरुआत |
+| No questions | No placement questions are available for this subject yet. | इस विषय के लिए लेवल जाँच के सवाल अभी उपलब्ध नहीं हैं। |
 | Start | Start | शुरू करें |
 | Not now | Not now | अभी नहीं |
 
@@ -1411,6 +1416,10 @@ Shared: `prompt` at the top in `heading`, the widget, then feedback inline (the 
 - **Copy:** "Setting up the lab…" / "लैब तैयार हो रही है…", "Expand" / "बड़ा करें", "Task {n} of {total}" / "काम {n} / {total}", "Record reading" / "रीडिंग दर्ज करें", "Check task" / "काम जाँचें", "Skip task" / "यह काम छोड़ें", "Skipped" / "छोड़ा गया", "Skip lab" / "लैब छोड़ें", "Reset" / "फिर से", "Close, but outside the expected range." / "करीब है, पर सही सीमा से बाहर।", "Simulation by {attribution}" / "सिमुलेशन: {attribution}", "Back to the question" / "सवाल पर वापस".
 - **Event:** `sim_task_result` (`result`: correct, wrong, skipped).
 
+| Key | EN | HI |
+|---|---|---|
+| Close | Close, but outside the expected range. | करीब है, पर सही सीमा से बाहर। |
+
 #### LES-01.8 · 3D model card (`model3d`)
 - **Layout:** `prompt` as title; the LAB-08 viewer inline (poster first: a pre-rendered still of the model, 4:3, with a `Cube` badge "3D"); tapping the poster loads the low-LOD model inline (drag to rotate only; pinch is left to the page scroll); [Expand] (`CornersOut`) outside the top-right edge opens full-screen LAB-08 with this card's `labels[]` as pins and the `exploded_view` toggle.
 - **States:** poster; model downloading ("Loading 3D… {percent}%"); inline ready; explored (after an expand, the card shows "Explored" with a `Check`); failed or device tier too low → LAB-05 fallback inline (poster + the card's caption); offline not cached (Needs internet, [Skip for now]).
@@ -1992,7 +2001,8 @@ The placement chip matches the string onboarding defined for ONB-13 ("छोट�
 | Placement line, none | Let's start at the beginning. That's a great place to be. | चलिए शुरुआत से शुरू करें। यह बहुत अच्छी जगह है। |
 | Chips | Looks learned · Worth a lesson · Marked learned · Not in this check | सीखा हुआ लगता है · एक पाठ ज़रूरी · सीख लिया मार्क हुआ · इस टेस्ट में नहीं |
 | Placement buttons | Use this · Keep my plan | यही रखें · मेरी योजना रखें |
-| Placement note | Nothing is locked. Redo it anytime from the subject's ⋯ menu. | कुछ भी लॉक नहीं है। विषय के ⋯ मेनू से इसे कभी भी दोबारा किया जा सकता है। |
+| Placement button, none | Start from the beginning | शुरुआत से शुरू करें |
+| Placement note | Nothing is locked. Redo it anytime from the subject page. | कुछ भी लॉक नहीं है। विषय के पेज से इसे कभी भी दोबारा किया जा सकता है। |
 | Test out title | {n, plural, one {You tested out of # topic!} other {You tested out of # topics!}} | {n, plural, one {आपने # टॉपिक टेस्ट आउट कर लिया!} other {आपने # टॉपिक टेस्ट आउट कर लिए!}} |
 | Test out title, none | Good warm-up! | अच्छी तैयारी हुई! |
 | Test out line | Passed topics are marked learned. The rest are worth a lesson. | पास हुए टॉपिक "सीख लिया" हो गए। बाकी के लिए एक पाठ ज़रूरी है। |

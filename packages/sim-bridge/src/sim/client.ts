@@ -23,6 +23,7 @@ import {
   type MeasurementPayload,
   type ParamValues,
   type Reading,
+  type ResizePayload,
   type ResultData,
   type SetParamsPayload,
   type SimSnapshot,
@@ -142,6 +143,8 @@ export class SimClient {
   private readonly results = new Map<string, boolean>();
   private completeSent = false;
   private rowCounter = 0;
+  /** The last content size, kept until the host is ready to receive it. */
+  private size: ResizePayload | null = null;
   private readonly onWindowMessage = (event: MessageEventLike): void => this.fromWindow(event);
 
   constructor(opts: SimClientOptions) {
@@ -282,9 +285,13 @@ export class SimClient {
     this.post(simMessage('error', { code, message: message.slice(0, 500), fatal }));
   }
 
+  /**
+   * Tell the host the page's content size in CSS px, so an iframe host can size its frame to fit.
+   * A size given before the handshake is kept and sent right after `ready`.
+   */
   resize(height: number, width?: number): void {
-    if (!this.isReady) return;
-    this.post(simMessage('resize', width !== undefined ? { height, width } : { height }));
+    this.size = width !== undefined ? { height, width } : { height };
+    if (this.isReady && this.embedded) this.post(simMessage('resize', this.size));
   }
 
   progress(loaded: number, total: number): void {
@@ -455,6 +462,7 @@ export class SimClient {
         ...(this.opts.preferredOrientation ? { preferredOrientation: this.opts.preferredOrientation } : {}),
       }),
     );
+    if (this.size) this.post(simMessage('resize', this.size));
   }
 
   private maybeComplete(): void {

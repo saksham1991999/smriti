@@ -7,7 +7,7 @@
 import type { ActivityBundle, TypedBundle } from "@smriti/content-schema";
 import type { ActivityCompletion, AudioPort } from "@smriti/lesson-core";
 import type { IconName } from "@smriti/tokens/ui";
-import { IconButton, PetLine, Text, iconMap, useSubject, useTheme } from "@smriti/ui-native";
+import { IconButton, PetLine, Text, iconMap, useTheme } from "@smriti/ui-native";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ScrollView, StyleSheet, View, type ImageSourcePropType } from "react-native";
 
@@ -153,11 +153,6 @@ export function Dots({ total, current, label }: { total: number; current: number
       ))}
     </View>
   );
-}
-
-/** The subject tint and text colours for highlights. */
-export function useTint(subject?: string) {
-  return useSubject(subject);
 }
 
 /** Buttons in a row that share the width. */

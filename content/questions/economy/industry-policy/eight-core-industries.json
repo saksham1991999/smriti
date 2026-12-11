@@ -1,0 +1,498 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {"kind": "official", "ref": "PIB release 2286615: revised Index of Core Industries, base 2022-23, 20 July 2026 [facts.md S1]", "url": "https://blitzindiamedia.com/news/india-index-core-industries-2026-iron-ore-ninth-sector/", "retrieved": "2026-10-24"},
+    {"kind": "other", "ref": "Adda247: Index of Eight Core Industries grows 7.9% in September 2026 [facts.md S2]", "url": "https://currentaffairs.adda247.com/index-of-eight-core-industries-grows-7-9-in-september-2026/", "retrieved": "2026-10-24"},
+    {"kind": "official", "ref": "DPIIT Office of the Economic Adviser: ICI 2011-12 series weights [facts.md S3]", "url": "https://eaindustry.nic.in", "retrieved": "2026-10-24"},
+    {"kind": "pyq", "ref": "Smriti SSC CGL study corpus, core industries stems (repo path exams/ssc-cgl/study/questions/by-subject/ga.jsonl, not public) [facts.md S4]", "retrieved": "2026-10-24"}
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "SSC CGL style single-answer MCQs. Every fact comes from the chapter facts.md (F33701-F33725). The September 2026 figure rests on one secondary source. Correct options rotate a, b, c, d. Hindi written for this file.",
+  "topic": "economy.industry-policy.eight-core-industries",
+  "questions": [
+    {
+      "id": "q.economy.industry-policy.eight-core-industries.0001",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.eight-core-industries.basics.ici", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "What does the Index of Core Industries measure?", "hi": "मूल उद्योग सूचकांक (ICI) क्या मापता है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Consumer prices", "hi": "उपभोक्ता कीमतें"}},
+        {"id": "b", "text": {"en": "Monthly output of core industries", "hi": "मूल उद्योगों का मासिक उत्पादन"}},
+        {"id": "c", "text": {"en": "Exports", "hi": "निर्यात"}},
+        {"id": "d", "text": {"en": "Employment", "hi": "रोज़गार"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "Core industries supply inputs; the index counts what they produce.", "hi": "मूल उद्योग इनपुट देते हैं; सूचकांक गिनता है कि वे क्या उत्पादित करते हैं।"}],
+      "solution": {
+        "feynman": {"en": "The ICI counts the monthly output of the core industries.", "hi": "ICI मूल उद्योगों के मासिक उत्पादन को गिनता है।"},
+        "steps": [{"en": "ICI = monthly output of core industries.", "hi": "ICI = मूल उद्योगों का मासिक उत्पादन।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Consumer prices are measured by CPI, not the ICI.", "hi": "उपभोक्ता कीमतें CPI से मापी जाती हैं, ICI से नहीं।"}},
+          {"option_id": "c", "why": {"en": "Exports are not what the ICI measures.", "hi": "निर्यात वह नहीं है जो ICI मापता है।"}},
+          {"option_id": "d", "why": {"en": "Employment is not measured by the ICI.", "hi": "रोज़गार ICI से नहीं मापा जाता।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.eight-core-industries.0002",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.eight-core-industries.basics.ici", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Which office releases the ICI?", "hi": "ICI किस कार्यालय से जारी होता है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Reserve Bank of India", "hi": "भारतीय रिज़र्व बैंक"}},
+        {"id": "b", "text": {"en": "MoSPI", "hi": "MoSPI"}},
+        {"id": "c", "text": {"en": "Office of the Economic Adviser in DPIIT", "hi": "DPIIT में आर्थिक सलाहकार कार्यालय"}},
+        {"id": "d", "text": {"en": "NITI Aayog", "hi": "नीति आयोग"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "It sits in the department that runs Make in India.", "hi": "यह उस विभाग में है जो मेक इन इंडिया चलाता है।"}],
+      "solution": {
+        "feynman": {"en": "The ICI comes from the Office of the Economic Adviser in DPIIT.", "hi": "ICI DPIIT के आर्थिक सलाहकार कार्यालय से आता है।"},
+        "steps": [{"en": "ICI release = Office of the Economic Adviser, DPIIT.", "hi": "ICI जारी करने वाला = DPIIT का आर्थिक सलाहकार कार्यालय।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "The RBI does not release the ICI.", "hi": "RBI ICI जारी नहीं करता।"}},
+          {"option_id": "b", "why": {"en": "MoSPI compiles the IIP, not the ICI.", "hi": "MoSPI IIP तैयार करता है, ICI नहीं।"}},
+          {"option_id": "d", "why": {"en": "NITI Aayog does not release the ICI.", "hi": "नीति आयोग ICI जारी नहीं करता।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.eight-core-industries.0003",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.eight-core-industries.basics.ici", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "The ICI is a volume index. What does it track?", "hi": "ICI एक आयतन सूचकांक है। यह क्या ट्रैक करता है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Quantities produced, not prices", "hi": "उत्पादित मात्रा, कीमतें नहीं"}},
+        {"id": "b", "text": {"en": "Prices of goods", "hi": "सामान की कीमतें"}},
+        {"id": "c", "text": {"en": "Company profits", "hi": "कंपनियों का लाभ"}},
+        {"id": "d", "text": {"en": "The money supply", "hi": "मुद्रा आपूर्ति"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "Volume means quantity.", "hi": "आयतन का अर्थ है मात्रा।"}],
+      "solution": {
+        "feynman": {"en": "A volume index counts how much is made, not what it costs.", "hi": "आयतन सूचकांक गिनता है कि कितना बना, कितनी लागत पर नहीं।"},
+        "steps": [{"en": "Volume index = quantity.", "hi": "आयतन सूचकांक = मात्रा।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "Prices are not tracked by a volume index.", "hi": "आयतन सूचकांक कीमतें ट्रैक नहीं करता।"}},
+          {"option_id": "c", "why": {"en": "Profits are not tracked by the ICI.", "hi": "ICI लाभ ट्रैक नहीं करता।"}},
+          {"option_id": "d", "why": {"en": "The money supply is not tracked by the ICI.", "hi": "ICI मुद्रा आपूर्ति ट्रैक नहीं करता।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.eight-core-industries.0004",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.eight-core-industries.basics.ici", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "The ICI is a leading indicator of which index?", "hi": "ICI किस सूचकांक का अग्रगामी संकेतक है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Wholesale Price Index", "hi": "थोक मूल्य सूचकांक"}},
+        {"id": "b", "text": {"en": "Consumer Price Index", "hi": "उपभोक्ता मूल्य सूचकांक"}},
+        {"id": "c", "text": {"en": "Sensex", "hi": "सेंसेक्स"}},
+        {"id": "d", "text": {"en": "Index of Industrial Production", "hi": "औद्योगिक उत्पादन सूचकांक"}}
+      ],
+      "answer": {"option_ids": ["d"]},
+      "hints": [{"en": "Core industries feed the rest of industry.", "hi": "मूल उद्योग बाक़ी उद्योगों को आधार देते हैं।"}],
+      "solution": {
+        "feynman": {"en": "Because core industries feed factories, the ICI leads the IIP.", "hi": "चूँकि मूल उद्योग फ़ैक्ट्रियों को आधार देते हैं, ICI IIP से आगे चलता है।"},
+        "steps": [{"en": "ICI leads IIP.", "hi": "ICI, IIP से आगे चलता है।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "The WPI tracks wholesale prices, not factory output.", "hi": "WPI थोक कीमतें मापता है, फ़ैक्ट्री उत्पादन नहीं।"}},
+          {"option_id": "b", "why": {"en": "The CPI tracks consumer prices.", "hi": "CPI उपभोक्ता कीमतें मापता है।"}},
+          {"option_id": "c", "why": {"en": "The Sensex is a stock index.", "hi": "सेंसेक्स एक शेयर सूचकांक है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.eight-core-industries.0005",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.eight-core-industries.series.revision-2026", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "On which date did the new ICI series with base year 2022-23 come into effect?", "hi": "आधार वर्ष 2022-23 वाली नई ICI शृंखला किस तिथि से लागू हुई?"},
+      "options": [
+        {"id": "a", "text": {"en": "1 April 2023", "hi": "1 अप्रैल 2023"}},
+        {"id": "b", "text": {"en": "20 July 2026", "hi": "20 जुलाई 2026"}},
+        {"id": "c", "text": {"en": "4 February 2026", "hi": "4 फ़रवरी 2026"}},
+        {"id": "d", "text": {"en": "1 June 2000", "hi": "1 जून 2000"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "The new series came in the middle of 2026.", "hi": "नई शृंखला 2026 के मध्य में आई।"}],
+      "solution": {
+        "feynman": {"en": "The revised ICI with base year 2022-23 came on 20 July 2026.", "hi": "आधार वर्ष 2022-23 वाला संशोधित ICI 20 जुलाई 2026 को आया।"},
+        "steps": [{"en": "New ICI series = 20 July 2026.", "hi": "नई ICI शृंखला = 20 जुलाई 2026।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "1 April 2023 is the start of the back series.", "hi": "1 अप्रैल 2023 पिछली शृंखला की शुरुआत है।"}},
+          {"option_id": "c", "why": {"en": "4 February 2026 is the date of the new startup recognition framework.", "hi": "4 फ़रवरी 2026 नई स्टार्टअप मान्यता रूपरेखा की तिथि है।"}},
+          {"option_id": "d", "why": {"en": "1 June 2000 is when FEMA came into force.", "hi": "1 जून 2000 को FEMA लागू हुआ।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.eight-core-industries.0006",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.eight-core-industries.series.revision-2026", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "The new series added which industry, so that there are nine core industries?", "hi": "नई शृंखला में कौन-सा उद्योग जुड़ा, जिससे मूल उद्योग नौ हो गए?"},
+      "options": [
+        {"id": "a", "text": {"en": "Cement", "hi": "सीमेंट"}},
+        {"id": "b", "text": {"en": "Coal", "hi": "कोयला"}},
+        {"id": "c", "text": {"en": "Iron ore", "hi": "लौह अयस्क"}},
+        {"id": "d", "text": {"en": "Fertilisers", "hi": "उर्वरक"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "Iron ore was added on an expert committee's advice.", "hi": "लौह अयस्क विशेषज्ञ समिति की सलाह पर जोड़ा गया।"}],
+      "solution": {
+        "feynman": {"en": "Iron ore is the ninth core industry, added in the 2026 series.", "hi": "लौह अयस्क नौवाँ मूल उद्योग है, जो 2026 की शृंखला में जुड़ा।"},
+        "steps": [{"en": "Eight old + iron ore = nine.", "hi": "पुराने आठ + लौह अयस्क = नौ।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Cement was already one of the old eight.", "hi": "सीमेंट पुराने आठ में पहले से था।"}},
+          {"option_id": "b", "why": {"en": "Coal was already one of the old eight.", "hi": "कोयला पुराने आठ में पहले से था।"}},
+          {"option_id": "d", "why": {"en": "Fertilisers was already one of the old eight.", "hi": "उर्वरक पुराने आठ में पहले से था।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.eight-core-industries.0007",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.eight-core-industries.series.revision-2026", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "What linking factor joins the old and new ICI series?", "hi": "पुरानी और नई ICI शृंखला को कौन-सा जोड़ने वाला गुणक जोड़ता है?"},
+      "options": [
+        {"id": "a", "text": {"en": "1.25", "hi": "1.25"}},
+        {"id": "b", "text": {"en": "1.97", "hi": "1.97"}},
+        {"id": "c", "text": {"en": "2.5", "hi": "2.5"}},
+        {"id": "d", "text": {"en": "1.47", "hi": "1.47"}}
+      ],
+      "answer": {"option_ids": ["d"]},
+      "hints": [{"en": "Close to 1.5.", "hi": "1.5 के पास।"}],
+      "solution": {
+        "feynman": {"en": "The linking factor is 1.47.", "hi": "जोड़ने वाला गुणक 1.47 है।"},
+        "steps": [{"en": "Linking factor = 1.47.", "hi": "जोड़ने वाला गुणक = 1.47।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "1.25 is not the linking factor in this unit.", "hi": "1.25 इस इकाई का जोड़ने वाला गुणक नहीं है।"}},
+          {"option_id": "b", "why": {"en": "1.97 is the 2021 PLI outlay in crore.", "hi": "1.97 2021 PLI आवंटन है (लाख करोड़ में)।"}},
+          {"option_id": "c", "why": {"en": "2.5 is the factor by which MSME investment limits rose in 2025.", "hi": "2.5 वह गुणक है जिससे 2025 में MSME निवेश सीमाएँ बढ़ीं।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.eight-core-industries.0008",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.eight-core-industries.series.revision-2026", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "The new series came with a back series covering which period?", "hi": "नई शृंखला के साथ किस अवधि की पिछली शृंखला आई?"},
+      "options": [
+        {"id": "a", "text": {"en": "April 2023 to May 2026", "hi": "अप्रैल 2023 से मई 2026"}},
+        {"id": "b", "text": {"en": "2011 to 2012", "hi": "2011 से 2012"}},
+        {"id": "c", "text": {"en": "April 2011 to March 2012", "hi": "अप्रैल 2011 से मार्च 2012"}},
+        {"id": "d", "text": {"en": "2020 to 2025", "hi": "2020 से 2025"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "It runs up to the month before the 2026 release.", "hi": "यह 2026 की रिलीज़ से ठीक पहले के महीने तक जाती है।"}],
+      "solution": {
+        "feynman": {"en": "The back series covers April 2023 to May 2026.", "hi": "पिछली शृंखला अप्रैल 2023 से मई 2026 तक है।"},
+        "steps": [{"en": "Back series = April 2023 to May 2026.", "hi": "पिछली शृंखला = अप्रैल 2023 से मई 2026।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "2011-12 is the base of the old series.", "hi": "2011-12 पुरानी शृंखला का आधार है।"}},
+          {"option_id": "c", "why": {"en": "April 2011 to March 2012 is the old base year.", "hi": "अप्रैल 2011 से मार्च 2012 पुराना आधार वर्ष है।"}},
+          {"option_id": "d", "why": {"en": "2020 to 2025 is not the back series period.", "hi": "2020 से 2025 पिछली शृंखला की अवधि नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.eight-core-industries.0009",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.eight-core-industries.weights.new-series", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "In the new series, which core industry has the largest weight?", "hi": "नई शृंखला में किस मूल उद्योग का भार सबसे बड़ा है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Refinery products", "hi": "रिफ़ाइनरी उत्पाद"}},
+        {"id": "b", "text": {"en": "Electricity", "hi": "बिजली"}},
+        {"id": "c", "text": {"en": "Steel", "hi": "इस्पात"}},
+        {"id": "d", "text": {"en": "Crude oil", "hi": "कच्चा तेल"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "The old largest weight was refinery products; the new one changed.", "hi": "पुराना सबसे बड़ा भार रिफ़ाइनरी उत्पादों का था; नई शृंखला में बदल गया।"}],
+      "solution": {
+        "feynman": {"en": "Electricity has the largest weight in the new series, 30.932 percent.", "hi": "नई शृंखला में बिजली का सबसे बड़ा भार है, 30.932 प्रतिशत।"},
+        "steps": [{"en": "New series: electricity 30.932 is the top weight.", "hi": "नई शृंखला: बिजली 30.932 सबसे बड़ा भार है।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Refinery products was the largest weight in the old series (28.04).", "hi": "रिफ़ाइनरी उत्पाद पुरानी शृंखला में सबसे बड़ा भार था (28.04)।"}},
+          {"option_id": "c", "why": {"en": "Steel is second in the new series, at 17.584.", "hi": "नई शृंखला में इस्पात दूसरे स्थान पर है, 17.584 पर।"}},
+          {"option_id": "d", "why": {"en": "Crude oil is at 7.430 in the new series.", "hi": "नई शृंखला में कच्चा तेल 7.430 पर है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.eight-core-industries.0010",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.eight-core-industries.weights.new-series", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "What is the weight of steel in the new ICI series?", "hi": "नई ICI शृंखला में इस्पात का भार कितना है?"},
+      "options": [
+        {"id": "a", "text": {"en": "17.92", "hi": "17.92"}},
+        {"id": "b", "text": {"en": "28.04", "hi": "28.04"}},
+        {"id": "c", "text": {"en": "17.584", "hi": "17.584"}},
+        {"id": "d", "text": {"en": "19.85", "hi": "19.85"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "The new value is slightly below the old one.", "hi": "नया मान पुराने से थोड़ा कम है।"}],
+      "solution": {
+        "feynman": {"en": "In the new series steel weighs 17.584. In the old series it was 17.92.", "hi": "नई शृंखला में इस्पात का भार 17.584 है। पुरानी शृंखला में यह 17.92 था।"},
+        "steps": [{"en": "New steel = 17.584; old steel = 17.92.", "hi": "नया इस्पात = 17.584; पुराना इस्पात = 17.92।"}],
+        "shortcut": null,
+        "shortcut_fails_when": {"en": "Do not use the old value for the new series.", "hi": "नई शृंखला के लिए पुराना मान न लें।"},
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "17.92 is the old series weight of steel.", "hi": "17.92 पुरानी शृंखला में इस्पात का भार है।"}},
+          {"option_id": "b", "why": {"en": "28.04 is the old series weight of refinery products.", "hi": "28.04 पुरानी शृंखला में रिफ़ाइनरी उत्पादों का भार है।"}},
+          {"option_id": "d", "why": {"en": "19.85 is the old series weight of electricity.", "hi": "19.85 पुरानी शृंखला में बिजली का भार है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.eight-core-industries.0011",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.eight-core-industries.weights.new-series", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Which core industry has the smallest weight in both the old and the new series?", "hi": "पुरानी और नई दोनों शृंखलाओं में किस मूल उद्योग का भार सबसे कम है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Fertilisers", "hi": "उर्वरक"}},
+        {"id": "b", "text": {"en": "Natural gas", "hi": "प्राकृतिक गैस"}},
+        {"id": "c", "text": {"en": "Cement", "hi": "सीमेंट"}},
+        {"id": "d", "text": {"en": "Coal", "hi": "कोयला"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "The lowest number in the new list is 2.731.", "hi": "नई सूची में सबसे कम संख्या 2.731 है।"}],
+      "solution": {
+        "feynman": {"en": "Fertilisers have the smallest weight in both series; 2.731 in the new one.", "hi": "उर्वरक का भार दोनों शृंखलाओं में सबसे कम है; नई में 2.731।"},
+        "steps": [{"en": "Smallest new weight = fertilisers 2.731.", "hi": "नई शृंखला में सबसे कम भार = उर्वरक 2.731।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "Natural gas is 3.841, the second smallest.", "hi": "प्राकृतिक गैस 3.841 है, दूसरा सबसे छोटा।"}},
+          {"option_id": "c", "why": {"en": "Cement is 4.410 in the new series.", "hi": "नई शृंखला में सीमेंट 4.410 है।"}},
+          {"option_id": "d", "why": {"en": "Coal is 5.596 in the new series.", "hi": "नई शृंखला में कोयला 5.596 है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.eight-core-industries.0012",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.eight-core-industries.weights.new-series", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "The nine core industries make up what percentage of the Index of Industrial Production?", "hi": "नौ मूल उद्योग औद्योगिक उत्पादन सूचकांक (IIP) के कितने प्रतिशत हैं?"},
+      "options": [
+        {"id": "a", "text": {"en": "40.27", "hi": "40.27"}},
+        {"id": "b", "text": {"en": "28.04", "hi": "28.04"}},
+        {"id": "c", "text": {"en": "22.572", "hi": "22.572"}},
+        {"id": "d", "text": {"en": "32.88", "hi": "32.88"}}
+      ],
+      "answer": {"option_ids": ["d"]},
+      "hints": [{"en": "The old eight were 40.27 percent; the new nine are lower.", "hi": "पुराने आठ 40.27 प्रतिशत थे; नए नौ कम हैं।"}],
+      "solution": {
+        "feynman": {"en": "The new nine industries are 32.88 percent of the IIP. The old eight were 40.27 percent.", "hi": "नए नौ उद्योग IIP का 32.88 प्रतिशत हैं। पुराने आठ 40.27 प्रतिशत थे।"},
+        "steps": [{"en": "New share 32.88; old share 40.27.", "hi": "नया हिस्सा 32.88; पुराना हिस्सा 40.27।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "40.27 is the old eight's share of the IIP.", "hi": "40.27 पुराने आठ का IIP में हिस्सा है।"}},
+          {"option_id": "b", "why": {"en": "28.04 is the old weight of refinery products.", "hi": "28.04 पुराने रिफ़ाइनरी उत्पादों का भार है।"}},
+          {"option_id": "c", "why": {"en": "22.572 is the new weight of refinery products.", "hi": "22.572 नए रिफ़ाइनरी उत्पादों का भार है।"}}
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.eight-core-industries.0013",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.eight-core-industries.weights.old-series", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "In the old 2011-12 series, which industry had the largest weight?", "hi": "पुरानी 2011-12 शृंखला में किस उद्योग का भार सबसे बड़ा था?"},
+      "options": [
+        {"id": "a", "text": {"en": "Electricity", "hi": "बिजली"}},
+        {"id": "b", "text": {"en": "Refinery products", "hi": "रिफ़ाइनरी उत्पाद"}},
+        {"id": "c", "text": {"en": "Steel", "hi": "इस्पात"}},
+        {"id": "d", "text": {"en": "Coal", "hi": "कोयला"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "Refinery products, at 28.04 percent.", "hi": "रिफ़ाइनरी उत्पाद, 28.04 प्रतिशत।"}],
+      "solution": {
+        "feynman": {"en": "In the old series refinery products had 28.04 percent, the largest weight.", "hi": "पुरानी शृंखला में रिफ़ाइनरी उत्पादों का 28.04 प्रतिशत भार था, सबसे बड़ा।"},
+        "steps": [{"en": "Old series: refinery 28.04 largest.", "hi": "पुरानी शृंखला: रिफ़ाइनरी 28.04 सबसे बड़ा।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Electricity was second in the old series, at 19.85.", "hi": "पुरानी शृंखला में बिजली दूसरे स्थान पर थी, 19.85 पर।"}},
+          {"option_id": "c", "why": {"en": "Steel was third in the old series, at 17.92.", "hi": "पुरानी शृंखला में इस्पात तीसरे स्थान पर था, 17.92 पर।"}},
+          {"option_id": "d", "why": {"en": "Coal had a small weight, 5.596 in the new series.", "hi": "कोयले का भार छोटा था, नई शृंखला में 5.596।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.eight-core-industries.0014",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.eight-core-industries.weights.old-series", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "How many core industries were in the old 2011-12 series?", "hi": "पुरानी 2011-12 शृंखला में कितने मूल उद्योग थे?"},
+      "options": [
+        {"id": "a", "text": {"en": "7", "hi": "7"}},
+        {"id": "b", "text": {"en": "9", "hi": "9"}},
+        {"id": "c", "text": {"en": "8", "hi": "8"}},
+        {"id": "d", "text": {"en": "10", "hi": "10"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "The name of the old list is the Eight Core Industries.", "hi": "पुरानी सूची का नाम ही आठ मूल उद्योग है।"}],
+      "solution": {
+        "feynman": {"en": "The old series had eight industries: coal, crude oil, natural gas, refinery products, fertilisers, steel, cement and electricity.", "hi": "पुरानी शृंखला में आठ उद्योग थे: कोयला, कच्चा तेल, प्राकृतिक गैस, रिफ़ाइनरी उत्पाद, उर्वरक, इस्पात, सीमेंट और बिजली।"},
+        "steps": [{"en": "Old series = eight industries.", "hi": "पुरानी शृंखला = आठ उद्योग।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Seven is not the count in either series.", "hi": "किसी भी शृंखला में सात नहीं हैं।"}},
+          {"option_id": "b", "why": {"en": "Nine is the count in the new series.", "hi": "नौ नई शृंखला की संख्या है।"}},
+          {"option_id": "d", "why": {"en": "Ten is not the count in either series.", "hi": "किसी भी शृंखला में दस नहीं हैं।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.eight-core-industries.0015",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.eight-core-industries.growth.recent", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "By how much did the ICI grow in September 2026?", "hi": "सितंबर 2026 में ICI कितना बढ़ा?"},
+      "options": [
+        {"id": "a", "text": {"en": "7.9 percent", "hi": "7.9 प्रतिशत"}},
+        {"id": "b", "text": {"en": "5.1 percent", "hi": "5.1 प्रतिशत"}},
+        {"id": "c", "text": {"en": "43.9 percent", "hi": "43.9 प्रतिशत"}},
+        {"id": "d", "text": {"en": "1.47 percent", "hi": "1.47 प्रतिशत"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "The April to September figure is a different number.", "hi": "अप्रैल से सितंबर का आँकड़ा अलग संख्या है।"}],
+      "solution": {
+        "feynman": {"en": "The ICI grew 7.9 percent in September 2026; 5.1 percent was the April to September figure.", "hi": "ICI सितंबर 2026 में 7.9 प्रतिशत बढ़ा; 5.1 प्रतिशत अप्रैल से सितंबर का आँकड़ा था।"},
+        "steps": [{"en": "September 2026 = 7.9 percent.", "hi": "सितंबर 2026 = 7.9 प्रतिशत।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "5.1 percent is the April to September 2026 figure.", "hi": "5.1 प्रतिशत अप्रैल से सितंबर 2026 का आँकड़ा है।"}},
+          {"option_id": "c", "why": {"en": "43.9 percent is iron ore output growth in June 2026.", "hi": "43.9 प्रतिशत जून 2026 में लौह अयस्क उत्पादन की वृद्धि है।"}},
+          {"option_id": "d", "why": {"en": "1.47 is the linking factor, not a growth rate.", "hi": "1.47 जोड़ने वाला गुणक है, वृद्धि दर नहीं।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    }
+  ]
+}

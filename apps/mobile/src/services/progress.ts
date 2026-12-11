@@ -1,4 +1,4 @@
-import { lessonProgressKey, selectHero, selectSecondary, type Hero, type HeroInput, type LessonProgressRow, type SecondaryRow, type TopicRef } from '@smriti/app-core';
+import { lessonProgressKey, planHeroInputs, selectHero, selectSecondary, type Hero, type HeroInput, type LessonProgressRow, type SecondaryRow, type TopicRef } from '@smriti/app-core';
 import { nextBite } from '@smriti/lesson-core';
 import type { LessonPlan, LessonSummary } from '@smriti/lesson-core';
 
@@ -61,6 +61,8 @@ export interface HomeModel {
   topicsLeft: number;
 }
 
+export const PLACEMENT_PLAN_KEY = 'placement.plan_chapter';
+
 export async function loadTopicStates(app: SmritiApp): Promise<Map<string, TopicState>> {
   const locale = app.ui.getState().locale;
   const topics = app.deps.content.topics(locale, app.examProfileId());
@@ -82,12 +84,17 @@ export async function loadHome(app: SmritiApp): Promise<HomeModel> {
   const subjects = app.deps.content.subjects(locale, exam);
   const states = await loadTopicStates(app);
   const ordered = [...states.values()];
-  const firstOpen = ordered.find((s) => s.status !== 'learned') ?? null;
-  const inProgress = ordered.find((s) => s.status === 'in_progress') ?? null;
+  const selected = (await app.deps.stores.storage.session_state.get(PLACEMENT_PLAN_KEY))?.data;
+  const chosenChapter = typeof selected === 'string' ? subjects.flatMap((s) => s.chapters).find((c) => c.id === selected) : undefined;
+  const chosenTopics = chosenChapter?.topics.map((topic) => states.get(topic.id)).filter((s): s is TopicState => Boolean(s)) ?? [];
+  const hasOpenChoice = chosenTopics.some((s) => s.status !== 'learned');
+  const firstOpen = (hasOpenChoice ? chosenTopics.find((s) => s.status !== 'learned') : ordered.find((s) => s.status !== 'learned')) ?? null;
+  const inProgress = (hasOpenChoice ? chosenTopics.find((s) => s.status === 'in_progress') : ordered.find((s) => s.status === 'in_progress')) ?? null;
   const chapter = firstOpen ? (app.deps.content.chapterOf(locale, firstOpen.topic.id, exam) ?? null) : (subjects[0]?.chapters[0] ?? null);
   const toRef = (s: TopicState | null): TopicRef | null => (s ? { topicId: s.topic.id, mode: 'deep_dive', ...(s.topic.minutes ? { minutes: s.topic.minutes } : {}) } : null);
   const st = app.store.getState();
   const flags = app.flags;
+  const { plan, doneIds } = app.planStore.getState();
   const learned = ordered.find((s) => s.status === 'learned' && s.topic.hasQuickRevision) ?? null;
   const input: HeroInput = {
     today: app.today(),
@@ -107,8 +114,8 @@ export async function loadHome(app: SmritiApp): Promise<HomeModel> {
     biteInProgress: inProgress ? { topicId: inProgress.topic.id, mode: 'deep_dive', openedOn: app.today(), minutesLeft: inProgress.topic.minutes ?? 5 } : null,
     continueMaxAgeDays: flags.get('home.continue_max_age_days') ?? null,
     goalRingFull: st.streak?.today_qualified ?? false,
-    planDone: false,
-    planTopic: toRef(firstOpen),
+    // The hero follows today's plan (HOME-02): its unfinished topic, and "plan done" (never waits for the network).
+    ...planHeroInputs(plan && plan.day >= app.today() ? plan : null, doneIds),
     nextTopicInChapter: toRef(firstOpen),
     learnedTopicForRevision: learned ? { topicId: learned.topic.id, mode: 'quick_revision' } : null,
     shortestFreeBite: toRef(ordered.find((s) => s.topic.freeDeepDive) ?? null),

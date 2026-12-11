@@ -43,6 +43,10 @@ export interface IconContract extends BaseProps {
   color?: "ink" | "inkMuted" | "inkDisabled" | "primary" | "primaryText" | "onPrimary" | "streak" | "success" | "error" | "warning" | "successText" | "errorText" | "warningText" | "streakText" | "subjectStrong" | "subjectText" | "subjectOnStrong";
   /** Accessible label. Omit only when the icon is decorative (text next to it says the same). */
   label?: string;
+  /** "3d" forces the 3D icon (when one exists), "line" forces Phosphor. Default: 3D at 20 px and up, except on a filled control. */
+  look?: "3d" | "line";
+  /** Show the 3D icon's first frame instead of its loop (an inactive tab). */
+  still?: boolean;
 }
 
 export interface CardContract extends BaseProps {

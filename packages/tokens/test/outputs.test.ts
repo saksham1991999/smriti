@@ -53,6 +53,15 @@ describe("tokens.css", () => {
     expect(css).toMatch(/:lang\(hi\) \{[^}]*--sm-text-display-lh: 41\.4px/);
   });
 
+  it("keeps card and CTA shadows tight: low offset, blur 4 px or less, no spread (no glow)", () => {
+    for (const s of [raw.shadow.card, raw.shadow.ctaGlow]) {
+      expect(s.blur).toBeLessThanOrEqual(4);
+      expect(s.y).toBeLessThanOrEqual(3);
+      expect(s.x).toBe(0);
+    }
+    expect(raw.shadow.ctaGlow.colorFromPrimaryAlpha).toBeLessThanOrEqual(0.1);
+  });
+
   it("drops shadows in dark mode", () => {
     const dark = css.slice(css.indexOf('[data-theme="dark"] {'));
     expect(dark).toMatch(/--sm-shadow-card: none/);
@@ -82,7 +91,8 @@ describe("native theme", () => {
 
   it("drops shadows in dark mode and applies exam accents", () => {
     expect(getNativeTheme("dark").shadow.card.elevation).toBe(0);
-    expect(getNativeTheme("light").shadow.card.shadowOpacity).toBeCloseTo(0.06);
+    expect(getNativeTheme("light").shadow.card.shadowOpacity).toBeCloseTo(0.1);
+    expect(getNativeTheme("dark").shadow.cta.shadowOpacity).toBe(0);
     expect(getNativeTheme("light", "upsc").colors.primary).toBe(raw.examAccent.upsc.light);
   });
 });

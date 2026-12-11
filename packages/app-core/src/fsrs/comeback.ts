@@ -134,7 +134,19 @@ export function comebackChunkFor(plan: ComebackPlan, today: LocalDate): { dayInd
   return { dayIndex: i + 1, cardRefs: plan.chunks[i]?.cardRefs ?? [] };
 }
 
-/** The `comeback_plan_started` payload (sync contract v1.1): counts only. */
-export function comebackStartedPayload(plan: Pick<ComebackPlan, 'total'>, daysAway: number): SyncEventPayloads['comeback_plan_started'] {
-  return { days_away: Math.max(0, Math.floor(daysAway)), cards: plan.total };
+/**
+ * The `comeback_plan_started` payload (sync contract v1.1): counts only, plus the plan window
+ * (`start_day`, `plan_days`, `daily_chunk`) when the plan has it, clamped to the server's limits.
+ */
+export function comebackStartedPayload(
+  plan: Pick<ComebackPlan, 'total'> & Partial<Pick<ComebackPlan, 'startDay' | 'planDays' | 'dailyChunk'>>,
+  daysAway: number,
+): SyncEventPayloads['comeback_plan_started'] {
+  return {
+    days_away: Math.max(0, Math.floor(daysAway)),
+    cards: plan.total,
+    ...(plan.startDay ? { start_day: plan.startDay } : {}),
+    ...(plan.planDays ? { plan_days: Math.min(60, Math.max(1, plan.planDays)) } : {}),
+    ...(plan.dailyChunk !== undefined ? { daily_chunk: Math.min(1000, Math.max(0, plan.dailyChunk)) } : {}),
+  };
 }

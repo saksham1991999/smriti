@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Modal, Pressable, ScrollView, useWindowDimensions, View, type StyleProp, type ViewStyle } from "react-native";
-import Animated, { FadeIn, SlideInDown } from "react-native-reanimated";
+import Animated, { FadeInDown } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { DialogContract, SheetContract, TooltipContract } from "@smriti/tokens/ui";
 import { useTheme, useUI } from "../theme";
@@ -15,7 +15,12 @@ export interface SheetProps extends SheetContract {
 
 /**
  * Bottom sheet on a transparent Modal: radius 28 at the top, grabber, scrim. Heights 40%, 60%, full;
- * grows with content. Slides up, or fades in reduced motion. Android back and scrim tap close it when dismissible.
+ * grows with content. Android back and scrim tap close it when dismissible.
+ *
+ * The Modal's own native fade brings in the scrim and the sheet, so the content is visible even when
+ * a layout animation never runs inside the Modal. On top, the sheet rises 24 px (a transform only,
+ * never opacity); stranded at its first frame it still shows all its content, because the bottom
+ * padding (26 or more) is larger than the offset. Reduced motion: the fade only.
  */
 export function Sheet({ open, onOpenChange, title, hideTitle, description, height = "60", tone = "default", dismissible = true, children, footer, style, testID }: SheetProps) {
   const theme = useTheme();
@@ -32,7 +37,7 @@ export function Sheet({ open, onOpenChange, title, hideTitle, description, heigh
         <Animated.View
           testID={testID}
           accessibilityViewIsModal
-          entering={reducedMotion ? FadeIn.duration(theme.motion.duration.base) : SlideInDown.duration(theme.motion.duration.slow)}
+          entering={reducedMotion ? undefined : FadeInDown.duration(theme.motion.duration.slow).withInitialValues({ opacity: 1, translateY: 24 })}
           style={[
             {
               minHeight: min,

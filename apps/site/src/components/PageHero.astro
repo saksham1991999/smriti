@@ -111,6 +111,9 @@ const scene = art?.startsWith("scene-") ?? false;
     }
     .ph-art {
       aspect-ratio: 16 / 9;
+      /* A fixed-height row, so the image's % height resolves the same before and after it loads
+         (an auto row let it grow from 184 to 248 px on load: a layout shift and a cropped image). */
+      grid-template-rows: minmax(0, 1fr);
     }
     .ph-art :global(img) {
       width: auto;

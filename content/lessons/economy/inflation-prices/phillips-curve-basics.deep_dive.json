@@ -1,0 +1,242 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "MoSPI, CPI (base 2024=100) FAQs and first press release, 12 Feb 2026 [facts.md S1]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI CPI press release for September 2026 [facts.md S2]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "Office of the Economic Adviser, DPIIT: new WPI series base 2022-23 and PPI, PIB PRID 2272872, 15 Jun 2026 [facts.md S3]",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2272872&reg=3&lang=1",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics; standard Indian Economy texts [facts.md S4]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "official",
+      "ref": "Gazette notification S.O.1580(E), 25 Mar 2026: inflation target 4% (CPI Combined), band 2-6%, 2026-31 [facts.md S4]",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI Act, 1934, Sections 45ZA and 45ZN; RBI Monetary Policy Framework [facts.md S1 of unit 06]",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Consumer Affairs: Price Stabilisation Fund; Essential Commodities Act, 1955; FCI Open Market Sale Scheme [facts.md S2 of unit 03]",
+      "url": "https://consumeraffairs.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "textbook",
+      "ref": "A. W. Phillips, Economica, 1958; P. Samuelson and R. Solow, AER, 1960; M. Friedman, AER, 1968 [facts.md S1-S2 of unit 05]"
+    },
+    {
+      "kind": "other",
+      "ref": "Business Standard, RBI MPC to meet on 3 Nov 2022 on first inflation target miss (Nov 2022) [facts.md S2 of unit 06]",
+      "url": "https://www.business-standard.com/article/finance/rbi-s-mpc-to-meet-on-nov-3-to-discuss-first-inflation-target-miss-122110100789_1.html",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "ThePrint, Economic Survey 2023-24 on food in the inflation target [facts.md S3 of unit 06]",
+      "url": "https://theprint.in/economy/economic-survey-suggests-removing-food-from-inflation-targeting-framework-calls-for-re-examination/2185268/",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive for Phillips curve (basics). Rewritten from the video script as card text; facts from facts.md (F-rows of this topic) unchanged.",
+  "id": "economy.inflation-prices.phillips-curve-basics:deep_dive",
+  "topic": "economy.inflation-prices.phillips-curve-basics",
+  "mode": "deep_dive",
+  "estimated_minutes": 18,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.inflation-prices.phillips-curve-basics.idea.phillips-curve",
+    "economy.inflation-prices.phillips-curve-basics.idea.phillips-history",
+    "economy.inflation-prices.phillips-curve-basics.short-run.expectations-shift",
+    "economy.inflation-prices.phillips-curve-basics.short-run.india-and-shocks",
+    "economy.inflation-prices.phillips-curve-basics.long-run.natural-rate",
+    "economy.inflation-prices.phillips-curve-basics.long-run.short-vs-long"
+  ],
+  "cards": [
+    {
+      "id": "economy.inflation-prices.phillips-curve-basics:dd:01",
+      "type": "story",
+      "concepts": [
+        "economy.inflation-prices.phillips-curve-basics.idea.phillips-curve"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Low jobs, high prices?",
+        "hi": "कम नौकरी, ऊँची कीमतें?"
+      },
+      "body": {
+        "en": "A town has very few unemployed people. Employers compete for workers, so wages rise. Firms pass the higher costs on as higher prices.\n\nThe two move together. This pattern is the heart of the Phillips curve.",
+        "hi": "एक कस्बे में बेरोज़गार बहुत कम हैं। मालिक कामगारों के लिए होड़ करते हैं, इसलिए मज़दूरी बढ़ती है। फ़र्में बढ़ी लागत कीमतों में डालती हैं।\n\nदोनों साथ चलते हैं। यह पैटर्न फ़िलिप्स वक्र का सार है।"
+      },
+      "media": "img.inflation-prices.family-door"
+    },
+    {
+      "id": "economy.inflation-prices.phillips-curve-basics:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.phillips-curve-basics.idea.phillips-curve"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The inverse relation",
+        "hi": "विपरीत संबंध"
+      },
+      "body": {
+        "en": "The Phillips curve shows an inverse relation between unemployment and inflation: when unemployment is low, inflation tends to be high.\n\nOn the graph, unemployment is on the horizontal axis and inflation on the vertical axis. The short-run curve slopes downward.",
+        "hi": "फ़िलिप्स वक्र बेरोज़गारी और महँगाई के बीच विपरीत संबंध दिखाता है: जब बेरोज़गारी कम हो, तो महँगाई प्रायः ऊँची होती है।\n\nग्राफ़ पर बेरोज़गारी क्षैतिज अक्ष पर और महँगाई ऊर्ध्वाधर अक्ष पर होती है। अल्पकालिक वक्र नीचे ढलता है।"
+      },
+      "media": "img.inflation-prices.mascot-thinking-phillips"
+    },
+    {
+      "id": "economy.inflation-prices.phillips-curve-basics:dd:03",
+      "type": "question",
+      "concepts": [
+        "economy.inflation-prices.phillips-curve-basics.idea.phillips-curve"
+      ],
+      "depth": 1,
+      "question": "q.economy.inflation-prices.phillips-curve-basics.0002"
+    },
+    {
+      "id": "economy.inflation-prices.phillips-curve-basics:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.phillips-curve-basics.idea.phillips-history"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Phillips, 1958",
+        "hi": "Phillips, 1958"
+      },
+      "body": {
+        "en": "A. W. Phillips, a New Zealand-born economist at the London School of Economics, published the curve in 1958, using British data from 1861 to 1957. He measured money-wage growth.\n\nPaul Samuelson and Robert Solow recast it with price inflation in 1960. The 1970s stagflation broke the simple curve.",
+        "hi": "A. W. Phillips, न्यूज़ीलैंड में जन्मे अर्थशास्त्री जो लंदन स्कूल ऑफ़ इकोनॉमिक्स में थे, ने 1958 में ब्रिटिश आँकड़ों (1861 से 1957) पर वक्र प्रकाशित किया। उन्होंने मुद्रा-मज़दूरी वृद्धि मापी।\n\nPaul Samuelson और Robert Solow ने 1960 में इसे कीमत-महँगाई पर पुनः प्रस्तुत किया। 1970 के दशक के स्टैगफ़्लेशन ने सरल वक्र तोड़ा।"
+      },
+      "media": "img.inflation-prices.mascot-happy-phillips"
+    },
+    {
+      "id": "economy.inflation-prices.phillips-curve-basics:dd:05",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.inflation-prices.phillips-curve-basics.long-run.short-vs-long"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.inflation-prices.phillips-curve-basics.long-run.short-vs-long.1",
+        "hi": "m.economy.inflation-prices.phillips-curve-basics.long-run.short-vs-long.2"
+      }
+    },
+    {
+      "id": "economy.inflation-prices.phillips-curve-basics:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.phillips-curve-basics.short-run.expectations-shift"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Expectations move the curve",
+        "hi": "अपेक्षाएँ वक्र हिलाती हैं"
+      },
+      "body": {
+        "en": "If people expect higher inflation, wage deals and prices already include it, so the short-run curve shifts up. The same unemployment now comes with more inflation.\n\nA move along the curve follows a change in demand. A shift follows a change in expectations or a supply shock.",
+        "hi": "यदि लोग ऊँची महँगाई की अपेक्षा करें, तो मज़दूरी समझौते और कीमतें उसे पहले से शामिल करते हैं, इसलिए अल्पकालिक वक्र ऊपर खिसकता है। अब वही बेरोज़गारी अधिक महँगाई के साथ आती है।\n\nवक्र पर गति माँग में बदलाव से आती है। खिसकाव अपेक्षाओं या आपूर्ति झटके से।"
+      },
+      "media": "img.inflation-prices.mascot-hands-phillips"
+    },
+    {
+      "id": "economy.inflation-prices.phillips-curve-basics:dd:07",
+      "type": "question",
+      "concepts": [
+        "economy.inflation-prices.phillips-curve-basics.short-run.expectations-shift"
+      ],
+      "depth": 2,
+      "question": "q.economy.inflation-prices.phillips-curve-basics.0008"
+    },
+    {
+      "id": "economy.inflation-prices.phillips-curve-basics:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.phillips-curve-basics.short-run.india-and-shocks"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Shocks and India",
+        "hi": "झटके और भारत"
+      },
+      "body": {
+        "en": "A supply shock, such as an oil price rise, shifts the short-run curve up. That is how stagflation happens: inflation rises while unemployment stays high.\n\nIn India, food supply shocks and a large informal sector make the link weak. Many studies find a fairly flat curve.",
+        "hi": "तेल मूल्य वृद्धि जैसा आपूर्ति झटका अल्पकालिक वक्र को ऊपर खिसकाता है। स्टैगफ़्लेशन ऐसे होता है: महँगाई बढ़ती है और बेरोज़गारी ऊँची रहती है।\n\nभारत में खाद्य आपूर्ति झटके और बड़ा अनौपचारिक क्षेत्र संबंध को कमज़ोर करते हैं। कई अध्ययन लगभग सपाट वक्र पाते हैं।"
+      },
+      "media": "img.inflation-prices.seesaw-tradeoff"
+    },
+    {
+      "id": "economy.inflation-prices.phillips-curve-basics:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "economy.inflation-prices.phillips-curve-basics.long-run.natural-rate"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "The vertical long run",
+        "hi": "खड़ा दीर्घकाल"
+      },
+      "body": {
+        "en": "Milton Friedman (1968) and Edmund Phelps argued that the long-run curve is vertical. It stands at the natural rate of unemployment, or NAIRU.\n\nLowering unemployment below the natural rate for long needs ever-rising inflation. Lowering the natural rate itself needs skills training and better job matching, not more money.",
+        "hi": "Milton Friedman (1968) और Edmund Phelps ने तर्क दिया कि दीर्घकालिक वक्र खड़ा है। यह प्राकृतिक बेरोज़गारी दर, या NAIRU, पर होता है।\n\nबेरोज़गारी को प्राकृतिक दर से लंबे समय तक नीचे रखने के लिए लगातार बढ़ती महँगाई चाहिए। प्राकृतिक दर घटाने के लिए कौशल प्रशिक्षण और बेहतर रोज़गार-मिलान चाहिए, अधिक धन नहीं।"
+      },
+      "media": "img.inflation-prices.mascot-thinking-phillips"
+    },
+    {
+      "id": "economy.inflation-prices.phillips-curve-basics:dd:10",
+      "type": "summary",
+      "concepts": [
+        "economy.inflation-prices.phillips-curve-basics.idea.phillips-curve",
+        "economy.inflation-prices.phillips-curve-basics.short-run.expectations-shift",
+        "economy.inflation-prices.phillips-curve-basics.long-run.natural-rate",
+        "economy.inflation-prices.phillips-curve-basics.long-run.short-vs-long"
+      ],
+      "depth": 3,
+      "points": [
+        {
+          "en": "Short run: downward slope, a trade-off. Long run: vertical at the natural rate.",
+          "hi": "अल्पकाल: नीचे ढलान, व्यापार-बंद। दीर्घकाल: प्राकृतिक दर पर खड़ा।"
+        },
+        {
+          "en": "Expectations and supply shocks shift the short-run curve.",
+          "hi": "अपेक्षाएँ और आपूर्ति झटके अल्पकालिक वक्र खिसकाते हैं।"
+        },
+        {
+          "en": "The curve is a policy tool, not a law of nature.",
+          "hi": "वक्र नीति का उपकरण है, प्रकृति का नियम नहीं।"
+        }
+      ]
+    }
+  ]
+}

@@ -79,13 +79,17 @@ export interface NativeShadow {
   shadowOpacity: number;
   shadowRadius: number;
   shadowOffset: { width: number; height: number };
-  elevation: number;
+  /**
+   * Always 0. Android `elevation` draws its own grey, all-around shadow and ignores the tinted
+   * colour, so Android gets tone and border only; iOS (and web) keep the tight directional shadow.
+   */
+  elevation: 0;
 }
 
-function toNativeShadow(s: { x: number; y: number; blur: number; color: string }, elevation: number): NativeShadow {
+function toNativeShadow(s: { x: number; y: number; blur: number; color: string }): NativeShadow {
   const c = parseColor(s.color);
   const hex = `#${[c.r, c.g, c.b].map((n) => n.toString(16).padStart(2, "0")).join("").toUpperCase()}`;
-  return { shadowColor: hex, shadowOpacity: c.a, shadowRadius: s.blur / 2, shadowOffset: { width: s.x, height: s.y }, elevation };
+  return { shadowColor: hex, shadowOpacity: c.a, shadowRadius: s.blur / 2, shadowOffset: { width: s.x, height: s.y }, elevation: 0 };
 }
 
 const noShadow: NativeShadow = { shadowColor: "transparent", shadowOpacity: 0, shadowRadius: 0, shadowOffset: { width: 0, height: 0 }, elevation: 0 };
@@ -115,7 +119,7 @@ export function getNativeTheme(mode: Mode, exam: ExamKey = "all"): NativeTheme {
   const c = resolveColors(mode, exam);
   const light = mode === "light";
   const cta: NativeShadow = light
-    ? { shadowColor: c.primary, shadowOpacity: shadow.ctaGlow.colorFromPrimaryAlpha, shadowRadius: shadow.ctaGlow.blur / 2, shadowOffset: { width: shadow.ctaGlow.x, height: shadow.ctaGlow.y }, elevation: 6 }
+    ? { shadowColor: c.primary, shadowOpacity: shadow.ctaGlow.colorFromPrimaryAlpha, shadowRadius: shadow.ctaGlow.blur / 2, shadowOffset: { width: shadow.ctaGlow.x, height: shadow.ctaGlow.y }, elevation: 0 }
     : noShadow;
   return {
     mode,
@@ -133,8 +137,8 @@ export function getNativeTheme(mode: Mode, exam: ExamKey = "all"): NativeTheme {
     radius,
     size,
     shadow: {
-      card: light ? toNativeShadow(shadow.card, 2) : noShadow,
-      raised: light ? toNativeShadow(shadow.raised, 8) : noShadow,
+      card: light ? toNativeShadow(shadow.card) : noShadow,
+      raised: light ? toNativeShadow(shadow.raised) : noShadow,
       cta,
     },
     motion,

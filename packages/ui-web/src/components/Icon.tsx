@@ -73,6 +73,7 @@ import {
   SnowflakeIcon,
   SparkleIcon,
   SpeakerHighIcon,
+  SpeakerSlashIcon,
   StarIcon,
   StopIcon,
   SunIcon,
@@ -94,8 +95,9 @@ import {
   XIcon,
   type Icon as PhosphorIcon,
 } from "@phosphor-icons/react";
-import type { IconContract, IconName } from "@smriti/tokens/ui";
+import { icon3dFor, type IconContract, type IconName } from "@smriti/tokens/ui";
 import { cx } from "../util";
+import { Icon3D } from "./Icon3D";
 
 /** Phosphor (MIT) components for every name in @smriti/tokens/ui iconNames. */
 export const iconMap: Record<IconName, PhosphorIcon> = {
@@ -173,6 +175,7 @@ export const iconMap: Record<IconName, PhosphorIcon> = {
   Snowflake: SnowflakeIcon,
   Sparkle: SparkleIcon,
   SpeakerHigh: SpeakerHighIcon,
+  SpeakerSlash: SpeakerSlashIcon,
   Star: StarIcon,
   Stop: StopIcon,
   Sun: SunIcon,
@@ -218,8 +221,10 @@ export interface IconProps extends IconContract {
   className?: string;
 }
 
-/** A Phosphor icon. Decorative (aria-hidden) unless it has a `label`. */
-export function Icon({ name, size = 24, weight = "bold", color, label, className, testID }: IconProps) {
+/** A Phosphor icon, or its 3D icon where it is a feature icon (`icon3dFor`). Decorative (aria-hidden) unless it has a `label`. */
+export function Icon({ name, size = 24, weight = "bold", color, label, className, look, still, testID }: IconProps) {
+  const three = icon3dFor({ name, size, color, look });
+  if (three) return <Icon3D name={three} size={size} still={still} label={label} className={className} testID={testID} />;
   const C = iconMap[name];
   return (
     <C

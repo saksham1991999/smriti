@@ -237,6 +237,7 @@ async def _state(
     return {
         "session_id": chat.session_id,
         "card_id": chat.card_id,
+        "locale": locale,
         "status": chat.status,
         "end_reason": chat.end_reason,
         "turns": chat.turns,
@@ -254,6 +255,18 @@ async def _state(
         ],
         "summary": summary,
     }
+
+
+async def _chat_locale(session: AsyncSession, user_id: uuid.UUID, session_id: uuid.UUID) -> str:
+    """The chat's language, fixed when it started (``ai.tutor_sessions.locale``), so a chat never
+    switches language mid-way when the tutor language changes."""
+    locale = (
+        await session.execute(
+            text("select locale from ai.tutor_sessions where id = :s and user_id = :u"),
+            {"s": session_id, "u": user_id},
+        )
+    ).scalar_one_or_none()
+    return str(locale) if locale in ("en", "hi") else "en"
 
 
 async def _lock(session: AsyncSession, user_id: uuid.UUID) -> None:
@@ -274,7 +287,7 @@ async def start(db: Database, auth: AuthContext, body: r.RoleplayStart) -> r.Rol
         if await tutor.exam_guard(session, auth.user_id, None):
             raise ApiError(409, "exam_in_progress", "The tutor is off while a timed mock runs")
         await _lock(session, auth.user_id)
-        locale = tutor._tutor_locale(learner)
+        locale = body.locale or tutor._tutor_locale(learner)
         open_chat = (
             await session.execute(
                 text(
@@ -285,6 +298,7 @@ async def start(db: Database, auth: AuthContext, body: r.RoleplayStart) -> r.Rol
             )
         ).one_or_none()
         if open_chat is not None:
+            locale = await _chat_locale(session, auth.user_id, open_chat.session_id)
             return r.RoleplayChat(**await _state(session, open_chat, script, flags, locale))
         cap = None if learner.is_pro else flags.int_or_none("free.roleplay_chats_per_day")
         if cap is not None:
@@ -350,13 +364,11 @@ async def start(db: Database, auth: AuthContext, body: r.RoleplayStart) -> r.Rol
 
 async def get(db: Database, auth: AuthContext, session_id: uuid.UUID) -> r.RoleplayChat:
     async with db.system_tx() as session:
-        learner = await load_learner(session, auth.user_id, auth.is_anonymous)
         flags = await load_flags(session)
         chat = await _chat(session, auth.user_id, session_id)
         script = await _script(session, chat.card_id, published=False)
-        return r.RoleplayChat(
-            **await _state(session, chat, script, flags, tutor._tutor_locale(learner))
-        )
+        locale = await _chat_locale(session, auth.user_id, chat.session_id)
+        return r.RoleplayChat(**await _state(session, chat, script, flags, locale))
 
 
 def system_prompt(script: Mapping[str, Any], learner: Learner, locale: str) -> str:
@@ -431,7 +443,7 @@ async def turn(
         flags = await load_flags(session)
         chat = await _chat(session, auth.user_id, session_id)
         script = await _script(session, chat.card_id, published=False)
-        locale = tutor._tutor_locale(learner)
+        locale = await _chat_locale(session, auth.user_id, chat.session_id)
         if await _replayed(session, session_id, body.client_message_id):
             return r.RoleplayTurnOut(**await _state(session, chat, script, flags, locale))
         if chat.status == "ended":
@@ -605,7 +617,6 @@ async def _stepped_out(
 async def wrap_up(db: Database, auth: AuthContext, session_id: uuid.UUID) -> r.RoleplayChat:
     """[Wrap up]: ends the chat now and returns the summary. Ending an ended chat is a no-op."""
     async with db.system_tx() as session:
-        learner = await load_learner(session, auth.user_id, auth.is_anonymous)
         flags = await load_flags(session)
         chat = await _chat(session, auth.user_id, session_id)
         if chat.status == "open":
@@ -622,6 +633,5 @@ async def wrap_up(db: Database, auth: AuthContext, session_id: uuid.UUID) -> r.R
             )
             chat = await _chat(session, auth.user_id, session_id)
         script = await _script(session, chat.card_id, published=False)
-        return r.RoleplayChat(
-            **await _state(session, chat, script, flags, tutor._tutor_locale(learner))
-        )
+        locale = await _chat_locale(session, auth.user_id, chat.session_id)
+        return r.RoleplayChat(**await _state(session, chat, script, flags, locale))

@@ -1,0 +1,1589 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/formulas/ga-static-core.md, concepts/ga/tricks.md, not public); fact rows checked by the video pipeline [facts.md S1, S2]",
+      "retrieved": "2026-10-25"
+    },
+    {
+      "kind": "pyq",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/questions/by-subject/ga.jsonl, not public); fact rows checked by the video pipeline [facts.md S3]",
+      "retrieved": "2026-10-25"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Preamble to the Constitution of India [facts.md S4]",
+      "url": "https://en.wikipedia.org/wiki/Preamble_to_the_Constitution_of_India",
+      "retrieved": "2026-10-25"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Forty-second Amendment of the Constitution of India [facts.md S5]",
+      "url": "https://en.wikipedia.org/wiki/Forty-second_Amendment_of_the_Constitution_of_India",
+      "retrieved": "2026-10-25"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-07",
+  "hi_source": "translation",
+  "notes": "SSC CGL style single-answer MCQs. Every fact comes from the topic's facts.md; Hindi written for this file.",
+  "topic": "polity.preamble-features-sources.preamble-wording",
+  "questions": [
+    {
+      "id": "q.polity.preamble-features-sources.preamble-wording.0001",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.preamble-features-sources.preamble-wording.text.promises",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In the Preamble, what is the correct order of the promises made to all citizens?",
+        "hi": "उद्देशिका में सभी नागरिकों से किए गए वादों का सही क्रम क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Justice, Liberty, Equality, Fraternity",
+            "hi": "न्याय, स्वतंत्रता, समानता, बंधुता"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Equality, Justice, Liberty, Fraternity",
+            "hi": "समानता, न्याय, स्वतंत्रता, बंधुता"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Liberty, Justice, Equality, Fraternity",
+            "hi": "स्वतंत्रता, न्याय, समानता, बंधुता"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Justice, Equality, Liberty, Fraternity",
+            "hi": "न्याय, समानता, स्वतंत्रता, बंधुता"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Recall the line 'JUSTICE, LIBERTY, EQUALITY and FRATERNITY' from the Preamble text.",
+          "hi": "उद्देशिका की पंक्ति 'न्याय, स्वतंत्रता, समानता और बंधुता' याद करें।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Preamble text fixes the order of the four promises. Read them as one line, exactly as the Preamble does: Justice first, then Liberty, then Equality, then Fraternity.",
+          "hi": "उद्देशिका का पाठ चार वादों का क्रम तय करता है। उन्हें एक ही पंक्ति में, उद्देशिका की तरह पढ़ें: पहले न्याय, फिर स्वतंत्रता, फिर समानता, फिर बंधुता।"
+        },
+        "steps": [
+          {
+            "en": "The Preamble promises 'JUSTICE, LIBERTY, EQUALITY and FRATERNITY', in this written order.",
+            "hi": "उद्देशिका 'न्याय, स्वतंत्रता, समानता और बंधुता' का वादा करती है — लिखे हुए इसी क्रम में।"
+          },
+          {
+            "en": "Match: option b repeats that order exactly.",
+            "hi": "मिलाइए: विकल्प b वही क्रम दोहराता है।"
+          }
+        ],
+        "shortcut": {
+          "en": "Say the mnemonic 'Just Little Kids Eat Fruits' and pick the matching option.",
+          "hi": "'नए सवेरे सब बंधु' वाला सूत्र बोलें और मिलता विकल्प चुनें।"
+        },
+        "shortcut_fails_when": {
+          "en": "It fails if the options list the promise expansions (social, economic, political) instead of the four heads.",
+          "hi": "यह तब फेल होता है जब विकल्प वादों के विस्तार (सामाजिक, आर्थिक, राजनीतिक) दें, चार शीर्षक नहीं।"
+        },
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Equality never leads the list; the Preamble puts Justice first.",
+              "hi": "समानता कभी पहले नहीं आती; उद्देशिका न्याय को पहले रखती है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Liberty comes second, not first.",
+              "hi": "स्वतंत्रता दूसरे नंबर पर है, पहले नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Equality is third in the Preamble, not second.",
+              "hi": "समानता उद्देशिका में तीसरे नंबर पर है, दूसरे पर नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-wording.0002",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.preamble-features-sources.preamble-wording.origins.adoption-dates",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "On which date did the Constitution of India come into force?",
+        "hi": "भारत का संविधान किस तारीख को लागू हुआ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "26 December 1949",
+            "hi": "26 दिसंबर 1949"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "26 November 1949",
+            "hi": "26 नवंबर 1949"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "26 January 1950",
+            "hi": "26 जनवरी 1950"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "15 August 1947",
+            "hi": "15 अगस्त 1947"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The day the country celebrates as Republic Day.",
+          "hi": "वह दिन जिसे देश गणतंत्र दिवस के रूप में मनाता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Two dates do two jobs: 26 November 1949 is when the Constitution was adopted, and 26 January 1950 is when it actually began to operate — Republic Day.",
+          "hi": "दो तारीखें दो काम करती हैं: 26 नवंबर 1949 को संविधान अंगीकृत हुआ और 26 जनवरी 1950 को वह सच में चलना शुरू हुआ — गणतंत्र दिवस।"
+        },
+        "steps": [
+          {
+            "en": "Adoption: 26 November 1949.",
+            "hi": "अंगीकरण: 26 नवंबर 1949।"
+          },
+          {
+            "en": "Commencement (in force): 26 January 1950.",
+            "hi": "लागू होना: 26 जनवरी 1950।"
+          }
+        ],
+        "shortcut": {
+          "en": "Republic Day = commencement; Constitution Day (26 November) = adoption.",
+          "hi": "गणतंत्र दिवस = लागू होना; संविधान दिवस (26 नवंबर) = अंगीकरण।"
+        },
+        "shortcut_fails_when": {
+          "en": "It fails when the question asks about adoption instead of commencement.",
+          "hi": "यह तब फेल होता है जब प्रश्न लागू होने की जगह अंगीकरण पूछे।"
+        },
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "26 November 1949 is the adoption date, not the date it came into force.",
+              "hi": "26 नवंबर 1949 अंगीकरण की तारीख है, लागू होने की नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "15 August 1947 is Independence Day, not commencement.",
+              "hi": "15 अगस्त 1947 स्वतंत्रता दिवस है, लागू होना नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-wording.0003",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.preamble-features-sources.preamble-wording.amendment.42nd-amendment",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which Amendment inserted the words 'Socialist' and 'Secular' into the Preamble?",
+        "hi": "किस संशोधन ने उद्देशिका में 'समाजवादी' और 'पंथनिरपेक्ष' शब्द जोड़े?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "24th Amendment, 1971",
+            "hi": "24वाँ संशोधन, 1971"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "42nd Amendment, 1976",
+            "hi": "42वाँ संशोधन, 1976"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "44th Amendment, 1978",
+            "hi": "44वाँ संशोधन, 1978"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "52nd Amendment, 1985",
+            "hi": "52वाँ संशोधन, 1985"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "It happened during the Emergency, in 1976.",
+          "hi": "यह आपातकाल के दौरान हुआ, 1976 में।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The 42nd Amendment of 1976 is the Mini Constitution: it changed many things, including the Preamble, where it slipped Socialist and Secular between Sovereign and Democratic.",
+          "hi": "1976 का 42वाँ संशोधन लघु संविधान है: इसने बहुत कुछ बदला, उद्देशिका भी — संप्रभु और लोकतांत्रिक के बीच समाजवादी और पंथनिरपेक्ष घुसा दिए।"
+        },
+        "steps": [
+          {
+            "en": "The 42nd Amendment Act, 1976 amended the Preamble.",
+            "hi": "42वें संशोधन अधिनियम, 1976 ने उद्देशिका में संशोधन किया।"
+          },
+          {
+            "en": "It added Socialist and Secular after Sovereign; the 44th later undid other 42nd changes but not this one.",
+            "hi": "इसने संप्रभु के बाद समाजवादी और पंथनिरपेक्ष जोड़े; 44वें ने बाद में 42वें के और बदलाव उलटे, पर यह नहीं।"
+          }
+        ],
+        "shortcut": {
+          "en": "Preamble amendment = 42nd (1976). This is a one-club answer: only the 42nd ever touched the Preamble.",
+          "hi": "उद्देशिका का संशोधन = 42वाँ (1976)। यह एक-क्लब उत्तर है: उद्देशिका को केवल 42वें ने छुआ।"
+        },
+        "shortcut_fails_when": {
+          "en": "It fails only if a future amendment changes the Preamble.",
+          "hi": "यह केवल तब फेल होगा जब भविष्य में कोई और संशोधन उद्देशिका बदले।"
+        },
+        "common_traps": [
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The 44th (1978) reversed many 42nd changes but left the Preamble untouched.",
+              "hi": "44वें (1978) ने 42वें के अनेक बदलाव उलटे, पर उद्देशिका नहीं छुई।"
+            }
+          },
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The 24th (1971) concerned Parliament's power to amend, not the Preamble.",
+              "hi": "24वें (1971) ने संसद की संशोधन शक्ति से जुड़ा मामला बदला, उद्देशिका नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The 52nd (1985) added the Tenth Schedule (anti-defection), not Preamble words.",
+              "hi": "52वें (1985) ने दसवीं अनुसूची (दल-बदल) जोड़ी, उद्देशिका के शब्द नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-wording.0004",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.preamble-features-sources.preamble-wording.amendment.44th-no-change",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How many times has the Preamble been amended so far?",
+        "hi": "अब तक उद्देशिका में कितनी बार संशोधन हुआ है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Never",
+            "hi": "कभी नहीं"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Twice",
+            "hi": "दो बार"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Three times",
+            "hi": "तीन बार"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Once",
+            "hi": "एक बार"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The 42nd changed it; the 44th did not.",
+          "hi": "42वें ने इसे बदला; 44वें ने नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Think of the Preamble's history as one event only: 1976, the 42nd Amendment. The 44th Amendment undid many other things but left the Preamble as it was.",
+          "hi": "उद्देशिका के इतिहास को एक ही घटना मानें: 1976, 42वाँ संशोधन। 44वें संशोधन ने और बहुत कुछ उलटा, पर उद्देशिका वैसी ही रखी।"
+        },
+        "steps": [
+          {
+            "en": "1976: the 42nd Amendment amended the Preamble — the only such amendment.",
+            "hi": "1976: 42वें संशोधन ने उद्देशिका बदली — एकमात्र संशोधन।"
+          },
+          {
+            "en": "1978: the 44th did not touch the Preamble, so the count stays one.",
+            "hi": "1978: 44वें ने उद्देशिका नहीं छुई, इसलिए गिनती एक ही रहती है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Students count 42nd and 44th together; the 44th never amended the Preamble.",
+              "hi": "छात्र 42वें और 44वें को साथ गिन लेते हैं; 44वें ने उद्देशिका में संशोधन किया ही नहीं।"
+            }
+          },
+          {
+            "option_id": "a",
+            "why": {
+              "en": "It was amended once, in 1976 — 'never' is wrong.",
+              "hi": "एक बार, 1976 में संशोधन हुआ — 'कभी नहीं' ग़लत है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-wording.0005",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.preamble-features-sources.preamble-wording.text.promises",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which of these words was NOT in the Preamble as adopted in 1949?",
+        "hi": "इनमें से कौन-सा शब्द 1949 में अंगीकृत उद्देशिका में नहीं था?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Sovereign",
+            "hi": "संप्रभु"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Republic",
+            "hi": "गणराज्य"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Secular",
+            "hi": "पंथनिरपेक्ष"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Democratic",
+            "hi": "लोकतांत्रिक"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Two words joined the Preamble only in 1976.",
+          "hi": "दो शब्द केवल 1976 में उद्देशिका से जुड़े।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "In 1949 the Assembly wrote 'Sovereign Democratic Republic'. 'Socialist' and 'Secular' arrived only in 1976, so either of them is the word that was missing in 1949.",
+          "hi": "1949 में सभा ने लिखा था 'संप्रभु लोकतांत्रिक गणराज्य'। 'समाजवादी' और 'पंथनिरपेक्ष' 1976 में आए, इसलिए इनमें से कोई भी 1949 में अनुपस्थित शब्द है।"
+        },
+        "steps": [
+          {
+            "en": "Original Preamble (1949): 'Sovereign Democratic Republic'.",
+            "hi": "मूल उद्देशिका (1949): 'संप्रभु लोकतांत्रिक गणराज्य'।"
+          },
+          {
+            "en": "42nd Amendment (1976) added Socialist and Secular.",
+            "hi": "42वें संशोधन (1976) ने समाजवादी और पंथनिरपेक्ष जोड़े।"
+          },
+          {
+            "en": "Of the options, only Secular is one of those 1976 words.",
+            "hi": "विकल्पों में केवल पंथनिरपेक्ष उन 1976 के शब्दों में से है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Sovereign was there from 1949.",
+              "hi": "संप्रभु 1949 से था।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Democratic was there from 1949.",
+              "hi": "लोकतांत्रिक 1949 से था।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-wording.0006",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.preamble-features-sources.preamble-wording.origins.objectives-resolution",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Who moved the Objectives Resolution in the Constituent Assembly?",
+        "hi": "संविधान सभा में उद्देश्य प्रस्ताव किसने पेश किया?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Jawaharlal Nehru",
+            "hi": "जवाहरलाल नेहरू"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "B.R. Ambedkar",
+            "hi": "बी.आर. अंबेडकर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Rajendra Prasad",
+            "hi": "राजेंद्र प्रसाद"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Sardar Vallabhbhai Patel",
+            "hi": "सरदार वल्लभभाई पटेल"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "He moved it on 13 December 1946.",
+          "hi": "उन्होंने इसे 13 दिसंबर 1946 को पेश किया था।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Objectives Resolution is Nehru's: he presented it in the Assembly on 13 December 1946, and it was adopted on 22 January 1947. Ambedkar's role came later, as chairman of the Drafting Committee.",
+          "hi": "उद्देश्य प्रस्ताव नेहरू का है: उन्होंने 13 दिसंबर 1946 को सभा में पेश किया, और यह 22 जनवरी 1947 को स्वीकृत हुआ। अंबेडकर की भूमिका बाद में आई, प्रारूप समिति के अध्यक्ष के रूप में।"
+        },
+        "steps": [
+          {
+            "en": "13 December 1946: Nehru moves the Objectives Resolution.",
+            "hi": "13 दिसंबर 1946: नेहरू उद्देश्य प्रस्ताव पेश करते हैं।"
+          },
+          {
+            "en": "22 January 1947: the Assembly adopts it; its principles became the Preamble.",
+            "hi": "22 जनवरी 1947: सभा इसे स्वीकारती है; इसी के सिद्धांत उद्देशिका बने।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Ambedkar drafted the Constitution; Nehru moved the Objectives Resolution that became the Preamble.",
+              "hi": "अंबेडकर ने संविधान का प्रारूप बनाया; उद्देश्य प्रस्ताव नेहरू ने पेश किया, जो उद्देशिका बना।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Rajendra Prasad presided over the Assembly; he did not move this resolution.",
+              "hi": "राजेंद्र प्रसाद सभा के अध्यक्ष थे; यह प्रस्ताव उन्होंने नहीं पेश किया।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Sardar Patel chaired committees on states and minorities, not this resolution.",
+              "hi": "सरदार पटेल राज्य और अल्पसंख्यक समितियों के अध्यक्ष थे, इस प्रस्ताव के नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-wording.0007",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.preamble-features-sources.preamble-wording.origins.adoption-dates",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The Preamble was adopted on",
+        "hi": "उद्देशिका अंगीकृत हुई"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "26 January 1950",
+            "hi": "26 जनवरी 1950"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "26 January 1949",
+            "hi": "26 जनवरी 1949"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "13 December 1946",
+            "hi": "13 दिसंबर 1946"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "26 November 1949",
+            "hi": "26 नवंबर 1949"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The Preamble text itself names this date.",
+          "hi": "उद्देशिका का पाठ स्वयं यह तारीख लिखता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Preamble's own text says 'this twenty-sixth day of November, 1949' — that is the adoption day. January 1950 is when the whole Constitution came into force.",
+          "hi": "उद्देशिका का अपना पाठ कहता है 'इस छब्बीस नवंबर, 1949 को' — यही अंगीकरण का दिन है। जनवरी 1950 वह दिन है जब पूरा संविधान लागू हुआ।"
+        },
+        "steps": [
+          {
+            "en": "Adoption date of Preamble and Constitution: 26 November 1949.",
+            "hi": "उद्देशिका और संविधान का अंगीकरण: 26 नवंबर 1949।"
+          },
+          {
+            "en": "In force: 26 January 1950 (a different event).",
+            "hi": "लागू होना: 26 जनवरी 1950 (अलग घटना)।"
+          }
+        ],
+        "shortcut": {
+          "en": "The Preamble names its own date: the twenty-sixth of November, 1949.",
+          "hi": "उद्देशिका अपनी तारीख स्वयं लिखती है: छब्बीस नवंबर, 1949।"
+        },
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "26 January 1950 is commencement, not adoption.",
+              "hi": "26 जनवरी 1950 लागू होने की तारीख है, अंगीकरण की नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "13 December 1946 is when the Objectives Resolution was moved, not when the Preamble was adopted.",
+              "hi": "13 दिसंबर 1946 उद्देश्य प्रस्ताव पेश होने की तारीख है, उद्देशिका के अंगीकरण की नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-wording.0008",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.preamble-features-sources.preamble-wording.amendment.42nd-amendment",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The 42nd Amendment replaced the phrase 'unity of the Nation' with",
+        "hi": "42वें संशोधन ने 'राष्ट्र की एकता' वाक्यांश की जगह लिखा"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "integrity of the Nation",
+            "hi": "राष्ट्र की अखंडता"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "unity and integrity of the Nation",
+            "hi": "राष्ट्र की एकता और अखंडता"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "unity of all citizens",
+            "hi": "सभी नागरिकों की एकता"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "integrity and sovereignty of the Nation",
+            "hi": "राष्ट्र की अखंडता और संप्रभुता"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The old phrase stayed, and one more word joined it.",
+          "hi": "पुराना वाक्यांश रहा, और एक शब्द और जुड़ गया।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The 42nd Amendment did not drop 'unity'; it added to it. Fraternity now assures the 'unity and integrity of the Nation'.",
+          "hi": "42वें संशोधन ने 'एकता' हटाई नहीं; उसमें जोड़ा। बंधुता अब 'राष्ट्र की एकता और अखंडता' का आश्वासन देती है।"
+        },
+        "steps": [
+          {
+            "en": "Before 1976: fraternity assured 'the unity of the Nation'.",
+            "hi": "1976 से पहले: बंधुता 'राष्ट्र की एकता' का आश्वासन देती थी।"
+          },
+          {
+            "en": "After the 42nd Amendment: 'the unity and integrity of the Nation'.",
+            "hi": "42वें संशोधन के बाद: 'राष्ट्र की एकता और अखंडता'।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "'Unity' was not removed; only 'integrity' was added to it.",
+              "hi": "'एकता' हटाई नहीं गई; उसमें केवल 'अखंडता' जुड़ी।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Sovereignty is not part of the fraternity assurance.",
+              "hi": "संप्रभुता बंधुता के आश्वासन का हिस्सा नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-wording.0009",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.preamble-features-sources.preamble-wording.text.authority-and-text",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "According to the Preamble, from where does the Constitution draw its authority?",
+        "hi": "उद्देशिका के अनुसार संविधान अपना अधिकार कहाँ से लेता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "From Parliament",
+            "hi": "संसद से"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "From the states",
+            "hi": "राज्यों से"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "From the judiciary",
+            "hi": "न्यायपालिका से"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "From the people of India",
+            "hi": "भारत की जनता से"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Look at the very first words of the Preamble.",
+          "hi": "उद्देशिका के सबसे पहले शब्द देखें।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Preamble opens with 'WE, THE PEOPLE OF INDIA' and ends with the people giving the Constitution to themselves. Parliament, the states and the courts all get their power from the Constitution — not the other way round.",
+          "hi": "उद्देशिका खुलती है 'हम भारत के लोग' से और समाप्त होती है इस बात पर कि लोग संविधान ख़ुद को देते हैं। संसद, राज्य और अदालतें सब अपनी शक्ति संविधान से लेते हैं — उल्टा नहीं।"
+        },
+        "steps": [
+          {
+            "en": "Opening words: 'We, the People of India' — authority from the people.",
+            "hi": "आरंभिक शब्द: 'हम भारत के लोग' — अधिकार जनता से।"
+          },
+          {
+            "en": "Closing words: people 'give to ourselves this Constitution'.",
+            "hi": "समापन: लोग 'अपने को प्रदान करते हैं' संविधान।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Parliament works under the Constitution; it is not the source of the Constitution's authority.",
+              "hi": "संसद संविधान के अधीन चलती है; संविधान के अधिकार का स्रोत नहीं है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The states are part of the Union under the Constitution, not its authors.",
+              "hi": "राज्य संविधान के अंतर्गत संघ का हिस्सा हैं, उसके बनाने वाले नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-wording.0010",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.preamble-features-sources.preamble-wording.amendment.failed-proposals",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In the Constituent Assembly, the proposal to begin the Preamble with the words 'In the name of God' failed because",
+        "hi": "संविधान सभा में उद्देशिका को 'ईश्वर के नाम' से आरंभ करने का प्रस्ताव इसलिए हारा कि"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "the Assembly had no time to vote on it",
+            "hi": "सभा के पास वोट करने का समय नहीं था"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "68 members voted against it",
+            "hi": "68 सदस्यों ने इसके विरुद्ध वोट दिया"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "the courts struck it down",
+            "hi": "अदालतों ने उसे रद्द कर दिया"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Mahatma Gandhi opposed it",
+            "hi": "महात्मा गांधी ने उसका विरोध किया"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "It went to a vote and lost by a remembered number.",
+          "hi": "यह वोट तक गया और एक याद रखने लायक संख्या से हारा।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The 'In the name of God' amendment was actually voted on and defeated: 68 members voted against it. The Assembly chose to open with the people instead.",
+          "hi": "'ईश्वर के नाम' वाला संशोधन वास्तव में वोट पर गया और हारा: 68 सदस्यों ने विरुद्ध वोट दिया। सभा ने उद्देशिका का आरंभ जनता के नाम पर रखा।"
+        },
+        "steps": [
+          {
+            "en": "The proposal to invoke God was put to a vote.",
+            "hi": "ईश्वर का उल्लेख चाहने वाला प्रस्ताव वोट पर गया।"
+          },
+          {
+            "en": "It was defeated: 68 members voted against it.",
+            "hi": "यह हार गया: 68 सदस्यों ने विरुद्ध वोट दिया।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "c",
+            "why": {
+              "en": "This happened inside the Constituent Assembly, long before courts could review anything.",
+              "hi": "यह संविधान सभा के भीतर हुआ, बहुत पहले, जब अदालतें कुछ परख ही नहीं सकती थीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Gandhi is mixed up with the other failed proposal — one to include his own name.",
+              "hi": "गांधी दूसरे असफल प्रस्ताव से मिलाए जाते हैं — उनका नाम जोड़ने वाले प्रस्ताव से।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 50,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-wording.0011",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.preamble-features-sources.preamble-wording.origins.adoption-dates",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Constitution Day is observed on",
+        "hi": "संविधान दिवस मनाया जाता है"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "26 November",
+            "hi": "26 नवंबर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "26 January",
+            "hi": "26 जनवरी"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "15 August",
+            "hi": "15 अगस्त"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "13 December",
+            "hi": "13 दिसंबर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "It marks the day the Constitution was adopted.",
+          "hi": "यह उस दिन को चिह्नित करता है जब संविधान अंगीकृत हुआ।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Adoption day = Constitution Day: 26 November (1949). Commencement day = Republic Day: 26 January (1950).",
+          "hi": "अंगीकरण का दिन = संविधान दिवस: 26 नवंबर (1949)। लागू होने का दिन = गणतंत्र दिवस: 26 जनवरी (1950)।"
+        },
+        "steps": [
+          {
+            "en": "The Constitution and its Preamble were adopted on 26 November 1949.",
+            "hi": "संविधान और उसकी उद्देशिका 26 नवंबर 1949 को अंगीकृत हुए।"
+          },
+          {
+            "en": "26 November is observed as Constitution Day.",
+            "hi": "26 नवंबर संविधान दिवस के रूप में मनाया जाता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "26 January is Republic Day (commencement), not Constitution Day (adoption).",
+              "hi": "26 जनवरी गणतंत्र दिवस है (लागू होना), संविधान दिवस (अंगीकरण) नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "13 December 1946 is the Objectives Resolution date, not Constitution Day.",
+              "hi": "13 दिसंबर 1946 उद्देश्य प्रस्ताव की तारीख है, संविधान दिवस नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-wording.0012",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.preamble-features-sources.preamble-wording.origins.objectives-resolution",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The Objectives Resolution was adopted by the Constituent Assembly on",
+        "hi": "उद्देश्य प्रस्ताव संविधान सभा द्वारा स्वीकृत हुआ"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "13 December 1946",
+            "hi": "13 दिसंबर 1946"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "26 January 1950",
+            "hi": "26 जनवरी 1950"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "22 January 1947",
+            "hi": "22 जनवरी 1947"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "26 November 1949",
+            "hi": "26 नवंबर 1949"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "About five weeks after it was moved.",
+          "hi": "पेश होने के लगभग पाँच सप्ताह बाद।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Nehru moved the Objectives Resolution on 13 December 1946; the Assembly adopted it a little over a month later, on 22 January 1947. Its principles later became the Preamble.",
+          "hi": "नेहरू ने उद्देश्य प्रस्ताव 13 दिसंबर 1946 को पेश किया; सभा ने उसे एक महीने के बाद, 22 जनवरी 1947 को स्वीकार किया। इसी के सिद्धांत आगे उद्देशिका बने।"
+        },
+        "steps": [
+          {
+            "en": "Moved: 13 December 1946.",
+            "hi": "पेश: 13 दिसंबर 1946।"
+          },
+          {
+            "en": "Adopted: 22 January 1947.",
+            "hi": "स्वीकृत: 22 जनवरी 1947।"
+          }
+        ],
+        "shortcut": {
+          "en": "Pair them: 13 December 1946 (moved) goes with 22 January 1947 (adopted).",
+          "hi": "जोड़ी बनाइए: 13 दिसंबर 1946 (पेश) के साथ 22 जनवरी 1947 (स्वीकृत)।"
+        },
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "13 December 1946 is when it was moved, not adopted.",
+              "hi": "13 दिसंबर 1946 पेश होने की तारीख है, स्वीकृत होने की नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "26 November 1949 is the adoption of the Constitution and Preamble, not of the Objectives Resolution.",
+              "hi": "26 नवंबर 1949 संविधान और उद्देशिका के अंगीकरण की तारीख है, उद्देश्य प्रस्ताव की नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-wording.0013",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.preamble-features-sources.preamble-wording.text.authority-and-text",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which phrase appears at the very end of the Preamble?",
+        "hi": "उद्देशिका के एकदम अंत में कौन-सा वाक्यांश आता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "'do hereby adopt, enact and give to ourselves this Constitution'",
+            "hi": "'इस संविधान को अंगीकार कर, अधिनियमित कर और हम अपने को प्रदान करते हैं'"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "'we shall establish justice for all'",
+            "hi": "'हम सबके लिए न्याय स्थापित करेंगे'"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "'in the name of God'",
+            "hi": "'ईश्वर के नाम'"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "'long live the Republic'",
+            "hi": "'गणराज्य अमर रहे'"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The Preamble ends with the people giving the Constitution to themselves.",
+          "hi": "उद्देशिका इस बात पर समाप्त होती है कि लोग संविधान ख़ुद को देते हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Preamble's last words are its power statement: the people 'do hereby adopt, enact and give to ourselves this Constitution'. Nothing comes after that.",
+          "hi": "उद्देशिका के अंतिम शब्द ही उसकी शक्ति का कथन हैं: लोग 'इस संविधान को अंगीकार कर, अधिनियमित कर और अपने को प्रदान करते हैं'। इसके बाद कुछ नहीं आता।"
+        },
+        "steps": [
+          {
+            "en": "Structure: opening (We, the People) → resolve → promises → closing 'adopt, enact and give to ourselves'.",
+            "hi": "संरचना: आरंभ (हम भारत के लोग) → संकल्प → वादे → समापन 'अंगीकार, अधिनियमित और अपने को प्रदान'।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "c",
+            "why": {
+              "en": "'In the name of God' was a failed proposal, never part of the text.",
+              "hi": "'ईश्वर के नाम' एक असफल प्रस्ताव था, पाठ का हिस्सा कभी नहीं बना।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Justice is promised in the middle of the Preamble, not as the closing line.",
+              "hi": "न्याय उद्देशिका के बीच में वादा है, समापन पंक्ति नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-wording.0014",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.preamble-features-sources.preamble-wording.amendment.44th-no-change",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which Amendment undid many parts of the 42nd Amendment but did NOT touch the Preamble?",
+        "hi": "किस संशोधन ने 42वें संशोधन के अनेक हिस्से रद्द किए, पर उद्देशिका को नहीं छुआ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "43rd Amendment",
+            "hi": "43वाँ संशोधन"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "52nd Amendment",
+            "hi": "52वाँ संशोधन"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "61st Amendment",
+            "hi": "61वाँ संशोधन"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "44th Amendment",
+            "hi": "44वाँ संशोधन"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "It came in 1978, right after the Emergency ended.",
+          "hi": "यह 1978 में आया, आपातकाल ख़त्म होने के ठीक बाद।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "After the Emergency, the Janata government undid much of the 42nd through the 44th Amendment of 1978. But the Preamble stayed exactly as the 42nd had left it.",
+          "hi": "आपातकाल के बाद जनता सरकार ने 1978 के 44वें संशोधन से 42वें का बहुत कुछ रद्द किया। पर उद्देशिका ठीक वैसी ही रही, जैसी 42वें ने छोड़ी थी।"
+        },
+        "steps": [
+          {
+            "en": "44th Amendment, 1978: reversed many 42nd changes.",
+            "hi": "44वाँ संशोधन, 1978: 42वें के अनेक बदलाव उलटे।"
+          },
+          {
+            "en": "The Preamble was untouched: Socialist and Secular remain.",
+            "hi": "उद्देशिका अनछुई रही: समाजवादी और पंथनिरपेक्ष आज भी हैं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The 43rd (1977) restored some powers but is not the 44th, the main reversal amendment taught for this trap.",
+              "hi": "43वें (1977) ने कुछ शक्तियाँ लौटाईं, पर इस जाल के लिए पढ़ाया जाने वाला मुख्य उलटा-संशोधन 44वाँ ही है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The 61st (1988) lowered the voting age; it has nothing to do with the Preamble.",
+              "hi": "61वें (1988) ने मतदान की आयु घटाई; उद्देशिका से इसका कोई संबंध नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-wording.0015",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "polity.preamble-features-sources.preamble-wording.amendment.failed-proposals",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A failed proposal sought to add whose name to the Preamble?",
+        "hi": "एक असफल प्रस्ताव उद्देशिका में किसका नाम जोड़ना चाहता था?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "B.R. Ambedkar",
+            "hi": "बी.आर. अंबेडकर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Sardar Patel",
+            "hi": "सरदार पटेल"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Mahatma Gandhi",
+            "hi": "महात्मा गांधी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Subhas Chandra Bose",
+            "hi": "सुभाष चंद्र बोस"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think of the two failed proposals together: God and one more name.",
+          "hi": "दोनों असफल प्रस्ताव साथ याद करें: ईश्वर और एक और नाम।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Two proposals failed in the Assembly: one to open with 'In the name of God' (68 votes against) and one to put Mahatma Gandhi's name in the Preamble. Both were rejected, so the Preamble carries neither.",
+          "hi": "सभा में दो प्रस्ताव हारे: एक 'ईश्वर के नाम' से खोलने वाला (68 विरुद्ध वोट) और एक महात्मा गांधी का नाम उद्देशिका में डालने वाला। दोनों अस्वीकृत हुए, इसलिए उद्देशिका में कोई नहीं है।"
+        },
+        "steps": [
+          {
+            "en": "Failed proposal 1: 'In the name of God'.",
+            "hi": "असफल प्रस्ताव 1: 'ईश्वर के नाम'।"
+          },
+          {
+            "en": "Failed proposal 2: the name of Mahatma Gandhi.",
+            "hi": "असफल प्रस्ताव 2: महात्मा गांधी का नाम।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Ambedkar drafted the Constitution; no proposal sought to name him in the Preamble.",
+              "hi": "अंबेडकर ने संविधान का प्रारूप बनाया; उनका नाम जोड़ने का कोई प्रस्ताव नहीं था।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 50,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    }
+  ]
+}

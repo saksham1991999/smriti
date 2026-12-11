@@ -25,9 +25,13 @@ async function boot() {
   void startErrorReporting(services.env, services.store).catch(() => false);
   // A guardian opening a consent link (AUTH-22) or a parent opening Parent mode on their own browser
   // isn't a student: no guest account is made for them (flow §6.10). Their own session is separate.
-  const adultOnly = /^\/(guardian\/(?!ask$|handoff$|link$)[^/]+|parent(\/.*)?)\/?$/.test(
-    window.location.pathname,
-  );
+  // Nor for a parent paying from a PAY-17 link (`/pay/child/{token}`).
+  const isAdultOnly = () => /^\/(guardian\/(?!ask$|handoff$|link$)[^/]+|parent(\/.*)?|pay\/child\/[^/]+)\/?$/.test(window.location.pathname);
+  const adultOnly = isAdultOnly();
+  window.addEventListener("online", () => {
+    if (!isAdultOnly()) void services.ensureSession();
+    else void services.auth.getSession().then((session) => session && services.ensureSession()).catch(() => undefined);
+  });
   if (!adultOnly || (await services.auth.getSession().catch(() => null))) {
     void services.ensureSession().then(() => {
       services.sync.start();

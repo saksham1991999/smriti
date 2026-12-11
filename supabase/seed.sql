@@ -23,9 +23,11 @@ on conflict (id) do nothing;
 insert into content.exam_profiles (id, exam_id, cycle, name, is_active) values
   ('jee-main-2027',     'jee-main',     '2027', '{"en":"JEE Main 2027","hi":"जेईई मेन 2027"}', true),
   ('jee-advanced-2027', 'jee-advanced', '2027', '{"en":"JEE Advanced 2027","hi":"जेईई एडवांस्ड 2027"}', true),
-  ('neet-ug-2027',      'neet-ug',      '2027', '{"en":"NEET UG 2027","hi":"नीट यूजी 2027"}', true),
+  -- NEET stays on its 2026 cycle: content/exams/neet-ug.json cites the NEET (UG)-2026 bulletin and
+  -- no 2027 bulletin is published yet, so there is no 2027 profile to point at.
+  ('neet-ug-2026',      'neet-ug',      '2026', '{"en":"NEET UG 2026","hi":"नीट यूजी 2026"}', true),
   ('upsc-cse-2027',     'upsc-cse',     '2027', '{"en":"UPSC Civil Services 2027","hi":"यूपीएससी सिविल सेवा 2027"}', true),
-  ('ssc-cgl-2027',      'ssc-cgl',      '2027', '{"en":"SSC CGL 2027","hi":"एसएससी सीजीएल 2027"}', false),
+  ('ssc-cgl-2026',      'ssc-cgl',      '2026', '{"en":"SSC CGL 2026","hi":"एसएससी सीजीएल 2026"}', false),
   ('cbse-9-2027',       'cbse-9',       '2027', '{"en":"CBSE Class 9 (2027)","hi":"सीबीएसई कक्षा 9 (2027)"}', true),
   ('cbse-10-2027',      'cbse-10',      '2027', '{"en":"CBSE Class 10 (2027)","hi":"सीबीएसई कक्षा 10 (2027)"}', true),
   ('cbse-11-2027',      'cbse-11',      '2027', '{"en":"CBSE Class 11 (2027)","hi":"सीबीएसई कक्षा 11 (2027)"}', true),
@@ -34,12 +36,12 @@ on conflict (id) do nothing;
 
 -- App variants (mirror of packages/config/variants for the API).
 insert into ops.app_variants (id, exam_profile_ids, min_version, latest_version, config, active) values
-  ('all',  array['jee-main-2027','jee-advanced-2027','neet-ug-2027','upsc-cse-2027',
+  ('all',  array['jee-main-2027','jee-advanced-2027','neet-ug-2026','upsc-cse-2027',
                  'cbse-9-2027','cbse-10-2027','cbse-11-2027','cbse-12-2027'], '0.1.0', '0.1.0', '{}', true),
   ('jee',  array['jee-main-2027','jee-advanced-2027'], '0.1.0', '0.1.0', '{}', true),
-  ('neet', array['neet-ug-2027'], '0.1.0', '0.1.0', '{}', true),
+  ('neet', array['neet-ug-2026'], '0.1.0', '0.1.0', '{}', true),
   ('upsc', array['upsc-cse-2027'], '0.1.0', '0.1.0', '{}', true),
-  ('ssc',  array['ssc-cgl-2027'], '0.1.0', '0.1.0', '{}', false)
+  ('ssc',  array['ssc-cgl-2026'], '0.1.0', '0.1.0', '{}', false)
 on conflict (id) do nothing;
 
 -- Prices (paise, tax-inclusive, R38). Pro is ₹99/month with a ₹1 first month (PRD §11.2).

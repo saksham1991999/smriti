@@ -42,7 +42,7 @@ function bucket(objects: Record<string, R2ObjectBodyLike>): R2BucketLike & { cal
 
 test("routing", () => {
   assert.deepEqual(route(`/c/bundles/${HASH}.json`), { bucket: "content", key: `bundles/${HASH}.json` });
-  assert.deepEqual(route("/sims/ohms-law-circuit/index.html"), { bucket: "assets", key: "sims/ohms-law-circuit/index.html" });
+  assert.deepEqual(route("/sims/ohms-law-circuit/1.0.1/index.html"), { bucket: "assets", key: "sims/ohms-law-circuit/1.0.1/index.html" });
   assert.equal(route("/c/"), null);
   assert.equal(route("/"), null);
   assert.equal(route("/sims/x/"), null);
@@ -53,8 +53,11 @@ test("routing", () => {
 test("cache control: object metadata first, then the name", () => {
   assert.equal(cacheControl("manifests/jee/en.json", "public, max-age=300"), "public, max-age=300");
   assert.equal(cacheControl(`assets/${HASH}.webp`), IMMUTABLE);
-  assert.equal(cacheControl("sims/x/assets/index-AbCdEf12.js"), IMMUTABLE);
-  assert.equal(cacheControl("sims/x/index.html"), SHORT);
+  assert.equal(cacheControl("assets/index-AbCdEf12.js"), IMMUTABLE);
+  // Sims live at sims/{id}/{version}/ with unhashed names; a look-alike hash never makes them immutable.
+  assert.equal(cacheControl("sims/x/1.0.0/assets/sim.js"), SHORT);
+  assert.equal(cacheControl("sims/x/1.0.0/assets/noto-sans-devanagari.css"), SHORT);
+  assert.equal(cacheControl("sims/x/1.0.0/index.html"), SHORT);
 });
 
 test("serves content with CORS, CORP and the object's cache control", async () => {
@@ -71,8 +74,8 @@ test("serves content with CORS, CORP and the object's cache control", async () =
 });
 
 test("sims come from the assets bucket with cross-origin CORP", async () => {
-  const assets = bucket({ "sims/s/index.html": object("sims/s/index.html", "<html>") });
-  const res = await handle(new Request("https://cdn.example.test/sims/s/index.html"), { CONTENT_BUCKET: bucket({}), ASSETS_BUCKET: assets });
+  const assets = bucket({ "sims/s/1.0.0/index.html": object("sims/s/1.0.0/index.html", "<html>") });
+  const res = await handle(new Request("https://cdn.example.test/sims/s/1.0.0/index.html"), { CONTENT_BUCKET: bucket({}), ASSETS_BUCKET: assets });
   assert.equal(res.status, 200);
   assert.equal(res.headers.get("Cross-Origin-Resource-Policy"), "cross-origin");
   assert.equal(res.headers.get("Cache-Control"), SHORT);

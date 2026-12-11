@@ -603,6 +603,42 @@
               "anyOf": [{ "type": "string", "maxLength": 128 }, { "type": "null" }],
               "title": "Idempotency-Key"
             }
+          },
+          {
+            "name": "x-app-variant",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string", "maxLength": 32 }, { "type": "null" }],
+              "title": "X-App-Variant"
+            }
+          },
+          {
+            "name": "x-device-id",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string", "maxLength": 64 }, { "type": "null" }],
+              "title": "X-Device-Id"
+            }
+          },
+          {
+            "name": "x-platform",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string", "maxLength": 16 }, { "type": "null" }],
+              "title": "X-Platform"
+            }
+          },
+          {
+            "name": "x-app-version",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string", "maxLength": 32 }, { "type": "null" }],
+              "title": "X-App-Version"
+            }
           }
         ],
         "requestBody": {
@@ -1842,6 +1878,17 @@
               ],
               "title": "Status"
             }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string", "maxLength": 200 }, { "type": "null" }],
+              "description": "Full-text match on the question",
+              "title": "Q"
+            },
+            "description": "Full-text match on the question"
           },
           {
             "name": "limit",
@@ -5659,6 +5706,40 @@
         }
       }
     },
+    "/v1/exports/data": {
+      "post": {
+        "tags": ["exports"],
+        "summary": "Make a machine-readable copy of your data (DPDP); ready later (export_ready)",
+        "operationId": "create_data_export_v1_exports_data_post",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string", "maxLength": 128 }, { "type": "null" }],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ExportOut" } }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/exports/{export_id}": {
       "get": {
         "tags": ["exports"],
@@ -5714,6 +5795,69 @@
             "description": "Successful Response",
             "content": {
               "application/json": { "schema": { "$ref": "#/components/schemas/ExportList" } }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/search": {
+      "get": {
+        "tags": ["search"],
+        "summary": "Full-text search over published concepts, topics and PYQs",
+        "operationId": "search_v1_search_get",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "schema": { "type": "string", "minLength": 2, "maxLength": 200, "title": "Q" }
+          },
+          {
+            "name": "locale",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "enum": ["en", "hi"], "type": "string" }, { "type": "null" }],
+              "title": "Locale"
+            }
+          },
+          {
+            "name": "exam",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string", "maxLength": 200 }, { "type": "null" }],
+              "description": "Exam profile; default: primary",
+              "title": "Exam"
+            },
+            "description": "Exam profile; default: primary"
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 50,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/SearchOut" } }
             }
           },
           "422": {
@@ -7393,6 +7537,69 @@
             "description": "Successful Response",
             "content": {
               "application/json": { "schema": { "$ref": "#/components/schemas/RoleplayChat" } }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/HTTPValidationError" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/plan/today": {
+      "get": {
+        "tags": ["plan"],
+        "summary": "Today's plan: built on the first call of the local day, then stored",
+        "operationId": "get_today_v1_plan_today_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/TodayPlan" } }
+            }
+          }
+        }
+      }
+    },
+    "/v1/plan/today/changes": {
+      "post": {
+        "tags": ["plan"],
+        "summary": "Change today's time or swap an item (HOME-03); answers the whole plan",
+        "operationId": "post_change_v1_plan_today_changes_post",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string", "maxLength": 128 }, { "type": "null" }],
+              "title": "Idempotency-Key"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  { "$ref": "#/components/schemas/PlanTimeChange" },
+                  { "$ref": "#/components/schemas/PlanSwapChange" }
+                ],
+                "title": "Body"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/TodayPlan" } }
             }
           },
           "422": {
@@ -10133,6 +10340,18 @@
               { "type": "null" }
             ],
             "title": "Questions"
+          },
+          "media": {
+            "additionalProperties": { "$ref": "#/components/schemas/QuestionMedia" },
+            "type": "object",
+            "title": "Media",
+            "description": "Media refs in the question bodies, resolved (bundle `media`)"
+          },
+          "math": {
+            "additionalProperties": { "$ref": "#/components/schemas/QuestionMath" },
+            "type": "object",
+            "title": "Math",
+            "description": "Maths in the question bodies, pre-rendered (bundle `math`)"
           }
         },
         "type": "object",
@@ -10596,12 +10815,16 @@
           "locale": {
             "anyOf": [{ "type": "string", "enum": ["en", "hi"] }, { "type": "null" }],
             "title": "Locale"
+          },
+          "school_class": {
+            "anyOf": [{ "type": "integer", "maximum": 8, "minimum": 1 }, { "type": "null" }],
+            "title": "School Class"
           }
         },
         "type": "object",
         "required": ["first_name", "age_band", "scopes", "declaration", "notice_version"],
         "title": "ChildCreate",
-        "description": "AUTH-24/AUTH-26: the parent creates a managed child, adopting the guest that did onboarding\non this device (``adopt_guest`` is that guest's access token) or making a new account."
+        "description": "AUTH-24/AUTH-26: the parent creates a managed child, adopting the guest that did onboarding\non this device (``adopt_guest`` is that guest's access token) or making a new account.\n\n``school_class`` is the AUTH-26 class picker (1 to 8; auth ux §AUTH-26). It must agree with\n``age_band``: classes 1 to 5 are under-10, classes 6 to 8 are the 10_12 rules."
       },
       "ChildDeletionOut": {
         "properties": {
@@ -11253,6 +11476,18 @@
           "solution": {
             "anyOf": [{ "additionalProperties": true, "type": "object" }, { "type": "null" }],
             "title": "Solution"
+          },
+          "media": {
+            "additionalProperties": { "$ref": "#/components/schemas/QuestionMedia" },
+            "type": "object",
+            "title": "Media",
+            "description": "The question's media refs, resolved (bundle `media`)"
+          },
+          "math": {
+            "additionalProperties": { "$ref": "#/components/schemas/QuestionMath" },
+            "type": "object",
+            "title": "Math",
+            "description": "Maths in what is shown, pre-rendered (bundle `math`)"
           }
         },
         "type": "object",
@@ -12324,7 +12559,11 @@
           },
           "locales": { "items": { "type": "string" }, "type": "array", "title": "Locales" },
           "schedule": {
-            "anyOf": [{ "additionalProperties": true, "type": "object" }, { "type": "null" }],
+            "anyOf": [
+              { "additionalProperties": true, "type": "object" },
+              { "items": {}, "type": "array" },
+              { "type": "null" }
+            ],
             "title": "Schedule"
           },
           "is_active": { "type": "boolean", "title": "Is Active" }
@@ -13592,7 +13831,11 @@
           "first_name": { "type": "string", "title": "First Name" },
           "age_band": { "type": "string", "enum": ["u10", "10_12"], "title": "Age Band" },
           "adopted": { "type": "boolean", "title": "Adopted" },
-          "consent": { "$ref": "#/components/schemas/ConsentOut" }
+          "consent": { "$ref": "#/components/schemas/ConsentOut" },
+          "school_class": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "School Class"
+          }
         },
         "type": "object",
         "required": ["user_id", "first_name", "age_band", "adopted", "consent"],
@@ -15034,6 +15277,198 @@
         "required": ["room_id", "spot"],
         "title": "PlaceIn"
       },
+      "PlanAlternative": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["review", "learn", "revise", "drill", "mock", "daily_challenge"],
+            "title": "Kind"
+          },
+          "minutes": { "type": "integer", "title": "Minutes" },
+          "ref": { "$ref": "#/components/schemas/PlanItemRef" },
+          "route": {
+            "type": "string",
+            "enum": ["MEM-02", "MEM-03", "LES-01", "LRN-07", "PRC-03", "MOCK-02", "PRC-11"],
+            "title": "Route"
+          },
+          "subject_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Subject Id"
+          },
+          "subject_name": {
+            "anyOf": [
+              { "additionalProperties": { "type": "string" }, "type": "object" },
+              { "type": "null" }
+            ],
+            "title": "Subject Name"
+          },
+          "name": {
+            "anyOf": [
+              { "additionalProperties": { "type": "string" }, "type": "object" },
+              { "type": "null" }
+            ],
+            "title": "Name",
+            "description": "The topic, concept or mock named in the title; the app picks the copy key"
+          },
+          "questions": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Questions",
+            "description": "Drill only: questions to start"
+          },
+          "needs_internet": { "type": "boolean", "title": "Needs Internet" },
+          "alternative_id": {
+            "type": "string",
+            "title": "Alternative Id",
+            "description": "Send as `alternative_id` in a swap change"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "minutes",
+          "ref",
+          "route",
+          "subject_id",
+          "subject_name",
+          "name",
+          "questions",
+          "needs_internet",
+          "alternative_id"
+        ],
+        "title": "PlanAlternative"
+      },
+      "PlanExam": {
+        "properties": {
+          "exam_profile_id": { "type": "string", "title": "Exam Profile Id" },
+          "exam_name": {
+            "additionalProperties": { "type": "string" },
+            "type": "object",
+            "title": "Exam Name"
+          },
+          "days_left": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Days Left",
+            "description": "null: no target date, or the date has passed"
+          }
+        },
+        "type": "object",
+        "required": ["exam_profile_id", "exam_name", "days_left"],
+        "title": "PlanExam"
+      },
+      "PlanItem": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": ["review", "learn", "revise", "drill", "mock", "daily_challenge"],
+            "title": "Kind"
+          },
+          "minutes": { "type": "integer", "title": "Minutes" },
+          "ref": { "$ref": "#/components/schemas/PlanItemRef" },
+          "route": {
+            "type": "string",
+            "enum": ["MEM-02", "MEM-03", "LES-01", "LRN-07", "PRC-03", "MOCK-02", "PRC-11"],
+            "title": "Route"
+          },
+          "subject_id": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Subject Id"
+          },
+          "subject_name": {
+            "anyOf": [
+              { "additionalProperties": { "type": "string" }, "type": "object" },
+              { "type": "null" }
+            ],
+            "title": "Subject Name"
+          },
+          "name": {
+            "anyOf": [
+              { "additionalProperties": { "type": "string" }, "type": "object" },
+              { "type": "null" }
+            ],
+            "title": "Name",
+            "description": "The topic, concept or mock named in the title; the app picks the copy key"
+          },
+          "questions": {
+            "anyOf": [{ "type": "integer" }, { "type": "null" }],
+            "title": "Questions",
+            "description": "Drill only: questions to start"
+          },
+          "needs_internet": { "type": "boolean", "title": "Needs Internet" },
+          "id": { "type": "string", "title": "Id" },
+          "alternatives": {
+            "items": { "$ref": "#/components/schemas/PlanAlternative" },
+            "type": "array",
+            "title": "Alternatives"
+          },
+          "swapped": {
+            "type": "boolean",
+            "title": "Swapped",
+            "description": "The student swapped this item in today; a rebuild keeps it while offered",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "minutes",
+          "ref",
+          "route",
+          "subject_id",
+          "subject_name",
+          "name",
+          "questions",
+          "needs_internet",
+          "id",
+          "alternatives"
+        ],
+        "title": "PlanItem"
+      },
+      "PlanItemRef": {
+        "properties": {
+          "topic_id": { "type": "string", "title": "Topic Id" },
+          "concept_ids": { "items": { "type": "string" }, "type": "array", "title": "Concept Ids" },
+          "mock_id": { "type": "string", "title": "Mock Id" },
+          "cards": { "type": "integer", "title": "Cards" },
+          "mode": { "type": "string", "enum": ["deep_dive", "quick_revision"], "title": "Mode" }
+        },
+        "type": "object",
+        "title": "PlanItemRef",
+        "description": "app-core ``PlanItem.ref``. Keys that do not apply to the kind are left out (a TypedDict,\nso the OpenAPI schema stays typed and absent keys stay absent)."
+      },
+      "PlanSwapChange": {
+        "properties": {
+          "kind": { "type": "string", "const": "swap", "title": "Kind" },
+          "item_id": { "type": "string", "maxLength": 200, "minLength": 1, "title": "Item Id" },
+          "alternative_id": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Alternative Id"
+          },
+          "day": {
+            "anyOf": [{ "type": "string", "format": "date" }, { "type": "null" }],
+            "title": "Day",
+            "description": "The plan day this change was made for; another day answers 409 plan_day_mismatch"
+          }
+        },
+        "type": "object",
+        "required": ["kind", "item_id", "alternative_id"],
+        "title": "PlanSwapChange"
+      },
+      "PlanTimeChange": {
+        "properties": {
+          "kind": { "type": "string", "const": "time", "title": "Kind" },
+          "minutes": { "type": "integer", "maximum": 600, "minimum": 1, "title": "Minutes" },
+          "day": {
+            "anyOf": [{ "type": "string", "format": "date" }, { "type": "null" }],
+            "title": "Day",
+            "description": "The plan day this change was made for; another day answers 409 plan_day_mismatch"
+          }
+        },
+        "type": "object",
+        "required": ["kind", "minutes"],
+        "title": "PlanTimeChange"
+      },
       "PlantState": {
         "properties": {
           "stage": {
@@ -15520,6 +15955,52 @@
           "claimed"
         ],
         "title": "QuestOut"
+      },
+      "QuestionMath": {
+        "properties": {
+          "tex": { "type": "string", "title": "Tex" },
+          "display": { "type": "boolean", "title": "Display" },
+          "svg": {
+            "type": "string",
+            "title": "Svg",
+            "description": "Self-contained SVG, glyphs as paths, fill currentColor"
+          },
+          "width_ex": { "type": "number", "title": "Width Ex" },
+          "height_ex": { "type": "number", "title": "Height Ex" },
+          "vertical_align_ex": { "type": "number", "title": "Vertical Align Ex" }
+        },
+        "type": "object",
+        "required": ["tex", "display", "svg", "width_ex", "height_ex", "vertical_align_ex"],
+        "title": "QuestionMath",
+        "description": "Maths in a server question body, pre-rendered by the publisher like an entry in a bundle's\n``math`` map (content-schema ``RenderedMath``). Keyed by the TeX with its delimiters."
+      },
+      "QuestionMedia": {
+        "properties": {
+          "ref": { "type": "string", "title": "Ref" },
+          "kind": { "type": "string", "title": "Kind" },
+          "status": { "type": "string", "enum": ["ready", "unavailable"], "title": "Status" },
+          "url": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Url",
+            "description": "Relative to the config's content_base_url, as in bundles"
+          },
+          "sha256": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Sha256" },
+          "mime": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Mime" },
+          "bytes": { "anyOf": [{ "type": "integer" }, { "type": "null" }], "title": "Bytes" },
+          "width": { "anyOf": [{ "type": "integer" }, { "type": "null" }], "title": "Width" },
+          "height": { "anyOf": [{ "type": "integer" }, { "type": "null" }], "title": "Height" },
+          "alt": {
+            "anyOf": [
+              { "additionalProperties": { "type": "string" }, "type": "object" },
+              { "type": "null" }
+            ],
+            "title": "Alt"
+          }
+        },
+        "type": "object",
+        "required": ["ref", "kind", "status"],
+        "title": "QuestionMedia",
+        "description": "A media ref in a server question body, resolved like an entry in a bundle's ``media`` map\n(content-schema ``ResolvedMedia``). ``alt`` keeps both languages."
       },
       "QuestionRow": {
         "properties": {
@@ -16042,6 +16523,12 @@
         "properties": {
           "session_id": { "type": "string", "format": "uuid", "title": "Session Id" },
           "card_id": { "type": "string", "title": "Card Id" },
+          "locale": {
+            "type": "string",
+            "enum": ["en", "hi"],
+            "title": "Locale",
+            "description": "The chat's language, fixed when it started"
+          },
           "status": { "type": "string", "enum": ["open", "ended"], "title": "Status" },
           "end_reason": {
             "anyOf": [
@@ -16076,6 +16563,7 @@
         "required": [
           "session_id",
           "card_id",
+          "locale",
           "status",
           "turns",
           "max_turns",
@@ -16104,6 +16592,11 @@
             "minLength": 1,
             "pattern": "^[A-Za-z0-9_.:-]+$",
             "title": "Card Id"
+          },
+          "locale": {
+            "anyOf": [{ "type": "string", "enum": ["en", "hi"] }, { "type": "null" }],
+            "title": "Locale",
+            "description": "The lesson's language, used for the whole chat; without it, the tutor language. An open chat keeps the language it started in"
           }
         },
         "type": "object",
@@ -16150,6 +16643,12 @@
         "properties": {
           "session_id": { "type": "string", "format": "uuid", "title": "Session Id" },
           "card_id": { "type": "string", "title": "Card Id" },
+          "locale": {
+            "type": "string",
+            "enum": ["en", "hi"],
+            "title": "Locale",
+            "description": "The chat's language, fixed when it started"
+          },
           "status": { "type": "string", "enum": ["open", "ended"], "title": "Status" },
           "end_reason": {
             "anyOf": [
@@ -16195,6 +16694,7 @@
         "required": [
           "session_id",
           "card_id",
+          "locale",
           "status",
           "turns",
           "max_turns",
@@ -16351,6 +16851,39 @@
           "client_updated_at"
         ],
         "title": "SavedAnswer"
+      },
+      "SearchHit": {
+        "properties": {
+          "ref_kind": { "type": "string", "title": "Ref Kind" },
+          "ref_id": { "type": "string", "title": "Ref Id" },
+          "title": { "type": "string", "title": "Title" },
+          "body": { "type": "string", "title": "Body" },
+          "score": { "type": "number", "title": "Score" },
+          "paper_id": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Paper Id" },
+          "number": { "anyOf": [{ "type": "integer" }, { "type": "null" }], "title": "Number" },
+          "year": { "anyOf": [{ "type": "integer" }, { "type": "null" }], "title": "Year" },
+          "session_label": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Session Label"
+          }
+        },
+        "type": "object",
+        "required": ["ref_kind", "ref_id", "title", "body", "score"],
+        "title": "SearchHit",
+        "description": "One result. ``ref_kind`` is ``concept``, ``topic`` (the tutor's retrieval kinds) or\n``pyq``; a ``pyq`` hit carries the paper fields the PRC-08 browser needs to open it."
+      },
+      "SearchOut": {
+        "properties": {
+          "query": { "type": "string", "title": "Query" },
+          "hits": {
+            "items": { "$ref": "#/components/schemas/SearchHit" },
+            "type": "array",
+            "title": "Hits"
+          }
+        },
+        "type": "object",
+        "required": ["query", "hits"],
+        "title": "SearchOut"
       },
       "SectionRow": {
         "properties": {
@@ -16607,6 +17140,18 @@
             "items": { "$ref": "#/components/schemas/SolutionItem" },
             "type": "array",
             "title": "Items"
+          },
+          "media": {
+            "additionalProperties": { "$ref": "#/components/schemas/QuestionMedia" },
+            "type": "object",
+            "title": "Media",
+            "description": "Media refs in the questions, resolved (bundle `media`)"
+          },
+          "math": {
+            "additionalProperties": { "$ref": "#/components/schemas/QuestionMath" },
+            "type": "object",
+            "title": "Math",
+            "description": "Maths in the questions, pre-rendered (bundle `math`)"
           }
         },
         "type": "object",
@@ -16772,6 +17317,15 @@
       "SrsCardState": {
         "properties": {
           "card_ref": { "type": "string", "title": "Card Ref" },
+          "topic_id": { "anyOf": [{ "type": "string" }, { "type": "null" }], "title": "Topic Id" },
+          "concept_ids": {
+            "anyOf": [{ "items": { "type": "string" }, "type": "array" }, { "type": "null" }],
+            "title": "Concept Ids"
+          },
+          "sibling_key": {
+            "anyOf": [{ "type": "string" }, { "type": "null" }],
+            "title": "Sibling Key"
+          },
           "due": { "type": "string", "format": "date-time", "title": "Due" },
           "stability": { "type": "number", "title": "Stability" },
           "difficulty": { "type": "number", "title": "Difficulty" },
@@ -17251,6 +17805,53 @@
         "type": "object",
         "required": ["server_time"],
         "title": "TimeResponse"
+      },
+      "TodayPlan": {
+        "properties": {
+          "day": { "type": "string", "format": "date", "title": "Day" },
+          "source": { "type": "string", "const": "server", "title": "Source", "default": "server" },
+          "goal_minutes": {
+            "type": "integer",
+            "title": "Goal Minutes",
+            "description": "The profile daily goal; the plan never changes it"
+          },
+          "minutes": {
+            "type": "integer",
+            "title": "Minutes",
+            "description": "The time the plan is fitted to (HOME-03 'Time I have today')"
+          },
+          "total_minutes": { "type": "integer", "title": "Total Minutes" },
+          "generated_at": { "type": "string", "format": "date-time", "title": "Generated At" },
+          "exam": { "anyOf": [{ "$ref": "#/components/schemas/PlanExam" }, { "type": "null" }] },
+          "items": {
+            "items": { "$ref": "#/components/schemas/PlanItem" },
+            "type": "array",
+            "title": "Items"
+          },
+          "done_ids": { "items": { "type": "string" }, "type": "array", "title": "Done Ids" },
+          "time_options": {
+            "items": { "type": "integer" },
+            "type": "array",
+            "title": "Time Options"
+          },
+          "rest_day": { "type": "boolean", "title": "Rest Day" },
+          "comeback_active": { "type": "boolean", "title": "Comeback Active" }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "goal_minutes",
+          "minutes",
+          "total_minutes",
+          "generated_at",
+          "exam",
+          "items",
+          "done_ids",
+          "time_options",
+          "rest_day",
+          "comeback_active"
+        ],
+        "title": "TodayPlan"
       },
       "TodaySummary": {
         "properties": {

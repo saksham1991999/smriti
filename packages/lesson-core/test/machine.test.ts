@@ -94,7 +94,8 @@ describe("Deep Dive bite", () => {
 
     expect(done.phase).toBe("complete");
     expect(done.topicConfidence).toBe("fifty_fifty");
-    expect(done.summary).toMatchObject({ xp: XP.secondTry + XP.complete, correct: 1, total: 1, accuracy: 1, cardsSeen: 5, comboReached: false });
+    // Right on the second try: correct, but not first-try, so accuracy (LES-08) is 0.
+    expect(done.summary).toMatchObject({ xp: XP.secondTry + XP.complete, correct: 1, total: 1, accuracy: 0, cardsSeen: 5, comboReached: false });
     expect(done.summary!.missed.map((m) => m.questionId)).toEqual(["q.fx.chapter-a.topic-a.0001"]);
     expect(done.reviewQueue).toEqual([]);
     expect(types()).toEqual([
@@ -339,6 +340,14 @@ describe("checks", () => {
     const unsure = session();
     unsure.run({ type: "start", plan }, { type: "submit", answer: { kind: "number", value: "7" }, confidence: "fifty_fifty" }, { type: "continue" });
     expect(evaluatePlacement(unsure.s.state, first)).toMatchObject({ premarkTopics: [], suggestedChapter: "fx.chapter-a" });
+    const card = plan.cards[0]!;
+    const answer = right.s.state.outcomes[card.key]!;
+    const paragraph = {
+      ...right.s.state,
+      plan: { ...plan, cards: [card, { ...card, key: "second-part" }] },
+      outcomes: { [card.key]: answer, "second-part": { ...answer, correct: false } },
+    };
+    expect(evaluatePlacement(paragraph, first)).toMatchObject({ premarkTopics: [], suggestedChapter: "fx.chapter-a" });
   });
 
   it("Fix mistakes sends answers but no lesson events", () => {

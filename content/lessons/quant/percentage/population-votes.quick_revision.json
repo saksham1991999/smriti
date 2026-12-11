@@ -1,0 +1,154 @@
+{
+ "schema": "lesson@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:lesson-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "Quick Revision for the topic. Hindi written for this file.",
+ "id": "quant.percentage.population-votes:quick_revision",
+ "topic": "quant.percentage.population-votes",
+ "mode": "quick_revision",
+ "estimated_minutes": 4,
+ "min_depth": 1,
+ "max_depth": 2,
+ "concepts": [
+  "quant.percentage.population-votes.compound-growth.compound-growth",
+  "quant.percentage.population-votes.group-share.overall-from-groups"
+ ],
+ "cards": [
+  {
+   "id": "quant.percentage.population-votes:qr:01",
+   "type": "cheat_sheet_ref",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth",
+    "quant.percentage.population-votes.group-share.overall-from-groups"
+   ],
+   "depth": 1,
+   "sheet": "cs.quant.percentage.population-votes"
+  },
+  {
+   "id": "quant.percentage.population-votes:qr:02",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.population-votes.0001"
+  },
+  {
+   "id": "quant.percentage.population-votes:qr:03",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.population-votes.0003"
+  },
+  {
+   "id": "quant.percentage.population-votes:qr:04",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.population-votes.group-share.overall-from-groups"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.population-votes.0006"
+  },
+  {
+   "id": "quant.percentage.population-votes:qr:05",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.population-votes.group-share.overall-from-groups"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.population-votes.0009"
+  },
+  {
+   "id": "quant.percentage.population-votes:qr:06",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.population-votes.0008"
+  },
+  {
+   "id": "quant.percentage.population-votes:qr:07",
+   "type": "summary",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth",
+    "quant.percentage.population-votes.group-share.overall-from-groups"
+   ],
+   "depth": 1,
+   "points": [
+    {
+     "en": "Growth: P × (1 + r/100)ⁿ; decline: P × (1 - r/100)ⁿ.",
+     "hi": "वृद्धि: P × (1 + r/100)ⁿ; कमी: P × (1 - r/100)ⁿ।"
+    },
+    {
+     "en": "Overall percent = sum of (group share × group percent).",
+     "hi": "कुल प्रतिशत = (समूह का हिस्सा × समूह का प्रतिशत) का योग।"
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.population-votes:qr:08",
+   "type": "common_traps",
+   "concepts": [
+    "quant.percentage.population-votes.compound-growth.compound-growth",
+    "quant.percentage.population-votes.group-share.overall-from-groups"
+   ],
+   "depth": 2,
+   "title": {
+    "en": "Common traps",
+    "hi": "आम गलतियाँ"
+   },
+   "traps": [
+    {
+     "mistake": {
+      "en": "Adding the yearly percent to the start.",
+      "hi": "हर वर्ष का प्रतिशत सीधे आरंभ में जोड़ना।"
+     },
+     "correct": {
+      "en": "Each year applies to that year's value.",
+      "hi": "हर वर्ष का प्रतिशत उसी वर्ष के मान पर लगता है।"
+     }
+    },
+    {
+     "mistake": {
+      "en": "Taking the sub-group's percent of the whole.",
+      "hi": "उप-समूह के प्रतिशत को पूरे का प्रतिशत मानना।"
+     },
+     "correct": {
+      "en": "Multiply by the group share first.",
+      "hi": "पहले समूह का हिस्सा गुणा करें।"
+     }
+    }
+   ]
+  }
+ ]
+}

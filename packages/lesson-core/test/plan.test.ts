@@ -111,6 +111,14 @@ describe("checks and Fix mistakes", () => {
     expect(selectPlacement(practice, 0)).toEqual([]);
   });
 
+  it("prefers a suitable depth across all topics of a chapter", () => {
+    const original = practice[0]!;
+    const question = original.questions["q.fx.chapter-a.topic-a.0004"]!;
+    const early = { ...original, questions: { early: { ...question, id: "early", depth: 1 } } };
+    const later = { ...original, topic: { ...original.topic, id: "later-topic" }, questions: { later: { ...question, id: "later", depth: 2 } } };
+    expect(selectPlacement([early, later], 5).map((q) => q.question.id)).toEqual(["later"]);
+  });
+
   it("Fix mistakes swaps a missed question for an unseen sibling on the same concept", () => {
     const pool = fixtureBundle("a", "practice").bundle.questions;
     const missed = [{ questionId: "q.fx.chapter-a.topic-a.0001", concepts: [`${A}.sub-1.concept-1`], topicId: A, chapterId: "fx.chapter-a" }];

@@ -1,0 +1,1738 @@
+{
+  "schema": "chapter@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "MoSPI, CPI (base 2024=100) FAQs and first press release, 12 Feb 2026 [facts.md S1]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI CPI press release for September 2026 [facts.md S2]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "Office of the Economic Adviser, DPIIT: new WPI series base 2022-23 and PPI, PIB PRID 2272872, 15 Jun 2026 [facts.md S3]",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2272872&reg=3&lang=1",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics; standard Indian Economy texts [facts.md S4]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "official",
+      "ref": "Gazette notification S.O.1580(E), 25 Mar 2026: inflation target 4% (CPI Combined), band 2-6%, 2026-31 [facts.md S4]",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI Act, 1934, Sections 45ZA and 45ZN; RBI Monetary Policy Framework [facts.md S1 of unit 06]",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Consumer Affairs: Price Stabilisation Fund; Essential Commodities Act, 1955; FCI Open Market Sale Scheme [facts.md S2 of unit 03]",
+      "url": "https://consumeraffairs.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "textbook",
+      "ref": "A. W. Phillips, Economica, 1958; P. Samuelson and R. Solow, AER, 1960; M. Friedman, AER, 1968 [facts.md S1-S2 of unit 05]"
+    },
+    {
+      "kind": "other",
+      "ref": "Business Standard, RBI MPC to meet on 3 Nov 2022 on first inflation target miss (Nov 2022) [facts.md S2 of unit 06]",
+      "url": "https://www.business-standard.com/article/finance/rbi-s-mpc-to-meet-on-nov-3-to-discuss-first-inflation-target-miss-122110100789_1.html",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "ThePrint, Economic Survey 2023-24 on food in the inflation target [facts.md S3 of unit 06]",
+      "url": "https://theprint.in/economy/economic-survey-suggests-removing-food-from-inflation-targeting-framework-calls-for-re-examination/2185268/",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:syllabus-mapper",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Topics follow the video curriculum (subjects/08-economy/04-inflation-prices/index.json). Concepts group the fact rows of each topic's block in _shared/facts.md; the inventory maps every fact row to its concept.",
+  "id": "economy.inflation-prices",
+  "subject": "economy",
+  "unit": "economy.core",
+  "name": {
+    "en": "Inflation and Prices",
+    "hi": "महँगाई और कीमतें"
+  },
+  "ncert_ref": null,
+  "topics": [
+    {
+      "id": "economy.inflation-prices.cpi-wpi",
+      "name": {
+        "en": "CPI and WPI (base years, core inflation)",
+        "hi": "CPI और WPI (आधार वर्ष, कोर महँगाई)"
+      },
+      "subtopics": [
+        {
+          "id": "economy.inflation-prices.cpi-wpi.cpi",
+          "name": {
+            "en": "Consumer Price Index",
+            "hi": "उपभोक्ता मूल्य सूचकांक"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.cpi-wpi.cpi.cpi-basket",
+              "name": {
+                "en": "CPI: the household basket",
+                "hi": "CPI: घरेलू उपभोग की टोकरी"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The CPI measures the change in retail prices of a fixed basket that households buy. It is compiled by MoSPI.",
+                "hi": "CPI उस स्थिर टोकरी में खुदरा कीमतों का बदलाव मापता है जिसे परिवार खरीदते हैं। इसे MoSPI तैयार करता है।"
+              },
+              "key_points": [
+                {
+                  "en": "CPI measures retail prices of a fixed basket of goods and services bought by households.",
+                  "hi": "CPI घरों द्वारा खरीदी गई वस्तुओं और सेवाओं की स्थिर टोकरी की खुदरा कीमतें मापता है।"
+                },
+                {
+                  "en": "The NSO, MoSPI compiles the CPI.",
+                  "hi": "CPI को NSO, MoSPI तैयार करता है।"
+                },
+                {
+                  "en": "The CPI 2024 basket has 358 items in 12 divisions (COICOP 2018).",
+                  "hi": "CPI 2024 की टोकरी में 12 प्रभागों में 358 मद हैं (COICOP 2018)।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.cpi-wpi.cpi.cpi-variants",
+              "name": {
+                "en": "Rural, urban, combined and CPI-IW",
+                "hi": "ग्रामीण, शहरी, संयुक्त और CPI-IW"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The CPI comes as rural, urban and combined. The Labour Bureau compiles CPI-IW for industrial workers.",
+                "hi": "CPI ग्रामीण, शहरी और संयुक्त रूप में आता है। श्रम ब्यूरो औद्योगिक श्रमिकों के लिए CPI-IW तैयार करता है।"
+              },
+              "key_points": [
+                {
+                  "en": "The CPI comes in rural, urban and combined forms.",
+                  "hi": "CPI ग्रामीण, शहरी और संयुक्त रूप में आता है।"
+                },
+                {
+                  "en": "The Labour Bureau compiles CPI-IW, used for dearness allowance.",
+                  "hi": "श्रम ब्यूरो CPI-IW तैयार करता है, जो महँगाई भत्ते में काम आता है।"
+                },
+                {
+                  "en": "The CPI 2024 series started from January 2026 data.",
+                  "hi": "CPI 2024 श्रृंखला जनवरी 2026 के आँकड़ों से शुरू हुई।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.inflation-prices.cpi-wpi.wpi",
+          "name": {
+            "en": "Wholesale Price Index",
+            "hi": "थोक मूल्य सूचकांक"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.cpi-wpi.wpi.wpi-scope",
+              "name": {
+                "en": "WPI: goods at the wholesale stage",
+                "hi": "WPI: थोक स्तर पर वस्तुएँ"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The WPI measures prices of goods at the first bulk sale. It does not cover services. The OEA, DPIIT compiles it.",
+                "hi": "WPI पहली थोक बिक्री पर वस्तुओं की कीमतें मापता है। इसमें सेवाएँ शामिल नहीं हैं। इसे OEA, DPIIT तैयार करता है।"
+              },
+              "key_points": [
+                {
+                  "en": "WPI measures prices at the wholesale (first bulk sale) stage.",
+                  "hi": "WPI थोक (पहली बड़ी बिक्री) स्तर पर कीमतें मापता है।"
+                },
+                {
+                  "en": "WPI does not cover services.",
+                  "hi": "WPI में सेवाएँ शामिल नहीं हैं।"
+                },
+                {
+                  "en": "WPI tracks prices producers face, so it often moves before the CPI.",
+                  "hi": "WPI उत्पादकों की कीमतें दिखाता है, इसलिए यह अक्सर CPI से पहले चलता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.cpi-wpi.wpi.wpi-groups",
+              "name": {
+                "en": "WPI: three groups",
+                "hi": "WPI: तीन समूह"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The WPI has three groups: primary articles, fuel and power, and manufactured products. Manufactured products carry the largest weight.",
+                "hi": "WPI के तीन समूह हैं: प्राथमिक वस्तुएँ, ईंधन और बिजली, और विनिर्मित उत्पाद। सबसे बड़ा भार विनिर्मित उत्पादों का है।"
+              },
+              "key_points": [
+                {
+                  "en": "Three groups: primary articles, fuel and power, manufactured products.",
+                  "hi": "तीन समूह: प्राथमिक वस्तुएँ, ईंधन और बिजली, विनिर्मित उत्पाद।"
+                },
+                {
+                  "en": "Manufactured products carry the largest weight.",
+                  "hi": "सबसे बड़ा भार विनिर्मित उत्पादों का है।"
+                },
+                {
+                  "en": "The new WPI uses gross value of output for weights.",
+                  "hi": "नई WPI भार के लिए कुल उत्पादन मूल्य (GVO) लेती है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.cpi-wpi.wpi.wpi-vs-cpi",
+              "name": {
+                "en": "WPI and CPI compared",
+                "hi": "WPI और CPI की तुलना"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "CPI covers services and has a bigger food weight. WPI covers goods only. The C and W hook helps you remember it.",
+                "hi": "CPI में सेवाएँ हैं और खाद्य का भार बड़ा है। WPI केवल वस्तुएँ मापता है। C और W वाला सूत्र याद रखने में मदद करता है।"
+              },
+              "key_points": [
+                {
+                  "en": "CPI covers services; WPI covers goods only.",
+                  "hi": "CPI में सेवाएँ हैं; WPI केवल वस्तुएँ मापता है।"
+                },
+                {
+                  "en": "Food has a much bigger weight in the CPI than in the WPI.",
+                  "hi": "CPI में खाद्य का भार WPI से कहीं बड़ा है।"
+                },
+                {
+                  "en": "Both are released every month; the GDP deflator comes with GDP.",
+                  "hi": "दोनों हर महीने जारी होते हैं; GDP डिफ़्लेटर GDP के साथ आता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.inflation-prices.cpi-wpi.base-years",
+          "name": {
+            "en": "Base years and current readings",
+            "hi": "आधार वर्ष और ताज़ा आँकड़े"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.cpi-wpi.base-years.cpi-base-2024",
+              "name": {
+                "en": "CPI base 2024=100",
+                "hi": "CPI आधार 2024=100"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The CPI base year is 2024=100 from 12 February 2026, replacing 2012=100. Weights come from HCES 2023-24.",
+                "hi": "CPI का आधार वर्ष 12 फ़रवरी 2026 से 2024=100 है, जो 2012=100 की जगह आया। भार HCES 2023-24 से हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "CPI base 2024=100 from 12 February 2026, replacing 2012=100.",
+                  "hi": "12 फ़रवरी 2026 से CPI आधार 2024=100 है, 2012=100 की जगह।"
+                },
+                {
+                  "en": "Weights come from the Household Consumption Expenditure Survey 2023-24.",
+                  "hi": "भार घरेलू उपभोग व्यय सर्वेक्षण 2023-24 से हैं।"
+                },
+                {
+                  "en": "Food weight fell to 36.75% from 45.86%; housing rose to 17.66% from 10.07%.",
+                  "hi": "खाद्य का भार 45.86% से घटकर 36.75% और आवास का 10.07% से बढ़कर 17.66% हुआ।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.cpi-wpi.base-years.wpi-base-2022",
+              "name": {
+                "en": "WPI base 2022-23",
+                "hi": "WPI आधार 2022-23"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The WPI base year moved to 2022-23 from 15 June 2026, replacing 2011-12. Producer Price Indices began with it.",
+                "hi": "WPI का आधार वर्ष 15 जून 2026 से 2022-23 है, जो 2011-12 की जगह आया। इसके साथ उत्पादक मूल्य सूचकांक (PPI) शुरू हुए।"
+              },
+              "key_points": [
+                {
+                  "en": "WPI base 2022-23 from 15 June 2026, replacing 2011-12.",
+                  "hi": "15 जून 2026 से WPI आधार 2022-23 है, 2011-12 की जगह।"
+                },
+                {
+                  "en": "The new WPI has 957 items.",
+                  "hi": "नई WPI में 957 मद हैं।"
+                },
+                {
+                  "en": "The OEA launched Producer Price Indices with the new WPI.",
+                  "hi": "OEA ने नई WPI के साथ उत्पादक मूल्य सूचकांक शुरू किए।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.cpi-wpi.base-years.current-readings",
+              "name": {
+                "en": "Current readings, 2026",
+                "hi": "2026 के ताज़ा आँकड़े"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "CPI (Combined) inflation was 5.54% in September 2026, with food at 7.74%. Rural was 6.08% and urban 4.88%.",
+                "hi": "सितंबर 2026 में CPI (संयुक्त) महँगाई 5.54% थी, खाद्य 7.74%। ग्रामीण 6.08% और शहरी 4.88%।"
+              },
+              "key_points": [
+                {
+                  "en": "CPI (Combined) inflation was 5.54% in September 2026 (provisional).",
+                  "hi": "सितंबर 2026 में CPI (संयुक्त) महँगाई 5.54% थी (अनंतिम)।"
+                },
+                {
+                  "en": "Food inflation was 7.74% in September 2026.",
+                  "hi": "सितंबर 2026 में खाद्य महँगाई 7.74% थी।"
+                },
+                {
+                  "en": "Rural was 6.08% and urban 4.88% in September 2026.",
+                  "hi": "सितंबर 2026 में ग्रामीण 6.08% और शहरी 4.88% थी।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.inflation-prices.cpi-wpi.measures",
+          "name": {
+            "en": "Headline, core and the formula",
+            "hi": "हेडलाइन, कोर और सूत्र"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.cpi-wpi.measures.headline-core",
+              "name": {
+                "en": "Headline and core inflation",
+                "hi": "हेडलाइन और कोर महँगाई"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Headline inflation uses the all-items CPI. Core inflation leaves out food and fuel. The RBI targets headline CPI.",
+                "hi": "हेडलाइन महँगाई सभी मदों वाले CPI से है। कोर महँगाई खाद्य और ईंधन को छोड़ती है। RBI हेडलाइन CPI को लक्ष्य बनाता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Headline inflation uses the all-items CPI.",
+                  "hi": "हेडलाइन महँगाई सभी मदों वाले CPI से मापी जाती है।"
+                },
+                {
+                  "en": "Core inflation leaves out food and fuel.",
+                  "hi": "कोर महँगाई में खाद्य और ईंधन नहीं होते।"
+                },
+                {
+                  "en": "The RBI's target uses headline CPI (Combined).",
+                  "hi": "RBI का लक्ष्य हेडलाइन CPI (संयुक्त) पर है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.cpi-wpi.measures.inflation-formula",
+              "name": {
+                "en": "Inflation rate formula",
+                "hi": "महँगाई दर का सूत्र"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Inflation rate = (index now − index a year ago) ÷ index a year ago × 100. A base-year index is 100.",
+                "hi": "महँगाई दर = (अभी का सूचकांक − एक वर्ष पहले का सूचकांक) ÷ एक वर्ष पहले का सूचकांक × 100। आधार वर्ष का सूचकांक 100 होता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Inflation rate = (index now − index a year ago) ÷ index a year ago × 100.",
+                  "hi": "महँगाई दर = (अभी का सूचकांक − एक वर्ष पहले का सूचकांक) ÷ एक वर्ष पहले का सूचकांक × 100।"
+                },
+                {
+                  "en": "An index of 100 is the base year; 105 means 5% above the base.",
+                  "hi": "सूचकांक 100 आधार वर्ष है; 105 का अर्थ आधार से 5% ऊपर।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.inflation-prices.demand-cost-inflation",
+      "name": {
+        "en": "Demand-pull vs cost-push inflation",
+        "hi": "माँग-खींच बनाम लागत-धक्का महँगाई"
+      },
+      "subtopics": [
+        {
+          "id": "economy.inflation-prices.demand-cost-inflation.basics",
+          "name": {
+            "en": "Inflation and its speeds",
+            "hi": "महँगाई और उसकी गति"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.demand-cost-inflation.basics.inflation-def",
+              "name": {
+                "en": "Inflation: a sustained rise in prices",
+                "hi": "महँगाई: कीमतों में लगातार वृद्धि"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Inflation is a sustained rise in the general price level. It lowers the purchasing power of money.",
+                "hi": "महँगाई सामान्य कीमत-स्तर में लगातार वृद्धि है। इससे पैसे की क्रय-शक्ति घटती है।"
+              },
+              "key_points": [
+                {
+                  "en": "Inflation is a sustained rise in the general price level.",
+                  "hi": "महँगाई सामान्य कीमत-स्तर में लगातार वृद्धि है।"
+                },
+                {
+                  "en": "It lowers the purchasing power of money.",
+                  "hi": "इससे पैसे की क्रय-शक्ति घटती है।"
+                },
+                {
+                  "en": "Mild, creeping inflation is often seen as healthy.",
+                  "hi": "हल्की, रेंगती महँगाई को अक्सर स्वस्थ माना जाता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.demand-cost-inflation.basics.inflation-speeds",
+              "name": {
+                "en": "Inflation by speed",
+                "hi": "गति के अनुसार महँगाई"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Inflation is graded by speed: creeping, walking, galloping and hyperinflation. Hyperinflation is over 50% a month (Cagan).",
+                "hi": "महँगाई की गति के अनुसार श्रेणियाँ हैं: रेंगती, चलती, दौड़ती और अति-महँगाई। अति-महँगाई 50% मासिक से ऊपर (कागन) है।"
+              },
+              "key_points": [
+                {
+                  "en": "Creeping: below 3% a year; walking: 3 to 10%; galloping: double digits.",
+                  "hi": "रेंगती: 3% वार्षिक से कम; चलती: 3 से 10%; दौड़ती: दहाई अंक।"
+                },
+                {
+                  "en": "Hyperinflation: over 50% a month (Cagan); Germany 1923 and Zimbabwe 2008 are examples.",
+                  "hi": "अति-महँगाई: 50% मासिक से ऊपर (कागन); जर्मनी 1923 और ज़िम्बाब्वे 2008 उदाहरण हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.inflation-prices.demand-cost-inflation.demand",
+          "name": {
+            "en": "Demand-pull inflation",
+            "hi": "माँग-खींच महँगाई"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.demand-cost-inflation.demand.demand-pull",
+              "name": {
+                "en": "Demand-pull: too much money, too few goods",
+                "hi": "माँग-खींच: बहुत पैसा, कम वस्तुएँ"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Demand-pull inflation happens when aggregate demand grows faster than supply. Causes include more money, more spending and deficit financing.",
+                "hi": "माँग-खींच महँगाई तब होती है जब कुल माँग आपूर्ति से तेज़ बढ़ती है। कारणों में अधिक धन, अधिक खर्च और घाटे का वित्तपोषण हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Aggregate demand grows faster than supply: too much money chasing too few goods.",
+                  "hi": "कुल माँग आपूर्ति से तेज़ बढ़ती है: बहुत पैसा, कम वस्तुएँ।"
+                },
+                {
+                  "en": "Causes: more money, more government spending, deficit financing, higher incomes, cheap loans.",
+                  "hi": "कारण: अधिक धन, सरकारी खर्च, घाटे का वित्तपोषण, ऊँची आय, सस्ते ऋण।"
+                },
+                {
+                  "en": "Output tends to rise along with prices.",
+                  "hi": "उत्पादन प्रायः कीमतों के साथ बढ़ता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.demand-cost-inflation.demand.quantity-equation",
+              "name": {
+                "en": "Fisher's quantity equation",
+                "hi": "फ़िशर का मात्रा-समीकरण"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "MV = PT. With velocity and output steady, more money raises the price level P.",
+                "hi": "MV = PT। वेग और उत्पादन स्थिर हों, तो अधिक धन कीमत-स्तर P बढ़ाता है।"
+              },
+              "key_points": [
+                {
+                  "en": "MV = PT: M money supply, V velocity, P price level, T transactions.",
+                  "hi": "MV = PT: M धन-आपूर्ति, V वेग, P कीमत-स्तर, T लेन-देन।"
+                },
+                {
+                  "en": "With V and T steady, more M raises P.",
+                  "hi": "V और T स्थिर हों, तो अधिक M से P बढ़ता है।"
+                },
+                {
+                  "en": "Keynes's inflationary gap is demand above output at full employment.",
+                  "hi": "कीन्स का मुद्रास्फीति-अंतराल पूर्ण रोज़गार पर माँग और उत्पादन का अंतर है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.inflation-prices.demand-cost-inflation.cost",
+          "name": {
+            "en": "Cost-push inflation",
+            "hi": "लागत-धक्का महँगाई"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.demand-cost-inflation.cost.cost-push",
+              "name": {
+                "en": "Cost-push: costs rise, supply falls",
+                "hi": "लागत-धक्का: लागत बढ़ती है, आपूर्ति घटती है"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Cost-push inflation starts when production costs rise and supply falls. Output tends to fall while prices rise.",
+                "hi": "लागत-धक्का महँगाई तब शुरू होती है जब उत्पादन लागत बढ़ती है और आपूर्ति घटती है। कीमतें बढ़ती हैं, जबकि उत्पादन प्रायः घटता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Costs rise and supply falls, so prices are pushed up.",
+                  "hi": "लागत बढ़ती है और आपूर्ति घटती है, इसलिए कीमतें ऊपर धकेली जाती हैं।"
+                },
+                {
+                  "en": "Causes: higher wages, costlier fuel and raw materials, supply shocks, indirect taxes, a weaker rupee.",
+                  "hi": "कारण: ऊँची मज़दूरी, महँगा ईंधन और कच्चा माल, आपूर्ति झटके, अप्रत्यक्ष कर, कमज़ोर रुपया।"
+                },
+                {
+                  "en": "Imported inflation is cost-push that comes from abroad.",
+                  "hi": "आयातित महँगाई वह लागत-धक्का है जो विदेश से आती है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.inflation-prices.demand-cost-inflation.spirals",
+          "name": {
+            "en": "Spirals and remedies",
+            "hi": "चक्र और उपाय"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.demand-cost-inflation.spirals.wage-price-spiral",
+              "name": {
+                "en": "The wage-price spiral",
+                "hi": "मज़दूरी-कीमत चक्र"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "In a wage-price spiral, prices rise, wages rise to match, firms raise prices again, and the cycle repeats.",
+                "hi": "मज़दूरी-कीमत चक्र में कीमतें बढ़ती हैं, मज़दूरी उसी अनुपात में बढ़ती है, फ़र्म फिर कीमतें बढ़ाते हैं, और चक्र दोहराता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Prices rise, workers ask for higher wages, firms raise prices again.",
+                  "hi": "कीमतें बढ़ती हैं, कामगार अधिक मज़दूरी माँगते हैं, फ़र्म फिर कीमतें बढ़ाते हैं।"
+                },
+                {
+                  "en": "Profit-push and structural inflation are other supply-side cases.",
+                  "hi": "लाभ-धक्का और संरचनात्मक महँगाई भी आपूर्ति-पक्ष के रूप हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.demand-cost-inflation.spirals.causes-vs-fixes",
+              "name": {
+                "en": "Matching the fix to the cause",
+                "hi": "कारण के अनुसार उपाय"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Tight money fights demand-pull. Supply steps (imports, buffer stocks, lower taxes) fight cost-push.",
+                "hi": "कड़ी मौद्रिक नीति माँग-खींच से लड़ती है। आपूर्ति के उपाय (आयात, बफ़र स्टॉक, कम कर) लागत-धक्का से लड़ते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Demand-pull: tight money and lower government spending.",
+                  "hi": "माँग-खींच: कड़ी मुद्रा नीति और कम सरकारी खर्च।"
+                },
+                {
+                  "en": "Cost-push: imports, buffer stocks and lower taxes.",
+                  "hi": "लागत-धक्का: आयात, बफ़र स्टॉक और कम कर।"
+                },
+                {
+                  "en": "Core inflation is often read as a sign of demand pressure.",
+                  "hi": "कोर महँगाई को प्रायः माँग के दबाव का संकेत माना जाता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.inflation-prices.effects-control-inflation",
+      "name": {
+        "en": "Effects and control of inflation",
+        "hi": "महँगाई के प्रभाव और नियंत्रण"
+      },
+      "subtopics": [
+        {
+          "id": "economy.inflation-prices.effects-control-inflation.effects",
+          "name": {
+            "en": "Who gains and who loses",
+            "hi": "कौन लाभ और कौन हानि में"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.effects-control-inflation.effects.winners-losers",
+              "name": {
+                "en": "Winners and losers of inflation",
+                "hi": "महँगाई में लाभ और हानि"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Inflation hurts fixed-income people, savers and lenders. It helps borrowers, the government as debtor, and firms holding stock.",
+                "hi": "महँगाई स्थिर आय वालों, बचतकर्ताओं और ऋणदाताओं को हानि देती है। यह उधारकर्ताओं, देनदार सरकार और स्टॉक रखने वाली फ़र्मों को लाभ देती है।"
+              },
+              "key_points": [
+                {
+                  "en": "Fixed-income earners, savers and lenders lose.",
+                  "hi": "स्थिर आय वाले, बचतकर्ता और ऋणदाता हानि में रहते हैं।"
+                },
+                {
+                  "en": "Borrowers and the government as debtor gain.",
+                  "hi": "उधारकर्ता और देनदार सरकार लाभ में रहते हैं।"
+                },
+                {
+                  "en": "Indexing pay, as with dearness allowance, protects salaried workers.",
+                  "hi": "वेतन को कीमतों से जोड़ना, जैसे महँगाई भत्ता, वेतनभोगियों की रक्षा करता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.effects-control-inflation.effects.economy-effects",
+              "name": {
+                "en": "Trade, savings and uncertainty",
+                "hi": "व्यापार, बचत और अनिश्चितता"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "High inflation makes exports dearer abroad and imports cheaper, widening the trade deficit. It discourages saving and investment.",
+                "hi": "ऊँची महँगाई निर्यात को विदेश में महँगा और आयात को सस्ता करती है, जिससे व्यापार घाटा बढ़ता है। यह बचत और निवेश को हतोत्साहित करती है।"
+              },
+              "key_points": [
+                {
+                  "en": "High inflation makes exports dearer abroad and imports cheaper.",
+                  "hi": "ऊँची महँगाई निर्यात को विदेश में महँगा और आयात को सस्ता करती है।"
+                },
+                {
+                  "en": "Mild inflation can lift profits; high inflation creates uncertainty.",
+                  "hi": "हल्की महँगाई लाभ बढ़ा सकती है; ऊँची महँगाई अनिश्चितता लाती है।"
+                },
+                {
+                  "en": "Hoarding goods for a later sale makes inflation worse.",
+                  "hi": "वस्तुओं का भंडारण बाद में ऊँचे दाम पर बेचने के लिए महँगाई बढ़ाता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.effects-control-inflation.effects.bracket-menu",
+              "name": {
+                "en": "Bracket creep and menu costs",
+                "hi": "कर-खिसकाव और मेन्यू लागत"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Bracket creep pushes people into higher tax slabs without a real rise in income. Menu costs are the costs of changing prices often.",
+                "hi": "कर-खिसकाव लोगों को वास्तविक आय बढ़े बिना ऊँचे कर-स्लैब में धकेलता है। मेन्यू लागत बार-बार कीमतें बदलने का खर्च है।"
+              },
+              "key_points": [
+                {
+                  "en": "Bracket creep: money incomes rise and move people into higher tax slabs.",
+                  "hi": "कर-खिसकाव: मौद्रिक आय बढ़ती है और लोग ऊँचे कर-स्लैब में जाते हैं।"
+                },
+                {
+                  "en": "Menu costs: firms pay to keep changing price lists in high inflation.",
+                  "hi": "मेन्यू लागत: ऊँची महँगाई में फ़र्म मूल्य-सूची बदलने का खर्च उठाती हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.inflation-prices.effects-control-inflation.real-interest",
+          "name": {
+            "en": "Real interest and the tax trap",
+            "hi": "वास्तविक ब्याज और कर-जाल"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.effects-control-inflation.real-interest.real-interest",
+              "name": {
+                "en": "Real interest rate",
+                "hi": "वास्तविक ब्याज दर"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Real interest is roughly nominal interest minus inflation. If inflation exceeds the interest rate, savers lose value.",
+                "hi": "वास्तविक ब्याज लगभग नाममात्र ब्याज घटा महँगाई है। महँगाई ब्याज से अधिक हो, तो बचतकर्ता की राशि का मूल्य घटता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Real interest rate ≈ nominal interest rate − inflation rate.",
+                  "hi": "वास्तविक ब्याज दर ≈ नाममात्र ब्याज दर − महँगाई दर।"
+                },
+                {
+                  "en": "A 7% deposit with 6% inflation gives a real return of about 1%.",
+                  "hi": "6% महँगाई में 7% जमा का वास्तविक प्रतिफल लगभग 1% है।"
+                },
+                {
+                  "en": "If inflation is higher than the rate, the real rate is negative.",
+                  "hi": "महँगाई दर से ऊपर हो, तो वास्तविक दर ऋणात्मक होती है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.inflation-prices.effects-control-inflation.tools",
+          "name": {
+            "en": "Tools to control inflation",
+            "hi": "महँगाई रोकने के उपाय"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.effects-control-inflation.tools.levers-three",
+              "name": {
+                "en": "Three levers: RBI, budget, supply",
+                "hi": "तीन लीवर: RBI, बजट, आपूर्ति"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Monetary measures (RBI), fiscal measures (budget) and supply-side measures control inflation. Each acts on a different cause.",
+                "hi": "मौद्रिक उपाय (RBI), राजकोषीय उपाय (बजट) और आपूर्ति-पक्ष के उपाय महँगाई रोकते हैं। हर एक अलग कारण पर असर करता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Monetary: raise the repo rate, CRR or SLR; sell securities in open market operations.",
+                  "hi": "मौद्रिक: रेपो दर, CRR या SLR बढ़ाना; खुले बाज़ार में प्रतिभूतियाँ बेचना।"
+                },
+                {
+                  "en": "Fiscal: cut spending, raise direct taxes, reduce the fiscal deficit.",
+                  "hi": "राजकोषीय: खर्च घटाना, प्रत्यक्ष कर बढ़ाना, राजकोषीय घाटा घटाना।"
+                },
+                {
+                  "en": "Supply-side: sell buffer stocks, cut import duties, set stock limits.",
+                  "hi": "आपूर्ति-पक्ष: बफ़र स्टॉक बेचना, आयात शुल्क घटाना, स्टॉक सीमा तय करना।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.effects-control-inflation.tools.buffer-stocks",
+              "name": {
+                "en": "Buffer stocks and stock limits",
+                "hi": "बफ़र स्टॉक और स्टॉक सीमा"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The Price Stabilisation Fund builds buffer stocks. The FCI sells cereals under OMSS. The Essential Commodities Act lets government set stock limits.",
+                "hi": "मूल्य स्थिरीकरण कोष बफ़र स्टॉक बनाता है। FCI OMSS के तहत अनाज बेचता है। आवश्यक वस्तु अधिनियम स्टॉक सीमा तय करने देता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Price Stabilisation Fund: buffer stocks of onion, potato and pulses.",
+                  "hi": "मूल्य स्थिरीकरण कोष: प्याज़, आलू और दालों के बफ़र स्टॉक।"
+                },
+                {
+                  "en": "OMSS: FCI sells wheat and rice from central stocks.",
+                  "hi": "OMSS: FCI केंद्रीय स्टॉक से गेहूँ और चावल बेचता है।"
+                },
+                {
+                  "en": "Essential Commodities Act, 1955: stock limits on traders.",
+                  "hi": "आवश्यक वस्तु अधिनियम, 1955: व्यापारियों पर स्टॉक सीमा।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.effects-control-inflation.tools.monetary-effect",
+              "name": {
+                "en": "Where monetary tools bite",
+                "hi": "मौद्रिक उपाय कहाँ असर करते हैं"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Monetary measures act mainly on demand-pull inflation. Supply measures act on food and other supply shocks.",
+                "hi": "मौद्रिक उपाय मुख्यतः माँग-खींच महँगाई पर असर करते हैं। आपूर्ति उपाय खाद्य और अन्य आपूर्ति झटकों पर।"
+              },
+              "key_points": [
+                {
+                  "en": "Monetary tools mainly reach demand-pull inflation.",
+                  "hi": "मौद्रिक उपाय मुख्यतः माँग-खींच महँगाई तक पहुँचते हैं।"
+                },
+                {
+                  "en": "Food and other supply shocks need supply-side measures instead.",
+                  "hi": "खाद्य और अन्य आपूर्ति झटकों के लिए आपूर्ति-पक्ष के उपाय चाहिए।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.inflation-prices.deflation-stagflation",
+      "name": {
+        "en": "Deflation, stagflation and skewflation",
+        "hi": "अपस्फीति, स्टैगफ़्लेशन और स्क्यूफ़्लेशन"
+      },
+      "subtopics": [
+        {
+          "id": "economy.inflation-prices.deflation-stagflation.words",
+          "name": {
+            "en": "Inflation words",
+            "hi": "महँगाई से जुड़े शब्द"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.deflation-stagflation.words.inflation-words",
+              "name": {
+                "en": "Prefix words: disinflation, reflation and more",
+                "hi": "उपसर्ग वाले शब्द: मुद्रास्फीति-मंदन, पुनर्स्फीति और अन्य"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Disinflation is a slower rise in prices. Reflation is planned recovery of prices. Agflation, shrinkflation and slumpflation are other terms.",
+                "hi": "मुद्रास्फीति-मंदन यानी कीमतों की धीमी वृद्धि। पुनर्स्फीति यानी योजनाबद्ध वसूली। एग्फ़्लेशन, श्रिंकफ़्लेशन और स्लंपफ़्लेशन अन्य शब्द हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Disinflation: the rate of inflation falls, prices still rise, for example from 6% to 4%.",
+                  "hi": "मुद्रास्फीति-मंदन: महँगाई दर घटती है, कीमतें फिर भी बढ़ती हैं, जैसे 6% से 4%।"
+                },
+                {
+                  "en": "Reflation: deliberate policy to raise prices and output after a slump.",
+                  "hi": "पुनर्स्फीति: मंदी के बाद कीमतें और उत्पादन बढ़ाने की नीति।"
+                },
+                {
+                  "en": "Agflation, shrinkflation and slumpflation are defined terms.",
+                  "hi": "एग्फ़्लेशन, श्रिंकफ़्लेशन और स्लंपफ़्लेशन परिभाषित शब्द हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.inflation-prices.deflation-stagflation.deflation",
+          "name": {
+            "en": "Deflation and its cures",
+            "hi": "अपस्फीति और उसके उपचार"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.deflation-stagflation.deflation.deflation",
+              "name": {
+                "en": "Deflation: prices fall",
+                "hi": "अपस्फीति: कीमतें गिरती हैं"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Deflation is a sustained fall in the general price level. It is dangerous because buyers wait, profits and wages fall, and debt burdens rise.",
+                "hi": "अपस्फीति सामान्य कीमत-स्तर में लगातार गिरावट है। यह खतरनाक है, क्योंकि खरीदार रुकते हैं, लाभ और मज़दूरी घटती है, और ऋण का बोझ बढ़ता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Deflation: a sustained fall in the general price level; the inflation rate is below zero.",
+                  "hi": "अपस्फीति: सामान्य कीमत-स्तर में लगातार गिरावट; महँगाई दर शून्य से नीचे।"
+                },
+                {
+                  "en": "Buyers delay purchases; profits and wages fall; the real burden of debt rises.",
+                  "hi": "खरीदार खरीद टालते हैं; लाभ और मज़दूरी घटती है; ऋण का वास्तविक बोझ बढ़ता है।"
+                },
+                {
+                  "en": "Japan's lost decade from the 1990s is the example.",
+                  "hi": "1990 के दशक से जापान का खोया दशक उदाहरण है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.deflation-stagflation.deflation.deflation-cures",
+              "name": {
+                "en": "Curing deflation",
+                "hi": "अपस्फीति का उपचार"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Deflation is fought with expansionary policy: lower rates and more spending. A liquidity trap is when near-zero rates fail to revive demand.",
+                "hi": "अपस्फीति से विस्तारवादी नीति से लड़ा जाता है: कम दरें और अधिक खर्च। लिक्विडिटी ट्रैप तब होता है जब लगभग शून्य दरें भी माँग नहीं जगातीं।"
+              },
+              "key_points": [
+                {
+                  "en": "Expansionary policy: lower interest rates and more government spending.",
+                  "hi": "विस्तारवादी नीति: कम ब्याज दरें और अधिक सरकारी खर्च।"
+                },
+                {
+                  "en": "A liquidity trap: rates near zero still fail.",
+                  "hi": "लिक्विडिटी ट्रैप: दरें लगभग शून्य पर भी असफल।"
+                },
+                {
+                  "en": "The RBI's 2% lower limit guards against deflation.",
+                  "hi": "RBI की 2% निचली सीमा अपस्फीति से बचाती है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.inflation-prices.deflation-stagflation.stagflation",
+          "name": {
+            "en": "Stagflation",
+            "hi": "स्टैगफ़्लेशन"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.deflation-stagflation.stagflation.stagflation",
+              "name": {
+                "en": "Stagflation: stuck growth and high prices",
+                "hi": "स्टैगफ़्लेशन: रुकी वृद्धि और ऊँची कीमतें"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Stagflation is high inflation with stagnant growth and high unemployment. A supply shock usually causes it, and it is hard to fight.",
+                "hi": "स्टैगफ़्लेशन में ऊँची महँगाई के साथ रुकी वृद्धि और ऊँची बेरोज़गारी होती है। इसका कारण प्रायः आपूर्ति झटका होता है, और इससे लड़ना कठिन है।"
+              },
+              "key_points": [
+                {
+                  "en": "High inflation with stagnant growth and high unemployment.",
+                  "hi": "ऊँची महँगाई, रुकी वृद्धि और ऊँची बेरोज़गारी।"
+                },
+                {
+                  "en": "Usually caused by a supply shock, such as the 1970s oil shocks.",
+                  "hi": "प्रायः आपूर्ति झटके से, जैसे 1970 के दशक के तेल झटके।"
+                },
+                {
+                  "en": "The word was first used by Iain Macleod in 1965.",
+                  "hi": "यह शब्द पहली बार Iain Macleod ने 1965 में इस्तेमाल किया।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.inflation-prices.deflation-stagflation.skewflation",
+          "name": {
+            "en": "Skewflation and shrinkflation",
+            "hi": "स्क्यूफ़्लेशन और श्रिंकफ़्लेशन"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.deflation-stagflation.skewflation.skewflation",
+              "name": {
+                "en": "Skewflation: a few items spike",
+                "hi": "स्क्यूफ़्लेशन: कुछ मदों में तेज़ उछाल"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Skewflation is a sharp rise in a few items' prices while overall inflation stays moderate. India's Economic Survey 2010-11 used the term.",
+                "hi": "स्क्यूफ़्लेशन में कुछ मदों की कीमतें तेज़ी से बढ़ती हैं, जबकि कुल महँगाई संयत रहती है। भारत के आर्थिक सर्वेक्षण 2010-11 ने यह शब्द इस्तेमाल किया।"
+              },
+              "key_points": [
+                {
+                  "en": "A sharp rise in a few items' prices; overall inflation stays moderate.",
+                  "hi": "कुछ मदों की कीमतों में तेज़ वृद्धि; कुल महँगाई संयत।"
+                },
+                {
+                  "en": "Food items such as onions can spike several times in a season.",
+                  "hi": "प्याज़ जैसी खाद्य मदें एक मौसम में कई गुना तक उछल सकती हैं।"
+                },
+                {
+                  "en": "Economic Survey 2010-11 used the term.",
+                  "hi": "आर्थिक सर्वेक्षण 2010-11 ने यह शब्द इस्तेमाल किया।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.inflation-prices.phillips-curve-basics",
+      "name": {
+        "en": "Phillips curve (basics)",
+        "hi": "फ़िलिप्स वक्र (मूल बातें)"
+      },
+      "subtopics": [
+        {
+          "id": "economy.inflation-prices.phillips-curve-basics.idea",
+          "name": {
+            "en": "The idea and its history",
+            "hi": "विचार और उसका इतिहास"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.phillips-curve-basics.idea.phillips-curve",
+              "name": {
+                "en": "The Phillips curve: an inverse relation",
+                "hi": "फ़िलिप्स वक्र: विपरीत संबंध"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The Phillips curve shows that low unemployment tends to come with high inflation. Unemployment is on the horizontal axis.",
+                "hi": "फ़िलिप्स वक्र दिखाता है कि कम बेरोज़गारी के साथ प्रायः ऊँची महँगाई होती है। बेरोज़गारी क्षैतिज अक्ष पर होती है।"
+              },
+              "key_points": [
+                {
+                  "en": "An inverse relation: low unemployment tends to come with high inflation.",
+                  "hi": "विपरीत संबंध: कम बेरोज़गारी के साथ प्रायः ऊँची महँगाई।"
+                },
+                {
+                  "en": "Unemployment on the horizontal axis; inflation on the vertical axis.",
+                  "hi": "बेरोज़गारी क्षैतिज और महँगाई ऊर्ध्वाधर अक्ष पर।"
+                },
+                {
+                  "en": "The reason: low unemployment lets workers bargain for higher wages.",
+                  "hi": "कारण: कम बेरोज़गारी में कामगार अधिक मज़दूरी की सौदेबाज़ी कर पाते हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.phillips-curve-basics.idea.phillips-history",
+              "name": {
+                "en": "A. W. Phillips, 1958, and the 1960 recast",
+                "hi": "A. W. Phillips, 1958, और 1960 का पुनर्रूपण"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Phillips published the curve in 1958 with British data from 1861 to 1957. Samuelson and Solow recast it with price inflation in 1960. Stagflation of the 1970s broke the simple curve.",
+                "hi": "Phillips ने 1958 में ब्रिटिश आँकड़ों (1861 से 1957) पर वक्र प्रकाशित किया। Samuelson और Solow ने 1960 में इसे कीमत-महँगाई पर पुनः प्रस्तुत किया। 1970 के दशक के स्टैगफ़्लेशन ने सरल वक्र को तोड़ा।"
+              },
+              "key_points": [
+                {
+                  "en": "Published 1958; British data 1861 to 1957; New Zealand-born, at the LSE.",
+                  "hi": "1958 में प्रकाशित; ब्रिटिश आँकड़े 1861 से 1957; न्यूज़ीलैंड में जन्मे, LSE में।"
+                },
+                {
+                  "en": "Samuelson and Solow recast it with price inflation in 1960.",
+                  "hi": "Samuelson और Solow ने 1960 में कीमत-महँगाई पर पुनः प्रस्तुत किया।"
+                },
+                {
+                  "en": "The 1970s stagflation broke the simple curve.",
+                  "hi": "1970 के दशक के स्टैगफ़्लेशन ने सरल वक्र तोड़ा।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.inflation-prices.phillips-curve-basics.short-run",
+          "name": {
+            "en": "Short run: a trade-off",
+            "hi": "अल्पकाल: व्यापार-बंद"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.phillips-curve-basics.short-run.expectations-shift",
+              "name": {
+                "en": "Expectations shift the short-run curve",
+                "hi": "अपेक्षाएँ अल्पकालिक वक्र को खिसकाती हैं"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "When people expect higher inflation, the short-run curve shifts up. A move along the curve follows demand; a shift follows expectations or supply shocks.",
+                "hi": "जब लोग ऊँची महँगाई की अपेक्षा करते हैं, तो अल्पकालिक वक्र ऊपर खिसकता है। वक्र पर गति माँग से आती है; खिसकाव अपेक्षाओं या आपूर्ति झटकों से।"
+              },
+              "key_points": [
+                {
+                  "en": "Higher expected inflation shifts the short-run curve up.",
+                  "hi": "ऊँची अपेक्षित महँगाई अल्पकालिक वक्र को ऊपर खिसकाती है।"
+                },
+                {
+                  "en": "A move along the curve follows demand; a shift follows expectations or supply shocks.",
+                  "hi": "वक्र पर गति माँग से; खिसकाव अपेक्षाओं या आपूर्ति झटकों से।"
+                },
+                {
+                  "en": "Inflation targeting keeps expectations anchored.",
+                  "hi": "महँगाई लक्ष्यीकरण अपेक्षाओं को स्थिर रखता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.phillips-curve-basics.short-run.india-and-shocks",
+              "name": {
+                "en": "Shocks and India's weak link",
+                "hi": "झटके और भारत की कमज़ोर कड़ी"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "A supply shock shifts the short-run curve up, which is how stagflation happens. In India, food shocks and the informal sector weaken the link.",
+                "hi": "आपूर्ति झटका अल्पकालिक वक्र को ऊपर खिसकाता है, यही स्टैगफ़्लेशन है। भारत में खाद्य झटके और अनौपचारिक क्षेत्र यह संबंध कमज़ोर करते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "A supply shock such as an oil price rise shifts the curve up.",
+                  "hi": "तेल मूल्य वृद्धि जैसा आपूर्ति झटका वक्र को ऊपर खिसकाता है।"
+                },
+                {
+                  "en": "In India food supply shocks and the informal sector weaken the link.",
+                  "hi": "भारत में खाद्य आपूर्ति झटके और अनौपचारिक क्षेत्र संबंध कमज़ोर करते हैं।"
+                },
+                {
+                  "en": "A stimulus can push unemployment below the natural rate, lifting inflation.",
+                  "hi": "प्रोत्साहन बेरोज़गारी को प्राकृतिक दर से नीचे ले जाए, तो महँगाई बढ़ती है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.inflation-prices.phillips-curve-basics.long-run",
+          "name": {
+            "en": "Long run: no trade-off",
+            "hi": "दीर्घकाल: कोई व्यापार-बंद नहीं"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.phillips-curve-basics.long-run.natural-rate",
+              "name": {
+                "en": "The natural rate and a vertical long run",
+                "hi": "प्राकृतिक दर और खड़ा दीर्घकालिक वक्र"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The long-run Phillips curve is vertical at the natural rate of unemployment, also called NAIRU. Money growth changes inflation, not output or unemployment, in the long run.",
+                "hi": "दीर्घकालिक फ़िलिप्स वक्र प्राकृतिक बेरोज़गारी दर, जिसे NAIRU भी कहते हैं, पर खड़ा होता है। दीर्घकाल में धन-वृद्धि महँगाई बदलती है, उत्पादन या बेरोज़गारी नहीं।"
+              },
+              "key_points": [
+                {
+                  "en": "The long-run curve is vertical at the natural rate (NAIRU).",
+                  "hi": "दीर्घकालिक वक्र प्राकृतिक दर (NAIRU) पर खड़ा है।"
+                },
+                {
+                  "en": "The natural rate is never zero: some unemployment always exists.",
+                  "hi": "प्राकृतिक दर कभी शून्य नहीं: कुछ बेरोज़गारी सदा रहती है।"
+                },
+                {
+                  "en": "Long-run monetary neutrality: money growth changes inflation, not real output.",
+                  "hi": "दीर्घकालिक मौद्रिक तटस्थता: धन-वृद्धि महँगाई बदलती है, वास्तविक उत्पादन नहीं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.phillips-curve-basics.long-run.short-vs-long",
+              "name": {
+                "en": "Short run slopes down, long run stands up",
+                "hi": "अल्पकाल ढलान, दीर्घकाल खड़ा"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The short-run curve slopes down, a trade-off for policy. The long-run curve stands up, with no lasting trade-off. The Phillips curve is a policy tool, not a law of nature.",
+                "hi": "अल्पकालिक वक्र नीचे ढलता है, नीति के लिए एक व्यापार-बंद। दीर्घकालिक वक्र खड़ा है, कोई स्थायी व्यापार-बंद नहीं। फ़िलिप्स वक्र नीति का उपकरण है, प्रकृति का नियम नहीं।"
+              },
+              "key_points": [
+                {
+                  "en": "Short run: slopes down, a trade-off.",
+                  "hi": "अल्पकाल: नीचे ढलान, एक व्यापार-बंद।"
+                },
+                {
+                  "en": "Long run: stands up, no lasting trade-off.",
+                  "hi": "दीर्घकाल: खड़ा, कोई स्थायी व्यापार-बंद नहीं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.inflation-prices.inflation-targeting-4pc",
+      "name": {
+        "en": "4% inflation targeting",
+        "hi": "4% महँगाई लक्ष्यीकरण"
+      },
+      "subtopics": [
+        {
+          "id": "economy.inflation-prices.inflation-targeting-4pc.idea",
+          "name": {
+            "en": "What inflation targeting is",
+            "hi": "महँगाई लक्ष्यीकरण क्या है"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.inflation-targeting-4pc.idea.targeting-idea",
+              "name": {
+                "en": "Inflation targeting: announce a number, then aim for it",
+                "hi": "महँगाई लक्ष्यीकरण: संख्या तय करें, फिर उसी ओर लक्ष्य"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Inflation targeting means the central bank announces an inflation number and sets its policy rate to reach it. New Zealand adopted it first, in 1990.",
+                "hi": "महँगाई लक्ष्यीकरण में केंद्रीय बैंक महँगाई की संख्या घोषित करता है और उसे हासिल करने के लिए नीति दर तय करता है। न्यूज़ीलैंड ने इसे 1990 में सबसे पहले अपनाया।"
+              },
+              "key_points": [
+                {
+                  "en": "The central bank announces a number and sets its policy rate to reach it.",
+                  "hi": "केंद्रीय बैंक संख्या घोषित करता है और उसे पाने के लिए नीति दर तय करता है।"
+                },
+                {
+                  "en": "New Zealand adopted it first, in 1990; Canada followed in 1991.",
+                  "hi": "न्यूज़ीलैंड ने 1990 में सबसे पहले अपनाया; कनाडा ने 1991 में।"
+                },
+                {
+                  "en": "Targeting works through expectations: people believe the target and prices follow it.",
+                  "hi": "लक्ष्य अपेक्षाओं से काम करता है: लोग लक्ष्य पर भरोसा करते हैं और कीमतें उसके अनुरूप चलती हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.inflation-prices.inflation-targeting-4pc.india",
+          "name": {
+            "en": "India's framework, 2026 to 2031",
+            "hi": "भारत का ढाँचा, 2026 से 2031"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.inflation-targeting-4pc.india.india-framework",
+              "name": {
+                "en": "India's 4% target and 2 to 6% band",
+                "hi": "भारत का 4% लक्ष्य और 2 से 6% सीमा"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "India targets CPI (Combined) inflation of 4%, with a band of 2% to 6%, for 1 April 2026 to 31 March 2031. Flexible targeting was adopted in 2015 and the RBI Act was amended in 2016.",
+                "hi": "भारत का लक्ष्य CPI (संयुक्त) महँगाई 4% है, 2% से 6% की सीमा के साथ, 1 अप्रैल 2026 से 31 मार्च 2031 तक। लचीला लक्ष्यीकरण 2015 में अपनाया गया और RBI अधिनियम 2016 में संशोधित हुआ।"
+              },
+              "key_points": [
+                {
+                  "en": "Target: CPI (Combined) 4%, band 2% to 6%, 1 April 2026 to 31 March 2031 (notified 25 March 2026).",
+                  "hi": "लक्ष्य: CPI (संयुक्त) 4%, सीमा 2% से 6%, 1 अप्रैल 2026 से 31 मार्च 2031 (25 मार्च 2026 को अधिसूचित)।"
+                },
+                {
+                  "en": "Flexible targeting: Monetary Policy Framework Agreement (Feb 2015); RBI Act amended in 2016.",
+                  "hi": "लचीला लक्ष्यीकरण: मौद्रिक नीति ढाँचा समझौता (फ़रवरी 2015); RBI अधिनियम 2016 में संशोधित।"
+                },
+                {
+                  "en": "The central government sets the target once every five years, in consultation with the RBI (Section 45ZA).",
+                  "hi": "केंद्र सरकार हर पाँच वर्ष में RBI से परामर्श कर लक्ष्य तय करती है (धारा 45ZA)।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.inflation-prices.inflation-targeting-4pc.debate",
+          "name": {
+            "en": "Missed targets and the debate",
+            "hi": "छूटे लक्ष्य और बहस"
+          },
+          "concepts": [
+            {
+              "id": "economy.inflation-prices.inflation-targeting-4pc.debate.target-misses",
+              "name": {
+                "en": "The 2022 miss and what followed",
+                "hi": "2022 की चूक और उसके बाद"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The RBI first missed the target in 2022, when CPI stayed above 6% for three quarters in a row. Under Section 45ZN the MPC met on 3 November 2022; its report was not made public.",
+                "hi": "RBI ने पहली बार 2022 में लक्ष्य चूका, जब CPI लगातार तीन तिमाहियों तक 6% से ऊपर रहा। धारा 45ZN के तहत MPC ने 3 नवंबर 2022 को बैठक की; उसकी रिपोर्ट सार्वजनिक नहीं हुई।"
+              },
+              "key_points": [
+                {
+                  "en": "First miss in 2022: CPI above 6% for three quarters in a row from January 2022.",
+                  "hi": "2022 में पहली चूक: जनवरी 2022 से CPI लगातार तीन तिमाहियों तक 6% से ऊपर।"
+                },
+                {
+                  "en": "Section 45ZN: MPC met on 3 November 2022; the report was not made public.",
+                  "hi": "धारा 45ZN: MPC 3 नवंबर 2022 को मिली; रिपोर्ट सार्वजनिक नहीं।"
+                },
+                {
+                  "en": "CPI was 7.41% in September 2022, one month of the breach. The peak was 7.8% in April 2022.",
+                  "hi": "सितंबर 2022 में CPI 7.41%, चूक का एक महीना। चरम स्तर 7.8% (अप्रैल 2022)।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.inflation-targeting-4pc.debate.debate",
+              "name": {
+                "en": "Food in or out of the target?",
+                "hi": "लक्ष्य में खाद्य हो या नहीं?"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "India targets headline CPI because food is a large share of household spending. The Economic Survey 2023-24 suggested exploring a target that excludes food. The 2026 notification kept headline CPI.",
+                "hi": "भारत हेडलाइन CPI को लक्ष्य बनाता है, क्योंकि परिवारों के खर्च में खाद्य का बड़ा हिस्सा है। आर्थिक सर्वेक्षण 2023-24 ने खाद्य छोड़ने वाले लक्ष्य पर विचार सुझाया। 2026 की अधिसूचना ने हेडलाइन CPI बनाए रखा।"
+              },
+              "key_points": [
+                {
+                  "en": "Headline CPI is the target because food is a big share of household spending.",
+                  "hi": "हेडलाइन CPI लक्ष्य है, क्योंकि परिवारों के खर्च में खाद्य बड़ा हिस्सा है।"
+                },
+                {
+                  "en": "Economic Survey 2023-24 suggested a target without food, with cash transfers for the poor.",
+                  "hi": "आर्थिक सर्वेक्षण 2023-24 ने गरीबों को नकद हस्तांतरण के साथ खाद्य-रहित लक्ष्य सुझाया।"
+                },
+                {
+                  "en": "Benefits: anchored expectations, transparency and accountability. Criticism: supply shocks are beyond the RBI's control.",
+                  "hi": "लाभ: अपेक्षाएँ स्थिर, पारदर्शिता, जवाबदेही। आलोचना: आपूर्ति झटके RBI के नियंत्रण से बाहर।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.inflation-prices.inflation-targeting-4pc.debate.expectations-band",
+              "name": {
+                "en": "The band, expectations and the 2% floor",
+                "hi": "सीमा, अपेक्षाएँ और 2% तल"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The RBI surveys households every two months on inflation expectations. The 2% lower limit guards against deflation, as the 6% limit guards against high inflation.",
+                "hi": "RBI हर दो माह में परिवारों से महँगाई की अपेक्षाएँ जानने का सर्वेक्षण करता है। 2% निचली सीमा अपस्फीति से बचाती है, जैसे 6% ऊपरी सीमा ऊँची महँगाई से।"
+              },
+              "key_points": [
+                {
+                  "en": "The RBI surveys households every two months on inflation expectations.",
+                  "hi": "RBI हर दो माह में परिवारों से महँगाई की अपेक्षाएँ जानता है।"
+                },
+                {
+                  "en": "The 2% lower limit guards against deflation; the 6% limit guards against high inflation.",
+                  "hi": "2% निचली सीमा अपस्फीति से; 6% ऊपरी सीमा ऊँची महँगाई से बचाती है।"
+                },
+                {
+                  "en": "Targeting works through expectations: if people believe in 4%, wage deals and prices follow it.",
+                  "hi": "लक्ष्य अपेक्षाओं से चलता है: यदि लोग 4% पर भरोसा करें, तो मज़दूरी समझौते और कीमतें उसके अनुरूप।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

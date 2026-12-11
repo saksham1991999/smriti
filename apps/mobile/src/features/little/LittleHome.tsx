@@ -1,3 +1,4 @@
+import { subjectArtName } from '@smriti/tokens/ui';
 import { displayHealth, gentlePetState, playNode, type PetState } from '@smriti/app-core';
 import { useAppStore } from '@smriti/app-core/react';
 import type { MessageKey } from '@smriti/i18n';
@@ -133,7 +134,8 @@ export function LittleHome() {
         <View style={styles.subjects} testID="little-subjects">
           {model.subjects.slice(0, 4).map((s) => {
             const active = s.id === model.subject?.id;
-            const art = bundledIllustrations[`subject-${s.colorFamily}`] ? `subject-${s.colorFamily}` : null;
+            const name = subjectArtName(s.id, s.colorFamily);
+            const art = bundledIllustrations[name] ? name : null;
             return (
               <Pressable key={s.id} accessibilityRole="button" accessibilityState={{ selected: active }} accessibilityLabel={s.name} onPress={() => setSubjectId(s.id)} style={styles.subject} testID={`little-subject-${s.id}`}>
                 <SubjectCircle family={s.colorFamily} active={active} art={art} name={s.name} />

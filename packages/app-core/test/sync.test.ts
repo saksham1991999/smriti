@@ -255,6 +255,55 @@ describe('SyncClient', () => {
     expect(await client.resume()).toMatchObject({ status: 'idle', accepted: 2 });
   });
 
+  it('backs off, not session_ended, when the refresh cannot reach Auth and returns the same token', async () => {
+    const { client, add, storage } = setup({
+      tokens: { getAccessToken: async () => 'stale', refresh: async () => 'stale' },
+      handler: () => jsonResponse(401, {}),
+    });
+    await add(1);
+    expect(await client.flush()).toMatchObject({ status: 'backing_off' });
+    expect(await storage.outbox.count()).toBe(1);
+    client.stop();
+  });
+
+  it('drops one event the server keeps failing on, once the next event alone is accepted', async () => {
+    let first: string | null = null;
+    const { client, add, storage, warnings } = setup({
+      handler: (url, _init, body) => {
+        if (!url.endsWith('/v1/sync/events')) return jsonResponse(200, { state_version: 0 });
+        const ids = (body as SyncEventsRequest).events.map((e) => e.event_id);
+        first ??= ids[0]!;
+        if (ids.includes(first)) return jsonResponse(500, {});
+        return jsonResponse(200, { accepted: ids, rejected: [], state_version: 0 });
+      },
+    });
+    await add(3);
+    for (let i = 0; i < 4; i++) expect(await client.flush()).toMatchObject({ status: 'backing_off' });
+    expect(await storage.outbox.count()).toBe(3);
+    expect(await client.flush()).toMatchObject({ status: 'idle', accepted: 2, rejected: 1 });
+    expect(await storage.outbox.count()).toBe(0);
+    expect(warnings.some((w) => w.message === 'sync.event_dropped')).toBe(true);
+    client.stop();
+  });
+
+  it('keeps every event when the events route fails for all of them but state answers', async () => {
+    const { client, add, storage } = setup({
+      handler: (url) => (url.endsWith('/v1/sync/events') ? jsonResponse(500, {}) : jsonResponse(200, { state_version: 0 })),
+    });
+    await add(3);
+    for (let i = 0; i < 8; i++) await client.flush();
+    expect(await storage.outbox.count()).toBe(3);
+    client.stop();
+  });
+
+  it('keeps every event through an outage of repeated 5xx', async () => {
+    const { client, add, storage } = setup({ handler: () => jsonResponse(503, {}) });
+    await add(2);
+    for (let i = 0; i < 8; i++) await client.flush();
+    expect(await storage.outbox.count()).toBe(2);
+    client.stop();
+  });
+
   it('a successful refresh retries the same batch', async () => {
     let token = 'stale';
     const { client, add, storage } = setup({
@@ -294,6 +343,23 @@ describe('SyncClient', () => {
     expect(warnings.some((w) => w.message === 'sync.event_dropped')).toBe(true);
   });
 
+  it('keeps guest events while a merge is in progress', async () => {
+    let merging = true;
+    const { client, add, storage } = setup({
+      handler: (url, _i, body) => {
+        if (!url.endsWith('/events')) return jsonResponse(200, { state_version: 0 });
+        if (merging) return jsonResponse(409, { code: 'guest_merge_in_progress' });
+        return jsonResponse(200, { accepted: (body as SyncEventsRequest).events.map((e) => e.event_id), rejected: [], state_version: 0 });
+      },
+    });
+    await add(1);
+    expect(await client.flush()).toMatchObject({ status: 'backing_off', rejected: 0 });
+    expect(await storage.outbox.count()).toBe(1);
+    merging = false;
+    expect(await client.flush()).toMatchObject({ status: 'idle', accepted: 1 });
+    expect(await storage.outbox.count()).toBe(0);
+  });
+
   it('keeps events the server did not acknowledge', async () => {
     const { client, add, storage } = setup({
       handler: (url, _i, body) => {
@@ -315,6 +381,76 @@ describe('SyncClient', () => {
     const [a, b] = await Promise.all([client.flush(), client.flush()]);
     expect(a).toBe(b);
     expect(server.calls.filter((c) => c.url.endsWith('/events'))).toHaveLength(1);
+  });
+
+  it('pauses after the active batch and sends later events only after resume', async () => {
+    let token = 'guest';
+    let release!: () => void;
+    let started!: () => void;
+    const entered = new Promise<void>((resolve) => { started = resolve; });
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    let first = true;
+    const { client, add, storage, server } = setup({
+      tokens: { getAccessToken: async () => token },
+      handler: async (url, _init, body) => {
+        if (!url.endsWith('/events')) return jsonResponse(200, { state_version: 0 });
+        if (first) { first = false; started(); await gate; }
+        const events = (body as SyncEventsRequest).events;
+        return jsonResponse(200, { accepted: events.map((e) => e.event_id), rejected: [], state_version: 0 });
+      },
+    });
+    await add(1);
+    const running = client.flush();
+    await entered;
+    const paused = client.pause();
+    await add(1);
+    expect((await client.flush()).status).toBe('paused');
+    await expect(client.pullState()).rejects.toThrow('sync_paused');
+    release();
+    expect((await running).status).toBe('paused');
+    await paused;
+    expect(await storage.outbox.count()).toBe(1);
+    token = 'target';
+    expect((await client.resume()).status).toBe('paused');
+    expect((await client.unpause()).accepted).toBe(1);
+    const requests = server.calls.filter((call) => call.url.endsWith('/events'));
+    expect(requests.map((call) => call.init?.headers?.Authorization)).toEqual(['Bearer guest', 'Bearer target']);
+  });
+
+  it('waits for a state pull that started before the pause', async () => {
+    let release!: () => void;
+    let started!: () => void;
+    const entered = new Promise<void>((resolve) => { started = resolve; });
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    const { client } = setup({ handler: async () => { started(); await gate; return jsonResponse(200, { state_version: 0 }); } });
+    const pulling = client.pullState();
+    await entered;
+    let finished = false;
+    const paused = client.pause().then(() => { finished = true; });
+    await Promise.resolve();
+    expect(finished).toBe(false);
+    release();
+    await pulling;
+    await paused;
+    expect(client.getStatus()).toBe('paused');
+  });
+
+  it('keeps an unacknowledged batch when its request fails during a pause', async () => {
+    let release!: () => void;
+    let started!: () => void;
+    const entered = new Promise<void>((resolve) => { started = resolve; });
+    const gate = new Promise<void>((resolve) => { release = resolve; });
+    const { client, add, storage } = setup({
+      handler: async () => { started(); await gate; return jsonResponse(400, {}); },
+    });
+    await add(1);
+    const running = client.flush();
+    await entered;
+    const paused = client.pause();
+    release();
+    expect((await running).status).toBe('paused');
+    await paused;
+    expect(await storage.outbox.count()).toBe(1);
   });
 
   it('reports status changes', async () => {
@@ -362,7 +498,10 @@ describe('applyServerState', () => {
       wallet: { xp_total: 100, xp_today: 10, gems: 5 },
       pet: null,
       srs: {
-        cards: [{ card_ref: 'c:a', due: '2026-02-01T00:00:00Z', stability: 9, difficulty: 4, state: 2, reps: 2, lapses: 0, last_review: '2026-01-20T00:00:00Z' }],
+        cards: [
+          { card_ref: 'c:a', due: '2026-02-01T00:00:00Z', stability: 9, difficulty: 4, state: 2, reps: 2, lapses: 0, last_review: '2026-01-20T00:00:00Z' },
+          { card_ref: 'c:new', topic_id: 'topic-new', concept_ids: ['concept-new'], sibling_key: 'pair', due: '2026-02-01T00:00:00Z', stability: 0, difficulty: 0, state: 0, reps: 0, lapses: 0, last_review: null },
+        ],
         deleted: ['c:gone'],
       },
       topic_progress: [{ topic_id: 'phy.kin', status: 'learned', percent: 100 }],
@@ -370,6 +509,7 @@ describe('applyServerState', () => {
     await storage.transaction((tx) => applyServerState(tx, state, T0));
     const a = await storage.srs_cards.get('c:a');
     expect(a).toMatchObject({ stability: 9, due_at: '2026-02-01T00:00:00Z', flags: 4, topic_id: 'phy.kin', introduced_on: '2026-01-01' });
+    expect(await storage.srs_cards.get('c:new')).toMatchObject({ topic_id: 'topic-new', concept_ids: ['concept-new'], sibling_key: 'pair' });
     expect(await storage.srs_cards.get('c:gone')).toBeUndefined();
     expect(await readSnapshotSection(storage, 'wallet')).toEqual({ xp_total: 100, xp_today: 10, gems: 5 });
     expect((await storage.profile_snapshot.get('pet'))?.data).toBeNull();

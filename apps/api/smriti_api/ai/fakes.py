@@ -1,9 +1,12 @@
 """Fakes for every provider interface. They are clearly fake: names start with ``Fake`` and
-outputs are marked (``fake://`` URLs, ``[fake]`` text), so nothing can pass for real output."""
+outputs are marked (``fake://`` URLs, ``[fake]`` text, ``fake-*`` model names), so nothing can
+pass for real output. Image and speech bytes are still real files (a grey PNG, silent MP3
+frames), so the local stack can store, serve and play them."""
 
 from __future__ import annotations
 
 import hashlib
+import json
 from collections.abc import AsyncIterator, Sequence
 from datetime import UTC, datetime, timedelta
 from typing import Literal
@@ -22,6 +25,16 @@ from smriti_api.ai.interfaces import (
     VoiceSession,
 )
 
+# A 64x64 grey PNG with a "smriti fake image" text chunk: services/media.py accepts it.
+FAKE_PNG_B64 = (
+    "iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAAAAACPAi4CAAAAGXRFWHRDb21tZW50AHNtcml0aSBmYWtlIGltYWdl"
+    "MAxrkAAAACpJREFUeNrtzEERAAAMAiD7JzOWIfbbQQDSowgEAoFAIBAIBAKBQCD4HgwECoC1kY5DTwAAAABJRU5E"
+    "rkJggg=="
+)
+# 10 silent MPEG-1 Layer III frames (32 kbps, 48 kHz, mono, 96 bytes each): 0.24 s of silence.
+# Each frame is a 4-byte header and zeroed side info, which decodes to silence.
+SILENT_MP3 = (b"\xff\xfb\x14\xc0" + bytes(92)) * 10
+
 
 class FakeLLMProvider:
     name = "fake"
@@ -34,7 +47,22 @@ class FakeLLMProvider:
         if self._replies:
             return self._replies.pop(0)
         last = next((m.content for m in reversed(messages) if m.role == "user"), "")
-        return f"[fake] {last if isinstance(last, str) else 'ok'}"
+        text = f"[fake] {last if isinstance(last, str) else 'ok'}"
+        system = " ".join(str(m.content) for m in messages if m.role == "system")
+        # Role play asks for JSON only ({"reply", "goals_met", "step_out"}); answer in that shape.
+        if '"goals_met"' in system:
+            return json.dumps({"reply": text, "goals_met": [], "step_out": False})
+        # The Feynman grader (services/feynman.py) asks for its rubric as JSON only.
+        if '"covered"' in system and '"misconceptions"' in system:
+            return json.dumps(
+                {
+                    "covered": [0],
+                    "misconceptions": [],
+                    "clarity": 50,
+                    "follow_ups": ["[fake] Can you explain the next key point?"],
+                }
+            )
+        return text
 
     async def complete(
         self,
@@ -85,8 +113,10 @@ class FakeImageProvider:
     ) -> ImageResult:
         self.prompts.append(prompt)
         digest = hashlib.sha256(f"{prompt}|{size}|{ratio}|{seed}".encode()).hexdigest()[:16]
+        # The fake:// URL marks it; the bytes are what media.image_bytes reads.
         return ImageResult(
-            images=[GeneratedImage(url=f"fake://image/{digest}")], model="fake-image"
+            images=[GeneratedImage(url=f"fake://image/{digest}", b64_json=FAKE_PNG_B64)],
+            model="fake-image",
         )
 
 
@@ -94,9 +124,7 @@ class FakeTTSProvider:
     name = "fake"
 
     async def tts(self, text: str, *, voice: str | None, locale: str) -> AudioResult:
-        return AudioResult(
-            audio=b"FAKE-AUDIO:" + text.encode()[:32], mime="audio/mpeg", model="fake-tts"
-        )
+        return AudioResult(audio=SILENT_MP3, mime="audio/mpeg", model="fake-tts")
 
 
 class FakeSTTProvider:

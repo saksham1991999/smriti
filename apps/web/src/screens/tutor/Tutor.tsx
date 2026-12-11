@@ -6,6 +6,7 @@
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { unwrap } from "@smriti/api-client";
 import { useAppStore } from "@smriti/app-core/react";
 import type { MessageKey } from "@smriti/i18n";
 import { PlayerProvider, RichText, contentUrl } from "@smriti/lesson-player-web";
@@ -30,6 +31,7 @@ import { useOnline } from "../../lib/network";
 import { useIntroEligible, useIsPro } from "../../lib/pro";
 import { useProfileIds } from "../../lib/queries";
 import { GrownUpCheck } from "../../components/GrownUpCheck";
+import { useAgeBand } from "../../components/SignIn";
 import { toast } from "../../lib/toast";
 import {
   openSession,
@@ -73,6 +75,12 @@ const CHIP_KEYS: Record<string, MessageKey> = {
   show_full_solution: "tutor_social:AI-02.follow_up_chips.6",
   give_hint: "tutor_social:AI-02.starter_chips.2",
 };
+
+/** The topic a context is about, for AI-10 "Teach it back": `topic:{id}` or `card:{topic}:…`. */
+function contextTopic(c: TutorContext | null): string | null {
+  const [kind, id] = c?.ref.split(":") ?? [];
+  return (kind === "topic" || kind === "card") && id ? id : null;
+}
 
 function useWide(): boolean {
   const q = "(min-width: 600px)";
@@ -145,7 +153,13 @@ function TutorChat() {
   const petName = pet?.name ?? "";
   const species: Species = pet?.species === "dog" ? "dog" : "cat";
   const { context: initialContext, prefill, close } = useTutorUI();
+  const band = useAgeBand();
+  // AI-02 camera → photo doubt (AI-16, or AI-07 for free students); never for under-13s.
+  const photoDoubt = s.flags.get("feature.photo_doubt") && band !== "u10" && band !== "10_12";
+  // AI-13 voice only while `feature.voice_tutor` is on.
+  const voice = s.flags.get("feature.voice_tutor");
   const [context, setContext] = useState<TutorContext | null>(initialContext);
+  const teachTopic = s.flags.get("feature.feynman") ? contextTopic(context) : null;
   const [sessionId, setSessionId] = useState<string | null>(null);
   const [quota, setQuota] = useState<TutorQuota | null>(null);
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -162,7 +176,10 @@ function TutorChat() {
     async (ctx: TutorContext | null) => {
       setLoadFailed(false);
       try {
-        const sess = await openSession(s, ctx, exam);
+        // AI-19 [Ask a follow-up] reopens the doubt's own chat; any other context opens its chat.
+        const sess = ctx?.sessionId
+          ? await unwrap(s.client.GET("/v1/tutor/sessions/{session_id}", { params: { path: { session_id: ctx.sessionId } } }), s.client)
+          : await openSession(s, ctx, exam);
         setSessionId(sess.id);
         setQuota(sess.quota);
         setExhausted(!sess.quota.unlimited && sess.quota.remaining === 0);
@@ -184,8 +201,14 @@ function TutorChat() {
     [exam, s],
   );
 
+  // One chat per context: StrictMode's second effect, or `start` changing when the exam id loads,
+  // must not open a second session (retry still calls `start` itself).
+  const opened = useRef<{ ctx: TutorContext | null } | null>(null);
   useEffect(() => {
-    void start(context);
+    if (opened.current?.ctx !== context) {
+      opened.current = { ctx: context };
+      void start(context);
+    }
     return () => abort.current?.abort();
     // A new context starts (or reopens) its own chat.
   }, [context, start]);
@@ -374,15 +397,28 @@ function TutorChat() {
             </Text>
           )}
         </span>
-        <IconButton
-          icon="Microphone"
-          label={t("tutor_social:AI-07.voice_title", { pet_name: petName })}
-          onPress={() => {
-            close();
-            void navigate({ to: "/tutor/voice" });
-          }}
-          testID="tutor-voice"
-        />
+        {photoDoubt && (
+          <IconButton
+            icon="Camera"
+            label={t("tutor_social:AI-07.photo_title")}
+            onPress={() => {
+              close();
+              void navigate({ to: "/tutor/photo" });
+            }}
+            testID="tutor-camera"
+          />
+        )}
+        {voice && (
+          <IconButton
+            icon="Microphone"
+            label={t("tutor_social:AI-07.voice_title", { pet_name: petName })}
+            onPress={() => {
+              close();
+              void navigate({ to: "/tutor/voice" });
+            }}
+            testID="tutor-voice"
+          />
+        )}
         <IconButton
           icon="Plus"
           label={t("tutor_social:AI-02.menu_new_chat")}
@@ -392,7 +428,7 @@ function TutorChat() {
         <IconButton icon="X" label={t("ui:common.close")} onPress={close} testID="tutor-close" />
       </header>
       {context && (
-        <div className="flex px-4 pt-2">
+        <div className="flex flex-wrap items-center gap-2 px-4 pt-2">
           <Chip
             kind="filter"
             icon="BookBookmark"
@@ -405,6 +441,20 @@ function TutorChat() {
             accessibilityLabel={`${t("tutor_social:AI-02.context_chip", { context_title: context.title })}, ${t("tutor_social:AI-02.menu_new_chat")}`}
             testID="tutor-context"
           />
+          {/* AI-02 menu "Teach it back" → AI-10 for this topic (AI-07 first for free students). */}
+          {teachTopic && (
+            <Button
+              variant="ghost"
+              size="sm"
+              icon="ChatCircleText"
+              label={t("tutor_social:AI-10.title")}
+              onPress={() => {
+                close();
+                void navigate({ to: "/tutor/feynman/$topicId", params: { topicId: teachTopic } });
+              }}
+              testID="tutor-teach-back"
+            />
+          )}
         </div>
       )}
       {!online && (
@@ -769,7 +819,7 @@ function CrisisCard({
       tabIndex={-1}
       role="alert"
       aria-labelledby="crisis-title"
-      className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4 dark:bg-surface-raised"
+      className="flex flex-col gap-3 rounded-card border border-line bg-surface p-4 dark:bg-surface-raised [@media(prefers-color-scheme:dark)]:[:root:not([data-theme=light])_&]:bg-surface-raised"
       data-testid="ai-08-crisis"
     >
       <PetAvatar species={species} mood="resting" size={40} />

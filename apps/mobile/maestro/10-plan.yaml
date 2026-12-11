@@ -1,0 +1,45 @@
+# HOME-01 plan row → HOME-02 today's plan → HOME-03 change the time → back to HOME-02 → Start
+# the first item. Runs after 01-guest-first-lesson (an onboarded guest). Online it shows the
+# server plan; offline it shows the device plan with "Plan made on this device".
+appId: ${APP_ID}
+name: Today's plan
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "HOME-01"
+    timeout: 30000
+- scrollUntilVisible:
+    element:
+      id: "plan-row"
+    direction: DOWN
+- tapOn:
+    id: "plan-row"
+- assertVisible:
+    id: "HOME-02"
+- assertVisible:
+    id: "plan-goal-ring"
+- tapOn:
+    id: "plan-change"
+- assertVisible:
+    id: "HOME-03"
+- tapOn:
+    id: "plan-time-20"
+- tapOn:
+    id: "plan-update"
+- extendedWaitUntil:
+    notVisible:
+      id: "HOME-03"
+    timeout: 10000
+- assertVisible:
+    id: "HOME-02"
+# The first unfinished item has the primary [Start]; it opens that item's screen.
+- tapOn:
+    text: "Start"
+    index: 0
+- assertNotVisible:
+    id: "HOME-02"
+# The widget header deep link opens the same screen.
+- openLink: "${SCHEME}://plan"
+- assertVisible:
+    id: "HOME-02"

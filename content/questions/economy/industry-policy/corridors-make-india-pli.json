@@ -1,0 +1,499 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {"kind": "official", "ref": "Make in India portal, launched 25 September 2014 [facts.md S1]", "url": "https://www.makeinindia.com", "retrieved": "2026-10-24"},
+    {"kind": "official", "ref": "PIB, PLI Scheme disburses Rs 15,554 crore in electronics (27 March 2026, data to 31 December 2025) [facts.md S2]", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2246089", "retrieved": "2026-10-24"},
+    {"kind": "official", "ref": "PIB, Cabinet approval of 12 industrial smart cities, 28 August 2024; NICDC [facts.md S3]", "url": "https://www.nicdc.in", "retrieved": "2026-10-24"},
+    {"kind": "official", "ref": "PIB releases on PM Gati Shakti and National Logistics Policy [facts.md S4]", "retrieved": "2026-10-24"},
+    {"kind": "pyq", "ref": "Smriti SSC CGL study corpus, Make in India and PLI stems (repo path exams/ssc-cgl/study/questions/by-subject/ga.jsonl, not public) [facts.md S5]", "retrieved": "2026-10-24"}
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "SSC CGL style single-answer MCQs. Every fact comes from the chapter facts.md (F33601-F33625). Correct options rotate a, b, c, d. Hindi written for this file.",
+  "topic": "economy.industry-policy.corridors-make-india-pli",
+  "questions": [
+    {
+      "id": "q.economy.industry-policy.corridors-make-india-pli.0001",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.corridors-make-india-pli.make-in-india.launch", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "On which date was Make in India launched?", "hi": "मेक इन इंडिया किस तिथि को शुरू हुआ?"},
+      "options": [
+        {"id": "a", "text": {"en": "16 January 2016", "hi": "16 जनवरी 2016"}},
+        {"id": "b", "text": {"en": "25 September 2014", "hi": "25 सितंबर 2014"}},
+        {"id": "c", "text": {"en": "1 July 2020", "hi": "1 जुलाई 2020"}},
+        {"id": "d", "text": {"en": "13 October 2021", "hi": "13 अक्टूबर 2021"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "The campaign started in the year Narendra Modi took office as PM.", "hi": "अभियान उस वर्ष शुरू हुआ जब नरेंद्र मोदी प्रधानमंत्री बने।"}],
+      "solution": {
+        "feynman": {"en": "Make in India was launched on 25 September 2014.", "hi": "मेक इन इंडिया 25 सितंबर 2014 को शुरू हुआ।"},
+        "steps": [{"en": "Make in India = 25 September 2014.", "hi": "मेक इन इंडिया = 25 सितंबर 2014।"}],
+        "shortcut": {"en": "Make in India 2014; Startup India 2016; Gati Shakti 2021.", "hi": "मेक इन इंडिया 2014; स्टार्टअप इंडिया 2016; गति शक्ति 2021।"},
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "16 January 2016 is Startup India's launch.", "hi": "16 जनवरी 2016 स्टार्टअप इंडिया की शुरुआत है।"}},
+          {"option_id": "c", "why": {"en": "1 July 2020 is the Udyam portal launch.", "hi": "1 जुलाई 2020 उद्यम पोर्टल की शुरुआत है।"}},
+          {"option_id": "d", "why": {"en": "13 October 2021 is the launch of PM Gati Shakti.", "hi": "13 अक्टूबर 2021 PM गति शक्ति की शुरुआत है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.corridors-make-india-pli.0002",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.corridors-make-india-pli.make-in-india.launch", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "The Make in India logo shows a lion made of what?", "hi": "मेक इन इंडिया के लोगो में शेर किससे बना है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Steel bars", "hi": "इस्पात की छड़ों से"}},
+        {"id": "b", "text": {"en": "Tyres", "hi": "टायरों से"}},
+        {"id": "c", "text": {"en": "Gears", "hi": "गियरों से"}},
+        {"id": "d", "text": {"en": "Coins", "hi": "सिक्कों से"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "Think of the machines of industry.", "hi": "उद्योग की मशीनों के बारे में सोचिए।"}],
+      "solution": {
+        "feynman": {"en": "The lion is made of gears, a sign of machines and manufacturing.", "hi": "शेर गियरों से बना है, जो मशीनों और विनिर्माण का प्रतीक है।"},
+        "steps": [{"en": "Make in India logo = lion of gears.", "hi": "मेक इन इंडिया लोगो = गियरों का शेर।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "The logo is not made of steel bars.", "hi": "लोगो इस्पात की छड़ों से नहीं बना।"}},
+          {"option_id": "b", "why": {"en": "The logo is not made of tyres.", "hi": "लोगो टायरों से नहीं बना।"}},
+          {"option_id": "d", "why": {"en": "The logo is not made of coins.", "hi": "लोगो सिक्कों से नहीं बना।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.corridors-make-india-pli.0003",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.corridors-make-india-pli.make-in-india.launch", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "The National Manufacturing Policy of 2011 aimed to raise manufacturing to what share of GDP?", "hi": "राष्ट्रीय विनिर्माण नीति, 2011 का लक्ष्य विनिर्माण को GDP के किस हिस्से तक ले जाना था?"},
+      "options": [
+        {"id": "a", "text": {"en": "25 percent", "hi": "25 प्रतिशत"}},
+        {"id": "b", "text": {"en": "10 percent", "hi": "10 प्रतिशत"}},
+        {"id": "c", "text": {"en": "40 percent", "hi": "40 प्रतिशत"}},
+        {"id": "d", "text": {"en": "15 percent", "hi": "15 प्रतिशत"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "A quarter of GDP.", "hi": "GDP का एक चौथाई।"}],
+      "solution": {
+        "feynman": {"en": "The 2011 policy aimed for manufacturing at 25 percent of GDP, with 10 crore jobs.", "hi": "2011 की नीति का लक्ष्य विनिर्माण को GDP का 25 प्रतिशत और 10 करोड़ रोज़गार था।"},
+        "steps": [{"en": "NMP 2011: 25 percent of GDP; 10 crore jobs.", "hi": "NMP 2011: GDP का 25 प्रतिशत; 10 करोड़ रोज़गार।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "10 percent is not the target in this unit.", "hi": "10 प्रतिशत इस इकाई में लक्ष्य नहीं है।"}},
+          {"option_id": "c", "why": {"en": "40 percent is not the target in this unit.", "hi": "40 प्रतिशत इस इकाई में लक्ष्य नहीं है।"}},
+          {"option_id": "d", "why": {"en": "15 percent is not the target in this unit.", "hi": "15 प्रतिशत इस इकाई में लक्ष्य नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.corridors-make-india-pli.0004",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.corridors-make-india-pli.pli.scheme", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "On what does the Production Linked Incentive scheme pay firms?", "hi": "उत्पादन से जुड़ी प्रोत्साहन (PLI) योजना फ़र्मों को किस पर भुगतान करती है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Their total sales", "hi": "उनकी कुल बिक्री"}},
+        {"id": "b", "text": {"en": "Their imports", "hi": "उनका आयात"}},
+        {"id": "c", "text": {"en": "Their profits", "hi": "उनका लाभ"}},
+        {"id": "d", "text": {"en": "Extra sales of goods made in India, above a base year", "hi": "भारत में बने सामान की वह अतिरिक्त बिक्री जो आधार वर्ष से ऊपर है"}}
+      ],
+      "answer": {"option_ids": ["d"]},
+      "hints": [{"en": "Only the extra output counts.", "hi": "केवल अतिरिक्त उत्पादन गिना जाता है।"}],
+      "solution": {
+        "feynman": {"en": "PLI pays a percentage of extra sales of goods made in India, above a base year.", "hi": "PLI भारत में बने सामान की आधार वर्ष से ऊपर की अतिरिक्त बिक्री का एक प्रतिशत देती है।"},
+        "steps": [{"en": "PLI = percentage of extra sales above base year.", "hi": "PLI = आधार वर्ष से ऊपर की अतिरिक्त बिक्री का प्रतिशत।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "PLI pays on extra sales, not on total sales.", "hi": "PLI अतिरिक्त बिक्री पर भुगतान करती है, कुल बिक्री पर नहीं।"}},
+          {"option_id": "b", "why": {"en": "Imports are not rewarded; made-in-India output is.", "hi": "आयात पर इनाम नहीं; भारत में बने उत्पादन पर इनाम है।"}},
+          {"option_id": "c", "why": {"en": "Profit is not the base of the incentive.", "hi": "लाभ प्रोत्साहन का आधार नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.corridors-make-india-pli.0005",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.corridors-make-india-pli.pli.scheme", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "PLI began in 2020 for which products?", "hi": "PLI 2020 में किन उत्पादों के लिए शुरू हुई?"},
+      "options": [
+        {"id": "a", "text": {"en": "Steel", "hi": "इस्पात"}},
+        {"id": "b", "text": {"en": "Mobile phones and electronics", "hi": "मोबाइल फ़ोन और इलेक्ट्रॉनिक्स"}},
+        {"id": "c", "text": {"en": "Cars", "hi": "कारें"}},
+        {"id": "d", "text": {"en": "Textiles", "hi": "कपड़ा"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "The scheme's first sector is the one that made India a big phone maker.", "hi": "योजना का पहला क्षेत्र वही है जिसने भारत को बड़ा फ़ोन निर्माता बनाया।"}],
+      "solution": {
+        "feynman": {"en": "PLI first covered mobile phones and electronics in 2020.", "hi": "PLI ने 2020 में पहले मोबाइल फ़ोन और इलेक्ट्रॉनिक्स को कवर किया।"},
+        "steps": [{"en": "2020 start = mobile phones and electronics.", "hi": "2020 की शुरुआत = मोबाइल फ़ोन और इलेक्ट्रॉनिक्स।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Steel is a sector in the core industries, not the first PLI sector.", "hi": "इस्पात मूल उद्योगों में है, PLI का पहला क्षेत्र नहीं।"}},
+          {"option_id": "c", "why": {"en": "Cars were not the first PLI sector.", "hi": "कारें PLI का पहला क्षेत्र नहीं थीं।"}},
+          {"option_id": "d", "why": {"en": "Textiles were not the first PLI sector.", "hi": "कपड़ा PLI का पहला क्षेत्र नहीं था।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.corridors-make-india-pli.0006",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.corridors-make-india-pli.pli.scheme", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "In 2021, PLI was extended to how many sectors, with an outlay of Rs 1.97 lakh crore?", "hi": "2021 में PLI कितने क्षेत्रों तक बढ़ाई गई, जिसका आवंटन 1.97 लाख करोड़ रुपये था?"},
+      "options": [
+        {"id": "a", "text": {"en": "8", "hi": "8"}},
+        {"id": "b", "text": {"en": "11", "hi": "11"}},
+        {"id": "c", "text": {"en": "14", "hi": "14"}},
+        {"id": "d", "text": {"en": "25", "hi": "25"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "The number of sectors is the same as the number in the chapter mnemonic for PLI.", "hi": "क्षेत्रों की संख्या अध्याय के PLI मनेमोनिक में भी है।"}],
+      "solution": {
+        "feynman": {"en": "In 2021 PLI covered 14 sectors, with Rs 1.97 lakh crore set aside.", "hi": "2021 में PLI ने 14 क्षेत्र कवर किए, जिनके लिए 1.97 लाख करोड़ रुपये रखे गए।"},
+        "steps": [{"en": "PLI 2021: 14 sectors; Rs 1.97 lakh crore.", "hi": "PLI 2021: 14 क्षेत्र; 1.97 लाख करोड़ रुपये।"}],
+        "shortcut": {"en": "PLI 14 sectors; corridors 11; smart cities 12.", "hi": "PLI 14 क्षेत्र; कॉरिडोर 11; स्मार्ट शहर 12।"},
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "8 is the count of old core industries, not PLI sectors.", "hi": "8 पुराने मूल उद्योगों की संख्या है, PLI क्षेत्रों की नहीं।"}},
+          {"option_id": "b", "why": {"en": "11 is the count of industrial corridors.", "hi": "11 औद्योगिक कॉरिडोर की संख्या है।"}},
+          {"option_id": "d", "why": {"en": "25 is the number of Make in India sectors at launch.", "hi": "25 मेक इन इंडिया के आरंभ के क्षेत्रों की संख्या है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.corridors-make-india-pli.0007",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.corridors-make-india-pli.pli.scheme", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Which sector received the largest share of PLI incentives by 31 December 2025?", "hi": "31 दिसंबर 2025 तक PLI प्रोत्साहनों का सबसे बड़ा हिस्सा किस क्षेत्र को मिला?"},
+      "options": [
+        {"id": "a", "text": {"en": "Pharmaceuticals", "hi": "फ़ार्मास्यूटिकल्स"}},
+        {"id": "b", "text": {"en": "Automobiles", "hi": "ऑटोमोबाइल"}},
+        {"id": "c", "text": {"en": "Textiles", "hi": "कपड़ा"}},
+        {"id": "d", "text": {"en": "Electronics", "hi": "इलेक्ट्रॉनिक्स"}}
+      ],
+      "answer": {"option_ids": ["d"]},
+      "hints": [{"en": "The first sector of the scheme.", "hi": "योजना का पहला क्षेत्र।"}],
+      "solution": {
+        "feynman": {"en": "Electronics got the largest share, about Rs 15,554 crore.", "hi": "इलेक्ट्रॉनिक्स को सबसे बड़ा हिस्सा, लगभग 15,554 करोड़ रुपये, मिला।"},
+        "steps": [{"en": "Largest incentive share = electronics.", "hi": "सबसे बड़ा प्रोत्साहन हिस्सा = इलेक्ट्रॉनिक्स।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Pharmaceuticals is a PLI sector, but not the largest share.", "hi": "फ़ार्मास्यूटिकल्स PLI क्षेत्र है, पर सबसे बड़ा हिस्सा नहीं।"}},
+          {"option_id": "b", "why": {"en": "Automobiles is a PLI sector, but not the largest share.", "hi": "ऑटोमोबाइल PLI क्षेत्र है, पर सबसे बड़ा हिस्सा नहीं।"}},
+          {"option_id": "c", "why": {"en": "Textiles is a PLI sector, but not the largest share.", "hi": "कपड़ा PLI क्षेत्र है, पर सबसे बड़ा हिस्सा नहीं।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.corridors-make-india-pli.0008",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.corridors-make-india-pli.pli.scheme", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "By 31 December 2025, PLI had brought investment of over how much?", "hi": "31 दिसंबर 2025 तक PLI कितने से अधिक निवेश ला चुकी थी?"},
+      "options": [
+        {"id": "a", "text": {"en": "Rs 2.16 lakh crore", "hi": "2.16 लाख करोड़ रुपये"}},
+        {"id": "b", "text": {"en": "Rs 1.97 lakh crore", "hi": "1.97 लाख करोड़ रुपये"}},
+        {"id": "c", "text": {"en": "Rs 28,748 crore", "hi": "28,748 करोड़ रुपये"}},
+        {"id": "d", "text": {"en": "Rs 20.41 lakh crore", "hi": "20.41 लाख करोड़ रुपये"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "Investment and incentives paid are different numbers.", "hi": "निवेश और दिए गए प्रोत्साहन अलग संख्याएँ हैं।"}],
+      "solution": {
+        "feynman": {"en": "Investment reached over Rs 2.16 lakh crore. Rs 28,748 crore is the incentive paid. Rs 20.41 lakh crore is production and sales.", "hi": "निवेश 2.16 लाख करोड़ रुपये से अधिक पहुँचा। 28,748 करोड़ रुपये दिए गए प्रोत्साहन हैं। 20.41 लाख करोड़ उत्पादन और बिक्री है।"},
+        "steps": [{"en": "Investment: 2.16 lakh crore. Incentives paid: 28,748 crore.", "hi": "निवेश: 2.16 लाख करोड़। दिए गए प्रोत्साहन: 28,748 करोड़।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "1.97 lakh crore is the 2021 outlay.", "hi": "1.97 लाख करोड़ 2021 का आवंटन है।"}},
+          {"option_id": "c", "why": {"en": "28,748 crore is the incentive paid, not the investment.", "hi": "28,748 करोड़ दिए गए प्रोत्साहन हैं, निवेश नहीं।"}},
+          {"option_id": "d", "why": {"en": "20.41 lakh crore is the production and sales figure.", "hi": "20.41 लाख करोड़ उत्पादन और बिक्री का आँकड़ा है।"}}
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.corridors-make-india-pli.0009",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.corridors-make-india-pli.corridors.ncdp", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "How many industrial corridors does the National Industrial Corridor Development Programme have?", "hi": "राष्ट्रीय औद्योगिक कॉरिडोर विकास कार्यक्रम में कितने औद्योगिक कॉरिडोर हैं?"},
+      "options": [
+        {"id": "a", "text": {"en": "12", "hi": "12"}},
+        {"id": "b", "text": {"en": "11", "hi": "11"}},
+        {"id": "c", "text": {"en": "25", "hi": "25"}},
+        {"id": "d", "text": {"en": "16", "hi": "16"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "One fewer than the number of new smart cities approved in 2024.", "hi": "2024 में मंज़ूर नए स्मार्ट शहरों की संख्या से एक कम।"}],
+      "solution": {
+        "feynman": {"en": "The programme has 11 industrial corridors, run through NICDC.", "hi": "कार्यक्रम के 11 औद्योगिक कॉरिडोर हैं, जिन्हें NICDC चलाता है।"},
+        "steps": [{"en": "Corridors = 11; smart cities approved 2024 = 12.", "hi": "कॉरिडोर = 11; 2024 में मंज़ूर स्मार्ट शहर = 12।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "12 is the number of smart cities approved in 2024.", "hi": "12 2024 में मंज़ूर स्मार्ट शहरों की संख्या है।"}},
+          {"option_id": "c", "why": {"en": "25 is the number of Make in India sectors at launch.", "hi": "25 मेक इन इंडिया के आरंभ के क्षेत्रों की संख्या है।"}},
+          {"option_id": "d", "why": {"en": "16 is the number of ministries in PM Gati Shakti.", "hi": "16 PM गति शक्ति में मंत्रालयों की संख्या है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.corridors-make-india-pli.0010",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.corridors-make-india-pli.corridors.ncdp", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Which corridor, built with Japan's help, was the first of the programme?", "hi": "जापान की सहायता से बना कौन-सा कॉरिडोर इस कार्यक्रम का पहला था?"},
+      "options": [
+        {"id": "a", "text": {"en": "Chennai-Bengaluru", "hi": "चेन्नई-बेंगलुरु"}},
+        {"id": "b", "text": {"en": "Amritsar-Kolkata", "hi": "अमृतसर-कोलकाता"}},
+        {"id": "c", "text": {"en": "Delhi-Mumbai", "hi": "दिल्ली-मुंबई"}},
+        {"id": "d", "text": {"en": "Visakhapatnam-Chennai", "hi": "विशाखापट्टनम-चेन्नई"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "The best-known corridor, through Gujarat.", "hi": "सबसे प्रसिद्ध कॉरिडोर, जो गुजरात से होकर जाता है।"}],
+      "solution": {
+        "feynman": {"en": "The Delhi-Mumbai Industrial Corridor came first, with Japan's help.", "hi": "दिल्ली-मुंबई औद्योगिक कॉरिडोर जापान की सहायता से पहला आया।"},
+        "steps": [{"en": "First corridor = Delhi-Mumbai.", "hi": "पहला कॉरिडोर = दिल्ली-मुंबई।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Chennai-Bengaluru is a corridor in the programme, but it was not the first.", "hi": "चेन्नई-बेंगलुरु कार्यक्रम का कॉरिडोर है, पर पहला नहीं।"}},
+          {"option_id": "b", "why": {"en": "Amritsar-Kolkata is a corridor in the programme, but it was not the first.", "hi": "अमृतसर-कोलकाता कार्यक्रम का कॉरिडोर है, पर पहला नहीं।"}},
+          {"option_id": "d", "why": {"en": "Visakhapatnam-Chennai is a corridor in the programme, but it was not the first.", "hi": "विशाखापट्टनम-चेन्नई कार्यक्रम का कॉरिडोर है, पर पहला नहीं।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.corridors-make-india-pli.0011",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.corridors-make-india-pli.corridors.ncdp", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "On 28 August 2024, the Cabinet approved how many new industrial smart cities?", "hi": "28 अगस्त 2024 को मंत्रिमंडल ने कितने नए औद्योगिक स्मार्ट शहरों को मंज़ूरी दी?"},
+      "options": [
+        {"id": "a", "text": {"en": "12", "hi": "12"}},
+        {"id": "b", "text": {"en": "11", "hi": "11"}},
+        {"id": "c", "text": {"en": "14", "hi": "14"}},
+        {"id": "d", "text": {"en": "16", "hi": "16"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "One more than the number of corridors.", "hi": "कॉरिडोर की संख्या से एक अधिक।"}],
+      "solution": {
+        "feynman": {"en": "The Cabinet approved 12 industrial smart cities on 28 August 2024.", "hi": "मंत्रिमंडल ने 28 अगस्त 2024 को 12 औद्योगिक स्मार्ट शहरों को मंज़ूरी दी।"},
+        "steps": [{"en": "28 August 2024: 12 smart cities.", "hi": "28 अगस्त 2024: 12 स्मार्ट शहर।"}],
+        "shortcut": {"en": "Smart cities 12; corridors 11.", "hi": "स्मार्ट शहर 12; कॉरिडोर 11।"},
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "11 is the number of corridors.", "hi": "11 कॉरिडोर की संख्या है।"}},
+          {"option_id": "c", "why": {"en": "14 is the number of PLI sectors in 2021.", "hi": "14 2021 में PLI क्षेत्रों की संख्या है।"}},
+          {"option_id": "d", "why": {"en": "16 is the number of ministries in PM Gati Shakti.", "hi": "16 PM गति शक्ति में मंत्रालयों की संख्या है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.corridors-make-india-pli.0012",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.corridors-make-india-pli.corridors.ncdp", "weight": 1}],
+      "depth": 3,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "The Cabinet approved 12 new industrial smart cities at what cost?", "hi": "मंत्रिमंडल ने 12 नए औद्योगिक स्मार्ट शहरों को किस लागत पर मंज़ूरी दी?"},
+      "options": [
+        {"id": "a", "text": {"en": "Rs 1.97 lakh crore", "hi": "1.97 लाख करोड़ रुपये"}},
+        {"id": "b", "text": {"en": "Rs 2.16 lakh crore", "hi": "2.16 लाख करोड़ रुपये"}},
+        {"id": "c", "text": {"en": "Rs 20.41 lakh crore", "hi": "20.41 लाख करोड़ रुपये"}},
+        {"id": "d", "text": {"en": "Rs 28,602 crore", "hi": "28,602 करोड़ रुपये"}}
+      ],
+      "answer": {"option_ids": ["d"]},
+      "hints": [{"en": "The cost is in thousands of crore, not lakhs.", "hi": "लागत हज़ार करोड़ में है, लाख करोड़ में नहीं।"}],
+      "solution": {
+        "feynman": {"en": "The smart cities cost Rs 28,602 crore in total.", "hi": "स्मार्ट शहरों की कुल लागत 28,602 करोड़ रुपये है।"},
+        "steps": [{"en": "12 smart cities, Rs 28,602 crore.", "hi": "12 स्मार्ट शहर, 28,602 करोड़ रुपये।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "1.97 lakh crore is the 2021 PLI outlay.", "hi": "1.97 लाख करोड़ 2021 का PLI आवंटन है।"}},
+          {"option_id": "b", "why": {"en": "2.16 lakh crore is the PLI investment figure.", "hi": "2.16 लाख करोड़ PLI के निवेश का आँकड़ा है।"}},
+          {"option_id": "c", "why": {"en": "20.41 lakh crore is the PLI production and sales figure.", "hi": "20.41 लाख करोड़ PLI के उत्पादन और बिक्री का आँकड़ा है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.corridors-make-india-pli.0013",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.corridors-make-india-pli.infrastructure.gati-shakti", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "On which date was PM Gati Shakti launched?", "hi": "PM गति शक्ति किस तिथि को शुरू हुई?"},
+      "options": [
+        {"id": "a", "text": {"en": "17 September 2022", "hi": "17 सितंबर 2022"}},
+        {"id": "b", "text": {"en": "13 October 2021", "hi": "13 अक्टूबर 2021"}},
+        {"id": "c", "text": {"en": "28 August 2024", "hi": "28 अगस्त 2024"}},
+        {"id": "d", "text": {"en": "1 July 2020", "hi": "1 जुलाई 2020"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "One year before the National Logistics Policy of 2022.", "hi": "राष्ट्रीय रसद नीति 2022 से एक वर्ष पहले।"}],
+      "solution": {
+        "feynman": {"en": "PM Gati Shakti, the National Master Plan, was launched on 13 October 2021.", "hi": "PM गति शक्ति, राष्ट्रीय मास्टर प्लान, 13 अक्टूबर 2021 को शुरू हुआ।"},
+        "steps": [{"en": "Gati Shakti = 13 October 2021.", "hi": "गति शक्ति = 13 अक्टूबर 2021।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "17 September 2022 is the National Logistics Policy.", "hi": "17 सितंबर 2022 राष्ट्रीय रसद नीति की तिथि है।"}},
+          {"option_id": "c", "why": {"en": "28 August 2024 is the smart cities approval.", "hi": "28 अगस्त 2024 स्मार्ट शहरों की मंज़ूरी की तिथि है।"}},
+          {"option_id": "d", "why": {"en": "1 July 2020 is the Udyam portal launch.", "hi": "1 जुलाई 2020 उद्यम पोर्टल की शुरुआत है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.corridors-make-india-pli.0014",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.corridors-make-india-pli.infrastructure.gati-shakti", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "How many ministries does PM Gati Shakti bring onto one digital platform?", "hi": "PM गति शक्ति कितने मंत्रालयों को एक डिजिटल मंच पर लाती है?"},
+      "options": [
+        {"id": "a", "text": {"en": "11", "hi": "11"}},
+        {"id": "b", "text": {"en": "14", "hi": "14"}},
+        {"id": "c", "text": {"en": "16", "hi": "16"}},
+        {"id": "d", "text": {"en": "25", "hi": "25"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "Sixteen.", "hi": "सोलह।"}],
+      "solution": {
+        "feynman": {"en": "Gati Shakti brings 16 ministries, including railways and roads, onto one platform.", "hi": "गति शक्ति रेल और सड़क सहित 16 मंत्रालयों को एक मंच पर लाती है।"},
+        "steps": [{"en": "Gati Shakti: 16 ministries.", "hi": "गति शक्ति: 16 मंत्रालय।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "11 is the number of industrial corridors.", "hi": "11 औद्योगिक कॉरिडोर की संख्या है।"}},
+          {"option_id": "b", "why": {"en": "14 is the number of PLI sectors in 2021.", "hi": "14 2021 में PLI क्षेत्रों की संख्या है।"}},
+          {"option_id": "d", "why": {"en": "25 is the number of Make in India sectors at launch.", "hi": "25 मेक इन इंडिया के आरंभ के क्षेत्रों की संख्या है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.corridors-make-india-pli.0015",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.corridors-make-india-pli.infrastructure.gati-shakti", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "On which date was the National Logistics Policy launched to cut the cost of moving goods?", "hi": "माल ढुलाई की लागत घटाने के लिए राष्ट्रीय रसद नीति किस तिथि को शुरू हुई?"},
+      "options": [
+        {"id": "a", "text": {"en": "17 September 2022", "hi": "17 सितंबर 2022"}},
+        {"id": "b", "text": {"en": "13 October 2021", "hi": "13 अक्टूबर 2021"}},
+        {"id": "c", "text": {"en": "25 September 2014", "hi": "25 सितंबर 2014"}},
+        {"id": "d", "text": {"en": "28 August 2024", "hi": "28 अगस्त 2024"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "One year after PM Gati Shakti.", "hi": "PM गति शक्ति के एक वर्ष बाद।"}],
+      "solution": {
+        "feynman": {"en": "The National Logistics Policy was launched on 17 September 2022.", "hi": "राष्ट्रीय रसद नीति 17 सितंबर 2022 को शुरू हुई।"},
+        "steps": [{"en": "Logistics policy = 17 September 2022.", "hi": "रसद नीति = 17 सितंबर 2022।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "13 October 2021 is the launch of PM Gati Shakti.", "hi": "13 अक्टूबर 2021 PM गति शक्ति की शुरुआत है।"}},
+          {"option_id": "c", "why": {"en": "25 September 2014 is the launch of Make in India.", "hi": "25 सितंबर 2014 मेक इन इंडिया की शुरुआत है।"}},
+          {"option_id": "d", "why": {"en": "28 August 2024 is the smart cities approval.", "hi": "28 अगस्त 2024 स्मार्ट शहरों की मंज़ूरी है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    }
+  ]
+}

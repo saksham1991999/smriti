@@ -23,7 +23,7 @@ function directive(policy: string, name: string): string[] {
   return d ? d.split(" ").slice(1) : [];
 }
 
-test("web CSP allows only our API, CDN, Supabase and Razorpay", () => {
+test("web CSP allows our services, Razorpay and Google sign-in", () => {
   const h = webHeaders(ENV, '<script type="module" src="/assets/index-abc.js"></script>');
   const policy = csp(h);
   assert.deepEqual(directive(policy, "connect-src"), [
@@ -34,8 +34,11 @@ test("web CSP allows only our API, CDN, Supabase and Razorpay", () => {
     "wss://abc.supabase.co",
     "https://o1.ingest.example.test",
     "https://lumberjack.razorpay.com",
+    "https://accounts.google.com/gsi/",
   ]);
-  assert.deepEqual(directive(policy, "script-src"), ["'self'", "https://checkout.razorpay.com"]);
+  assert.deepEqual(directive(policy, "script-src"), ["'self'", "https://checkout.razorpay.com", "https://accounts.google.com/gsi/client"]);
+  assert.ok(directive(policy, "style-src").includes("https://accounts.google.com/gsi/style"));
+  assert.ok(directive(policy, "frame-src").includes("https://accounts.google.com/gsi/"));
   assert.deepEqual(directive(policy, "img-src"), ["'self'", "data:", "blob:", "https://cdn.example.test"]);
   assert.ok(policy.includes("frame-ancestors 'none'"));
   assert.ok(!policy.includes("unsafe-eval"));
@@ -49,9 +52,12 @@ test("web cache rules: hashed assets immutable, everything else no-cache", () =>
   assert.match(h, /\/assets\/\*\n\s+! Cache-Control\n\s+Cache-Control: public, max-age=31536000, immutable/);
 });
 
-test("sims get CORS, CORP and their own CSP", () => {
+test("sims get CORS, CORP and their own CSP, and are never cached as immutable", () => {
   const h = webHeaders(ENV);
-  const sims = h.slice(h.indexOf("/sims/*\n"), h.indexOf("/sims/*/assets/*"));
+  const sims = h.slice(h.indexOf("/sims/*\n"));
+  // Sim file names are not hashed (sims/{id}/{version}/assets/sim.js): they keep the app's no-cache.
+  assert.ok(!sims.includes("immutable"));
+  assert.ok(!sims.includes("Cache-Control"));
   assert.ok(sims.includes("! Content-Security-Policy"));
   assert.ok(sims.includes("Cross-Origin-Resource-Policy: cross-origin"));
   assert.ok(sims.includes("Access-Control-Allow-Origin: *"));

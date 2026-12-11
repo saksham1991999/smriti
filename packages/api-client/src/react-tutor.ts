@@ -45,7 +45,7 @@ export async function collectTutorReply(
 export function useTutorSessions(limit = 20) {
   const api = useApiClient();
   return useQuery({
-    queryKey: queryKeys.tutorSessions(),
+    queryKey: queryKeys.tutorSessionsList(limit),
     queryFn: () => unwrap(api.GET("/v1/tutor/sessions", { params: { query: { limit } } }), api),
   });
 }

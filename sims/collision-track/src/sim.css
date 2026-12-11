@@ -1,0 +1,86 @@
+/* Labels cancel the scene's scale (--sv-unit, set by the kit), so they render at 12.5 px at any width. */
+.collision .sv-text {
+  font-size: calc(12.5px * var(--sv-unit, 1));
+}
+
+/* Collision track scene. Token variables only. */
+
+.collision .rail {
+  stroke: var(--ink-muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.collision .cart-body {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.collision .wheel {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+/* Cart 1 and cart 2: different colours, and each also carries its name and mass in text. */
+.collision .cart-1 .cart-body {
+  fill: var(--s-strong);
+}
+
+
+.collision .cart-2 .cart-body {
+  fill: var(--f-maths-strong);
+}
+
+
+
+
+.collision .ghost-body {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.collision .arrow-shaft {
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.collision .arrow-1 .arrow-shaft {
+  stroke: var(--s-strong);
+}
+
+.collision .arrow-1 .arrow-head {
+  fill: var(--s-strong);
+}
+
+/* Cart 2's arrow: another colour and a dashed shaft, not colour alone. */
+.collision .arrow-2 .arrow-shaft {
+  stroke: var(--f-maths-strong);
+  stroke-dasharray: 5 3;
+}
+
+.collision .arrow-2 .arrow-head {
+  fill: var(--f-maths-strong);
+}
+
+.collision .arrow-label {
+  font-variant-numeric: tabular-nums;
+}
+
+
+.collision .bar {
+  fill: var(--ink-muted);
+}
+
+.collision .bar-value {
+  font-variant-numeric: tabular-nums;
+}
+
+.collision .bar-lost {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}

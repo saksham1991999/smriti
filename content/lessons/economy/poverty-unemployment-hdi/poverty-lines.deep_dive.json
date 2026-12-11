@@ -1,0 +1,282 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "Planning Commission, Press Note on Poverty Estimates 2011-12 (July 2013), Tendulkar method [facts.md S1]",
+      "url": "https://www.niti.gov.in",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Report of the Expert Group to Review the Methodology for Measurement of Poverty (C. Rangarajan), Planning Commission, June 2014 [facts.md S2]",
+      "url": "https://www.niti.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "World Bank, Poverty and Equity Brief: India (June 2025), international poverty line of 3.00 US dollars a day (2021 PPP) [facts.md S3]",
+      "url": "https://www.worldbank.org/en/country/india",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: SSC CGL and UPSC CSE General Awareness and Economy question stems (not public); fact rows checked by the video pipeline [facts.md S4]",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive written from the video content.json sections (card text, English and Hindi from the same file), the shared facts block for this topic, and new story, formula, summary and memory cards.",
+  "id": "economy.poverty-unemployment-hdi.poverty-lines:deep_dive",
+  "topic": "economy.poverty-unemployment-hdi.poverty-lines",
+  "mode": "deep_dive",
+  "estimated_minutes": 16,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.poverty-unemployment-hdi.poverty-lines.basics.absolute-relative",
+    "economy.poverty-unemployment-hdi.poverty-lines.basics.data-and-bodies",
+    "economy.poverty-unemployment-hdi.poverty-lines.basics.headcount-ratio",
+    "economy.poverty-unemployment-hdi.poverty-lines.early-lines.early-estimates",
+    "economy.poverty-unemployment-hdi.poverty-lines.early-lines.lakdawala-indices",
+    "economy.poverty-unemployment-hdi.poverty-lines.modern-lines.rangarajan-line",
+    "economy.poverty-unemployment-hdi.poverty-lines.modern-lines.tendulkar-line",
+    "economy.poverty-unemployment-hdi.poverty-lines.modern-lines.world-bank-line"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Why a line?",
+        "hi": "रेखा क्यों?"
+      },
+      "subtopic": "economy.poverty-unemployment-hdi.poverty-lines.basics",
+      "card_ids": [
+        "economy.poverty-unemployment-hdi.poverty-lines:dd:01",
+        "economy.poverty-unemployment-hdi.poverty-lines:dd:02",
+        "economy.poverty-unemployment-hdi.poverty-lines:dd:03"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Lines over time",
+        "hi": "समय के साथ रेखाएँ"
+      },
+      "subtopic": "economy.poverty-unemployment-hdi.poverty-lines.early-lines",
+      "card_ids": [
+        "economy.poverty-unemployment-hdi.poverty-lines:dd:04",
+        "economy.poverty-unemployment-hdi.poverty-lines:dd:05",
+        "economy.poverty-unemployment-hdi.poverty-lines:dd:06",
+        "economy.poverty-unemployment-hdi.poverty-lines:dd:07",
+        "economy.poverty-unemployment-hdi.poverty-lines:dd:08"
+      ],
+      "estimated_minutes": 7
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Check and remember",
+        "hi": "जाँचें और याद रखें"
+      },
+      "subtopic": "economy.poverty-unemployment-hdi.poverty-lines.modern-lines",
+      "card_ids": [
+        "economy.poverty-unemployment-hdi.poverty-lines:dd:09",
+        "economy.poverty-unemployment-hdi.poverty-lines:dd:10",
+        "economy.poverty-unemployment-hdi.poverty-lines:dd:11"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.poverty-unemployment-hdi.poverty-lines:dd:01",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.poverty-lines.basics.absolute-relative"
+      ],
+      "depth": 1,
+      "type": "story",
+      "title": {
+        "en": "The pot asks: how many are poor?",
+        "hi": "घड़ा पूछता है: कितने लोग गरीब हैं?"
+      },
+      "body": {
+        "en": "A small clay pot character asks a simple question. How many people in India cannot afford a basic life? Economists answer in two steps. First they draw a line. Then they count everyone below it.",
+        "hi": "मिट्टी का एक छोटा घड़ा-पात्र एक सीधा सवाल पूछता है: भारत में कितने लोग बुनियादी जीवन नहीं चला पाते? अर्थशास्त्री दो चरणों में जवाब देते हैं। पहले वे एक रेखा खींचते हैं। फिर उससे नीचे के सभी लोगों को गिनते हैं।"
+      },
+      "media": "img.poverty-unemployment-hdi.poverty-lines-hook"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.poverty-lines:dd:02",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.poverty-lines.basics.absolute-relative",
+        "economy.poverty-unemployment-hdi.poverty-lines.basics.headcount-ratio",
+        "economy.poverty-unemployment-hdi.poverty-lines.basics.data-and-bodies"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "What a poverty line is",
+        "hi": "गरीबी रेखा क्या है"
+      },
+      "body": {
+        "en": "The headcount ratio is the share of people living below the poverty line. Absolute poverty is a fixed minimum need; relative poverty compares a person with others in the same society. India uses an absolute poverty line based on spending, not income. The data come from the household consumption spending surveys of the NSSO. Poverty lines were estimated by the Planning Commission, which NITI Aayog replaced in January 2015.",
+        "hi": "हेडकाउंट अनुपात गरीबी रेखा से नीचे रहने वाले लोगों का हिस्सा है। निरपेक्ष गरीबी एक तय न्यूनतम ज़रूरत है; सापेक्ष गरीबी व्यक्ति की तुलना उसी समाज के दूसरों से करती है। भारत ख़र्च पर आधारित निरपेक्ष गरीबी रेखा अपनाता है, आय पर नहीं। आँकड़े NSSO के घरेलू उपभोग व्यय सर्वेक्षणों से आते हैं। गरीबी रेखा का अनुमान योजना आयोग लगाता था, जिसकी जगह जनवरी 2015 में नीति आयोग ने ली।"
+      },
+      "media": "img.poverty-unemployment-hdi.poverty-lines-scene"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.poverty-lines:dd:03",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.poverty-lines.basics.absolute-relative"
+      ],
+      "depth": 1,
+      "type": "question",
+      "question": "q.economy.poverty-unemployment-hdi.poverty-lines.0001"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.poverty-lines:dd:04",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.poverty-lines.early-lines.early-estimates"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Early estimates",
+        "hi": "शुरुआती अनुमान"
+      },
+      "body": {
+        "en": "Dadabhai Naoroji made the first estimate of a poverty line in India, in his book Poverty and Un-British Rule in India. Naoroji put the minimum need at 16 to 35 rupees a person a year, at 1867-68 prices. A planning working group of 1962 first proposed a national poverty line of 20 rupees a month at 1960-61 prices. The Alagh task force of 1979 set the poverty line by calories: 2400 a day in rural areas and 2100 in urban areas.",
+        "hi": "दादाभाई नौरोजी ने अपनी पुस्तक पॉवर्टी एंड अन-ब्रिटिश रूल इन इंडिया में भारत की गरीबी रेखा का पहला अनुमान दिया। नौरोजी ने न्यूनतम ज़रूरत 1867-68 की क़ीमतों पर प्रति व्यक्ति सालाना 16 से 35 रुपये आँकी। 1962 के एक योजना कार्यसमूह ने पहली बार 1960-61 की क़ीमतों पर 20 रुपये मासिक की राष्ट्रीय गरीबी रेखा प्रस्तावित की। 1979 के अलघ कार्यदल ने गरीबी रेखा कैलोरी से तय की: ग्रामीण क्षेत्रों में प्रतिदिन 2400 और शहरी क्षेत्रों में 2100।"
+      },
+      "media": "img.poverty-unemployment-hdi.poverty-lines-meal"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.poverty-lines:dd:05",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.poverty-lines.early-lines.lakdawala-indices"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Early estimates",
+        "hi": "शुरुआती अनुमान"
+      },
+      "body": {
+        "en": "The Lakdawala expert group of 1993 made separate poverty lines for each state. Lakdawala used the Consumer Price Index for Agricultural Labourers for rural lines and for Industrial Workers for urban lines.",
+        "hi": "1993 के लकड़ावाला विशेषज्ञ समूह ने हर राज्य के लिए अलग गरीबी रेखा बनाई। लकड़ावाला ने ग्रामीण रेखाओं के लिए कृषि मज़दूरों का उपभोक्ता मूल्य सूचकांक और शहरी के लिए औद्योगिक श्रमिकों का सूचकांक अपनाया।"
+      },
+      "media": "img.poverty-unemployment-hdi.poverty-lines-hook"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.poverty-lines:dd:06",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.poverty-lines.modern-lines.tendulkar-line"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Tendulkar committee",
+        "hi": "तेंदुलकर समिति"
+      },
+      "body": {
+        "en": "The Suresh Tendulkar committee reported in 2009 and moved away from calories to a basket of goods including health and education. Tendulkar used the same basket for rural and urban areas, and a Mixed Reference Period for spending data. For 2011-12, the Tendulkar line was 816 rupees a month per person in rural areas and 1000 rupees in urban areas. Per day, the Tendulkar line works out to about 27 rupees in rural areas and 33 rupees in urban areas. By the Tendulkar method, 21.9% of Indians were poor in 2011-12, down from 37.2% in 2004-05.",
+        "hi": "सुरेश तेंदुलकर समिति ने 2009 में रिपोर्ट दी और कैलोरी से हटकर स्वास्थ्य और शिक्षा सहित वस्तुओं की एक टोकरी अपनाई। तेंदुलकर ने ग्रामीण और शहरी क्षेत्रों के लिए एक ही टोकरी, और ख़र्च के आँकड़ों के लिए मिश्रित संदर्भ अवधि अपनाई। 2011-12 के लिए तेंदुलकर रेखा ग्रामीण क्षेत्रों में प्रति व्यक्ति 816 रुपये मासिक और शहरी क्षेत्रों में 1000 रुपये थी। प्रतिदिन के हिसाब से तेंदुलकर रेखा ग्रामीण क्षेत्रों में लगभग 27 रुपये और शहरी में 33 रुपये बैठती है। तेंदुलकर पद्धति से 2011-12 में 21.9% भारतीय गरीब थे, 2004-05 के 37.2% से कम।"
+      },
+      "media": "img.poverty-unemployment-hdi.poverty-lines-cheer"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.poverty-lines:dd:07",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.poverty-lines.modern-lines.rangarajan-line"
+      ],
+      "depth": 3,
+      "type": "explainer",
+      "title": {
+        "en": "Rangarajan expert group",
+        "hi": "रंगराजन विशेषज्ञ समूह"
+      },
+      "body": {
+        "en": "The C. Rangarajan expert group reported in 2014. Rangarajan went back to separate rural and urban baskets, based on calories, protein and fat plus basic non-food needs. For 2011-12, the Rangarajan line was 972 rupees a month per person in rural areas and 1407 rupees in urban areas. Per day, the Rangarajan line works out to about 32 rupees in rural areas and 47 rupees in urban areas. By the Rangarajan method, 29.5% of Indians were poor in 2011-12. The government did not formally adopt the Rangarajan line, so 2011-12 by Tendulkar is the last official estimate.",
+        "hi": "सी. रंगराजन विशेषज्ञ समूह ने 2014 में रिपोर्ट दी। रंगराजन ने फिर से अलग ग्रामीण और शहरी टोकरियाँ अपनाईं, कैलोरी, प्रोटीन और वसा के साथ बुनियादी ग़ैर-खाद्य ज़रूरतों पर आधारित। 2011-12 के लिए रंगराजन रेखा ग्रामीण क्षेत्रों में प्रति व्यक्ति 972 रुपये मासिक और शहरी क्षेत्रों में 1407 रुपये थी। प्रतिदिन के हिसाब से रंगराजन रेखा ग्रामीण क्षेत्रों में लगभग 32 रुपये और शहरी में 47 रुपये बैठती है। रंगराजन पद्धति से 2011-12 में 29.5% भारतीय गरीब थे। सरकार ने रंगराजन रेखा औपचारिक रूप से नहीं अपनाई, इसलिए तेंदुलकर का 2011-12 अनुमान अंतिम आधिकारिक अनुमान है।"
+      },
+      "media": "img.poverty-unemployment-hdi.poverty-lines-worry"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.poverty-lines:dd:08",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.poverty-lines.modern-lines.world-bank-line"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "World Bank line",
+        "hi": "विश्व बैंक रेखा"
+      },
+      "body": {
+        "en": "The World Bank's international poverty line is 3 US dollars a day per person, at 2021 prices, from June 2025. At that line, the World Bank estimates India's extreme poverty fell from 27.1% in 2011-12 to 5.3% in 2022-23 (June 2025 estimate).",
+        "hi": "विश्व बैंक की अंतरराष्ट्रीय गरीबी रेखा जून 2025 से प्रति व्यक्ति प्रतिदिन 3 अमेरिकी डॉलर है, 2021 की क़ीमतों पर। उस रेखा पर विश्व बैंक का अनुमान है कि भारत की अत्यधिक गरीबी 2011-12 के 27.1% से घटकर 2022-23 में 5.3% हुई (जून 2025 का अनुमान)।"
+      },
+      "media": "img.poverty-unemployment-hdi.poverty-lines-scene"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.poverty-lines:dd:09",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.poverty-lines.basics.headcount-ratio"
+      ],
+      "depth": 2,
+      "type": "question",
+      "question": "q.economy.poverty-unemployment-hdi.poverty-lines.0002"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.poverty-lines:dd:10",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.poverty-lines.early-lines.early-estimates",
+        "economy.poverty-unemployment-hdi.poverty-lines.early-lines.lakdawala-indices",
+        "economy.poverty-unemployment-hdi.poverty-lines.modern-lines.tendulkar-line",
+        "economy.poverty-unemployment-hdi.poverty-lines.modern-lines.rangarajan-line"
+      ],
+      "depth": 2,
+      "type": "memory_hook",
+      "mnemonic": {
+        "en": "m.economy.poverty-unemployment-hdi.poverty-lines.early-lines.early-estimates.1",
+        "hi": "m.economy.poverty-unemployment-hdi.poverty-lines.early-lines.early-estimates.2"
+      },
+      "media": "img.poverty-unemployment-hdi.poverty-lines-hook"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.poverty-lines:dd:11",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.poverty-lines.basics.absolute-relative",
+        "economy.poverty-unemployment-hdi.poverty-lines.basics.headcount-ratio",
+        "economy.poverty-unemployment-hdi.poverty-lines.modern-lines.tendulkar-line",
+        "economy.poverty-unemployment-hdi.poverty-lines.modern-lines.rangarajan-line",
+        "economy.poverty-unemployment-hdi.poverty-lines.modern-lines.world-bank-line"
+      ],
+      "depth": 1,
+      "type": "summary",
+      "points": [
+        {
+          "en": "Absolute poverty is a fixed need; relative poverty compares with others.",
+          "hi": "निरपेक्ष गरीबी एक तय ज़रूरत है; सापेक्ष गरीबी दूसरों से तुलना करती है।"
+        },
+        {
+          "en": "Headcount ratio = share of people below the line.",
+          "hi": "हेडकाउंट अनुपात = रेखा से नीचे लोगों का हिस्सा।"
+        },
+        {
+          "en": "2011-12: Tendulkar 21.9%, Rangarajan 29.5%. Tendulkar is the last official estimate.",
+          "hi": "2011-12: तेंदुलकर 21.9%, रंगराजन 29.5%। तेंदुलकर अंतिम आधिकारिक अनुमान है।"
+        },
+        {
+          "en": "World Bank line: 3 US dollars a day at 2021 prices.",
+          "hi": "विश्व बैंक रेखा: 2021 की क़ीमतों पर 3 अमेरिकी डॉलर प्रतिदिन।"
+        }
+      ]
+    }
+  ]
+}

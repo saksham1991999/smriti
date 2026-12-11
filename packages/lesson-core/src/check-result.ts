@@ -47,14 +47,19 @@ export function evaluatePlacement(s: LessonState, firstTopicOfChapter: (chapterI
   if (!plan || s.phase !== "complete") return { kind: "placement", premarkTopics: [], suggestedChapter: null, unfinished: true };
   const premark: string[] = [];
   let suggested: string | null = null;
+  const chapters = new Map<string, boolean>();
   for (const c of plan.cards) {
+    if (!c.chapterId) continue;
     const o = s.outcomes[c.key];
     const sure = !!o && o.correct === true && o.confidence === "sure";
-    if (sure && c.chapterId) {
-      const t = firstTopicOfChapter(c.chapterId);
+    chapters.set(c.chapterId, (chapters.get(c.chapterId) ?? true) && sure);
+  }
+  for (const [chapterId, sure] of chapters) {
+    if (sure) {
+      const t = firstTopicOfChapter(chapterId);
       if (t && !premark.includes(t)) premark.push(t);
-    } else if (!suggested && c.chapterId) {
-      suggested = c.chapterId;
+    } else if (!suggested) {
+      suggested = chapterId;
     }
   }
   return { kind: "placement", premarkTopics: premark, suggestedChapter: suggested, unfinished: false };

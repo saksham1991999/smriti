@@ -1,5 +1,5 @@
 import { Button, Card, Chip, Icon, IconButton, Illustration, PressableScale, ProgressBar, Sheet, Text, Toast, useTheme } from '@smriti/ui-native';
-import type { IconName } from '@smriti/tokens/ui';
+import { subjectArtName, type IconName } from '@smriti/tokens/ui';
 import { router, useFocusEffect, useLocalSearchParams, type Href } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
@@ -13,6 +13,7 @@ import { loadTopicStates, type TopicState } from '../../src/services/progress';
 import { ChapterTestSheet, DownloadSheet, ResetSheet, TopicActionsSheet } from '../../src/ui/ChapterSheets';
 import { BuddyLine } from '../../src/ui/Onboarding';
 import { Screen } from '../../src/ui/Screen';
+import { useOnline } from '../../src/ui/hooks';
 
 const RAIL_X = 22;
 const SECONDS_PER_CARD = 12;
@@ -29,7 +30,7 @@ export default function Chapter() {
   const t = useT();
   const theme = useTheme();
   const locale = useUiState((s) => s.locale);
-  const online = useUiState(() => app.deps.network.isOnline());
+  const online = useOnline();
   const { id } = useLocalSearchParams<{ id: string }>();
   const exam = app.examProfileId();
   const subject = app.deps.content.subjects(locale, exam).find((s) => s.chapters.some((c) => c.id === id));
@@ -61,7 +62,8 @@ export default function Chapter() {
   }
   const n = subject.chapters.indexOf(chapter) + 1;
   const family = subject.colorFamily;
-  const art = bundledIllustrations[`subject-${family}`] ? `subject-${family}` : null;
+  const artName = subjectArtName(subject.id, family);
+  const art = bundledIllustrations[artName] ? artName : null;
   const open = (tp: TopicView) => {
     const learned = states.get(tp.id)?.status === 'learned';
     app.track('topic_start_tapped', {});
@@ -147,7 +149,7 @@ export default function Chapter() {
           const dueN = learned ? (due.get(tp.id) ?? 0) : 0;
           const local = app.deps.content.available(locale, tp.id, learned && tp.hasQuickRevision ? 'quick_revision' : 'deep_dive', exam);
           const icon: IconName = learned ? 'CheckCircle' : st?.status === 'in_progress' ? 'Play' : isNext ? 'Play' : 'Circle';
-          const stateWord = learned ? app.tPending('learn:WEB-01.learned') : '';
+          const stateWord = learned ? app.t('learn:WEB-01.learned') : '';
           return (
             <View key={tp.id}>
               <View style={styles.railRow}>

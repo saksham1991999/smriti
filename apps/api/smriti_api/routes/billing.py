@@ -8,19 +8,21 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Request, Response
 from fastapi.responses import JSONResponse
+from pydantic import BaseModel, Field
 
 from smriti_api.core.auth import AuthContext
 from smriti_api.core.deps import (
     Client,
     CurrentUser,
     IdempotencyKey,
+    OptionalUser,
     Services,
     require_attestation,
     signed_in,
 )
 from smriti_api.core.errors import ApiError
 from smriti_api.integrations import Integrations
-from smriti_api.integrations.billing import BillingError
+from smriti_api.integrations.billing import BillingError, FakeRazorpayProvider
 from smriti_api.routes._idempotent import idempotent
 from smriti_api.schemas import billing as b
 from smriti_api.services import billing, billing_checkout, billing_family, child_pay_links
@@ -472,4 +474,34 @@ async def verify_child_payment_link(
         key=key,
         body=body,
         fn=lambda: child_pay_links.verify(services.db, ints, token, body),
+    )
+
+
+# --- local and test only (mounted by main.create_app when APP_ENV is local or test) -------------
+
+dev_router = APIRouter(prefix="/v1/dev", tags=["dev"])
+
+
+class DevApproveRequest(BaseModel):
+    subscription_id: Annotated[str, Field(min_length=3, max_length=64)]
+    # PAY-17 link page (no sign-in): the link's token stands in for the caller.
+    link_token: b.PayLinkToken | None = None
+
+
+# Not in the OpenAPI document, so packages/api-client needs no regeneration for a local-only route.
+@dev_router.post("/billing/approve", response_model=b.EntitlementOut, include_in_schema=False)
+async def dev_approve(
+    body: DevApproveRequest, services: Services, ints: Ints, auth: OptionalUser
+) -> b.EntitlementOut:
+    """The web test approve step: Razorpay's ``subscription.activated`` webhook for this checkout,
+    applied by the real webhook handler. Signed in as the subscription's owner, or with the PAY-17
+    link token the subscription was started from. Returns the owner's entitlement."""
+    # APP_ENV defaults to local, so the mount alone does not keep this out of a deploy that omits
+    # it. Refuse there too, and with a live Razorpay provider (real keys).
+    if not services.settings.is_dev or not isinstance(ints.razorpay, FakeRazorpayProvider):
+        raise ApiError(404, "not_found", "Not found")
+    if body.link_token is None and auth is None:
+        raise ApiError(401, "unauthorized", "Sign-in token required")
+    return await billing_checkout.dev_approve(
+        services.db, ints, auth, body.subscription_id, body.link_token
     )

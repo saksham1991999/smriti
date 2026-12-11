@@ -1,0 +1,288 @@
+{
+  "schema": "mnemonics@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "National Geographic Education: Continent (resource page)",
+      "url": "https://education.nationalgeographic.org/resource/Continent/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: continent (definition, seven continents, order by size, Eurasia)",
+      "url": "https://www.britannica.com/science/continent",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Antarctica (ice sheet, 14.2 million sq km)",
+      "url": "https://www.britannica.com/place/Antarctica",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Nile (White Nile near Lake Victoria, Blue Nile near Lake Tana, confluence at Khartoum)",
+      "url": "https://en.wikipedia.org/wiki/Nile",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Caspian Sea (largest lake by area; largest salt lake)",
+      "url": "https://www.britannica.com/place/Caspian-Sea",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Lake Superior (82,100 sq km, largest freshwater lake)",
+      "url": "https://www.britannica.com/place/Lake-Superior",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Lake Victoria (largest lake in Africa)",
+      "url": "https://www.britannica.com/place/Lake-Victoria",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Lake Baikal (deepest lake; Britannica 1,620 m, UNESCO about 1,700 m)",
+      "url": "https://www.britannica.com/place/Lake-Baikal",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:mnemonic-maker",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run B (continents-overview). Two list concepts, one mnemonic per locale each. decodes_to matches the card order in continents-overview.deep_dive cards dd:03 and dd:05. The English acrostic and the Hindi acrostic are separate items: the English one uses first letters of the English names, the Hindi one uses the first syllable of each Hindi name (ए, अ, उ, द, अं, य, ऑ). Both are system mnemonics; neither is a traditional one. No traditional mnemonic is cited because none was found for this list. Run B (major-rivers-lakes-world): three confusable sets from the topic, one mnemonic per locale each, all system mnemonics: the Nile course (story), the lake-rank rhyme (Caspian, Superior, Victoria, Baikal), and the freshwater-versus-salt keyword hook. decodes_to matches the key points in graph world-geography.json. No traditional mnemonic was found for these sets.",
+  "chapter": "geography.world-geography",
+  "items": [
+    {
+      "id": "m.geography.world-geography.continents-overview.seven-list.names.1",
+      "concept": "geography.world-geography.continents-overview.seven-list.names",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Ants Also Need Sugar, Always Eating Apples: Asia, Africa, North America, South America, Antarctica, Europe, Australia, from largest to smallest.",
+      "decodes_to": [
+        "Asia",
+        "Africa",
+        "North America",
+        "South America",
+        "Antarctica",
+        "Europe",
+        "Australia"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Acrostic on A, A, N, S, A, E, A. Order by area, largest to smallest, matches the size order in dd:03 and dd:05."
+    },
+    {
+      "id": "m.geography.world-geography.continents-overview.seven-list.names.2",
+      "concept": "geography.world-geography.continents-overview.seven-list.names",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "एक अनार उबालो, दूध अंदर यदि ऑमलेट: एशिया, अफ्रीका, उत्तरी अमेरिका, दक्षिणी अमेरिका, अंटार्कटिका, यूरोप, ऑस्ट्रेलिया, सबसे बड़े से सबसे छोटे तक।",
+      "decodes_to": [
+        "एशिया",
+        "अफ्रीका",
+        "उत्तरी अमेरिका",
+        "दक्षिणी अमेरिका",
+        "अंटार्कटिका",
+        "यूरोप",
+        "ऑस्ट्रेलिया"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Hindi acrostic on the first syllable of each Hindi name: ए, अ, उ, द, अं, य, ऑ. Made for Hindi, not translated from the English."
+    },
+    {
+      "id": "m.geography.world-geography.continents-overview.size.largest-asia.1",
+      "concept": "geography.world-geography.continents-overview.size.largest-asia",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Aunts Are Nice Sisters: the four largest continents, Asia, Africa, North America, South America, in that order.",
+      "decodes_to": [
+        "Asia",
+        "Africa",
+        "North America",
+        "South America"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Acrostic on A, A, N, S. The first four of the size order stated in cards dd:05 and dd:08."
+    },
+    {
+      "id": "m.geography.world-geography.continents-overview.size.largest-asia.2",
+      "concept": "geography.world-geography.continents-overview.size.largest-asia",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "एक अब उठो दो: एशिया, अफ्रीका, उत्तरी अमेरिका, दक्षिणी अमेरिका, क्षेत्रफल में पहले चार महाद्वीप।",
+      "decodes_to": [
+        "एशिया",
+        "अफ्रीका",
+        "उत्तरी अमेरिका",
+        "दक्षिणी अमेरिका"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Hindi acrostic on the first syllable of the first four Hindi names: ए, अ, उ, द. Made for Hindi."
+    },
+    {
+      "id": "m.geography.world-geography.major-rivers-lakes-world.rivers-length.nile-course.1",
+      "concept": "geography.world-geography.major-rivers-lakes-world.rivers-length.nile-course",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "White starts at Victoria, Blue starts at Tana, and the two become one at Khartoum: white water from the big African lake, blue water from the Ethiopian lake, one Nile from the Sudanese capital.",
+      "decodes_to": [
+        "White Nile starts near Lake Victoria",
+        "Blue Nile starts near Lake Tana",
+        "They meet at Khartoum, Sudan"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Story chain for the three course facts in dd:03."
+    },
+    {
+      "id": "m.geography.world-geography.major-rivers-lakes-world.rivers-length.nile-course.2",
+      "concept": "geography.world-geography.major-rivers-lakes-world.rivers-length.nile-course",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "सफ़ेदी विक्टोरिया से, नीली ताना से, और खार्तूम में दोनों की मुलाक़ात: सफ़ेद नील विक्टोरिया झील के पास से, नीली नील ताना झील के पास से, और दोनों सूडान की राजधानी खार्तूम में मिलकर एक नील बनती हैं।",
+      "decodes_to": [
+        "व्हाइट नील विक्टोरिया झील के पास से शुरू होती है",
+        "ब्लू नील ताना झील के पास से शुरू होती है",
+        "दोनों सूडान के खार्तूम में मिलती हैं"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Made for Hindi, not translated from the English item."
+    },
+    {
+      "id": "m.geography.world-geography.major-rivers-lakes-world.lakes-area.caspian-largest.1",
+      "concept": "geography.world-geography.major-rivers-lakes-world.lakes-area.caspian-largest",
+      "technique": "rhyme",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Caspian is biggest of all, Superior leads the freshwater call, Victoria wears Africa's crown, Baikal goes deepest down.",
+      "decodes_to": [
+        "Caspian Sea: largest lake by area",
+        "Lake Superior: largest freshwater lake",
+        "Lake Victoria: largest lake in Africa",
+        "Lake Baikal: deepest lake"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "The four lake ranks that exam questions swap: largest lake, largest freshwater lake, largest in Africa, deepest."
+    },
+    {
+      "id": "m.geography.world-geography.major-rivers-lakes-world.lakes-area.caspian-largest.2",
+      "concept": "geography.world-geography.major-rivers-lakes-world.lakes-area.caspian-largest",
+      "technique": "rhyme",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "कैस्पियन सबसे बड़ा भारी, सुपीरियर मीठा सारा, विक्टोरिया अफ्रीका की शान, बैकाल गहराई का ख़ज़ाना।",
+      "decodes_to": [
+        "कैस्पियन सागर: क्षेत्रफल में सबसे बड़ी झील",
+        "लेक सुपीरियर: सबसे बड़ी मीठे पानी की झील",
+        "विक्टोरिया झील: अफ्रीका की सबसे बड़ी झील",
+        "बैकाल झील: सबसे गहरी झील"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Made for Hindi, not translated from the English rhyme."
+    },
+    {
+      "id": "m.geography.world-geography.major-rivers-lakes-world.lakes-types.freshwater-vs-salt.1",
+      "concept": "geography.world-geography.major-rivers-lakes-world.lakes-types.freshwater-vs-salt",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Sea by name, lake by rank: the Caspian tops every lake list, but the freshwater list starts at Superior, because salt lakes stay out of it.",
+      "decodes_to": [
+        "The Caspian Sea is a lake, and the largest by area",
+        "Salt lakes are not counted in the freshwater ranking"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Keyword hook on the two-lists trap in dd:17 and qr:06."
+    },
+    {
+      "id": "m.geography.world-geography.major-rivers-lakes-world.lakes-types.freshwater-vs-salt.2",
+      "concept": "geography.world-geography.major-rivers-lakes-world.lakes-types.freshwater-vs-salt",
+      "technique": "keyword",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "नाम में सागर, गिनती में झील: कैस्पियन हर झील-सूची में पहला है, पर मीठे पानी की सूची लेक सुपीरियर से शुरू होती है, क्योंकि खारे पानी की झीलें उस सूची में नहीं गिनी जातीं।",
+      "decodes_to": [
+        "कैस्पियन सागर एक झील है, और क्षेत्रफल में सबसे बड़ी",
+        "खारे पानी की झीलें मीठे पानी की रैंकिंग में नहीं गिनी जातीं"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Made for Hindi, not translated from the English item."
+    },
+    {
+      "id": "m.geography.world-geography.mountains-plateaus-world.mountains.formation.fold.1",
+      "concept": "geography.world-geography.mountains-plateaus-world.mountains.formation.fold",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Push the plates, bend the layers, lift the ranges.",
+      "decodes_to": [
+        "Plates push together",
+        "Layers bend into folds",
+        "Folds rise into ranges"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Sequence of fold mountain formation, from the deep dive card dd:03 and the concept summary. Order matches the three steps."
+    },
+    {
+      "id": "m.geography.world-geography.mountains-plateaus-world.mountains.formation.fold.2",
+      "concept": "geography.world-geography.mountains-plateaus-world.mountains.formation.fold",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "प्लेटें धकेलें, परतें मोड़ें, वलन उठाएँ।",
+      "decodes_to": [
+        "प्लेटें एक-दूसरे को धकेलती हैं",
+        "चट्टानी परतें मुड़ती हैं",
+        "वलन ऊँची श्रेणियों में उठते हैं"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": "Hindi mnemonic made for Hindi, not translated from the English one. Same three steps, same order."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { useAppStore, useStoreSelector } from '@smriti/app-core/react';
 import { Button, Icon, PetView, Text, Toast } from '@smriti/ui-native';
-import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { deviceLimits } from '../../src/features/parent/limits';
@@ -22,20 +22,37 @@ export default function TimesUp() {
   const [ask, setAsk] = useState<Ask>(open?.status === 'pending' ? 'asked' : 'idle');
   const [done, setDone] = useState(false);
   const [toast, setToast] = useState(false);
+  // The return waits for focus: an approval can land while a parent screen covers this one.
+  const [returning, setReturning] = useState(false);
+  useFocusEffect(
+    useCallback(() => {
+      if (!returning) return;
+      const id = setTimeout(() => (router.canGoBack() ? router.back() : router.replace('/learn')), 1200);
+      return () => clearTimeout(id);
+    }, [returning]),
+  );
 
   // A pending ask: look for the parent's answer when the screen is open.
   useEffect(() => {
     if (ask !== 'asked') return;
+    let active = true;
     const timer = setInterval(() => {
       void limits.checkRequest().then((r) => {
+        if (!active) return;
         if (r?.status === 'allowed') {
+          clearInterval(timer);
           setAsk('approved');
           setToast(true);
-          setTimeout(() => (router.canGoBack() ? router.back() : router.replace('/learn')), 1200);
+          setReturning(true);
         } else if (r?.status === 'declined') setAsk('declined');
+        // Nobody answered in time: the ask button comes back instead of polling forever.
+        else if (r?.status === 'expired') setAsk('idle');
       });
     }, 15_000);
-    return () => clearInterval(timer);
+    return () => {
+      active = false;
+      clearInterval(timer);
+    };
   }, [ask, limits]);
 
   const askMore = async () => {

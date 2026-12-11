@@ -29,6 +29,8 @@ export interface UIContextValue {
   assetSource: (name: string) => ImageSourcePropType;
   altFor: (name: string) => string | undefined;
   reducedMotion: boolean;
+  /** Content CDN root ({CDN}/c/) where the 3D icon loops live; undefined shows their stills. */
+  contentBaseUrl?: string;
   renderPet?: PetRenderer;
   renderPlant?: PlantRenderer;
 }
@@ -46,6 +48,8 @@ export interface UIProviderProps {
   altText?: (name: string, locale: Locale) => string | undefined;
   /** Forces reduced motion; by default follows the OS setting. */
   reducedMotion?: boolean;
+  /** Content CDN root ({CDN}/c/): 3D icons play their loops from {root}assets/{sha256}.webp. */
+  contentBaseUrl?: string;
   renderPet?: PetRenderer;
   renderPlant?: PlantRenderer;
   children: ReactNode;
@@ -80,7 +84,7 @@ const UIContext = createContext<UIContextValue>({
 });
 
 /** Theme (mode + exam accent), language, strings, asset resolution and the Rive seams for every component. */
-export function UIProvider({ mode, exam = "all", locale = "en", strings, assetBaseUrl = DEFAULT_ASSET_BASE_URL, resolveAsset, altText, reducedMotion, renderPet, renderPlant, children }: UIProviderProps) {
+export function UIProvider({ mode, exam = "all", locale = "en", strings, assetBaseUrl = DEFAULT_ASSET_BASE_URL, resolveAsset, altText, reducedMotion, contentBaseUrl, renderPet, renderPlant, children }: UIProviderProps) {
   const scheme = useColorScheme();
   const systemReduced = useSystemReducedMotion();
   const resolvedMode: Mode = mode ?? (scheme === "dark" ? "dark" : "light");
@@ -94,10 +98,11 @@ export function UIProvider({ mode, exam = "all", locale = "en", strings, assetBa
       assetSource: (name) => resolveAsset?.(name) ?? { uri: joinAssetUrl(assetBaseUrl, name) },
       altFor: (name) => altText?.(name, locale),
       reducedMotion: reducedMotion ?? systemReduced,
+      contentBaseUrl,
       renderPet,
       renderPlant,
     }),
-    [resolvedMode, exam, locale, strings, assetBaseUrl, resolveAsset, altText, reducedMotion, systemReduced, renderPet, renderPlant],
+    [resolvedMode, exam, locale, strings, assetBaseUrl, resolveAsset, altText, reducedMotion, systemReduced, contentBaseUrl, renderPet, renderPlant],
   );
   return <UIContext.Provider value={value}>{children}</UIContext.Provider>;
 }

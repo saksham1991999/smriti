@@ -165,7 +165,7 @@ To keep the cost of building screens twice down, and to stop the two apps drifti
 - One Supabase project and one user table serve every variant. One Google Cloud project and one Apple primary App ID (every variant grouped under it for Sign in with Apple) give the same Google and Apple user id in every app. Each app keeps its own session on the phone, so a second Smriti app is one more tap. Pro entitlement is per account, so it is shared across apps. App Store and Play require each app to sell its own subscription product, so every variant's product maps to the same `pro` entitlement in RevenueCat.
 
 ### 3.2 Offline and sync
-- **Seed pack:** each variant's build includes a small seed pack (under 8 MB): onboarding lessons, the first chapter of its exam, the pet and plant art, and the starter decks. The app teaches on first launch with no network.
+- **Seed pack:** each variant's build includes only the content manifests of its exam profiles (under 8 MB; 16 MB for the all-exams app, which carries every profile). No lessons, questions or images ship in the app: the app fetches every bundle and image from the CDN when a chapter opens, and caches it (owner decision, 2026-11-08). The first lesson needs a network connection.
 - **Content:** the manifest lists the bundles. Bundles are downloaded on demand, content-addressed (hash in the filename) and immutable.
   - **Delta patches:** when a bundle changes, the publisher also writes a patch from each of the last few versions (added, changed and removed cards). A client that holds an older version downloads the patch, and otherwise the full bundle. A typo fix costs a few KB, not a re-download.
   - Least-recently-used items are evicted at a 500 MB default limit, which the student can configure.
@@ -382,7 +382,7 @@ flowchart LR
 - **Realtime tutor:** the client asks `POST /v1/voice/session`. The API checks entitlement and quota, assembles the tutor context (system instructions, card, mastery, locale), and mints a **short-lived Gemini Live ephemeral token** locked to that config. The client then streams audio to Gemini Live directly, for low latency, and the API key never reaches the device.
   - Tools the voice tutor calls (for example `get_mastery`, `make_flashcard`) are relayed to the API, which executes them.
   - Transcripts come back to the API for storage, mastery signals and safety checks.
-- **Deepgram TTS (Flux, v2):** text-to-speech for both English and Hindi uses Deepgram Flux TTS, `POST https://api.deepgram.com/v2/speak?model=<voice id>`. Flux voice ids have the form `flux-<name>-hi` or `flux-<name>-en`: Deepgram lists 14 Hindi voices and 3 Indian-accent English voices (meena, naveen, priya). The owner picks one voice per locale and it is recorded in `skills/audio-maker/voices.json`; no voice or model id is written in code (the gateway's model settings come from config, as in §9.1). Audio mnemonics, rhymes and narration are generated in the worker, cached in R2 by `sha256(text + voice + locale)`, and shipped in bundles like any other media. On-demand TTS (for example, reading a tutor answer aloud) goes through the API with the same cache.
+- **Deepgram TTS (Flux, v2):** text-to-speech for both English and Hindi uses Deepgram Flux TTS, `POST https://api.deepgram.com/v2/speak?model=<voice id>`. Flux voice ids have the form `flux-<name>-hi` or `flux-<name>-en`: Deepgram lists 14 Hindi voices and 3 Indian-accent English voices (meena, naveen, priya). The owner picks one voice per locale and sets it in `DEEPGRAM_TTS_MODEL_HI` and `DEEPGRAM_TTS_MODEL_EN` (`DEEPGRAM_TTS_MODEL` is the fallback for a language with no voice of its own); the gateway ignores a caller's voice, and no voice or model id is written in code (the gateway's model settings come from config, as in §9.1). Audio mnemonics, rhymes and narration are generated in the worker, cached in R2 by `sha256(text + voice + locale)`, and shipped in bundles like any other media. On-demand TTS (for example, reading a tutor answer aloud) goes through the API with the same cache, keyed by the configured voice for the locale, so changing a voice never replays the old voice's audio.
 - **Deepgram STT:** voice answers, spoken Feynman explanations and YouTube lecture transcripts (for transcript-to-flashcards).
 - **Hindi check (Phase 0):** Flux Hindi TTS was checked on 31 Oct 2026: Hindi samples read back correctly through Deepgram STT in Hindi, so no Hindi-only TTS provider is needed. Still to do: STT accuracy on a test set of Hindi and Hinglish. If an STT gap shows up, add a second `SpeechProvider` for Hindi STT only. That is a config change, not a rewrite.
 
@@ -483,7 +483,7 @@ flowchart LR
 
 | Target | Budget |
 |---|---|
-| Mobile app download | Under 45 MB (Android AAB split), including a seed pack under 8 MB |
+| Mobile app download | Under 45 MB (Android AAB split), including a manifest-only seed pack under 8 MB (16 MB for the all-exams app) |
 | Cold start to interactive Home | Under 2.5 s on a Redmi-class phone (3 GB RAM), under 1.5 s on mid-range |
 | Lesson card transition | Under 100 ms, 60 fps |
 | Topic bundle (one locale) | Under 300 KB JSON compressed, plus lazy media |
@@ -522,7 +522,7 @@ Key environment variables (names only):
 | Redis | `REDIS_URL` |
 | R2 | `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_ASSETS`, `_CONTENT`, `_UPLOADS`, `_STAGING` |
 | CDN | `CDN_BASE_URL` |
-| AI | `AGNES_AI_API_KEY`, `AGNES_BASE_URL`, `AI_TIER_TUTOR_MODEL`, `AI_TIER_CHEAP_MODEL`, `AI_TIER_AUTHOR_MODEL`, `AI_TIER_VISION_MODEL`, `GEMINI_API_KEY`, `DEEPGRAM_API_KEY`, `DEEPGRAM_TTS_MODEL`, `DEEPGRAM_STT_MODEL`, `EMBEDDING_PROVIDER`, `EMBEDDING_MODEL` |
+| AI | `AGNES_AI_API_KEY`, `AGNES_BASE_URL`, `AI_TIER_TUTOR_MODEL`, `AI_TIER_CHEAP_MODEL`, `AI_TIER_AUTHOR_MODEL`, `AI_TIER_VISION_MODEL`, `GEMINI_API_KEY`, `DEEPGRAM_API_KEY`, `DEEPGRAM_TTS_MODEL_HI`, `DEEPGRAM_TTS_MODEL_EN` (one voice per language), `DEEPGRAM_TTS_MODEL` (fallback for a language with no voice of its own), `DEEPGRAM_STT_MODEL`, `EMBEDDING_PROVIDER`, `EMBEDDING_MODEL` |
 | Analytics | `CLICKHOUSE_URL`, `CLICKHOUSE_USER`, `CLICKHOUSE_PASSWORD`, `CLICKHOUSE_DATABASE` |
 | Payments | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `REVENUECAT_API_KEY`, `REVENUECAT_WEBHOOK_SECRET` |
 | Push | `EXPO_ACCESS_TOKEN` |
@@ -537,7 +537,7 @@ Key environment variables (names only):
 |---|---|---|---|
 | D1 | Web app approach (§2.1) | **Decided:** separate React (Vite) web app | Closed 29 Oct 2026 |
 | D2 | Embedding provider (text and image) | A multilingual model chosen by an evaluation (Agnes has no embeddings API) | Phase 0 |
-| D3 | Hindi speech quality and voices | TTS: Deepgram Flux TTS on v2 for both languages, Hindi checked by STT read-back on 31 Oct 2026. Owner picks one voice per locale for `skills/audio-maker/voices.json`. STT: test Hindi and Hinglish accuracy; add a Hindi-only STT fallback only if needed. | Phase 0 |
+| D3 | Hindi speech quality and voices | TTS: Deepgram Flux TTS on v2 for both languages, Hindi checked by STT read-back on 31 Oct 2026. Owner picks one voice per locale and sets it in `DEEPGRAM_TTS_MODEL_HI` and `DEEPGRAM_TTS_MODEL_EN`. STT: test Hindi and Hinglish accuracy; add a Hindi-only STT fallback only if needed. | Phase 0 |
 | D4 | Tracing backend | Grafana Cloud | Phase 0 |
 | D5 | Google sign-in library for Expo (SMS is no longer needed: Google is the only sign-in) | Buy the Universal Sign In licence of `@react-native-google-signin/google-signin` (Team, $249 a year, or free through the EAS offer): Credential Manager on Android, nonce on every platform, Expo config plugin. Fallback: a small in-house Expo module over `androidx.credentials` and `GoogleSignIn-iOS`. | Phase 0 |
 | D6 | Agnes AI API details | Endpoints and models documented in §9.3. Image generation confirmed working from the cloud environment on 29 Oct (about 12 s per 2K image; it returns 429 when called too fast, so the gateway retries with backoff). Still to confirm: streaming, tool calling and the exact rate limits. | Phase 0 |

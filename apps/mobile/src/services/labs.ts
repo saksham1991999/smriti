@@ -119,6 +119,31 @@ export class SimCache {
   remove(lab: LabEntry): void {
     this.files?.removeFolder(this.files.folderUri(lab.id, lab.version));
   }
+
+  /** ME-21: the labs cached on this device, with the bytes their marker recorded (the declared size when unreadable). */
+  async cached(labs: readonly LabEntry[]): Promise<CachedLab[]> {
+    if (!this.files) return [];
+    const out: CachedLab[] = [];
+    for (const lab of labs) {
+      const folder = this.files.folderUri(lab.id, lab.version);
+      if (!this.files.exists(folder + MARKER)) continue;
+      let bytes = lab.sizeBytes ?? 0;
+      try {
+        const marker = JSON.parse(await this.files.readText(folder + MARKER)) as { bytes?: number };
+        if (typeof marker.bytes === 'number' && marker.bytes > 0) bytes = marker.bytes;
+      } catch {
+        // An unreadable marker still means the lab is cached; the declared size stands.
+      }
+      out.push({ lab, bytes });
+    }
+    return out;
+  }
+}
+
+/** A lab downloaded to this device, as ME-21 lists it. */
+export interface CachedLab {
+  lab: LabEntry;
+  bytes: number;
 }
 
 export function simCache(app: SmritiApp): SimCache {

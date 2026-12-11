@@ -17,10 +17,10 @@ import { canonicalJson, hashed } from "./canonical.js";
 import { PublishError } from "./errors.js";
 import { HISTORY_KEY, lastManifest, parseHistory, recordBundle, recordItem, recordManifest } from "./history.js";
 import { bundleKey, buildManifest, manifestKey, manifestPaths, type PatchRef } from "./manifest.js";
-import { allowsUnapprovedMedia, type AssetFile, isPublishEnvironment, type MediaContext, PUBLISH_ENVIRONMENTS, type PublishEnvironment } from "./media.js";
+import { allowsUnapprovedMedia, type AssetFile, iconLoopAssets, isPublishEnvironment, type MediaContext, PUBLISH_ENVIRONMENTS, type PublishEnvironment } from "./media.js";
 import { diffBundles, patchPath } from "./patch.js";
 import { planProfile, type ProfilePlan } from "./plan.js";
-import { buildSeedPack } from "./seed.js";
+import { buildSeedPack, variantSeedSpecs } from "./seed.js";
 import { buildSiteIndex, SITE_INDEX_KEY } from "./site-index.js";
 import { generateSql } from "./sql.js";
 import { type ObjectStore } from "./store.js";
@@ -155,6 +155,7 @@ export async function publish(opts: PublishOptions): Promise<PublishReport> {
   // 3. Assets first.
   const assets = new Map<string, AssetFile>();
   for (const forLocale of built.values()) for (const b of forLocale.values()) for (const a of b.assets) assets.set(a.key, a);
+  if (!fixture) for (const a of iconLoopAssets(opts.repoRoot)) assets.set(a.key, a);
   const assetReport: PublishReport["assets"] = [];
   for (const a of [...assets.values()].sort((x, y) => x.key.localeCompare(y.key))) {
     if (await store.exists("assets", a.key)) {
@@ -242,11 +243,16 @@ export async function publish(opts: PublishOptions): Promise<PublishReport> {
     }
   }
 
-  // 7. Seed packs, one per variant and locale.
+  // 7. Seed packs, one per variant and locale, at seed/{variant}/{locale}/ in the target. Real
+  //    content also gets one per app variant without a content/seed-packs spec (variantSeedSpecs).
   const plansById = new Map(plans.map((p) => [p.profileId, p]));
   const seedReport: PublishReport["seed_packs"] = [];
   const seedRows: { variant: string; locale: string; bundleIds: string[]; hash: string }[] = [];
-  for (const { doc: spec } of [...set.seedSpecs].sort((a, b) => a.doc.variant_id.localeCompare(b.doc.variant_id))) {
+  const explicitSpecs = set.seedSpecs.map((s) => s.doc);
+  const specs = fixture
+    ? explicitSpecs
+    : [...explicitSpecs, ...variantSeedSpecs(opts.repoRoot, explicitSpecs.map((s) => s.variant_id), plansById, now, (w) => warnings.push(w))];
+  for (const spec of specs.sort((a, b) => a.variant_id.localeCompare(b.variant_id))) {
     if (!spec.exam_profiles.every((p) => plansById.has(p))) {
       warnings.push(`seed pack ${spec.variant_id}: a profile is not published to this target, skipped`);
       continue;
@@ -262,6 +268,9 @@ export async function publish(opts: PublishOptions): Promise<PublishReport> {
         media,
         readAsset: async (a) => (a.sourcePath ? readFileSync(a.sourcePath) : store.get("assets", a.key)),
       });
+      if (seed.missingAssets.length) {
+        warnings.push(`seed pack ${spec.variant_id}.${locale}: ${seed.missingAssets.length} asset(s) not in this target (they live in R2), left out of the pack`);
+      }
       for (const f of seed.files) {
         await store.put("content", `${seed.root}${f.path}`, f.bytes, { contentType: f.path.endsWith(".json") ? JSON_TYPE : "application/octet-stream", immutable: false });
       }
@@ -323,6 +332,7 @@ export async function publish(opts: PublishOptions): Promise<PublishReport> {
     seedPacks: seedRows,
     itemVersions,
     questionVersions,
+    mathWarning: (w) => warnings.push(w),
   });
   mkdirSync(opts.reportDir, { recursive: true });
   const sqlPath = join(opts.reportDir, "metadata.sql");

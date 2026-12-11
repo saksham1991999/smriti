@@ -9,12 +9,15 @@ published, never generated.
 from __future__ import annotations
 
 import hashlib
+import re
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
+
+from smriti_api.schemas.practice import QuestionMath, QuestionMedia
 
 Difficulty = Literal["easy", "medium", "hard"]
 LEVELS: tuple[Difficulty, ...] = ("easy", "medium", "hard")
@@ -204,6 +207,131 @@ def solution_view(body: Mapping[str, Any], locale: str | None = None) -> dict[st
     if body.get("type") == "paragraph":
         out["children"] = [solution_view(c, locale) for c in body.get("children") or []]
     return localize(out, locale) if locale else out
+
+
+# content-schema's MEDIA_REF (packages/content-schema/src/check/walk.ts).
+_MEDIA_REF = re.compile(
+    r"^(img|anim|sim|m3d|pano|audio)\.[a-z0-9]+(?:-[a-z0-9]+)*(?:\.[a-z0-9]+(?:-[a-z0-9]+)*)*$"
+)
+# The publisher's asset keys, assets/{sha256}.{ext} (tools/content-publish/src/media.ts).
+_EXT = {
+    "image/webp": "webp",
+    "image/png": "png",
+    "image/jpeg": "jpg",
+    "image/svg+xml": "svg",
+    "image/avif": "avif",
+    "audio/mpeg": "mp3",
+    "audio/ogg": "ogg",
+    "audio/aac": "aac",
+    "application/json": "json",
+    "model/gltf-binary": "glb",
+}
+# content.media_assets.kind and media ref prefixes back to the bundle's MediaKind.
+_ASSET_KIND = {
+    "svg": "image",
+    "audio": "audio_tts",
+    "lottie": "animation_lottie",
+    "rive": "animation_rive",
+}
+_REF_KIND = {
+    "img": "image",
+    "anim": "animation_lottie",
+    "sim": "sim",
+    "m3d": "model3d",
+    "pano": "pano360",
+    "audio": "audio_tts",
+}
+
+
+def media_refs(node: Any, key: str | None = None) -> set[str]:
+    """Every media request id in a body (``media`` on a question or a paragraph child)."""
+    if isinstance(node, str):
+        return {node} if key != "id" and _MEDIA_REF.match(node) else set()
+    if isinstance(node, dict):
+        return set().union(*(media_refs(v, k) for k, v in node.items()))
+    if isinstance(node, list):
+        return set().union(*(media_refs(v, key) for v in node))
+    return set()
+
+
+async def resolve_media(
+    session: AsyncSession, bodies: Iterable[Mapping[str, Any]]
+) -> dict[str, QuestionMedia]:
+    """The bodies' media refs, resolved the way a bundle's ``media`` map is: an approved, published
+    asset is ``ready`` with its CDN-relative url; anything else is ``unavailable`` and the player
+    shows its neutral tile. Assets come from ``content.media_assets`` (the publisher tags each with
+    its request id)."""
+    refs = sorted(set().union(*(media_refs(b) for b in bodies)))
+    if not refs:
+        return {}
+    rows = (
+        await session.execute(
+            text(
+                "select tags, sha256, kind, mime, bytes, width, height, alt from content.media_assets"
+                " where status = 'approved' and visibility = 'public' and tags && cast(:refs as text[])"
+            ),
+            {"refs": refs},
+        )
+    ).all()
+    found = {t: r for r in rows for t in r.tags}
+    out: dict[str, QuestionMedia] = {}
+    for ref in refs:
+        r = found.get(ref)
+        if r is None:
+            out[ref] = QuestionMedia(
+                ref=ref, kind=_REF_KIND[ref.split(".", 1)[0]], status="unavailable"
+            )
+            continue
+        out[ref] = QuestionMedia(
+            ref=ref,
+            kind=_ASSET_KIND.get(r.kind, r.kind),
+            status="ready",
+            url=f"assets/{r.sha256}.{_EXT.get(r.mime, 'bin')}",
+            sha256=r.sha256,
+            mime=r.mime,
+            bytes=r.bytes,
+            width=r.width,
+            height=r.height,
+            alt=dict(r.alt) if r.alt else None,
+        )
+    return out
+
+
+def _strings(node: Any) -> Iterable[str]:
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, Mapping):
+        for v in node.values():
+            yield from _strings(v)
+    elif isinstance(node, list | tuple):
+        for v in node:
+            yield from _strings(v)
+
+
+async def resolve_math(
+    session: AsyncSession, ids: Iterable[str], shown: Any
+) -> dict[str, QuestionMath]:
+    """The questions' pre-rendered maths (``content.question_bodies.math``, written by the
+    publisher) for what the caller is shown. An entry is kept only when its TeX occurs in a string
+    of ``shown``, so the map never carries a solution's maths before the answer is in, and a
+    one-language view gets that language's maths only."""
+    wanted = sorted(set(ids))
+    if not wanted:
+        return {}
+    rows = (
+        await session.execute(
+            text("select math from content.question_bodies where question_id = any(:ids)"),
+            {"ids": wanted},
+        )
+    ).all()
+    # NUL never occurs in TeX, so a match cannot span two strings.
+    blob = "\0".join(_strings(shown))
+    return {
+        key: QuestionMath.model_validate(m)
+        for r in rows
+        for key, m in (r.math or {}).items()
+        if m.get("tex") and m["tex"] in blob
+    }
 
 
 def level_for_mastery(mastery: float | None) -> Difficulty:

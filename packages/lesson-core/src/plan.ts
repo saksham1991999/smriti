@@ -245,23 +245,18 @@ export function selectTestOut(practiceBundles: TypedBundle[], perTopic: number):
  * L2-L3 where available. `bundles` are practice bundles in syllabus order.
  */
 export function selectPlacement(bundles: TypedBundle[], count: number): CheckQuestion[] {
-  const out: CheckQuestion[] = [];
-  const chapters = new Set<string>();
+  const chapters = new Map<string, CheckQuestion[]>();
   for (const b of bundles) {
-    if (out.length >= count) break;
-    if (chapters.has(b.topic.chapter)) continue;
-    const candidates = Object.values(b.questions)
-      .filter((q) => q.use.includes("placement"))
-      .sort((x, y) => {
-        const fit = (q: BundleQuestion) => (q.depth >= 2 && q.depth <= 3 ? 0 : 1);
-        return fit(x) - fit(y) || x.id.localeCompare(y.id);
-      });
-    const q = candidates[0];
-    if (!q) continue;
-    chapters.add(b.topic.chapter);
-    out.push({ question: q, topicId: b.topic.id, chapterId: b.topic.chapter });
+    const candidates = Object.values(b.questions).filter((q) => q.use.includes("placement"));
+    if (!candidates.length) continue;
+    const chapter = chapters.get(b.topic.chapter) ?? [];
+    chapter.push(...candidates.map((question) => ({ question, topicId: b.topic.id, chapterId: b.topic.chapter })));
+    chapters.set(b.topic.chapter, chapter);
   }
-  return out;
+  const fit = (q: BundleQuestion) => (q.depth >= 2 && q.depth <= 3 ? 0 : 1);
+  return [...chapters.values()].slice(0, Math.max(0, count)).map((chapter) =>
+    chapter.sort((a, b) => fit(a.question) - fit(b.question) || a.question.id.localeCompare(b.question.id))[0]!,
+  );
 }
 
 export interface Missed {

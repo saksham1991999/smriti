@@ -25,7 +25,7 @@ export interface CardProps extends CardContract {
   children: ReactNode;
 }
 
-/** Card surface: radius 20 (24 for large hero cards), one soft shadow, none in dark mode. */
+/** Card surface: radius 20 (24 for large hero cards), one tight shadow, none in dark mode. */
 export function Card({ tone = "surface", subject, size = "md", outlined, onPress, accessibilityLabel, testID, style, children }: CardProps) {
   const theme = useTheme();
   const s = useSubject(subject);
@@ -301,7 +301,10 @@ export interface StatTileProps extends StatTileContract {
   style?: StyleProp<ViewStyle>;
 }
 
-/** Number in `title` with tabular figures, label in `caption`, optional tint. */
+/**
+ * Number in `title` with tabular figures, label in `caption`, optional tint. The streak icon is
+ * always Plant (fill) in `streak` (DESIGN.md §5, Streak card), as in Chip and StreakPill.
+ */
 export function StatTile({ value, label, tint, subject, icon, testID, style }: StatTileProps) {
   const theme = useTheme();
   const s = useSubject(subject);
@@ -312,7 +315,7 @@ export function StatTile({ value, label, tint, subject, icon, testID, style }: S
       accessibilityLabel={`${value} ${label}`}
       style={[{ gap: 2, borderRadius: theme.radius.md, padding: 12, backgroundColor: tint ? s.tint : theme.colors.surface }, tint ? null : theme.shadow.card, style]}
     >
-      {icon && <Icon name={icon} size={20} color="subjectText" subject={subject} />}
+      {icon === "Plant" ? <Icon name="Plant" size={20} weight="fill" color="streak" /> : icon ? <Icon name={icon} size={20} color="subjectText" subject={subject} /> : null}
       <Text variant="title" numeric heading={false}>
         {value}
       </Text>

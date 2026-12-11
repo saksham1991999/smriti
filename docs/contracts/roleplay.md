@@ -1,6 +1,6 @@
 # Role play contract (AI-21)
 
-Status: v1.0, 31 Oct 2026. Shared by the apps and `apps/api`. The Pydantic models in `apps/api/smriti_api/schemas/roleplay.py` are the OpenAPI source; `packages/api-client` is generated from them. Flow: `docs/flows/tutor-social.md` §A11. Screen: `docs/ux/tutor-social.md` AI-21, hosted in LES-01.16.
+Status: v1.1, 1 Nov 2026. Shared by the apps and `apps/api`. The Pydantic models in `apps/api/smriti_api/schemas/roleplay.py` are the OpenAPI source; `packages/api-client` is generated from them. Flow: `docs/flows/tutor-social.md` §A11. Screen: `docs/ux/tutor-social.md` AI-21, hosted in LES-01.16.
 
 ## Where the script comes from
 
@@ -22,7 +22,9 @@ Role play never uses free tutor messages. A Pro turn counts as one tutor message
 
 ## `POST /v1/roleplay/chats`
 
-Body: `{ "card_id": "<role-play card id>" }`. `Idempotency-Key` is optional.
+Body: `{ "card_id": "<role-play card id>", "locale": "hi" }`. `Idempotency-Key` is optional.
+
+`locale` (`en` or `hi`, optional, v1.1) is the language of the lesson that hosts the card. The whole chat uses it: the opening line, the suggested replies the student taps, the character's replies (the model's language rule) and the summary's language. Without `locale`, the chat uses the tutor language (`settings.tutor_locale`, else the app language), as in v1.0. The chat's language is fixed when it starts (`ai.tutor_sessions.locale`): an open chat keeps it when started again with another `locale`, and a change of the tutor language does not switch it mid-way. A value other than `en` or `hi` gets 422 `validation_error`.
 
 The answer is the open chat for that card if there is one (so a reload resumes it). Otherwise it starts a chat, with the opening line as the character's first message. 404 `unknown_card` when the card isn't published.
 
@@ -30,6 +32,7 @@ The answer is the open chat for that card if there is one (so a reload resumes i
 {
   "session_id": "uuid",
   "card_id": "phy.mech.newton:dd:10",
+  "locale": "hi",
   "status": "open",
   "end_reason": null,
   "turns": 0,
@@ -40,6 +43,8 @@ The answer is the open chat for that card if there is one (so a reload resumes i
   "summary": null
 }
 ```
+
+`locale` in the answer (v1.1) is the chat's language. The app shows the summary (`found_out`, concept names) in it.
 
 `GET /v1/roleplay/chats/{session_id}` returns the same shape. It answers 404 for anyone else's chat.
 
@@ -96,3 +101,7 @@ Nothing in the summary is written by the model.
 ## Not on the server
 
 The offline state and the "to revisit" mark on the card (`lesson_progress`) are on the device. So are the analytics events `roleplay_started`, `roleplay_turn`, `roleplay_completed` and `roleplay_skipped`, which go through `packages/analytics`.
+
+## Changelog
+
+- v1.1 (1 Nov 2026): optional `locale` on `POST /v1/roleplay/chats`, used for the whole chat; `locale` on every chat answer. Additive.

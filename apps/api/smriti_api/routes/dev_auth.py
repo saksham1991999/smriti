@@ -39,6 +39,17 @@ async def google(body: DevGoogleRequest, services: Services, guest: OptionalUser
     return await dev_auth.sign_in_with_google(services.db, services.verifier, body, guest)
 
 
+# Not in the OpenAPI document, so packages/api-client needs no regeneration for a local-only route.
+@router.post(
+    "/apple",
+    response_model=DevSession,
+    include_in_schema=False,
+    summary="Dev stand-in for Sign in with Apple, or linkIdentity on a guest with link=true",
+)
+async def apple(body: DevGoogleRequest, services: Services, guest: OptionalUser) -> DevSession:
+    return await dev_auth.sign_in_with_apple(services.db, services.verifier, body, guest)
+
+
 @router.post(
     "/refresh",
     response_model=DevSession,

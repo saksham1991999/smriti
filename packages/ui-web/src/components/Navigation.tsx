@@ -28,7 +28,7 @@ export function TabBar({ items, activeKey, onSelect, testID, className }: TabBar
             className={cx("relative flex min-h-12 flex-col items-center gap-[3px] rounded-md text-caption font-bold", on ? "text-primary-text" : "text-ink-muted", focusRing)}
           >
             <span className={cx("grid h-7 w-11 place-items-center rounded-full transition-colors duration-fast", on && "bg-primary-tint text-primary")}>
-              <Icon name={it.icon} weight={on ? "fill" : "bold"} />
+              <Icon name={it.icon} weight={on ? "fill" : "bold"} still={!on} />
             </span>
             <span className="max-w-full truncate text-[11px] leading-[14px]">{it.label}</span>
             {it.badge && <span className="absolute top-0 right-[22%] min-w-4 rounded-full bg-error px-1 text-center text-[11px] leading-4 text-on-error">{it.badge}</span>}
@@ -62,7 +62,7 @@ export function SidebarNav({ items, activeKey, onSelect, header, footer, testID,
             onClick={() => onSelect(it.key)}
             className={cx("flex h-12 items-center gap-3 rounded-[14px] px-3 text-start text-label font-bold", on ? "bg-primary-tint text-primary-text" : "text-ink-muted hover:bg-surface-sunken", focusRing)}
           >
-            <Icon name={it.icon} weight={on ? "fill" : "bold"} />
+            <Icon name={it.icon} weight={on ? "fill" : "bold"} still={!on} />
             <span className="flex-1">{it.label}</span>
             {it.badge && <span className="rounded-full bg-error px-1.5 text-caption text-on-error">{it.badge}</span>}
           </button>

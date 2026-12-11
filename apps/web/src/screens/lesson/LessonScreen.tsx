@@ -8,16 +8,22 @@ import { useMemo, useRef, useState } from "react";
 import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { lessonAccess } from "@smriti/app-core";
-import { planLesson, type LessonPlan, type LessonSession, type LessonState } from "@smriti/lesson-core";
+import { planLesson, type LessonPlan, type LessonSession, type LessonState, type SimSlot } from "@smriti/lesson-core";
 import type { TypedBundle } from "@smriti/content-schema";
-import { LessonPlayer, contentUrl, type SimCardData, type SimHostApi } from "@smriti/lesson-player-web";
-import { Button, Dialog, Illustration, PetLine, Sheet, Spinner, Text } from "@smriti/ui-web";
+import { LessonPlayer, contentUrl, type SimCardData } from "@smriti/lesson-player-web";
+import { Button, Dialog, Icon, Illustration, PetLine, Sheet, Spinner, Text } from "@smriti/ui-web";
+import type { ParamValues, TaskSpec } from "@smriti/sim-bridge";
 import { useAppStore } from "@smriti/app-core/react";
 import { useServices } from "../../boot/context";
-import { SimFrame } from "../../components/SimFrame";
+import { SimFrame, useSimIndex, type SimControl } from "../../components/SimFrame";
+import { useAgeBand } from "../../components/SignIn";
+import { createAudioPort, useSound } from "../../lib/narration";
+import { markRevisit, offersRolePlay } from "../../lib/rolePlay";
+import { RolePlayView } from "./RolePlayView";
+import { useW2Text } from "../ai/pending";
 import { findTopic, lessonConfigFrom, useBundle, useCatalog, type BundleMode, type TopicLocation } from "../../lib/content";
 import { parts, useI18n } from "../../lib/i18n";
-import { finishLesson, recordLessonEvent, saveProgress } from "../../lib/learner";
+import { finishLesson, recordLessonEvent, resumeCardIndex, saveProgress } from "../../lib/learner";
 import { useLessonResult } from "../../lib/lessonResult";
 import { useOnline } from "../../lib/network";
 import { useOnboarding } from "../../lib/onboarding";
@@ -27,6 +33,7 @@ import { qk, LOCAL_KEYS } from "../../lib/queries";
 import { intervalLabels } from "../../lib/srs";
 import { timeZone } from "../../platform/web";
 import { LoadError, NotFound } from "../../shell/States";
+import { useAiText } from "../ai/pending";
 import type { LessonSearch } from "../../router";
 import { useQueryClient } from "@tanstack/react-query";
 
@@ -89,8 +96,14 @@ function LessonRun({ loc, mode, biteId, bundle, hash, baseUrl }: { loc: TopicLoc
   const [previewEnded, setPreviewEnded] = useState(false);
   const [finishing, setFinishing] = useState(false);
   const config = useMemo(() => lessonConfigFrom(s.flags), [s.flags]);
+  const band = useAgeBand();
+  // LES-01 [Listen]: one audio element for the lesson; SET-08 "Sounds" mutes it.
+  const audio = useMemo(() => createAudioPort(), []);
+  const muted = useSound((x) => x.muted);
+  const setMuted = useSound((x) => x.setMuted);
+  const w2 = useW2Text();
 
-  const progress = useQuery({ queryKey: [...qk.lessonProgress, loc.topic.id, mode], queryFn: () => s.storage.lesson_progress.get(`${loc.topic.id}|${mode === "quick_revision" ? "quick_revision" : "deep_dive"}`) });
+  const progress = useQuery({ queryKey: [...qk.lessonProgress, loc.topic.id, mode], queryFn: async () => (await s.storage.lesson_progress.get(`${loc.topic.id}|${mode === "quick_revision" ? "quick_revision" : "deep_dive"}`)) ?? null });
 
   const access = lessonAccess(
     { mode, chapterIndexInSubject: loc.chapter.index, chapterId: loc.chapter.id, rotatingFreeChapters: loc.chapter.free ? [loc.chapter.id, ...rotating] : rotating, isPro: pro },
@@ -130,7 +143,8 @@ function LessonRun({ loc, mode, biteId, bundle, hash, baseUrl }: { loc: TopicLoc
   if (progress.isPending) return <Loading label={t("learn:WEB-01.loading")} />;
   if (!plan) return <NotFound />;
 
-  const resumeIndex = progress.data && progress.data.bundle_hash === hash && !progress.data.completed_at && progress.data.last_card_index > 0 && plan.mode !== "onboarding" ? progress.data.last_card_index : undefined;
+  // Per bite: another bite of the topic (or a finished one) starts at its first card.
+  const resumeIndex = resumeCardIndex(progress.data, plan, hash);
 
   const done = async (state: LessonState) => {
     setFinishing(true);
@@ -162,18 +176,17 @@ function LessonRun({ loc, mode, biteId, bundle, hash, baseUrl }: { loc: TopicLoc
     else void navigate({ to: "/learn/topic/$topicId", params: { topicId: loc.topic.id } });
   };
 
-  const renderSim = (card: SimCardData, api: SimHostApi) => {
+  // LES-01.7 on lesson-core's SimSlot: null shows the card's static fallback (offline, or no sim ready).
+  const renderSim = (card: SimCardData, slot: SimSlot) => {
     const media = bundle.media[card.sim];
     const simId = media?.status === "ready" && media.url ? /sims\/([a-z0-9-]+)/.exec(media.url)?.[1] : undefined;
-    if (!simId || !online) return null;
+    if (!simId || !slot.online) return null;
     return (
-      <SimFrame
+      <LessonSim
         simId={simId}
-        title={card.title ?? simId}
-        onMeasurement={(m) => {
-          const task = card.tasks.find((x) => x.id === m.taskId) ?? card.tasks[0];
-          if (task) api.reportTask(task.id, { value: m.value, unit: m.unit });
-        }}
+        card={card}
+        slot={slot}
+        onResult={(taskId, correct) => s.analytics.track("sim_task_result", { card_id: card.id, sim_id: simId, task_id: taskId, result: correct ? "correct" : "wrong" })}
       />
     );
   };
@@ -202,9 +215,29 @@ function LessonRun({ loc, mode, biteId, bundle, hash, baseUrl }: { loc: TopicLoc
           pet={pet ? { species: pet.species as "cat" | "dog", name: pet.name } : undefined}
           ratingIntervals={ratingIntervals}
           renderSim={renderSim}
+          audio={audio}
+          muted={muted}
+          sound={{ label: w2(muted ? "LES-01.sound_on_a11y" : "LES-01.sound_off_a11y"), onToggle: () => setMuted(!muted) }}
+          onNarrationPlayed={() => s.analytics.track("narration_played", {})}
+          renderRolePlay={(p) => {
+            // Under-10s: no AI-21 (403 roleplay_not_for_age); the card shows its opening as before.
+            if (!offersRolePlay(band)) return null;
+            const m = bundle.media[p.card.character.portrait];
+            return (
+              <RolePlayView
+                {...p}
+                portrait={m?.status === "ready" && m.url ? { url: contentUrl(baseUrl, m.url), alt: m.alt ?? p.card.character.name } : null}
+                repliesOnly={band === "u10" || band === "10_12" || plan.mode === "little"}
+                onRevisit={() => markRevisit(s.storage, { topicId: loc.topic.id, mode: mode === "quick_revision" ? "quick_revision" : "deep_dive", bundleHash: hash, cardId: p.card.id })}
+              />
+            );
+          }}
           sessionRef={sessionRef}
           onEvent={(e) => void recordLessonEvent(s, e, plan)}
-          onProgress={(p) => void saveProgress(s, plan, p.lastCardIndex)}
+          // The finished state also reports progress; finishLesson owns that row write, so skip it.
+          onProgress={(p) => {
+            if (sessionRef.current?.state.phase !== "complete") void saveProgress(s, plan, p.lastCardIndex);
+          }}
           onComplete={(state) => void done(state)}
           onPreviewEnd={() => setPreviewEnded(true)}
           onRequestExit={(left) => setExit(left)}
@@ -248,4 +281,65 @@ function LessonRun({ loc, mode, biteId, bundle, hash, baseUrl }: { loc: TopicLoc
 }
 
 const catalogFixture = (b: TypedBundle) => (b as { fixture?: boolean }).fixture === true;
+
+/**
+ * The live sim on a lesson sim card (LES-01.7): [Record reading] asks the sim for the active task's
+ * reading, lesson-core checks it (unit-aware, within the task's tolerance) and the result row shows.
+ * Any checked task unlocks Continue; the player's [Skip task] covers skipping.
+ */
+export function LessonSim({ simId, card, slot, onResult }: { simId: string; card: SimCardData; slot: SimSlot; onResult: (taskId: string, correct: boolean) => void }) {
+  const { t } = useI18n();
+  const ai = useAiText();
+  const control = useRef<SimControl | null>(null);
+  const [running, setRunning] = useState(false);
+  const [right, setRight] = useState<string[]>([]);
+  const [last, setLast] = useState<{ correct: boolean; value: number; unit: string } | null>(null);
+  const active = card.tasks.find((x) => !right.includes(x.id)) ?? null;
+  const entry = useSimIndex().data?.find((x) => x.id === simId) as { aspect?: string; tasks?: TaskSpec[] } | undefined;
+  const params = Object.fromEntries(Object.entries(slot.params).filter(([, v]) => ["number", "string", "boolean"].includes(typeof v))) as ParamValues;
+  return (
+    <div className="flex flex-col gap-3" data-testid="lesson-sim">
+      <SimFrame
+        simId={simId}
+        title={card.title ?? simId}
+        aspect={entry?.aspect}
+        params={params}
+        tasks={entry?.tasks}
+        // A sim that checks its own tasks: the slot ignores ids the card does not have (as mobile).
+        onTask={(p) => {
+          if (p.status === "correct" || p.status === "wrong") slot.onTaskResult(p.taskId, p.status === "correct");
+        }}
+        controlRef={control}
+        onStatus={(st) => setRunning(st === "running" || st === "complete")}
+        onMeasurement={(m) => {
+          const task = card.tasks.find((x) => x.id === m.taskId) ?? card.tasks.find((x) => x.measurement === m.name && !right.includes(x.id)) ?? active;
+          if (!task) return;
+          const r = slot.onMeasurement(task.id, { value: m.value, unit: m.unit || null });
+          if (!r) return;
+          setLast({ correct: r.correct, value: m.value, unit: m.unit });
+          if (r.correct) setRight((xs) => (xs.includes(task.id) ? xs : [...xs, task.id]));
+          onResult(task.id, r.correct);
+        }}
+      />
+      {active && (
+        <Button label={t("memory_labs:LAB-04.record")} variant="secondary" size="sm" icon="Plus" disabled={!running} onPress={() => control.current?.record(active.id)} testID="sim-record" />
+      )}
+      <div role="status" aria-live="polite" className="empty:hidden" data-testid="sim-result">
+        {last && (
+          <div className={`flex items-start gap-2 rounded-md p-3 ${last.correct ? "bg-success-tint" : "bg-error-tint"}`} data-result={last.correct ? "correct" : "wrong"}>
+            <Icon name={last.correct ? "CheckCircle" : "XCircle"} weight="fill" color={last.correct ? "success" : "error"} />
+            <span className="flex min-w-0 flex-col">
+              <Text variant="label" tone={last.correct ? "success" : "error"}>
+                {last.correct ? t("memory_labs:LAB-04.right") : ai("LES-01.7.close")}
+              </Text>
+              <Text variant="caption" tone="muted" numeric>
+                {`${Number(last.value.toPrecision(3))} ${last.unit}`.trim()}
+              </Text>
+            </span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 

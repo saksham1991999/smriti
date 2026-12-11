@@ -7,6 +7,7 @@ export * from "./provider";
 export { cx, subjectAttr, focusRing } from "./util";
 export * from "./components/Text";
 export * from "./components/Icon";
+export * from "./components/Icon3D";
 export * from "./components/Illustration";
 export * from "./components/Button";
 export * from "./components/SignInButtons";

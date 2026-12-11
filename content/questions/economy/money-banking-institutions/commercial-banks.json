@@ -1,0 +1,1584 @@
+{
+  "schema": "questions@1",
+  "topic": "economy.money-banking-institutions.commercial-banks",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "RBI Master Circular, Prudential norms on income recognition, asset classification and provisioning",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI Master Directions, Priority Sector Lending",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "RBI Financial Stability Report, June 2026, as summarised by RMA India",
+      "url": "https://rmaindia.org/reserve-bank-of-india-rbi-releases-financial-stability-report-june-2026/",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "textbook",
+      "ref": "Indian Economy standard texts; Smriti study corpus exams/ssc-cgl/study/questions/by-subject/ga.jsonl",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "questions": [
+    {
+      "id": "q.economy.money-banking-institutions.commercial-banks.0001",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.commercial-banks.npa.npa-definition",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "After how many days overdue does a loan become an NPA?",
+        "hi": "कितने दिन बकाया होने पर ऋण NPA बनता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "30 days",
+            "hi": "30 दिन"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "60 days",
+            "hi": "60 दिन"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "90 days",
+            "hi": "90 दिन"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "180 days",
+            "hi": "180 दिन"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Look for the rule in the first summary card.",
+          "hi": "पहले सारांश कार्ड का नियम देखिए।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A loan is an NPA when interest or principal is overdue for more than 90 days.",
+          "hi": "ब्याज या मूलधन 90 दिन से अधिक बकाया हो तो ऋण NPA है।"
+        },
+        "steps": [
+          {
+            "en": "Overdue more than 90 days: NPA.",
+            "hi": "90 दिन से अधिक बकाया: NPA।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "60 days is too early.",
+              "hi": "60 दिन बहुत जल्दी है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Wrong count.",
+              "hi": "गलत गिनती।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "180 days is too late.",
+              "hi": "180 दिन बहुत देर है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.commercial-banks.0002",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.commercial-banks.npa.npa-classes",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A loan that stays uncollectible is classed as:",
+        "hi": "वसूल न होने योग्य ऋण किस वर्ग में आता है:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Standard",
+            "hi": "मानक"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Loss",
+            "hi": "हानि"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Substandard",
+            "hi": "अवमानक"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Doubtful",
+            "hi": "संदिग्ध"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think about which class cannot be recovered at all.",
+          "hi": "सोचिए कौन-सा वर्ग पूरी तरह वसूल नहीं हो सकता।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Loss assets are found to be uncollectible.",
+          "hi": "हानि परिसंपत्तियाँ वसूल न होने योग्य पाई जाती हैं।"
+        },
+        "steps": [
+          {
+            "en": "Uncollectible: loss.",
+            "hi": "वसूल न होने योग्य: हानि।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "A standard asset is repaid on time.",
+              "hi": "मानक परिसंपत्ति समय पर चुकाई जाती है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Substandard is an NPA for up to 12 months.",
+              "hi": "अवमानक 12 महीने तक NPA है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Doubtful is substandard for 12 months.",
+              "hi": "संदिग्ध 12 महीने अवमानक रहने के बाद।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.commercial-banks.0003",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.commercial-banks.npa.net-npa",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Gross NPA is Rs 100 crore and provisions are Rs 60 crore. Net NPA is:",
+        "hi": "सकल NPA 100 करोड़ रुपये और प्रावधान 60 करोड़ रुपये हैं। शुद्ध NPA है:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Rs 160 crore",
+            "hi": "160 करोड़ रुपये"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Rs 60 crore",
+            "hi": "60 करोड़ रुपये"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Rs 40 crore",
+            "hi": "40 करोड़ रुपये"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Rs 100 crore",
+            "hi": "100 करोड़ रुपये"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Subtract provisions from gross NPA.",
+          "hi": "सकल NPA से प्रावधान घटाइए।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Net NPA is gross NPA minus provisions: 100 − 60 = 40.",
+          "hi": "शुद्ध NPA = सकल NPA − प्रावधान: 100 − 60 = 40।"
+        },
+        "steps": [
+          {
+            "en": "100 − 60 = 40.",
+            "hi": "100 − 60 = 40।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "That adds the two figures.",
+              "hi": "यह दोनों आँकड़े जोड़ता है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is the provisions figure.",
+              "hi": "यह प्रावधान का आँकड़ा है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "That is the gross NPA.",
+              "hi": "यह सकल NPA है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 50,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.commercial-banks.0004",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.commercial-banks.npa.npa-trend-2026",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Gross NPA ratio of scheduled commercial banks at end-March 2026 was:",
+        "hi": "मार्च 2026 के अंत में अनुसूचित वाणिज्यिक बैंकों का सकल NPA अनुपात था:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "2.8%",
+            "hi": "2.8%"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "2.3%",
+            "hi": "2.3%"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "0.4%",
+            "hi": "0.4%"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "1.8%",
+            "hi": "1.8%"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Gross, not net.",
+          "hi": "सकल, शुद्ध नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Gross NPA fell from 2.8% (March 2024) to 2.3% (March 2025) to 1.8% (March 2026).",
+          "hi": "सकल NPA मार्च 2024 में 2.8% से मार्च 2025 में 2.3% और मार्च 2026 में 1.8% हुआ।"
+        },
+        "steps": [
+          {
+            "en": "March 2026 gross NPA = 1.8%.",
+            "hi": "मार्च 2026 का सकल NPA = 1.8%।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "That is March 2024.",
+              "hi": "यह मार्च 2024 का है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is March 2025.",
+              "hi": "यह मार्च 2025 का है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "0.4% is the net NPA.",
+              "hi": "0.4% शुद्ध NPA है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 50,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.commercial-banks.0005",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.commercial-banks.priority.priority-target",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What share of ANBC must domestic commercial banks lend to the priority sector?",
+        "hi": "घरेलू वाणिज्यिक बैंकों को ANBC का कितना हिस्सा प्राथमिकता क्षेत्र को देना होता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "40%",
+            "hi": "40%"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "25%",
+            "hi": "25%"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "60%",
+            "hi": "60%"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "75%",
+            "hi": "75%"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Domestic banks and RRBs have different targets.",
+          "hi": "घरेलू बैंक और RRB के लक्ष्य अलग हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Domestic commercial banks lend 40% of ANBC to the priority sector. RRBs and small finance banks lend 75%.",
+          "hi": "घरेलू वाणिज्यिक बैंक ANBC का 40% प्राथमिकता क्षेत्र को देते हैं। RRB और लघु वित्त बैंक 75%।"
+        },
+        "steps": [
+          {
+            "en": "Domestic banks: 40%.",
+            "hi": "घरेलू बैंक: 40%।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Not the domestic target.",
+              "hi": "घरेलू लक्ष्य नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Not the domestic target.",
+              "hi": "घरेलू लक्ष्य नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "75% applies to RRBs and SFBs.",
+              "hi": "75% RRB और SFB पर लागू है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.commercial-banks.0006",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.commercial-banks.priority.priority-target",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Within the priority sector target, the agriculture sub-target is:",
+        "hi": "प्राथमिकता क्षेत्र लक्ष्य में कृषि का उप-लक्ष्य है:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "8% of ANBC",
+            "hi": "ANBC का 8%"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "18% of ANBC",
+            "hi": "ANBC का 18%"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "40% of ANBC",
+            "hi": "ANBC का 40%"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "5.1% of ANBC",
+            "hi": "ANBC का 5.1%"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The sub-target sits inside the 40%.",
+          "hi": "उप-लक्ष्य 40% के भीतर है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The agriculture sub-target is 18% of ANBC, inside the 40% total.",
+          "hi": "कृषि उप-लक्ष्य ANBC का 18% है, जो 40% कुल के भीतर है।"
+        },
+        "steps": [
+          {
+            "en": "Agriculture: 18% of ANBC.",
+            "hi": "कृषि: ANBC का 18%।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "8% is not the sub-target.",
+              "hi": "8% उप-लक्ष्य नहीं है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "40% is the whole target.",
+              "hi": "40% पूरा लक्ष्य है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "5.1% is the agriculture NPA ratio.",
+              "hi": "5.1% कृषि का NPA अनुपात है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.commercial-banks.0007",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.commercial-banks.types.bank-types",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which of these is NOT a type of commercial bank in the syllabus list?",
+        "hi": "इनमें से कौन-सा पाठ्यक्रम सूची में वाणिज्यिक बैंक का प्रकार नहीं है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Foreign banks",
+            "hi": "विदेशी बैंक"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Regional rural banks",
+            "hi": "क्षेत्रीय ग्रामीण बैंक"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Central banks",
+            "hi": "केंद्रीय बैंक"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Payments banks",
+            "hi": "भुगतान बैंक"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The central bank is a different kind of institution.",
+          "hi": "केंद्रीय बैंक एक अलग प्रकार की संस्था है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The RBI is the central bank, not a commercial bank.",
+          "hi": "RBI केंद्रीय बैंक है, वाणिज्यिक बैंक नहीं।"
+        },
+        "steps": [
+          {
+            "en": "Commercial list: public, private, foreign, RRB, SFB, payments.",
+            "hi": "वाणिज्यिक सूची: सार्वजनिक, निजी, विदेशी, RRB, SFB, भुगतान।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Foreign banks are commercial banks.",
+              "hi": "विदेशी बैंक वाणिज्यिक बैंक हैं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "RRBs are commercial banks.",
+              "hi": "RRB वाणिज्यिक बैंक हैं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Payments banks are commercial banks.",
+              "hi": "भुगतान बैंक वाणिज्यिक बैंक हैं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.commercial-banks.0008",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.commercial-banks.role.nationalisation",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "How many banks were nationalised on 19 July 1969?",
+        "hi": "19 जुलाई 1969 को कितने बैंक राष्ट्रीयकृत हुए?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "6",
+            "hi": "6"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "20",
+            "hi": "20"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "12",
+            "hi": "12"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "14",
+            "hi": "14"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Compare with the 1980 wave, which had 6 banks.",
+          "hi": "1980 की लहर से तुलना कीजिए, जिसमें 6 बैंक थे।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "On 19 July 1969, 14 banks with deposits over Rs 50 crore were nationalised.",
+          "hi": "19 जुलाई 1969 को 50 करोड़ रुपये से अधिक जमा वाले 14 बैंक राष्ट्रीयकृत हुए।"
+        },
+        "steps": [
+          {
+            "en": "14 banks, 1969.",
+            "hi": "1969 में 14 बैंक।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "6 banks were nationalised in 1980.",
+              "hi": "1980 में 6 बैंक राष्ट्रीयकृत हुए।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Wrong count.",
+              "hi": "गलत गिनती।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "12 is the number of PSBs after the 2020 mergers.",
+              "hi": "12 की संख्या 2020 के विलय के बाद की PSB है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.commercial-banks.0009",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.commercial-banks.role.spread",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A bank earns mainly from:",
+        "hi": "बैंक मुख्य रूप से किससे कमाता है:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The spread between loan and deposit interest",
+            "hi": "ऋण और जमा ब्याज के बीच अंतर (स्प्रेड)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Printing currency",
+            "hi": "मुद्रा छापने से"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Government grants only",
+            "hi": "केवल सरकारी अनुदान से"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Selling gold coins",
+            "hi": "सोने के सिक्के बेचने से"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think about what a bank charges and what it pays.",
+          "hi": "सोचिए बैंक क्या लेता है और क्या देता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The spread is the loan interest charged minus the deposit interest paid.",
+          "hi": "स्प्रेड = लिया गया ऋण ब्याज घटा दिया गया जमा ब्याज।"
+        },
+        "steps": [
+          {
+            "en": "Spread = loan interest − deposit interest.",
+            "hi": "स्प्रेड = ऋण ब्याज − जमा ब्याज।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Banks do not print currency.",
+              "hi": "बैंक मुद्रा नहीं छापते।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Banks earn from lending, not grants.",
+              "hi": "बैंक उधार से कमाते हैं, अनुदान से नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Not a bank earning source.",
+              "hi": "यह बैंक की कमाई का स्रोत नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.commercial-banks.0010",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.commercial-banks.npa.resolution-laws",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which Act lets banks take over secured assets without going to court?",
+        "hi": "कौन-सा अधिनियम बैंकों को न्यायालय जाए बिना प्रतिभूत परिसंपत्ति लेने देता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Insolvency and Bankruptcy Code, 2016",
+            "hi": "दिवाला और शोधन अक्षमता संहिता, 2016"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "SARFAESI Act, 2002",
+            "hi": "SARFAESI अधिनियम, 2002"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Banking Regulation Act",
+            "hi": "बैंकिंग विनियमन अधिनियम"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "RBI Act, 1934",
+            "hi": "RBI अधिनियम, 1934"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The Act is named for its secured-asset power.",
+          "hi": "इस अधिनियम का नाम प्रतिभूत परिसंपत्ति की शक्ति से जुड़ा है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "SARFAESI lets banks take over and sell secured assets without court action.",
+          "hi": "SARFAESI बैंकों को न्यायालय के बिना प्रतिभूत परिसंपत्तियाँ लेने और बेचने देता है।"
+        },
+        "steps": [
+          {
+            "en": "SARFAESI 2002: no court needed for secured assets.",
+            "hi": "SARFAESI 2002: प्रतिभूत परिसंपत्तियों के लिए न्यायालय की ज़रूरत नहीं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "IBC gives a time-bound process, not direct takeover.",
+              "hi": "IBC समय-सीमा वाली प्रक्रिया देता है, सीधा कब्ज़ा नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Not the named Act.",
+              "hi": "यह नामित अधिनियम नहीं है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The RBI Act sets up the scheduled bank rules.",
+              "hi": "RBI अधिनियम अनुसूचित बैंक के नियम तय करता है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.commercial-banks.0011",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.commercial-banks.npa.npa-trend-2026",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Net NPA of scheduled commercial banks at end-March 2026 was:",
+        "hi": "मार्च 2026 के अंत में अनुसूचित वाणिज्यिक बैंकों का शुद्ध NPA था:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "1.8%",
+            "hi": "1.8%"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "2.3%",
+            "hi": "2.3%"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "0.4%",
+            "hi": "0.4%"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "5.1%",
+            "hi": "5.1%"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Net is the smaller figure after provisions.",
+          "hi": "शुद्ध प्रावधान के बाद छोटा आँकड़ा है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Net NPA was 0.4% at end-March 2026. 5.1% was agriculture gross NPA.",
+          "hi": "मार्च 2026 के अंत में शुद्ध NPA 0.4% था। 5.1% कृषि का सकल NPA था।"
+        },
+        "steps": [
+          {
+            "en": "Net NPA: 0.4%.",
+            "hi": "शुद्ध NPA: 0.4%।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "1.8% is the gross NPA.",
+              "hi": "1.8% सकल NPA है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "That is March 2025 gross.",
+              "hi": "यह मार्च 2025 का सकल है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "That is agriculture gross NPA.",
+              "hi": "यह कृषि का सकल NPA है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.commercial-banks.0012",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.commercial-banks.priority.priority-sectors",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which is a priority sector?",
+        "hi": "कौन-सा प्राथमिकता क्षेत्र है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Speculative share trading",
+            "hi": "सट्टा शेयर कारोबार"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Luxury cars",
+            "hi": "विलासिता की कारें"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Foreign currency deposits",
+            "hi": "विदेशी मुद्रा जमा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Agriculture",
+            "hi": "कृषि"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Check the list of priority sectors.",
+          "hi": "प्राथमिकता क्षेत्र की सूची देखिए।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Agriculture is a named priority sector.",
+          "hi": "कृषि एक घोषित प्राथमिकता क्षेत्र है।"
+        },
+        "steps": [
+          {
+            "en": "Agriculture: in the list.",
+            "hi": "कृषि: सूची में।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Not in the list.",
+              "hi": "सूची में नहीं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Not in the list.",
+              "hi": "सूची में नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Not in the list.",
+              "hi": "सूची में नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.commercial-banks.0013",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.commercial-banks.npa.npa-definition",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Gross NPA differs from net NPA because gross NPA:",
+        "hi": "सकल NPA शुद्ध NPA से अलग है, क्योंकि सकल NPA:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Counts the full value of bad loans",
+            "hi": "खराब ऋणों का पूरा मूल्य गिनता है"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Counts only the provisions",
+            "hi": "केवल प्रावधान गिनता है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Counts only standard assets",
+            "hi": "केवल मानक परिसंपत्तियाँ गिनता है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Counts only doubtful loans",
+            "hi": "केवल संदिग्ध ऋण गिनता है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Gross means the whole amount.",
+          "hi": "सकल का अर्थ है पूरी राशि।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Gross NPA is the full value of bad loans. Net NPA subtracts provisions.",
+          "hi": "सकल NPA खराब ऋणों का पूरा मूल्य है। शुद्ध NPA प्रावधान घटाता है।"
+        },
+        "steps": [
+          {
+            "en": "Gross = full value of bad loans.",
+            "hi": "सकल = खराब ऋणों का पूरा मूल्य।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Provisions are used for net NPA.",
+              "hi": "शुद्ध NPA में प्रावधान का उपयोग होता है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Standard assets are not NPA.",
+              "hi": "मानक परिसंपत्तियाँ NPA नहीं हैं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "It counts all NPA classes.",
+              "hi": "यह सभी NPA वर्ग गिनता है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.commercial-banks.0014",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.commercial-banks.priority.priority-target",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A bank that misses its priority target can place the shortfall in:",
+        "hi": "प्राथमिकता लक्ष्य चूकने वाला बैंक कमी किसमें रख सकता है:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The SARFAESI Act",
+            "hi": "SARFAESI अधिनियम"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "RIDF",
+            "hi": "RIDF"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The Second Schedule",
+            "hi": "द्वितीय अनुसूची"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Standing Deposit Facility without any rule",
+            "hi": "बिना नियम के SDF"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The fund for rural infrastructure is named in the text.",
+          "hi": "ग्रामीण अवसंरचना के निधि का नाम पाठ में है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A shortfall can go into NABARD's RIDF, the Rural Infrastructure Development Fund.",
+          "hi": "कमी NABARD के RIDF (ग्रामीण अवसंरचना विकास निधि) में रखी जा सकती है।"
+        },
+        "steps": [
+          {
+            "en": "Shortfall -> RIDF.",
+            "hi": "कमी -> RIDF।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "SARFAESI is about recovery.",
+              "hi": "SARFAESI वसूली से जुड़ा है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The schedule is a list of banks.",
+              "hi": "अनुसूची बैंकों की सूची है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "SDF is for banks parking funds with RBI.",
+              "hi": "SDF बैंकों के RBI में धन रखने की सुविधा है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 50,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.money-banking-institutions.commercial-banks.0015",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.money-banking-institutions.commercial-banks.types.scheduled-bank",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A scheduled bank:",
+        "hi": "अनुसूचित बैंक:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Cannot borrow from the RBI",
+            "hi": "RBI से उधार नहीं ले सकता"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Is exempt from CRR",
+            "hi": "CRR से मुक्त होता है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Is listed in the Second Schedule of the RBI Act, 1934",
+            "hi": "RBI अधिनियम, 1934 की द्वितीय अनुसूची में सूचीबद्ध होता है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Is always a foreign bank",
+            "hi": "हमेशा विदेशी बैंक होता है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think of the schedule in the RBI Act.",
+          "hi": "RBI अधिनियम की अनुसूची पर सोचिए।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A scheduled bank is listed in the Second Schedule and can borrow from the RBI.",
+          "hi": "अनुसूचित बैंक द्वितीय अनुसूची में सूचीबद्ध है और RBI से उधार ले सकता है।"
+        },
+        "steps": [
+          {
+            "en": "Second Schedule -> scheduled.",
+            "hi": "द्वितीय अनुसूची -> अनुसूचित।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "A scheduled bank can borrow from the RBI.",
+              "hi": "अनुसूचित बैंक RBI से उधार ले सकता है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "It must follow CRR rules.",
+              "hi": "उसे CRR नियम मानने होते हैं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Scheduled banks can be domestic.",
+              "hi": "अनुसूचित बैंक घरेलू भी हो सकते हैं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    }
+  ]
+}

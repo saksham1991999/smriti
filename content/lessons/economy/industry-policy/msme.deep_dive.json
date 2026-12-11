@@ -1,0 +1,220 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {"kind": "official", "ref": "Ministry of MSME, Notification S.O. 1364(E) of 21 March 2025 (via TaxGuru) [facts.md S1]", "url": "https://taxguru.in/corporate-law/msme-classification-limits-revised-april-12025.html", "retrieved": "2026-10-24"},
+    {"kind": "official", "ref": "Ministry of MSME: MSMED Act 2006, Udyam Registration, PMEGP, CGTMSE [facts.md S2]", "url": "https://msme.gov.in", "retrieved": "2026-10-24"},
+    {"kind": "official", "ref": "Pradhan Mantri MUDRA Yojana [facts.md S3]", "url": "https://www.mudra.org.in", "retrieved": "2026-10-24"},
+    {"kind": "pyq", "ref": "Smriti SSC CGL study corpus, MSME stems (repo path exams/ssc-cgl/study/questions/by-subject/ga.jsonl, not public) [facts.md S4]", "retrieved": "2026-10-24"}
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive rewritten from the video script into card text; facts F33501-F33525 unchanged. The 2025 limits are taught as current; the 2020 limits are taught as the old ones. Images are reused video stills from work/images. No video card: no YouTube upload row exists for this topic.",
+  "id": "economy.industry-policy.msme:deep_dive",
+  "topic": "economy.industry-policy.msme",
+  "mode": "deep_dive",
+  "estimated_minutes": 18,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.industry-policy.msme.basics.msmed-act",
+    "economy.industry-policy.msme.basics.classification-2025",
+    "economy.industry-policy.msme.schemes.udyam-registration",
+    "economy.industry-policy.msme.schemes.mudra-tiers",
+    "economy.industry-policy.msme.schemes.credit-guarantee",
+    "economy.industry-policy.msme.schemes.payments-protection"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {"en": "What counts as an MSME", "hi": "MSME किसे कहते हैं"},
+      "subtopic": "economy.industry-policy.msme.basics",
+      "card_ids": [
+        "economy.industry-policy.msme:dd:01",
+        "economy.industry-policy.msme:dd:02",
+        "economy.industry-policy.msme:dd:03",
+        "economy.industry-policy.msme:dd:04",
+        "economy.industry-policy.msme:dd:05"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-2",
+      "title": {"en": "Registration and loans", "hi": "पंजीकरण और ऋण"},
+      "subtopic": "economy.industry-policy.msme.schemes",
+      "card_ids": [
+        "economy.industry-policy.msme:dd:06",
+        "economy.industry-policy.msme:dd:07",
+        "economy.industry-policy.msme:dd:08",
+        "economy.industry-policy.msme:dd:09"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-3",
+      "title": {"en": "Getting paid on time", "hi": "समय पर भुगतान"},
+      "subtopic": "economy.industry-policy.msme.schemes",
+      "card_ids": [
+        "economy.industry-policy.msme:dd:10",
+        "economy.industry-policy.msme:dd:11",
+        "economy.industry-policy.msme:dd:12",
+        "economy.industry-policy.msme:dd:13"
+      ],
+      "estimated_minutes": 6
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.industry-policy.msme:dd:01",
+      "type": "story",
+      "concepts": ["economy.industry-policy.msme.basics.classification-2025"],
+      "depth": 1,
+      "title": {"en": "The tailor who grew", "hi": "वह दर्ज़ी जो बढ़ा"},
+      "body": {
+        "en": "A tailor starts with two sewing machines. Over time he adds machines, staff and a bigger shop. Each step moves him to a bigger class of enterprise.\n\nIn India, the class is not set by the number of workers. It is set by how much he has invested in machinery and how much he sells in a year.",
+        "hi": "एक दर्ज़ी दो सिलाई मशीनों से शुरू करता है। धीरे-धीरे वह मशीनें, कर्मचारी और बड़ी दुकान जोड़ता है। हर कदम उसे उद्यम के बड़े वर्ग में ले जाता है।\n\nभारत में वर्ग कामगारों की संख्या से तय नहीं होता। यह इस बात से तय होता है कि उसने मशीनरी में कितना निवेश किया है और एक वर्ष में कितनी बिक्री की है।"
+      },
+      "media": "img.industry-policy.msme.tailors-sewing"
+    },
+    {
+      "id": "economy.industry-policy.msme:dd:02",
+      "type": "explainer",
+      "concepts": ["economy.industry-policy.msme.basics.msmed-act"],
+      "depth": 1,
+      "title": {"en": "The MSMED Act", "hi": "MSMED अधिनियम"},
+      "body": {
+        "en": "MSMEs are defined under the Micro, Small and Medium Enterprises Development Act of 2006. Since 1 July 2020, the class is set by a composite test: investment in plant and machinery, and annual turnover.\n\nThe same test applies to manufacturing and to services. Export turnover is not counted.",
+        "hi": "MSME की परिभाषा सूक्ष्म, लघु और मध्यम उद्यम विकास अधिनियम, 2006 में है। 1 जुलाई 2020 से वर्ग एक संयुक्त परीक्षण से तय होता है: संयंत्र और मशीनरी में निवेश, और वार्षिक कारोबार।\n\nयही परीक्षण विनिर्माण और सेवा दोनों पर लागू होता है। निर्यात कारोबार नहीं गिना जाता।"
+      },
+      "media": "img.industry-policy.msme.mascot-thinking",
+      "highlights": [
+        {"term": {"en": "Composite test", "hi": "संयुक्त परीक्षण"}, "definition": {"en": "Investment and turnover together.", "hi": "निवेश और कारोबार एक साथ।"}},
+        {"term": {"en": "Both limits", "hi": "दोनों सीमाएँ"}, "definition": {"en": "A firm must meet both; if either is crossed, it moves up.", "hi": "फ़र्म को दोनों पूरी करनी होंगी; किसी एक को पार करने पर वह ऊपर जाती है।"}}
+      ]
+    },
+    {
+      "id": "economy.industry-policy.msme:dd:03",
+      "type": "explainer",
+      "concepts": ["economy.industry-policy.msme.basics.classification-2025"],
+      "depth": 2,
+      "title": {"en": "The limits since April 2025", "hi": "अप्रैल 2025 से सीमाएँ"},
+      "body": {
+        "en": "From 1 April 2025, a micro enterprise has investment up to Rs 2.5 crore and turnover up to Rs 10 crore. A small enterprise has up to Rs 25 crore and Rs 100 crore. A medium enterprise has up to Rs 125 crore and Rs 500 crore.\n\nThe July 2020 limits were lower: micro Rs 1 crore and Rs 5 crore. Most books still give them.",
+        "hi": "1 अप्रैल 2025 से सूक्ष्म उद्यम में निवेश 2.5 करोड़ रुपये तक और कारोबार 10 करोड़ रुपये तक होता है। लघु उद्यम में 25 करोड़ और 100 करोड़ रुपये तक। मध्यम उद्यम में 125 करोड़ और 500 करोड़ रुपये तक।\n\nजुलाई 2020 की सीमाएँ कम थीं: सूक्ष्म के लिए 1 करोड़ और 5 करोड़ रुपये। अधिकांश पुस्तकों में अब भी ये ही हैं।"
+      },
+      "media": "img.industry-policy.msme.mascot-on-blocks"
+    },
+    {
+      "id": "economy.industry-policy.msme:dd:04",
+      "type": "question",
+      "concepts": ["economy.industry-policy.msme.basics.classification-2025"],
+      "depth": 2,
+      "question": "q.economy.industry-policy.msme.0004"
+    },
+    {
+      "id": "economy.industry-policy.msme:dd:05",
+      "type": "summary",
+      "concepts": [
+        "economy.industry-policy.msme.basics.msmed-act",
+        "economy.industry-policy.msme.basics.classification-2025"
+      ],
+      "depth": 2,
+      "points": [
+        {"en": "MSMED Act 2006; composite test since 1 July 2020.", "hi": "MSMED अधिनियम 2006; 1 जुलाई 2020 से संयुक्त परीक्षण।"},
+        {"en": "From 1 April 2025: micro 2.5 and 10 crore; small 25 and 100 crore; medium 125 and 500 crore.", "hi": "1 अप्रैल 2025 से: सूक्ष्म 2.5 और 10 करोड़; लघु 25 और 100 करोड़; मध्यम 125 और 500 करोड़।"},
+        {"en": "Export turnover is not counted.", "hi": "निर्यात कारोबार नहीं गिना जाता।"}
+      ]
+    },
+    {
+      "id": "economy.industry-policy.msme:dd:06",
+      "type": "explainer",
+      "concepts": ["economy.industry-policy.msme.schemes.udyam-registration"],
+      "depth": 1,
+      "title": {"en": "Register on Udyam", "hi": "उद्यम पर पंजीकरण"},
+      "body": {
+        "en": "MSMEs register on the online Udyam portal, launched on 1 July 2020. Registration is free and paperless.\n\nUdyam Assist helps informal micro units that do not have a GST number. They register on a linked platform.",
+        "hi": "MSME ऑनलाइन उद्यम पोर्टल पर पंजीकरण करते हैं, जो 1 जुलाई 2020 को शुरू हुआ। पंजीकरण निःशुल्क और कागज़-रहित है।\n\nउद्यम असिस्ट उन अनौपचारिक सूक्ष्म इकाइयों की मदद करता है जिनके पास GST नंबर नहीं है। वे एक जुड़े मंच पर पंजीकरण करते हैं।"
+      },
+      "media": "img.industry-policy.msme.tailors-sewing"
+    },
+    {
+      "id": "economy.industry-policy.msme:dd:07",
+      "type": "explainer",
+      "concepts": ["economy.industry-policy.msme.schemes.mudra-tiers"],
+      "depth": 2,
+      "title": {"en": "MUDRA loans in tiers", "hi": "MUDRA ऋण स्तरों में"},
+      "body": {
+        "en": "The Pradhan Mantri MUDRA Yojana gives loans in tiers. Shishu goes up to Rs 50,000, Kishore up to Rs 5 lakh, and Tarun up to Rs 10 lakh.\n\nTarun Plus, up to Rs 20 lakh, was announced in Budget 2024-25 for those who repaid a Tarun loan. MUDRA stands for Micro Units Development and Refinance Agency.",
+        "hi": "प्रधानमंत्री मुद्रा योजना स्तरों में ऋण देती है। शिशु 50,000 रुपये तक, किशोर 5 लाख रुपये तक, और तरुण 10 लाख रुपये तक।\n\nतरुण प्लस, 20 लाख रुपये तक, की घोषणा बजट 2024-25 में उन लोगों के लिए हुई जिन्होंने तरुण ऋण चुकाया। MUDRA का अर्थ है Micro Units Development and Refinance Agency।"
+      },
+      "media": "img.industry-policy.msme.mascot-on-blocks"
+    },
+    {
+      "id": "economy.industry-policy.msme:dd:08",
+      "type": "question",
+      "concepts": ["economy.industry-policy.msme.schemes.mudra-tiers"],
+      "depth": 2,
+      "question": "q.economy.industry-policy.msme.0010"
+    },
+    {
+      "id": "economy.industry-policy.msme:dd:09",
+      "type": "explainer",
+      "concepts": ["economy.industry-policy.msme.schemes.credit-guarantee"],
+      "depth": 2,
+      "title": {"en": "Guarantees and subsidies", "hi": "गारंटी और अनुदान"},
+      "body": {
+        "en": "CGTMSE, the credit guarantee trust set up in 2000, guarantees loans without collateral for micro and small enterprises.\n\nPMEGP, launched in 2008 and run by KVIC, gives a subsidy on loans to set up new micro units. TReDS lets an MSME sell its bills to financiers and get paid early.",
+        "hi": "CGTMSE, 2000 में बना ऋण गारंटी न्यास, सूक्ष्म और लघु उद्यमों के लिए बिना गिरवी के ऋण की गारंटी देता है।\n\nPMEGP, 2008 में शुरू और KVIC द्वारा चलाई जाने वाली योजना, नई सूक्ष्म इकाइयाँ लगाने के ऋण पर अनुदान देती है। TReDS से MSME अपने बिल वित्तदाताओं को बेचकर जल्दी भुगतान पा सकते हैं।"
+      },
+      "media": "img.industry-policy.msme.mascot-thinking"
+    },
+    {
+      "id": "economy.industry-policy.msme:dd:10",
+      "type": "explainer",
+      "concepts": ["economy.industry-policy.msme.schemes.payments-protection"],
+      "depth": 2,
+      "title": {"en": "Pay within 45 days", "hi": "45 दिनों में भुगतान"},
+      "body": {
+        "en": "Under the MSMED Act, buyers must pay micro and small suppliers within 45 days. From 2023-24, a late payment is not allowed as an income-tax deduction until it is paid.\n\nMSME Samadhaan is the online portal for complaints about delayed payments. Government buyers must buy at least 25 percent of their purchases from micro and small enterprises.",
+        "hi": "MSMED अधिनियम के अंतर्गत खरीदारों को सूक्ष्म और लघु आपूर्तिकर्ताओं को 45 दिनों में भुगतान करना होता है। 2023-24 से, देर से भुगतान तब तक आयकर में कटौती नहीं माना जाता जब तक वह न हो जाए।\n\nMSME समाधान देरी से भुगतान की शिकायतों का ऑनलाइन पोर्टल है। सरकारी खरीदारों को अपनी खरीद का कम से कम 25 प्रतिशत सूक्ष्म और लघु उद्यमों से लेना होता है।"
+      },
+      "media": "img.industry-policy.msme.mascot-worry"
+    },
+    {
+      "id": "economy.industry-policy.msme:dd:11",
+      "type": "summary",
+      "concepts": [
+        "economy.industry-policy.msme.schemes.udyam-registration",
+        "economy.industry-policy.msme.schemes.mudra-tiers",
+        "economy.industry-policy.msme.schemes.credit-guarantee",
+        "economy.industry-policy.msme.schemes.payments-protection"
+      ],
+      "depth": 2,
+      "points": [
+        {"en": "Udyam: 1 July 2020; free; Udyam Assist for informal units.", "hi": "उद्यम: 1 जुलाई 2020; निःशुल्क; अनौपचारिक इकाइयों के लिए उद्यम असिस्ट।"},
+        {"en": "MUDRA: Shishu 50,000; Kishore 5 lakh; Tarun 10 lakh; Tarun Plus 20 lakh.", "hi": "MUDRA: शिशु 50,000; किशोर 5 लाख; तरुण 10 लाख; तरुण प्लस 20 लाख।"},
+        {"en": "CGTMSE 2000; PMEGP 2008 (KVIC); payment within 45 days; 25 percent government buying.", "hi": "CGTMSE 2000; PMEGP 2008 (KVIC); 45 दिनों में भुगतान; सरकारी खरीद 25 प्रतिशत।"}
+      ]
+    },
+    {
+      "id": "economy.industry-policy.msme:dd:12",
+      "type": "memory_hook",
+      "concepts": ["economy.industry-policy.msme.basics.classification-2025"],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.industry-policy.msme.basics.classification-2025.1",
+        "hi": "m.economy.industry-policy.msme.basics.classification-2025.2"
+      },
+      "media": "img.industry-policy.msme.cheer"
+    },
+    {
+      "id": "economy.industry-policy.msme:dd:13",
+      "type": "question",
+      "concepts": ["economy.industry-policy.msme.schemes.payments-protection"],
+      "depth": 2,
+      "question": "q.economy.industry-policy.msme.0014"
+    }
+  ]
+}

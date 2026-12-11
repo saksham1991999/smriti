@@ -110,8 +110,8 @@ _AGG_SQL = text(
     select
       -- A little learner's story, song or play counts as a lesson (sync v1.4), and so does a
       -- passed Test out, once per check (learn flow Q7, sync v1.6).
-      count(*) filter (where type in ('lesson_completed', 'activity_completed',
-                                      'topic_tested_out'))      as lessons,
+      count(*) filter (where (type = 'lesson_completed' and payload ->> 'mode' <> 'quick_check')
+                          or type in ('activity_completed', 'topic_tested_out')) as lessons,
       count(*) filter (where type = 'review_rated')              as reviews,
       count(*) filter (where type = 'mock_section_submitted')    as mocks,
       bool_or(type = 'daily_challenge_completed')                as challenge,

@@ -6,9 +6,11 @@ import { useMemo } from 'react';
 import { StyleSheet } from 'react-native';
 
 import { completeActivity } from '../../../src/features/little/activities';
-import { glyphMaskFor, webAudioPort } from '../../../src/features/little/media';
+import { glyphMaskFor } from '../../../src/features/little/media';
+import { audioPort } from '../../../src/platform/audio';
 import { useApp, useT, useUiState } from '../../../src/services/context';
 import { Screen } from '../../../src/ui/Screen';
+import { useOnline } from '../../../src/ui/hooks';
 
 type Kind = 'story' | 'song' | 'play';
 const KINDS: readonly Kind[] = ['story', 'song', 'play'];
@@ -26,10 +28,10 @@ export default function ActivityScreen() {
   const params = useLocalSearchParams<{ activityId: string; topic?: string; kind?: string }>();
   const kind = KINDS.includes(params.kind as Kind) ? (params.kind as Kind) : null;
   const locale = useUiState((s) => s.locale);
-  const online = useUiState(() => app.deps.network.isOnline());
+  const online = useOnline();
   const exam = app.examProfileId();
   const loaded = useMemo(() => (kind && params.topic ? app.deps.content.loadActivities(locale, params.topic, kind, exam) : null), [app, kind, params.topic, locale, exam]);
-  const audio = useMemo(() => webAudioPort(), []);
+  const audio = useMemo(() => audioPort(), []);
   const glyphMask = useMemo(() => glyphMaskFor({ latin: theme.fonts.latin[700], devanagari: theme.fonts.devanagari[700] }), [theme]);
   const pet = app.store.getState().pet;
   const subject = params.topic ? app.deps.content.subjectOf(locale, params.topic, exam)?.id : undefined;
@@ -66,9 +68,7 @@ export default function ActivityScreen() {
     ...(subject ? { subject } : {}),
     clock: app.deps.clock,
     onComplete,
-    // The story's completion lands in an effect after [Done]: leave on the next tick so it is
-    // recorded before this screen unmounts.
-    onExit: (reason: 'close' | 'done') => (reason === 'done' ? setTimeout(leave, 0) : leave()),
+    onExit: () => leave(),
   };
 
   return (

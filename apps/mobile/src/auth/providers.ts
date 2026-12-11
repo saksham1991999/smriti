@@ -16,7 +16,8 @@ export interface GoogleSignInProvider {
 
 export interface AppleSignInProvider {
   isAvailable(): Promise<boolean>;
-  signIn(nonce: Nonce): Promise<(IdTokenCredential & { fullName: string | null }) | null>;
+  /** `authorizationCode` is single-use; AUTH-15 sends it so the server can revoke Apple's tokens. */
+  signIn(nonce: Nonce): Promise<(IdTokenCredential & { fullName: string | null; authorizationCode?: string | null }) | null>;
 }
 
 /**
@@ -34,14 +35,8 @@ export class DevGoogleSignIn implements GoogleSignInProvider {
 }
 
 /**
- * Production Google sign-in (decision D5): `@react-native-google-signin/google-signin`'s Universal
- * Sign In module, Credential Manager on Android and GoogleSignIn-iOS on iOS, with the hashed
- * nonce. The licensed module and the per-variant iOS client ids are not available in this
- * environment, so the native module is not linked yet; this class keeps the seam.
- * To turn it on: add the package and its config plugin (iosUrlScheme from the variant), set
- * EXPO_PUBLIC_GOOGLE_SIGNIN=native, EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID and the variant's
- * GOOGLE_IOS_CLIENT_ID_<VARIANT>, and implement `signIn` with
- * `GoogleOneTapSignIn.signIn({ nonce: nonce.hashed })`, returning `{ provider: 'google', idToken, nonce: nonce.raw }`.
+ * Marks a production provider. Supabase-backed mobile sessions use the system-browser PKCE
+ * flow in SmritiApp; direct native ID-token sign-in is not linked yet.
  */
 export class NativeGoogleSignIn implements GoogleSignInProvider {
   readonly kind = 'native' as const;
@@ -68,11 +63,27 @@ export class ExpoAppleSignIn implements AppleSignInProvider {
       if (!c.identityToken) throw new AuthError('unknown', 'apple_no_token');
       // Apple sends the name only on the first authorisation, so it is kept straight away (TRD §6).
       const fullName = [c.fullName?.givenName, c.fullName?.familyName].filter(Boolean).join(' ') || null;
-      return { provider: 'apple' as const, idToken: c.identityToken, nonce: nonce.raw, fullName };
+      return { provider: 'apple' as const, idToken: c.identityToken, nonce: nonce.raw, fullName, authorizationCode: c.authorizationCode ?? null };
     } catch (err) {
       if ((err as { code?: string }).code === 'ERR_REQUEST_CANCELED') return null;
       throw err;
     }
+  }
+}
+
+/**
+ * Local and test (dev auth) on iOS: no Apple. One fixed test identity stands in for the
+ * simulator's Apple ID, and the dev API (`POST /v1/dev/auth/apple`, local only) mints a
+ * Supabase-shaped session for it, so the Apple button links, restores and merges like the real one.
+ */
+export class DevAppleSignIn implements AppleSignInProvider {
+  constructor(private readonly identity: DevIdentity = { email: 'apple.dev@smriti.test', name: 'Apple Dev' }) {}
+  async isAvailable() {
+    return Platform.OS === 'ios';
+  }
+  async signIn(nonce: Nonce) {
+    const { email, name } = this.identity;
+    return { provider: 'apple' as const, idToken: devIdToken({ email, name }), nonce: nonce.raw, fullName: name };
   }
 }
 

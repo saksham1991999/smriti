@@ -66,6 +66,7 @@ export const en = {
     trustNoAds: "No ads",
     floatPlant: "Your plant grows with every study day",
     floatRevise: "Quick Revision before a test",
+    mascotAlt: "Miso the cat waves hello while Bruno the puppy waits to start",
   },
   promises: {
     heading: "Four promises",

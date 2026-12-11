@@ -1,0 +1,649 @@
+{
+  "schema": "lesson@1",
+  "id": "geography.oceanography.coral-reefs:deep_dive",
+  "topic": "geography.oceanography.coral-reefs",
+  "mode": "deep_dive",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Britannica: Coral reef [facts.md S1]",
+      "url": "https://www.britannica.com/science/coral-reef",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "NOAA: What is coral bleaching [facts.md S2]",
+      "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "INCOIS: Coral reef [facts.md S3]",
+      "url": "https://www.incois.gov.in/site/services/coralReef.jsp",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A for 03-coral-reefs, written from facts.md rows F60001 to F60012 (no content.json exists). Run A has no question, mnemonic or cheat_sheet_ref cards (Run B adds them). No video card: youtube-upload-state.json has no row for this topic folder. Images: four Agnes images in the media request file, none approved; one image (reef scene) was rejected for pale coral and regenerated. Source checks: S1, S2 and S3 re-fetched 2026-11-08.",
+  "estimated_minutes": 21,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.oceanography.coral-reefs.reef-building.reef-structure",
+    "geography.oceanography.coral-reefs.reef-building.light-and-depth",
+    "geography.oceanography.coral-reefs.reef-building.temperature-and-salinity",
+    "geography.oceanography.coral-reefs.reef-building.zooxanthellae",
+    "geography.oceanography.coral-reefs.reef-types.fringing-reef",
+    "geography.oceanography.coral-reefs.reef-types.barrier-reef",
+    "geography.oceanography.coral-reefs.reef-types.atoll",
+    "geography.oceanography.coral-reefs.reef-types.darwin-sequence",
+    "geography.oceanography.coral-reefs.reef-types.patch-reef",
+    "geography.oceanography.coral-reefs.bleaching.bleaching-process",
+    "geography.oceanography.coral-reefs.bleaching.bleached-not-dead",
+    "geography.oceanography.coral-reefs.bleaching.bleaching-triggers",
+    "geography.oceanography.coral-reefs.india.india-reef-areas",
+    "geography.oceanography.coral-reefs.india.incois-monitoring",
+    "geography.oceanography.coral-reefs.india.reef-diversity"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Built by animals",
+        "hi": "जीवों द्वारा बनी"
+      },
+      "subtopic": "geography.oceanography.coral-reefs.reef-building",
+      "card_ids": [
+        "geography.oceanography.coral-reefs:dd:01",
+        "geography.oceanography.coral-reefs:dd:02",
+        "geography.oceanography.coral-reefs:dd:03",
+        "geography.oceanography.coral-reefs:dd:04",
+        "geography.oceanography.coral-reefs:dd:05",
+        "geography.oceanography.coral-reefs:dd:06"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Three types, one story",
+        "hi": "तीन प्रकार, एक कहानी"
+      },
+      "subtopic": "geography.oceanography.coral-reefs.reef-types",
+      "card_ids": [
+        "geography.oceanography.coral-reefs:dd:07",
+        "geography.oceanography.coral-reefs:dd:08",
+        "geography.oceanography.coral-reefs:dd:09",
+        "geography.oceanography.coral-reefs:dd:10",
+        "geography.oceanography.coral-reefs:dd:11",
+        "geography.oceanography.coral-reefs:dd:12",
+        "geography.oceanography.coral-reefs:dd:13"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Bleaching",
+        "hi": "विरंजन"
+      },
+      "subtopic": "geography.oceanography.coral-reefs.bleaching",
+      "card_ids": [
+        "geography.oceanography.coral-reefs:dd:14",
+        "geography.oceanography.coral-reefs:dd:15",
+        "geography.oceanography.coral-reefs:dd:16",
+        "geography.oceanography.coral-reefs:dd:17",
+        "geography.oceanography.coral-reefs:dd:18"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Reefs in India",
+        "hi": "भारत की भित्तियाँ"
+      },
+      "subtopic": "geography.oceanography.coral-reefs.india",
+      "card_ids": [
+        "geography.oceanography.coral-reefs:dd:19",
+        "geography.oceanography.coral-reefs:dd:20",
+        "geography.oceanography.coral-reefs:dd:21",
+        "geography.oceanography.coral-reefs:dd:22"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.oceanography.coral-reefs:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-building.reef-structure"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A reef built by animals",
+        "hi": "जीवों द्वारा बनी भित्ति"
+      },
+      "body": {
+        "en": "A coral reef is built by living animals. Each coral is a colony of polyps, and each colony lays down a skeleton of calcium carbonate.",
+        "hi": "प्रवाल भित्ति जीवित जीवों द्वारा बनती है। हर प्रवाल पॉलिप (polyp) समूह की एक कॉलोनी है, और हर कॉलोनी कैल्शियम कार्बोनेट का कंकाल बनाती है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Coral reef [facts.md S1]",
+        "url": "https://www.britannica.com/science/coral-reef",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-building.reef-structure"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The limestone ridge",
+        "hi": "चूना-पत्थर की कटक"
+      },
+      "body": {
+        "en": "The skeletons are made of calcium carbonate, so the reef is built of limestone.\n\nCoralline algae and other organisms bind the rubble together into one ridge.",
+        "hi": "कंकाल कैल्शियम कार्बोनेट से बने हैं, इसलिए भित्ति चूना-पत्थर से बनती है।\n\nकोरलीन शैवाल (coralline algae) और अन्य जीव मलबे को एक कटक में जोड़ते हैं।"
+      },
+      "media": "img.coral.reef-cross-section",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Coral reef [facts.md S1]",
+        "url": "https://www.britannica.com/science/coral-reef",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-building.light-and-depth"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Shallow, sunlit, and to about 40 m",
+        "hi": "उथला, धूप वाला, लगभग 40 मीटर तक"
+      },
+      "body": {
+        "en": "Reef corals grow best from the low water mark down to about 11 m. They can still build reefs to about 40 m.\n\nThey need light, because the algae in their tissue supply much of their food.",
+        "hi": "प्रवाल भित्ति के प्रवाल निम्न-जल चिह्न से लगभग 11 मीटर तक सबसे अच्छे बढ़ते हैं। वे लगभग 40 मीटर तक भी भित्ति बना सकते हैं।\n\nउन्हें प्रकाश चाहिए, क्योंकि उनके ऊतक में रहने वाले शैवाल उनके भोजन का बड़ा हिस्सा देते हैं।"
+      },
+      "media": "img.coral.reef-scene",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Coral reef [facts.md S1]",
+        "url": "https://www.britannica.com/science/coral-reef",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-building.temperature-and-salinity"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Warm, normal salt, and a winter floor",
+        "hi": "गर्म, सामान्य लवणता, और शीत की निचली सीमा"
+      },
+      "body": {
+        "en": "Reef corals need normal salinity and warm water. The preferred annual maximum is between 22 °C and 28 °C.\n\nReef building continues where the winter minimum is not below 15 °C.",
+        "hi": "प्रवाल भित्ति के प्रवाल सामान्य लवणता और गर्म जल चाहते हैं। पसंदीदा वार्षिक अधिकतम तापमान 22 °C और 28 °C के बीच है।\n\nजहाँ शीत ऋतु का न्यूनतम तापमान 15 °C से नीचे नहीं जाता, वहाँ भित्ति निर्माण जारी रहता है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Coral reef [facts.md S1]",
+        "url": "https://www.britannica.com/science/coral-reef",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.coral.reef-scene"
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-building.zooxanthellae"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The algae inside the coral",
+        "hi": "प्रवाल के भीतर के शैवाल"
+      },
+      "body": {
+        "en": "Zooxanthellae are symbiotic algae that live inside coral tissue. They give the coral its colour and supply much of its food.",
+        "hi": "ज़ूज़ैंथेली (zooxanthellae) प्रवाल के ऊतक में रहने वाले सहजीवी शैवाल हैं। वे प्रवाल को उसका रंग देते हैं और उसके भोजन का बड़ा हिस्सा देते हैं।"
+      },
+      "media": "img.coral.reef-cross-section",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Coral reef [facts.md S1]",
+        "url": "https://www.britannica.com/science/coral-reef",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:06",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-building.reef-structure",
+        "geography.oceanography.coral-reefs.reef-building.light-and-depth",
+        "geography.oceanography.coral-reefs.reef-building.temperature-and-salinity",
+        "geography.oceanography.coral-reefs.reef-building.zooxanthellae"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Reef: a limestone ridge built by coral colonies.",
+          "hi": "भित्ति: प्रवाल कॉलोनियों की बनाई चूना-पत्थर कटक।"
+        },
+        {
+          "en": "Corals need shallow sunlit water; reefs go to about 40 m.",
+          "hi": "प्रवाल को उथला धूप वाला जल चाहिए; भित्तियाँ लगभग 40 मीटर तक।"
+        },
+        {
+          "en": "Annual maximum 22 to 28 °C; winter minimum not below 15 °C.",
+          "hi": "वार्षिक अधिकतम 22 से 28 °C; शीत का न्यूनतम 15 °C से नीचे नहीं।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Coral reef [facts.md S1]",
+        "url": "https://www.britannica.com/science/coral-reef",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:07",
+      "type": "story",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-types.fringing-reef"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "An island that sank",
+        "hi": "एक द्वीप जो डूब गया"
+      },
+      "body": {
+        "en": "An atoll is a ring of reef around a lagoon, with no island in the middle. Charles Darwin asked how it got that way, and in 1842 he gave an answer.",
+        "hi": "एटॉल (atoll) एक भित्ति-वलय है, जिसके बीच लैगून है और कोई द्वीप नहीं है। चार्ल्स डार्विन ने पूछा कि यह ऐसा कैसे बना, और 1842 में उन्होंने उत्तर दिया।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Coral reef [facts.md S1]",
+        "url": "https://www.britannica.com/science/coral-reef",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-types.fringing-reef"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Fringing: the reef on the shore",
+        "hi": "तटीय: तट पर भित्ति"
+      },
+      "body": {
+        "en": "A fringing reef skirts the shore of a landmass directly. It is the first stage.",
+        "hi": "तटीय भित्ति (fringing reef) किसी भू-भाग के तट से सीधे सटी रहती है। यह पहला चरण है।"
+      },
+      "media": "img.coral.three-reef-stages",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Coral reef [facts.md S1]",
+        "url": "https://www.britannica.com/science/coral-reef",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-types.barrier-reef"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Barrier: a lagoon opens up",
+        "hi": "अवरोधक: लैगून खुल जाता है"
+      },
+      "body": {
+        "en": "A barrier reef lies several kilometres offshore, separated from the land by a lagoon or channel. It is the second stage.",
+        "hi": "अवरोधक भित्ति (barrier reef) तट से कई किलोमीटर दूर होती है और भूमि से एक लैगून या जलमार्ग द्वारा अलग रहती है। यह दूसरा चरण है।"
+      },
+      "media": "img.coral.three-reef-stages",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Coral reef [facts.md S1]",
+        "url": "https://www.britannica.com/science/coral-reef",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-types.atoll"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Atoll: the ring without the island",
+        "hi": "एटॉल: बिना द्वीप का वलय"
+      },
+      "body": {
+        "en": "An atoll is a ring of reef around a lagoon, with no central landmass. It is the last stage.",
+        "hi": "एटॉल (atoll) एक लैगून के चारों ओर भित्ति का वलय है, जिसके बीच कोई भू-भाग नहीं है। यह अंतिम चरण है।"
+      },
+      "media": "img.coral.three-reef-stages",
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Coral reef [facts.md S1]",
+        "url": "https://www.britannica.com/science/coral-reef",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-types.darwin-sequence"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Darwin's one-sequence answer",
+        "hi": "डार्विन का एक-क्रम वाला उत्तर"
+      },
+      "body": {
+        "en": "Darwin concluded in 1842 that the three types are one sequence. The island subsides while the reef grows upward, and a lagoon opens between the reef and the shore.\n\nOnce the island is gone, the ring stands alone as an atoll.\n\nSea-level rise also explains many reefs. So call Darwin's sequence the standard answer, not the only one.",
+        "hi": "डार्विन ने 1842 में निष्कर्ष निकाला कि तीनों प्रकार एक ही क्रम के चरण हैं। द्वीप धँसता है, जबकि भित्ति ऊपर बढ़ती है, और भित्ति व तट के बीच लैगून खुलता है।\n\nद्वीप पूरी तरह चला जाने पर भित्ति का वलय एटॉल के रूप में अकेला खड़ा रहता है।\n\nसमुद्र-स्तर में वृद्धि भी कई भित्तियों की व्याख्या करती है। इसलिए डार्विन के क्रम को मानक उत्तर कहें, एकमात्र नहीं।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Coral reef [facts.md S1]",
+        "url": "https://www.britannica.com/science/coral-reef",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.coral.three-reef-stages"
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-types.patch-reef"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The fourth form: patch reef",
+        "hi": "चौथा प्रकार: पैच भित्ति"
+      },
+      "body": {
+        "en": "A platform or patch reef is an irregular, tablelike or pinnacle growth. It sits inside a lagoon or stands apart from the other types.\n\nSome Indian books list it as a fourth type and others list three. A question that says three and one that says four can both be right.",
+        "hi": "प्लेटफ़ॉर्म या पैच भित्ति (platform or patch reef) एक अनियमित, मेज़ जैसी या शिखर-आकार की वृद्धि है। यह लैगून के भीतर होती है या बाकी प्रकारों से अलग खड़ी रहती है।\n\nकुछ भारतीय पुस्तकें इसे चौथा प्रकार गिनती हैं और अन्य तीन। \"तीन\" और \"चार\" कहने वाले दोनों प्रश्न सही हो सकते हैं।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Coral reef [facts.md S1]",
+        "url": "https://www.britannica.com/science/coral-reef",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.coral.reef-cross-section"
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:13",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-types.fringing-reef",
+        "geography.oceanography.coral-reefs.reef-types.barrier-reef",
+        "geography.oceanography.coral-reefs.reef-types.atoll",
+        "geography.oceanography.coral-reefs.reef-types.darwin-sequence",
+        "geography.oceanography.coral-reefs.reef-types.patch-reef"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Fringing: on the shore. Barrier: offshore, lagoon between. Atoll: ring, no island.",
+          "hi": "तटीय: तट पर। अवरोधक: दूर, बीच में लैगून। एटॉल: वलय, कोई द्वीप नहीं।"
+        },
+        {
+          "en": "Order: fringing, then barrier, then atoll.",
+          "hi": "क्रम: तटीय, फिर अवरोधक, फिर एटॉल।"
+        },
+        {
+          "en": "Fourth form: platform or patch reef.",
+          "hi": "चौथा प्रकार: प्लेटफ़ॉर्म या पैच भित्ति।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Coral reef [facts.md S1]",
+        "url": "https://www.britannica.com/science/coral-reef",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:14",
+      "type": "story",
+      "concepts": [
+        "geography.oceanography.coral-reefs.bleaching.bleaching-process"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Why the coral turns white",
+        "hi": "प्रवाल सफ़ेद क्यों होता है"
+      },
+      "body": {
+        "en": "A healthy coral gets its colour from the algae that live inside it. When the coral is stressed, it expels them, and the coral turns white. That is bleaching.",
+        "hi": "स्वस्थ प्रवाल को उसका रंग उसके भीतर रहने वाले शैवाल से मिलता है। तनाव में प्रवाल उन्हें बाहर निकाल देता है, और प्रवाल सफ़ेद हो जाता है। इसी को विरंजन (bleaching) कहते हैं।"
+      },
+      "media": "img.coral.bleaching-compare",
+      "source": {
+        "kind": "other",
+        "ref": "NOAA: What is coral bleaching [facts.md S2]",
+        "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.coral-reefs.bleaching.bleaching-process"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The main trigger: warm water",
+        "hi": "मुख्य कारण: गर्म जल"
+      },
+      "body": {
+        "en": "The chief trigger is water that is too warm. Too much light, dilution by runoff and exposure at extreme low tide can also cause it.",
+        "hi": "इसका मुख्य कारण अधिक गर्म जल है। अधिक प्रकाश, अपवाह से जल का पतला होना और अत्यधिक निम्न ज्वार पर हवा के संपर्क में आना भी इसे शुरू कर सकते हैं।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "NOAA: What is coral bleaching [facts.md S2]",
+        "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.coral.bleaching-compare"
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.coral-reefs.bleaching.bleached-not-dead"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Bleached is not dead",
+        "hi": "विरंजित का अर्थ मृत नहीं"
+      },
+      "body": {
+        "en": "A bleached coral is not dead. It stays alive and can recover if the stress passes.\n\nBut it loses its main food source and is more exposed to disease. If the algae loss continues, it dies.",
+        "hi": "विरंजित प्रवाल मृत नहीं है। वह जीवित रहता है और तनाव खत्म होने पर ठीक हो सकता है।\n\nपरंतु उसका मुख्य भोजन स्रोत खो जाता है और वह रोगों के प्रति अधिक संवेदनशील होता है। शैवाल की हानि जारी रहे, तो वह मर जाता है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "NOAA: What is coral bleaching [facts.md S2]",
+        "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.coral.bleaching-compare"
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.coral-reefs.bleaching.bleaching-triggers"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Stress, not only heat",
+        "hi": "केवल गर्मी नहीं, तनाव"
+      },
+      "body": {
+        "en": "Bleaching is a stress response, not a disease. Cold water, sediment and pollutants can also trigger it, not only warm water.",
+        "hi": "विरंजन तनाव की प्रतिक्रिया है, कोई रोग नहीं। गर्म जल के अलावा ठंडा जल, तलछट और प्रदूषक भी इसे पैदा कर सकते हैं।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "NOAA: What is coral bleaching [facts.md S2]",
+        "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.coral.bleaching-compare"
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:18",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.coral-reefs.bleaching.bleaching-process",
+        "geography.oceanography.coral-reefs.bleaching.bleached-not-dead",
+        "geography.oceanography.coral-reefs.bleaching.bleaching-triggers"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Bleaching: algae leave under stress; coral turns white.",
+          "hi": "विरंजन: तनाव में शैवाल निकलते हैं; प्रवाल सफ़ेद होता है।"
+        },
+        {
+          "en": "Bleached is not dead: it can recover if the stress passes.",
+          "hi": "विरंजित का अर्थ मृत नहीं: तनाव खत्म होने पर ठीक हो सकता है।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "NOAA: What is coral bleaching [facts.md S2]",
+        "url": "https://oceanservice.noaa.gov/facts/coral_bleach.html",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:19",
+      "type": "story",
+      "concepts": [
+        "geography.oceanography.coral-reefs.india.india-reef-areas"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Reefs on India's coasts",
+        "hi": "भारत के तटों पर भित्तियाँ"
+      },
+      "body": {
+        "en": "India's reefs lie in five areas: the Gulf of Kutch, the Gulf of Mannar, the Andaman and Nicobar Islands, Lakshadweep and Malvan.",
+        "hi": "भारत की भित्तियाँ पाँच क्षेत्रों में हैं: कच्छ की खाड़ी (Gulf of Kutch), मन्नार की खाड़ी (Gulf of Mannar), अंडमान और निकोबार द्वीप समूह, लक्षद्वीप और मालवण।"
+      },
+      "media": "img.coral.reef-scene",
+      "source": {
+        "kind": "other",
+        "ref": "INCOIS: Coral reef [facts.md S3]",
+        "url": "https://www.incois.gov.in/site/services/coralReef.jsp",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:20",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.coral-reefs.india.reef-diversity"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Reefs are the sea's rainforest",
+        "hi": "भित्तियाँ समुद्र के वर्षावन हैं"
+      },
+      "body": {
+        "en": "Coral reefs are the marine counterpart of the tropical rainforest in species diversity and biological productivity. A bleached reef is therefore an economic loss as well as a biological one.\n\nTheir annual growth bands also record past sea temperature.",
+        "hi": "प्रवाल भित्तियाँ जाति-विविधता और जैविक उत्पादकता में उष्णकटिबंधीय वर्षावन के समुद्री समकक्ष हैं। इसलिए विरंजित भित्ति जैविक के साथ-साथ आर्थिक हानि भी है।\n\nउनकी वार्षिक परतें भी अतीत के समुद्री तापमान का रिकॉर्ड रखती हैं।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "INCOIS: Coral reef [facts.md S3]",
+        "url": "https://www.incois.gov.in/site/services/coralReef.jsp",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.coral.reef-scene"
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:21",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.coral-reefs.india.incois-monitoring"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "INCOIS watches the reefs",
+        "hi": "INCOIS भित्तियों पर नज़र रखता है"
+      },
+      "body": {
+        "en": "INCOIS, the Indian National Centre for Ocean Information Services, maps Indian reefs from satellite images. It issues reef health bulletins and an early warning on coral bleaching.",
+        "hi": "INCOIS (भारतीय राष्ट्रीय महासागर सूचना सेवा केंद्र) उपग्रह चित्रों से भारतीय भित्तियों का मानचित्रण करता है। यह भित्ति स्वास्थ्य बुलेटिन जारी करता है और प्रवाल विरंजन की पूर्व चेतावनी देता है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "INCOIS: Coral reef [facts.md S3]",
+        "url": "https://www.incois.gov.in/site/services/coralReef.jsp",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.coral.reef-scene"
+    },
+    {
+      "id": "geography.oceanography.coral-reefs:dd:22",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.coral-reefs.india.india-reef-areas",
+        "geography.oceanography.coral-reefs.india.incois-monitoring",
+        "geography.oceanography.coral-reefs.india.reef-diversity"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Five Indian reef areas, two of them gulfs.",
+          "hi": "भारत के पाँच भित्ति क्षेत्र, जिनमें दो खाड़ियाँ हैं।"
+        },
+        {
+          "en": "INCOIS: reef maps, health bulletins, bleaching early warning.",
+          "hi": "INCOIS: भित्ति मानचित्र, स्वास्थ्य बुलेटिन, विरंजन की पूर्व चेतावनी।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "INCOIS: Coral reef [facts.md S3]",
+        "url": "https://www.incois.gov.in/site/services/coralReef.jsp",
+        "retrieved": "2026-11-08"
+      }
+    }
+  ]
+}

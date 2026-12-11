@@ -16,6 +16,7 @@ from smriti_api.core.config import Settings
 from smriti_api.core.deps import AppServices
 from smriti_api.main import create_app
 from smriti_api.services.app_config import load_variant_files
+from smriti_api.services.catalog import resolve_local_file
 
 I18N = json.dumps({"en": "Placeholder", "hi": "प्लेसहोल्डर"})
 
@@ -126,7 +127,7 @@ async def test_catalogue(client: httpx.AsyncClient, catalogue: None) -> None:
     subjects = (await client.get("/v1/catalog/subjects", params={"exam": "jee-main-2027"})).json()
     assert [s["id"] for s in subjects] == ["test-subj"]
     assert subjects[0]["chapter_count"] == 1
-    assert (await client.get("/v1/catalog/subjects", params={"exam": "neet-ug-2027"})).json() == []
+    assert (await client.get("/v1/catalog/subjects", params={"exam": "neet-ug-2026"})).json() == []
     assert (await client.get("/v1/catalog/subjects", params={"exam": "nope"})).status_code == 404
 
     chapter = (await client.get("/v1/catalog/chapters/test-ch")).json()
@@ -155,8 +156,8 @@ async def test_manifest(client: httpx.AsyncClient, catalogue: None) -> None:
 async def test_local_content_files(tmp_path: Path, services: AppServices) -> None:
     (tmp_path / "bundles").mkdir()
     (tmp_path / "bundles" / "abc.json").write_text('{"cards": []}')
-    (tmp_path / "manifests" / "neet-ug-2027").mkdir(parents=True)
-    (tmp_path / "manifests" / "neet-ug-2027" / "en.json").write_text(
+    (tmp_path / "manifests").mkdir()
+    (tmp_path / "manifests" / "neet-ug-2026.en.json").write_text(
         '{"version": 3, "hash": "h3", "bundles": []}'
     )
     (tmp_path.parent / "secret.txt").write_text("no")
@@ -171,7 +172,7 @@ async def test_local_content_files(tmp_path: Path, services: AppServices) -> Non
         assert (
             await c.get("/v1/content/files/bundles/%2e%2e/%2e%2e/secret.txt")
         ).status_code == 404
-        m = (await c.get("/v1/content/manifest", params={"exam": "neet-ug-2027"})).json()
+        m = (await c.get("/v1/content/manifest", params={"exam": "neet-ug-2026"})).json()
         assert m["manifest"]["hash"] == "h3"
         assert m["version"] == 3
         assert m["base_url"] == "http://t/v1/content/files"
@@ -192,3 +193,21 @@ async def test_dev_auth_is_not_mounted_outside_local(services: AppServices) -> N
     app = create_app(Settings(app_env="production", dev_jwt_secret=""), services)
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
         assert (await c.post("/v1/dev/auth/anonymous")).status_code == 404
+
+
+def test_local_sim_files_come_from_the_cdn_root(tmp_path: Path) -> None:
+    settings = Settings(content_local_dir=str(tmp_path), cdn_base_url="https://cdn.test/")
+    assert (
+        resolve_local_file(settings, "sims/fx-sim/1/index.html")
+        == "https://cdn.test/sims/fx-sim/1/index.html"
+    )
+    assert resolve_local_file(settings, "bundles/abc.json") == "https://cdn.test/c/bundles/abc.json"
+
+
+def test_local_ai_provider_is_fake_unless_a_value_is_named(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv("AI_PROVIDER", raising=False)
+    assert Settings(_env_file=None, app_env="local").ai_provider == "fake"
+    assert Settings(_env_file=None, app_env="local", ai_provider="").ai_provider == "fake"
+    assert Settings(_env_file=None, app_env="local", ai_provider="agnes").ai_provider == "agnes"

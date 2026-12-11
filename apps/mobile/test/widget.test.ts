@@ -45,7 +45,7 @@ function input(over: Partial<WidgetSnapshotInput> = {}): WidgetSnapshotInput {
     dueCards: 5,
     planItems: [
       { title: 'Kinematics', subject_family: 'physics', minutes: 6, deep_link: '/lesson/phy-kinematics' },
-      { title: 'Reviews', subject_family: 'memory', minutes: 4, deep_link: '/memory' },
+      { title: 'Reviews', subject_family: 'memory', minutes: 4, deep_link: '/review' },
     ],
     exam: { name: 'JEE Main', target_date: '2027-01-21', date_precision: 'day' },
     quietStart: '22:00',
@@ -101,7 +101,7 @@ describe('buildWidgetPayload', () => {
       rescue: 'smriti-jee://memory',
       review: 'smriti-jee://memory',
       home: 'smriti-jee://learn',
-      items: ['smriti-jee://lesson/phy-kinematics', 'smriti-jee://memory'],
+      items: ['smriti-jee://lesson/phy-kinematics', 'smriti-jee://review'],
     });
     expect(p.images.plant).toEqual({
       thriving: 'plant-sapling',
@@ -286,7 +286,9 @@ describe('SmritiApp.writeWidget', () => {
   });
 
   it("writes the pet state, today's due cards and plan, and clears on sign-out", async () => {
-    const { app } = createTestApp({ variant: 'all' });
+    const { app, fake } = createTestApp({ variant: 'all' });
+    // The server has no plan items, so the widget shows the device plan (HOME-02's empty-server state).
+    fake.features.plan.empty = true;
     await app.boot();
     await app.ensureSession();
     await app.chooseLocale('en');
@@ -304,7 +306,7 @@ describe('SmritiApp.writeWidget', () => {
     const snapshot = (await app.widget.read())!;
     expect(snapshot.pet?.state).toBe('sleepy');
     expect(snapshot.due_cards).toBe(2);
-    expect(snapshot.plan_items[0]).toEqual({ title: 'Review 2 cards', subject_family: 'memory', minutes: 1, deep_link: '/memory' });
+    expect(snapshot.plan_items[0]).toEqual({ title: 'Review 2 cards', subject_family: 'memory', minutes: 1, deep_link: '/review' });
     expect(snapshot.plan_items[1]?.deep_link).toMatch(/^\/lesson\//);
     expect(snapshot.plan_items[1]?.title).toMatch(/^Learn /);
     expect(snapshot.exam).toBeNull();

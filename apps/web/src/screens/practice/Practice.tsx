@@ -5,7 +5,7 @@
  * `practice`; the session ends with `practice_session_completed`.
  */
 import { useMemo, useRef, useState } from "react";
-import { useNavigate, useParams } from "@tanstack/react-router";
+import { useNavigate, useParams, useSearch } from "@tanstack/react-router";
 import { practiceQuota, sizePracticeSession, type Quota } from "@smriti/app-core";
 import { useAppStore } from "@smriti/app-core/react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -14,7 +14,8 @@ import { PlayerProvider, QuestionView, RichText, canSubmit, contentUrl, initialD
 import { Banner, Button, Card, IconButton, Chip, Dialog, Icon, LimitMeter, PetLine, ProgressBar, StatTile, Text, TopBar } from "@smriti/ui-web";
 import { TutorButton } from "../tutor/TutorButton";
 import { useServices } from "../../boot/context";
-import { findTopic, useBundle, useCatalog, type CatalogTopic } from "../../lib/content";
+import { findTopic, useBundle, useBundles, useCatalog, type CatalogTopic } from "../../lib/content";
+import { useF1Text } from "../../lib/f1";
 import { useTodayMinutes } from "../../lib/daily";
 import { toast } from "../../lib/toast";
 import { useDailyChallenge } from "../../lib/challenge";
@@ -25,6 +26,8 @@ import { useOnline } from "../../lib/network";
 import { completeServerSession, startServerSession, submitServerAnswer, usePracticeLimits, useWeakSpots } from "../../lib/practice";
 import { useIsPro } from "../../lib/pro";
 import { LoadError, NotFound, RouteLoading } from "../../shell/States";
+import { useAgeBand } from "../../components/SignIn";
+import { aiText } from "../ai/pending";
 
 /** Today's practice quota from the server (`/v1/practice/limits`); the flag defaults until it answers. */
 function useQuota(): Quota {
@@ -49,6 +52,10 @@ export function PracticeHub() {
   const catalog = useCatalog();
   const online = useOnline();
   const pet = useAppStore((x) => x.pet);
+  const band = useAgeBand();
+  const s = useServices();
+  // PRC-01 "Snap a doubt": AI-16 for Pro, AI-07 for free (the route decides); hidden for under-13s.
+  const snap = s.flags.get("feature.photo_doubt") && band !== "u10" && band !== "10_12";
   const quota = useQuota();
   const exam = useProfileIds()[0] ?? null;
   const weak = useWeakSpots(exam);
@@ -102,7 +109,7 @@ export function PracticeHub() {
             </Text>
             <ul className="m-0 flex list-none flex-col gap-3 p-0">
               {spots.map((w) => (
-                <li key={w.concept_id} className="flex items-center gap-3 border-t border-hairline pt-3 first:border-t-0 first:pt-0">
+                <li key={w.concept_id} className="flex items-center gap-3 border-t border-line pt-3 first:border-t-0 first:pt-0">
                   <span className="flex min-w-0 flex-1 flex-col">
                     <Text variant="caption" tone="muted">
                       {pick(w.topic_name)}
@@ -147,6 +154,20 @@ export function PracticeHub() {
           ))}
         </div>
       </section>
+      {snap && (
+        <Card onPress={() => void navigate({ to: "/tutor/photo" })} testID="snap-doubt">
+          <span className="flex items-center gap-3">
+            <Icon name="Camera" color="primary" />
+            <span className="flex min-w-0 flex-1 flex-col">
+              <Text variant="heading">{t("practice:PRC-01.snap_a_doubt")}</Text>
+              <Text variant="caption" tone="muted">
+                {t("practice:PRC-01.snap_caption")}
+              </Text>
+            </span>
+            <Icon name="CaretRight" color="inkMuted" />
+          </span>
+        </Card>
+      )}
       <Card onPress={() => void navigate({ to: "/practice/mocks" })} testID="mock-tile">
         <span className="flex items-center gap-3">
           <Icon name="Timer" color="primary" />
@@ -203,11 +224,24 @@ interface Answered {
 
 export function Drill() {
   const { topicId } = useParams({ strict: false }) as { topicId: string };
+  // AI-19 "Similar questions": a fixed set of ids instead of the whole topic (PRC-03 scope row).
+  // A planned drill (HOME-02) carries its concept ids and question count in the same search.
+  const search = useSearch({ strict: false }) as { questions?: string; concepts?: string; count?: number };
+  const fixed = search.questions?.split(",").filter(Boolean) ?? null;
+  const planned = search.concepts?.split(",").filter(Boolean) ?? [];
   const s = useServices();
   const { t } = useI18n();
   const navigate = useNavigate();
   const catalog = useCatalog();
   const bundle = useBundle(topicId, "practice");
+  // A fixed set can span topics (a chapter's PYQs): ids are `q.<topic>.<n>`, so load each topic's bundle.
+  const otherTopics = useMemo(
+    () => [...new Set((fixed ?? []).map((id) => (id.startsWith("q.") ? id.slice(2, id.lastIndexOf(".")) : "")))].filter((x) => x && x !== topicId),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [fixed?.join(","), topicId],
+  );
+  const others = useBundles(otherTopics, "practice");
+  const f1 = useF1Text();
   const online = useOnline();
   const quota = useQuota();
   const [phase, setPhase] = useState<"setup" | "run" | "done">("setup");
@@ -225,24 +259,41 @@ export function Drill() {
   const opened = useRef(0);
 
   const loc = catalog.subjects.length ? findTopic(catalog.subjects, topicId) : null;
+  // The topic's bundle with the other topics' questions, maths and media merged in (as lib/checks.ts).
+  const merged = useMemo(() => {
+    const first = bundle.data?.bundle;
+    if (!first || !others.bundles.length) return first;
+    const out = { ...first, math: { ...first.math }, media: { ...first.media }, questions: { ...first.questions } };
+    for (const x of others.bundles) {
+      Object.assign(out.math, x.math);
+      Object.assign(out.media, x.media);
+      Object.assign(out.questions, x.questions);
+    }
+    return out;
+  }, [bundle.data, others.bundles]);
   const questions = useMemo(() => {
-    const b = bundle.data?.bundle;
-    if (!b) return [] as AnyQuestion[];
-    return Object.values(b.questions).filter((q): q is AnyQuestion => q.type !== "paragraph");
-  }, [bundle.data]);
+    if (!merged) return [] as AnyQuestion[];
+    const all = Object.values(merged.questions).filter((q): q is AnyQuestion => q.type !== "paragraph" && (!fixed || fixed.includes(q.id)));
+    // A fixed set keeps the order it was given in.
+    return fixed ? all.sort((a, b) => fixed.indexOf(a.id) - fixed.indexOf(b.id)) : all;
+    // `fixed` comes from the URL, so its text is the dependency.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [merged, fixed?.join(",")]);
+  // Past-paper questions only (PRC-07 by topic): the session goes to the server as a PYQ set.
+  const pyq = !!fixed && questions.length > 0 && questions.every((q) => q.source === "pyq");
 
   if (catalog.isError || bundle.isError) return <LoadError onRetry={() => void (catalog.isError ? catalog.refetch() : bundle.refetch())} />;
-  if (catalog.isPending || (bundle.isPending && bundle.fetchStatus !== "idle")) return <RouteLoading />;
-  if (!loc || !bundle.data) return <NotFound />;
-  const b = bundle.data.bundle;
+  if (catalog.isPending || (bundle.isPending && bundle.fetchStatus !== "idle") || others.pending) return <RouteLoading />;
+  if (!loc || !bundle.data || !merged) return <NotFound />;
+  const b = merged;
   const back = () => void navigate({ to: "/practice" });
-  const size = sizePracticeSession(questions.length, quota);
+  const size = sizePracticeSession(search.count ?? questions.length, quota);
 
   const start = async () => {
     sessionId.current = s.newId();
     // The server runs every drill (`/v1/practice/sessions`): it picks the questions, checks the
     // answers and counts the free quota. The bundle on the device only renders them.
-    const server = await startServerSession(s, { sessionId: sessionId.current, topicId, count: size, exam: s.store.getState().profile?.exam_profile_ids[0] ?? null });
+    const server = await startServerSession(s, { sessionId: sessionId.current, topicId, count: size, exam: s.store.getState().profile?.exam_profile_ids[0] ?? null, conceptIds: planned, questionIds: fixed ? questions.map((q) => q.id) : undefined, source: pyq ? "pyq" : undefined });
     const known = new Set(questions.map((q) => q.id));
     const ids = server ? server.questions.map((q) => q.question_id).filter((id) => known.has(id)) : [];
     if (!server || ids.length === 0) {
@@ -260,13 +311,14 @@ export function Drill() {
     setDraft(initialDraft(questions.find((q) => q.id === ids[0]) ?? null));
     setResult(null);
     setPhase("run");
-    s.analytics.track("drill_started", { session_id: sessionId.current, scope: "topic", concept_count: 0, question_count: ids.length, difficulty_mode: "adaptive", timed: false, feedback_mode: "after_each" });
+    s.analytics.track("drill_started", { session_id: sessionId.current, scope: planned.length ? "concepts" : "topic", concept_count: planned.length, question_count: ids.length, difficulty_mode: "adaptive", timed: false, feedback_mode: "after_each" });
   };
 
   const finish = async (endedBy: "finished" | "closed", list: Answered[]) => {
     const correct = list.filter((a) => a.correct).length;
     const ms = Date.now() - started.current;
     await completeServerSession(s, sessionId.current, endedBy);
+    if (list.length) void s.planStore.getState().markDoneLocal("drill");
     void queryClient.invalidateQueries({ queryKey: ["practice"] });
     s.analytics.track("drill_completed", { session_id: sessionId.current, answered: list.length, correct, duration_ms: ms, ended_by: endedBy, free_cap: quota.unlimited ? "none" : String(quota.limit) });
   };
@@ -283,7 +335,7 @@ export function Drill() {
                 {loc.subject.name} · {loc.chapter.name}
               </Text>
               <Text variant="heading" heading as="h1">
-                {t("practice:PRC-03.scope_topic", { topic_title: loc.topic.name })}
+                {pyq ? f1("PRC-03.pyq_n", { n: questions.length }) : fixed ? aiText(locale, "AI-19.similar_n", { n: questions.length }) : t("practice:PRC-03.scope_topic", { topic_title: loc.topic.name })}
               </Text>
               <Text variant="caption" tone="muted">
                 {t("practice:MOCK-01.questions_fact", { question_count: size })} · {t("practice:PRC-03.untimed")} · {t("practice:PRC-03.after_each")}
@@ -412,7 +464,7 @@ export function Drill() {
           )}
         </PlayerProvider>
       </main>
-      <footer className="fixed inset-x-0 bottom-0 border-t border-hairline bg-surface px-4 py-3">
+      <footer className="fixed inset-x-0 bottom-0 border-t border-line bg-surface px-4 py-3">
         <div className="mx-auto max-w-[720px]">
           {result ? (
             <Button label={last ? t("practice:PRC-05.see_summary") : t("practice:PRC-05.next")} onPress={() => void next()} testID="drill-next" />

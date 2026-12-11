@@ -1,0 +1,129 @@
+{
+  "schema": "cheat_sheet@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 2 National Income Accounting [facts.md S1]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S2]",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI press note, Provisional Estimates of GDP for 2025-26, 5 Jun 2026 [facts.md S3]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "dataset",
+      "ref": "World Bank country income classifications, FY2026 [facts.md S4]",
+      "url": "https://datahelpdesk.worldbank.org",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Cheat sheet for this topic. Hindi written for this file.",
+  "id": "cs.economy.national-income-indicators.growth-per-capita",
+  "scope": "topic",
+  "topic": "economy.national-income-indicators.growth-per-capita",
+  "title": {
+    "en": "Growth Rate and Per-Capita Income",
+    "hi": "वृद्धि दर और प्रति व्यक्ति आय"
+  },
+  "concepts": [
+    "economy.national-income-indicators.growth-per-capita.growth.growth-rate",
+    "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income",
+    "economy.national-income-indicators.growth-per-capita.population-link.population-trap",
+    "economy.national-income-indicators.growth-per-capita.development.growth-vs-development"
+  ],
+  "key_ideas": [
+    {
+      "en": "Growth uses real GDP. Price rises are removed.",
+      "hi": "वृद्धि वास्तविक GDP से मापी जाती है। कीमत-वृद्धि हटती है।"
+    },
+    {
+      "en": "Per capita = national income ÷ population. It is an average.",
+      "hi": "प्रति व्यक्ति = राष्ट्रीय आय ÷ जनसंख्या। यह एक औसत है।"
+    },
+    {
+      "en": "Growth is output. Development is living standards.",
+      "hi": "वृद्धि उत्पादन है। विकास जीवन स्तर है।"
+    }
+  ],
+  "formulas": [
+    {
+      "name": {
+        "en": "Growth rate",
+        "hi": "वृद्धि दर"
+      },
+      "latex": "g = (Y_t - Y_{t-1}) / Y_{t-1} × 100",
+      "concept": "economy.national-income-indicators.growth-per-capita.growth.growth-rate"
+    },
+    {
+      "name": {
+        "en": "Per capita income",
+        "hi": "प्रति व्यक्ति आय"
+      },
+      "latex": "Per capita income = NNI / Population",
+      "concept": "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income"
+    },
+    {
+      "name": {
+        "en": "Per capita growth",
+        "hi": "प्रति व्यक्ति वृद्धि"
+      },
+      "latex": "g_pc ≈ g_NI - g_pop",
+      "concept": "economy.national-income-indicators.growth-per-capita.population-link.population-trap"
+    }
+  ],
+  "mnemonics": [
+    {
+      "en": "m.economy.national-income-indicators.growth-per-capita.growth.growth-rate.1",
+      "hi": "m.economy.national-income-indicators.growth-per-capita.growth.growth-rate.2"
+    },
+    {
+      "en": "m.economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income.1",
+      "hi": "m.economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income.2"
+    }
+  ],
+  "traps": [
+    {
+      "mistake": {
+        "en": "Use nominal GDP for growth.",
+        "hi": "वृद्धि के लिए नॉमिनल GDP लेना।"
+      },
+      "correct": {
+        "en": "Use real GDP.",
+        "hi": "वास्तविक GDP लें।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "Read national income growth as per capita growth.",
+        "hi": "राष्ट्रीय आय वृद्धि को प्रति व्यक्ति वृद्धि मानना।"
+      },
+      "correct": {
+        "en": "Subtract population growth.",
+        "hi": "जनसंख्या वृद्धि घटाएँ।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "Mix old and new per capita series.",
+        "hi": "पुरानी और नई प्रति व्यक्ति शृंखला मिलाना।"
+      },
+      "correct": {
+        "en": "Use the 2022-23 series only.",
+        "hi": "केवल 2022-23 शृंखला लें।"
+      }
+    }
+  ]
+}

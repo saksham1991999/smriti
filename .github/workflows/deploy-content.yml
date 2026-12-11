@@ -7,8 +7,10 @@
 #      built, their media must all be approved, and an empty gate refuses to publish. Staging
 #      publishes everything, with media that is not approved yet shipped as unavailable.
 #   2. python -m smriti_worker.content_apply: metadata.sql and the card index, on DATABASE_URL.
-#   3. sims/*: built and synced to the assets bucket under sims/, which the CDN serves with
-#      Cross-Origin-Resource-Policy: cross-origin (EXPO_PUBLIC_SIM_BASE_URL=https://cdn.<domain>/sims).
+#   3. sims/*: built and synced to the assets bucket as sims/{id}/{version}/ plus sims/index.json
+#      (TRD §7.3), which the CDN serves with Cross-Origin-Resource-Policy: cross-origin
+#      (EXPO_PUBLIC_SIM_BASE_URL=https://cdn.<domain>/sims). Old versions stay: installed apps name
+#      the version they were built with.
 # Release order: the backend deploy migrates the schema; run this after it when a release has both.
 # Skips (with a notice) while the environment lacks the R2 or database secrets.
 name: Deploy content
@@ -119,7 +121,8 @@ jobs:
 
       - name: Build sims
         if: steps.secrets.outputs.ready == 'true'
-        # The web app's copy step builds every sim, checks its licence, and writes sims/index.json.
+        # The web app's copy step builds every sim, checks its licence, and writes
+        # apps/web/public/sims/{id}/{version}/ and sims/index.json (the layout phones and the web read).
         run: node apps/web/scripts/copy-sims.mjs
 
       - name: Sync sims to R2
@@ -133,12 +136,11 @@ jobs:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
         run: |
           endpoint="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
-          # Vite's hashed sim assets never change: cache them for a year.
+          # Sim file names are not hashed (assets/sim.js), and a sim fixed without a version bump
+          # keeps its folder, so every sim file gets 5 minutes, never `immutable`. No --delete:
+          # older versions stay for the app builds that name them.
           aws s3 sync apps/web/public/sims "s3://${R2_BUCKET_ASSETS}/sims" --endpoint-url "$endpoint" \
-            --exclude "*" --include "*/assets/*" --cache-control "public, max-age=31536000, immutable" --only-show-errors
-          # index.html, index.json and other unhashed files change in place: 5 minutes.
-          aws s3 sync apps/web/public/sims "s3://${R2_BUCKET_ASSETS}/sims" --endpoint-url "$endpoint" \
-            --exclude "*/assets/*" --cache-control "public, max-age=300" --only-show-errors
+            --cache-control "public, max-age=300" --only-show-errors
 
       - name: Report
         if: always() && steps.secrets.outputs.ready == 'true'

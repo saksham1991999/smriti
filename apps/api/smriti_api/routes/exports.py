@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import mimetypes
 import uuid
 from typing import Annotated, Literal
 
@@ -40,6 +41,27 @@ async def create_pdf(
     )
 
 
+@router.post(
+    "/exports/data",
+    response_model=x.ExportOut,
+    status_code=202,
+    summary="Make a machine-readable copy of your data (DPDP); ready later (export_ready)",
+)
+async def create_data_export(
+    services: Services, auth: CurrentUser, key: IdempotencyKey
+) -> JSONResponse:
+    return await idempotent(
+        services,
+        scope="export_data",
+        subject=auth.user_id,
+        key=key,
+        body=None,
+        status=202,
+        required=True,
+        fn=lambda: exports.create_data_export(services.db, services.jobs, auth),
+    )
+
+
 @router.get("/exports/{export_id}", response_model=x.ExportOut, summary="Status and signed link")
 async def get_export(export_id: uuid.UUID, services: Services, auth: CurrentUser) -> x.ExportOut:
     return await exports.get_export(services.db, services.integrations, auth, export_id)
@@ -51,7 +73,7 @@ async def list_exports(
     auth: CurrentUser,
     kind: Annotated[Literal["pdf_book", "data_export"] | None, Query()] = None,
 ) -> x.ExportList:
-    return await exports.list_exports(services.db, auth, kind)
+    return await exports.list_exports(services.db, services.integrations, auth, kind)
 
 
 @dev_router.get("/files/{bucket}/{key:path}", include_in_schema=False)
@@ -70,5 +92,5 @@ async def dev_file(
         data = await storage.get(bucket, key)
     except StorageError as exc:
         raise ApiError(404, "not_found", "No such file") from exc
-    media = "application/pdf" if key.endswith(".pdf") else "application/octet-stream"
+    media = mimetypes.guess_type(key)[0] or "application/octet-stream"
     return Response(content=data, media_type=media, headers={"Cache-Control": "private, no-store"})

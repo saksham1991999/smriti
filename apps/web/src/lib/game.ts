@@ -55,12 +55,12 @@ export function useGameRefresh() {
   };
 }
 
-/** ME-04 care: pet, play or a treat (sent as `feed` with the treat item). */
+/** ME-04 care: pet, play or a treat (sent as `feed`; the server picks the oldest treat held). */
 export async function careForPet(s: Services, action: PetCareAction): Promise<PetResponse> {
   const r = await unwrap(
     s.client.POST("/v1/pet/care", {
       params: idem(),
-      body: { action: careActionToWire(action), item_id: action === "treat" ? "pet_treat" : null },
+      body: { action: careActionToWire(action) },
     }),
     s.client,
   );
@@ -78,16 +78,17 @@ export async function buyItem(s: Services, itemId: string) {
   return r;
 }
 
-/** ME-20 claim. */
-export async function claimQuest(s: Services, questId: string) {
-  const r = await unwrap(
+/**
+ * ME-20 claim. `gems` in the answer is the reward paid, not the balance: the caller's
+ * `useGameRefresh` pulls the new balance from the server.
+ */
+export function claimQuest(s: Services, questId: string) {
+  return unwrap(
     s.client.POST("/v1/quests/{quest_id}/claim", {
       params: { ...idem(), path: { quest_id: questId } },
     }),
     s.client,
   );
-  s.store.getState().patch("wallet", { gems: r.gems });
-  return r;
 }
 
 /** Equips a held freeze into a slot (ME-10 / ME-17 freeze card). */
@@ -98,32 +99,6 @@ export async function equipFreeze(s: Services, slot: number) {
   );
   s.store.getState().patch("streak", r);
   return r;
-}
-
-/** How many of each care action the server counted today (`feed` is the treat). */
-export function careUsed(p: PetResponse | undefined) {
-  const c = p?.care_today ?? {};
-  return { pet: c.pet ?? 0, play: c.play ?? 0, treat: c.feed ?? 0 };
-}
-
-/** Care left today, from the config caps (petting is capped by the mood it may add). */
-export function careLeft(
-  used: { pet: number; play: number; treat: number },
-  caps: { moodCap: number; petGain: number; plays: number; treats: number },
-) {
-  const pets = caps.petGain > 0 ? Math.ceil(caps.moodCap / caps.petGain) : 0;
-  return {
-    pet: Math.max(0, pets - used.pet),
-    play: Math.max(0, caps.plays - used.play),
-    treat: Math.max(0, caps.treats - used.treat),
-  };
-}
-
-/** Hours and minutes until an ISO date (quest resets). */
-export function timeLeft(iso: string, now = Date.now()) {
-  const ms = Math.max(0, Date.parse(iso) - now);
-  const mins = Math.floor(ms / 60_000);
-  return { h: Math.floor(mins / 60), m: mins % 60 };
 }
 
 export type RevivalLevel = "none" | "wilted" | "resting";

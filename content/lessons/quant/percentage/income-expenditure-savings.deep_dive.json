@@ -1,0 +1,331 @@
+{
+ "schema": "lesson@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:lesson-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "Deep Dive from _shared/facts.md rows F040 to F043. The figures are arithmetic built on the facts. Rewritten as card text. Images: none yet.",
+ "id": "quant.percentage.income-expenditure-savings:deep_dive",
+ "topic": "quant.percentage.income-expenditure-savings",
+ "mode": "deep_dive",
+ "estimated_minutes": 11,
+ "min_depth": 1,
+ "max_depth": 3,
+ "concepts": [
+  "quant.percentage.income-expenditure-savings.savings-formula.savings-formula",
+  "quant.percentage.income-expenditure-savings.savings-change-trap.savings-percent-trap"
+ ],
+ "cards": [
+  {
+   "id": "quant.percentage.income-expenditure-savings:dd:01",
+   "type": "story",
+   "concepts": [
+    "quant.percentage.income-expenditure-savings.savings-formula.savings-formula"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Yaadu's monthly budget",
+    "hi": "यादु का मासिक बजट"
+   },
+   "body": {
+    "en": "Yaadu earns 20,000 and spends 15,000 a month. Next month his income rises 10% and his spending rises 20%. Does his saving go up, down or stay the same? Work it out, then read on.",
+    "hi": "यादु हर महीने 20,000 कमाता है और 15,000 खर्च करता है। अगले महीने उसकी आय 10% बढ़ती है और खर्च 20% बढ़ता है। उसकी बचत बढ़ेगी, घटेगी या वही रहेगी? हल करें, फिर आगे पढ़ें।"
+   }
+  },
+  {
+   "id": "quant.percentage.income-expenditure-savings:dd:02",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.income-expenditure-savings.savings-formula.savings-formula"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Savings",
+    "hi": "बचत"
+   },
+   "latex": "\\text{savings} = \\text{income} - \\text{expenditure}",
+   "symbols": [
+    {
+     "symbol": "income",
+     "meaning": {
+      "en": "money received in the period",
+      "hi": "अवधि में मिली राशि"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "expenditure",
+     "meaning": {
+      "en": "money spent in the period",
+      "hi": "अवधि में खर्च की गई राशि"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "Savings is what is left after spending.",
+    "hi": "बचत वह है जो खर्च के बाद बचे।"
+   }
+  },
+  {
+   "id": "quant.percentage.income-expenditure-savings:dd:03",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.income-expenditure-savings.savings-formula.savings-formula"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "Income is 20,000 and expenditure is 15,000. Find the savings.",
+    "hi": "आय 20,000 है और व्यय 15,000 है। बचत निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "Savings = 20,000 - 15,000 = 5,000.",
+     "hi": "बचत = 20,000 - 15,000 = 5,000।"
+    }
+   ],
+   "answer": {
+    "en": "5,000 savings.",
+    "hi": "5,000 बचत।"
+   }
+  },
+  {
+   "id": "quant.percentage.income-expenditure-savings:dd:04",
+   "type": "summary",
+   "concepts": [
+    "quant.percentage.income-expenditure-savings.savings-formula.savings-formula"
+   ],
+   "depth": 1,
+   "points": [
+    {
+     "en": "Apply income and expenditure changes separately.",
+     "hi": "आय और व्यय के परिवर्तन अलग-अलग लगाएँ।"
+    },
+    {
+     "en": "Then find the new savings from the new income and the new expenditure.",
+     "hi": "फिर नई आय और नए व्यय से नई बचत निकालें।"
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.income-expenditure-savings:dd:05",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.income-expenditure-savings.savings-formula.savings-formula"
+   ],
+   "depth": 2,
+   "problem": {
+    "en": "From the same start: income rises 10% to 22,000. Expenditure rises 20% to 18,000. Find the new savings and the change.",
+    "hi": "उसी आरंभ से: आय 10% बढ़कर 22,000 होती है। व्यय 20% बढ़कर 18,000 होता है। नई बचत और परिवर्तन निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "New savings = 22,000 - 18,000 = 4,000.",
+     "hi": "नई बचत = 22,000 - 18,000 = 4,000।"
+    },
+    {
+     "en": "Change = (4,000 - 5,000)/5,000 × 100 = -20%.",
+     "hi": "परिवर्तन = (4,000 - 5,000)/5,000 × 100 = -20%।"
+    }
+   ],
+   "answer": {
+    "en": "Savings fall 20%.",
+    "hi": "बचत 20% घटती है।"
+   }
+  },
+  {
+   "id": "quant.percentage.income-expenditure-savings:dd:06",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.income-expenditure-savings.savings-change-trap.savings-percent-trap"
+   ],
+   "depth": 2,
+   "title": {
+    "en": "Percent change in savings",
+    "hi": "बचत में प्रतिशत परिवर्तन"
+   },
+   "latex": "\\text{change} = \\frac{\\text{new savings} - \\text{old savings}}{\\text{old savings}} \\times 100",
+   "symbols": [
+    {
+     "symbol": "old savings",
+     "meaning": {
+      "en": "savings before the change: the base",
+      "hi": "परिवर्तन से पहले की बचत: आधार"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "new savings",
+     "meaning": {
+      "en": "savings after the change",
+      "hi": "परिवर्तन के बाद की बचत"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "The base is the old savings, not the income.",
+    "hi": "आधार पुरानी बचत है, आय नहीं।"
+   }
+  },
+  {
+   "id": "quant.percentage.income-expenditure-savings:dd:07",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.income-expenditure-savings.savings-change-trap.savings-percent-trap"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "Income and expenditure both rise 10%. Find the change in savings.",
+    "hi": "आय और व्यय दोनों 10% बढ़ते हैं। बचत में परिवर्तन निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "Income 22,000 and expenditure 16,500 give savings 5,500.",
+     "hi": "आय 22,000 और व्यय 16,500 से बचत 5,500 है।"
+    },
+    {
+     "en": "Change = (5,500 - 5,000)/5,000 × 100 = +10%.",
+     "hi": "परिवर्तन = (5,500 - 5,000)/5,000 × 100 = +10%।"
+    }
+   ],
+   "answer": {
+    "en": "Savings rise 10%, the same as both changes.",
+    "hi": "बचत 10% बढ़ती है, जो दोनों परिवर्तनों के बराबर है।"
+   },
+   "common_trap": {
+    "en": "When spending rises too, savings do not rise by the income percent alone.",
+    "hi": "जब व्यय भी बढ़ता है, तो बचत केवल आय के प्रतिशत से नहीं बढ़ती।"
+   }
+  },
+  {
+   "id": "quant.percentage.income-expenditure-savings:dd:08",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.income-expenditure-savings.savings-change-trap.savings-percent-trap",
+    "quant.percentage.income-expenditure-savings.savings-formula.savings-formula"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.income-expenditure-savings.0001"
+  },
+  {
+   "id": "quant.percentage.income-expenditure-savings:dd:09",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.income-expenditure-savings.savings-change-trap.savings-percent-trap"
+   ],
+   "depth": 3,
+   "problem": {
+    "en": "Income rises 10% and expenditure rises 20%. Savings go from 5,000 to 4,000. Find the change.",
+    "hi": "आय 10% बढ़ती है और व्यय 20% बढ़ता है। बचत 5,000 से 4,000 हो जाती है। परिवर्तन निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "Change = (4,000 - 5,000)/5,000 × 100 = -20%.",
+     "hi": "परिवर्तन = (4,000 - 5,000)/5,000 × 100 = -20%।"
+    }
+   ],
+   "answer": {
+    "en": "A 10% rise in income with a 20% rise in spending cuts savings by 20%.",
+    "hi": "आय में 10% वृद्धि और व्यय में 20% वृद्धि से बचत 20% घटती है।"
+   },
+   "common_trap": {
+    "en": "Savings can change by a larger percent than income. Compare with old savings, not with income.",
+    "hi": "बचत का प्रतिशत परिवर्तन आय से बड़ा हो सकता है। पुरानी बचत से तुलना करें, आय से नहीं।"
+   }
+  },
+  {
+   "id": "quant.percentage.income-expenditure-savings:dd:10",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.income-expenditure-savings.savings-change-trap.savings-percent-trap",
+    "quant.percentage.income-expenditure-savings.savings-formula.savings-formula"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.income-expenditure-savings.0002"
+  },
+  {
+   "id": "quant.percentage.income-expenditure-savings:dd:11",
+   "type": "summary",
+   "concepts": [
+    "quant.percentage.income-expenditure-savings.savings-formula.savings-formula",
+    "quant.percentage.income-expenditure-savings.savings-change-trap.savings-percent-trap"
+   ],
+   "depth": 2,
+   "points": [
+    {
+     "en": "Savings = income - expenditure.",
+     "hi": "बचत = आय - व्यय।"
+    },
+    {
+     "en": "Savings change % = (new savings - old savings)/old savings × 100.",
+     "hi": "बचत परिवर्तन % = (नई बचत - पुरानी बचत)/पुरानी बचत × 100।"
+    },
+    {
+     "en": "Savings can move by more than income, because both income and spending change.",
+     "hi": "बचत आय से अधिक बदल सकती है, क्योंकि आय और व्यय दोनों बदलते हैं।"
+    }
+   ]
+  }
+ ],
+ "bites": [
+  {
+   "id": "bite-1",
+   "title": {
+    "en": "Savings",
+    "hi": "बचत"
+   },
+   "subtopic": "quant.percentage.income-expenditure-savings.savings-formula",
+   "card_ids": [
+    "quant.percentage.income-expenditure-savings:dd:01",
+    "quant.percentage.income-expenditure-savings:dd:02",
+    "quant.percentage.income-expenditure-savings:dd:03",
+    "quant.percentage.income-expenditure-savings:dd:04",
+    "quant.percentage.income-expenditure-savings:dd:05"
+   ],
+   "estimated_minutes": 5
+  },
+  {
+   "id": "bite-2",
+   "title": {
+    "en": "Savings can change by more than income",
+    "hi": "बचत आय से अधिक बदल सकती है"
+   },
+   "subtopic": "quant.percentage.income-expenditure-savings.savings-change-trap",
+   "card_ids": [
+    "quant.percentage.income-expenditure-savings:dd:06",
+    "quant.percentage.income-expenditure-savings:dd:07",
+    "quant.percentage.income-expenditure-savings:dd:08",
+    "quant.percentage.income-expenditure-savings:dd:09",
+    "quant.percentage.income-expenditure-savings:dd:10",
+    "quant.percentage.income-expenditure-savings:dd:11"
+   ],
+   "estimated_minutes": 6
+  }
+ ]
+}

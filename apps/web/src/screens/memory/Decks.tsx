@@ -155,6 +155,8 @@ export function Decks() {
           ))}
         </ul>
       )}
+      {/* SOC-21 shared decks (screens/social/SharedDecks.tsx). */}
+      <Button label={t("memory_labs:MEM-07.find_shared")} variant="ghost" icon="Cards" className="self-start" onPress={() => void navigate({ to: "/friends/decks" })} testID="decks-find-shared" />
     </div>
   );
 }

@@ -304,7 +304,7 @@ function iosFiles(images) {
 const FILE_TYPES = { swift: 'sourcecode.swift', webp: 'file', plist: 'text.plist.xml', entitlements: 'text.plist.entitlements' };
 
 function quote(v) {
-  return /^[A-Za-z0-9_.$()/]+$/.test(v) ? v : `"${String(v).replace(/"/g, '\\"')}"`;
+  return /^[A-Za-z0-9_.$/]+$/.test(v) ? v : `"${String(v).replace(/"/g, '\\"')}"`;
 }
 
 /**

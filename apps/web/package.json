@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "The Smriti web app: React 19 + Vite SPA on the shared packages (TRD \u00a74.2).",
+  "description": "The Smriti web app: React 19 + Vite SPA on the shared packages (TRD §4.2).",
   "scripts": {
     "predev": "pnpm --filter @smriti/tokens build && pnpm run assets",
     "dev": "vite --mode fake",
@@ -18,6 +18,8 @@
     "lint": "eslint .",
     "test": "vitest run",
     "e2e": "pnpm run build:e2e && playwright test",
+    "build:e2e-google": "pnpm --filter @smriti/tokens build && pnpm run assets && VITE_APP_ENV=test VITE_AUTH_MODE=supabase VITE_FAKE_API=0 VITE_API_BASE_URL=http://api.smriti.test VITE_SUPABASE_URL=https://auth.smriti.test VITE_SUPABASE_ANON_KEY=public-test-key VITE_GOOGLE_WEB_CLIENT_ID=test.apps.googleusercontent.com vite build --mode e2e --outDir dist-e2e-google",
+    "e2e:google": "pnpm run build:e2e-google && playwright test --config playwright.google.config.ts",
     "assets": "node scripts/copy-assets.mjs && node scripts/copy-sims.mjs",
     "build:e2e-real": "pnpm --filter @smriti/tokens build && pnpm run assets && vite build --mode e2e-real --outDir dist-e2e-real",
     "preview:e2e-real": "vite preview --mode e2e-real --outDir dist-e2e-real --port 4318 --strictPort",
@@ -43,6 +45,7 @@
     "i18next-icu": "2.4.5",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "toqr": "0.1.1",
     "zustand": "5.0.15"
   },
   "devDependencies": {

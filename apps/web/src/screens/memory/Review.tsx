@@ -40,12 +40,13 @@ import {
 } from "@smriti/ui-web";
 import type { Rating } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
-import { useBundle } from "../../lib/content";
+import { bundleEntry, useBundle, useCatalog } from "../../lib/content";
 import { useReviewQueue } from "../../lib/home";
 import { formatDate, useI18n } from "../../lib/i18n";
 import { rateCard } from "../../lib/learner";
 import { useOnline } from "../../lib/network";
 import { qk, useSrsCards } from "../../lib/queries";
+import { markReviewDoneOnDevice } from "../../lib/plan";
 import { intervalLabels } from "../../lib/srs";
 import { toast } from "../../lib/toast";
 import { timeZone } from "../../platform/web";
@@ -112,7 +113,8 @@ export function Review() {
   const pet = useAppStore((x) => x.pet);
   const queryClient = useQueryClient();
   const [cards, setCards] = useState<SrsCardRow[] | null>(null);
-  const [ratings, setRatings] = useState<ReviewRating[]>([]);
+  // One entry per card shown, in order; null is a card skipped (not on this device), never a rating.
+  const [results, setResults] = useState<(ReviewRating | null)[]>([]);
   const [skipPlan, setSkipPlan] = useState(search.mode === "normal");
   const started = useRef(Date.now());
   const sessionSize = s.flags.get("memory.session_size");
@@ -172,15 +174,16 @@ export function Review() {
       ? sessionSlice(dueIn(all, search), sessionSize)
       : (fromPlan ?? sessionSlice(queue.cards, sessionSize)));
   if (!cards && session.length) setCards(session);
-  const index = ratings.length;
+  const index = results.length;
+  const ratings = results.filter((r): r is ReviewRating => r !== null);
   const done = index >= session.length;
   const close = () => {
     const left = session.length - index;
     if (left > 0 && index > 0) toast.show(t("memory_labs:MEM-03.exit_toast", { n: left }));
-    if (index > 0 && left > 0)
+    if (ratings.length > 0 && left > 0)
       s.analytics.track("review_session_completed", {
         mode: filtered ? "deck" : fromPlan ? "comeback" : "daily",
-        reviewed: index,
+        reviewed: ratings.length,
         again_count: ratings.filter((r) => r === 1).length,
         duration_ms: Date.now() - started.current,
         left_early: true,
@@ -193,6 +196,7 @@ export function Review() {
     return (
       <ReviewComplete
         ratings={ratings}
+        skipped={results.length - ratings.length}
         ms={Date.now() - started.current}
         comeback={
           active && fromPlan && stored.data
@@ -203,7 +207,7 @@ export function Review() {
         onDone={close}
         onAnother={() => {
           setCards(null);
-          setRatings([]);
+          setResults([]);
           setSkipPlan(true);
           started.current = Date.now();
           void queryClient.invalidateQueries({ queryKey: qk.srs });
@@ -228,7 +232,8 @@ export function Review() {
         <ReviewCard
           key={row.card_ref}
           row={row}
-          onRated={(rating) => setRatings((r) => [...r, rating])}
+          onRated={(rating) => setResults((r) => [...r, rating])}
+          onSkip={() => setResults((r) => [...r, null])}
         />
         {pet && index === Math.floor(session.length / 2) && index > 0 && (
           <PetLine
@@ -431,6 +436,7 @@ function nextReview(
 
 function ReviewComplete({
   ratings,
+  skipped,
   ms,
   comeback,
   mode,
@@ -438,6 +444,7 @@ function ReviewComplete({
   onAnother,
 }: {
   ratings: ReviewRating[];
+  skipped: number;
   ms: number;
   comeback: { day: number; total: number } | null;
   mode: string;
@@ -456,6 +463,8 @@ function ReviewComplete({
   const logged = useRef(false);
   if (!logged.current && ratings.length) {
     logged.current = true;
+    // Today's plan: the review item is done once the queue is empty or today's ratings reach its cards.
+    if (mode !== "deck") void markReviewDoneOnDevice(s);
     s.analytics.track("review_session_completed", {
       mode,
       reviewed: ratings.length,
@@ -514,7 +523,7 @@ function ReviewComplete({
               tint
             />
             <StatTile
-              value={`${Math.max(1, Math.round(ms / 60_000))}`}
+              value={t("learn:WEB-01.minutes", { n: Math.max(1, Math.round(ms / 60_000)) })}
               label={t("memory_labs:MEM-04.time")}
               icon="Clock"
               tint
@@ -530,6 +539,11 @@ function ReviewComplete({
               tint
             />
           </div>
+        )}
+        {skipped > 0 && (
+          <Text tone="muted" align="center" testID="mem-04-skipped">
+            {t("memory_labs:MEM-04.needs_net", { s: skipped })}
+          </Text>
         )}
         {pet && !more && nextDay && (
           <PetLine
@@ -561,11 +575,19 @@ function ReviewComplete({
 // One card
 // ---------------------------------------------------------------------------------------------
 
-function ReviewCard({ row, onRated }: { row: SrsCardRow; onRated: (r: ReviewRating) => void }) {
+function ReviewCard({ row, onRated, onSkip }: { row: SrsCardRow; onRated: (r: ReviewRating) => void; onSkip: () => void }) {
   const s = useServices();
   const { t } = useI18n();
   const online = useOnline();
-  const bundle = useBundle(row.topic_id ?? null, "deep_dive");
+  const catalog = useCatalog();
+  const [kind, id] = [row.card_ref.slice(0, 1), row.card_ref.slice(2)];
+  const candidates = catalog.subjects.flatMap((subject) => subject.chapters.flatMap((chapter) => chapter.topics));
+  const matching = candidates.filter((topic) => kind === "c" ? id.startsWith(`${topic.id}:`) : kind === "q" && id.startsWith(`q.${topic.id}.`));
+  const topicId = row.topic_id ?? (matching.length === 1 ? matching[0]!.id : null);
+  // Lesson card ids carry their bundle's mode (`…:dd:01` Deep Dive, `…:qr:01` Quick Revision).
+  const lessonMode = kind === "c" && id.includes(":qr:") ? "quick_revision" : "deep_dive";
+  const bundle = useBundle(topicId, lessonMode);
+  const practice = useBundle(kind === "q" ? topicId : null, "practice");
   const [shown, setShown] = useState(false);
   const [busy, setBusy] = useState(false);
   const opened = useRef(Date.now());
@@ -574,9 +596,10 @@ function ReviewCard({ row, onRated }: { row: SrsCardRow; onRated: (r: ReviewRati
     [row, s.srs, t],
   );
 
-  if (bundle.isPending) return <Spinner label={t("learn:WEB-01.loading")} />;
-  const b = bundle.data?.bundle;
-  const [kind, id] = [row.card_ref.slice(0, 1), row.card_ref.slice(2)];
+  if (catalog.isPending || (topicId && ((bundleEntry(catalog.manifest, topicId, lessonMode) && bundle.isPending) || (kind === "q" && bundleEntry(catalog.manifest, topicId, "practice") && practice.isPending)))) return <Spinner label={t("learn:WEB-01.loading")} />;
+  const practiceBundle = practice.data?.bundle;
+  const questionInPractice = practiceBundle && (practiceBundle.questions[id] || Object.values(practiceBundle.questions).some((q) => q.type === "paragraph" && q.children.some((child) => child.id === id)));
+  const b = kind === "q" && questionInPractice ? practiceBundle : bundle.data?.bundle;
   const card = b && kind === "c" ? b.cards.find((c) => c.id === id) : undefined;
   const qid = card?.type === "question" ? card.question : kind === "q" ? id : null;
   const question =
@@ -598,13 +621,13 @@ function ReviewCard({ row, onRated }: { row: SrsCardRow; onRated: (r: ReviewRati
     return (
       <div className="flex flex-col gap-3" data-testid="review-missing">
         <Text tone="muted">{t("memory_labs:MEM-03.needs_net")}</Text>
-        <Button label={t("learn:LES-08.continue")} onPress={() => onRated(3)} />
+        <Button label={t("learn:LES-08.continue")} onPress={onSkip} testID="review-skip" />
       </div>
     );
   }
   return (
     <PlayerProvider
-      value={{ t, bundle: b, contentBaseUrl: contentUrl(bundle.data?.baseUrl ?? "", ""), online }}
+      value={{ t, bundle: b, contentBaseUrl: contentUrl((b === practice.data?.bundle ? practice.data?.baseUrl : bundle.data?.baseUrl) ?? "", ""), online }}
     >
       <div
         className="flex flex-col gap-4 rounded-card bg-surface p-4 shadow-card"

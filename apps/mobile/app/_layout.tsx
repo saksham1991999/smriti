@@ -2,8 +2,9 @@ import { AppStoreProvider } from '@smriti/app-core/react';
 import type { ExamKey } from '@smriti/tokens';
 import { UIProvider } from '@smriti/ui-native';
 import { smritiFonts } from '@smriti/ui-native/fonts';
+import { hashKey, useQueryClient } from '@tanstack/react-query';
 import { useFonts } from 'expo-font';
-import { router, Stack, type Href } from 'expo-router';
+import { router, Stack, usePathname, type Href } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
@@ -14,36 +15,49 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { bundledIllustrations } from '../src/seed/illustrations';
 import type { SmritiApp } from '../src/services/app';
 import { TimeLimitGuard } from '../src/features/parent/TimeLimitGuard';
-import { AppProvider, useUiState } from '../src/services/context';
+import { DeletionGuard } from '../src/features/guardian/DeletionGuard';
+import type { MyConsent } from '../src/features/guardian/services';
+import { guardianKeys } from '../src/features/guardian/ui';
+import { DuelInviteHost } from '../src/features/social/DuelInvite';
+import { AppProvider, useApp, useUiState } from '../src/services/context';
 import { getDeviceApp } from '../src/services/device';
+import { readClientEnv } from '../src/env';
 import { routeForLink } from '../src/services/links';
 
 void SplashScreen.preventAutoHideAsync().catch(() => undefined);
 
 const resolveAsset = (name: string) => bundledIllustrations[name];
+// 3D icon loops come from the content CDN ({CDN}/c/assets/{sha256}.webp); without a CDN the stills show.
+const cdn = readClientEnv().CDN_BASE_URL;
+const contentBaseUrl = cdn ? `${cdn.replace(/\/$/, '')}/c/` : undefined;
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts(smritiFonts);
   const [app, setApp] = useState<SmritiApp | null>(null);
   useEffect(() => {
     let alive = true;
-    void getDeviceApp().then(async (a) => {
+    const start = async () => {
+      const a = await getDeviceApp();
       if (!a.ui.getState().ready) await a.boot();
       if (alive) setApp(a);
-    });
+    };
+    // A boot that throws (storage busy at launch) gets one more try instead of a splash forever.
+    void start().catch(() => (alive ? start() : undefined)).catch(() => undefined);
     return () => {
       alive = false;
     };
   }, []);
+  const ready = Boolean(app) && fontsLoaded;
   useEffect(() => {
-    if (!app) return;
-    // A tapped reminder or push: report it (R34) and open its screen.
+    // A tapped reminder or push: report it (R34) and open its screen. Only once `ready` has mounted
+    // the Stack below (expo-router cannot navigate before): a cold-start tap waits in the notifier's
+    // queue until then, also when the fonts load after the app has booted.
+    if (!app || !ready) return;
     return app.deps.notifier.onOpened(({ url, id }) => {
       void app.notificationOpened(id);
       if (app.ui.getState().onboarding.completedAt) router.push(routeForLink(url) as Href);
     });
-  }, [app]);
-  const ready = Boolean(app) && fontsLoaded;
+  }, [app, ready]);
   useEffect(() => {
     if (ready) void SplashScreen.hideAsync().catch(() => undefined);
   }, [ready]);
@@ -62,12 +76,32 @@ export default function RootLayout() {
 }
 
 function Themed({ variant }: { variant: ExamKey }) {
+  const app = useApp();
+  const queries = useQueryClient();
+  useEffect(() => {
+    // A screen's `GET /v1/guardian/consent` (a grant, a withdrawal) reaches the analytics policy at
+    // once, not only at the next boot or foreground. A query the cache dropped (another account) is skipped.
+    const hash = hashKey(guardianKeys.consent);
+    const cache = queries.getQueryCache();
+    return cache.subscribe((e) => {
+      const userId = app.store.getState().session.userId;
+      const data = e.query.state.data as MyConsent | undefined;
+      if (e.type === 'updated' && e.query.queryHash === hash && cache.get(hash) === e.query && userId && data) app.noteGuardianConsent(userId, data);
+    });
+  }, [app, queries]);
   const pref = useUiState((s) => s.themePref);
   const locale = useUiState((s) => s.locale);
   const system = useColorScheme();
+  const lastAuth = useUiState((s) => s.lastAuth);
+  const pathname = usePathname();
+  useEffect(() => {
+    if (lastAuth?.kind === 'guardian_merge' && pathname !== '/sign-in') {
+      router.push({ pathname: '/sign-in', params: { mode: 'hard', reason: 'restore' } });
+    }
+  }, [lastAuth, pathname]);
   const mode = pref === 'system' ? (system === 'dark' ? 'dark' : 'light') : pref;
   return (
-    <UIProvider mode={mode} exam={variant} locale={locale} resolveAsset={resolveAsset}>
+    <UIProvider mode={mode} exam={variant} locale={locale} resolveAsset={resolveAsset} contentBaseUrl={contentBaseUrl}>
       <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
         <Stack.Screen name="lesson/[topicId]" options={{ gestureEnabled: false, animation: 'slide_from_bottom' }} />
@@ -75,6 +109,9 @@ function Themed({ variant }: { variant: ExamKey }) {
         <Stack.Screen name="paywall" options={{ presentation: 'modal' }} />
       </Stack>
       <TimeLimitGuard />
+      <DeletionGuard />
+      {/* SOC-20: a friend's live duel invite, over the tabs but never over a quiet screen. */}
+      <DuelInviteHost />
     </UIProvider>
   );
 }

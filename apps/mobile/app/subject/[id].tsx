@@ -1,4 +1,5 @@
-import { Card, Chip, ChoiceChips, EmptyState, IconButton, Illustration, ProChip, ProgressBar, ProgressRing, Text } from '@smriti/ui-native';
+import { subjectArtName } from '@smriti/tokens/ui';
+import { Button, Card, Chip, ChoiceChips, EmptyState, IconButton, Illustration, ProChip, ProgressBar, ProgressRing, Text } from '@smriti/ui-native';
 import { useQuery } from '@tanstack/react-query';
 import { router, useFocusEffect, useLocalSearchParams, type Href } from 'expo-router';
 import { useCallback, useEffect, useMemo, useState } from 'react';
@@ -6,6 +7,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { bundledIllustrations } from '../../src/seed/illustrations';
 import { useApp, useQueryScope, useT, useUiState } from '../../src/services/context';
+import { preparePlacement } from '../../src/services/checks';
 import { drillKeys, fetchWeakSpots } from '../../src/services/drill';
 import { filterChapters, subjectProgress, unitSections, weakChapters, type ChapterFilter } from '../../src/services/learn';
 import { loadTopicStates, type TopicState } from '../../src/services/progress';
@@ -43,6 +45,9 @@ export default function Subject() {
     if (subject) app.track('subject_map_viewed', {});
   }, [app, subject]);
   const progress = useMemo(() => (subject ? subjectProgress(subject, states) : null), [subject, states]);
+  // Memoised on the id, not the object: subjects() returns new objects on each call.
+  const subjectId = subject?.id;
+  const canFindLevel = useMemo(() => (subjectId ? preparePlacement(app, subjectId) !== null : false), [app, subjectId, locale, exam]);
   const back = () => (router.canGoBack() ? router.back() : router.replace('/learn' as Href));
   if (!subject || !progress) {
     return (
@@ -51,7 +56,8 @@ export default function Subject() {
       </Screen>
     );
   }
-  const art = bundledIllustrations[`subject-${subject.colorFamily}`] ? `subject-${subject.colorFamily}` : null;
+  const artName = subjectArtName(subject.id, subject.colorFamily);
+  const art = bundledIllustrations[artName] ? artName : null;
   const weak = weakChapters(subject, weakQuery.data, minAttempts);
   const active: ChapterFilter = filter === 'weak' && !weak.offered ? 'all' : filter;
   const shown = filterChapters(subject, progress, active, weak);
@@ -76,6 +82,7 @@ export default function Subject() {
         </View>
         <ProgressBar value={progress.percent / 100} tone="subject" subject={subject.colorFamily} label={t('learn:LRN-01.ring_a11y', { percent: progress.percent })} />
       </Card>
+      {canFindLevel ? <Button variant="ghost" label={t('learn:LRN-01.overflow.3')} onPress={() => { app.track('find_level_card_action', {}); router.push({ pathname: '/placement/[subjectId]', params: { subjectId: subject.id } }); }} testID="subject-find-level" /> : null}
       <ChoiceChips
         label={t('learn:LRN-01.filters.1')}
         hideLabel

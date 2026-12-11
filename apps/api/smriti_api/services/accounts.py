@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import secrets
 import uuid
@@ -154,17 +155,81 @@ async def start_merge(
     intent_token: str,
     include_progress: bool,
     convert_guardian: bool,
+    device_id: uuid.UUID | None = None,
+    request_key: str | None = None,
 ) -> uuid.UUID:
-    raw = await redis.getdel(f"merge_intent:{intent_token}")
-    if raw is None:
-        raise ApiError(
-            410, "merge_intent_invalid", "The merge link expired. Sign in again to retry."
-        )
-    intent = json.loads(raw)
-    source = uuid.UUID(intent["source_user_id"])
-    if source == auth.user_id:
-        raise ApiError(409, "same_account", "This is already your account")
+    intent_hash = hashlib.sha256(intent_token.encode()).hexdigest()
+    key_hash = hashlib.sha256(request_key.encode()).hexdigest() if request_key else None
+    body_hash = hashlib.sha256(f"{include_progress}:{convert_guardian}".encode()).hexdigest()
+
+    def replay(row: Any) -> uuid.UUID:
+        if (
+            row.target_user_id != auth.user_id
+            or key_hash is None
+            or row.request_key_hash != key_hash
+        ):
+            raise ApiError(
+                410, "merge_intent_invalid", "The merge link expired. Sign in again to retry."
+            )
+        if row.request_device_id is not None and row.request_device_id != device_id:
+            raise ApiError(
+                403, "merge_device_mismatch", "Continue on the device that started the merge"
+            )
+        if row.request_body_hash != body_hash:
+            raise ApiError(
+                422,
+                "idempotency_key_reused",
+                "This Idempotency-Key was used for a different request",
+            )
+        return uuid.UUID(str(row.id))
+
     async with db.system_tx() as session:
+
+        async def find_intent() -> Any:
+            return (
+                await session.execute(
+                    text(
+                        "select id, target_user_id, request_key_hash, request_body_hash, request_device_id from app.account_merges where intent_hash = :h"
+                    ),
+                    {"h": intent_hash},
+                )
+            ).one_or_none()
+
+        existing = await find_intent()
+        if existing is not None:
+            return replay(existing)
+        raw = await redis.get(f"merge_intent:{intent_token}")
+        if raw is None:
+            raise ApiError(
+                410, "merge_intent_invalid", "The merge link expired. Sign in again to retry."
+            )
+        intent = json.loads(raw)
+        source = uuid.UUID(intent["source_user_id"])
+        if source == auth.user_id:
+            raise ApiError(409, "same_account", "This is already your account")
+        if intent.get("device_id") and intent["device_id"] != str(device_id):
+            raise ApiError(
+                403, "merge_device_mismatch", "Continue on the device that started the merge"
+            )
+        if include_progress and intent.get("has_unsent_events"):
+            raise ApiError(409, "merge_unsent_events", "Sync this device's progress before merging")
+        await session.execute(
+            text("select pg_advisory_xact_lock(hashtext('merge-source:' || :source))"),
+            {"source": str(source)},
+        )
+        existing = await find_intent()
+        if existing is not None:
+            return replay(existing)
+        prior = (
+            await session.execute(
+                text("select id from app.account_merges where source_user_id = :s limit 1"),
+                {"s": source},
+            )
+        ).one_or_none()
+        if prior is not None:
+            raise ApiError(
+                409, "merge_already_started", "A merge for this guest has already started"
+            )
         target = (
             await session.execute(
                 text(
@@ -178,8 +243,6 @@ async def start_merge(
             raise ApiError(409, "account_is_managed", "A child profile can't take a merge")
         if target.account_kind == "guardian" and target.has_learners:
             if not convert_guardian:
-                # Give the intent back so AUTH-09 [It's me, I want to learn too] can retry.
-                await redis.set(f"merge_intent:{intent_token}", raw, ex=MERGE_INTENT_TTL_S)
                 raise ApiError(
                     409, "account_is_guardian", "This Google account belongs to a parent account"
                 )
@@ -196,15 +259,38 @@ async def start_merge(
             raise ApiError(
                 410, "merge_source_missing", "The guest progress is no longer on the server"
             )
+        anonymous = (
+            await session.execute(text("select app.lock_merge_guest(:u)"), {"u": source})
+        ).scalar_one()
+        if source_exists.signed_up_at is not None or not anonymous:
+            raise ApiError(409, "source_not_guest", "The source account is no longer a guest")
+        erasing = (
+            await session.execute(
+                text("select exists(select 1 from app.guest_erasure_claims where user_id = :u)"),
+                {"u": source},
+            )
+        ).scalar_one()
+        if erasing:
+            raise ApiError(409, "guest_erasure_in_progress", "This guest is being erased")
         merge_id = (
             await session.execute(
                 text(
-                    "insert into app.account_merges (source_user_id, target_user_id, status, include_progress)"
-                    " values (:s, :t, 'queued', :inc) returning id"
+                    "insert into app.account_merges (source_user_id, target_user_id, status, include_progress,"
+                    " intent_hash, request_key_hash, request_body_hash, request_device_id)"
+                    " values (:s, :t, 'queued', :inc, :intent_hash, :key_hash, :body_hash, :device) returning id"
                 ),
-                {"s": source, "t": auth.user_id, "inc": include_progress},
+                {
+                    "s": source,
+                    "t": auth.user_id,
+                    "inc": include_progress,
+                    "intent_hash": intent_hash,
+                    "key_hash": key_hash,
+                    "body_hash": body_hash,
+                    "device": device_id if intent.get("device_id") else None,
+                },
             )
         ).scalar_one()
+    await redis.delete(f"merge_intent:{intent_token}")
     return uuid.UUID(str(merge_id))
 
 
@@ -385,8 +471,8 @@ async def merge_guest(
         m = (
             await session.execute(
                 text(
-                    "update app.account_merges set status = 'running', attempts = attempts + 1"
-                    " where id = :m and status in ('queued','running','failed')"
+                    "update app.account_merges set status = 'running', attempts = attempts + 1, last_attempt_at = now()"
+                    " where id = :m and status in ('queued','failed')"
                     " returning source_user_id, target_user_id, include_progress"
                 ),
                 {"m": merge_id},
@@ -396,24 +482,33 @@ async def merge_guest(
         return {"status": "skipped"}
     a, b = m.source_user_id, m.target_user_id
     try:
-        stats = await _merge_data(db, a, b, bool(m.include_progress), now)
+        stats = await _merge_data(db, merge_id, a, b, bool(m.include_progress), now)
+        await deps.auth_admin.delete_user(a)
+        await deps.analytics.alias(a, b)
+        await deps.analytics.emit(
+            "account_merged",
+            b,
+            {"pet_kept": str(stats.get("pet_kept")), "days_added": int(stats.get("days_added", 0))},
+        )
+        await _finish(db, merge_id, "done", stats, None)
     except DomainError as exc:
-        await _finish(db, merge_id, "failed", {}, exc.code)
+        await _mark_merge_failed(db, merge_id, exc.code)
         return {"status": "failed", "failure_code": exc.code}
     except Exception:
-        # Leave A's data in place under A, mark the attempt failed, and let the queue retry.
-        await _finish(db, merge_id, "failed", {}, "merge_error")
+        await _mark_merge_failed(db, merge_id, "merge_error")
         raise
-    await deps.auth_admin.delete_user(a)
-    await deps.analytics.alias(a, b)
-    await deps.analytics.emit(
-        "account_merged",
-        b,
-        {"pet_kept": str(stats.get("pet_kept")), "days_added": int(stats.get("days_added", 0))},
-    )
-    await _finish(db, merge_id, "done", stats, None)
     log.info("merge_done", target=hash_user_id(b))
     return {"status": "done", "stats": stats}
+
+
+async def _mark_merge_failed(db: Database, merge_id: uuid.UUID, code: str) -> None:
+    async with db.system_tx() as session:
+        await session.execute(
+            text(
+                "update app.account_merges set status = 'failed', failure_code = :code where id = :m and status <> 'done'"
+            ),
+            {"m": merge_id, "code": code},
+        )
 
 
 async def _finish(
@@ -430,9 +525,29 @@ async def _finish(
 
 
 async def _merge_data(
-    db: Database, a: uuid.UUID, b: uuid.UUID, include: bool, now: datetime
+    db: Database, merge_id: uuid.UUID, a: uuid.UUID, b: uuid.UUID, include: bool, now: datetime
 ) -> dict[str, Any]:
     async with db.system_tx() as session:
+        checkpoint = (
+            await session.execute(
+                text(
+                    "select data_merged_at, stats from app.account_merges where id = :m for update"
+                ),
+                {"m": merge_id},
+            )
+        ).one()
+        if checkpoint.data_merged_at is not None:
+            return dict(checkpoint.stats)
+
+        async def save_checkpoint(stats: dict[str, Any]) -> dict[str, Any]:
+            await session.execute(
+                text(
+                    "update app.account_merges set data_merged_at = :at, stats = cast(:stats as jsonb) where id = :m"
+                ),
+                {"at": now, "stats": json.dumps(stats), "m": merge_id},
+            )
+            return stats
+
         await session.execute(
             text("select pg_advisory_xact_lock(hashtext(cast(:b as text)))"), {"b": str(b)}
         )
@@ -443,8 +558,11 @@ async def _merge_data(
             )
         ).one_or_none()
         if a_profile is None:
-            return {"note": "guest_already_merged"}
-        if a_profile.signed_up_at is not None:
+            raise DomainError("merge_source_missing")
+        anonymous = (
+            await session.execute(text("select app.lock_merge_guest(:u)"), {"u": a})
+        ).scalar_one()
+        if a_profile.signed_up_at is not None or not anonymous:
             raise DomainError("source_not_guest")
         b_profile = (
             await session.execute(
@@ -466,16 +584,18 @@ async def _merge_data(
             or 0
         )
         if not include:
-            return {
-                "streak_before": streak_before_b,
-                "streak_after": streak_before_b,
-                "pet_kept": "account",
-                "lessons_added": 0,
-                "reviews_added": 0,
-                "xp_added": 0,
-                "days_added": 0,
-                "items_moved": 0,
-            }
+            return await save_checkpoint(
+                {
+                    "streak_before": streak_before_b,
+                    "streak_after": streak_before_b,
+                    "pet_kept": "account",
+                    "lessons_added": 0,
+                    "reviews_added": 0,
+                    "xp_added": 0,
+                    "days_added": 0,
+                    "items_moved": 0,
+                }
+            )
 
         lessons_added = int(
             await _scalar(
@@ -658,16 +778,18 @@ async def _merge_data(
             text("update learn.topic_status set sync_version = :v where user_id = :b"),
             {"b": b, "v": version},
         )
-        return {
-            "lessons_added": lessons_added,
-            "reviews_added": reviews_added,
-            "xp_added": xp_added,
-            "days_added": days_added,
-            "streak_before": streak_before_b,
-            "streak_after": state.current_streak,
-            "pet_kept": pet_kept,
-            "items_moved": items_moved,
-        }
+        return await save_checkpoint(
+            {
+                "lessons_added": lessons_added,
+                "reviews_added": reviews_added,
+                "xp_added": xp_added,
+                "days_added": days_added,
+                "streak_before": streak_before_b,
+                "streak_after": state.current_streak,
+                "pet_kept": pet_kept,
+                "items_moved": items_moved,
+            }
+        )
 
 
 async def merge_guest_job(deps: JobDeps, merge_id: str) -> dict[str, Any]:
@@ -768,6 +890,39 @@ async def cancel_deletion(db: Database, user_id: uuid.UUID) -> bool:
 async def erase_guest(deps: JobDeps, auth: AuthContext) -> None:
     if not auth.is_anonymous:
         raise ApiError(409, "not_a_guest", "Signed-in accounts use POST /v1/account/deletion")
+    # A durable claim blocks a concurrent merge or identity link while Auth deletes the guest.
+    async with deps.db.system_tx() as session:
+        await session.execute(
+            text("select pg_advisory_xact_lock(hashtext('merge-source:' || :source))"),
+            {"source": str(auth.user_id)},
+        )
+        pending = await session.execute(
+            text(
+                "select 1 from app.account_merges where source_user_id = :u"
+                " and status in ('queued', 'running', 'failed') limit 1"
+            ),
+            {"u": auth.user_id},
+        )
+        if pending.scalar_one_or_none() is not None:
+            raise ApiError(
+                409, "guest_merge_in_progress", "Progress is being moved to your account"
+            )
+        guest_status = (
+            await session.execute(
+                text("select app.lock_guest_auth_status(:u)"), {"u": auth.user_id}
+            )
+        ).scalar_one()
+        if guest_status == "missing":
+            return
+        if guest_status != "guest":
+            raise ApiError(409, "not_a_guest", "Signed-in accounts use POST /v1/account/deletion")
+        await session.execute(
+            text(
+                "insert into app.guest_erasure_claims (user_id) values (:u)"
+                " on conflict (user_id) do nothing"
+            ),
+            {"u": auth.user_id},
+        )
     await deps.auth_admin.delete_user(auth.user_id)
     await deps.analytics.emit("guest_erase_confirmed", auth.user_id, {})
 

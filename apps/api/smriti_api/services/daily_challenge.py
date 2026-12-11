@@ -169,18 +169,22 @@ async def _view(
     ).scalar_one_or_none()
     result = await _result(session, row.id, learner.user_id, flags)
     body = await bank.find_body(session, row.question_id) if started_at is not None else None
+    question = bank.public_body(body) if body is not None else None
+    solution = bank.solution_view(body, locale) if body is not None and result is not None else None
     return p.DailyChallenge(
         id=row.id,
         exam=row.exam_profile_id,
         day=row.day,
         opens_at=opens,
         closes_at=closes,
-        question=bank.public_body(body) if body is not None else None,
+        question=question,
         started_at=started_at,
         result=result,
-        solution=bank.solution_view(body, locale)
-        if body is not None and result is not None
-        else None,
+        solution=solution,
+        media=await bank.resolve_media(session, [x for x in (question, solution) if x is not None]),
+        math=await bank.resolve_math(
+            session, [row.question_id] if body is not None else [], [question, solution]
+        ),
     )
 
 

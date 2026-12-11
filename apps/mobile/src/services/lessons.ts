@@ -1,5 +1,5 @@
 import type { TypedBundle } from '@smriti/content-schema/runtime';
-import { LessonSession, lessonConfig, nextBite, planLesson, uuidv7, type EventEnvelope, type LessonConfig, type LessonPlan, type LessonSummary } from '@smriti/lesson-core';
+import { LessonSession, lessonConfig, nextBite, planLesson, type EventEnvelope, type LessonConfig, type LessonPlan, type LessonSummary } from '@smriti/lesson-core';
 
 import type { LessonEnd, SmritiApp } from './app';
 import { loadTopicStates, nextBiteFor, saveLessonResult } from './progress';
@@ -89,7 +89,10 @@ export function eventSink(app: SmritiApp): { push: (env: EventEnvelope) => void;
     push: (env) => {
       if (seen.has(env.event_id)) return;
       seen.add(env.event_id);
-      chain = chain.then(() => app.recordEnvelope(env)).catch(() => undefined);
+      // One retry for a busy database; a second failure is logged (type only, never the payload).
+      chain = chain
+        .then(() => app.recordEnvelope(env).catch(() => app.recordEnvelope(env)))
+        .catch(() => app.deps.logger?.warn('lesson.event_lost', { type: env.type }));
     },
     drain: () => chain,
   };
@@ -110,7 +113,7 @@ export function openLesson(
     config: prepared.config,
     clock: () => app.now(),
     tz: app.deps.timeZone(),
-    newId: (now) => uuidv7(now),
+    newId: app.newId,
     onEvent: sink.push,
   });
   return { session, plan: prepared.plan, bundle: prepared.bundle, config: prepared.config, drain: sink.drain };
@@ -123,6 +126,8 @@ export function openLesson(
 export async function finishLesson(app: SmritiApp, prepared: Pick<PreparedLesson, 'plan' | 'bundle' | 'topicTitle'>, summary: LessonSummary, sink: { drain: () => Promise<void> }): Promise<LessonEnd> {
   await sink.drain();
   await saveLessonResult(app, prepared.plan, summary);
+  // Today's plan: a finished lesson of the topic marks its learn or revise item done (HOME-02).
+  for (const id of [`learn:${prepared.plan.topicId}`, `revise:${prepared.plan.topicId}`]) void app.planStore.getState().markDoneLocal(id);
   const onboarding = prepared.plan.mode === 'onboarding';
   const r = await app.completeLesson(summary, { onboarding });
   const states = await loadTopicStates(app);

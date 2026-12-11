@@ -7,7 +7,7 @@ import mimetypes
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Path, Query, Response
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, RedirectResponse
 
 from smriti_api.core.deps import Services
 from smriti_api.schemas.api import ChapterOut, ExamOut, ManifestResponse, SubjectOut, TopicOut
@@ -69,9 +69,12 @@ async def manifest(
 
 
 @router.get("/content/files/{file_path:path}", include_in_schema=False)
-async def content_file(file_path: str, services: Services) -> FileResponse:
-    """Local mode only: serves CONTENT_LOCAL_DIR the way the CDN serves R2 in production."""
+async def content_file(file_path: str, services: Services) -> Response:
+    """Local mode only: serves CONTENT_LOCAL_DIR the way the CDN serves R2 in production, and
+    redirects to the CDN for a file the local publish lacks (R2-only media)."""
     path = catalog.resolve_local_file(services.settings, file_path)
+    if isinstance(path, str):
+        return RedirectResponse(path, status_code=302)
     media_type = mimetypes.guess_type(path.name)[0] or "application/octet-stream"
     immutable = not file_path.startswith("manifests/")
     return FileResponse(

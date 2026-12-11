@@ -1,0 +1,152 @@
+{
+  "schema": "sim@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class 11 Physics Part I, Ch 4 Laws of Motion, section 4.9 Friction and Example 4.8 (2026-27 reprint)",
+      "url": "https://ncert.nic.in/textbook/pdf/keph104.pdf",
+      "retrieved": "2026-10-29"
+    },
+    {
+      "kind": "other",
+      "ref": "sims/friction-incline/manifest.json (the bundle's own manifest, version 1.0.0)",
+      "url": null
+    }
+  ],
+  "authored_by": "skill:sim-builder",
+  "reviewed_by": null,
+  "updated": "2026-11-01",
+  "notes": "New own sim for media request sim.laws-of-motion.friction-incline (PhET sims are CC BY-NC 4.0, so nothing of them is used). Model: N = m g cos(theta); at rest f = m g sin(theta) while tan(theta) <= mu_s; sliding f = mu_k N and a = g (sin(theta) - mu_k cos(theta)), with mu_k capped at mu_s. Once the block reaches the stop at the foot, the readings keep showing its slide. Awaiting review.",
+  "id": "friction-incline",
+  "version": "1.0.1",
+  "title": {
+    "en": "Friction on a tilted plank",
+    "hi": "झुके तख़्ते पर घर्षण"
+  },
+  "origin": "own",
+  "licence": "owned",
+  "attribution": null,
+  "entry": "index.html",
+  "bridge_version": 1,
+  "locales": [
+    "en",
+    "hi"
+  ],
+  "params_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "mass": {
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 10,
+        "default": 2
+      },
+      "mu_s": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.5
+      },
+      "mu_k": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 0.4
+      },
+      "angle": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 60,
+        "default": 0
+      },
+      "g": {
+        "type": "number",
+        "minimum": 1,
+        "maximum": 25,
+        "default": 9.8
+      }
+    }
+  },
+  "measurements": [
+    {
+      "name": "angle",
+      "unit": "°",
+      "label": {
+        "en": "Plank angle θ",
+        "hi": "तख़्ते का कोण θ"
+      }
+    },
+    {
+      "name": "normal_force",
+      "unit": "N",
+      "label": {
+        "en": "Normal force N",
+        "hi": "अभिलंब बल N"
+      }
+    },
+    {
+      "name": "friction",
+      "unit": "N",
+      "label": {
+        "en": "Friction f",
+        "hi": "घर्षण बल f"
+      }
+    },
+    {
+      "name": "limiting_friction",
+      "unit": "N",
+      "label": {
+        "en": "Limiting friction μs N",
+        "hi": "सीमांत घर्षण μs N"
+      }
+    },
+    {
+      "name": "acceleration",
+      "unit": "m/s²",
+      "label": {
+        "en": "Acceleration a",
+        "hi": "त्वरण a"
+      }
+    },
+    {
+      "name": "mass",
+      "unit": "kg",
+      "label": {
+        "en": "Mass m",
+        "hi": "द्रव्यमान m"
+      }
+    },
+    {
+      "name": "mu_s",
+      "unit": "",
+      "label": {
+        "en": "Coefficient of static friction μs",
+        "hi": "स्थैतिक घर्षण गुणांक μs"
+      }
+    },
+    {
+      "name": "gravity",
+      "unit": "m/s²",
+      "label": {
+        "en": "Gravity g",
+        "hi": "गुरुत्वीय त्वरण g"
+      }
+    },
+    {
+      "name": "slipping",
+      "unit": "",
+      "label": {
+        "en": "Block slips (1 yes, 0 no)",
+        "hi": "गुटका खिसकता है (1 हाँ, 0 नहीं)"
+      }
+    }
+  ],
+  "aspect": "4:3",
+  "size_bytes": 366749,
+  "supports_low_power": true,
+  "concepts": [
+    "phy.laws-of-motion.friction.core.static-kinetic-friction"
+  ]
+}

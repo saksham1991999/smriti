@@ -1,0 +1,610 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "NASA Earth Fact Sheet (NSSDC): orbital and bulk parameters",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: Eclipses (solar at new moon, lunar at full moon, kinds, eclipse seasons)",
+      "url": "https://science.nasa.gov/eclipses/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: Eclipses and the Moon",
+      "url": "https://science.nasa.gov/moon/eclipses/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Space Place: What Causes the Seasons? (tilted axis, not distance)",
+      "url": "https://spaceplace.nasa.gov/seasons/en/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "US Naval Observatory: The Seasons and the Earth's Orbit (perihelion in early January)",
+      "url": "https://aa.usno.navy.mil/faq/seasons_orbit",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Earth's rotation",
+      "url": "https://en.wikipedia.org/wiki/Earth%27s_rotation",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Earth's orbit (counterclockwise from above the Northern Hemisphere, 365.256 days)",
+      "url": "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Sidereal time (sidereal day 23 h 56 min 4.0905 s)",
+      "url": "https://en.wikipedia.org/wiki/Sidereal_time",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Solar eclipse (eclipse seasons 173.3 days apart; Moon orbit inclined about 5 degrees)",
+      "url": "https://en.wikipedia.org/wiki/Solar_eclipse",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Season (seasons from axial tilt)",
+      "url": "https://en.wikipedia.org/wiki/Season",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A (2026-11-08), topic earth-motions. Facts from facts.md F58001 to F58012. Two sources checked per taught number: 23 h 56 min 4 s (NASA fact sheet 23.9345 h; Wikipedia Sidereal time 23 h 56 min 4.0905 s); 365.256 days and counterclockwise motion (NASA fact sheet; Wikipedia Earth's orbit); early-January perihelion and northern winter (USNO; NASA Space Place); 173.3 days eclipse-season spacing and 5 degree inclination (Wikipedia Solar eclipse; NASA Science eclipses page). The 940 million km orbit length is derived: circumference at the mean distance of 149.60 million km (Wikipedia Earth's orbit), so it is not quoted from one source. Left out by scope: saros, mythology, named past or future eclipses, viewing safety, supermoon and blood moon labels, tides, axial precession, and the 3 percent distance variation from the video (not in facts.md). Cards use reused video stills from 02-earth-motions/work/images; no Agnes call. No video card (no ledger row). Cheat sheet, questions, mnemonics, revision sheet, inventory and fragment are Run B.",
+  "id": "geography.earth-universe.earth-motions:deep_dive",
+  "topic": "geography.earth-universe.earth-motions",
+  "mode": "deep_dive",
+  "estimated_minutes": 20,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types",
+    "geography.earth-universe.earth-motions.eclipses.geometry.lunar-eclipse",
+    "geography.earth-universe.earth-motions.eclipses.geometry.solar-eclipse",
+    "geography.earth-universe.earth-motions.eclipses.timing.eclipse-seasons",
+    "geography.earth-universe.earth-motions.eclipses.timing.inclined-orbit",
+    "geography.earth-universe.earth-motions.revolution.orbit-one-lap",
+    "geography.earth-universe.earth-motions.revolution.orbit-path-length",
+    "geography.earth-universe.earth-motions.rotation.day-and-night",
+    "geography.earth-universe.earth-motions.rotation.solar-day-length",
+    "geography.earth-universe.earth-motions.rotation.spin-west-to-east",
+    "geography.earth-universe.earth-motions.seasons.distance-not-cause",
+    "geography.earth-universe.earth-motions.seasons.tilt-fixed-direction",
+    "geography.earth-universe.earth-motions.seasons.tilt-with-revolution"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "The January fact",
+        "hi": "जनवरी का तथ्य"
+      },
+      "subtopic": "geography.earth-universe.earth-motions.seasons",
+      "card_ids": [
+        "geography.earth-universe.earth-motions:dd:01",
+        "geography.earth-universe.earth-motions:dd:02",
+        "geography.earth-universe.earth-motions:dd:03"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "The spin",
+        "hi": "घूर्णन"
+      },
+      "subtopic": "geography.earth-universe.earth-motions.rotation",
+      "card_ids": [
+        "geography.earth-universe.earth-motions:dd:04",
+        "geography.earth-universe.earth-motions:dd:05"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Day and night",
+        "hi": "दिन और रात"
+      },
+      "subtopic": "geography.earth-universe.earth-motions.rotation",
+      "card_ids": [
+        "geography.earth-universe.earth-motions:dd:06",
+        "geography.earth-universe.earth-motions:dd:07"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "One lap",
+        "hi": "एक परिक्रमा"
+      },
+      "subtopic": "geography.earth-universe.earth-motions.revolution",
+      "card_ids": [
+        "geography.earth-universe.earth-motions:dd:08",
+        "geography.earth-universe.earth-motions:dd:09",
+        "geography.earth-universe.earth-motions:dd:10"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "The tilt makes seasons",
+        "hi": "झुकाव से मौसम"
+      },
+      "subtopic": "geography.earth-universe.earth-motions.seasons",
+      "card_ids": [
+        "geography.earth-universe.earth-motions:dd:11",
+        "geography.earth-universe.earth-motions:dd:12",
+        "geography.earth-universe.earth-motions:dd:13"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-6",
+      "title": {
+        "en": "Two shadows",
+        "hi": "दो छाया"
+      },
+      "subtopic": "geography.earth-universe.earth-motions.eclipses.geometry",
+      "card_ids": [
+        "geography.earth-universe.earth-motions:dd:14",
+        "geography.earth-universe.earth-motions:dd:15"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-7",
+      "title": {
+        "en": "Kinds and timing",
+        "hi": "प्रकार और समय"
+      },
+      "subtopic": "geography.earth-universe.earth-motions.eclipses.geometry",
+      "card_ids": [
+        "geography.earth-universe.earth-motions:dd:16",
+        "geography.earth-universe.earth-motions:dd:17",
+        "geography.earth-universe.earth-motions:dd:18",
+        "geography.earth-universe.earth-motions:dd:19"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-8",
+      "title": {
+        "en": "Recap",
+        "hi": "दोहराव"
+      },
+      "subtopic": "geography.earth-universe.earth-motions.eclipses.geometry",
+      "card_ids": [
+        "geography.earth-universe.earth-motions:dd:20"
+      ],
+      "estimated_minutes": 1
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.earth-universe.earth-motions:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.earth-universe.earth-motions.seasons.distance-not-cause"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Closest to the Sun, yet winter",
+        "hi": "सूर्य के सबसे पास, फिर भी सर्दी"
+      },
+      "body": {
+        "en": "In early January the Earth is nearest the Sun. Yet the Northern Hemisphere is in winter. If distance made the seasons, January would be the hottest month. So what makes the seasons? Two motions of the Earth hold the answer.",
+        "hi": "जनवरी की शुरुआत में पृथ्वी सूर्य के सबसे नज़दीक होती है। फिर भी उत्तरी गोलार्ध में सर्दी होती है। अगर दूरी से मौसम बनते, तो जनवरी सबसे गर्म महीना होता। तो मौसम किससे बनते हैं? इसका उत्तर पृथ्वी की दो गतियों में है।"
+      },
+      "media": "img.earth-universe.motions-winter-field"
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-motions.seasons.distance-not-cause"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Distance works the wrong way",
+        "hi": "दूरी उल्टा काम करती है"
+      },
+      "body": {
+        "en": "The Earth is farthest from the Sun in early July, in the Northern summer. It is nearest in January and farthest in July, so distance runs the wrong way for summer heat. Distance does not cause the seasons.",
+        "hi": "जुलाई की शुरुआत में पृथ्वी सूर्य से सबसे दूर होती है, जब उत्तरी गोलार्ध में गर्मी होती है। जनवरी में सबसे नज़दीक, जुलाई में सबसे दूर: दूरी गर्मी के उल्टा काम करती है। दूरी मौसम का कारण नहीं है।"
+      },
+      "media": "img.earth-universe.motions-two-panels"
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:03",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.earth-motions.seasons.distance-not-cause"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Earth is nearest the Sun in early January, in Northern winter.",
+          "hi": "पृथ्वी जनवरी की शुरुआत में सूर्य के सबसे नज़दीक होती है, उत्तरी सर्दी में।"
+        },
+        {
+          "en": "Distance cannot cause the seasons.",
+          "hi": "दूरी मौसम का कारण नहीं हो सकती।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-motions.rotation.spin-west-to-east"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Spin: rotation",
+        "hi": "घूर्णन: अपनी धुरी पर चक्कर"
+      },
+      "body": {
+        "en": "Rotation is the spin of the Earth about its own axis, from west to east. One full spin takes 23 hours 56 minutes 4 seconds, measured against the stars.",
+        "hi": "घूर्णन (rotation) पृथ्वी का अपनी धुरी (axis) पर पश्चिम से पूर्व की ओर घूमना है। तारों के सापेक्ष एक पूरा चक्कर 23 घंटे 56 मिनट 4 सेकंड में होता है।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Rotation",
+            "hi": "घूर्णन"
+          },
+          "definition": {
+            "en": "Spin about the Earth's own axis, from west to east.",
+            "hi": "पृथ्वी का अपनी धुरी पर पश्चिम से पूर्व की ओर घूमना।"
+          }
+        }
+      ],
+      "media": "img.earth-universe.motions-spin-top"
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-motions.rotation.solar-day-length"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Why a day is 24 hours",
+        "hi": "दिन 24 घंटे का क्यों है"
+      },
+      "body": {
+        "en": "From noon to noon takes 24 hours. This is the solar day. It is longer than one spin, because the Earth also moves along its orbit. So do not call 24 hours the rotation period.",
+        "hi": "दोपहर से दोपहर तक 24 घंटे लगते हैं। यह सौर दिन (solar day) है। यह एक चक्कर से लंबा है, क्योंकि पृथ्वी अपनी कक्षा में भी आगे बढ़ती है। इसलिए 24 घंटे को घूर्णन काल न कहें।"
+      },
+      "media": "img.earth-universe.motions-arrow-west-east"
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-motions.rotation.day-and-night"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Day and night",
+        "hi": "दिन और रात"
+      },
+      "body": {
+        "en": "At any moment only the half of the Earth facing the Sun is lit. That half has day. The other half has night. Because the Earth spins west to east, the Sun seems to rise in the east.",
+        "hi": "किसी भी क्षण पृथ्वी का केवल सूर्य की ओर वाला आधा भाग रोशन होता है। उस भाग में दिन होता है। दूसरे आधे भाग में रात होती है। पृथ्वी पश्चिम से पूर्व घूमती है, इसलिए सूर्य पूर्व में उगता दिखता है।"
+      },
+      "media": "img.earth-universe.motions-split-day"
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:07",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.earth-motions.rotation.spin-west-to-east",
+        "geography.earth-universe.earth-motions.rotation.solar-day-length",
+        "geography.earth-universe.earth-motions.rotation.day-and-night"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Rotation: spin west to east, 23 h 56 min 4 s.",
+          "hi": "घूर्णन: पश्चिम से पूर्व, 23 घंटे 56 मिनट 4 सेकंड।"
+        },
+        {
+          "en": "Noon to noon: 24 h, the solar day.",
+          "hi": "दोपहर से दोपहर: 24 घंटे, सौर दिन।"
+        },
+        {
+          "en": "Day and night: the lit half has day. The Sun seems to rise in the east.",
+          "hi": "दिन और रात: रोशन आधे भाग में दिन। सूर्य पूर्व में उगता दिखता है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-motions.revolution.orbit-one-lap"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "One lap of the Sun",
+        "hi": "सूर्य की एक परिक्रमा"
+      },
+      "body": {
+        "en": "Revolution is the Earth's movement along its orbit around the Sun. One lap takes 365.256 days. Seen from above the North Pole, the Earth moves anticlockwise.",
+        "hi": "परिक्रमण (revolution) सूर्य के चारों ओर पृथ्वी की कक्षा में गति है। एक चक्कर में 365.256 दिन लगते हैं। उत्तरी ध्रुव के ऊपर से देखने पर पृथ्वी वामावर्त (anticlockwise) चलती है।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Revolution",
+            "hi": "परिक्रमण"
+          },
+          "definition": {
+            "en": "Movement along the orbit around the Sun, once in 365.256 days.",
+            "hi": "सूर्य के चारों ओर कक्षा में गति, 365.256 दिन में एक बार।"
+          }
+        }
+      ],
+      "media": "img.earth-universe.motions-orbit-hoop"
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-motions.revolution.orbit-path-length"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "A long path",
+        "hi": "लंबा रास्ता"
+      },
+      "body": {
+        "en": "In one revolution the Earth travels about 940 million km around the Sun.",
+        "hi": "एक परिक्रमा में पृथ्वी सूर्य के चारों ओर लगभग 940 मिलियन किमी चलती है।"
+      },
+      "media": "img.earth-universe.motions-measuring-cord"
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:10",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.earth-motions.revolution.orbit-one-lap",
+        "geography.earth-universe.earth-motions.revolution.orbit-path-length"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Revolution: one lap of the Sun in 365.256 days.",
+          "hi": "परिक्रमण: सूर्य की एक परिक्रमा 365.256 दिन में।"
+        },
+        {
+          "en": "Seen from above the North Pole: anticlockwise.",
+          "hi": "उत्तरी ध्रुव के ऊपर से देखने पर: वामावर्त।"
+        },
+        {
+          "en": "One lap covers about 940 million km.",
+          "hi": "एक परिक्रमा में लगभग 940 मिलियन किमी।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-motions.seasons.tilt-with-revolution"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Seasons need the tilt",
+        "hi": "मौसम के लिए झुकाव चाहिए"
+      },
+      "body": {
+        "en": "Revolution alone does not make seasons. The Earth's axis is tilted 23.44 degrees. Revolution together with this tilt makes the seasons.",
+        "hi": "अकेला परिक्रमण मौसम नहीं बनाता। पृथ्वी की धुरी 23.44 डिग्री झुकी है। परिक्रमण और इस झुकाव से मिलकर मौसम बनते हैं।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Axial tilt",
+            "hi": "अक्षीय झुकाव"
+          },
+          "definition": {
+            "en": "23.44 degrees, measured from the perpendicular to the orbital plane.",
+            "hi": "23.44 डिग्री, कक्षा-तल के लंबवत से मापा गया।"
+          }
+        }
+      ],
+      "media": "img.earth-universe.motions-tilted-cradle"
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-motions.seasons.tilt-with-revolution",
+        "geography.earth-universe.earth-motions.seasons.tilt-fixed-direction"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "North leans in, north leans out",
+        "hi": "उत्तर झुका पास, उत्तर झुका दूर"
+      },
+      "body": {
+        "en": "When the North Pole leans towards the Sun, the Sun is high and the day is long: Northern summer. When it leans away, the Sun is low and the day is short: Northern winter. The tilt points the same way in space all year.",
+        "hi": "जब उत्तरी ध्रुव सूर्य की ओर झुकता है, तो सूर्य ऊँचा होता है और दिन लंबा होता है: उत्तरी गोलार्ध में गर्मी। जब वह दूर झुकता है, तो सूर्य नीचा होता है और दिन छोटा होता है: उत्तरी गोलार्ध में सर्दी। झुकाव पूरे साल अंतरिक्ष में एक ही दिशा में रहता है।"
+      },
+      "media": "img.earth-universe.motions-sun-fan"
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:13",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.earth-motions.seasons.tilt-with-revolution",
+        "geography.earth-universe.earth-motions.seasons.tilt-fixed-direction",
+        "geography.earth-universe.earth-motions.seasons.distance-not-cause"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Seasons = revolution plus the 23.44 degree tilt. Not distance.",
+          "hi": "मौसम = परिक्रमण और 23.44 डिग्री झुकाव। दूरी नहीं।"
+        },
+        {
+          "en": "The tilt keeps one direction in space all year.",
+          "hi": "झुकाव पूरे साल अंतरिक्ष में एक दिशा में रहता है।"
+        },
+        {
+          "en": "The hemisphere tilted towards the Sun has summer. The one tilted away has winter.",
+          "hi": "सूर्य की ओर झुका गोलार्ध गर्मी में होता है। दूर झुका गोलार्ध सर्दी में।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-motions.eclipses.geometry.solar-eclipse"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Solar eclipse: at new moon",
+        "hi": "सूर्य ग्रहण: अमावस्या को"
+      },
+      "body": {
+        "en": "A solar eclipse happens at new moon. The Moon comes between the Sun and the Earth, and its shadow falls on the Earth.",
+        "hi": "सूर्य ग्रहण अमावस्या (new moon) को होता है। चंद्रमा सूर्य और पृथ्वी के बीच आता है, और उसकी छाया पृथ्वी पर पड़ती है।"
+      },
+      "media": "img.earth-universe.eclipse-sun-disc"
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-motions.eclipses.geometry.lunar-eclipse"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Lunar eclipse: at full moon",
+        "hi": "चंद्र ग्रहण: पूर्णिमा को"
+      },
+      "body": {
+        "en": "A lunar eclipse happens at full moon. The Earth comes between the Sun and the Moon, and the Moon enters the Earth's shadow.",
+        "hi": "चंद्र ग्रहण पूर्णिमा (full moon) को होता है। पृथ्वी सूर्य और चंद्रमा के बीच आती है, और चंद्रमा पृथ्वी की छाया में प्रवेश करता है।"
+      },
+      "media": "img.earth-universe.eclipse-shadow-ball"
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Kinds of eclipse",
+        "hi": "ग्रहण के प्रकार"
+      },
+      "body": {
+        "en": "Solar eclipses come in 4 kinds: total, partial, annular and hybrid. Lunar eclipses come in 3 kinds: total, partial and penumbral.",
+        "hi": "सूर्य ग्रहण के 4 प्रकार हैं: पूर्ण (total), आंशिक (partial), वलयाकार (annular) और संकर (hybrid)। चंद्र ग्रहण के 3 प्रकार हैं: पूर्ण (total), आंशिक (partial) और उपछाया (penumbral)।"
+      },
+      "media": "img.earth-universe.eclipse-kinds-cards"
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:17",
+      "type": "memory_hook",
+      "concepts": [
+        "geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types.1",
+        "hi": "m.geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types.2"
+      }
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:18",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-motions.eclipses.timing.inclined-orbit"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Why not every month",
+        "hi": "हर महीने ग्रहण क्यों नहीं"
+      },
+      "body": {
+        "en": "If the Moon's orbit lay in the same plane as the Earth's orbit, every new moon and full moon would bring an eclipse. But the Moon's orbit is tilted just over 5 degrees. So its shadow usually passes above or below, and no eclipse happens.",
+        "hi": "अगर चंद्रमा की कक्षा पृथ्वी की कक्षा के समतल में होती, तो हर अमावस्या और पूर्णिमा पर ग्रहण होता। पर चंद्रमा की कक्षा 5 डिग्री से थोड़ा अधिक झुकी है। इसलिए छाया अक्सर ऊपर या नीचे से निकल जाती है, और ग्रहण नहीं होता।"
+      },
+      "media": "img.earth-universe.eclipse-tilted-orbit"
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:19",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-motions.eclipses.timing.eclipse-seasons"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Eclipse seasons",
+        "hi": "ग्रहण ऋतुएँ"
+      },
+      "body": {
+        "en": "Eclipses happen only in eclipse seasons. These come about 173.3 days apart. A year has at least 2 and up to 5 solar eclipses.",
+        "hi": "ग्रहण केवल ग्रहण ऋतुओं (eclipse seasons) में होते हैं। ये लगभग 173.3 दिन के अंतर पर आती हैं। एक वर्ष में कम से कम 2 और अधिकतम 5 सूर्य ग्रहण हो सकते हैं।"
+      },
+      "media": "img.earth-universe.eclipse-season-grid"
+    },
+    {
+      "id": "geography.earth-universe.earth-motions:dd:20",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.earth-motions.eclipses.geometry.solar-eclipse",
+        "geography.earth-universe.earth-motions.eclipses.geometry.lunar-eclipse",
+        "geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types",
+        "geography.earth-universe.earth-motions.eclipses.timing.inclined-orbit",
+        "geography.earth-universe.earth-motions.eclipses.timing.eclipse-seasons"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Solar eclipse: new moon, Moon between the Sun and Earth. Lunar eclipse: full moon, Earth between.",
+          "hi": "सूर्य ग्रहण: अमावस्या, चंद्रमा सूर्य और पृथ्वी के बीच। चंद्र ग्रहण: पूर्णिमा, पृथ्वी बीच में।"
+        },
+        {
+          "en": "Solar: 4 kinds. Lunar: 3 kinds.",
+          "hi": "सूर्य: 4 प्रकार। चंद्र: 3 प्रकार।"
+        },
+        {
+          "en": "Not every month: the Moon's orbit is tilted just over 5 degrees.",
+          "hi": "हर महीने नहीं: चंद्रमा की कक्षा 5 डिग्री से थोड़ा अधिक झुकी है।"
+        },
+        {
+          "en": "Eclipse seasons about 173.3 days apart. 2 to 5 solar eclipses a year.",
+          "hi": "ग्रहण ऋतुएँ लगभग 173.3 दिन पर। वर्ष में 2 से 5 सूर्य ग्रहण।"
+        }
+      ]
+    }
+  ]
+}

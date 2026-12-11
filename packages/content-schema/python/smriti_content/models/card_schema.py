@@ -614,7 +614,12 @@ class VideoCard(CardBase):
     )
     type: Literal["video"]
     title: common_schema.I18nText | None = None
-    youtube_id: YoutubeId
+    youtube_id: Annotated[
+        YoutubeId | dict[common_schema.Locale, YoutubeId],
+        Field(
+            description="One id, or one per locale when each language has its own upload. The bundle keeps only the bundle locale's id."
+        ),
+    ]
     start_s: Annotated[int, Field(ge=0)]
     end_s: Annotated[int, Field(ge=1)]
     concept_timestamps: list[ConceptTimestamp] | None = None

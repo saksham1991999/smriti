@@ -198,6 +198,9 @@ async def list_pyq(
     difficulty: Annotated[Literal["easy", "medium", "hard"] | None, Query()] = None,
     type: Annotated[str | None, Query(max_length=32)] = None,
     status: Annotated[Literal["not_tried", "wrong", "correct"] | None, Query()] = None,
+    q: Annotated[
+        str | None, Query(max_length=200, description="Full-text match on the question")
+    ] = None,
     limit: Annotated[int, Query(ge=1, le=200)] = 50,
     offset: Annotated[int, Query(ge=0, le=100_000)] = 0,
 ) -> list[p.PyqQuestion]:
@@ -213,6 +216,7 @@ async def list_pyq(
         difficulty=difficulty,
         qtype=type,
         status=status,
+        q=q,
         limit=limit,
         offset=offset,
     )

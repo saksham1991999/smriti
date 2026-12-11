@@ -9,6 +9,7 @@ import os
 import uuid
 from datetime import UTC, datetime, time, timedelta
 from typing import Any
+from unittest.mock import AsyncMock, MagicMock
 
 import httpx
 import jwt
@@ -60,6 +61,24 @@ def test_quiet_hours_hold_or_drop() -> None:
     assert decide("consent_decided", ctx("adult"), at_ist(21, 30)).action == "send"
 
 
+def test_minor_quiet_hours_can_be_stricter_but_not_shorter() -> None:
+    teen = ctx("teen", prefs=Prefs(quiet_start=time(19), quiet_end=time(8)))
+    assert teen.quiet() == (time(19), time(8))
+    assert decide("consent_decided", teen, at_ist(20)).reason == "quiet_hours"
+    assert decide("consent_decided", teen, at_ist(7, 30)).reason == "quiet_hours"
+    teen.prefs.quiet_start, teen.prefs.quiet_end = time(23), time(6)
+    assert teen.quiet() == (time(21), time(7))
+    teen.prefs.quiet_start, teen.prefs.quiet_end = time(7), time(7)
+    assert teen.quiet() == (time(21), time(7))
+    child = ctx("child", prefs=Prefs(quiet_start=time(19), quiet_end=time(9)))
+    assert child.quiet() == (time(19), time(9))
+    teen.quiet_flag = {**notify.DEFAULT_QUIET, "teen": {"start": "19:00", "end": "08:00"}}
+    teen.prefs.quiet_start, teen.prefs.quiet_end = time(20), time(7)
+    assert teen.quiet() == (time(19), time(8))
+    teen.quiet_flag = {**notify.DEFAULT_QUIET, "teen": {"start": "21:00", "end": "21:00"}}
+    assert decide("consent_decided", teen, at_ist(12)).reason == "quiet_hours"
+
+
 def test_minor_rules() -> None:
     afternoon = at_ist(17)
     assert decide("streak_risk", ctx("teen"), afternoon).reason == "minor_not_allowed"
@@ -102,6 +121,16 @@ def test_caps_pause_and_prefs() -> None:
     assert decide("daily_reminder", focus, noon).reason == "focus"
     assert decide("pro_activated", focus, noon).action == "send"
     assert decide("pro_activated", ctx(), noon, expires_at=noon).reason == "stale"
+
+
+def test_learning_and_exam_preferences_suppress_only_their_notifications() -> None:
+    now = at_ist(17)
+    prefs = Prefs(weak_area_alerts=False, exam_alerts=False)
+    assert decide("weak_area", ctx(prefs=prefs), now).reason == "pref_off"
+    assert decide("mock_reminder", ctx(prefs=prefs), now).reason == "pref_off"
+    assert decide("pro_activated", ctx(prefs=prefs), now).action == "send"
+    assert decide("weak_area", ctx(), now).action == "send"
+    assert decide("mock_reminder", ctx(), now).action == "send"
 
 
 async def quiet_far_away(services: AppServices, user_id: uuid.UUID) -> None:
@@ -185,7 +214,13 @@ async def test_prefs_minor_rules(client: httpx.AsyncClient, services: AppService
     assert prefs["reminder_enabled"] is True and prefs["quiet_start"] == "22:00:00"
     r = await client.patch(
         "/v1/notification-prefs",
-        json={"streak_saver": True, "daily_reminder_at": "19:30", "quiet_start": "23:00"},
+        json={
+            "streak_saver": True,
+            "daily_reminder_at": "19:30",
+            "quiet_start": "23:00",
+            "weak_area_alerts": False,
+            "exam_alerts": False,
+        },
         headers=adult.headers,
     )
     assert r.status_code == 200, r.text
@@ -195,6 +230,10 @@ async def test_prefs_minor_rules(client: httpx.AsyncClient, services: AppService
         "19:30:00",
         "23:00:00",
     )
+    async with services.db.admin_tx() as session:
+        saved = await notify.load_prefs(session, adult.user_id)
+    assert decide("weak_area", ctx(prefs=saved), at_ist(17)).reason == "pref_off"
+    assert decide("mock_reminder", ctx(prefs=saved), at_ist(17)).reason == "pref_off"
     teen = await signed_in(client)
     await set_profile(services, teen.user_id, age_band="13_17")
     r = await client.patch(
@@ -203,6 +242,41 @@ async def test_prefs_minor_rules(client: httpx.AsyncClient, services: AppService
     assert r.status_code == 403 and r.json()["fields"] == ["smart_timing"]
     prefs = (await client.get("/v1/notification-prefs", headers=teen.headers)).json()
     assert prefs["school_hours"] is True and prefs["streak_saver"] is False
+    r = await client.patch(
+        "/v1/notification-prefs",
+        json={"quiet_start": "19:00", "quiet_end": "08:00"},
+        headers=teen.headers,
+    )
+    assert r.status_code == 200, r.text
+    async with services.db.admin_tx() as session:
+        saved_teen = await notify.load_prefs(session, teen.user_id)
+    assert ctx("teen", prefs=saved_teen).quiet() == (time(19), time(8))
+    assert (
+        decide("consent_decided", ctx("teen", prefs=saved_teen), at_ist(20)).reason == "quiet_hours"
+    )
+    r = await client.patch(
+        "/v1/notification-prefs",
+        json={"quiet_start": "23:00", "quiet_end": "06:00"},
+        headers=teen.headers,
+    )
+    assert r.status_code == 200, r.text
+    async with services.db.admin_tx() as session:
+        saved_teen = await notify.load_prefs(session, teen.user_id)
+    assert ctx("teen", prefs=saved_teen).quiet() == (time(21), time(7))
+
+
+async def test_load_prefs_includes_learning_and_exam_switches() -> None:
+    row = MagicMock()
+    row._mapping = {"weak_area_alerts": False, "exam_alerts": False}
+    result = MagicMock()
+    result.one_or_none.return_value = row
+    session = AsyncMock()
+    session.execute.return_value = result
+    prefs = await notify.load_prefs(session, uuid.uuid4())
+    sql = str(session.execute.call_args.args[0])
+    assert "weak_area_alerts" in sql and "exam_alerts" in sql
+    assert decide("weak_area", ctx(prefs=prefs), at_ist(17)).reason == "pref_off"
+    assert decide("mock_reminder", ctx(prefs=prefs), at_ist(17)).reason == "pref_off"
 
 
 # --- dispatch ----------------------------------------------------------------------------------

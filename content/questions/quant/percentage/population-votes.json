@@ -1,0 +1,1432 @@
+{
+ "schema": "questions@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:question-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "15 single-answer MCQs. Answers rotate across a to d. Figures are checked by hand (facts rows F028 to F031).",
+ "topic": "quant.percentage.population-votes",
+ "questions": [
+  {
+   "id": "q.quant.percentage.population-votes.0001",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.population-votes.compound-growth.compound-growth",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A population of 2,000 grows 10% in one year. What is the new population?",
+    "hi": "2,000 की आबादी एक वर्ष में 10% बढ़ती है। नई आबादी क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "2,200",
+      "hi": "2,200"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "2,020",
+      "hi": "2,020"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "2,100",
+      "hi": "2,100"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "2,400",
+      "hi": "2,400"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply by 1.1.",
+     "hi": "1.1 से गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "2,000 × 1.1 = 2,200.",
+     "hi": "2,000 × 1.1 = 2,200।"
+    },
+    "steps": [
+     {
+      "en": "10% of 2,000 = 200. 2,000 + 200 = 2,200.",
+      "hi": "2,000 का 10% = 200। 2,000 + 200 = 2,200।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "2,020 adds 10% of 200, not 10%.",
+       "hi": "2,020 में 200 का 10% जोड़ा गया है, 10% नहीं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 45,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.population-votes.0002",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.population-votes.compound-growth.compound-growth",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A population of 10,000 grows 10% a year for 2 years. What is the population after 2 years?",
+    "hi": "10,000 की आबादी 2 वर्ष तक 10% वार्षिक बढ़ती है। 2 वर्ष बाद आबादी क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "12,000",
+      "hi": "12,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "12,100",
+      "hi": "12,100"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "12,200",
+      "hi": "12,200"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "11,000",
+      "hi": "11,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Apply the growth factor twice.",
+     "hi": "वृद्धि गुणक दो बार लगाएँ।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "10,000 × 1.1 × 1.1 = 12,100.",
+     "hi": "10,000 × 1.1 × 1.1 = 12,100।"
+    },
+    "steps": [
+     {
+      "en": "10,000 × 1.1 = 11,000, then × 1.1 = 12,100.",
+      "hi": "10,000 × 1.1 = 11,000, फिर × 1.1 = 12,100।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "12,000 adds 10% of 10,000 twice.",
+       "hi": "12,000 में 10,000 का 10% दो बार जोड़ा गया है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "12,200 uses 1.1 + 0.1 as the factor.",
+       "hi": "12,200 में गुणक के रूप में 1.1 + 0.1 लिया गया है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.population-votes.0003",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.population-votes.compound-growth.compound-growth",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A population of 5,000 falls 10% a year for 2 years. What is the final population?",
+    "hi": "5,000 की आबादी 2 वर्ष तक 10% वार्षिक घटती है। अंतिम आबादी क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "4,000",
+      "hi": "4,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "4,500",
+      "hi": "4,500"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "4,050",
+      "hi": "4,050"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "3,500",
+      "hi": "3,500"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use (1 - r/100)² with r = 10.",
+     "hi": "r = 10 के साथ (1 - r/100)² लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "5,000 × 0.9 × 0.9 = 4,050.",
+     "hi": "5,000 × 0.9 × 0.9 = 4,050।"
+    },
+    "steps": [
+     {
+      "en": "0.9 × 0.9 = 0.81, and 5,000 × 0.81 = 4,050.",
+      "hi": "0.9 × 0.9 = 0.81, और 5,000 × 0.81 = 4,050।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "4,000 takes 1,000 off in total, which is not a percent.",
+       "hi": "4,000 में कुल 1,000 घटाया गया है, जो प्रतिशत नहीं है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "4,500 applies only one year.",
+       "hi": "4,500 केवल एक वर्ष लगाता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.population-votes.0004",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.population-votes.compound-growth.compound-growth",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A population of 8,000 grows 5% a year for 2 years. What is the population after 2 years?",
+    "hi": "8,000 की आबादी 2 वर्ष तक 5% वार्षिक बढ़ती है। 2 वर्ष बाद आबादी क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "8,800",
+      "hi": "8,800"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "8,400",
+      "hi": "8,400"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "8,610",
+      "hi": "8,610"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "8,820",
+      "hi": "8,820"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Square 1.05 and multiply by 8,000.",
+     "hi": "1.05 का वर्ग लें और 8,000 से गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "8,000 × 1.05 × 1.05 = 8,820.",
+     "hi": "8,000 × 1.05 × 1.05 = 8,820।"
+    },
+    "steps": [
+     {
+      "en": "8,000 × 1.05 = 8,400, then × 1.05 = 8,820.",
+      "hi": "8,000 × 1.05 = 8,400, फिर × 1.05 = 8,820।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "8,800 is simple growth: 8,000 + 2 × 400.",
+       "hi": "8,800 सरल वृद्धि है: 8,000 + 2 × 400।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "8,400 is after one year only.",
+       "hi": "8,400 केवल एक वर्ष के बाद है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.population-votes.0005",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.population-votes.group-share.overall-from-groups",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "60% of a town are adults. 40% of the adults vote. What percent of the town votes?",
+    "hi": "किसी कस्बे के 60% वयस्क हैं। वयस्कों के 40% वोट देते हैं। कस्बे का कितना प्रतिशत वोट देता है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "40%",
+      "hi": "40%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "24%",
+      "hi": "24%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "20%",
+      "hi": "20%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "36%",
+      "hi": "36%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply the two shares.",
+     "hi": "दोनों हिस्सों का गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "0.6 × 0.4 = 0.24, so 24% of the town.",
+     "hi": "0.6 × 0.4 = 0.24, अतः कस्बे का 24%।"
+    },
+    "steps": [
+     {
+      "en": "0.6 × 0.4 = 0.24 of the whole.",
+      "hi": "0.6 × 0.4 = पूरे का 0.24।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "40% applies to the adults only.",
+       "hi": "40% केवल वयस्कों पर लागू होता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.population-votes.0006",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.population-votes.group-share.overall-from-groups",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "40% of a town are women, and 60% are men. Half the women vote, and 25% of the men vote. What percent of the town votes?",
+    "hi": "एक कस्बे में 40% महिलाएँ और 60% पुरुष हैं। आधी महिलाएँ और 25% पुरुष वोट देते हैं। कस्बे का कितना प्रतिशत वोट देता है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "30%",
+      "hi": "30%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "40%",
+      "hi": "40%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "35%",
+      "hi": "35%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "45%",
+      "hi": "45%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Add the group products.",
+     "hi": "समूह गुणनफल जोड़ें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Women: 0.4 × 0.5 = 0.2. Men: 0.6 × 0.25 = 0.15. Sum = 0.35.",
+     "hi": "महिलाएँ: 0.4 × 0.5 = 0.2। पुरुष: 0.6 × 0.25 = 0.15। योग = 0.35।"
+    },
+    "steps": [
+     {
+      "en": "Add the two group shares.",
+      "hi": "दोनों समूह हिस्से जोड़ें।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "30% uses only the women.",
+       "hi": "30% केवल महिलाओं का लेता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 90,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.population-votes.0007",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.population-votes.compound-growth.compound-growth",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A population of 1,000 grows 10% a year for 2 years. By how much does compound growth exceed simple growth of 10% of 1,000 a year?",
+    "hi": "1,000 की आबादी 2 वर्ष तक 10% वार्षिक बढ़ती है। चक्रवृद्धि वृद्धि, 1,000 के 10% की सरल वार्षिक वृद्धि से कितनी अधिक है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "0",
+      "hi": "0"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "20",
+      "hi": "20"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "100",
+      "hi": "100"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "10",
+      "hi": "10"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Compare the two totals.",
+     "hi": "दोनों कुल की तुलना करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Compound: 1,210. Simple: 1,200. Difference: 10.",
+     "hi": "चक्रवृद्धि: 1,210। सरल: 1,200। अंतर: 10।"
+    },
+    "steps": [
+     {
+      "en": "1,000 × 1.1² = 1,210.",
+      "hi": "1,000 × 1.1² = 1,210।"
+     },
+     {
+      "en": "1,000 + 2 × 100 = 1,200.",
+      "hi": "1,000 + 2 × 100 = 1,200।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "0 means the two methods agree, which they do not.",
+       "hi": "0 का अर्थ है दोनों तरीके समान हैं, जो सच नहीं है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 90,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.population-votes.0008",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.population-votes.compound-growth.compound-growth",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A value rises 20% and then falls 20%. What is the net percent change?",
+    "hi": "कोई मान 20% बढ़ता है और फिर 20% घटता है। शुद्ध प्रतिशत परिवर्तन क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "-4%",
+      "hi": "-4%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "0%",
+      "hi": "0%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "-2%",
+      "hi": "-2%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "-1%",
+      "hi": "-1%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use x²/100 for an equal rise and fall.",
+     "hi": "बराबर वृद्धि और कमी के लिए x²/100 लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "1.2 × 0.8 = 0.96. So the net is a 4% fall.",
+     "hi": "1.2 × 0.8 = 0.96। अतः शुद्ध 4% कमी है।"
+    },
+    "steps": [
+     {
+      "en": "20 - 20 - 400/100 = -4.",
+      "hi": "20 - 20 - 400/100 = -4।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "0% assumes the changes cancel.",
+       "hi": "0% मानता है कि परिवर्तन रद्द हो जाते हैं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.population-votes.0009",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.population-votes.group-share.overall-from-groups",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "In a town, 50% are children. 20% of the children go to school. What percent of the whole town goes to school?",
+    "hi": "एक कस्बे में 50% बच्चे हैं। 20% बच्चे स्कूल जाते हैं। पूरे कस्बे का कितना प्रतिशत स्कूल जाता है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "20%",
+      "hi": "20%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "70%",
+      "hi": "70%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "10%",
+      "hi": "10%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "5%",
+      "hi": "5%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply the two shares.",
+     "hi": "दोनों हिस्से गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "0.5 × 0.2 = 0.1, so 10% of the whole town.",
+     "hi": "0.5 × 0.2 = 0.1, अतः पूरे कस्बे का 10%।"
+    },
+    "steps": [
+     {
+      "en": "0.5 × 0.2 = 0.1.",
+      "hi": "0.5 × 0.2 = 0.1।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "20% is the share of the children, not the whole town.",
+       "hi": "20% बच्चों का हिस्सा है, पूरे कस्बे का नहीं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.population-votes.0010",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.population-votes.compound-growth.compound-growth",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A population of 2,500 grows 4% a year for 2 years. What is the population after 2 years?",
+    "hi": "2,500 की आबादी 2 वर्ष तक 4% वार्षिक बढ़ती है। 2 वर्ष बाद आबादी क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "2,600",
+      "hi": "2,600"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "2,700",
+      "hi": "2,700"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "2,650",
+      "hi": "2,650"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "2,704",
+      "hi": "2,704"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Square 1.04.",
+     "hi": "1.04 का वर्ग लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "2,500 × 1.04 × 1.04 = 2,500 × 1.0816 = 2,704.",
+     "hi": "2,500 × 1.04 × 1.04 = 2,500 × 1.0816 = 2,704।"
+    },
+    "steps": [
+     {
+      "en": "1.04² = 1.0816.",
+      "hi": "1.04² = 1.0816।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "2,600 is simple growth of 4% twice, on 2,500.",
+       "hi": "2,600, 2,500 पर 4% सरल वृद्धि दो बार है।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "2,700 rounds the growth up.",
+       "hi": "2,700 में वृद्धि को अधिक आँका गया है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 90,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.population-votes.0011",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.population-votes.group-share.overall-from-groups",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "In a class, 40% are boys and 60% are girls. 25% of the boys and 50% of the girls scored above 80. What percent of the class scored above 80?",
+    "hi": "एक कक्षा में 40% लड़के और 60% लड़कियाँ हैं। 25% लड़कों और 50% लड़कियों ने 80 से अधिक अंक पाए। कक्षा का कितना प्रतिशत 80 से अधिक अंक लाया?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "40%",
+      "hi": "40%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "35%",
+      "hi": "35%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "30%",
+      "hi": "30%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "45%",
+      "hi": "45%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use the group-share rule.",
+     "hi": "समूह हिस्से वाला नियम लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "0.4 × 0.25 + 0.6 × 0.5 = 0.1 + 0.3 = 0.4.",
+     "hi": "0.4 × 0.25 + 0.6 × 0.5 = 0.1 + 0.3 = 0.4।"
+    },
+    "steps": [
+     {
+      "en": "Add the two group products.",
+      "hi": "दोनों समूह गुणनफल जोड़ें।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "35% uses the girls' share twice.",
+       "hi": "35% में लड़कियों का हिस्सा दो बार लिया गया है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 90,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.population-votes.0012",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.population-votes.compound-growth.compound-growth",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A village of 4,000 grows 25% in the first year and 20% in the second year. What is the population after 2 years?",
+    "hi": "4,000 के गाँव में पहले वर्ष 25% और दूसरे वर्ष 20% वृद्धि होती है। 2 वर्ष बाद आबादी क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "5,800",
+      "hi": "5,800"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "6,000",
+      "hi": "6,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "5,900",
+      "hi": "5,900"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "6,200",
+      "hi": "6,200"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply the two factors.",
+     "hi": "दोनों गुणक गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "4,000 × 1.25 = 5,000, then 5,000 × 1.2 = 6,000.",
+     "hi": "4,000 × 1.25 = 5,000, फिर 5,000 × 1.2 = 6,000।"
+    },
+    "steps": [
+     {
+      "en": "Use each year's own base.",
+      "hi": "हर वर्ष का अपना आधार लें।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "5,800 adds 25% and 20% of 4,000.",
+       "hi": "5,800 में 4,000 का 25% और 20% जोड़ा गया है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.population-votes.0013",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.population-votes.compound-growth.compound-growth",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "The price of an item of 500 rises 10% in one year and 10% the next year. What is the price after two years?",
+    "hi": "500 रुपये की वस्तु का मूल्य एक वर्ष में 10% और अगले वर्ष 10% बढ़ता है। दो वर्ष बाद मूल्य क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "600",
+      "hi": "600"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "590",
+      "hi": "590"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "610",
+      "hi": "610"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "605",
+      "hi": "605"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Square 1.1.",
+     "hi": "1.1 का वर्ग लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "500 × 1.1 × 1.1 = 605.",
+     "hi": "500 × 1.1 × 1.1 = 605।"
+    },
+    "steps": [
+     {
+      "en": "500 × 1.21 = 605.",
+      "hi": "500 × 1.21 = 605।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "600 adds 10% twice on 500.",
+       "hi": "600 में 500 पर 10% दो बार जोड़ा गया है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.population-votes.0014",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.population-votes.compound-growth.compound-growth",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A population of 10,000 falls 20% a year for 2 years. What is the population after 2 years?",
+    "hi": "10,000 की आबादी 2 वर्ष तक 20% वार्षिक घटती है। 2 वर्ष बाद आबादी क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "6,400",
+      "hi": "6,400"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "6,000",
+      "hi": "6,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "8,000",
+      "hi": "8,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "6,800",
+      "hi": "6,800"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use (1 - 0.2)².",
+     "hi": "(1 - 0.2)² लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "10,000 × 0.8 × 0.8 = 6,400.",
+     "hi": "10,000 × 0.8 × 0.8 = 6,400।"
+    },
+    "steps": [
+     {
+      "en": "0.8² = 0.64.",
+      "hi": "0.8² = 0.64।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "6,000 takes 20% twice of the original.",
+       "hi": "6,000 मूल पर 20% दो बार घटाता है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "8,000 applies only one year of a 20% fall.",
+       "hi": "8,000 में 20% कमी केवल एक वर्ष लगाई गई है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.population-votes.0015",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.population-votes.compound-growth.compound-growth",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A value of 1,000 becomes 1,210 in two years at a steady yearly rate. What is the yearly rate?",
+    "hi": "1,000 का मान दो वर्ष में समान वार्षिक दर से 1,210 हो जाता है। वार्षिक दर क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "8%",
+      "hi": "8%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "11%",
+      "hi": "11%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "10%",
+      "hi": "10%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "12%",
+      "hi": "12%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Take the square root of 1.21.",
+     "hi": "1.21 का वर्गमूल लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "(1 + r)² = 1.21, so 1 + r = 1.1 and r = 10%.",
+     "hi": "(1 + r)² = 1.21, अतः 1 + r = 1.1 और r = 10%।"
+    },
+    "steps": [
+     {
+      "en": "1.21 = 1.1 × 1.1.",
+      "hi": "1.21 = 1.1 × 1.1।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "8% is wrong. It gives 1.08² = 1.1664.",
+       "hi": "8% गलत है। यह 1.08² = 1.1664 देता है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "11% gives 1.11² = 1.2321.",
+       "hi": "11% से 1.11² = 1.2321 आता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 90,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  }
+ ]
+}

@@ -116,6 +116,7 @@ describe('widget plugin: Xcode project', () => {
     for (const f of files.sources) expect(out).toContain(`${f} in Sources`);
     for (const f of files.resources) expect(out).toContain(`${f} in Resources`);
     expect(out).toContain('SmritiWidget.appex in Copy Files');
+    expect(out).toContain('PRODUCT_NAME = "$(TARGET_NAME)";');
     expect(out).toContain('name = "Embed Foundation Extensions"');
     expect(out).toContain('dstSubfolderSpec = 13');
     expect(out).toContain('PBXTargetDependency');

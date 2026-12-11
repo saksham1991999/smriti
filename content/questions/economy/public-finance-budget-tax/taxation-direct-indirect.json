@@ -1,0 +1,1300 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "Constitution of India, as published by the Legislative Department (Articles cited in the topic) [facts.md S1 or S2]",
+      "url": "https://lddashboard.legislative.gov.in/constitution-of-india",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Introductory Macroeconomics, Class XII, ch 5 Government Budget and the Economy [facts.md S2]",
+      "url": "https://ncert.nic.in/textbook/pdf/leec105.pdf",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S3]"
+    },
+    {
+      "kind": "other",
+      "ref": "ClearTax: Income-tax Act, 2025 summary and Budget 2026-27 slabs [facts.md S2]",
+      "url": "https://cleartax.in/s/income-tax-act-2025",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "SSC CGL style single-answer MCQs. Every fact comes from the topic's facts block in _shared/facts.md. Hindi written for this file.",
+  "topic": "economy.public-finance-budget-tax.taxation-direct-indirect",
+  "questions": [
+    {
+      "id": "q.economy.public-finance-budget-tax.taxation-direct-indirect.0001",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.taxation-direct-indirect.basics.direct-vs-indirect",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which of these is a direct tax?",
+        "hi": "इनमें से कौन-सा प्रत्यक्ष कर है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "GST",
+            "hi": "GST"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Customs duty",
+            "hi": "सीमा शुल्क"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Excise on petrol and diesel",
+            "hi": "पेट्रोल और डीज़ल पर उत्पाद शुल्क"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Income tax",
+            "hi": "आयकर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "A direct tax is paid by the person on whom it is imposed, and its burden cannot be shifted. Income tax fits.",
+          "hi": "प्रत्यक्ष कर उसी व्यक्ति पर लगता है जिस पर थोपा जाता है, और इसका भार आगे नहीं सरकता। आयकर ऐसा ही है।"
+        },
+        "steps": [
+          {
+            "en": "GST, customs duty and excise are indirect.",
+            "hi": "GST, सीमा शुल्क और उत्पाद शुल्क अप्रत्यक्ष हैं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Customs duty is passed on in the price, so it is indirect.",
+              "hi": "सीमा शुल्क कीमत में आगे जाता है, इसलिए यह अप्रत्यक्ष है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.taxation-direct-indirect.0002",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.taxation-direct-indirect.basics.direct-vs-indirect",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A tax is collected from the seller but passed on to the buyer in the price. What kind of tax is it?",
+        "hi": "कर विक्रेता से लिया जाता है पर कीमत में खरीदार तक जाता है। यह किस प्रकार का कर है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Indirect tax",
+            "hi": "अप्रत्यक्ष कर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Direct tax",
+            "hi": "प्रत्यक्ष कर"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Wealth tax",
+            "hi": "संपत्ति कर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Proportional tax",
+            "hi": "समानुपाती कर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "An indirect tax is collected from the seller and built into the price. The buyer pays it.",
+          "hi": "अप्रत्यक्ष कर विक्रेता से लिया जाता है और कीमत में जुड़ जाता है। खरीदार इसे चुकाता है।"
+        },
+        "steps": [
+          {
+            "en": "The tax is collected from the seller and passed on.",
+            "hi": "कर विक्रेता से लिया जाता है और आगे जाता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "A direct tax is paid by the person it falls on and is not passed on.",
+              "hi": "प्रत्यक्ष कर उसी पर लगता है और आगे नहीं जाता।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.taxation-direct-indirect.0003",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.taxation-direct-indirect.basics.impact-incidence-and-burden",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "A shop pays GST to the government and the buyer bears it in the price. Who finally bears the tax?",
+        "hi": "दुकान सरकार को GST चुकाती है और खरीदार कीमत में इसका भार उठाता है। अंत में कर कौन वहन करता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "The shop (impact)",
+            "hi": "दुकान (आघात)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The buyer (incidence)",
+            "hi": "खरीदार (भार)"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "The government",
+            "hi": "सरकार"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The factory",
+            "hi": "फ़ैक्ट्री"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "Impact is on the payer to the government. Incidence is on whoever finally bears the tax, here the buyer.",
+          "hi": "आघात सरकार को चुकाने वाले पर है। भार उस पर है जो अंत में कर वहन करता है, यहाँ खरीदार।"
+        },
+        "steps": [
+          {
+            "en": "Impact: the shop pays first. Incidence: the buyer bears it.",
+            "hi": "आघात: दुकान पहले चुकाती है। भार: खरीदार वहन करता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The shop has the impact, not the final burden.",
+              "hi": "दुकान पर आघात है, अंतिम भार नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.taxation-direct-indirect.0004",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.taxation-direct-indirect.principles.tax-principles-and-buoyancy",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Tax revenue grows by 12% and GDP grows by 8%. What is the tax buoyancy?",
+        "hi": "कर राजस्व 12% और GDP 8% बढ़ता है। कर लोच क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "0.67",
+            "hi": "0.67"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "0.8",
+            "hi": "0.8"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "1.5",
+            "hi": "1.5"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "20",
+            "hi": "20"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "Buoyancy = % change in tax revenue ÷ % change in GDP = 12 ÷ 8 = 1.5.",
+          "hi": "लोच = कर राजस्व में % परिवर्तन ÷ GDP में % परिवर्तन = 12 ÷ 8 = 1.5।"
+        },
+        "steps": [
+          {
+            "en": "Divide: 12 ÷ 8 = 1.5.",
+            "hi": "भाग दीजिए: 12 ÷ 8 = 1.5।"
+          },
+          {
+            "en": "Above 1, so revenue grows faster than the economy.",
+            "hi": "1 से ऊपर है, इसलिए राजस्व अर्थव्यवस्था से तेज़ बढ़ता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "0.67 divides GDP growth by tax growth. The formula is the reverse.",
+              "hi": "0.67 GDP वृद्धि को कर वृद्धि से भाग देता है। सूत्र इसका उलटा है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.taxation-direct-indirect.0005",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.taxation-direct-indirect.principles.tax-principles-and-buoyancy",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which canon of taxation asks that the tax be clear and certain to the taxpayer?",
+        "hi": "कराधान का कौन-सा सिद्धांत कहता है कि कर करदाता के लिए स्पष्ट और निश्चित हो?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Equality",
+            "hi": "समानता"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Convenience",
+            "hi": "सुविधा"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Economy",
+            "hi": "मितव्ययिता"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Certainty",
+            "hi": "निश्चितता"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "Adam Smith's canons are equality, certainty, convenience and economy. Certainty means the tax is clear.",
+          "hi": "एडम स्मिथ के सिद्धांत हैं: समानता, निश्चितता, सुविधा और मितव्ययिता। निश्चितता का अर्थ है कि कर स्पष्ट हो।"
+        },
+        "steps": [
+          {
+            "en": "The canon about clarity is certainty.",
+            "hi": "स्पष्टता वाला सिद्धांत निश्चितता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Equality is about fair sharing of the burden, not clarity.",
+              "hi": "समानता भार के न्यायपूर्ण बँटवारे की बात है, स्पष्टता की नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.taxation-direct-indirect.0006",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.taxation-direct-indirect.principles.tax-principles-and-buoyancy",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Why is a pigouvian tax placed on tobacco?",
+        "hi": "तंबाकू पर पिगू कर क्यों लगाया जाता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "To cut its use, because it is harmful",
+            "hi": "इसका उपयोग घटाने के लिए, क्योंकि यह हानिकारक है"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "To raise money for essential medicines",
+            "hi": "आवश्यक दवाओं के लिए धन जुटाने के लिए"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "To cut exports",
+            "hi": "निर्यात घटाने के लिए"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "To fund government services only",
+            "hi": "केवल सरकारी सेवाओं के लिए धन देने के लिए"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "A pigouvian tax is placed on harmful goods to reduce their use. Tobacco is the example.",
+          "hi": "पिगू कर हानिकारक वस्तुओं पर उनका उपयोग घटाने के लिए लगता है। तंबाकू इसका उदाहरण है।"
+        },
+        "steps": [
+          {
+            "en": "Harmful goods are taxed to reduce use.",
+            "hi": "हानिकारक वस्तुओं पर उपयोग घटाने के लिए कर लगता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Essential medicines are not taxed to cut their use.",
+              "hi": "आवश्यक दवाओं पर उपयोग घटाने के लिए कर नहीं लगता।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.taxation-direct-indirect.0007",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.taxation-direct-indirect.administration.tax-administration-and-law",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which body administers direct taxes?",
+        "hi": "प्रत्यक्ष करों का प्रशासन कौन-सा निकाय करता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Central Board of Indirect Taxes and Customs (CBIC)",
+            "hi": "केंद्रीय अप्रत्यक्ष कर एवं सीमा शुल्क बोर्ड (CBIC)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Central Board of Direct Taxes (CBDT)",
+            "hi": "केंद्रीय प्रत्यक्ष कर बोर्ड (CBDT)"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Finance Commission",
+            "hi": "वित्त आयोग"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "GST Council",
+            "hi": "GST परिषद"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "CBDT runs direct taxes and CBIC runs indirect taxes. Both come under the Department of Revenue.",
+          "hi": "CBDT प्रत्यक्ष कर और CBIC अप्रत्यक्ष कर चलाता है। दोनों राजस्व विभाग के अधीन हैं।"
+        },
+        "steps": [
+          {
+            "en": "Direct taxes: CBDT. Indirect taxes: CBIC.",
+            "hi": "प्रत्यक्ष कर: CBDT। अप्रत्यक्ष कर: CBIC।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "CBIC runs indirect taxes such as GST and customs duty.",
+              "hi": "CBIC GST और सीमा शुल्क जैसे अप्रत्यक्ष कर चलाता है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.taxation-direct-indirect.0008",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.taxation-direct-indirect.administration.tax-administration-and-law",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Under the Seventh Schedule, which tax may only the states levy?",
+        "hi": "सातवीं अनुसूची के अनुसार कौन-सा कर केवल राज्य लगा सकते हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Corporation tax",
+            "hi": "निगम कर"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Customs duty",
+            "hi": "सीमा शुल्क"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Tax on agricultural income",
+            "hi": "कृषि आय पर कर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Tax on non-farm income",
+            "hi": "गैर-कृषि आय पर कर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "The Centre does not tax agricultural income. Only states may tax it. Corporation tax and customs go to the Union.",
+          "hi": "केंद्र कृषि आय पर कर नहीं लगाता। केवल राज्य लगा सकते हैं। निगम कर और सीमा शुल्क संघ के हैं।"
+        },
+        "steps": [
+          {
+            "en": "Corporation tax and customs are Union taxes.",
+            "hi": "निगम कर और सीमा शुल्क संघ के कर हैं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Corporation tax is a Union tax under the Seventh Schedule.",
+              "hi": "सातवीं अनुसूची के तहत निगम कर संघ का कर है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.taxation-direct-indirect.0009",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.taxation-direct-indirect.administration.tax-administration-and-law",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Article 265 says that no tax can be levied or collected except by what?",
+        "hi": "अनुच्छेद 265 के अनुसार कोई कर किससे बिना नहीं लगाया या वसूला जा सकता?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "An order of the Finance Commission",
+            "hi": "वित्त आयोग का आदेश"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The Budget speech alone",
+            "hi": "केवल बजट भाषण"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "An executive order of the President",
+            "hi": "राष्ट्रपति का कार्यकारी आदेश"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Authority of law",
+            "hi": "विधि का प्राधिकार"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "Article 265 requires the authority of law for every tax.",
+          "hi": "अनुच्छेद 265 हर कर के लिए विधि का प्राधिकार माँगता है।"
+        },
+        "steps": [
+          {
+            "en": "Find the rule for taxes in Article 265.",
+            "hi": "करों का नियम अनुच्छेद 265 में खोजिए।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.taxation-direct-indirect.0010",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.taxation-direct-indirect.income-tax.income-tax-and-regimes",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which Act did the Income-tax Act, 2025 replace from 1 April 2026?",
+        "hi": "आयकर अधिनियम, 2025 ने 1 अप्रैल 2026 से कौन-सा अधिनियम बदला?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Income-tax Act, 1961",
+            "hi": "आयकर अधिनियम, 1961"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Income-tax Act, 1922",
+            "hi": "आयकर अधिनियम, 1922"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Direct Taxes Code Bill, 2010",
+            "hi": "प्रत्यक्ष कर संहिता विधेयक, 2010"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Wealth-tax Act, 1957",
+            "hi": "संपत्ति कर अधिनियम, 1957"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "The Income-tax Act, 2025 replaced the 1961 Act from 1 April 2026.",
+          "hi": "आयकर अधिनियम, 2025 ने 1 अप्रैल 2026 से 1961 के अधिनियम की जगह ली।"
+        },
+        "steps": [
+          {
+            "en": "Find the Act replaced from 1 April 2026.",
+            "hi": "1 अप्रैल 2026 से बदले गए अधिनियम को खोजिए।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The Wealth-tax Act, 1957 was not replaced by this Act; wealth tax was abolished.",
+              "hi": "संपत्ति कर अधिनियम, 1957 इस अधिनियम से नहीं बदला गया; संपत्ति कर समाप्त हुआ।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.taxation-direct-indirect.0011",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.taxation-direct-indirect.income-tax.income-tax-and-regimes",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In the new regime, up to what income is there nil tax on the slab?",
+        "hi": "नई व्यवस्था में किस आय तक स्लैब पर शून्य कर है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Rs 12 lakh",
+            "hi": "रु 12 लाख"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Rs 4 lakh",
+            "hi": "रु 4 लाख"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Rs 24 lakh",
+            "hi": "रु 24 लाख"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Rs 2.5 lakh",
+            "hi": "रु 2.5 लाख"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "The first Rs 4 lakh has nil tax. The Section 87A rebate later covers income up to Rs 12 lakh.",
+          "hi": "पहले रु 4 लाख पर शून्य कर है। धारा 87A की छूट बाद में रु 12 लाख तक आय को कवर करती है।"
+        },
+        "steps": [
+          {
+            "en": "Nil slab: up to Rs 4 lakh.",
+            "hi": "शून्य स्लैब: रु 4 लाख तक।"
+          },
+          {
+            "en": "The rebate extends tax-free income to Rs 12 lakh.",
+            "hi": "छूट कर-मुक्त आय को रु 12 लाख तक बढ़ाती है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Rs 12 lakh is the tax-free limit after the rebate, not the slab.",
+              "hi": "रु 12 लाख छूट के बाद की कर-मुक्त सीमा है, स्लैब नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.taxation-direct-indirect.0012",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.taxation-direct-indirect.income-tax.income-tax-and-regimes",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which regime is the default unless a taxpayer chooses otherwise?",
+        "hi": "जब तक करदाता न चुने, कौन-सी व्यवस्था डिफ़ॉल्ट है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Old regime",
+            "hi": "पुरानी कर व्यवस्था"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Wealth-tax regime",
+            "hi": "संपत्ति कर व्यवस्था"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "New regime",
+            "hi": "नई कर व्यवस्था"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Corporate regime at 22%",
+            "hi": "22% वाली कॉर्पोरेट व्यवस्था"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "The new regime is the default. The old regime keeps deductions such as Section 80C but has higher slabs.",
+          "hi": "नई व्यवस्था डिफ़ॉल्ट है। पुरानी व्यवस्था में धारा 80C जैसी कटौतियाँ हैं पर स्लैब ऊँचे हैं।"
+        },
+        "steps": [
+          {
+            "en": "Default = new regime. Old regime: Section 80C deductions, higher slabs.",
+            "hi": "डिफ़ॉल्ट = नई व्यवस्था। पुरानी: धारा 80C कटौती, ऊँचे स्लैब।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "A taxpayer must opt into the old regime; it is not the default.",
+              "hi": "करदाता को पुरानी व्यवस्था चुननी होती है; यह डिफ़ॉल्ट नहीं है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.taxation-direct-indirect.0013",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.taxation-direct-indirect.income-tax.income-tax-and-regimes",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "From 2019, what is the base corporation tax rate for firms that give up exemptions?",
+        "hi": "2019 से छूट छोड़ने वाली फ़र्मों के लिए निगम कर की आधार दर क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "30%",
+            "hi": "30%"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "15%",
+            "hi": "15%"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "25%",
+            "hi": "25%"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "22%",
+            "hi": "22%"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "The base rate for firms that give up exemptions is 22%. New manufacturing firms get 15%.",
+          "hi": "छूट छोड़ने वाली फ़र्मों के लिए आधार दर 22% है। नई विनिर्माण फ़र्में 15% पाती हैं।"
+        },
+        "steps": [
+          {
+            "en": "22% is for firms that give up exemptions.",
+            "hi": "22% छूट छोड़ने वाली फ़र्मों के लिए है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "15% is for new manufacturing firms, not the base rate.",
+              "hi": "15% नई विनिर्माण फ़र्मों के लिए है, आधार दर के लिए नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.taxation-direct-indirect.0014",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.taxation-direct-indirect.income-tax.income-tax-and-regimes",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "When was wealth tax abolished?",
+        "hi": "संपत्ति कर कब समाप्त हुआ?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "From 2015-16",
+            "hi": "2015-16 से"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "From 1985",
+            "hi": "1985 से"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "From 2017",
+            "hi": "2017 से"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "From 2019",
+            "hi": "2019 से"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "Wealth tax was abolished from 2015-16. Estate duty ended in 1985.",
+          "hi": "संपत्ति कर 2015-16 से समाप्त हुआ। संपदा शुल्क 1985 में समाप्त हुआ।"
+        },
+        "steps": [
+          {
+            "en": "Wealth tax: 2015-16. 1985 is estate duty.",
+            "hi": "संपत्ति कर: 2015-16। 1985 संपदा शुल्क है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "1985 is when estate duty was abolished, not wealth tax.",
+              "hi": "1985 में संपदा शुल्क समाप्त हुआ, संपत्ति कर नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.public-finance-budget-tax.taxation-direct-indirect.0015",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.public-finance-budget-tax.taxation-direct-indirect.basics.direct-vs-indirect",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Why are indirect taxes regressive?",
+        "hi": "अप्रत्यक्ष कर प्रतिगामी क्यों हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "They are paid only by businesses",
+            "hi": "ये केवल व्यवसाय चुकाते हैं"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Rich and poor pay the same rate on the same item",
+            "hi": "अमीर और गरीब एक ही वस्तु पर एक ही दर चुकाते हैं"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "They rise with income",
+            "hi": "ये आय के साथ बढ़ते हैं"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "They cannot be passed on",
+            "hi": "इन्हें आगे नहीं सरकाया जा सकता"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "solution": {
+        "feynman": {
+          "en": "The same rate on an item takes a larger share of a poor family's income than of a rich family's.",
+          "hi": "एक ही वस्तु पर एक ही दर गरीब परिवार की आय का बड़ा हिस्सा लेती है।"
+        },
+        "steps": [
+          {
+            "en": "The same rate on the same item for everyone.",
+            "hi": "हर किसी के लिए एक ही वस्तु पर एक ही दर।"
+          },
+          {
+            "en": "The poor pay a bigger share of their income.",
+            "hi": "गरीब अपनी आय का बड़ा हिस्सा चुकाते हैं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Indirect taxes are passed on in the price; they can be shifted.",
+              "hi": "अप्रत्यक्ष कर कीमत में आगे जाते हैं; इन्हें सरकाया जा सकता है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    }
+  ]
+}

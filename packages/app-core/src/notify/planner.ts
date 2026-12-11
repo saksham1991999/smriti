@@ -51,6 +51,7 @@ export interface NotifyConfig {
   /** Total a day for this audience (`notify.cap.total`); local sends count against it. */
   totalCap: number;
   schoolHours: { start: string; end: string };
+  quietMinimum: { start: string; end: string };
 }
 
 export function notifyConfigFromFlags(audience: NotifyAudience, flags: Flags = defaultFlags): NotifyConfig {
@@ -61,12 +62,39 @@ export function notifyConfigFromFlags(audience: NotifyAudience, flags: Flags = d
     habitCap: flags.get('notify.cap.habit')[audience],
     totalCap: flags.get('notify.cap.total')[audience],
     schoolHours: flags.get('notify.school_hours'),
+    quietMinimum: defaultQuietHours(audience, flags),
   };
 }
 
 /** Age-band defaults for quiet hours (`notify.quiet_hours`), used before `notify.prefs` has synced. */
 export function defaultQuietHours(audience: NotifyAudience, flags: Flags = defaultFlags): { start: string; end: string } {
   return flags.get('notify.quiet_hours')[audience];
+}
+
+/** A minor may extend, but never shorten, the protected quiet window. */
+export function effectiveQuietHours(audience: NotifyAudience, requested: { start: string; end: string }, flags: Flags = defaultFlags): { start: string; end: string } {
+  return constrainQuietHours(audience, requested, defaultQuietHours(audience, flags));
+}
+
+function constrainQuietHours(audience: NotifyAudience, requested: { start: string; end: string }, minimum: { start: string; end: string }): { start: string; end: string } {
+  if (audience === 'adult') return requested;
+  const minutes = (value: string): number | null => {
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return null;
+    return parseHhmm(value);
+  };
+  const baseStart = minutes(minimum.start);
+  const baseEnd = minutes(minimum.end);
+  if (baseStart === null || baseEnd === null) return minimum;
+  const offset = (n: number) => (n - baseEnd + 1440) % 1440;
+  const limit = offset(baseStart);
+  if (limit === 0) return minimum;
+  const wantedStart = minutes(requested.start);
+  const startOffset = wantedStart === null ? limit : offset(wantedStart);
+  const start = startOffset > 0 && startOffset <= limit ? requested.start : minimum.start;
+  const selectedOffset = offset(parseHhmm(start));
+  const wantedEnd = minutes(requested.end);
+  const end = wantedEnd !== null && offset(wantedEnd) < selectedOffset ? requested.end : minimum.end;
+  return { start, end };
 }
 
 export interface NotificationPlanInput {
@@ -120,19 +148,25 @@ function isAdult(a: NotifyAudience) {
 }
 
 /** The daily reminder's local time (minutes) on a given day, before smart timing. */
-export function reminderMinutes(prefs: NotifyPrefs, day: LocalDate, audience: NotifyAudience, config: Pick<NotifyConfig, 'schoolHours'>): number | null {
+export function reminderMinutes(prefs: NotifyPrefs, day: LocalDate, audience: NotifyAudience, config: Pick<NotifyConfig, 'schoolHours' | 'quietMinimum'>): number | null {
   if (!prefs.dailyReminderAt) return null;
   let m = parseHhmm(prefs.dailyReminderAt);
-  const qs = parseHhmm(prefs.quietStart);
-  const qe = parseHhmm(prefs.quietEnd);
-  if (inWindow(m, qs, qe)) m = qe; // "This is inside your quiet hours, so we'll remind you at {quiet_end}"
+  const quiet = constrainQuietHours(audience, { start: prefs.quietStart, end: prefs.quietEnd }, config.quietMinimum);
+  if (!isAdult(audience) && quiet.start === quiet.end) return null;
+  const qs = parseHhmm(quiet.start);
+  const qe = parseHhmm(quiet.end);
   const wd = weekday(day);
-  if (!isAdult(audience) && prefs.schoolHours && wd >= 1 && wd <= 5) {
-    const ss = parseHhmm(config.schoolHours.start);
-    const se = parseHhmm(config.schoolHours.end);
-    if (inWindow(m, ss, se)) m = se;
+  const school = (!isAdult(audience) || prefs.schoolHours) && wd >= 1 && wd <= 5;
+  const ss = parseHhmm(config.schoolHours.start);
+  const se = parseHhmm(config.schoolHours.end);
+  const seen = new Set<number>();
+  for (;;) {
+    if (seen.has(m)) return null;
+    seen.add(m);
+    if (inWindow(m, qs, qe)) m = qe;
+    else if (school && inWindow(m, ss, se)) m = se;
+    else return m;
   }
-  return m;
 }
 
 /** The streak saver's local time: 1 hour before quiet hours start. */
@@ -215,7 +249,8 @@ export function planLocalNotifications(input: NotificationPlanInput): Notificati
     const target = toMs(input.lastSessionEndedAt) + config.smartOffsetHours * 3_600_000;
     if (localDate(target, input.timeZone) !== day) return minutes;
     const smart = Math.max(Math.round((target - zonedInstant(day, 0, input.timeZone)) / 60_000), minutes - 2 * HOUR);
-    return inWindow(smart, parseHhmm(prefs.quietStart), parseHhmm(prefs.quietEnd)) ? minutes : smart;
+    const smartTime = `${String(Math.floor(smart / 60)).padStart(2, '0')}:${String(smart % 60).padStart(2, '0')}`;
+    return reminderMinutes({ ...prefs, dailyReminderAt: smartTime }, day, input.audience, config) === smart ? smart : minutes;
   };
 
   // "The next 7 days": today (when still open) plus `planDays` more.
@@ -225,7 +260,7 @@ export function planLocalNotifications(input: NotificationPlanInput): Notificati
   for (let day = today; daysBetween(day, lastDay) >= 0 && reminders < config.autopauseAfterIgnored; day = addDays(day, 1)) {
     if (day === today && input.todayQualified) continue; // nothing to remind about today
     const minutes = minutesFor(day);
-    if (minutes === null) break;
+    if (minutes === null) continue;
     if (push(reminderKind(input, day), day, minutes)) {
       reminders += 1;
       lastReminderDay = day;

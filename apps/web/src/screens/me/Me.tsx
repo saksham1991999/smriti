@@ -13,11 +13,13 @@ import {
   PetAvatar,
   PetLine,
   PlantView,
+  SaveStateChip,
   SettingsGroup,
   SettingsRow,
   StatTile,
   Text,
   TrustLine,
+  cx,
 } from "@smriti/ui-web";
 import { SoftPromptSheet } from "../../components/SignIn";
 import { LocaleThemeToggles } from "../../shell/AppShell";
@@ -54,6 +56,7 @@ export function Me() {
   const [prompt, setPrompt] = useState(false);
   const email = guest ? null : savedEmail.get();
   const name = guest ? t("me_money:ME-01.guest_name") : (profile?.display_name ?? email ?? "");
+  const revive = plant?.health === "wilted" || plant?.health === "dormant";
 
   return (
     <div className="flex flex-col gap-4 px-4 pt-3 pb-6 md:px-8 md:pt-6" data-testid="me-01">
@@ -83,24 +86,12 @@ export function Me() {
             <Text variant="heading" testID="me-name" className="max-w-full truncate">
               {name}
             </Text>
-            {/* AUTH-33 save state: where this progress lives. */}
-            <span
-              className="inline-flex max-w-full items-center gap-1.5 rounded-full bg-success-tint px-2.5 py-1 text-caption font-bold text-ink"
-              data-testid="save-state"
-            >
-              <Icon
-                name={guest ? "CloudSlash" : "CloudCheck"}
-                size={16}
-                color={guest ? "inkMuted" : "success"}
-              />
-              <span className="truncate">
-                {guest
-                  ? t("auth:AUTH-33.guest")
-                  : email
-                    ? t("auth:AUTH-33.saved", { email })
-                    : t("auth:AUTH-33.saving")}
-              </span>
-            </span>
+            {/* AUTH-33 save state: where this progress lives (a guest's is a warning, never green). */}
+            <SaveStateChip
+              state={guest ? "guest" : email ? "saved" : "saving"}
+              email={email ?? undefined}
+              testID="save-state"
+            />
           </span>
         </span>
       </Card>
@@ -169,13 +160,11 @@ export function Me() {
             </Card>
           )}
           {plant && (
+            // Tappable (and warning-tinted) only when the plant needs reviving; otherwise a flat
+            // streak-tint panel with no press, hover or shadow, so it never looks like a button.
             <Card
-              className="bg-warning-tint"
-              onPress={
-                plant.health === "wilted" || plant.health === "dormant"
-                  ? () => void navigate({ to: "/me/revival" })
-                  : undefined
-              }
+              className={cx("shadow-none!", revive ? "bg-warning-tint!" : "bg-streak-tint!")}
+              onPress={revive ? () => void navigate({ to: "/me/revival" }) : undefined}
               testID="me-plant"
             >
               <span className="flex flex-col items-start gap-2">

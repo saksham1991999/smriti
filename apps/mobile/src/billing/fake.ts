@@ -1,4 +1,5 @@
 import type { Fetch } from '@smriti/app-core';
+import { Platform } from 'react-native';
 
 import type { BillingProvider, Offer, PurchaseResult } from './types';
 
@@ -104,7 +105,7 @@ export class FakeBilling implements BillingProvider {
   }
 
   manageUrl() {
-    return 'https://play.google.com/store/account/subscriptions';
+    return storeSubscriptionsUrl(this.o.platform);
   }
 
   async logOut() {
@@ -138,7 +139,12 @@ export class RevenueCatBilling implements BillingProvider {
     this.fail();
   }
   manageUrl() {
-    return 'https://apps.apple.com/account/subscriptions';
+    return storeSubscriptionsUrl(Platform.OS === 'ios' ? 'ios' : 'android');
   }
   async logOut() {}
+}
+
+/** The store's own subscriptions page (R33: cancel within 2 taps). */
+function storeSubscriptionsUrl(platform: 'ios' | 'android' | 'web'): string {
+  return platform === 'ios' ? 'https://apps.apple.com/account/subscriptions' : 'https://play.google.com/store/account/subscriptions';
 }

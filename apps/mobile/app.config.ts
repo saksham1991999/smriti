@@ -46,6 +46,21 @@ function accentHex(ref: AccentRef, mode: 'light' | 'dark' = 'light'): string {
 /** Brand files live in the repo's brand/ folder (DESIGN.md §12). */
 const brand = (path: string) => `../../${path}`;
 
+/** True when a config plugin's package is installed (its `app.plugin.js` resolves). */
+function installed(pkg: string): boolean {
+  try {
+    require.resolve(`${pkg}/app.plugin.js`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// iOS permission texts, English only for now (a Hindi InfoPlist needs the config's `locales`).
+const CAMERA_USAGE = 'Take a photo of a question you want help with, or scan a QR code from a friend or a parent.';
+const PHOTOS_USAGE = 'Choose a photo of a question you want help with.';
+const MICROPHONE_USAGE = 'Talk to your tutor and practise speaking out loud.';
+
 export default ({ config }: ConfigContext): ExpoConfig => {
   const variant = readVariant(process.env.APP_VARIANT, {
     googleIosClientId: process.env[`GOOGLE_IOS_CLIENT_ID_${(process.env.APP_VARIANT ?? 'all').toUpperCase()}`],
@@ -88,8 +103,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       associatedDomains: [`applinks:${deepLink.host}`],
       infoPlist: {
         ITSAppUsesNonExemptEncryption: false,
-        // One OAuth URL scheme per variant bundle id (public, not a secret).
-        CFBundleURLTypes: variant.googleIosUrlScheme ? [{ CFBundleURLSchemes: [variant.googleIosUrlScheme] }] : [],
+        // Preserve the app's deep links alongside the optional Google OAuth callback.
+        CFBundleURLTypes: [{ CFBundleURLSchemes: [variant.scheme, ...(variant.googleIosUrlScheme ? [variant.googleIosUrlScheme] : [])] }],
       },
       // Widgets (NTF-08..10): the App Group the snapshot is written to, one per environment so
       // dev, preview and production builds installed side by side keep their own data.
@@ -123,6 +138,8 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       // Web preview: each route is its own chunk, loaded when opened (heavy screens such as the
       // mock runner, labs and the tutor stay out of the first load). Native keeps one bundle.
       ['expo-router', { asyncRoutes: { web: true, default: 'development' } }],
+      ['expo-build-properties', { ios: { enableSceneSupport: true } }],
+      'expo-web-browser',
       'expo-font',
       'expo-secure-store',
       'expo-sqlite',
@@ -131,9 +148,20 @@ export default ({ config }: ConfigContext): ExpoConfig => {
       // PRC-13: the result card is captured on the device and handed to the OS share sheet.
       'expo-sharing',
       ['expo-notifications', { color: accent }],
-      // AI photo doubts (AI-07 / PRC-01 "Snap a doubt"): one photo of one question, never the mic.
-      ['expo-image-picker', { photosPermission: 'Choose a photo of a question you want help with.', cameraPermission: 'Take a photo of a question you want help with.', microphonePermission: false }],
-      ['expo-splash-screen', { image: brand(variant.splash.image), imageWidth: 160, backgroundColor: splashBg }],
+      // AI photo doubts (AI-07 / PRC-01 "Snap a doubt"): one photo of one question. The picker
+      // records no audio, but `microphonePermission: false` would block RECORD_AUDIO for every
+      // package, so it carries the same microphone text as expo-audio.
+      ['expo-image-picker', { photosPermission: PHOTOS_USAGE, cameraPermission: CAMERA_USAGE, microphonePermission: MICROPHONE_USAGE }],
+      // Voice tutor, role plays and speaking practice record the microphone. Playback stops when
+      // the app leaves the screen, so no background audio mode.
+      ['expo-audio', { microphonePermission: MICROPHONE_USAGE, enableBackgroundPlayback: false }],
+      // QR scanning (SOC-05, AUTH-27). Left out until expo-camera is installed, so `expo config`
+      // still resolves without it.
+      ...(installed('expo-camera') ? [['expo-camera', { cameraPermission: CAMERA_USAGE, microphonePermission: MICROPHONE_USAGE }] as [string, object]] : []),
+      // LES-01.7 / LAB-04: the app starts portrait; a sim that prefers landscape unlocks rotation
+      // while it is on screen (src/platform/orientation.ts).
+      ['expo-screen-orientation', { initialOrientation: 'PORTRAIT_UP' }],
+      ['expo-splash-screen',{ image: brand(variant.splash.image), imageWidth: 160, backgroundColor: splashBg }],
       // Home-screen widgets (G-5, NTF-08..10): WidgetKit extension and Android AppWidgets.
       './plugins/widgets/index.cjs',
     ],

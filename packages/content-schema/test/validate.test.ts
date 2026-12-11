@@ -158,9 +158,9 @@ describe("bad samples", () => {
     expect(errorsOf(doc).some((e) => e.startsWith("/size_bytes"))).toBe(true);
   });
 
-  it("rejects a seed pack spec above 8 MB", () => {
+  it("rejects a seed pack spec above 16 MB", () => {
     const doc = clone(load("seed-packs/fx.json"));
-    doc.max_bytes = 9 * 1024 * 1024;
+    doc.max_bytes = 17 * 1024 * 1024;
     expect(errorsOf(doc).some((e) => e.startsWith("/max_bytes"))).toBe(true);
   });
 

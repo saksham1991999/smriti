@@ -1,0 +1,529 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Lotus Arise: Archaeological Sources (archaeology, epigraphy, numismatics) [facts.md S1]",
+      "url": "https://lotusarise.com/archaeological-sources/",
+      "retrieved": "2026-10-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Tutorialspoint: Ancient Indian History, Archaeological Sources [facts.md S2]",
+      "url": "https://www.tutorialspoint.com/ancient_indian_history/ancient_indian_history_archaeological_sources.htm",
+      "retrieved": "2026-10-08"
+    },
+    {
+      "kind": "official",
+      "ref": "Archaeological Survey of India: History of ASI [facts.md S3]",
+      "url": "https://asi.nic.in/HQ/history-view",
+      "retrieved": "2026-10-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Archaeological Survey of India [facts.md S3]",
+      "url": "https://en.wikipedia.org/wiki/Archaeological_Survey_of_India",
+      "retrieved": "2026-10-08"
+    },
+    {
+      "kind": "pyq",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/questions/by-subject/ga.jsonl, not public); fact rows checked by the video pipeline [facts.md S4]",
+      "retrieved": "2026-10-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/formulas/ga-static-core.md, concepts/ga/tricks.md, not public); fact rows checked by the video pipeline [facts.md S5]",
+      "retrieved": "2026-10-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-05",
+  "hi_source": "translation",
+  "notes": "Deep Dive rewritten from the video script (content.json) into card text; facts F101-F131 of facts.md unchanged. Hindi written for this file.",
+  "id": "history.sources-historiography.archaeological-sources:deep_dive",
+  "topic": "history.sources-historiography.archaeological-sources",
+  "mode": "deep_dive",
+  "estimated_minutes": 16,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "history.sources-historiography.archaeological-sources.basics.terms-and-survey",
+    "history.sources-historiography.archaeological-sources.coins.coin-firsts",
+    "history.sources-historiography.archaeological-sources.coins.later-coins",
+    "history.sources-historiography.archaeological-sources.inscriptions.ashokan-inscriptions",
+    "history.sources-historiography.archaeological-sources.inscriptions.major-inscriptions"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "What archaeological sources are",
+        "hi": "पुरातात्विक स्रोत क्या हैं"
+      },
+      "subtopic": "history.sources-historiography.archaeological-sources.basics",
+      "card_ids": [
+        "history.sources-historiography.archaeological-sources:dd:01",
+        "history.sources-historiography.archaeological-sources:dd:02",
+        "history.sources-historiography.archaeological-sources:dd:03",
+        "history.sources-historiography.archaeological-sources:dd:04",
+        "history.sources-historiography.archaeological-sources:dd:05",
+        "history.sources-historiography.archaeological-sources:dd:06"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Inscriptions",
+        "hi": "अभिलेख"
+      },
+      "subtopic": "history.sources-historiography.archaeological-sources.inscriptions",
+      "card_ids": [
+        "history.sources-historiography.archaeological-sources:dd:07",
+        "history.sources-historiography.archaeological-sources:dd:08",
+        "history.sources-historiography.archaeological-sources:dd:09",
+        "history.sources-historiography.archaeological-sources:dd:10",
+        "history.sources-historiography.archaeological-sources:dd:11",
+        "history.sources-historiography.archaeological-sources:dd:12",
+        "history.sources-historiography.archaeological-sources:dd:13"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Coins",
+        "hi": "सिक्के"
+      },
+      "subtopic": "history.sources-historiography.archaeological-sources.coins",
+      "card_ids": [
+        "history.sources-historiography.archaeological-sources:dd:14",
+        "history.sources-historiography.archaeological-sources:dd:15",
+        "history.sources-historiography.archaeological-sources:dd:16",
+        "history.sources-historiography.archaeological-sources:dd:17",
+        "history.sources-historiography.archaeological-sources:dd:18",
+        "history.sources-historiography.archaeological-sources:dd:19",
+        "history.sources-historiography.archaeological-sources:dd:20",
+        "history.sources-historiography.archaeological-sources:dd:21",
+        "history.sources-historiography.archaeological-sources:dd:22"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Watch the explainer",
+        "hi": "वीडियो देखिए"
+      },
+      "subtopic": "history.sources-historiography.archaeological-sources.basics",
+      "card_ids": [
+        "history.sources-historiography.archaeological-sources:dd:23"
+      ],
+      "estimated_minutes": 5
+    }
+  ],
+  "cards": [
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:01",
+      "type": "story",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.basics.terms-and-survey"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A coin in the field",
+        "hi": "खेत में मिला सिक्का"
+      },
+      "body": {
+        "en": "A farmer near Mathura turns up a worn metal disc while ploughing. No book mentions it, yet it can tell you who ruled here, what metal they used and who they traded with.\n\nThat is what an archaeological source does: it is evidence you can hold.",
+        "hi": "मथुरा के पास एक किसान को हल चलाते समय घिसा हुआ धातु का टुकड़ा मिलता है। किसी किताब में इसका ज़िक्र नहीं, फिर भी यह बता सकता है कि यहाँ किसका राज था, कौन-सी धातु चलती थी और व्यापार किससे होता था।\n\nपुरातात्विक स्रोत यही करता है: यह ऐसा प्रमाण है जिसे हाथ में लिया जा सके।"
+      }
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.basics.terms-and-survey"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Material remains",
+        "hi": "भौतिक अवशेष"
+      },
+      "body": {
+        "en": "Archaeological sources are the material remains of the past: inscriptions, coins, monuments, seals, pottery, tools and bones.\n\nFor prehistory, and for periods whose writing is still unread, they are the only source we have.",
+        "hi": "पुरातात्विक स्रोत अतीत के भौतिक अवशेष हैं: अभिलेख, सिक्के, स्मारक, मुहरें, मिट्टी के बर्तन, औज़ार और हड्डियाँ।\n\nप्रागैतिहासिक काल के लिए, और जिन कालों की लिपि अब तक नहीं पढ़ी गई, उनके लिए यही एकमात्र स्रोत हैं।"
+      },
+      "media": "img.sources-historiography.harappan-seal"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.basics.terms-and-survey"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Three words to know",
+        "hi": "तीन ज़रूरी शब्द"
+      },
+      "body": {
+        "en": "Epigraphy is the study of inscriptions. Numismatics is the study of coins. Palaeography is the study of old writing and how letter forms change.",
+        "hi": "एपिग्राफ़ी (अभिलेखशास्त्र) अभिलेखों का अध्ययन है। न्यूमिस्मैटिक्स (मुद्राशास्त्र) सिक्कों का अध्ययन है। पैलियोग्राफ़ी (पुरालिपिशास्त्र) पुरानी लिपि और अक्षरों के बदलते रूपों का अध्ययन है।"
+      },
+      "media": "img.sources-historiography.carved-stone",
+      "highlights": [
+        {
+          "term": {
+            "en": "Epigraphy",
+            "hi": "एपिग्राफ़ी"
+          },
+          "definition": {
+            "en": "Study of inscriptions",
+            "hi": "अभिलेखों का अध्ययन"
+          }
+        },
+        {
+          "term": {
+            "en": "Numismatics",
+            "hi": "न्यूमिस्मैटिक्स"
+          },
+          "definition": {
+            "en": "Study of coins",
+            "hi": "सिक्कों का अध्ययन"
+          }
+        },
+        {
+          "term": {
+            "en": "Palaeography",
+            "hi": "पैलियोग्राफ़ी"
+          },
+          "definition": {
+            "en": "Study of old writing",
+            "hi": "पुरानी लिपि का अध्ययन"
+          }
+        }
+      ]
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.basics.terms-and-survey"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Who started reading the stones",
+        "hi": "पत्थरों को पढ़ना किसने शुरू किया"
+      },
+      "body": {
+        "en": "In 1837 James Prinsep deciphered Brahmi, and Kharosthi was read in the same decade. Before that, even the pandits of Firoz Shah Tughlaq could not read the Ashokan pillars.\n\nIn 1861 Lord Canning appointed Alexander Cunningham as archaeological surveyor, and the Archaeological Survey of India began. Cunningham became its first Director-General.",
+        "hi": "1837 में जेम्स प्रिंसेप ने ब्राह्मी पढ़ी, और उसी दशक में खरोष्ठी भी पढ़ी गई। उससे पहले फ़िरोज़ शाह तुग़लक़ के पंडित भी अशोक के स्तंभ नहीं पढ़ सके थे।\n\n1861 में लॉर्ड कैनिंग ने अलेक्ज़ैंडर कनिंघम को पुरातत्व सर्वेक्षक नियुक्त किया, और भारतीय पुरातत्व सर्वेक्षण (ASI) शुरू हुआ। कनिंघम इसके पहले महानिदेशक बने।"
+      },
+      "media": "img.sources-historiography.rock-edict"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:05",
+      "type": "question",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.basics.terms-and-survey"
+      ],
+      "depth": 1,
+      "question": "q.history.sources-historiography.archaeological-sources.0001"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:06",
+      "type": "summary",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.basics.terms-and-survey"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Epigraphy = inscriptions, numismatics = coins, palaeography = old writing.",
+          "hi": "एपिग्राफ़ी = अभिलेख, न्यूमिस्मैटिक्स = सिक्के, पैलियोग्राफ़ी = पुरानी लिपि।"
+        },
+        {
+          "en": "ASI: 1861, first Director-General Alexander Cunningham.",
+          "hi": "ASI: 1861, पहले महानिदेशक अलेक्ज़ैंडर कनिंघम।"
+        },
+        {
+          "en": "Brahmi deciphered by James Prinsep in 1837.",
+          "hi": "ब्राह्मी: 1837 में जेम्स प्रिंसेप ने पढ़ी।"
+        }
+      ]
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.inscriptions.ashokan-inscriptions"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Ashoka's edicts",
+        "hi": "अशोक के अभिलेख"
+      },
+      "body": {
+        "en": "Ashoka's inscriptions are mostly in the Prakrit language and the Brahmi script, written left to right. In the north-west they use Kharosthi, written right to left.\n\nThey call him Devanampiya Piyadasi; Piyadasi means 'pleasant to look at'. Major Rock Edict XIII tells of the Kalinga war.",
+        "hi": "अशोक के अभिलेख अधिकतर प्राकृत भाषा और ब्राह्मी लिपि में हैं, जो बाएँ से दाएँ लिखी जाती है। उत्तर-पश्चिम में खरोष्ठी है, जो दाएँ से बाएँ लिखी जाती है।\n\nइनमें उसे देवानांपिय पियदसि कहा गया है; पियदसि का अर्थ है 'देखने में सुंदर'। बृहद् शिलालेख XIII कलिंग युद्ध की बात करता है।"
+      },
+      "media": "img.sources-historiography.rock-edict"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.inscriptions.ashokan-inscriptions"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "How we know Piyadasi is Ashoka",
+        "hi": "पियदसि ही अशोक है, यह कैसे पता चला"
+      },
+      "body": {
+        "en": "Most edicts use only the title. The minor rock edict at Maski in Karnataka gives the name Ashoka together with Piyadasi, which settled the question.\n\nThe Lumbini pillar records his visit to the Buddha's birthplace. In the 14th century Firoz Shah Tughlaq moved the Topra and Meerut pillars to Delhi.",
+        "hi": "अधिकतर अभिलेखों में केवल उपाधि है। कर्नाटक के मास्की के लघु शिलालेख में पियदसि के साथ 'अशोक' नाम भी है, जिससे सवाल हल हुआ।\n\nलुम्बिनी स्तंभ बुद्ध के जन्मस्थान पर उसकी यात्रा दर्ज करता है। 14वीं सदी में फ़िरोज़ शाह तुग़लक़ टोपरा और मेरठ के स्तंभ दिल्ली ले आए।"
+      },
+      "media": "img.sources-historiography.carved-stone"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:09",
+      "type": "question",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.inscriptions.ashokan-inscriptions"
+      ],
+      "depth": 2,
+      "question": "q.history.sources-historiography.archaeological-sources.0005"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.inscriptions.major-inscriptions"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Prashastis: praise in stone",
+        "hi": "प्रशस्ति: पत्थर पर प्रशंसा"
+      },
+      "body": {
+        "en": "Inscriptions record orders, land grants and royal praise (prashasti). Where a king's inscriptions are found shows roughly how far he ruled.\n\nRudradaman's Junagadh (Girnar) rock, about 150 CE, is the first long royal inscription in chaste Sanskrit. Harishena composed the Prayag pillar prashasti of Samudragupta. Ravikirti's Aihole inscription praises Pulakeshin II. Hathigumpha in Odisha praises Kharavela.",
+        "hi": "अभिलेख आदेश, भूमि-दान और राजकीय प्रशंसा (प्रशस्ति) दर्ज करते हैं। किसी राजा के अभिलेख जहाँ-जहाँ मिलते हैं, उससे उसके राज्य का मोटा अनुमान लगता है।\n\nलगभग 150 ई. का रुद्रदामन का जूनागढ़ (गिरनार) अभिलेख शुद्ध संस्कृत का पहला लंबा राजकीय अभिलेख है। हरिषेण ने समुद्रगुप्त की प्रयाग स्तंभ प्रशस्ति रची। रविकीर्ति का ऐहोल अभिलेख पुलकेशिन द्वितीय की प्रशंसा करता है। ओडिशा का हाथीगुम्फा खारवेल की।"
+      },
+      "media": "img.sources-historiography.rock-edict"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.inscriptions.major-inscriptions"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Other inscriptions to know",
+        "hi": "कुछ और अभिलेख"
+      },
+      "body": {
+        "en": "Land grants were often cut on copper plates; the earliest stone land-grant records are the Satavahana and Kshatrapa inscriptions at Nashik. The Mehrauli iron pillar in Delhi is Gupta and famous for its rust-free iron. Takht-i-Bahi near Peshawar shows Parthian rule.\n\nEven unread writing helps: Harappan seals are still undeciphered, and inscribed monastic seals identified Kapilvastu with Piprahwa.",
+        "hi": "भूमि-दान अक्सर ताम्रपत्रों पर खुदे जाते थे; पत्थर पर सबसे पुराने भूमि-दान अभिलेख नासिक के सातवाहन और क्षत्रप अभिलेख हैं। दिल्ली का महरौली लौह स्तंभ गुप्त काल का है और जंग न लगने के लिए प्रसिद्ध है। पेशावर के पास तख़्त-ए-बाही पार्थियन शासन दिखाता है।\n\nअपठित लिपि भी काम आती है: हड़प्पा की मुहरें अब तक नहीं पढ़ी गईं, और मठ की अभिलेखयुक्त मुहरों से कपिलवस्तु की पहचान पिपरहवा से हुई।"
+      },
+      "media": "img.sources-historiography.copper-plate"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:12",
+      "type": "question",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.inscriptions.major-inscriptions"
+      ],
+      "depth": 2,
+      "question": "q.history.sources-historiography.archaeological-sources.0007"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:13",
+      "type": "summary",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.inscriptions.ashokan-inscriptions",
+        "history.sources-historiography.archaeological-sources.inscriptions.major-inscriptions"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Ashokan edicts: Prakrit in Brahmi; Kharosthi in the north-west; title Devanampiya Piyadasi.",
+          "hi": "अशोक के अभिलेख: ब्राह्मी में प्राकृत; उत्तर-पश्चिम में खरोष्ठी; उपाधि देवानांपिय पियदसि।"
+        },
+        {
+          "en": "Rock Edict XIII = Kalinga war; Maski (Karnataka) = name Ashoka.",
+          "hi": "शिलालेख XIII = कलिंग युद्ध; मास्की (कर्नाटक) = 'अशोक' नाम।"
+        },
+        {
+          "en": "Junagadh = Rudradaman, first long Sanskrit; Prayag = Harishena for Samudragupta; Aihole = Ravikirti for Pulakeshin II; Hathigumpha = Kharavela.",
+          "hi": "जूनागढ़ = रुद्रदामन, पहला लंबा संस्कृत; प्रयाग = हरिषेण, समुद्रगुप्त के लिए; ऐहोल = रविकीर्ति, पुलकेशिन द्वितीय के लिए; हाथीगुम्फा = खारवेल।"
+        }
+      ]
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.coins.coin-firsts"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The first coins",
+        "hi": "पहले सिक्के"
+      },
+      "body": {
+        "en": "Coins give kings' names, dates, titles, gods and clues to trade.\n\nIndia's earliest coins are punch-marked coins of about the 6th to 5th century BCE, mostly silver with some copper. They carry symbols, but no king's name.",
+        "hi": "सिक्के राजाओं के नाम, तिथियाँ, उपाधियाँ, देवता और व्यापार के संकेत देते हैं।\n\nभारत के सबसे पुराने सिक्के लगभग 6ठी-5वीं सदी ई.पू. के आहत (पंचमार्क) सिक्के हैं, अधिकतर चाँदी के, कुछ ताँबे के। इन पर चिह्न हैं, राजा का नाम नहीं।"
+      },
+      "media": "img.sources-historiography.punch-marked-coins"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.coins.coin-firsts"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "A name and a face",
+        "hi": "नाम और चेहरा"
+      },
+      "body": {
+        "en": "Indo-Greek coins of the 2nd to 1st century BCE were the first with the king's name and portrait. They are bilingual: Greek on the obverse, Prakrit in Kharosthi on the reverse.",
+        "hi": "2री-1ली सदी ई.पू. के हिंद-यूनानी सिक्के राजा के नाम और चित्र वाले पहले सिक्के थे। ये द्विभाषी हैं: अग्रभाग पर यूनानी, पृष्ठभाग पर खरोष्ठी लिपि में प्राकृत।"
+      },
+      "media": "img.sources-historiography.indo-greek-coin"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.coins.coin-firsts"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Gold in bulk",
+        "hi": "बड़ी मात्रा में सोना"
+      },
+      "body": {
+        "en": "The Kushanas, 1st to 4th century CE, were the first dynasty in India to mint gold coins in large quantity. Vasudeva I issued gold and copper coins.",
+        "hi": "1ली से 4थी सदी ई. के कुषाण भारत में बड़ी मात्रा में सोने के सिक्के ढालने वाले पहले राजवंश थे। वासुदेव प्रथम ने सोने और ताँबे के सिक्के चलाए।"
+      },
+      "media": "img.sources-historiography.kushana-gold"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:17",
+      "type": "memory_hook",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.coins.coin-firsts"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.history.sources-historiography.archaeological-sources.coins.coin-firsts.1",
+        "hi": "m.history.sources-historiography.archaeological-sources.coins.coin-firsts.2"
+      },
+      "media": "img.sources-historiography.punch-marked-coins"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:18",
+      "type": "question",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.coins.coin-firsts"
+      ],
+      "depth": 2,
+      "question": "q.history.sources-historiography.archaeological-sources.0011"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:19",
+      "type": "explainer",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.coins.later-coins"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Later coins and what they tell",
+        "hi": "बाद के सिक्के और उनकी बातें"
+      },
+      "body": {
+        "en": "Gupta gold coins are dinaras; Samudragupta's lyrist type shows him playing the vina, and his Ashvamedha type records the horse sacrifice. Satavahana coins were mostly copper, silver, lead and potin.\n\nSymbols name rulers: the double fish for the Pandyas, the bow and arrow for the Cheras, and the word gana on Yaudheya and Malava coins for non-monarchical rule. In the Sultanate, Iltutmish issued the silver tanka and the copper jital.",
+        "hi": "गुप्त स्वर्ण सिक्के दीनार हैं; समुद्रगुप्त के वीणावादक प्रकार में वह वीणा बजाता है, और अश्वमेध प्रकार अश्वमेध यज्ञ दर्ज करता है। सातवाहन सिक्के अधिकतर ताँबा, चाँदी, सीसा और पोटिन के थे।\n\nचिह्न शासक बताते हैं: दोहरी मछली पांड्यों की, धनुष-बाण चेरों का, और यौधेय तथा मालव सिक्कों पर 'गण' शब्द गैर-राजतंत्रीय शासन का। सल्तनत में इल्तुतमिश ने चाँदी का टंका और ताँबे का जीतल चलाया।"
+      },
+      "media": "img.sources-historiography.coin-symbols"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:20",
+      "type": "explainer",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.coins.later-coins"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Coins that carry dates",
+        "hi": "तिथि वाले सिक्के"
+      },
+      "body": {
+        "en": "Western Kshatrapa coins carry dates in the Shaka era, and some Gupta silver coins give the king's regnal year. A dated coin found in an excavated layer helps date that layer, as at Sonkh near Mathura.",
+        "hi": "पश्चिमी क्षत्रप सिक्कों पर शक संवत् की तिथियाँ हैं, और कुछ गुप्त चाँदी के सिक्कों पर राजा का शासन-वर्ष है। खुदाई की किसी परत में मिला तिथि वाला सिक्का उस परत की तिथि तय करने में मदद करता है, जैसे मथुरा के पास सोंख में।"
+      },
+      "media": "img.sources-historiography.kushana-gold"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:21",
+      "type": "question",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.coins.later-coins"
+      ],
+      "depth": 2,
+      "question": "q.history.sources-historiography.archaeological-sources.0013"
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:22",
+      "type": "summary",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.coins.coin-firsts",
+        "history.sources-historiography.archaeological-sources.coins.later-coins"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "First coins: punch-marked (symbols, no name), about 6th-5th century BCE.",
+          "hi": "पहले सिक्के: आहत (चिह्न, नाम नहीं), लगभग 6ठी-5वीं सदी ई.पू.।"
+        },
+        {
+          "en": "First name and portrait: Indo-Greek; first gold in bulk: Kushana.",
+          "hi": "पहला नाम और चित्र: हिंद-यूनानी; बड़ी मात्रा में पहला सोना: कुषाण।"
+        },
+        {
+          "en": "Gupta gold = dinara; Iltutmish = tanka (silver) and jital (copper); double fish = Pandyas.",
+          "hi": "गुप्त सोना = दीनार; इल्तुतमिश = टंका (चाँदी) और जीतल (ताँबा); दोहरी मछली = पांड्य।"
+        }
+      ]
+    },
+    {
+      "id": "history.sources-historiography.archaeological-sources:dd:23",
+      "type": "video",
+      "concepts": [
+        "history.sources-historiography.archaeological-sources.basics.terms-and-survey",
+        "history.sources-historiography.archaeological-sources.inscriptions.ashokan-inscriptions",
+        "history.sources-historiography.archaeological-sources.inscriptions.major-inscriptions",
+        "history.sources-historiography.archaeological-sources.coins.coin-firsts",
+        "history.sources-historiography.archaeological-sources.coins.later-coins"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Archaeological Sources: inscriptions and coins",
+        "hi": "पुरातात्विक स्रोत: अभिलेख और सिक्के"
+      },
+      "youtube_id": {
+        "en": "XTM1hqzL3no",
+        "hi": "MUIRpbXJT7E"
+      },
+      "start_s": 0,
+      "end_s": 275
+    }
+  ]
+}

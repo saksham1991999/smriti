@@ -7,7 +7,8 @@
  *   (TRD §11). Hashed `/assets/*` are immutable. Everything else, including `index.html`, the SPA
  *   fallback and the service worker, is `no-cache`, so a deploy is picked up on the next load.
  *   `/sims/*` run in a sandboxed iframe (opaque origin), so they get CORS and
- *   `Cross-Origin-Resource-Policy: cross-origin` and a CSP of their own.
+ *   `Cross-Origin-Resource-Policy: cross-origin` and a CSP of their own. Sim files are `no-cache`
+ *   too: their names are not hashed (`sims/{id}/{version}/assets/sim.js`).
  * - Site: static Astro. Inline island scripts are allowed by their sha256 hashes, computed from the
  *   built HTML, never by 'unsafe-inline'.
  */
@@ -54,6 +55,7 @@ export function inlineScriptHashes(htmls: Iterable<string>): string[] {
 }
 
 const RAZORPAY = { script: "https://checkout.razorpay.com", frame: ["https://api.razorpay.com", "https://checkout.razorpay.com"], connect: ["https://lumberjack.razorpay.com"] };
+const GOOGLE_IDENTITY = { script: "https://accounts.google.com/gsi/client", style: "https://accounts.google.com/gsi/style", origin: "https://accounts.google.com/gsi/" };
 
 export interface WebOrigins {
   api: string;
@@ -90,14 +92,14 @@ const join = (parts: (string | null | undefined)[]): string => [...new Set(parts
 export function webCsp(o: WebOrigins, scriptHashes: string[] = []): string {
   return [
     "default-src 'self'",
-    `script-src ${join(["'self'", ...scriptHashes, RAZORPAY.script])}`,
+    `script-src ${join(["'self'", ...scriptHashes, RAZORPAY.script, GOOGLE_IDENTITY.script])}`,
     // Radix and Motion set element styles at runtime; Razorpay Checkout injects a stylesheet.
-    "style-src 'self' 'unsafe-inline'",
+    `style-src 'self' 'unsafe-inline' ${GOOGLE_IDENTITY.style}`,
     `img-src ${join(["'self'", "data:", "blob:", o.cdn])}`,
     `media-src ${join(["'self'", "blob:", o.cdn])}`,
     "font-src 'self' data:",
-    `connect-src ${join(["'self'", o.api, o.cdn, o.supabase, o.supabase && wsOrigin(o.supabase), o.analytics, o.sentry, ...RAZORPAY.connect])}`,
-    `frame-src ${join(["'self'", ...RAZORPAY.frame])}`,
+    `connect-src ${join(["'self'", o.api, o.cdn, o.supabase, o.supabase && wsOrigin(o.supabase), o.analytics, o.sentry, ...RAZORPAY.connect, GOOGLE_IDENTITY.origin])}`,
+    `frame-src ${join(["'self'", ...RAZORPAY.frame, GOOGLE_IDENTITY.origin])}`,
     "worker-src 'self' blob:",
     "manifest-src 'self'",
     "object-src 'none'",
@@ -157,7 +159,6 @@ export function webHeaders(env: Env, indexHtml = ""): string {
       "Access-Control-Allow-Origin: *",
       "Cross-Origin-Resource-Policy: cross-origin",
     ]),
-    block("/sims/*/assets/*", ["! Cache-Control", `Cache-Control: ${IMMUTABLE}`]),
     "",
   ].join("\n\n");
 }

@@ -42,17 +42,22 @@ export async function fetchMockDetail(app: SmritiApp, mockId: string): Promise<M
 
 export async function startAttempt(app: SmritiApp, mockId: string, language: 'en' | 'hi', timePolicy: 'practice' | 'strict'): Promise<Attempt> {
   await app.ensureSession();
-  return unwrap(
-    app.api.POST('/v1/mocks/{mock_id}/attempts', {
-      params: { path: { mock_id: mockId } },
-      body: { attempt_id: app.newId(), language, time_policy: timePolicy, started_at: new Date(app.deps.clock()).toISOString() },
-    }),
+  // The attempt id is the idempotency key: Begin again after a lost response resumes the same paper.
+  return app.idempotent(`mock-start:${mockId}`, (attemptId) =>
+    unwrap(
+      app.api.POST('/v1/mocks/{mock_id}/attempts', {
+        params: { path: { mock_id: mockId } },
+        body: { attempt_id: attemptId, language, time_policy: timePolicy, started_at: new Date(app.deps.clock()).toISOString() },
+      }),
+    ),
   );
 }
 
 export async function generateMock(app: SmritiApp, body: Omit<Schemas['GenerateMock'], 'attempt_id'>): Promise<Attempt> {
   await app.ensureSession();
-  return unwrap(app.api.POST('/v1/mocks/generate', { body: { ...body, attempt_id: app.newId() } as Schemas['GenerateMock'] }));
+  return app.idempotent(`mock-generate:${JSON.stringify(body)}`, (attemptId) =>
+    unwrap(app.api.POST('/v1/mocks/generate', { body: { ...body, attempt_id: attemptId } as Schemas['GenerateMock'] })),
+  );
 }
 
 export async function fetchAttempt(app: SmritiApp, id: string): Promise<Attempt> {
@@ -163,6 +168,7 @@ export class MockRunner {
   current: string;
   draft: Answer | null = null;
   phase: RunnerPhase;
+  private submitting: Promise<Report> | null = null;
   /** Answers the server refused, by question id, with its code (MOCK-07 over_attempt and so on). */
   rejected = new Map<string, string>();
   lastSavedAt: number | null = null;
@@ -491,12 +497,29 @@ export class MockRunner {
   }
 
   /** Saves what is left, then submits (MOCK-16) or, at the deadline, auto-submits (MOCK-17). */
-  async submit(expired = false): Promise<Report> {
+  submit(expired = false): Promise<Report> {
+    // The deadline timer, the confirm sheet and the section sheet can all submit: send one POST.
+    this.submitting ??= this.send(expired).finally(() => { this.submitting = null; });
+    return this.submitting;
+  }
+
+  private async send(expired: boolean): Promise<Report> {
+    const before = this.phase;
     this.phase = 'submitting';
     this.changed();
-    await this.flush();
-    const report = await unwrap(this.app.api.POST('/v1/attempts/{attempt_id}/submit', path(this.attempt.id)));
+    let report: Report;
+    try {
+      await this.flush();
+      report = await unwrap(this.app.api.POST('/v1/attempts/{attempt_id}/submit', path(this.attempt.id)));
+    } catch (error) {
+      // Offline or refused: the paper stays open so the student can submit again.
+      if (this.phase === 'submitting') this.phase = before;
+      this.changed();
+      throw error;
+    }
     this.phase = expired ? 'expired' : 'submitted';
+    // Today's plan: a submitted mock marks its mock item done (HOME-02).
+    if (this.attempt.mock_id) void this.app.planStore.getState().markDoneLocal(`mock:${this.attempt.mock_id}`);
     await this.app.deps.stores.kv.delete(MockRunner.storageKey(this.attempt.id)).catch(() => undefined);
     this.changed();
     return report;
@@ -504,7 +527,8 @@ export class MockRunner {
 
   private adopt(a: Attempt) {
     this.skewMs = Date.parse(a.server_time) - this.app.deps.clock();
-    this.attempt = { ...a, questions: this.attempt.questions ?? null };
+    // Pause, resume and save replies carry no questions, so no media or maths either: keep the paper's.
+    this.attempt = { ...a, questions: this.attempt.questions ?? null, media: this.attempt.media ?? {}, math: this.attempt.math ?? {} };
     this.phase = a.status !== 'in_progress' ? 'submitted' : a.paused ? 'paused' : 'running';
     this.changed();
   }

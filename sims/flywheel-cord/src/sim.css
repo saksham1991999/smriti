@@ -1,0 +1,116 @@
+/* Flywheel scene. Token variables only. Bars and arrows carry text labels, not colour alone.
+   Labels cancel the scene's scale (--sv-unit, set by the kit), so they render at 12.5 px at any width. */
+
+.flywheel .sv-text {
+  font-size: calc(12.5px * var(--sv-unit, 1));
+}
+
+
+.flywheel .ground {
+  stroke: var(--ink-muted);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.flywheel .stand {
+  stroke: var(--ink-muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.flywheel .rim-disc {
+  fill: var(--surface);
+  stroke: var(--s-strong);
+  stroke-width: 2.5;
+}
+
+.flywheel .rim-ring {
+  fill: none;
+  stroke: var(--s-strong);
+  stroke-width: 7;
+}
+
+.flywheel .spoke {
+  stroke: var(--ink-muted);
+  stroke-width: 1.25;
+  stroke-dasharray: 3 3;
+}
+
+.flywheel .marker-line {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.flywheel .marker {
+  fill: var(--ink);
+}
+
+.flywheel .axle {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+
+.flywheel .alpha-arc {
+  fill: none;
+  stroke: var(--f-maths-strong);
+  stroke-width: 2;
+}
+
+.flywheel .alpha-head {
+  fill: var(--f-maths-strong);
+}
+
+.flywheel .alpha-label {
+  font-style: italic;
+}
+
+.flywheel .cord {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.flywheel .hand {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.flywheel .pull-shaft {
+  stroke: var(--s-strong);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.flywheel .pull-head {
+  fill: var(--s-strong);
+}
+
+.flywheel .pull-label {
+  paint-order: stroke;
+  stroke: var(--s-tint);
+  stroke-width: 3px;
+}
+
+.flywheel .target-line {
+  stroke: var(--ink-muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+}
+
+.flywheel .bar-track {
+  fill: var(--surface);
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.flywheel .bar-work {
+  fill: var(--s-strong);
+}
+
+.flywheel .bar-energy {
+  fill: var(--f-maths-strong);
+}
+

@@ -92,7 +92,9 @@ class AnswerSubmitted(_Payload):
     card_id: Id | None = None
     question_id: Id | None = None
     # ``mock`` answers are recorded by the server when an attempt is submitted (v1.3).
-    context: Literal["lesson", "practice", "review", "challenge", "chapter_test", "mock"]
+    context: Literal[
+        "lesson", "check", "fix", "practice", "review", "challenge", "chapter_test", "mock"
+    ]
     response: list[ResponseKey] | ResponseKey | float | int | None = None
     correct: bool
     attempt: Literal[1, 2] = 1
@@ -492,6 +494,9 @@ class WalletState(BaseModel):
 
 class SrsCardState(BaseModel):
     card_ref: str
+    topic_id: str | None = None
+    concept_ids: list[str] | None = None
+    sibling_key: str | None = None
     due: datetime
     stability: float
     difficulty: float

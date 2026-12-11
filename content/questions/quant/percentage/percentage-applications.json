@@ -1,0 +1,1435 @@
+{
+ "schema": "questions@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:question-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "15 single-answer MCQs. Answers rotate across a to d. Pie-chart figures use 0.23 × 54,000 from facts row F035; other numbers are arithmetic checks.",
+ "topic": "quant.percentage.percentage-applications",
+ "questions": [
+  {
+   "id": "q.quant.percentage.percentage-applications.0001",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-applications.salary-change.salary-change-order",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A salary of 20,000 rises 10%. What is the new salary?",
+    "hi": "20,000 का वेतन 10% बढ़ता है। नया वेतन क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "22,000",
+      "hi": "22,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "22,200",
+      "hi": "22,200"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "21,000",
+      "hi": "21,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "24,000",
+      "hi": "24,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply by 1.1.",
+     "hi": "1.1 से गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "10% of 20,000 is 2,000. Add it to get 22,000.",
+     "hi": "20,000 का 10% 2,000 है। जोड़ने पर 22,000 होता है।"
+    },
+    "steps": [
+     {
+      "en": "20,000 × 1.1 = 22,000.",
+      "hi": "20,000 × 1.1 = 22,000।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "22,200 adds 10% of 22,000.",
+       "hi": "22,200 में 22,000 का 10% जोड़ा गया है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "21,000 adds only 5%.",
+       "hi": "21,000 में केवल 5% जोड़ा गया है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 45,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-applications.0002",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-applications.salary-change.salary-change-order",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A salary of 20,000 rises 10%, then 10% again on the new salary. What is the final salary?",
+    "hi": "20,000 का वेतन 10% बढ़ता है, फिर नए वेतन पर 10% और। अंतिम वेतन क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "24,000",
+      "hi": "24,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "24,200",
+      "hi": "24,200"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "24,400",
+      "hi": "24,400"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "22,200",
+      "hi": "22,200"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "The second 10% uses the new salary.",
+     "hi": "दूसरा 10% नया वेतन लेता है।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "22,000 × 1.1 = 24,200.",
+     "hi": "22,000 × 1.1 = 24,200।"
+    },
+    "steps": [
+     {
+      "en": "20,000 × 1.1 × 1.1 = 24,200.",
+      "hi": "20,000 × 1.1 × 1.1 = 24,200।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "24,000 adds 10% of the original twice.",
+       "hi": "24,000 में मूल वेतन का 10% दो बार जोड़ा गया है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "24,400 is 20% of 20,000 plus 400.",
+       "hi": "24,400 में 20,000 का 20% और 400 जोड़ा गया है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-applications.0003",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-applications.salary-change.salary-change-order",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A salary of 40,000 is cut by 10%, then raised by 10%. What is the final salary?",
+    "hi": "40,000 के वेतन में 10% कटौती और फिर 10% वृद्धि होती है। अंतिम वेतन क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "40,000",
+      "hi": "40,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "36,000",
+      "hi": "36,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "39,600",
+      "hi": "39,600"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "39,000",
+      "hi": "39,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply the two factors.",
+     "hi": "दोनों गुणक गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "40,000 × 0.9 × 1.1 = 39,600.",
+     "hi": "40,000 × 0.9 × 1.1 = 39,600।"
+    },
+    "steps": [
+     {
+      "en": "0.9 × 1.1 = 0.99.",
+      "hi": "0.9 × 1.1 = 0.99।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "40,000 assumes the cut and the raise cancel.",
+       "hi": "40,000 मानता है कि कटौती और वृद्धि रद्द हो जाते हैं।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "39,000 uses a 2.5% net fall.",
+       "hi": "39,000 में 2.5% शुद्ध कमी लिखी गई है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-applications.0004",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-applications.salary-change.salary-change-order",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A salary of 50,000 rises 20%, then falls 20%. What is the final salary?",
+    "hi": "50,000 का वेतन 20% बढ़ता है, फिर 20% घटता है। अंतिम वेतन क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "50,000",
+      "hi": "50,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "49,000",
+      "hi": "49,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "46,000",
+      "hi": "46,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "48,000",
+      "hi": "48,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply the factors: 0.96 × 50,000.",
+     "hi": "गुणक गुणा करें: 0.96 × 50,000।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "50,000 × 1.2 = 60,000, then 60,000 × 0.8 = 48,000.",
+     "hi": "50,000 × 1.2 = 60,000, फिर 60,000 × 0.8 = 48,000।"
+    },
+    "steps": [
+     {
+      "en": "1.2 × 0.8 = 0.96.",
+      "hi": "1.2 × 0.8 = 0.96।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "50,000 assumes the changes cancel.",
+       "hi": "50,000 मानता है कि परिवर्तन रद्द हो जाते हैं।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "49,000 is a 2% cut, which is wrong.",
+       "hi": "49,000 2% कटौती है, जो गलत है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-applications.0005",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-applications.table-base.table-base",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A school has 300 girls. 150 girls passed. What percent of the girls passed?",
+    "hi": "एक स्कूल में 300 लड़कियाँ हैं। 150 लड़कियाँ पास हुईं। लड़कियों में कितने प्रतिशत पास हुईं?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "25%",
+      "hi": "25%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "50%",
+      "hi": "50%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "40%",
+      "hi": "40%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "150%",
+      "hi": "150%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Name the base first: girls.",
+     "hi": "पहले आधार का नाम लें: लड़कियाँ।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Base is the number of girls, 300. 150/300 = one half, so 50%.",
+     "hi": "आधार लड़कियों की संख्या 300 है। 150/300 = आधा, अतः 50%।"
+    },
+    "steps": [
+     {
+      "en": "150/300 × 100 = 50%.",
+      "hi": "150/300 × 100 = 50%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "25% divides by 600, which is not a total in this question.",
+       "hi": "25% में 600 से भाग दिया गया है, जो इस प्रश्न का कुल नहीं है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 45,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-applications.0006",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-applications.table-base.table-base",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A school has 500 students. 210 passed. What percent of all students passed?",
+    "hi": "एक स्कूल में 500 छात्र हैं। 210 पास हुए। सभी छात्रों में कितने प्रतिशत पास हुए?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "50%",
+      "hi": "50%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "35%",
+      "hi": "35%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "42%",
+      "hi": "42%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "48%",
+      "hi": "48%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Divide by the grand total.",
+     "hi": "कुल योग से भाग दें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "210/500 × 100 = 42%.",
+     "hi": "210/500 × 100 = 42%।"
+    },
+    "steps": [
+     {
+      "en": "Base is all 500 students.",
+      "hi": "आधार सभी 500 छात्र हैं।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "50% uses the girls' count of 300 as base, with a wrong part.",
+       "hi": "50% में लड़कियों की संख्या 300 को आधार लिया गया है, और भाग गलत है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-applications.0007",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-applications.pie-chart.pie-sector-value",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A pie chart shows total income of 54,000. One sector is 23%. What is its value?",
+    "hi": "एक पाई चार्ट में कुल आय 54,000 है। एक खंड 23% है। उसका मान क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "12,240",
+      "hi": "12,240"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "13,420",
+      "hi": "13,420"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "11,420",
+      "hi": "11,420"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "12,420",
+      "hi": "12,420"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply the total by 23 and divide by 100.",
+     "hi": "कुल को 23 से गुणा करें और 100 से भाग दें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "0.23 × 54,000 = 12,420.",
+     "hi": "0.23 × 54,000 = 12,420।"
+    },
+    "steps": [
+     {
+      "en": "0.23 × 54,000 = 12,420.",
+      "hi": "0.23 × 54,000 = 12,420।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "12,240 is a digit slip in 54,000 × 0.23.",
+       "hi": "12,240, 54,000 × 0.23 में अंकों की भूल है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-applications.0008",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-applications.pie-chart.pie-sector-value",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "In a pie chart, one sector is 25%. What is its central angle?",
+    "hi": "एक पाई चार्ट में एक खंड 25% है। उसका केंद्रीय कोण क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "90°",
+      "hi": "90°"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "75°",
+      "hi": "75°"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "25°",
+      "hi": "25°"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "45°",
+      "hi": "45°"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Angle = percent of 360.",
+     "hi": "कोण = 360 का प्रतिशत।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "25% of 360° is 90°.",
+     "hi": "360° का 25% 90° है।"
+    },
+    "steps": [
+     {
+      "en": "0.25 × 360 = 90.",
+      "hi": "0.25 × 360 = 90।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "75° takes 25% off 100%, not 25% of 360.",
+       "hi": "75°, 100% में से 25% घटाता है, 360 का 25% नहीं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 45,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-applications.0009",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-applications.pie-chart.pie-sector-value",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A pie chart has a total of 1,20,000. One sector is 15%. What is its value?",
+    "hi": "एक पाई चार्ट का कुल 1,20,000 है। एक खंड 15% है। उसका मान क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "15,000",
+      "hi": "15,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "12,000",
+      "hi": "12,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "18,000",
+      "hi": "18,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "16,000",
+      "hi": "16,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply the total by 0.15.",
+     "hi": "कुल को 0.15 से गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "0.15 × 1,20,000 = 18,000.",
+     "hi": "0.15 × 1,20,000 = 18,000।"
+    },
+    "steps": [
+     {
+      "en": "1,20,000 × 0.15 = 18,000.",
+      "hi": "1,20,000 × 0.15 = 18,000।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "15,000 is 15 percent of 1,00,000, not of 1,20,000.",
+       "hi": "15,000, 1,00,000 का 15% है, 1,20,000 का नहीं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-applications.0010",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-applications.pie-chart.pie-sector-value",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A pie sector is 40%. What is its central angle?",
+    "hi": "एक पाई खंड 40% है। उसका केंद्रीय कोण क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "120°",
+      "hi": "120°"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "40°",
+      "hi": "40°"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "160°",
+      "hi": "160°"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "144°",
+      "hi": "144°"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use 360 degrees for the full circle.",
+     "hi": "पूरे वृत्त के लिए 360 डिग्री लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "0.4 × 360 = 144°.",
+     "hi": "0.4 × 360 = 144°।"
+    },
+    "steps": [
+     {
+      "en": "0.4 × 360 = 144°.",
+      "hi": "0.4 × 360° = 144°।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "120° uses 300 degrees, which is not a full circle.",
+       "hi": "120° 300 डिग्री लेता है, जो पूरा वृत्त नहीं है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-applications.0011",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-applications.salary-change.salary-change-order",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A salary changes from 30,000 to 33,000. What is the percent increase?",
+    "hi": "वेतन 30,000 से 33,000 हुआ। प्रतिशत वृद्धि क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "10%",
+      "hi": "10%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "11%",
+      "hi": "11%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "9%",
+      "hi": "9%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "3%",
+      "hi": "3%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use the old salary as the base.",
+     "hi": "पुराने वेतन को आधार लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "The rise is 3,000 and the base is the old salary, 30,000. 3,000/30,000 = 10%.",
+     "hi": "वृद्धि 3,000 है और आधार पुराना वेतन 30,000 है। 3,000/30,000 = 10%।"
+    },
+    "steps": [
+     {
+      "en": "3,000/30,000 × 100 = 10%.",
+      "hi": "3,000/30,000 × 100 = 10%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "11% does not follow from 3,000 and 30,000. The correct value is 10%.",
+       "hi": "11% 3,000 और 30,000 से नहीं निकलता। सही मान 10% है।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "9% is close to dividing by the new salary of 33,000: 3,000/33,000 is about 9.09%. The base must be 30,000.",
+       "hi": "9% नए वेतन 33,000 से भाग देने के करीब है: 3,000/33,000 लगभग 9.09% है। आधार 30,000 होना चाहिए।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-applications.0012",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-applications.table-base.table-base",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A table has a row total of 120 and a grand total of 600. What percent of the grand total is the row?",
+    "hi": "एक तालिका की पंक्ति का योग 120 है और कुल योग 600 है। पंक्ति कुल योग का कितना प्रतिशत है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "25%",
+      "hi": "25%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "20%",
+      "hi": "20%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "15%",
+      "hi": "15%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "120%",
+      "hi": "120%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Base is the grand total.",
+     "hi": "आधार कुल योग है।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "120/600 × 100 = 20%.",
+     "hi": "120/600 × 100 = 20%।"
+    },
+    "steps": [
+     {
+      "en": "120/600 = one fifth.",
+      "hi": "120/600 = एक-पंचमांश।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "25% uses 480 as base, which is not a total here.",
+       "hi": "25% में 480 को आधार लिया गया है, जो यहाँ कुल नहीं है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-applications.0013",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-applications.pie-chart.pie-sector-value",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A pie chart shows total 80,000. One sector is 35%. What is its value?",
+    "hi": "एक पाई चार्ट में कुल 80,000 है। एक खंड 35% है। उसका मान क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "35,000",
+      "hi": "35,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "26,000",
+      "hi": "26,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "30,000",
+      "hi": "30,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "28,000",
+      "hi": "28,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply the total by 0.35.",
+     "hi": "कुल को 0.35 से गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "0.35 × 80,000 = 28,000.",
+     "hi": "0.35 × 80,000 = 28,000।"
+    },
+    "steps": [
+     {
+      "en": "0.35 × 80,000 = 28,000.",
+      "hi": "0.35 × 80,000 = 28,000।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "35,000 takes 35% of 1,00,000.",
+       "hi": "35,000, 1,00,000 का 35% है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-applications.0014",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-applications.salary-change.salary-change-order",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A salary of 60,000 rises 5%, then 5% again on the new salary. What is the final salary?",
+    "hi": "60,000 का वेतन 5% बढ़ता है, फिर नए वेतन पर 5% और। अंतिम वेतन क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "66,150",
+      "hi": "66,150"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "66,000",
+      "hi": "66,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "65,000",
+      "hi": "65,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "63,000",
+      "hi": "63,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Square 1.05.",
+     "hi": "1.05 का वर्ग लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "60,000 × 1.05 = 63,000, then 63,000 × 1.05 = 66,150.",
+     "hi": "60,000 × 1.05 = 63,000, फिर 63,000 × 1.05 = 66,150।"
+    },
+    "steps": [
+     {
+      "en": "60,000 × 1.1025 = 66,150.",
+      "hi": "60,000 × 1.1025 = 66,150।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "66,000 adds 10% of 60,000.",
+       "hi": "66,000 में 60,000 का 10% जोड़ा गया है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "63,000 applies only one raise.",
+       "hi": "63,000 केवल एक वृद्धि लगाता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.percentage-applications.0015",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.percentage-applications.salary-change.salary-change-order",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A salary rises from 24,000 to 27,600. What is the percent increase?",
+    "hi": "वेतन 24,000 से बढ़कर 27,600 हुआ। प्रतिशत वृद्धि क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "12.5%",
+      "hi": "12.5%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "18%",
+      "hi": "18%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "15%",
+      "hi": "15%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "13%",
+      "hi": "13%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Divide by the old salary.",
+     "hi": "पुराने वेतन से भाग दें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "The rise is 3,600. 3,600/24,000 = 0.15, so 15%.",
+     "hi": "वृद्धि 3,600 है। 3,600/24,000 = 0.15, अतः 15%।"
+    },
+    "steps": [
+     {
+      "en": "3,600/24,000 × 100 = 15%.",
+      "hi": "3,600/24,000 × 100 = 15%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "12.5% uses 28,800 as base.",
+       "hi": "12.5% में 28,800 को आधार लिया गया है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "13% divides by the new salary, 27,600.",
+       "hi": "13% में नए वेतन 27,600 से भाग दिया गया है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  }
+ ]
+}

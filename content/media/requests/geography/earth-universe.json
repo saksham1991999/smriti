@@ -1,0 +1,2094 @@
+{
+  "schema": "media-requests@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "NASA Earth Fact Sheet (NSSDC): orbital and bulk parameters",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: Pluto & Dwarf Planets (IAU 2006 definition, three criteria)",
+      "url": "https://science.nasa.gov/dwarf-planets/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: Asteroids (main belt between Mars and Jupiter)",
+      "url": "https://science.nasa.gov/solar-system/asteroids/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: The Kuiper Belt (icy region beyond Neptune, home to Pluto)",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Library of Congress, Everyday Mysteries: Why is Pluto no longer a planet?",
+      "url": "https://www.loc.gov/everyday-mysteries/astronomy/item/why-is-pluto-no-longer-a-planet/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: IAU definition of planet (cites IAU General Assembly Resolutions 5 and 6, 2006-08-24)",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:visual-director",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "requests": [
+    {
+      "id": "img.earth-universe.hook-samvid",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A101 (Samvid hook plate, a red book character with a pen, teal background). Source: subjects/06-geography/01-earth-universe/01-solar-system/work/images/A101.png. No Agnes call.",
+      "must_show": [
+        "Samvid mascot",
+        "thinking pose"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "Samvid, a red book character with a pen, thinking on a teal background.",
+        "hi": "सम्विद (Samvid), एक लाल किताब जैसा पात्र, हाथ में पेन लिए, हरे-नीले पृष्ठभूमि पर सोचता हुआ।"
+      },
+      "used_by": [
+        "geography.earth-universe.solar-system:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "be2cf311c90a97bc4082dd80bf3ba6d8463910dde4443a865fa7854fd632380a",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 9898,
+        "width": 1080,
+        "height": 520,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.solar-system-order",
+      "kind": "diagram",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "Agnes prompt: Soft 3D illustration of a clear educational diagram of exactly eight planets in a single row, left to right, after a bright yellow Sun: first a small grey rocky Mercury, then a small pale yellow-white Venus, then a blue and green Earth, then a small red Mars, then a large orange-banded Jupiter, then a pale yellow ringed Saturn, then a pale cyan Uranus, then a deep blue Neptune at the far right; eight planets only, rocky planets small on the left and the four giants larger on the right, planets not to scale, each planet clearly separated with empty space around it, no labels, no arrows with text, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated deep teal and coral palette with mustard and off-white accents, a simple scene showing a clear educational diagram of exactly eight planets in a single row, left to right, after a bright yellow Sun: first a small grey rocky Mercury, then a small pale yellow-white Venus, then a blue and green Earth, then a small red Mars, then a large orange-banded Jupiter, then a pale yellow ringed Saturn, then a pale cyan Uranus, then a deep blue Neptune at the far right; eight planets only, rocky planets small on the left and the four giants larger on the right, planets not to scale, each planet clearly separated with empty space around it, no labels, no arrows with text, soft gradient background in deep teal #17423B, rounded simplified scenery, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, script, writing, labels, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs",
+      "must_show": [
+        "Sun",
+        "8 planets in order: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune"
+      ],
+      "must_not_show": [
+        "text",
+        "labels",
+        "numbers",
+        "more or fewer than 8 planets"
+      ],
+      "alt": {
+        "en": "The Sun and eight planets in a row, in order from the Sun, with no labels.",
+        "hi": "सूर्य और आठ ग्रह एक पंक्ति में, सूर्य से क्रम में, बिना लेबल।"
+      },
+      "used_by": [
+        "geography.earth-universe.solar-system:dd:02",
+        "geography.earth-universe.solar-system:dd:04",
+        "geography.earth-universe.solar-system:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "21b9ef27a81e4688acb47e09b72fefac66f435cc9275db661a47a5ae86b067d5",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 16520,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.belts-of-solar-system",
+      "kind": "diagram",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "Agnes prompt: Soft 3D illustration of a clear educational diagram of the Sun at the centre of a flat orbit plan, a wide ring of many small grey rocks lying between a small red-brown planet and a large orange-banded giant planet, and a wide thin disc of pale icy white specks beyond the outermost planet, not to scale, no labels, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated deep teal and coral palette with mustard and off-white accents, a simple scene showing a clear educational diagram of the Sun at the centre of a flat orbit plan, a wide ring of many small grey rocks lying between a small red-brown planet and a large orange-banded giant planet, and a wide thin disc of pale icy white specks beyond the outermost planet, not to scale, no labels, soft gradient background in deep teal #17423B, rounded simplified scenery, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, script, writing, labels, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs",
+      "must_show": [
+        "Sun at centre",
+        "ring of small rocks between a small red planet and a large striped planet",
+        "wide icy disc outside"
+      ],
+      "must_not_show": [
+        "text",
+        "labels",
+        "numbers"
+      ],
+      "alt": {
+        "en": "A ring of small rocks between a red planet and a large striped planet, with a wide icy ring farther out, around a central Sun.",
+        "hi": "सूर्य के चारों ओर छोटे चट्टानी पिंडों का घेरा, एक लाल ग्रह और एक बड़े धारीदार ग्रह के बीच, और बाहर बर्फ़ीला घेरा।"
+      },
+      "used_by": [
+        "geography.earth-universe.solar-system:dd:09",
+        "geography.earth-universe.solar-system:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5c5d57c2e272d0748b951f5658bd7037dcd0a6e246e8af130b8e9cb0bec4a277",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 74516,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.earth-orbit-ellipse",
+      "kind": "diagram",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "Agnes prompt: Soft 3D illustration of a clear educational diagram of an elliptical orbit drawn as a faint line, with a bright yellow Sun placed off-centre inside the ellipse, a small blue and green Earth sphere on the orbit, and two short dotted lines from the Sun to the Earth at the nearest and the farthest points of the orbit, no labels, no numbers, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated deep teal and coral palette with mustard and off-white accents, a simple scene showing a clear educational diagram of an elliptical orbit drawn as a faint line, with a bright yellow Sun placed off-centre inside the ellipse, a small blue and green Earth sphere on the orbit, and two short dotted lines from the Sun to the Earth at the nearest and the farthest points of the orbit, no labels, no numbers, soft gradient background in deep teal #17423B, rounded simplified scenery, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, script, writing, labels, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs",
+      "must_show": [
+        "elliptical orbit",
+        "Sun inside the ellipse",
+        "Earth on the orbit",
+        "dotted line from Sun to Earth"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "An oval orbit with the Sun inside and a small Earth on the orbit, joined by a dotted line.",
+        "hi": "अंडाकार कक्षा, भीतर सूर्य, कक्षा पर पृथ्वी, बिंदीदार रेखा से जुड़े हुए।"
+      },
+      "used_by": [
+        "geography.earth-universe.solar-system:dd:11",
+        "geography.earth-universe.solar-system:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a6d53f04f457ee72321ad622a43f510b81e9d5825a9eaa81e5f438ad6c6a3b23",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 15748,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.earth-axial-tilt",
+      "kind": "diagram",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "Agnes prompt: Soft 3D illustration of a clear educational diagram of a large blue and green Earth globe tilted about 23 degrees, a thin straight axis line running through the north and south poles and extending past the top and bottom, a faint dashed vertical reference line beside it, no labels, no numbers, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated deep teal and coral palette with mustard and off-white accents, a simple scene showing a clear educational diagram of a large blue and green Earth globe tilted about 23 degrees, a thin straight axis line running through the north and south poles and extending past the top and bottom, a faint dashed vertical reference line beside it, no labels, no numbers, soft gradient background in deep teal #17423B, rounded simplified scenery, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, script, writing, labels, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs",
+      "must_show": [
+        "Earth globe tilted",
+        "axis line through the poles"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A blue and green Earth globe with a dashed axis line through the poles, tilted.",
+        "hi": "नीली-हरी पृथ्वी का गोला, ध्रुवों से होकर जाती बिंदीदार धुरी रेखा के साथ, झुका हुआ।"
+      },
+      "used_by": [
+        "geography.earth-universe.solar-system:dd:13",
+        "geography.earth-universe.solar-system:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0c2f47f966016fdd25993de0d1c52bb752a0fd74ac6de854a46390d8b7fa21ac",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 28558,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.pluto-dwarf",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Agnes prompt: Soft 3D illustration of a small pale grey-pink icy sphere named Pluto in the dark outer space far from the bright Sun, with a few smaller icy rocks scattered loosely around it, the Sun visible only as one small distant bright star, no labels, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated deep teal and coral palette with mustard and off-white accents, a simple scene showing a small pale grey-pink icy sphere named Pluto in the dark outer space far from the bright Sun, with a few smaller icy rocks scattered loosely around it, the Sun visible only as one small distant bright star, no labels, soft gradient background in deep teal #17423B, rounded simplified scenery, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, script, writing, labels, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs",
+      "must_show": [
+        "one pale icy sphere, Pluto",
+        "small icy rocks around it",
+        "distant bright Sun"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A pale icy sphere, Pluto, with small icy rocks around it and a distant bright Sun.",
+        "hi": "हल्के रंग का बर्फ़ीला गोला, प्लूटो (Pluto), आसपास छोटे बर्फ़ीले पत्थर और दूर सूर्य।"
+      },
+      "used_by": [
+        "geography.earth-universe.solar-system:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7316bd7dc64bf4162b34f493a2bec5f1fbe954c2e70bb03ca37d0b88eb65f6ba",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8020,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.motions-winter-field",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A117 (A torn paper winter field with a bare branch). Source: subjects/06-geography/01-earth-universe/02-earth-motions/work/images/A117.png. No Agnes call.",
+      "must_show": [
+        "A torn paper winter field with one bare tree"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A torn paper winter field with one bare tree, cold and quiet.",
+        "hi": "फटे कागज़ से बना सर्दी का खेत, एक सूखे पेड़ के साथ, ठंडा और शांत।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-motions:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a17d5ee2e70adbbe4f908d61a93a0496ded0d230a278aae6fbaaa8f97a338f1d",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 34620,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.motions-two-panels",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A129 (Two stacks of paper strips side by side). Source: subjects/06-geography/01-earth-universe/02-earth-motions/work/images/A129.png. No Agnes call.",
+      "must_show": [
+        "Two stacks of paper strips side by side"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "Two stacks of paper strips side by side, one beside the other.",
+        "hi": "कागज़ की दो परतें साथ-साथ रखी हुई।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-motions:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7edc6f17c566324ef920bbab7f73740acfe4b8296238c4fc51874cfc291c3deb",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 36648,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.motions-spin-top",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A112 (A paper spinning top). Source: subjects/06-geography/01-earth-universe/02-earth-motions/work/images/A112.png. No Agnes call.",
+      "must_show": [
+        "A paper spinning top"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A paper spinning top, tilted to one side.",
+        "hi": "कागज़ का लट्टू एक ओर झुका हुआ।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-motions:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "f7e1861a1ed286dcb74eb0d848e3ea1bb5610eb63af06fc3bb5be30706bfe9ae",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 10852,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.motions-arrow-west-east",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A107 (A cut-paper arrow). Source: subjects/06-geography/01-earth-universe/02-earth-motions/work/images/A107.png. No Agnes call.",
+      "must_show": [
+        "A large cut-paper arrow pointing right"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A large cut-paper arrow pointing right, showing the direction of spin.",
+        "hi": "दाईं ओर इशारा करता कागज़ का बड़ा तीर, घूमने की दिशा दिखाता हुआ।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-motions:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "08327948c7fd36f59abd681ecb7c037f1f6e43f84cd45f5e3be978c409f70741",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 11016,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.motions-split-day",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A109 (A split paper disc, mustard and teal). Source: subjects/06-geography/01-earth-universe/02-earth-motions/work/images/A109.png. No Agnes call.",
+      "must_show": [
+        "A paper disc split in two halves"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A paper disc split in two halves, one mustard and one teal: lit and dark.",
+        "hi": "कागज़ की गोल चकती, आधी सरसों-रंग और आधी हरी-नीली: रोशन और अंधेरा।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-motions:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5424155723ed7a10b0ddfa0424c0a0028b152448c68c3bbf42560863105e71c1",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 9436,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.motions-orbit-hoop",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A106 (A paper hoop standing upright). Source: subjects/06-geography/01-earth-universe/02-earth-motions/work/images/A106.png. No Agnes call.",
+      "must_show": [
+        "An upright paper hoop"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "An upright paper hoop, the orbit path.",
+        "hi": "खड़ा हुआ कागज़ का छल्ला, कक्षा का रास्ता।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-motions:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "841b3a97bb1c060dfc8dcf4ec0b730ae963d806f724c420dbc140acb9b7a8492",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 12624,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.motions-measuring-cord",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A116 (A coiled paper measuring cord). Source: subjects/06-geography/01-earth-universe/02-earth-motions/work/images/A116.png. No Agnes call.",
+      "must_show": [
+        "A coiled paper cord"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A coiled paper cord, showing a long path.",
+        "hi": "कागज़ की लिपटी हुई लंबी रस्सी, लंबे रास्ते के लिए।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-motions:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "61c4cb019541c76512a0bf94a949f05143f7b3f343dd578859633c564235fdd6",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 24206,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.motions-tilted-cradle",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A113 (A paper globe tipped in a paper cradle). Source: subjects/06-geography/01-earth-universe/02-earth-motions/work/images/A113.png. No Agnes call.",
+      "must_show": [
+        "A paper globe tipped over in a red paper cradle"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A paper globe tipped over in a red paper cradle, axis tilted.",
+        "hi": "लाल कागज़ के पालने में झुका हुआ कागज़ का गोला, धुरी झुकी हुई।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-motions:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a3c089d1c8c327ef19913b3a8840a79658746d776ac9e0266987016fa1d2d754",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 15236,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.motions-sun-fan",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A115 (A paper sun with a fan of cut strips). Source: subjects/06-geography/01-earth-universe/02-earth-motions/work/images/A115.png. No Agnes call.",
+      "must_show": [
+        "A paper sun with a fan of strips"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A paper sun with a fan of strips, sunlight reaching at a slant.",
+        "hi": "कागज़ का सूर्य, चारों ओर पट्टियों का पंखा, तिरछी रोशनी।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-motions:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a1b614819d69e0b13a5fe06d9433e36f47dcb9e25e8791ae41566d202c7750fa",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 16724,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.eclipse-sun-disc",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A122 (A paper sun disc lamp on a small base). Source: subjects/06-geography/01-earth-universe/02-earth-motions/work/images/A122.png. No Agnes call.",
+      "must_show": [
+        "A round mustard paper disc on a small base"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A round mustard paper disc on a small base, the Sun.",
+        "hi": "छोटे आधार पर सरसों-रंग की गोल कागज़ी चकती, सूर्य।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-motions:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "1c9daa3d93a2d953c68a00df6dcaadfcd27b21cebf6346c08018300e5ce75382",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 10770,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.eclipse-shadow-ball",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A124 (A paper ball with a torn crescent shadow). Source: subjects/06-geography/01-earth-universe/02-earth-motions/work/images/A124.png. No Agnes call.",
+      "must_show": [
+        "A pale paper ball with a dark torn shadow over one side."
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A pale paper ball with a dark torn shadow over one side.",
+        "hi": "हल्के रंग की कागज़ी गेंद, एक ओर फटी हुई गहरी छाया के साथ।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-motions:dd:15"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "efb8217d3293a573c93fbcd62e35b578fbf1c22fe992c96b397f2db4b56ed4d6",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 7880,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.eclipse-kinds-cards",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A127 (A fan of blank paper cards). Source: subjects/06-geography/01-earth-universe/02-earth-motions/work/images/A127.png. No Agnes call.",
+      "must_show": [
+        "A fan of blank paper cards"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A fan of blank paper cards, one red, to show several kinds.",
+        "hi": "खाली कागज़ के कार्डों का पंखा, एक लाल, कई प्रकार दिखाने के लिए।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-motions:dd:16"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "69605ea179dc75dbf53dc1a44f446037f3550566197252de3cd666a58a1889b7",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 13202,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.eclipse-tilted-orbit",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A126 (A paper hoop held tilted over a disc). Source: subjects/06-geography/01-earth-universe/02-earth-motions/work/images/A126.png. No Agnes call.",
+      "must_show": [
+        "A paper hoop tilted above a flat disc"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A paper hoop tilted above a flat disc, the Moon's inclined orbit.",
+        "hi": "चपटी चकती के ऊपर झुका हुआ कागज़ का छल्ला, चंद्रमा की झुकी कक्षा।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-motions:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "f13eec00237f18ed5f12b1d89babea3e06cd35ac088c782959ead9ce90060f15",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 13626,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.eclipse-season-grid",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A130 (A blank paper table grid cut in card). Source: subjects/06-geography/01-earth-universe/02-earth-motions/work/images/A130.png. No Agnes call.",
+      "must_show": [
+        "A blank paper grid with red and mustard lines"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A blank paper grid with red and mustard lines, a calendar-like grid.",
+        "hi": "लाल और सरसों-रंग की रेखाओं वाली खाली कागज़ी ग्रिड, कैलेंडर जैसी।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-motions:dd:19"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a29163bceff0aea5dd5a68d566c170e38804adee9a1b642649f11bda2602618b",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 10406,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.lat-long-hook-train",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A136 (flat paper toy train on a paper track). Source: subjects/06-geography/01-earth-universe/03-lat-long-time/work/images/A136.png. No Agnes call.",
+      "must_show": [
+        "A paper toy train on a paper track"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A flat paper toy train on a paper track, on a dark green background.",
+        "hi": "गहरे हरे पृष्ठभूमि पर कागज़ की खिलौना रेल पटरी पर।"
+      },
+      "used_by": [
+        "geography.earth-universe.lat-long-time:dd:01",
+        "geography.earth-universe.lat-long-time:dd:20"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "fb292deb4f66a3fac6557bbf7413b191eefd937fbd8b643d6da91cefb6e1b857",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 17756,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.lat-long-parallels",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A106 (fifteen evenly spaced flat paper strips, parallel). Source: subjects/06-geography/01-earth-universe/03-lat-long-time/work/images/A106.png. No Agnes call.",
+      "must_show": [
+        "Evenly spaced parallel paper strips"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "Fifteen flat paper strips laid side by side, all the same length, on a dark green background.",
+        "hi": "गहरे हरे पृष्ठभूमि पर एक ही लंबाई की पंद्रह सपाट कागज़ की पट्टियाँ साथ-साथ।"
+      },
+      "used_by": [
+        "geography.earth-universe.lat-long-time:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "231e1a32ca7451fb99e1b2448dcf4de8e1f644357964bb8e5df078beffcbba80",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 15216,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.lat-long-equator-band",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A107 (paper sphere with one mustard band round the middle, for the equator). Source: subjects/06-geography/01-earth-universe/03-lat-long-time/work/images/A107.png. No Agnes call.",
+      "must_show": [
+        "A paper sphere with one band round its middle"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A plain paper sphere on a small stand, with one mustard band around its middle.",
+        "hi": "छोटे स्टैंड पर कागज़ का एक सादा गोला, बीच में एक सरसों-रंग की पट्टी।"
+      },
+      "used_by": [
+        "geography.earth-universe.lat-long-time:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "751b01aaa72df4c771a86516d71d73c822ba81e44f993812ce0f7b310d1741e5",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 12376,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.lat-long-meridian-band",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A139 (paper sphere with one vertical mustard band, for a meridian). Source: subjects/06-geography/01-earth-universe/03-lat-long-time/work/images/A139.png. No Agnes call.",
+      "must_show": [
+        "A paper sphere with one vertical band"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A plain paper sphere on a stand, with one mustard band running from the top to the bottom.",
+        "hi": "स्टैंड पर कागज़ का एक सादा गोला, ऊपर से नीचे तक एक सरसों-रंग की पट्टी।"
+      },
+      "used_by": [
+        "geography.earth-universe.lat-long-time:dd:05",
+        "geography.earth-universe.lat-long-time:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "f509be54551851f0b7c82d4e77abf50114e36e1ba7a05a1c5c921868fd56457f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 13344,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.lat-long-meridian-fan",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A113 (fan of paper strips meeting at one point, for meridians converging at the poles). Source: subjects/06-geography/01-earth-universe/03-lat-long-time/work/images/A113.png. No Agnes call.",
+      "must_show": [
+        "Paper strips converging at one point"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "Flat paper strips fanned out from one point, spreading wide at one end.",
+        "hi": "एक बिंदु से पंखे की तरह फैली सपाट कागज़ की पट्टियाँ।"
+      },
+      "used_by": [
+        "geography.earth-universe.lat-long-time:dd:06",
+        "geography.earth-universe.lat-long-time:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "b58303fb6cb2a7fc552b37fe6a29e8e9a72d1a94860c4ef08d6e28504a106255",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 15496,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.lat-long-degree-arrows",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A118 (two same-length paper arrows, for a degree of latitude having the same length everywhere). Source: subjects/06-geography/01-earth-universe/03-lat-long-time/work/images/A118.png. No Agnes call.",
+      "must_show": [
+        "Two same-length paper arrows"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "Two flat paper arrows of the same length, pointing up and to the right.",
+        "hi": "एक ही लंबाई के दो सपाट कागज़ के तीर, ऊपर और दाईं ओर।"
+      },
+      "used_by": [
+        "geography.earth-universe.lat-long-time:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "cb1aeba3b22a02be5ac9f0a94ab26cab685c2becfb10ebc2c11de09b24480b3f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 11390,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.lat-long-sunrise-east",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A126 (red paper sun half risen behind a paper hill, for sunrise in the east). Source: subjects/06-geography/01-earth-universe/03-lat-long-time/work/images/A126.png. No Agnes call.",
+      "must_show": [
+        "A sun half risen behind a hill"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A red paper sun half risen behind a yellow and white paper hill.",
+        "hi": "पीली और सफ़ेद कागज़ की पहाड़ी के पीछे आधा उगा लाल कागज़ का सूरज।"
+      },
+      "used_by": [
+        "geography.earth-universe.lat-long-time:dd:16"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "241ce92540a8ad05ad38a68ae585ee25bfd7b1baaff81922511e254aec8d73e3",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 12184,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.lat-long-standard-obelisk",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A131 (one paper obelisk above small paper houses, for one clock across the country). Source: subjects/06-geography/01-earth-universe/03-lat-long-time/work/images/A131.png. No Agnes call.",
+      "must_show": [
+        "One tall obelisk above small houses"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "One tall paper obelisk standing above a row of small paper houses.",
+        "hi": "छोटे कागज़ के घरों की कतार के ऊपर खड़ा एक ऊँचा कागज़ का स्तंभ।"
+      },
+      "used_by": [
+        "geography.earth-universe.lat-long-time:dd:18",
+        "geography.earth-universe.lat-long-time:dd:19",
+        "geography.earth-universe.lat-long-time:dd:21"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "63720de12a4aec7d91fcfc0392c58135f4327c77f7382902375658b3a33297f8",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 11070,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.origin-disk",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Flat cut-paper gouache illustration, uneven torn paper edges, palette deep teal #17423B, coral #E2604A, mustard #E8B33B, off-white #F4EFE3, soft light from the upper left, matte paper grain, no gradients, no glow. Scene: one flat round disc of off-white paper gas and dust seen slightly from above, with loose paper ribbons curling in a slow spiral around a bright mustard paper ball at its centre, a small coral paper dot where the disc is thinnest, plain surfaces, no people. Composition: one full-bleed deep teal field, the disc sitting small in the centre of the frame, generous empty teal all around it. No text, no letters, no numbers, no watermark, no logo.",
+      "must_show": [
+        "rotating flat disc of gas and dust",
+        "bright centre"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers",
+        "letters",
+        "real people"
+      ],
+      "alt": {
+        "en": "A flat paper disc of gas and dust, turning around a bright mustard centre, on deep teal.",
+        "hi": "गैस और धूल की चपटी काग़ज़ी डिस्क, चमकते पीले केंद्र के चारों ओर घूमती हुई, गहरे हरे-नीले पृष्ठभूमि पर।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-origin-structure:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0cd567488f5b93cdfc692861c5479f0003a77fcbbdc00012b3f57ba860ce182f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 12442,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.origin-rivals",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A109.png from subjects/06-geography/01-earth-universe/04-earth-origin-structure/work/images. No Agnes call. Text-free cut-paper still; setting is abstract, so the card text carries the fact.",
+      "must_show": [
+        "small bodies gathering around a centre"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "Four small paper balls in a ring around one larger paper ball, on deep teal.",
+        "hi": "एक बड़ी काग़ज़ी गेंद के चारों ओर चार छोटी गेंदों का घेरा, गहरे हरे-नीले पृष्ठभूमि पर।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-origin-structure:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "49cbfe6854f83541d2270cb771c3daa1a579a15805f941bf60fc9ee79a30733d",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 12730,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.origin-cloud",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A107.png from subjects/06-geography/01-earth-universe/04-earth-origin-structure/work/images. No Agnes call. Text-free cut-paper still; setting is abstract, so the card text carries the fact.",
+      "must_show": [
+        "cloud of loose material"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "A fluffy paper cloud made of loose torn flakes, floating on deep teal.",
+        "hi": "ढीले फटे काग़ज़ के टुकड़ों से बना एक झबरा काग़ज़ी बादल, गहरे हरे-नीले पृष्ठभूमि पर।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-origin-structure:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "1630406e571991be39999d32e5f2ff4b2d96cfc9f44f4e402dfe633dc79477e6",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 14330,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.layers-cutaway",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Flat cut-paper gouache illustration, uneven torn paper edges, palette deep teal #17423B, coral #E2604A, mustard #E8B33B, off-white #F4EFE3, soft light from the upper left, matte paper grain, no gradients, no glow. Scene: a flat cut-paper cross-section of a round planet, shown as a circle split into concentric rings: a thin coral outer ring, a wide off-white ring for the mantle, a thin mustard ring drawn with soft wave lines for a liquid layer, and a small solid off-white disc at the very centre. Simple flat shapes, plain fills, no labels, no people. Composition: one full-bleed deep teal field, the circle sitting centred with generous empty teal all around it. No text, no letters, no numbers, no watermark, no logo.",
+      "must_show": [
+        "thin outer ring",
+        "wide mantle ring",
+        "liquid ring with wave lines",
+        "solid centre"
+      ],
+      "must_not_show": [
+        "text",
+        "labels",
+        "numbers",
+        "letters"
+      ],
+      "alt": {
+        "en": "A round cut-paper cross-section with a thin outer ring, a wide mantle ring, a liquid ring and a solid centre.",
+        "hi": "एक गोल काग़ज़ी आरपार-दृश्य: पतला बाहरी छल्ला, चौड़ा मैंटल छल्ला, द्रव छल्ला और ठोस केंद्र।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-origin-structure:dd:08",
+        "geography.earth-universe.earth-origin-structure:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "f843ddf8de8c752379261f6b39de6026f85346023bb5a7d30c3e516a2cbc38c1",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 19460,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.layer-crust",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A105.png from subjects/06-geography/01-earth-universe/04-earth-origin-structure/work/images. No Agnes call. Text-free cut-paper still; setting is abstract, so the card text carries the fact.",
+      "must_show": [
+        "measuring object"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "A tall plain paper ruler standing upright on deep teal, for measuring thickness.",
+        "hi": "गहरे हरे-नीले पृष्ठभूमि पर खड़ी एक लंबी सादी काग़ज़ी स्केल, मोटाई मापने के लिए।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-origin-structure:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "cd94977281be6c70820b4f96a7412f3f021ac680349fd8fe1fad942b8d652fc7",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 12808,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.layer-moho",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A117.png from subjects/06-geography/01-earth-universe/04-earth-origin-structure/work/images. No Agnes call. Text-free cut-paper still; setting is abstract, so the card text carries the fact.",
+      "must_show": [
+        "thin boundary sheet"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "One very thin flat paper sheet lying on deep teal, a boundary between two layers.",
+        "hi": "गहरे हरे-नीले पृष्ठभूमि पर पड़ी एक बहुत पतली चपटी काग़ज़ी शीट, दो परतों के बीच की सीमा जैसी।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-origin-structure:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c58f865c4390e86cc6699b242a2547fbf3ce106007659890463d84c71347d89a",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 11776,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.layer-mantle",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A118.png from subjects/06-geography/01-earth-universe/04-earth-origin-structure/work/images. No Agnes call. Text-free cut-paper still; setting is abstract, so the card text carries the fact.",
+      "must_show": [
+        "thick solid block"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "One thick rectangular paper block, solid and heavy, on deep teal.",
+        "hi": "गहरे हरे-नीले पृष्ठभूमि पर एक मोटा आयताकार काग़ज़ी ब्लॉक, ठोस और भारी।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-origin-structure:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5cd5a7acef678d4fb76bcffed1518b449932739115eb238d08ad1aaf2d00e08c",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 11052,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.layer-inner-core",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A110.png from subjects/06-geography/01-earth-universe/04-earth-origin-structure/work/images. No Agnes call. Text-free cut-paper still; setting is abstract, so the card text carries the fact.",
+      "must_show": [
+        "solid round centre"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "One round flat mustard paper disc on a small stand, on deep teal.",
+        "hi": "गहरे हरे-नीले पृष्ठभूमि पर एक छोटे स्टैंड पर रखी गोल चपटी पीली काग़ज़ी डिस्क।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-origin-structure:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "573ec11ee1723c44f7bd03ce19e5c4c8ac6d67321ed94095de5bf4f4c4b7534b",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 8464,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.layers-five",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A131.png from subjects/06-geography/01-earth-universe/04-earth-origin-structure/work/images. No Agnes call. Text-free cut-paper still; setting is abstract, so the card text carries the fact.",
+      "must_show": [
+        "five stacked layers"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "Five flat paper trays stacked one above another with small gaps, on deep teal.",
+        "hi": "गहरे हरे-नीले पृष्ठभूमि पर पाँच चपटी काग़ज़ी ट्रे, छोटे अंतराल के साथ एक-दूसरे के ऊपर रखी हुई।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-origin-structure:dd:15"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "18e844d3e3ba7926a0d69959eb6c35ae6d8bea5b1b84c0e88f85de7f1d5df988",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 14000,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.layer-rigid",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A132.png from subjects/06-geography/01-earth-universe/04-earth-origin-structure/work/images. No Agnes call. Text-free cut-paper still; setting is abstract, so the card text carries the fact.",
+      "must_show": [
+        "rigid object"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "One stiff flat paper plank lying straight on deep teal.",
+        "hi": "गहरे हरे-नीले पृष्ठभूमि पर सीधा पड़ा एक कड़ा चपटा काग़ज़ी तख़्ता।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-origin-structure:dd:16"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0aa84bb26e18a192d67b349018313ffbd29fd05e8c16c50c404e09d2837bbbf6",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 13508,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.layer-ductile",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A133.png from subjects/06-geography/01-earth-universe/04-earth-origin-structure/work/images. No Agnes call. Text-free cut-paper still; setting is abstract, so the card text carries the fact.",
+      "must_show": [
+        "flexible object"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "One soft rolled paper cloth lying loosely on deep teal, bendable.",
+        "hi": "गहरे हरे-नीले पृष्ठभूमि पर ढीला पड़ा एक नरम लिपटा काग़ज़ी कपड़ा, जिसे मोड़ा जा सकता है।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-origin-structure:dd:17"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e0df89c41134a6779ae88a24f0d1db1df8fa29643d969f64e17d63b1df8f0b8e",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 20610,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.layer-trap",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A136.png from subjects/06-geography/01-earth-universe/04-earth-origin-structure/work/images. No Agnes call. Text-free cut-paper still; setting is abstract, so the card text carries the fact.",
+      "must_show": [
+        "two things side by side"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "Two blank paper cards side by side on deep teal, one corner folded.",
+        "hi": "गहरे हरे-नीले पृष्ठभूमि पर साथ-साथ रखे दो खाली काग़ज़ी कार्ड, एक का कोना मुड़ा हुआ।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-origin-structure:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "4b05b270f31c6498fa13f4da2161a53d59d0371184eae6a6557e59bad03eb8db",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 9752,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.evidence-waves",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A126.png from subjects/06-geography/01-earth-universe/04-earth-origin-structure/work/images. No Agnes call. Text-free cut-paper still; setting is abstract, so the card text carries the fact.",
+      "must_show": [
+        "spreading waves"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "Three raised paper ripple rings spreading from one point, on deep teal.",
+        "hi": "गहरे हरे-नीले पृष्ठभूमि पर एक बिंदु से फैलते तीन उभरे हुए काग़ज़ी लहर-छल्ले।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-origin-structure:dd:21"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c08973c2290c0c64656e73bf122aebe8a9775cd36e37f3a86e60b1d29768e604",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 20216,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.evidence-kola",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A130.png from subjects/06-geography/01-earth-universe/04-earth-origin-structure/work/images. No Agnes call. Text-free cut-paper still; setting is abstract, so the card text carries the fact.",
+      "must_show": [
+        "drilling tower"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "A small plain paper drilling tower on a flat ground, on deep teal.",
+        "hi": "गहरे हरे-नीले पृष्ठभूमि पर एक सपाट ज़मीन पर रखा छोटा सादा काग़ज़ी ड्रिलिंग टावर।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-origin-structure:dd:22"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "32a54b234221e526ae4db5b3b19b8223d914dc8e71b793eb2d0a7913ecc58bcf",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 14320,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.evidence-magnet",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A128.png from subjects/06-geography/01-earth-universe/04-earth-origin-structure/work/images. No Agnes call. Text-free cut-paper still; setting is abstract, so the card text carries the fact.",
+      "must_show": [
+        "magnet"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "One plain paper horseshoe magnet on a desk, on deep teal.",
+        "hi": "गहरे हरे-नीले पृष्ठभूमि पर मेज़ पर रखा एक सादा काग़ज़ी घोड़े की नाल जैसा चुंबक।"
+      },
+      "used_by": [
+        "geography.earth-universe.earth-origin-structure:dd:23"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7ce43e4aa0172b9289cb468298f4f4a5fcc47a408c8fcc7b787c6d504ac6cb0f",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 11736,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.solstice-hook-sun",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A120 (solstice-equinox-dates topic folder). Source: subjects/06-geography/01-earth-universe/05-solstice-equinox-dates/work/images/A120.png. Samvid-free hook plate: a red sun behind a white torn-paper horizon strip, teal background. Reused video still A120 (no text, no figures). No Agnes call.",
+      "must_show": [
+        "A red sun sinking behind a white horizon on a dark teal background."
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "A red sun sinking behind a white horizon on a dark teal background.",
+        "hi": "गहरे हरे-नीले पृष्ठभूमि पर सफ़ेद क्षितिज के पीछे ढलता लाल सूर्य।"
+      },
+      "used_by": [
+        "geography.earth-universe.solstice-equinox-dates:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5a3d08dfd8ae615b268544365a33df0c01c706f83dfe7e0e93ed857ef37595c5",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/png",
+        "bytes": 970874,
+        "width": 1312,
+        "height": 736,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.solstice-sun-horizon",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A102 (solstice-equinox-dates topic folder). Source: subjects/06-geography/01-earth-universe/05-solstice-equinox-dates/work/images/A102.png. Reused video still A102: large red sun above a white horizon band over dark blue sea. No text. No Agnes call.",
+      "must_show": [
+        "A large red sun above a white band of horizon over dark blue water."
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "A large red sun above a white band of horizon over dark blue water.",
+        "hi": "गहरे नीले पानी के ऊपर सफ़ेद क्षितिज रेखा से ऊपर एक बड़ा लाल सूर्य।"
+      },
+      "used_by": [
+        "geography.earth-universe.solstice-equinox-dates:dd:02",
+        "geography.earth-universe.solstice-equinox-dates:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "89738ec85e51f3476427f7a9e0dee7ea7002bf9e1261962b8672180b919ddc9b",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/png",
+        "bytes": 1024000,
+        "width": 1312,
+        "height": 736,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.solstice-instant-hourglass",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A116 (solstice-equinox-dates topic folder). Source: subjects/06-geography/01-earth-universe/05-solstice-equinox-dates/work/images/A116.png. Reused video still A116: a single golden hourglass on dark teal. No text. No Agnes call.",
+      "must_show": [
+        "A golden hourglass with pale sand on dark teal, standing for a single moment."
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "A golden hourglass with pale sand on dark teal, standing for a single moment.",
+        "hi": "गहरे हरे-नीले पृष्ठभूमि पर सुनहरी रेत-घड़ी, जो एक क्षण का प्रतीक है।"
+      },
+      "used_by": [
+        "geography.earth-universe.solstice-equinox-dates:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "634b9842e33248d2c441215d9bee9df9473fe77320333976474d763a893e0382",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/png",
+        "bytes": 943713,
+        "width": 1312,
+        "height": 736,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.solstice-declination-compass",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A121 (solstice-equinox-dates topic folder). Source: subjects/06-geography/01-earth-universe/05-solstice-equinox-dates/work/images/A121.png. Reused video still A121: a compass on a torn paper card on teal. No text. No Agnes call.",
+      "must_show": [
+        "A small compass on a torn paper card, showing direction."
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "A small compass on a torn paper card, showing direction.",
+        "hi": "फटे कागज़ के टुकड़े पर रखा एक छोटा कंपास, जो दिशा दिखाता है।"
+      },
+      "used_by": [
+        "geography.earth-universe.solstice-equinox-dates:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "6c2bf78565e72b78336c9050bb7b70cd022b427b358032a654d46f1e4e56129e",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/png",
+        "bytes": 880549,
+        "width": 1312,
+        "height": 736,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.solstice-polar-peaks",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A122 (solstice-equinox-dates topic folder). Source: subjects/06-geography/01-earth-universe/05-solstice-equinox-dates/work/images/A122.png. Reused video still A122: white snowy peaks along the bottom edge, teal sky. No text. No Agnes call.",
+      "must_show": [
+        "A white snowy mountain range along the bottom of the picture, for the polar regions."
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "A white snowy mountain range along the bottom of the picture, for the polar regions.",
+        "hi": "चित्र के नीचे सफ़ेद बर्फ़ीली पर्वत-श्रृंखला, जो ध्रुवीय क्षेत्रों का संकेत है।"
+      },
+      "used_by": [
+        "geography.earth-universe.solstice-equinox-dates:dd:11",
+        "geography.earth-universe.solstice-equinox-dates:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c1cbc120142706e921fcfc7be80ade338465c1b9674d20d9278e50b484384afb",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/png",
+        "bytes": 993426,
+        "width": 1312,
+        "height": 736,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.solstice-equinox-balance",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A118 (solstice-equinox-dates topic folder). Source: subjects/06-geography/01-earth-universe/05-solstice-equinox-dates/work/images/A118.png. Reused video still A118: golden balance scales with two pans level, on teal. No text. No Agnes call.",
+      "must_show": [
+        "Golden scales with two pans level, showing equal weight."
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "Golden scales with two pans level, showing equal weight.",
+        "hi": "दो बराबर पलड़ों वाला सुनहरा तराज़ू, जो बराबरी दिखाता है।"
+      },
+      "used_by": [
+        "geography.earth-universe.solstice-equinox-dates:dd:15"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "260afbb14c48c648a32c4a4d82593721515e0e88be914d8800e83c3fc2849287",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/png",
+        "bytes": 932152,
+        "width": 1312,
+        "height": 736,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.date-line-hook-samvid",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A101 (International Date Line topic folder). Source: subjects/06-geography/01-earth-universe/06-date-line/work/images/A101.png. Samvid holds one blank paper calendar card, puzzled expression, on deep teal. No Agnes call.",
+      "must_show": [
+        "Samvid mascot holding one blank card",
+        "deep teal background"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "Samvid, a red book character with a pen, holds one blank calendar card and looks puzzled, on a teal background.",
+        "hi": "सम्विद (Samvid), एक लाल किताब जैसा पात्र, हाथ में एक खाली कैलेंडर कार्ड लिए, असमंजस में, हरे-नीले पृष्ठभूमि पर।"
+      },
+      "used_by": [
+        "geography.earth-universe.date-line:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "aaf1107fb3021c498f11fadb3ae8e22369fc4e1fde271296d70c89f0ba861ba6",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 8280,
+        "width": 1115,
+        "height": 627,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.date-line-pole-to-pole",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A109 (International Date Line topic folder). Source: subjects/06-geography/01-earth-universe/06-date-line/work/images/A109.png. One long thin off-white paper strip runs straight from bottom to top, on deep teal. No Agnes call.",
+      "must_show": [
+        "one long straight strip from the bottom edge to the top edge"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "One long thin off-white paper strip runs straight from the bottom edge to the top edge on deep teal.",
+        "hi": "गहरे हरे-नीले पृष्ठभूमि पर एक लंबी पतली सफ़ेद कागज़ी पट्टी, नीचे के किनारे से ऊपर के किनारे तक सीधी।"
+      },
+      "used_by": [
+        "geography.earth-universe.date-line:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "565b6f6a64bdce4e3397fca91972bc458a0784d4256880b9c55bee9dc9ed0f65",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 8928,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.date-line-direction-signs",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A116 (International Date Line topic folder). Source: subjects/06-geography/01-earth-universe/06-date-line/work/images/A116.png. A small wooden signpost with two blank boards pointing in opposite directions, on deep teal. No Agnes call.",
+      "must_show": [
+        "wooden signpost",
+        "two blank boards in opposite directions"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "A wooden signpost with two blank boards pointing in opposite directions on deep teal.",
+        "hi": "गहरे हरे-नीले पर लकड़ी का एक संकेत-स्तंभ, जिसके दो खाली बोर्ड उलटी दिशाओं में हैं।"
+      },
+      "used_by": [
+        "geography.earth-universe.date-line:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "2295db091b4b8e89430310a0d3a4ab27933e9bd3e73591471024f94b46f6546c",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 9872,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.date-line-two-days",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A107 (International Date Line topic folder). Source: subjects/06-geography/01-earth-universe/06-date-line/work/images/A107.png. Two blank off-white calendar sheets, one flat and one lifted, on deep teal. No Agnes call.",
+      "must_show": [
+        "two blank calendar sheets",
+        "one sheet lifted at an angle"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "Two blank off-white calendar sheets on deep teal, one lying flat and one lifted at an angle.",
+        "hi": "गहरे हरे-नीले पर दो खाली सफ़ेद कैलेंडर कागज़, एक सपाट और एक तिरछा उठा हुआ।"
+      },
+      "used_by": [
+        "geography.earth-universe.date-line:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "ae9d3ce675f7340becec32e375b5821b71414647e94f28ff986b04e1cb9e0268",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 14818,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.date-line-meridian-protractor",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A111 (International Date Line topic folder). Source: subjects/06-geography/01-earth-universe/06-date-line/work/images/A111.png. One flat brass protractor with a completely plain face, on deep teal. No Agnes call.",
+      "must_show": [
+        "flat brass protractor",
+        "plain face with no markings"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "A flat brass protractor with a plain face on deep teal.",
+        "hi": "गहरे हरे-नीले पर सपाट पीतल की कोणमापी (प्रोट्रैक्टर), जिसका चेहरा सादा है।"
+      },
+      "used_by": [
+        "geography.earth-universe.date-line:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0a3f4b94b9108f09f3623f20bc2c7ad1bb8c90fb472da95fd0066d6a282a7c33",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 9922,
+        "width": 1115,
+        "height": 627,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.date-line-zigzag-strip",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A122 (International Date Line topic folder). Source: subjects/06-geography/01-earth-universe/06-date-line/work/images/A122.png. One off-white paper strip bent into a zigzag, on deep teal. No Agnes call.",
+      "must_show": [
+        "one paper strip bent into a zigzag"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "One off-white paper strip bent into a zigzag on deep teal.",
+        "hi": "गहरे हरे-नीले पर एक सफ़ेद कागज़ की पट्टी, जो ज़िगज़ैग आकार में मुड़ी है।"
+      },
+      "used_by": [
+        "geography.earth-universe.date-line:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5534571f68ef471a8337430822f715726a30c869e001128696e569a6f9a2a321",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 10378,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.date-line-island-row",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A123 (International Date Line topic folder). Source: subjects/06-geography/01-earth-universe/06-date-line/work/images/A123.png. Three flat off-white paper islands in a row with teal water between them, on deep teal. No Agnes call.",
+      "must_show": [
+        "three flat paper islands in a row",
+        "teal water between them"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "Three flat off-white paper islands in a row on deep teal, with teal water between them.",
+        "hi": "गहरे हरे-नीले पर तीन सपाट सफ़ेद कागज़ी द्वीप एक कतार में, बीच में हरा-नीला पानी।"
+      },
+      "used_by": [
+        "geography.earth-universe.date-line:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "54003ebbf255bc78b5171100430dcd624db65625ea3bd0b526ad6d5ccb22ad11",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 14620,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.date-line-samoa-islands",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A102 (International Date Line topic folder). Source: subjects/06-geography/01-earth-universe/06-date-line/work/images/A102.png. Two small flat paper islands, one off-white and one coral, with a channel between them, on deep teal. No Agnes call.",
+      "must_show": [
+        "exactly two islands",
+        "teal channel between them"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "Two small flat paper islands, one off-white and one coral, with a clear channel of teal water between them.",
+        "hi": "दो छोटे सपाट कागज़ी द्वीप, एक सफ़ेद और एक मूंगा रंग का, बीच में हरे-नीले पानी की साफ़ धारा।"
+      },
+      "used_by": [
+        "geography.earth-universe.date-line:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e1c92afcd55526ba23b8d1812c64f2ca9933073127c1574b90708ae671f2b51c",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 15276,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.date-line-two-discs",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A112 (International Date Line topic folder). Source: subjects/06-geography/01-earth-universe/06-date-line/work/images/A112.png. Two flat off-white paper discs joined by one taut thin mustard string, on deep teal. No Agnes call.",
+      "must_show": [
+        "two discs",
+        "one taut string between them"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "Two flat off-white paper discs joined by one taut thin mustard string on deep teal.",
+        "hi": "गहरे हरे-नीले पर दो सपाट सफ़ेद कागज़ी गोलक, जिन्हें एक तनी हुई पतली सरसों-रंगी डोरी जोड़ती है।"
+      },
+      "used_by": [
+        "geography.earth-universe.date-line:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0c70888e8a3fdcb32392f9c955e02a091cdeb6f92bf5c2bcb2c3e9662c4d35a5",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 10632,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.date-line-law-book",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A132 (International Date Line topic folder). Source: subjects/06-geography/01-earth-universe/06-date-line/work/images/A132.png. One closed dark book with a gold strap around it, on deep teal. No Agnes call.",
+      "must_show": [
+        "closed book with a strap",
+        "no text on the cover"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "A closed dark book with a gold strap around it, on deep teal.",
+        "hi": "गहरे हरे-नीले पर बंद काली किताब, जिस पर सुनहरी पट्टी लिपटी है।"
+      },
+      "used_by": [
+        "geography.earth-universe.date-line:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "3191a6f321cb7f4cb6bb305f16a0913bb9a42151c0aaae87c5db602e25bbb0ef",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 8780,
+        "width": 1115,
+        "height": 627,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.earth-universe.date-line-penguin",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Reused video still A135 (International Date Line topic folder). Source: subjects/06-geography/01-earth-universe/06-date-line/work/images/A135.png. One small paper penguin on a small torn paper ice floe, on deep teal. No Agnes call.",
+      "must_show": [
+        "one penguin on an ice floe",
+        "nothing else near it"
+      ],
+      "must_not_show": [
+        "text",
+        "numbers"
+      ],
+      "alt": {
+        "en": "One small paper penguin standing on a small torn paper ice floe on deep teal.",
+        "hi": "गहरे हरे-नीले पर बर्फ़ के एक छोटे कागज़ी टुकड़े पर खड़ा एक छोटा पेंग्विन।"
+      },
+      "used_by": [
+        "geography.earth-universe.date-line:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "fd991c0e679f4dc5b4d158fadbb3402ea831dfe0258e86b884265be4c9266752",
+        "asset_id": null,
+        "reused": true,
+        "mime": "image/webp",
+        "bytes": 12462,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    }
+  ]
+}

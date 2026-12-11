@@ -1,0 +1,45 @@
+# Complete onboarding on the current guest without restarting the app or its fake API.
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible:
+      id: ONB-01
+    timeout: 30000
+- tapOn:
+    id: start-en
+- tapOn:
+    id: goal-jee-main-2027
+- tapOn:
+    id: goal-continue
+    enabled: true
+- tapOn:
+    id: birth-decline
+- tapOn:
+    id: level-starting
+- tapOn:
+    id: level-continue
+- tapOn:
+    id: buddy-continue
+- tapOn:
+    id: seed-pot
+- tapOn:
+    id: seed-start
+- extendedWaitUntil:
+    visible:
+      id: lesson-player
+    timeout: 20000
+- runFlow: play-lesson.yaml
+- extendedWaitUntil:
+    visible:
+      id: ONB-14
+    timeout: 20000
+- tapOn:
+    id: first-win-continue
+- tapOn:
+    id: goal-set
+- tapOn:
+    id: reminder-not-now
+- extendedWaitUntil:
+    visible:
+      id: HOME-01
+    timeout: 20000

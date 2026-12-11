@@ -29,7 +29,7 @@ export interface CardProps extends CardContract {
   children: ReactNode;
 }
 
-/** Card surface: radius 20 (24 for large hero cards), one soft shadow, none in dark mode. */
+/** Card surface: radius 20 (24 for large hero cards), one tight shadow, none in dark mode. */
 export function Card({ tone = "surface", subject, size = "md", outlined, onPress, accessibilityLabel, testID, className, children }: CardProps) {
   const cls = cx(
     "relative block text-start",
@@ -185,7 +185,9 @@ export function StreakCard({ message, goal, freezes, atRisk, plant, onPress, tes
   );
 }
 
-export interface OptionCardProps extends OptionCardContract {
+export interface OptionCardProps extends Omit<OptionCardContract, "label"> {
+  /** Text, or rich content such as an answer option with maths. */
+  label: ReactNode;
   className?: string;
   /** Position in a radio group for roving focus (set by the parent). */
   tabIndex?: number;
@@ -236,12 +238,16 @@ export function OptionCard({ label, keyLabel, state = "idle", kind = "question",
       )}
       {illustration && <Illustration name={illustration} decorative width={56} height={56} />}
       <span className="flex min-w-0 flex-1 flex-col">
-        <span>{label}</span>
+        <span>
+          {/* Choice cards: the selected badge sits inside the top-end corner; this keeps the first line clear of it. */}
+          {kind === "choice" && <span aria-hidden className="float-end h-3 w-3.5" />}
+          {label}
+        </span>
         {description && <span className="text-label font-medium text-ink-muted">{description}</span>}
       </span>
       {state === "correct" && <Icon name="CheckCircle" weight="fill" color="successText" label={stateText} className="motion-safe:animate-[sm-pop_0.3s_ease-out_1]" />}
       {state === "wrong" && <Icon name="XCircle" weight="fill" color="errorText" label={stateText} />}
-      {kind === "choice" && selected && <Icon name="CheckCircle" weight="fill" color="primary" className="absolute -top-2 -right-2 rounded-full bg-surface" />}
+      {kind === "choice" && selected && <Icon name="CheckCircle" size={20} weight="fill" color="primary" className="absolute top-1.5 end-1.5" />}
     </button>
   );
 }

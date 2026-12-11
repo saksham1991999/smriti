@@ -4,11 +4,11 @@
  * track through the injected audio port. Props follow @smriti/lesson-player-web.
  */
 import { initialSong, planSong, reduceSong, type SongAction, type SongState } from "@smriti/lesson-core";
-import { Button, Icon, Text, useTheme } from "@smriti/ui-native";
+import { Button, Icon, Text, useSubject, useTheme } from "@smriti/ui-native";
 import { useEffect, useMemo } from "react";
 import { AccessibilityInfo, View } from "react-native";
 
-import { ActivityShell, appIcon, audioSource, PetSays, Row, useClocked, useCompletion, useTint, type ActivityPlayerProps } from "./activity";
+import { ActivityShell, appIcon, audioSource, PetSays, Row, useClocked, useCompletion, type ActivityPlayerProps } from "./activity";
 import { Media } from "./Media";
 
 export type SongPlayerProps = ActivityPlayerProps;
@@ -16,7 +16,7 @@ export type SongPlayerProps = ActivityPlayerProps;
 export function SongPlayer(props: SongPlayerProps) {
   const { bundle, activityId, bundleVersion, t, audio } = props;
   const theme = useTheme();
-  const tint = useTint(props.subject);
+  const tint = useSubject(props.subject);
   const plan = useMemo(() => planSong(bundle, activityId, { bundleVersion }), [bundle, activityId, bundleVersion]);
   const [s, dispatch] = useClocked<SongState, SongAction>(reduceSong, () => reduceSong(initialSong(), { type: "start", plan, now: (props.clock ?? Date.now)() }), props.clock);
   useCompletion(s.completion, props.onComplete);

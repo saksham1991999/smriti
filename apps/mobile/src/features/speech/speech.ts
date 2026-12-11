@@ -1,6 +1,7 @@
+import { fetch as expoFetch } from 'expo/fetch';
 import { Platform } from 'react-native';
 
-import { noAudioIn, noAudioOut, WebAudioIn, WebAudioOut, type AudioIn, type AudioOut } from '../../platform/audio';
+import { nativeAudioIn, nativeAudioOut, WebAudioIn, WebAudioOut, type AudioIn, type AudioOut, type RecordedAudio } from '../../platform/audio';
 import type { SmritiApp } from '../../services/app';
 
 /**
@@ -19,7 +20,7 @@ export function speechFor(app: SmritiApp): Speech {
   let s = perApp.get(app);
   if (!s) {
     const web = Platform.OS === 'web';
-    s = { out: web ? new WebAudioOut() : noAudioOut, in: web ? new WebAudioIn() : noAudioIn };
+    s = { out: web ? new WebAudioOut() : nativeAudioOut, in: web ? new WebAudioIn() : nativeAudioIn };
     perApp.set(app, s);
   }
   return s;
@@ -48,9 +49,10 @@ export async function readAloud(app: SmritiApp, text: string): Promise<SpeakResu
 export type DictationResult = { kind: 'text'; text: string } | { kind: 'empty' } | { kind: 'failed' };
 
 /** `POST /v1/speech/dictation` with the recorded audio (raw body, so the platform fetch is used). */
-export async function transcribe(app: SmritiApp, audio: { data: Blob; mime: string }): Promise<DictationResult> {
+export async function transcribe(app: SmritiApp, audio: RecordedAudio): Promise<DictationResult> {
   const token = await app.auth.getAccessToken().catch(() => null);
-  const f = (globalThis as { fetch?: typeof fetch }).fetch;
+  // Phones send the recording's bytes, which only expo/fetch sends as a binary body.
+  const f = Platform.OS === 'web' ? (globalThis as { fetch?: typeof fetch }).fetch : (expoFetch as unknown as typeof fetch);
   const url = `${app.deps.env.API_BASE_URL}/v1/speech/dictation?locale=${app.ui.getState().locale}`;
   if (token && app.deps.switches.fakeApi) {
     // DEV and TEST: the in-app fake API takes text bodies only, so the audio stays on the device.
@@ -61,7 +63,7 @@ export async function transcribe(app: SmritiApp, audio: { data: Blob; mime: stri
   }
   if (!token || !f) return { kind: 'failed' };
   try {
-    const res = await f(url, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': audio.mime, 'X-Device-Id': app.deps.deviceId }, body: audio.data });
+    const res = await f(url, { method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': audio.mime, 'X-Device-Id': app.deps.deviceId }, body: audio.data as BodyInit });
     if (!res.ok) return { kind: 'failed' };
     const body = (await res.json()) as { text: string };
     return body.text.trim() ? { kind: 'text', text: body.text.trim() } : { kind: 'empty' };

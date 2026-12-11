@@ -1,0 +1,97 @@
+/* Incline scene. Token variables only. Forces differ by label and line style, not colour alone.
+   Labels cancel the scene's scale (--sv-unit, set by the kit), so they render at 12.5 px at any width. */
+
+.incline .sv-text {
+  font-size: calc(12.5px * var(--sv-unit, 1));
+}
+
+.incline .ground {
+  stroke: var(--ink-muted);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.incline .prop {
+  stroke: var(--ink-muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.incline .plank {
+  fill: var(--surface-sunken);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.incline .stop {
+  fill: var(--ink-muted);
+}
+
+.incline .hinge {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 2.5;
+}
+
+.incline .block {
+  fill: var(--surface);
+  stroke: var(--s-strong);
+  stroke-width: 2.5;
+}
+
+.incline .angle-arc {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.5;
+}
+
+.incline .angle-label {
+}
+
+.incline .arrow-shaft {
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.incline .arrow-label {
+  font-style: italic;
+  paint-order: stroke;
+  stroke: var(--s-tint);
+  stroke-width: 3px;
+}
+
+.incline .arrow-weight .arrow-shaft {
+  stroke: var(--ink);
+}
+
+.incline .arrow-weight .arrow-head {
+  fill: var(--ink);
+}
+
+.incline .arrow-normal .arrow-shaft {
+  stroke: var(--f-maths-strong);
+}
+
+.incline .arrow-normal .arrow-head {
+  fill: var(--f-maths-strong);
+}
+
+/* The pull down the slope is a component of mg, so it is dashed and thinner. */
+.incline .arrow-pull .arrow-shaft {
+  stroke: var(--ink-muted);
+  stroke-width: 1.75;
+  stroke-dasharray: 5 3;
+}
+
+.incline .arrow-pull .arrow-head {
+  fill: var(--ink-muted);
+}
+
+.incline .arrow-friction .arrow-shaft {
+  stroke: var(--s-strong);
+  stroke-width: 3.5;
+}
+
+.incline .arrow-friction .arrow-head {
+  fill: var(--s-strong);
+}

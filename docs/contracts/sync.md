@@ -59,7 +59,7 @@ Status: v1.7, 31 Oct 2026. Shared by `packages/app-core` (client) and `apps/api`
 | `freeze_equipped` | `slot` |
 | `rescue_completed` | `cards` (count), `ms_total` (the 2-minute rescue, R23) |
 | `cards_queued` | `concept_ids`, `source` (`lesson` \| `practice` \| `comeback`) |
-| `comeback_plan_started` | `days_away`, `cards` (count) |
+| `comeback_plan_started` | `days_away`, `cards` (count); optional `start_day` (local date), `plan_days` (1 to 60) and `daily_chunk` (0 to 1000), from app-core's `comebackStartedPayload`, so `GET /v1/plan/today` uses the device's comeback window. No version bump: every server already accepts them (unknown payload fields are ignored, and the current server reads them) |
 | `activity_completed` (v1.4) | `kind` (`story` \| `song` \| `play`), `activity_id`, `topic_id`, `concept_ids` (at most 50), `bundle_version`, `locale` (`en` \| `hi`), `stars` (0 to 100), `ms_total`, `completed_at` (ISO time with offset). Built by app-core's `activityCompletedPayload` from lesson-core's `ActivityCompletion`; no free text |
 | `palace_saved` (v1.5) | A memory palace, whole: `palace_id`, `name`, `template` (`home` \| `school` \| `monument` \| `pano360` \| `custom`), `template_id` (`pt.` id of the `palace_template@1` it came from, or null), `source` (`list` \| `topic` \| `deck` \| `mnemonics` \| null), `rooms` (1 to 20, walk order: `room_id`, `name`, `sort`, `template_room` slug or null, `loci` 1 to 20 spots: `locus_id`, `sort`, `pos` `{x, y}` fractions or `{yaw, pitch}` degrees), `items` (at most 200: `item_id`, `item_ref` (`kp:<concept>#<n>`, `card:<id>`, a card ref, `m:<mnemonic_id>` or a concept id; never free text), `label`, `note`, `locus_id` or null for the tray), `updated_at` (the device's time of the edit, with offset). Built by app-core's `palaceSavedPayload` |
 | `palace_deleted` (v1.5) | `palace_id` |
@@ -78,7 +78,8 @@ The server recomputes XP, mastery, FSRS schedules, activity days, the streak, pl
 - Pet care on the wire is `pet`, `feed` or `play`. The UI word "treat" maps to `feed`.
 - When a whole batch gets a `4xx` other than `401`, the client halves the batch until it finds the bad event, then drops only that one. A `401` refreshes the token and retries.
 - "I don't know yet" sends `answer_submitted` with `response: null`, `correct: false`.
-- For checks (`context: check`, `lesson_started.mode: quick_check`), `topic_id` carries the scope the check covers: a topic, chapter or exam-profile id. Fix mistakes (`context: fix`) sends answer events only, no lesson events.
+- Synced review cards carry `topic_id`, `concept_ids` and `sibling_key` when the published content index has them. Clients keep any local metadata if a server omits these fields.
+- For checks, `lesson_started.mode: quick_check` uses the checked topic, chapter or subject as its scope and does not change topic progress. Each `answer_submitted` uses its question's topic with `context: check`. Fix mistakes (`context: fix`) sends answer events only, no lesson events. The server stores both contexts as `practice` in question attempts; the sync event keeps the original context.
 - Content bundle hashes are sha256 of canonical JSON (keys sorted, no whitespace), in lowercase hex. The publish job and `ContentManager` must hash the same way.
 - (v1.3) Mock answers update mastery: when an attempt is submitted the server records one `answer_submitted` per scored answer with `context: mock` and the `attempt_id`, so clients don't send them. A mock answer for an attempt that isn't submitted, or a repeat for the same attempt and question, is rejected (`invalid_payload`, `already_recorded`). `practice_session_completed` and `mock_section_submitted` count once per `session_id` and per `attempt_id` + `section_code`: whichever of the device's outbox or the server records it first wins, and a later one is rejected with `already_recorded` (drop it, as with any rejected event).
 
@@ -114,7 +115,7 @@ The server recomputes XP, mastery, FSRS schedules, activity days, the streak, pl
   "plant": { "stage": "sprout", "health": "thriving", "study_days": 3, "next_stage_at": 7 },
   "pet": { "species": "cat", "name": "Miso", "mood": 80, "energy": 70, "state": "happy" },
   "wallet": { "xp_total": 120, "xp_today": 40, "gems": 35 },
-  "srs": { "cards": [ { "card_ref": "c:...", "due": "...", "stability": 1.2, "difficulty": 5.1, "state": 2, "reps": 1, "lapses": 0, "last_review": "..." } ], "deleted": [] },
+  "srs": { "cards": [ { "card_ref": "c:...", "topic_id": "...", "concept_ids": ["..."], "sibling_key": null, "due": "...", "stability": 1.2, "difficulty": 5.1, "state": 2, "reps": 1, "lapses": 0, "last_review": "..." } ], "deleted": [] },
   "topic_progress": [ { "topic_id": "...", "status": "learned", "percent": 100, "learned_via": "test_out" } ],
   "entitlement": { "plan": "free", "pro_until": null, "managed_in": "none" }
 }

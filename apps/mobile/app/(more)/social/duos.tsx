@@ -1,4 +1,4 @@
-import { Button, Card, EmptyState, FriendRow, Icon, PetAvatar, PetLine, Spinner, Text } from '@smriti/ui-native';
+import { Button, Card, EmptyState, FriendRow, Icon, PetAvatar, PetLine, PressableScale, Spinner, Text } from '@smriti/ui-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router, useLocalSearchParams, type Href } from 'expo-router';
 import { useState } from 'react';
@@ -99,21 +99,31 @@ export default function Duos() {
       ) : null}
       {list.map((d) => {
         const name = personName(d.partner, t);
+        // The card is not a button: its Nudge button must stay reachable, so only the header opens the Duo.
+        const header = (
+          <Stack row gap={12}>
+            <PetAvatar species={avatarOf(d.partner).species} size={48} />
+            <View style={styles.grow}>
+              <Text variant="heading">{name}</Text>
+              <Stack row gap={4}>
+                <Icon name="Plant" size={16} color="streakText" />
+                <Text variant="label" tone="streak" numeric>
+                  {t('tutor_social:SOC-12.card_streak', { n: d.shared_streak })}
+                </Text>
+              </Stack>
+            </View>
+          </Stack>
+        );
         return (
           <Card key={d.id} testID={`soc12-duo-${d.id}`}>
             <Stack gap={12}>
-              <Stack row gap={12}>
-                <PetAvatar species={avatarOf(d.partner).species} size={48} />
-                <View style={styles.grow}>
-                  <Text variant="heading">{name}</Text>
-                  <Stack row gap={4}>
-                    <Icon name="Plant" size={16} color="streakText" />
-                    <Text variant="label" tone="streak" numeric>
-                      {t('tutor_social:SOC-12.card_streak', { n: d.shared_streak })}
-                    </Text>
-                  </Stack>
-                </View>
-              </Stack>
+              {d.status === 'active' ? (
+                <PressableScale onPress={() => router.push(`/social/duo/${d.id}` as Href)} accessibilityRole="button" accessibilityLabel={t('tutor_social:SOC-25.title', { name })} testID={`soc12-open-${d.id}`}>
+                  {header}
+                </PressableScale>
+              ) : (
+                header
+              )}
               {d.status === 'active' ? (
                 <View style={styles.today}>
                   <Today who={t('tutor_social:SOC-12.you')} done={d.me_today} />
@@ -155,7 +165,7 @@ function Today({ who, done }: { who: string; done: boolean }) {
   return (
     <View style={styles.side} accessible accessibilityLabel={`${who}, ${done ? t('tutor_social:SOC-12.done') : t('tutor_social:SOC-12.not_yet')}`}>
       <Icon name={done ? 'CheckCircle' : 'Circle'} size={20} weight={done ? 'fill' : 'bold'} color={done ? 'successText' : 'inkMuted'} />
-      <Text variant="label" numberOfLines={1} style={styles.grow}>
+      <Text variant="label" style={styles.grow}>
         {who}
       </Text>
       <Text variant="caption" tone={done ? 'success' : 'muted'}>

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync } from "node:fs";
 import { extname, join } from "node:path";
 
 import type { MediaRequest, ResolvedMedia } from "@smriti/content-schema";
@@ -65,6 +65,9 @@ export function allowsUnapprovedMedia(environment: PublishEnvironment, fixture: 
   return fixture || environment !== "production";
 }
 
+/** Local, git-ignored folder of ingested media named like their R2 key: `{sha256}.{ext}`. */
+export const MEDIA_CACHE = ".dev/media-cache";
+
 export interface MediaContext {
   set: ContentSet;
   repoRoot: string;
@@ -125,6 +128,12 @@ export function resolveMedia(
     bytes = data.length;
     mime = mime ?? MIME_BY_EXT[extname(sourcePath).slice(1).toLowerCase()] ?? "application/octet-stream";
   }
+  if (!sourcePath && mime) {
+    // Media ingested on this machine (tools/content-research/media_ingest.py) waits in the local
+    // cache until a publish uploads it; without the file the asset must already be in R2.
+    const cached = join(ctx.repoRoot, MEDIA_CACHE, assetKey(result.sha256, mime, null).replace(/^assets\//, ""));
+    if (existsSync(cached)) sourcePath = cached;
+  }
   if (bytes === null || mime === null) {
     throw new PublishError("media_result_incomplete", `${ref}: approved result needs mime and bytes`);
   }
@@ -167,4 +176,19 @@ function resolveSim(r: MediaRequest, base: ResolvedMedia, ctx: MediaContext): Re
       attribution: m.attribution ?? null,
     },
   };
+}
+
+/**
+ * The 3D icon loops (tools/icon3d/loops.json: name -> sha256 of the animated WebP). The app plays them
+ * from the CDN as assets/{sha256}.webp; tools/icon3d leaves each new one in the media cache to upload.
+ */
+export function iconLoopAssets(repoRoot: string): AssetFile[] {
+  const list = join(repoRoot, "tools", "icon3d", "loops.json");
+  if (!existsSync(list)) return [];
+  const loops = JSON.parse(readFileSync(list, "utf8")) as Record<string, string>;
+  return Object.entries(loops).map(([name, sha256]) => {
+    const cached = join(repoRoot, MEDIA_CACHE, `${sha256}.webp`);
+    const has = existsSync(cached);
+    return { ref: `icon3d.${name}`, sha256, key: `assets/${sha256}.webp`, mime: "image/webp", bytes: has ? statSync(cached).size : 0, sourcePath: has ? cached : null };
+  });
 }

@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useParams } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
+import { ApiError } from "@smriti/api-client";
 import { useAppStore } from "@smriti/app-core/react";
 import { workedSolution, type Answer, type AnyQuestion } from "@smriti/lesson-core";
 import {
@@ -42,6 +43,7 @@ import type { MessageKey } from "@smriti/i18n";
 import type { MockPaletteState } from "@smriti/tokens";
 import { useServices } from "../../boot/context";
 import { useManifest } from "../../lib/content";
+import { useF1Text } from "../../lib/f1";
 import { useI18n } from "../../lib/i18n";
 import {
   clockOffset,
@@ -124,12 +126,17 @@ function LoadFailed({
   onRetry,
   onBack,
   title,
+  error,
 }: {
   onRetry: () => void;
   onBack: () => void;
   title: string;
+  /** A 404 is a paper that isn't published, not a network problem: no retry. */
+  error?: unknown;
 }) {
   const { t } = useI18n();
+  const f1 = useF1Text();
+  const missing = error instanceof ApiError && error.status === 404;
   return (
     <div
       className="mx-auto flex min-h-dvh max-w-[560px] flex-col px-4"
@@ -139,8 +146,9 @@ function LoadFailed({
       <main id="main">
         <EmptyState
           illustration="ui-search-empty"
-          text={t("practice:WEB-06.mock_load_failed")}
-          action={{ label: t("practice:WEB-06.try_again"), onPress: onRetry }}
+          text={missing ? f1("MOCK-05.paper_unavailable") : t("practice:WEB-06.mock_load_failed")}
+          action={missing ? { label: t("practice:MOCK-01.title"), onPress: onBack } : { label: t("practice:WEB-06.try_again"), onPress: onRetry }}
+          testID={missing ? "mock-missing" : undefined}
         />
       </main>
     </div>
@@ -328,6 +336,7 @@ export function MockInstructions({ mockId }: { mockId: string }) {
         title={t("practice:MOCK-01.title")}
         onBack={back}
         onRetry={() => void mock.refetch()}
+        error={mock.error}
       />
     );
   const m = mock.data;
@@ -624,7 +633,10 @@ function Runner({ attempt }: { attempt: Attempt }) {
     () => (cur ? withEmptyKey(localizeQuestion(cur.body, lang)) : null),
     [cur, lang],
   );
-  const bundle = useMemo(() => stubBundle(lang, localized ? [localized] : []), [lang, localized]);
+  const bundle = useMemo(
+    () => stubBundle(lang, localized ? [localized] : [], attempt.media),
+    [lang, localized, attempt.media],
+  );
   const [draft, setDraft] = useState<Answer | null>(() => {
     const first = questions[index];
     if (!first) return null;
@@ -715,6 +727,7 @@ function Runner({ attempt }: { attempt: Attempt }) {
         toast.show(t("practice:WEB-06.mock_save_failed"), { tone: "error" });
         return;
       }
+      if (report?.mock_id) void s.planStore.getState().markDoneLocal(`mock:${report.mock_id}`);
       finished.current = true;
       goToReport();
     },
@@ -975,7 +988,7 @@ function Runner({ attempt }: { attempt: Attempt }) {
 
   return (
     <div className="flex min-h-dvh flex-col" data-testid="mock-07">
-      <header className="flex items-center gap-3 border-b border-hairline bg-surface px-4 py-2">
+      <header className="flex items-center gap-3 border-b border-line bg-surface px-4 py-2">
         <span className="flex min-w-0 flex-1 flex-col">
           <Text variant="caption" tone="muted" className="hidden truncate md:block">
             {t("practice:MOCK-08.header", { exam_name: examName })}
@@ -1091,7 +1104,7 @@ function Runner({ attempt }: { attempt: Attempt }) {
           {palette}
         </aside>
       </div>
-      <footer className="fixed inset-x-0 bottom-0 border-t border-hairline bg-surface px-4 py-3">
+      <footer className="fixed inset-x-0 bottom-0 border-t border-line bg-surface px-4 py-3">
         <div className="mx-auto flex w-full max-w-[1100px] flex-col gap-2 md:flex-row md:flex-wrap md:items-center">
           <div className="flex flex-wrap items-center gap-2">
             <Button
@@ -1407,8 +1420,9 @@ export function MockSolutions({ attemptId }: { attemptId: string }) {
       stubBundle(
         locale,
         items.map((x) => x.q),
+        sols.data?.media,
       ),
-    [items, locale],
+    [items, locale, sols.data?.media],
   );
   if (sols.isPending) return <RouteLoading />;
   if (sols.isError || !sols.data)

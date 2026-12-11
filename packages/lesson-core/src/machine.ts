@@ -257,7 +257,8 @@ function summarize(s: LessonState, now: number): LessonSummary {
     xp: s.xp,
     correct,
     total: questions.length,
-    accuracy: outcomes.length ? correct / outcomes.length : null,
+    // LES-08 "Accuracy": first-try correct over answered questions (a right second try is not counted).
+    accuracy: outcomes.length ? outcomes.filter((o) => o.correct && o.firstTry).length / outcomes.length : null,
     msTotal: now - (s.startedAt ?? now),
     cardsSeen: s.seen.length,
     missed,

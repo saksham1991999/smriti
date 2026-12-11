@@ -4,25 +4,22 @@
  */
 import type { BundleCard } from "@smriti/content-schema/runtime";
 import type { MessageKey } from "@smriti/i18n";
-import { checkInteractive, checkSimTask, type LessonAction, type WidgetResponse, type WidgetResult } from "@smriti/lesson-core";
+import { checkInteractive, simSlot, type LessonAction, type SimSlot, type WidgetResponse, type WidgetResult } from "@smriti/lesson-core";
 import { Banner, Button, Card, Chip, FormulaBox, OptionCard, Text } from "@smriti/ui-native";
 import { useState, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
 
-import { sharedKey, usePlayer } from "./context";
+import { usePlayer } from "./context";
 import { Media } from "./Media";
 import { shuffleStable } from "./questions";
 import { RichText } from "./RichText";
 
 export type InteractiveCardData = Extract<BundleCard, { type: "interactive" }>;
 export type SimCardData = Extract<BundleCard, { type: "sim" }>;
+export type VideoCardData = Extract<BundleCard, { type: "video" }>;
 
-/** What a host sim renderer (a WebView with sim-bridge on mobile) reports back. */
-export interface SimHostApi {
-  /** A measurement for a task; lesson-core checks it (unit-aware). */
-  measure: (taskId: string, measurement: { value: number; unit: string | null }) => void;
-  skip: () => void;
-}
+/** @deprecated Use lesson-core's `SimSlot` (the same object; `measure` and `skip` are its old names). */
+export type SimHostApi = SimSlot;
 
 /** The renderer kinds the player knows. `cardKind` maps every card type onto one of them. */
 export type CardKind =
@@ -79,11 +76,15 @@ export interface CardViewProps {
   readOnly: boolean;
   pendingTask: boolean;
   act: (a: LessonAction) => void;
-  renderSim?: (card: SimCardData, api: SimHostApi) => ReactNode | null;
+  renderSim?: (card: SimCardData, slot: SimSlot) => ReactNode | null;
+  /** The host's video player for a video card; null keeps the "Needs internet" banner. */
+  renderVideo?: (card: VideoCardData) => ReactNode | null;
+  /** The host's AI-21 view for a role-play card; it replaces the card body. */
+  rolePlaySlot?: ReactNode;
 }
 
-export function CardView({ card, readOnly, pendingTask, act, renderSim }: CardViewProps) {
-  const { t, subject } = usePlayer();
+export function CardView({ card, readOnly, pendingTask, act, renderSim, renderVideo, rolePlaySlot }: CardViewProps) {
+  const { t, subject, online } = usePlayer();
   switch (card.type) {
     case "story":
     case "explainer":
@@ -148,7 +149,7 @@ export function CardView({ card, readOnly, pendingTask, act, renderSim }: CardVi
             <View key={i} style={styles.stackTight}>
               <RichText text={`$$${s.latex}$$`} />
               <RichText text={s.say} />
-              {s.why ? <RichText text={`${t(sharedKey("why_step"))}: ${s.why}`} tone="muted" /> : null}
+              {s.why ? <RichText text={`${t("learn:WEB-02.why_step")}: ${s.why}`} tone="muted" /> : null}
             </View>
           ))}
         </View>
@@ -160,32 +161,25 @@ export function CardView({ card, readOnly, pendingTask, act, renderSim }: CardVi
         <View style={styles.stack} testID="card-experiment">
           <Media mediaRef={card.media ?? null} />
           <RichText text={card.title} variant="title" />
-          {card.adult_supervision ? <Banner tone="warning" icon="Warning" text={t(sharedKey("adult_supervision"))} /> : null}
-          <Section title={t(sharedKey("materials"))} items={card.materials} />
-          <Section title={t(sharedKey("steps"))} items={card.steps} numbered />
-          {card.safety.length ? <Section title={t(sharedKey("safety"))} items={card.safety} /> : null}
-          <Text variant="label">{t(sharedKey("why_it_works"))}</Text>
+          {card.adult_supervision ? <Banner tone="warning" icon="Warning" text={t("learn:WEB-02.adult_supervision")} /> : null}
+          <Section title={t("learn:WEB-02.materials")} items={card.materials} />
+          <Section title={t("learn:WEB-02.steps")} items={card.steps} numbered />
+          {card.safety.length ? <Section title={t("learn:WEB-02.safety")} items={card.safety} /> : null}
+          <Text variant="label">{t("learn:WEB-02.why_it_works")}</Text>
           <RichText text={card.why_it_works} />
         </View>
       );
     case "interactive":
       return <Interactive card={card} readOnly={readOnly} pendingTask={pendingTask} act={act} />;
     case "sim": {
-      const api: SimHostApi = {
-        measure: (taskId, m) => {
-          const r = checkSimTask(card, taskId, m);
-          if (r.known) act({ type: "sim_task", taskId, correct: r.correct });
-        },
-        skip: () => act({ type: "skip_task" }),
-      };
-      const hosted = renderSim?.(card, api);
+      const hosted = renderSim?.(card, simSlot(card, online, act));
       return (
         <View style={styles.stack} testID="card-sim">
           {card.title ? <RichText text={card.title} variant="title" /> : null}
           {hosted ?? (
             <Card tone="sunken">
               <View style={styles.stack}>
-                <Text variant="label">{t(sharedKey("lab_fallback_title"))}</Text>
+                <Text variant="label">{t("learn:WEB-02.lab_fallback_title")}</Text>
                 <Media mediaRef={card.fallback.media ?? null} />
                 <RichText text={card.fallback.body} />
               </View>
@@ -194,7 +188,7 @@ export function CardView({ card, readOnly, pendingTask, act, renderSim }: CardVi
           {card.tasks.map((task) => (
             <RichText key={task.id} text={task.prompt} tone="muted" />
           ))}
-          {pendingTask && !readOnly ? <Button variant="ghost" label={t(sharedKey("skip_task"))} onPress={() => act({ type: "skip_task" })} testID="skip-task" /> : null}
+          {pendingTask && !readOnly ? <Button variant="ghost" label={t("learn:WEB-02.skip_task")} onPress={() => act({ type: "skip_task" })} testID="skip-task" /> : null}
         </View>
       );
     }
@@ -205,7 +199,7 @@ export function CardView({ card, readOnly, pendingTask, act, renderSim }: CardVi
           <RichText text={card.prompt} variant="heading" />
           <Card tone="sunken">
             <View style={styles.stack}>
-              <Text variant="label">{t(sharedKey(card.type === "model3d" ? "model_fallback_title" : "pano_fallback_title"))}</Text>
+              <Text variant="label">{t(card.type === "model3d" ? "learn:WEB-02.model_fallback_title" : "learn:WEB-02.pano_fallback_title")}</Text>
               <Media mediaRef={card.fallback.media ?? null} />
               <RichText text={card.fallback.body} />
             </View>
@@ -214,10 +208,28 @@ export function CardView({ card, readOnly, pendingTask, act, renderSim }: CardVi
       );
     case "video":
     case "roleplay":
+      if (card.type === "video" && online) {
+        const player = renderVideo?.(card);
+        if (player != null) {
+          return (
+            <View style={styles.stack} testID="card-video">
+              {card.title ? <RichText text={card.title} variant="title" /> : null}
+              {player}
+            </View>
+          );
+        }
+      }
+      if (card.type === "roleplay" && rolePlaySlot != null) {
+        return (
+          <View style={styles.stack} testID="card-roleplay-hosted">
+            {rolePlaySlot}
+          </View>
+        );
+      }
       return (
         <View style={styles.stack} testID="card-online-only">
           {card.type === "video" && card.title ? <RichText text={card.title} variant="title" /> : null}
-          <Banner tone="offline" icon="WifiSlash" text={t(sharedKey("online_only_body"))} />
+          <Banner tone="offline" icon="WifiSlash" text={t("learn:WEB-02.online_only_body")} />
           {!readOnly ? <Button variant="secondary" label={t("learn:LES-01.skip")} onPress={() => act({ type: "skip_online" })} testID="skip-online" /> : null}
         </View>
       );
@@ -244,11 +256,11 @@ function FormulaCard({ card }: { card: Extract<BundleCard, { type: "formula" }> 
     <View style={styles.stack} testID="card-formula">
       <RichText text={card.title} variant="title" />
       <FormulaBox latex={card.latex} svg={m?.svg} label={card.spoken ?? card.title} subject={subject} symbols={card.symbols.map((s) => ({ id: s.symbol, label: s.symbol }))} testID="formula-box" />
-      <Text variant="label">{t(sharedKey("symbols"))}</Text>
+      <Text variant="label">{t("learn:WEB-02.symbols")}</Text>
       {card.symbols.map((s) => (
         <RichText key={s.symbol} text={`$${s.symbol}$ · ${s.meaning}${s.unit ? ` (${s.unit})` : ""}`} />
       ))}
-      {card.conditions ? <RichText text={`${t(sharedKey("works_when"))}: ${card.conditions}`} tone="muted" /> : null}
+      {card.conditions ? <RichText text={`${t("learn:WEB-02.works_when")}: ${card.conditions}`} tone="muted" /> : null}
     </View>
   );
 }
@@ -260,18 +272,18 @@ function WorkedExample({ card }: { card: Extract<BundleCard, { type: "worked_exa
   return (
     <View style={styles.stack} testID="card-worked_example">
       <Text variant="label" tone="muted">
-        {t(sharedKey("problem"))}
+        {t("learn:WEB-02.problem")}
       </Text>
       <RichText text={card.problem} variant="heading" />
       {steps.slice(0, shown).map((s, i) => (
         <RichText key={i} text={`${i + 1}. ${s}`} />
       ))}
       {shown < steps.length ? (
-        <Button variant="secondary" label={t(sharedKey("show_solution"))} onPress={() => setShown(shown + 1)} testID="show-step" />
+        <Button variant="secondary" label={t("learn:WEB-02.show_solution")} onPress={() => setShown(shown + 1)} testID="show-step" />
       ) : (
         <Card tone="tint">
           <View style={styles.stackTight}>
-            <Text variant="label">{t(sharedKey("answer"))}</Text>
+            <Text variant="label">{t("learn:WEB-02.answer")}</Text>
             <RichText text={card.answer} />
           </View>
         </Card>
@@ -289,7 +301,7 @@ function MemoryHook({ mnemonicId }: { mnemonicId: string }) {
     <Card tone="tint" testID="card-memory_hook">
       <View style={styles.stackTight}>
         <Text variant="label">{t("learn:LRN-03.memory_trick.1" as MessageKey)}</Text>
-        {text ? <RichText text={text} /> : <Text tone="muted">{t(sharedKey("media_missing"))}</Text>}
+        {text ? <RichText text={text} /> : <Text tone="muted">{t("learn:WEB-02.media_missing")}</Text>}
       </View>
     </Card>
   );
@@ -301,7 +313,7 @@ function CheatSheetRef({ sheetId }: { sheetId: string }) {
   return (
     <Card tone="sunken" testID="card-cheat_sheet_ref">
       <View style={styles.stackTight}>
-        <Text variant="label">{t(sharedKey("kind_cheat_sheet"))}</Text>
+        <Text variant="label">{t("learn:WEB-02.kind_cheat_sheet")}</Text>
         {typeof sheet?.title === "string" ? <Text variant="heading">{sheet.title}</Text> : null}
       </View>
     </Card>
@@ -327,11 +339,11 @@ function Interactive({ card, readOnly, pendingTask, act }: { card: InteractiveCa
         <Banner
           tone="info"
           icon={result.correct ? "CheckCircle" : "Info"}
-          text={result.correct ? (card.feedback?.correct ?? t(sharedKey("widget_right"))) : (card.feedback?.wrong ?? t(sharedKey("widget_wrong")))}
+          text={result.correct ? (card.feedback?.correct ?? t("learn:WEB-02.widget_right")) : (card.feedback?.wrong ?? t("learn:WEB-02.widget_wrong"))}
           testID="widget-feedback"
         />
       ) : null}
-      {pendingTask && !readOnly ? <Button variant="ghost" label={t(sharedKey("skip_task"))} onPress={() => act({ type: "skip_task" })} testID="skip-task" /> : null}
+      {pendingTask && !readOnly ? <Button variant="ghost" label={t("learn:WEB-02.skip_task")} onPress={() => act({ type: "skip_task" })} testID="skip-task" /> : null}
     </View>
   );
 }
@@ -357,7 +369,7 @@ function Widget({ card, locked, send, wrong }: { card: InteractiveCardData; lock
       return (
         <View style={styles.stack}>
           <Text variant="caption" tone="muted">
-            {t(sharedKey("sort_hint"))}
+            {t("learn:WEB-02.sort_hint")}
           </Text>
           <View style={styles.wrap}>
             {cfg.items
@@ -367,7 +379,7 @@ function Widget({ card, locked, send, wrong }: { card: InteractiveCardData; lock
               ))}
           </View>
           {cfg.bins.map((b) => (
-            <Card key={b.id} tone="sunken" onPress={picked && !locked ? () => place(b.id) : undefined} accessibilityLabel={t(sharedKey("box_for_item"), { item: b.label })} testID={`bin-${b.id}`}>
+            <Card key={b.id} tone="sunken" onPress={picked && !locked ? () => place(b.id) : undefined} accessibilityLabel={t("learn:WEB-02.box_for_item", { item: b.label })} testID={`bin-${b.id}`}>
               <View style={styles.stackTight}>
                 <Text variant="label">{b.label}</Text>
                 <View style={styles.wrap}>
@@ -408,7 +420,7 @@ function Widget({ card, locked, send, wrong }: { card: InteractiveCardData; lock
               key={s.id}
               kind="choice"
               keyLabel={String(i + 1)}
-              label={cfg.labels.find((l) => l.id === placed[s.id])?.text ?? t(sharedKey("label_for_spot"), { n: i + 1 })}
+              label={cfg.labels.find((l) => l.id === placed[s.id])?.text ?? t("learn:WEB-02.label_for_spot", { n: i + 1 })}
               state={wrong.includes(s.id) ? "wrong" : placed[s.id] ? "selected" : "idle"}
               disabled={locked}
               onPress={() => label(s.id)}
@@ -435,8 +447,8 @@ function Widget({ card, locked, send, wrong }: { card: InteractiveCardData; lock
               <View style={styles.grow}>
                 <OptionCard kind="choice" keyLabel={String(i + 1)} label={steps.find((s) => s.id === id)?.text ?? id} state={wrong.includes(id) ? "wrong" : "idle"} disabled={locked} />
               </View>
-              <Chip label="↑" accessibilityLabel={t(sharedKey("move_up_a11y"), { step: i + 1 })} onPress={locked ? undefined : () => move(i, -1)} />
-              <Chip label="↓" accessibilityLabel={t(sharedKey("move_down_a11y"), { step: i + 1 })} onPress={locked ? undefined : () => move(i, 1)} />
+              <Chip label="↑" accessibilityLabel={t("learn:WEB-02.move_up_a11y", { step: i + 1 })} onPress={locked ? undefined : () => move(i, -1)} />
+              <Chip label="↓" accessibilityLabel={t("learn:WEB-02.move_down_a11y", { step: i + 1 })} onPress={locked ? undefined : () => move(i, 1)} />
             </View>
           ))}
           <Button variant="secondary" label={t("learn:LES-01.check")} disabled={locked} onPress={() => send({ widget: "order_steps", order })} />
@@ -448,7 +460,7 @@ function Widget({ card, locked, send, wrong }: { card: InteractiveCardData; lock
       return (
         <View style={styles.stack}>
           <Text variant="caption" tone="muted">
-            {t(sharedKey("tap_reveal_hint"))}
+            {t("learn:WEB-02.tap_reveal_hint")}
           </Text>
           {tiles.map((tile) => {
             const open = revealed.includes(tile.id);
@@ -479,7 +491,7 @@ function Widget({ card, locked, send, wrong }: { card: InteractiveCardData; lock
       // A native slider and graph handle need a gesture component; until then the task can be skipped (never a miss).
       return (
         <Text variant="caption" tone="muted">
-          {t(sharedKey("lab_fallback_title"))}
+          {t("learn:WEB-02.lab_fallback_title")}
         </Text>
       );
   }

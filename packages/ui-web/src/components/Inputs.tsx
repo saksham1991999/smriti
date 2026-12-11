@@ -183,7 +183,7 @@ export function TextField({ label, value, onChange, placeholder, hint, error, ma
   const message = error ?? hint;
   const field = cx(
     "w-full min-h-12 rounded-md border-2 bg-surface-sunken px-4 py-3 text-body text-ink placeholder:text-ink-muted",
-    error ? "border-error" : "border-transparent focus:border-primary",
+    error ? "border-error" : "border-track focus:border-primary",
     focusRing,
     disabled && "opacity-60",
   );

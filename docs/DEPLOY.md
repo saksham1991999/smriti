@@ -162,7 +162,10 @@ public bucket domain. The CDN Worker is the only public way in.
 
 Content and media keys are content-addressed and immutable: a changed file always gets a new name,
 and the publisher uploads them with `Cache-Control: public, max-age=31536000, immutable`. Only the
-manifests and `sims/index.json` change in place (`max-age=300`), so no cache purge is ever needed.
+manifests (`manifests/{exam}.{locale}.json`) and `sims/index.json` change in place (`max-age=300`),
+so no cache purge is ever needed. Sims are stored as `sims/{id}/{version}/`; their file names are
+not hashed, so every sim file also gets `public, max-age=300`, and old versions stay for the app
+builds that name them.
 
 ### 4.2 Uploads CORS
 
@@ -208,13 +211,15 @@ You don't set these by hand. They are generated per build by `tools/deploy/src/h
 the CDN Worker, and listed here so you can check them after the first deploy (step 11):
 
 - **Web app:** a Content-Security-Policy that allows only the app itself, the API, the CDN,
-  Supabase (https and wss), the analytics and Sentry hosts when set, and Razorpay Checkout. It also
+  Supabase (https and wss), the analytics and Sentry hosts when set, Razorpay Checkout, and Google Identity Services. It also
   sends HSTS, `nosniff`, `X-Frame-Options: DENY` and a strict referrer policy. `index.html`, the SPA
   fallback, the service worker and the manifest are `no-cache`; `/assets/*` is immutable.
-- **Sims** (on the web app at `/sims/*`, and on the CDN under `https://cdn.<domain>/sims/`): every
-  response carries **`Cross-Origin-Resource-Policy: cross-origin`** and
+- **Sims** (on the web app at `/sims/*`, and on the CDN under `https://cdn.<domain>/sims/`; one
+  layout, `sims/{id}/{version}/` plus `sims/index.json`, for the web app, the CDN and the phones):
+  every response carries **`Cross-Origin-Resource-Policy: cross-origin`** and
   `Access-Control-Allow-Origin: *`. Sims run in a sandboxed iframe with an opaque origin, and the
-  web preview's isolation headers block a sim without CORP. The mobile apps load sims from
+  web preview's isolation headers block a sim without CORP. Sim files are `no-cache` on the web app
+  and `public, max-age=300` on the CDN, never `immutable`. The mobile apps load sims from
   **`EXPO_PUBLIC_SIM_BASE_URL=https://cdn.<domain>/sims`** (staging
   `https://cdn-staging.<domain>/sims`), set in EAS (step 7.4).
 - **CDN:** CORS `*`, CORP `cross-origin`, the object's own `Cache-Control`, and conditional and
@@ -374,7 +379,7 @@ matching Railway environment.
 |---|---|---|
 | Agnes AI | `AGNES_AI_API_KEY`, `AGNES_BASE_URL`, `AI_TIER_TUTOR_MODEL`, `AI_TIER_CHEAP_MODEL`, `AI_TIER_AUTHOR_MODEL`, `AI_TIER_IMAGE_MODEL` | Model names live only in these variables, never in code. |
 | Gemini | `GEMINI_API_KEY`, `GEMINI_LIVE_MODEL` | Voice tutor. |
-| Deepgram | `DEEPGRAM_API_KEY`, `DEEPGRAM_TTS_MODEL_HI`, `DEEPGRAM_TTS_MODEL_EN` (one Flux voice per language, R63), `DEEPGRAM_TTS_MODEL` (fallback), `DEEPGRAM_STT_MODEL` | Check Hindi quality first (D3). |
+| Deepgram | `DEEPGRAM_API_KEY`, `DEEPGRAM_TTS_MODEL_HI`, `DEEPGRAM_TTS_MODEL_EN` (one Flux voice per language, R63), `DEEPGRAM_TTS_MODEL` (fallback for a language with no voice of its own), `DEEPGRAM_STT_MODEL` | Check Hindi quality first (D3). Changing a voice takes effect on the next read-aloud: the cache key holds the voice, so old audio is not replayed. |
 | ClickHouse | `CLICKHOUSE_URL`, `CLICKHOUSE_USER`, `CLICKHOUSE_PASSWORD`, `CLICKHOUSE_DATABASE` | Create a user that can only insert and select in the events database. |
 | Grafana Cloud | `OTEL_EXPORTER_OTLP_ENDPOINT`, `OTEL_EXPORTER_OTLP_HEADERS` | The OTLP endpoint and its `Authorization=Basic <token>` header. Connect Grafana to ClickHouse with a read-only user. |
 | Sentry | `SENTRY_DSN` (api and worker), optionally `SENTRY_RELEASE` | Create a server project (or one each for api and worker, set per service), a web project and a mobile project. The web and mobile DSNs are `VITE_SENTRY_DSN` and `EXPO_PUBLIC_SENTRY_DSN`. Events carry only the internal user id: request bodies, cookies, auth headers, query strings, job arguments and email addresses are stripped before sending. |

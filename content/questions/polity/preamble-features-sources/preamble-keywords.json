@@ -1,0 +1,705 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Preamble to the Constitution of India (meanings of sovereign, socialist, secular, democratic, republic, justice, liberty, equality, fraternity; 42nd Amendment, 1976) [facts.md S4 for exam-keywords]",
+      "url": "https://en.wikipedia.org/wiki/Preamble_to_the_Constitution_of_India",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Vajiram and Ravi: Salient Features of Indian Constitution (secularism as equal respect, not indifference) [facts.md S5]",
+      "url": "https://vajiramandravi.com/current-affairs/salient-features-of-indian-constitution/",
+      "retrieved": "2026-10-25"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/formulas/ga-static-core.md, not public): Republic means elected head of state [facts.md S1, S2]",
+      "retrieved": "2026-10-25"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run B of 2 (questions). Every fact comes from facts.md F46401 to F46412 and is re-derived per question. Ids 0001 to 0005 are referenced by lesson cards (deep dive dd:05 uses 0001, dd:09 uses 0002, dd:16 uses 0003; quick revision qr:03 uses 0004, qr:04 uses 0005). Not used: the Soviet origin of the three forms of justice (F46412, left out as unverified). The Preamble-based origin question (0015) relies only on the French origin of the word 'fraternity', as checked against Wikipedia. Question 0009 does not depend on the unverified 'power to reform' wording of F46403.",
+  "topic": "polity.preamble-features-sources.preamble-keywords",
+  "questions": [
+    {
+      "id": "q.polity.preamble-features-sources.preamble-keywords.0001",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-keywords.words.socialist", "weight": 0.5 },
+        { "id": "polity.preamble-features-sources.preamble-keywords.words.secular", "weight": 0.5 }
+      ],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which statement about the Preamble words 'Socialist' and 'Secular' is correct?",
+        "hi": "उद्देशिका के शब्दों 'समाजवादी' (Socialist) और 'पंथनिरपेक्ष' (Secular) के बारे में कौन-सा कथन सही है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Both were added by the 42nd Amendment in 1976.", "hi": "दोनों को 1976 में 42वें संशोधन से जोड़ा गया।" } },
+        { "id": "b", "text": { "en": "Both were in the original Preamble of 1949.", "hi": "दोनों 1949 की मूल उद्देशिका में थे।" } },
+        { "id": "c", "text": { "en": "Socialist means the abolition of private property.", "hi": "समाजवादी का अर्थ निजी संपत्ति का उन्मूलन है।" } },
+        { "id": "d", "text": { "en": "Secular means a wall of separation between the State and every religion.", "hi": "पंथनिरपेक्ष का अर्थ राज्य और हर धर्म के बीच दीवार है।" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [
+        { "en": "Both words came in one amendment, the 42nd.", "hi": "दोनों शब्द एक ही संशोधन, 42वें, से आए।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Socialist and Secular were both inserted into the Preamble in 1976 by the 42nd Amendment. Neither word was in the 1949 text.",
+          "hi": "समाजवादी और पंथनिरपेक्ष, दोनों 1976 में 42वें संशोधन से उद्देशिका में जुड़े। 1949 के पाठ में दोनों में से कोई शब्द नहीं था।"
+        },
+        "steps": [
+          { "en": "Original text (adopted 26 November 1949): neither word.", "hi": "मूल पाठ (26 नवंबर 1949 को अंगीकृत): दोनों में से कोई शब्द नहीं।" },
+          { "en": "42nd Amendment, 1976: Socialist and Secular added.", "hi": "42वाँ संशोधन, 1976: समाजवादी और पंथनिरपेक्ष जोड़े गए।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "b", "why": { "en": "1949 is the adoption year. Neither word was in the original text.", "hi": "1949 अंगीकरण का वर्ष है। मूल पाठ में दोनों में से कोई शब्द नहीं था।" } },
+          { "option_id": "c", "why": { "en": "Socialist means democratic socialism in a mixed economy, not the end of private property.", "hi": "समाजवादी का अर्थ मिश्रित अर्थव्यवस्था में लोकतांत्रिक समाजवाद है, निजी संपत्ति का अंत नहीं।" } },
+          { "option_id": "d", "why": { "en": "Secular means equal respect for all religions, not a wall of separation.", "hi": "पंथनिरपेक्ष का अर्थ सभी धर्मों का समान आदर है, दीवार जैसा पृथक्करण नहीं।" } }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-keywords.0002",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-keywords.words.republic", "weight": 1 }
+      ],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "In a republic, who is the head of state?",
+        "hi": "गणराज्य (Republic) में राष्ट्राध्यक्ष (Head of State) कौन होता है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "A hereditary monarch who holds the post by birth.", "hi": "एक वंशानुगत राजा, जो जन्म से पद पाता है।" } },
+        { "id": "b", "text": { "en": "An elected head of state for a fixed term.", "hi": "एक निर्वाचित राष्ट्राध्यक्ष, निश्चित कार्यकाल के लिए।" } },
+        { "id": "c", "text": { "en": "The Prime Minister, for life.", "hi": "प्रधानमंत्री, आजीवन।" } },
+        { "id": "d", "text": { "en": "The Chief Justice of the highest court.", "hi": "सर्वोच्च न्यायालय का मुख्य न्यायाधीश।" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        { "en": "Think: who is chosen, and for how long?", "hi": "सोचिए: चुना कौन जाता है, और कितने समय के लिए?" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A republic has no king. Its head of state is chosen by vote, for a set term.",
+          "hi": "गणराज्य में कोई राजा नहीं होता। उसका राष्ट्राध्यक्ष मतदान से, एक तय कार्यकाल के लिए चुना जाता है।"
+        },
+        "steps": [
+          { "en": "Republic: head of state elected, directly or indirectly, for a fixed term.", "hi": "गणराज्य: राष्ट्राध्यक्ष प्रत्यक्ष या अप्रत्यक्ष रूप से, निश्चित कार्यकाल के लिए, निर्वाचित।" },
+          { "en": "Never hereditary.", "hi": "कभी वंशानुगत नहीं।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "A hereditary monarch is the opposite of a republic's head of state.", "hi": "वंशानुगत राजा गणराज्य के राष्ट्राध्यक्ष के उलट है।" } },
+          { "option_id": "c", "why": { "en": "The Prime Minister is head of government, not head of state, and does not serve for life.", "hi": "प्रधानमंत्री सरकार के प्रमुख हैं, राष्ट्राध्यक्ष नहीं, और वे आजीवन पद पर नहीं रहते।" } },
+          { "option_id": "d", "why": { "en": "The Chief Justice heads the judiciary, not the State.", "hi": "मुख्य न्यायाधीश न्यायपालिका के प्रमुख हैं, राज्य के नहीं।" } }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-keywords.0003",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-keywords.promises.justice", "weight": 0.5 },
+        { "id": "polity.preamble-features-sources.preamble-keywords.promises.liberty", "weight": 0.5 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "How many forms of justice and how many liberties does the Preamble name?",
+        "hi": "उद्देशिका न्याय के कितने रूप और स्वतंत्रता की कितनी स्वतंत्रताएँ गिनाती है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Four forms of justice and three liberties.", "hi": "न्याय के चार रूप और स्वतंत्रता की तीन स्वतंत्रताएँ।" } },
+        { "id": "b", "text": { "en": "Three forms of justice and four liberties.", "hi": "न्याय के तीन रूप और स्वतंत्रता की चार स्वतंत्रताएँ।" } },
+        { "id": "c", "text": { "en": "Three forms of justice and five liberties.", "hi": "न्याय के तीन रूप और स्वतंत्रता की पाँच स्वतंत्रताएँ।" } },
+        { "id": "d", "text": { "en": "Five forms of justice and three liberties.", "hi": "न्याय के पाँच रूप और स्वतंत्रता की तीन स्वतंत्रताएँ।" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        { "en": "Count the items in each list, not the words in the Preamble.", "hi": "हर सूची की वस्तुएँ गिनिए, उद्देशिका के शब्द नहीं।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Justice has three named forms: social, economic and political. Liberty has five named freedoms: thought, expression, belief, faith and worship. Count each list.",
+          "hi": "न्याय के तीन नामित रूप हैं: सामाजिक, आर्थिक और राजनीतिक। स्वतंत्रता की पाँच नामित स्वतंत्रताएँ हैं: विचार, अभिव्यक्ति, विश्वास, धर्म और उपासना। हर सूची गिनिए।"
+        },
+        "steps": [
+          { "en": "Justice: social, economic, political = 3.", "hi": "न्याय: सामाजिक, आर्थिक, राजनीतिक = 3।" },
+          { "en": "Liberty: thought, expression, belief, faith, worship = 5.", "hi": "स्वतंत्रता: विचार, अभिव्यक्ति, विश्वास, धर्म, उपासना = 5।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Justice has three forms, not four. Liberty has five freedoms, not three.", "hi": "न्याय के तीन रूप हैं, चार नहीं। स्वतंत्रता की पाँच स्वतंत्रताएँ हैं, तीन नहीं।" } },
+          { "option_id": "b", "why": { "en": "Liberty has five freedoms, not four.", "hi": "स्वतंत्रता की पाँच स्वतंत्रताएँ हैं, चार नहीं।" } },
+          { "option_id": "d", "why": { "en": "Justice has three forms, not five. The two counts are swapped.", "hi": "न्याय के तीन रूप हैं, पाँच नहीं। दोनों गिनतियाँ उलट दी गई हैं।" } }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-keywords.0004",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-keywords.words.republic", "weight": 1 }
+      ],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which of these is NOT consistent with a republic?",
+        "hi": "इनमें से कौन-सा गणराज्य (Republic) के अनुरूप नहीं है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "The head of state is elected by the people or their representatives.", "hi": "राष्ट्राध्यक्ष जनता या उनके प्रतिनिधियों द्वारा चुना जाता है।" } },
+        { "id": "b", "text": { "en": "The head of state holds office for a fixed term.", "hi": "राष्ट्राध्यक्ष निश्चित कार्यकाल के लिए पद पर रहता है।" } },
+        { "id": "c", "text": { "en": "The head of state is never a hereditary monarch.", "hi": "राष्ट्राध्यक्ष कभी वंशानुगत राजा नहीं होता।" } },
+        { "id": "d", "text": { "en": "The head of state holds office by birth in one family.", "hi": "राष्ट्राध्यक्ष एक ही परिवार में जन्म से पद पाता है।" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [
+        { "en": "Find the one that describes a monarchy.", "hi": "वह विकल्प खोजिए जो राजशाही का वर्णन करता है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A republic is the opposite of inherited rule. Elected, fixed term and never hereditary are all republic traits. The option that gives the post by birth is the odd one out.",
+          "hi": "गणराज्य वंशानुगत शासन का उलट है। निर्वाचित, निश्चित कार्यकाल और कभी वंशानुगत नहीं, ये सभी गणराज्य के गुण हैं। जो विकल्प पद जन्म से देता है, वही बाहर है।"
+        },
+        "steps": [
+          { "en": "Republic traits: elected head, fixed term, never hereditary.", "hi": "गणराज्य के गुण: निर्वाचित प्रमुख, निश्चित कार्यकाल, कभी वंशानुगत नहीं।" },
+          { "en": "Option d gives the post by birth, so it does not fit.", "hi": "विकल्प d पद जन्म से देता है, इसलिए यह मेल नहीं खाता।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Election is a republic trait, so this option does fit. It is not the answer to a NOT question.", "hi": "निर्वाचन गणराज्य का गुण है, इसलिए यह विकल्प मेल खाता है। NOT प्रश्न का उत्तर नहीं।" } },
+          { "option_id": "b", "why": { "en": "A fixed term is a republic trait, so this option does fit.", "hi": "निश्चित कार्यकाल गणराज्य का गुण है, इसलिए यह विकल्प मेल खाता है।" } },
+          { "option_id": "c", "why": { "en": "Non-hereditary headship is a republic trait, so this option does fit.", "hi": "कभी वंशानुगत नहीं होना गणराज्य का गुण है, इसलिए यह विकल्प मेल खाता है।" } }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-keywords.0005",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-keywords.promises.liberty", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which statement about 'Liberty' in the Preamble is correct?",
+        "hi": "उद्देशिका में 'स्वतंत्रता' (Liberty) के बारे में कौन-सा कथन सही है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "It covers five freedoms, and works within constitutional limits.", "hi": "इसमें पाँच स्वतंत्रताएँ आती हैं, और यह संवैधानिक सीमाओं के भीतर काम करती है।" } },
+        { "id": "b", "text": { "en": "It means freedom to do anything a citizen wants.", "hi": "इसका अर्थ है नागरिक जो चाहे वह करने की छूट।" } },
+        { "id": "c", "text": { "en": "It covers only freedom of speech.", "hi": "इसमें केवल भाषण की स्वतंत्रता आती है।" } },
+        { "id": "d", "text": { "en": "It promises equal outcomes for all citizens.", "hi": "यह सभी नागरिकों के लिए समान परिणाम का वादा करती है।" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [
+        { "en": "Count the freedoms, and look for the word 'limits'.", "hi": "स्वतंत्रताएँ गिनिए, और 'सीमा' शब्द देखिए।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Liberty in the Preamble is a list of five freedoms, not a licence. Each freedom sits inside the Constitution's limits.",
+          "hi": "उद्देशिका में स्वतंत्रता पाँच स्वतंत्रताओं की सूची है, कोई छूट-पत्र नहीं। हर स्वतंत्रता संविधान की सीमाओं के भीतर है।"
+        },
+        "steps": [
+          { "en": "Five freedoms: thought, expression, belief, faith, worship.", "hi": "पाँच स्वतंत्रताएँ: विचार, अभिव्यक्ति, विश्वास, धर्म, उपासना।" },
+          { "en": "Constitutional limits apply to every freedom.", "hi": "हर स्वतंत्रता पर संवैधानिक सीमाएँ लागू होती हैं।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "b", "why": { "en": "Liberty is not unlimited. It works within constitutional limits.", "hi": "स्वतंत्रता असीमित नहीं है। यह संवैधानिक सीमाओं के भीतर काम करती है।" } },
+          { "option_id": "c", "why": { "en": "Speech is one of five freedoms, not the whole of liberty.", "hi": "भाषण पाँच स्वतंत्रताओं में से एक है, पूरी स्वतंत्रता नहीं।" } },
+          { "option_id": "d", "why": { "en": "Equal outcomes are not a Preamble promise. Equality promises status and opportunity.", "hi": "समान परिणाम उद्देशिका का वादा नहीं है। समानता प्रतिष्ठा और अवसर का वादा करती है।" } }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-keywords.0006",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-keywords.words.sovereign", "weight": 1 }
+      ],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "In the Preamble, 'Sovereign' means that India is:",
+        "hi": "उद्देशिका में 'संप्रभु' (Sovereign) का अर्थ है कि भारत है:"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Ruled by a foreign power under a treaty.", "hi": "एक संधि के अंतर्गत किसी विदेशी शक्ति द्वारा शासित।" } },
+        { "id": "b", "text": { "en": "Independent of any external power.", "hi": "किसी भी बाहरी शक्ति से स्वतंत्र।" } },
+        { "id": "c", "text": { "en": "Governed by one political party.", "hi": "एक राजनीतिक दल द्वारा शासित।" } },
+        { "id": "d", "text": { "en": "Ruled by a President who holds office for life.", "hi": "आजीवन पद पर रहने वाले राष्ट्रपति द्वारा शासित।" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        { "en": "Think: is there an outside power, or none?", "hi": "सोचिए: बाहरी शक्ति है, या नहीं?" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Sovereign means the country answers to nobody outside. It makes its own laws, inside its own land.",
+          "hi": "संप्रभु का अर्थ है कि देश बाहर किसी के अधीन नहीं। वह अपनी भूमि के भीतर अपने क़ानून खुद बनाता है।"
+        },
+        "steps": [
+          { "en": "Sovereign: independent of any external power.", "hi": "संप्रभु: किसी बाहरी शक्ति से स्वतंत्र।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "A treaty of subordination is the opposite of sovereignty.", "hi": "अधीनता की संधि संप्रभुता के उलट है।" } },
+          { "option_id": "c", "why": { "en": "Party rule is a question of who governs, not of independence from outside.", "hi": "दल का शासन यह तय करता है कि कौन शासन करता है, बाहरी स्वतंत्रता नहीं।" } },
+          { "option_id": "d", "why": { "en": "India's President holds a fixed term, not a life term. Life tenure is not what sovereign means.", "hi": "भारत के राष्ट्रपति का कार्यकाल निश्चित है, आजीवन नहीं। संप्रभु का अर्थ आजीवन पद नहीं है।" } }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-keywords.0007",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-keywords.words.sovereign", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Can India give a part of its territory to another country by an ordinary law?",
+        "hi": "क्या भारत साधारण क़ानून से अपने क्षेत्र का कोई भाग दूसरे देश को दे सकता है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Yes, by a Cabinet decision.", "hi": "हाँ, मंत्रिमंडल के निर्णय से।" } },
+        { "id": "b", "text": { "en": "Yes, by an order of the Supreme Court.", "hi": "हाँ, सर्वोच्च न्यायालय के आदेश से।" } },
+        { "id": "c", "text": { "en": "No. It needs a constitutional amendment.", "hi": "नहीं। इसके लिए संवैधानिक संशोधन चाहिए।" } },
+        { "id": "d", "text": { "en": "Yes, by a bilateral agreement signed by the Prime Minister alone.", "hi": "हाँ, केवल प्रधानमंत्री द्वारा हस्ताक्षरित द्विपक्षीय समझौते से।" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        { "en": "Which kind of law changes the map?", "hi": "कौन-सा क़ानून नक्शा बदलता है?" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "India can acquire foreign land, and it can also give land away. Giving land away changes the map, so the Constitution demands the highest route: an amendment.",
+          "hi": "भारत विदेशी भूमि प्राप्त कर सकता है, और अपनी भूमि दे भी सकता है। भूमि देने से नक्शा बदलता है, इसलिए संविधान सबसे ऊँचा रास्ता माँगता है: संशोधन।"
+        },
+        "steps": [
+          { "en": "Acquiring foreign territory: allowed.", "hi": "विदेशी क्षेत्र प्राप्त करना: अनुमत।" },
+          { "en": "Ceding Indian territory: needs a constitutional amendment, not an ordinary law.", "hi": "भारतीय क्षेत्र देना: संवैधानिक संशोधन चाहिए, साधारण क़ानून नहीं।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "A Cabinet decision is an executive act. It cannot change the country's territory.", "hi": "मंत्रिमंडल का निर्णय कार्यपालिका का कार्य है। यह देश का क्षेत्र नहीं बदल सकता।" } },
+          { "option_id": "b", "why": { "en": "A court interprets the law. It does not transfer territory.", "hi": "न्यायालय क़ानून की व्याख्या करता है। वह क्षेत्र का हस्तांतरण नहीं करता।" } },
+          { "option_id": "d", "why": { "en": "A treaty signed by the Prime Minister alone does not change the territory without an amendment.", "hi": "केवल प्रधानमंत्री के हस्ताक्षर वाली संधि संशोधन के बिना क्षेत्र नहीं बदलती।" } }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-keywords.0008",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-keywords.words.socialist", "weight": 1 }
+      ],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "In the Preamble, what does 'Socialist' mean?",
+        "hi": "उद्देशिका में 'समाजवादी' (Socialist) का क्या अर्थ है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "The abolition of all private property.", "hi": "सारी निजी संपत्ति का उन्मूलन।" } },
+        { "id": "b", "text": { "en": "Rule by one political party.", "hi": "एक राजनीतिक दल का शासन।" } },
+        { "id": "c", "text": { "en": "A State-run economy with no private sector.", "hi": "राज्य-संचालित अर्थव्यवस्था, जिसमें निजी क्षेत्र न हो।" } },
+        { "id": "d", "text": { "en": "Democratic socialism: wealth shared through distributive justice, in a mixed economy.", "hi": "लोकतांत्रिक समाजवाद: वितरणात्मक न्याय से धन का बँटवारा, मिश्रित अर्थव्यवस्था में।" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [
+        { "en": "Look for the word 'mixed'.", "hi": "'मिश्रित' शब्द खोजिए।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Socialist here means sharing wealth fairly, inside a democracy. It is not the end of private property, and the economy is mixed.",
+          "hi": "यहाँ समाजवादी का अर्थ है लोकतंत्र के भीतर धन का न्यायसंगत बँटवारा। यह निजी संपत्ति का अंत नहीं है, और अर्थव्यवस्था मिश्रित है।"
+        },
+        "steps": [
+          { "en": "Democratic socialism, not the abolition of private property.", "hi": "लोकतांत्रिक समाजवाद, निजी संपत्ति का उन्मूलन नहीं।" },
+          { "en": "Mixed economy: public and private sectors together.", "hi": "मिश्रित अर्थव्यवस्था: सार्वजनिक और निजी क्षेत्र साथ-साथ।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Private property is not abolished under India's model.", "hi": "भारत के मॉडल में निजी संपत्ति का उन्मूलन नहीं होता।" } },
+          { "option_id": "b", "why": { "en": "One-party rule is not what the Preamble word means.", "hi": "एक दल का शासन उद्देशिका के शब्द का अर्थ नहीं है।" } },
+          { "option_id": "c", "why": { "en": "India has a mixed economy, with both public and private sectors.", "hi": "भारत में मिश्रित अर्थव्यवस्था है, जिसमें सार्वजनिक और निजी दोनों क्षेत्र हैं।" } }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-keywords.0009",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-keywords.words.secular", "weight": 1 }
+      ],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "In the Preamble, 'Secular' means:",
+        "hi": "उद्देशिका में 'पंथनिरपेक्ष' (Secular) का अर्थ है:"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "The State has no religion of its own and gives equal respect to all religions.", "hi": "राज्य का अपना कोई धर्म नहीं है, और वह सभी धर्मों का समान आदर करता है।" } },
+        { "id": "b", "text": { "en": "The State follows one official religion.", "hi": "राज्य एक आधिकारिक धर्म का पालन करता है।" } },
+        { "id": "c", "text": { "en": "The State bans all religious practice.", "hi": "राज्य सभी धार्मिक आचरण पर रोक लगाता है।" } },
+        { "id": "d", "text": { "en": "The State chooses the religion of each citizen.", "hi": "राज्य हर नागरिक का धर्म चुनता है।" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [
+        { "en": "Two parts: no State religion, and equal respect.", "hi": "दो भाग: राज्य का कोई धर्म नहीं, और समान आदर।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Secular in the Preamble means the State stays neutral in matters of faith. It respects every religion equally, and it has no faith of its own.",
+          "hi": "उद्देशिका में पंथनिरपेक्ष का अर्थ है कि राज्य आस्था के मामलों में तटस्थ रहता है। वह हर धर्म का समान आदर करता है, और उसका अपना कोई धर्म नहीं है।"
+        },
+        "steps": [
+          { "en": "No State religion.", "hi": "राज्य का कोई धर्म नहीं।" },
+          { "en": "Equal respect for all religions.", "hi": "सभी धर्मों का समान आदर।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "b", "why": { "en": "A State religion is the opposite of secularism.", "hi": "राज्य का धर्म पंथनिरपेक्षता के उलट है।" } },
+          { "option_id": "c", "why": { "en": "Banning religion is not secularism. Indian secularism gives equal respect to all faiths.", "hi": "धर्म पर रोक पंथनिरपेक्षता नहीं है। भारतीय पंथनिरपेक्षता सभी धर्मों का समान आदर करती है।" } },
+          { "option_id": "d", "why": { "en": "The State does not choose anyone's faith. Belief is the individual's own.", "hi": "राज्य किसी का धर्म नहीं चुनता। आस्था व्यक्ति की अपनी होती है।" } }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-keywords.0010",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-keywords.words.democratic", "weight": 1 }
+      ],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which meaning of 'Democratic' goes beyond elections?",
+        "hi": "'लोकतांत्रिक' (Democratic) का कौन-सा अर्थ चुनाव से आगे जाता है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Only the right to vote.", "hi": "केवल मत देने का अधिकार।" } },
+        { "id": "b", "text": { "en": "Social and economic democracy, as well as political democracy.", "hi": "राजनीतिक लोकतंत्र के साथ सामाजिक और आर्थिक लोकतंत्र भी।" } },
+        { "id": "c", "text": { "en": "Rule by a single leader chosen once.", "hi": "एक बार चुने गए एक नेता का शासन।" } },
+        { "id": "d", "text": { "en": "Rule by the Prime Minister alone.", "hi": "केवल प्रधानमंत्री का शासन।" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        { "en": "Count how many areas the word covers.", "hi": "गिनिए शब्द कितने क्षेत्र समेटता है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Democratic in the Preamble is wider than voting. It also covers how society and the economy are run.",
+          "hi": "उद्देशिका में लोकतांत्रिक का अर्थ मतदान से व्यापक है। यह समाज और अर्थव्यवस्था के संचालन को भी समेटता है।"
+        },
+        "steps": [
+          { "en": "Government chosen by the people through elections.", "hi": "जनता द्वारा चुनावों से चुनी सरकार।" },
+          { "en": "Also social and economic democracy.", "hi": "साथ ही सामाजिक और आर्थिक लोकतंत्र।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Voting is part of political democracy. The word covers more than that.", "hi": "मतदान राजनीतिक लोकतंत्र का हिस्सा है। यह शब्द इससे अधिक समेटता है।" } },
+          { "option_id": "c", "why": { "en": "A single leader chosen once is not democracy in the Preamble's sense.", "hi": "एक बार चुना गया एक नेता उद्देशिका के अर्थ में लोकतंत्र नहीं है।" } },
+          { "option_id": "d", "why": { "en": "The Prime Minister alone is an executive role, not the meaning of democracy.", "hi": "केवल प्रधानमंत्री एक कार्यकारी भूमिका है, लोकतंत्र का अर्थ नहीं।" } }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-keywords.0011",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-keywords.promises.justice", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "Which of these is NOT one of the three forms of justice named in the Preamble?",
+        "hi": "इनमें से कौन-सा उद्देशिका में बताए गए न्याय के तीन रूपों में से नहीं है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Social", "hi": "सामाजिक" } },
+        { "id": "b", "text": { "en": "Economic", "hi": "आर्थिक" } },
+        { "id": "c", "text": { "en": "Judicial", "hi": "न्यायिक" } },
+        { "id": "d", "text": { "en": "Political", "hi": "राजनीतिक" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        { "en": "Only one word on the list is not in the Preamble's set of three.", "hi": "सूची में केवल एक शब्द उद्देशिका के तीन में नहीं है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Preamble lists three forms of justice: social, economic and political. Judicial is a court-related word, not one of the three.",
+          "hi": "उद्देशिका न्याय के तीन रूप गिनाती है: सामाजिक, आर्थिक और राजनीतिक। न्यायिक अदालत से जुड़ा शब्द है, इन तीन में से नहीं।"
+        },
+        "steps": [
+          { "en": "Preamble justice: social, economic, political.", "hi": "उद्देशिका का न्याय: सामाजिक, आर्थिक, राजनीतिक।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "Social justice is one of the three forms, so this option is a true form.", "hi": "सामाजिक न्याय तीन रूपों में से एक है, इसलिए यह सही रूप है।" } },
+          { "option_id": "b", "why": { "en": "Economic justice is one of the three forms, so this option is a true form.", "hi": "आर्थिक न्याय तीन रूपों में से एक है, इसलिए यह सही रूप है।" } },
+          { "option_id": "d", "why": { "en": "Political justice is one of the three forms, so this option is a true form.", "hi": "राजनीतिक न्याय तीन रूपों में से एक है, इसलिए यह सही रूप है।" } }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-keywords.0012",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-keywords.promises.equality", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "What does 'Equality' in the Preamble promise?",
+        "hi": "उद्देशिका में 'समानता' (Equality) क्या वादा करती है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Equal outcomes for every citizen.", "hi": "हर नागरिक के लिए समान परिणाम।" } },
+        { "id": "b", "text": { "en": "Equal income for every citizen.", "hi": "हर नागरिक के लिए समान आय।" } },
+        { "id": "c", "text": { "en": "Equal wealth for every citizen.", "hi": "हर नागरिक के लिए समान संपत्ति।" } },
+        { "id": "d", "text": { "en": "Equality of status and of opportunity.", "hi": "प्रतिष्ठा की समानता और अवसर की समानता।" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [
+        { "en": "Status and opportunity. Not results.", "hi": "प्रतिष्ठा और अवसर। परिणाम नहीं।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Equality here is about dignity and the starting line: same status, same chance. It does not promise the same result at the finish.",
+          "hi": "यहाँ समानता गरिमा और शुरुआती रेखा की है: समान प्रतिष्ठा, समान अवसर। यह अंत में समान परिणाम का वादा नहीं करती।"
+        },
+        "steps": [
+          { "en": "Equality of status.", "hi": "प्रतिष्ठा की समानता।" },
+          { "en": "Equality of opportunity.", "hi": "अवसर की समानता।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "The Preamble promises status and opportunity, not outcome.", "hi": "उद्देशिका प्रतिष्ठा और अवसर का वादा करती है, परिणाम का नहीं।" } },
+          { "option_id": "b", "why": { "en": "Equal income is an outcome, which the Preamble does not promise.", "hi": "समान आय एक परिणाम है, जिसका वादा उद्देशिका नहीं करती।" } },
+          { "option_id": "c", "why": { "en": "Equal wealth is an outcome, not the Preamble's promise.", "hi": "समान संपत्ति एक परिणाम है, उद्देशिका का वादा नहीं।" } }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-keywords.0013",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-keywords.promises.fraternity", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "The Preamble says 'Fraternity' assures two things. Which pair is correct?",
+        "hi": "उद्देशिका कहती है कि 'बंधुता' (Fraternity) दो बातों का आश्वासन देती है। कौन-सा जोड़ा सही है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Dignity of the individual; unity and integrity of the Nation.", "hi": "व्यक्ति की गरिमा; राष्ट्र की एकता और अखंडता।" } },
+        { "id": "b", "text": { "en": "Liberty of thought; equality of status.", "hi": "विचार की स्वतंत्रता; प्रतिष्ठा की समानता।" } },
+        { "id": "c", "text": { "en": "Social justice; economic justice.", "hi": "सामाजिक न्याय; आर्थिक न्याय।" } },
+        { "id": "d", "text": { "en": "Equal outcome; equal income.", "hi": "समान परिणाम; समान आय।" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [
+        { "en": "Fraternity links each person to the nation.", "hi": "बंधुता हर व्यक्ति को राष्ट्र से जोड़ती है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Fraternity links each person to the nation. It assures the dignity of the individual, and the unity and integrity of the Nation.",
+          "hi": "बंधुता हर व्यक्ति को राष्ट्र से जोड़ती है। यह व्यक्ति की गरिमा, और राष्ट्र की एकता और अखंडता का आश्वासन देती है।"
+        },
+        "steps": [
+          { "en": "Assurance 1: dignity of the individual.", "hi": "आश्वासन 1: व्यक्ति की गरिमा।" },
+          { "en": "Assurance 2: unity and integrity of the Nation.", "hi": "आश्वासन 2: राष्ट्र की एकता और अखंडता।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "b", "why": { "en": "These are the Preamble's liberty and equality, not fraternity's two assurances.", "hi": "ये उद्देशिका की स्वतंत्रता और समानता हैं, बंधुता के दो आश्वासन नहीं।" } },
+          { "option_id": "c", "why": { "en": "These are two of the three forms of justice, not fraternity's assurances.", "hi": "ये न्याय के तीन रूपों में से दो हैं, बंधुता के आश्वासन नहीं।" } },
+          { "option_id": "d", "why": { "en": "The Preamble does not promise equal outcome or equal income.", "hi": "उद्देशिका समान परिणाम या समान आय का वादा नहीं करती।" } }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-keywords.0014",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-keywords.people.we-the-people", "weight": 1 }
+      ],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "The Preamble begins 'We, the People of India'. What does this phrase express?",
+        "hi": "उद्देशिका 'हम भारत के लोग' से शुरू होती है। यह वाक्यांश क्या व्यक्त करता है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "The Constitution was granted by the British Crown.", "hi": "संविधान ब्रिटिश क्राउन ने प्रदान किया।" } },
+        { "id": "b", "text": { "en": "Popular sovereignty: the people give the Constitution to themselves.", "hi": "जनता की संप्रभुता: जनता संविधान स्वयं को देती है।" } },
+        { "id": "c", "text": { "en": "Only Parliament is sovereign.", "hi": "केवल संसद संप्रभु है।" } },
+        { "id": "d", "text": { "en": "All power rests with the President.", "hi": "सारी शक्ति राष्ट्रपति के पास है।" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [
+        { "en": "Who is the author of the Constitution, according to the first words?", "hi": "पहले शब्दों के अनुसार संविधान का रचयिता कौन है?" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The first words say the people are the author. No king, no foreign power and no single office gives the Constitution. The people give it to themselves.",
+          "hi": "पहले शब्द कहते हैं कि रचयिता जनता है। कोई राजा, कोई विदेशी शक्ति या कोई एक पद संविधान नहीं देता। जनता इसे स्वयं को देती है।"
+        },
+        "steps": [
+          { "en": "Doctrine: popular sovereignty.", "hi": "सिद्धांत: जनता की संप्रभुता।" },
+          { "en": "The Constitution is given by the people to themselves; no outside authority grants it.", "hi": "संविधान जनता अपने-आप को देती है; कोई बाहरी सत्ता इसे नहीं देती।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "No outside authority grants the Constitution. The people give it.", "hi": "संविधान कोई बाहरी सत्ता नहीं देती। जनता देती है।" } },
+          { "option_id": "c", "why": { "en": "The Preamble places authority with the people, not with Parliament alone.", "hi": "उद्देशिका अधिकार जनता के पास रखती है, केवल संसद के पास नहीं।" } },
+          { "option_id": "d", "why": { "en": "The Preamble does not say all power rests with the President.", "hi": "उद्देशिका यह नहीं कहती कि सारी शक्ति राष्ट्रपति के पास है।" } }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.polity.preamble-features-sources.preamble-keywords.0015",
+      "type": "mcq_single",
+      "concepts": [
+        { "id": "polity.preamble-features-sources.preamble-keywords.people.origins", "weight": 1 }
+      ],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {
+        "en": "The Preamble word 'Fraternity' is taken from which language?",
+        "hi": "उद्देशिका का शब्द 'Fraternity' (बंधुता) किस भाषा से लिया गया है?"
+      },
+      "options": [
+        { "id": "a", "text": { "en": "Sanskrit", "hi": "संस्कृत" } },
+        { "id": "b", "text": { "en": "Persian", "hi": "फ़ारसी" } },
+        { "id": "c", "text": { "en": "French", "hi": "फ़्रांसीसी" } },
+        { "id": "d", "text": { "en": "Arabic", "hi": "अरबी" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [
+        { "en": "The trio of liberty, equality and fraternity is often linked to one European revolution.", "hi": "स्वतंत्रता, समानता और बंधुता की त्रयी को प्रायः एक यूरोपीय क्रांति से जोड़ा जाता है।" }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The English word 'Fraternity' came into the Preamble from French. The Hindi word 'बंधुता' is the rendering of that idea, not the source.",
+          "hi": "अंग्रेज़ी शब्द 'Fraternity' उद्देशिका में फ़्रांसीसी से आया। हिंदी शब्द 'बंधुता' उस विचार का अनुवाद है, स्रोत नहीं।"
+        },
+        "steps": [
+          { "en": "Fraternity: a French word.", "hi": "Fraternity: फ़्रांसीसी शब्द।" }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          { "option_id": "a", "why": { "en": "The Hindi word 'बंधुता' is Sanskrit-rooted, but the Preamble's word itself is not a Sanskrit borrowing.", "hi": "हिंदी शब्द 'बंधुता' संस्कृत-मूल का है, पर उद्देशिका का शब्द संस्कृत से नहीं लिया गया।" } },
+          { "option_id": "b", "why": { "en": "Persian is not the source of the word.", "hi": "फ़ारसी इस शब्द का स्रोत नहीं है।" } },
+          { "option_id": "d", "why": { "en": "Arabic is not the source of the word.", "hi": "अरबी इस शब्द का स्रोत नहीं है।" } }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    }
+  ]
+}

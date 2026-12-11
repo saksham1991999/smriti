@@ -1,9 +1,7 @@
 import {
   AuthError,
-  DevAuthClient,
   SupabaseAuthClient,
   createNonce,
-  createSupabaseClientForProfile,
   hashParentPin,
   parentGateSteps,
   verifyParentPin,
@@ -16,8 +14,9 @@ import {
 } from '@smriti/app-core';
 import { createStore, type StoreApi } from 'zustand/vanilla';
 
-import { withDevLinkFlag } from '../../auth/devLinkFetch';
-import { createMobileApiClient, type ApiClient } from '../../services/api';
+import { createAuthClient } from '../../auth/client';
+import { type ApiClient } from '@smriti/api-client';
+import { createMobileApiClient } from '../../services/api';
 import type { SmritiApp } from '../../services/app';
 import { experienceFor } from '../little/experience';
 
@@ -76,13 +75,7 @@ export class ParentSession {
     const { env, variant, stores } = app.deps;
     this.secure = stores.secure;
     const scoped = new PrefixedStore(stores.secure, 'parent.');
-    if (env.AUTH_MODE === 'supabase' && env.SUPABASE_URL && env.SUPABASE_ANON_KEY) {
-      this.separateAuth = new SupabaseAuthClient(
-        createSupabaseClientForProfile({ url: env.SUPABASE_URL, anonKey: env.SUPABASE_ANON_KEY, storage: stores.secure, storageKey: `smriti-${variant.id}-parent-auth`, fetch: app.deps.fetch as never }),
-      );
-    } else {
-      this.separateAuth = new DevAuthClient({ baseUrl: env.API_BASE_URL, fetch: withDevLinkFlag(app.deps.fetch), store: scoped, clock: app.deps.clock });
-    }
+    this.separateAuth = createAuthClient(app.deps, { storage: stores.secure, storageKey: `smriti-${variant.id}-parent-auth`, devStore: scoped });
     this.separateApi = createMobileApiClient({
       baseUrl: env.API_BASE_URL,
       fetch: app.deps.fetch,
@@ -132,15 +125,40 @@ export class ParentSession {
   async signIn(dev?: DevIdentity): Promise<SignInResult> {
     if (!this.app.deps.network.isOnline()) return 'offline';
     if (this.mode() === 'own') {
-      const out = await this.app.continueWithGoogle(dev);
+      const existing = this.store.getState().linked ? await this.app.auth.getSession() : null;
+      if (this.store.getState().linked && !existing) return 'error';
+      const out = await this.app.continueWithGoogle(dev, existing?.user.id);
       if (out.status !== 'linked' && out.status !== 'restored') return out.status === 'cancelled' ? 'cancelled' : 'error';
     } else {
+      let parentAuthenticated = false;
       try {
-        const nonce = await createNonce(this.app.deps.crypto);
-        const credential = await this.app.deps.google.signIn(nonce, dev);
-        if (!credential) return 'cancelled';
-        await this.separateAuth.signInWithIdToken(credential);
+        if (this.app.deps.google.kind === 'native' && this.separateAuth instanceof SupabaseAuthClient && this.app.deps.oauthBrowser) {
+          this.app.deps.oauthBrowser.ensureSecureCrypto();
+          const existing = this.store.getState().linked ? await this.separateAuth.getSession() : null;
+          if (this.store.getState().linked && !existing) return 'error';
+          const result = await this.separateAuth.googleOAuth({
+            redirectTo: `${this.app.deps.variant.scheme}://auth/callback`,
+            open: this.app.deps.oauthBrowser.open,
+            link: false,
+            ...(existing ? { expectedUserId: existing.user.id } : {}),
+          });
+          if (result.status === 'cancelled') return 'cancelled';
+          if (result.status !== 'signed_in') return 'error';
+          parentAuthenticated = true;
+        } else {
+          const nonce = await createNonce(this.app.deps.crypto);
+          const credential = await this.app.deps.google.signIn(nonce, dev);
+          if (!credential) return 'cancelled';
+          await this.separateAuth.signInWithIdToken(credential);
+          parentAuthenticated = true;
+        }
+        const [parent, learner] = await Promise.all([this.separateAuth.getSession(), this.app.auth.getSession()]);
+        if (parent && learner && parent.user.id === learner.user.id) {
+          await this.separateAuth.signOut({ scope: 'local' });
+          return 'error';
+        }
       } catch (err) {
+        if (parentAuthenticated) await this.separateAuth.signOut({ scope: 'local' }).catch(() => undefined);
         return err instanceof AuthError && err.code === 'network' ? 'offline' : 'error';
       }
     }
@@ -190,6 +208,12 @@ export class ParentSession {
   private open(entry: 'device' | 'own_account') {
     this.store.setState({ unlocked: true });
     this.app.track('parent_mode_opened', { entry });
+  }
+
+  /** The parent's account id on this phone (their own session, or the separate one), when known. */
+  async parentUserId(): Promise<string | null> {
+    const auth = this.mode() === 'own' ? this.app.auth : this.separateAuth;
+    return (await auth.getSession().catch(() => null))?.user.id ?? null;
   }
 
   /** SET-14 [Exit]: back to the child's view. The parent stays signed in for next time. */

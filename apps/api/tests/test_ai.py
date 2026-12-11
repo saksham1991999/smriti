@@ -98,7 +98,7 @@ async def test_gateway_stream_tts_stt_and_voice() -> None:
     assert "".join(c.delta for c in chunks) == "[fake] hello"
     assert chunks[-1].done
     audio = await gw.tts(feature="mnemonic_audio", text_in="namaste", locale="hi")
-    assert audio.audio.startswith(b"FAKE-AUDIO")
+    assert audio.audio.startswith(b"\xff\xfb")  # an MP3 frame header
     words = await gw.stt(feature="voice_answer", audio=b"...", mime="audio/webm", locale="en")
     assert words.text == "[fake transcript]"
     session = await gw.voice_session(

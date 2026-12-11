@@ -5,7 +5,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useApp, useT, useUiState } from '../../src/services/context';
 import { firstTopicId } from '../../src/services/lessons';
-import { useHaptics } from '../../src/ui/hooks';
+import { useBusy, useHaptics } from '../../src/ui/hooks';
 import { OnboardingFrame } from '../../src/ui/Onboarding';
 
 /** After this long without a tap, the primary button plants and starts in one go (ONB-12). */
@@ -33,16 +33,18 @@ export default function Seed() {
     haptics.success();
     await app.plantSeed();
   };
-  const start = async () => {
-    if (!planted) await app.plantSeed();
-    if (!topicId) {
-      // No lesson on the device (empty seed pack): onboarding goes on and Home offers one later.
-      const s = await app.finishFirstLesson(null);
-      router.replace((s.step === 'first_win' ? '/onboarding/daily-goal' : '/') as Href);
-      return;
-    }
-    router.push({ pathname: '/lesson/[topicId]', params: { topicId, mode: 'onboarding' } });
-  };
+  const [busy, run] = useBusy();
+  const start = () =>
+    run(async () => {
+      if (!planted) await app.plantSeed();
+      if (!topicId) {
+        // No lesson on the device (empty seed pack): onboarding goes on and Home offers one later.
+        const s = await app.finishFirstLesson(null);
+        router.replace((s.step === 'first_win' ? '/onboarding/daily-goal' : '/') as Href);
+        return;
+      }
+      router.push({ pathname: '/lesson/[topicId]', params: { topicId, mode: 'onboarding' } });
+    });
 
   const primary = !planted && fallback ? t('onboarding:ONB-12.fallback_primary_after_12_s') : little ? t('onboarding:ONB-12.little_learner_primary') : t('onboarding:ONB-12.primary_lesson');
   const petLine = planted ? (topic?.minutes ? t('onboarding:ONB-12.pet_line_lesson', { minutes: topic.minutes }) : t('onboarding:ONB-12.pet_line_shared_topic', { topic_title: topic?.name ?? '' })) : undefined;
@@ -52,7 +54,7 @@ export default function Seed() {
       testID="ONB-12"
       back={!planted}
       petLine={petLine}
-      footer={<Button label={primary} disabled={!planted && !fallback} onPress={() => void start()} fullWidth testID="seed-start" />}
+      footer={<Button label={primary} disabled={(!planted && !fallback) || busy} onPress={() => void start()} fullWidth testID="seed-start" />}
     >
       <View style={styles.center}>
         <Text variant="display" heading align="center">

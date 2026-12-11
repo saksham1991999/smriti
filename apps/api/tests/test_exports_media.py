@@ -73,6 +73,30 @@ async def test_progress_report_pdf(client: httpx.AsyncClient, services: AppServi
     assert r.status_code == 404
 
 
+async def test_expired_export_reads_as_expired(
+    client: httpx.AsyncClient, services: AppServices
+) -> None:
+    s = await signed_in(client)
+    r = await client.post(
+        "/v1/exports/pdf", json={"template": "progress_report"}, headers={**s.headers, **key()}
+    )
+    assert r.status_code == 202, r.text
+    export = r.json()
+    assert isinstance(services.jobs, InlineJobQueue)
+    await services.jobs.drain()
+    async with services.db.admin_tx() as session:
+        await session.execute(
+            text("update app.exports set expires_at = now() - interval '1 day' where id = :id"),
+            {"id": export["id"]},
+        )
+    listed = await client.get("/v1/exports", headers=s.headers)
+    assert listed.status_code == 200, listed.text
+    assert [(e["status"], e["url"]) for e in listed.json()["exports"]] == [("expired", None)]
+    got = await client.get(f"/v1/exports/{export['id']}", headers=s.headers)
+    assert got.status_code == 200, got.text
+    assert got.json()["status"] == "expired" and got.json()["url"] is None
+
+
 async def test_book_limit_and_expiry_come_from_flags(
     client: httpx.AsyncClient, services: AppServices
 ) -> None:
@@ -179,8 +203,15 @@ async def test_media_pipeline(services: AppServices) -> None:
         )
 
 
+class UrlOnlyImages:
+    """A gateway stand-in whose image comes back as a URL that cannot be downloaded."""
+
+    async def generate_image(self, **kw: Any) -> ImageResult:
+        return ImageResult(images=[GeneratedImage(url="fake://image/x")], model="stub-image")
+
+
 async def test_media_without_bytes_fails_cleanly(services: AppServices) -> None:
-    assert services.integrations is not None and services.ai is not None
+    assert services.integrations is not None
     rid = await media.create_request(
         services.db,
         ref="img.test.fake",
@@ -190,7 +221,11 @@ async def test_media_without_bytes_fails_cleanly(services: AppServices) -> None:
     )
     async with httpx.AsyncClient() as http:
         res = await media.generate(
-            services.db, services.ai, services.integrations.storage, http, rid
+            services.db,
+            UrlOnlyImages(),  # type: ignore[arg-type]
+            services.integrations.storage,
+            http,
+            rid,
         )
     assert res.status == "failed" and res.error is not None
     async with services.db.admin_tx() as session:

@@ -30,6 +30,8 @@ import {
   type LessonPlan,
   type LessonState,
   type Rating,
+  type RolePlaySlotProps,
+  type SimSlot,
 } from "@smriti/lesson-core";
 import {
   Button,
@@ -46,11 +48,11 @@ import {
   useUI,
 } from "@smriti/ui-native";
 import type { Confidence as UiConfidence, IconName } from "@smriti/tokens/ui";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useRef, useState, type ReactNode } from "react";
 import { ScrollView, StyleSheet, View, type ImageSourcePropType } from "react-native";
 
-import { CardView, type SimCardData, type SimHostApi } from "./cards";
-import { PlayerProvider, sharedKey, usePlayer as usePlayerT, type PlayerContextValue, type Translate } from "./context";
+import { CardView, type SimCardData, type VideoCardData } from "./cards";
+import { PlayerProvider, usePlayer as usePlayerT, type PlayerContextValue, type Translate } from "./context";
 import { canSubmit, initialDraft, QuestionView } from "./questions";
 import { CornerPet } from "./CornerPet";
 import { useNarration } from "./narration";
@@ -77,7 +79,20 @@ export interface LessonPlayerProps {
   online?: boolean;
   /** Next-interval labels for Quick Revision self-rating (from app-core FSRS previews). */
   ratingIntervals?: Record<"again" | "hard" | "good" | "easy", string>;
-  renderSim?: (card: SimCardData, api: SimHostApi) => ReactNode | null;
+  /**
+   * Renders the live sim on a sim card (LES-01.7), or null for the card's static fallback (no sim
+   * here, offline and not cached, failed to load). `slot` is lesson-core's `SimSlot`; the old
+   * `measure` and `skip` names still work.
+   */
+  renderSim?: (card: SimCardData, slot: SimSlot) => ReactNode | null;
+  /** Plays a video card (a YouTube embed in the app). Null or absent keeps the "Needs internet" banner. */
+  renderVideo?: (card: VideoCardData) => ReactNode | null;
+  /**
+   * Hosts AI-21 in place on a role-play card (LES-01.16). Without it, or when it returns null, the
+   * card shows the "Needs internet" banner and [Skip] as before. While it shows, the player's
+   * footer is hidden: the hosted view calls `onComplete` or `onSkip`.
+   */
+  renderRolePlay?: (props: RolePlaySlotProps) => ReactNode;
   onEvent: (e: EventEnvelope) => void;
   /** After each card change: what to save for resume (learn §7.3 rule 1). */
   onProgress?: (p: { lastCardIndex: number; biteId: string | null; bundleVersion: string | null }) => void;
@@ -200,6 +215,17 @@ export function LessonPlayer(props: LessonPlayerProps) {
   const cardsLeft = Math.max(0, total - state.index);
   const shownCard = viewCard ?? card;
   const kind = shownCard?.question ? "question" : (shownCard?.card?.type ?? "explainer");
+  const hosted =
+    // Little learners never get a role play (the server answers 403 roleplay_not_for_age).
+    shownCard?.card?.type === "roleplay" && !readOnly && plan.mode !== "little" && props.renderRolePlay
+      ? (props.renderRolePlay({
+          card: shownCard.card,
+          locale: plan.locale === "hi" ? "hi" : "en",
+          online: props.online ?? true,
+          onComplete: () => act({ type: "next" }),
+          onSkip: () => act({ type: "skip_online" }),
+        }) ?? null)
+      : null;
   const guided = state.phase === "guided" && !readOnly;
   // The guided finish marks the key on option questions (the child taps it); on the rest the
   // inputs show the key and [Continue] submits it (lesson-core shownAnswer).
@@ -232,7 +258,7 @@ export function LessonPlayer(props: LessonPlayerProps) {
                 <View style={styles.kindRow}>
                   <Icon name={KIND_ICON[kind] ?? "BookBookmark"} size={16} color="subjectText" />
                   <Text variant="label" tone="subject" subject={props.subject} style={styles.grow}>
-                    {t(sharedKey(`kind_${kind === "cheat_sheet_ref" ? "cheat_sheet" : kind}`))}
+                    {t(`learn:WEB-02.kind_${kind === "cheat_sheet_ref" ? "cheat_sheet" : kind}` as MessageKey)}
                   </Text>
                   {narration.toggle ? (
                     <IconButton
@@ -263,11 +289,19 @@ export function LessonPlayer(props: LessonPlayerProps) {
                     shown={shown ?? undefined}
                   />
                 ) : shownCard.card ? (
-                  <CardView card={shownCard.card} readOnly={readOnly} pendingTask={state.pendingTask} act={act} renderSim={props.renderSim} />
+                  <CardView
+                    card={shownCard.card}
+                    readOnly={readOnly}
+                    pendingTask={state.pendingTask}
+                    act={act}
+                    renderSim={props.renderSim}
+                    renderVideo={props.renderVideo}
+                    rolePlaySlot={hosted !== null ? <Fragment key={shownCard.key}>{hosted}</Fragment> : undefined}
+                  />
                 ) : null}
                 {readOnly ? (
                   <Text variant="caption" tone="muted">
-                    {t(sharedKey("read_only_note"))}
+                    {t("learn:WEB-02.read_only_note")}
                   </Text>
                 ) : null}
                 {state.phase === "question" && !readOnly && rules.confidenceRow ? (
@@ -341,24 +375,28 @@ export function LessonPlayer(props: LessonPlayerProps) {
           {state.phase === "explain" && card?.question ? <Explain dontKnow={state.outcomes[card.key]?.dontKnow ?? false} question={card.question} /> : null}
         </ScrollView>
 
-        <Footer
-          state={state}
-          readOnly={readOnly}
-          canCheck={canSubmit(shownCard?.question ?? null, draft)}
-          rapidSummary={Boolean(plan.rapid && shownCard?.card?.type === "summary" && state.phase === "card" && !readOnly)}
-          ratingIntervals={props.ratingIntervals}
-          rated={shownCard ? rated[shownCard.key] : undefined}
-          onRate={(r) => {
-            if (!shownCard) return;
-            setRated({ ...rated, [shownCard.key]: RATING[r] });
-            act({ type: "rate", rating: RATING[r] });
-          }}
-          onAction={act}
-          guidedKey={guidedKey}
-          answer={draft}
-          confidence={confidence}
-          t={t}
-        />
+        {/* A hosted role play owns [Continue lesson] and [Skip]. */}
+        {hosted !== null ? null : (
+          <Footer
+            state={state}
+            readOnly={readOnly}
+            canCheck={canSubmit(shownCard?.question ?? null, draft)}
+            rapidSummary={Boolean(plan.rapid && shownCard?.card?.type === "summary" && state.phase === "card" && !readOnly)}
+            ratingIntervals={props.ratingIntervals}
+            rated={shownCard ? rated[shownCard.key] : undefined}
+            onRate={(r) => {
+              if (!shownCard) return;
+              setRated({ ...rated, [shownCard.key]: RATING[r] });
+              act({ type: "rate", rating: RATING[r] });
+            }}
+            onAction={act}
+            onlineOnly={Boolean(shownCard?.onlineOnly)}
+            guidedKey={guidedKey}
+            answer={draft}
+            confidence={confidence}
+            t={t}
+          />
+        )}
       </View>
     </PlayerProvider>
   );
@@ -383,6 +421,7 @@ function Footer({
   rated,
   onRate,
   onAction,
+  onlineOnly,
   guidedKey,
   answer,
   confidence,
@@ -396,6 +435,8 @@ function Footer({
   rated: Rating | undefined;
   onRate: (r: "again" | "hard" | "good" | "easy") => void;
   onAction: (a: LessonAction) => void;
+  /** A video or role-play card this player cannot play: [Continue] records a skip, never a miss. */
+  onlineOnly: boolean;
   /** Guided finish on a question without options: [Continue] submits the shown key. */
   guidedKey: Answer | null;
   answer: Answer | null;
@@ -406,10 +447,10 @@ function Footer({
     return (
       <View style={styles.footerRow}>
         <View style={styles.grow}>
-          <Button variant="secondary" label={t(sharedKey("previous_card_a11y"))} icon="CaretLeft" onPress={() => onAction({ type: "back" })} fullWidth />
+          <Button variant="secondary" label={t("learn:WEB-02.previous_card_a11y")} icon="CaretLeft" onPress={() => onAction({ type: "back" })} fullWidth />
         </View>
         <View style={styles.grow}>
-          <Button label={t(sharedKey("next_card"))} icon="CaretRight" iconPosition="end" onPress={() => onAction({ type: "forward" })} fullWidth testID="lesson-forward" />
+          <Button label={t("learn:WEB-02.next_card")} icon="CaretRight" iconPosition="end" onPress={() => onAction({ type: "forward" })} fullWidth testID="lesson-forward" />
         </View>
       </View>
     );
@@ -421,10 +462,16 @@ function Footer({
           {rapidSummary && ratingIntervals ? <RatingButtons intervals={ratingIntervals} onRate={onRate} /> : null}
           {state.pendingTask ? (
             <Text variant="caption" tone="muted" align="center">
-              {t(sharedKey("task_first"))}
+              {t("learn:WEB-02.task_first")}
             </Text>
           ) : null}
-          <Button label={t("learn:LES-01.continue")} disabled={state.pendingTask || (rapidSummary && !!ratingIntervals && rated === undefined)} onPress={() => onAction({ type: "next" })} fullWidth testID="lesson-continue" />
+          <Button
+            label={t("learn:LES-01.continue")}
+            disabled={state.pendingTask || (rapidSummary && !!ratingIntervals && rated === undefined)}
+            onPress={() => onAction(onlineOnly ? { type: "skip_online" } : { type: "next" })}
+            fullWidth
+            testID="lesson-continue"
+          />
         </View>
       );
     case "question":

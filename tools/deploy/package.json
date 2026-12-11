@@ -7,7 +7,7 @@
   "scripts": {
     "env:check": "node src/env-check.ts",
     "headers": "node src/headers-cli.ts",
-    "test": "node --test test/env-scan.test.ts test/headers.test.ts test/cdn.test.ts test/app-links.test.ts",
+    "test": "node --test test/env-scan.test.ts test/headers.test.ts test/cdn.test.ts test/app-links.test.ts test/workflows.test.ts",
     "typecheck": "tsc --noEmit -p .",
     "lint": "tsc --noEmit -p .",
     "app-links": "node src/app-links-cli.ts"

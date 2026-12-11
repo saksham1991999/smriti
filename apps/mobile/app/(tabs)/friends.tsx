@@ -1,11 +1,11 @@
-import { Banner, Button, Card, Chip, EmptyState, FriendRow, IconButton, LeagueTierBadge, PetLine, Sheet, Spinner, SquadCard, Text, TopBar, useTheme } from '@smriti/ui-native';
+import { Banner, Button, Card, CheerButton, Chip, EmptyState, FriendRow, IconButton, LeagueTierBadge, PetLine, Sheet, Spinner, SquadCard, Text, TopBar, useTheme } from '@smriti/ui-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { router, useFocusEffect, type Href } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { joinLeague, loadOverview, personName, type FriendRow as Friend } from '../../src/features/social/services';
-import { avatarOf, CheerSheet, crestFor, GatePanel, socialKeys, useGate, useLocale } from '../../src/features/social/ui';
+import { joinLeague, loadFeed, loadOverview, personName, react, type FeedItem, type FriendRow as Friend } from '../../src/features/social/services';
+import { avatarOf, CheerSheet, crestFor, GatePanel, SocialToast, socialKeys, useGate, useLocale } from '../../src/features/social/ui';
 import { useApp, useT } from '../../src/services/context';
 import { Screen, Stack } from '../../src/ui/Screen';
 
@@ -22,9 +22,15 @@ export default function Friends() {
       void qc.invalidateQueries({ queryKey: socialKeys.all });
     }, [qc]),
   );
+  const [toast, setToast] = useState<string | null>(null);
   const ok = gate.data?.state === 'ok';
+  // SOC-03 on the first visit (the server's flag clears once that screen has been shown).
+  const first = ok && gate.data?.first_visit === true;
+  useEffect(() => {
+    if (first) router.push('/social/username' as Href);
+  }, [first]);
   return (
-    <Screen testID="SOC-01" edges="top">
+    <Screen testID="SOC-01" edges="top" overlay={<SocialToast tone="error" message={toast} onDismiss={() => setToast(null)} testID="soc01-toast" />}>
       <TopBar
         title={t('tutor_social:SOC-01.title')}
         trailing={
@@ -39,7 +45,7 @@ export default function Friends() {
       {gate.isPending ? <Spinner label={t('tutor_social:SOC-01.title')} /> : null}
       {gate.isError ? <Banner tone="offline" icon="WifiSlash" text={t('tutor_social:SOC-15.offline')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void gate.refetch() }} /> : null}
       {gate.data && !ok ? <GatePanel gate={gate.data} /> : null}
-      {ok ? <Hub /> : null}
+      {ok ? <Hub onToast={setToast} /> : null}
     </Screen>
   );
 }
@@ -64,7 +70,7 @@ function InboxButton() {
   );
 }
 
-function Hub() {
+function Hub({ onToast }: { onToast: (message: string) => void }) {
   const app = useApp();
   const t = useT();
   const locale = useLocale();
@@ -129,6 +135,9 @@ function Hub() {
           {allStudied && pet ? <PetLine pet={{ species: pet.species === 'dog' ? 'dog' : 'cat', mood: 'happy' }} petName={pet.name} text={t('tutor_social:SOC-01.pet_line_all_friends_studied')} /> : null}
         </Stack>
       )}
+
+      {has('league') ? <Button size="sm" variant="ghost" icon="Star" label={t('tutor_social:SOC-01.leaderboards')} onPress={() => router.push('/social/leaderboards' as Href)} testID="soc01-boards" /> : null}
+      {friends.length ? <Activity onToast={onToast} /> : null}
 
       {has('duo') ? (
         <Stack gap={8}>
@@ -203,6 +212,65 @@ function Hub() {
         }}
       />
       {cheer?.person.user_id ? <CheerSheet open onClose={() => setCheer(null)} to={cheer.person.user_id} name={personName(cheer.person, t)} /> : null}
+    </Stack>
+  );
+}
+
+const REACTIONS = [
+  ['clap', 'HandsClapping', 1],
+  ['star', 'Star', 2],
+  ['strong', 'Barbell', 3],
+  ['smile', 'Smiley', 4],
+] as const;
+
+/** SOC-01 friend activity: streak milestones and league promotions, with one preset reaction each. */
+function Activity({ onToast }: { onToast: (message: string) => void }) {
+  const app = useApp();
+  const t = useT();
+  const locale = useLocale();
+  const qc = useQueryClient();
+  const feed = useQuery({ queryKey: ['social', 'feed'], queryFn: () => loadFeed(app) });
+  const tiers = app.flags.get('league.tier_names') as { en: string; hi: string }[] | null;
+  const line = (f: FeedItem): string | null => {
+    const name = personName(f.person, t);
+    if (f.kind === 'streak_milestone') return t('tutor_social:SOC-01.activity_streak', { name, n: Number(f.ref?.split(':')[0] ?? 0) });
+    const tier = Number(/tier:(\d+)/.exec(f.ref ?? '')?.[1] ?? 0);
+    if (f.kind === 'league_promoted' && tiers?.[tier - 1]) return t('tutor_social:SOC-01.activity_promotion', { name, tier_name: tiers[tier - 1]![locale] });
+    // Badge and Duo items need names the feed doesn't carry yet; they are left out.
+    return null;
+  };
+  const items = (feed.data ?? []).map((f) => ({ f, text: line(f) })).filter((x): x is { f: FeedItem; text: string } => x.text !== null);
+  if (!items.length) return null;
+  return (
+    <Stack gap={8}>
+      <Text variant="heading">{t('tutor_social:SOC-01.activity_header')}</Text>
+      {items.map(({ f, text }) => (
+        <Card key={f.id} testID={`soc01-activity-${f.id}`}>
+          <Stack gap={8}>
+            <Text variant="body">{text}</Text>
+            {!f.person.is_self ? (
+              <View style={styles.wrap}>
+                {REACTIONS.map(([r, icon, i]) => (
+                  <CheerButton
+                    key={r}
+                    kind="reaction"
+                    icon={icon}
+                    label={t(`tutor_social:SOC-01.reactions.${i}`)}
+                    count={f.reactions[r] || undefined}
+                    sent={f.mine === r}
+                    disabled={f.mine != null}
+                    onPress={async () => {
+                      await react(app, f.id, r).catch(() => onToast(t('me_money:SET-14.decision_failed')));
+                      await qc.invalidateQueries({ queryKey: ['social', 'feed'] });
+                    }}
+                    testID={`soc01-react-${f.id}-${r}`}
+                  />
+                ))}
+              </View>
+            ) : null}
+          </Stack>
+        </Card>
+      ))}
     </Stack>
   );
 }

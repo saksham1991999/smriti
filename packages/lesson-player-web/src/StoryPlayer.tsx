@@ -23,6 +23,12 @@ export function StoryPlayer(props: StoryPlayerProps) {
   const [s, dispatch] = useClocked<StoryState, StoryAction>(reduceStory, () => reduceStory(initialStory(), { type: "start", plan, now: (props.clock ?? Date.now)() }), props.clock);
   const { reducedMotion } = useUI();
   useCompletion(s.completion, props.onComplete);
+  // [Done] leaves only after the completion above is reported, so the host records it first.
+  const exitOnComplete = useRef(false);
+  useEffect(() => {
+    if (exitOnComplete.current && s.completion) props.onExit("done");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [s.completion]);
 
   const page = plan.pages[s.page]!;
   const narrationSrc = mediaUrl(bundle, page.narration, contentBaseUrl);
@@ -104,8 +110,9 @@ export function StoryPlayer(props: StoryPlayerProps) {
               label={t("learn:LRN-11.done")}
               icon="Check"
               onPress={() => {
+                if (s.completion) return props.onExit("done");
+                exitOnComplete.current = true;
                 dispatch({ type: "done" });
-                props.onExit("done");
               }}
               testID="story-done"
             />

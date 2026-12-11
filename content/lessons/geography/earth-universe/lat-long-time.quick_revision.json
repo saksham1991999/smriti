@@ -1,0 +1,194 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "NOAA Ocean Service: What is latitude?",
+      "url": "https://oceanservice.noaa.gov/facts/latitude.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NOAA Ocean Service: What is longitude?",
+      "url": "https://oceanservice.noaa.gov/facts/longitude.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Indian Standard Time (UTC+05:30, 82°30′E reference longitude near Vindhyachal, Mirzapur district, no DST)",
+      "url": "https://en.wikipedia.org/wiki/Indian_Standard_Time",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Indian time zone (Indian standard meridian passes through Mirzapur, Uttar Pradesh); checked on full page 2026-11-08",
+      "url": "https://www.britannica.com/science/Indian-time-zone",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A (2026-11-08), topic lat-long-time. Facts from facts.md F58101 to F58112; numbers rechecked on NOAA latitude and longitude pages and Wikipedia Indian Standard Time (fetched 2026-11-08). IST reference meridian at Mirzapur also matched by Britannica (full page fetched 2026-11-08). The 4 minute rule is derived: 24 × 60 = 1440 minutes over 360 degrees. The 1 minute of latitude as 1.85 km is derived (111 ÷ 60). Cards use reused video stills from 03-lat-long-time/work/images (A106, A107, A113, A118, A126, A131, A136, A139); no Agnes call. Left out by scope: a second Indian time zone proposal, daylight saving arguments, the 1884 conference politics, Mirzapur or Vindhyachal local history, and any live count of time zones. No video card (no ledger row). Questions, cheat sheet, mnemonics, revision sheet, inventory and fragment are Run B. Media request subject_family uses history because geography is not in the SubjectFamily enum; same as the earlier geography entries. Run B adds the cheat_sheet_ref card (qr:00) for cs.geography.earth-universe.lat-long-time.",
+  "id": "geography.earth-universe.lat-long-time:quick_revision",
+  "topic": "geography.earth-universe.lat-long-time",
+  "mode": "quick_revision",
+  "estimated_minutes": 3,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.earth-universe.lat-long-time.distance.latitude-111",
+    "geography.earth-universe.lat-long-time.distance.longitude-shrinks",
+    "geography.earth-universe.lat-long-time.india.ist-offset",
+    "geography.earth-universe.lat-long-time.india.standard-meridian",
+    "geography.earth-universe.lat-long-time.latitude.definition",
+    "geography.earth-universe.lat-long-time.latitude.special-lines",
+    "geography.earth-universe.lat-long-time.longitude.definition",
+    "geography.earth-universe.lat-long-time.longitude.meridians-meet",
+    "geography.earth-universe.lat-long-time.time.east-ahead",
+    "geography.earth-universe.lat-long-time.time.fifteen-per-hour",
+    "geography.earth-universe.lat-long-time.time.four-minute-rule",
+    "geography.earth-universe.lat-long-time.time.standard-meridian",
+    "geography.earth-universe.lat-long-time.time.zone-width"
+  ],
+  "cards": [
+    {
+      "id": "geography.earth-universe.lat-long-time:qr:00",
+      "type": "cheat_sheet_ref",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.latitude.definition",
+        "geography.earth-universe.lat-long-time.latitude.special-lines",
+        "geography.earth-universe.lat-long-time.longitude.definition",
+        "geography.earth-universe.lat-long-time.longitude.meridians-meet",
+        "geography.earth-universe.lat-long-time.distance.latitude-111",
+        "geography.earth-universe.lat-long-time.distance.longitude-shrinks",
+        "geography.earth-universe.lat-long-time.time.fifteen-per-hour",
+        "geography.earth-universe.lat-long-time.time.four-minute-rule",
+        "geography.earth-universe.lat-long-time.time.east-ahead",
+        "geography.earth-universe.lat-long-time.time.standard-meridian",
+        "geography.earth-universe.lat-long-time.time.zone-width",
+        "geography.earth-universe.lat-long-time.india.standard-meridian",
+        "geography.earth-universe.lat-long-time.india.ist-offset"
+      ],
+      "depth": 1,
+      "sheet": "cs.geography.earth-universe.lat-long-time"
+    },
+    {
+      "id": "geography.earth-universe.lat-long-time:qr:01",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.latitude.definition",
+        "geography.earth-universe.lat-long-time.latitude.special-lines",
+        "geography.earth-universe.lat-long-time.longitude.definition",
+        "geography.earth-universe.lat-long-time.longitude.meridians-meet"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Latitude: north or south of the equator, 0 to 90. Parallels.",
+          "hi": "अक्षांश: भूमध्य रेखा से उत्तर या दक्षिण, 0 से 90। समानांतर।"
+        },
+        {
+          "en": "Tropics: about 23 degrees. Arctic and Antarctic Circles: about 66 degrees.",
+          "hi": "कर्क और मकर रेखा: लगभग 23 डिग्री। आर्कटिक और अंटार्कटिक वृत्त: लगभग 66 डिग्री।"
+        },
+        {
+          "en": "Longitude: east or west of Greenwich, 0 to 180. Meridians meet at the poles.",
+          "hi": "देशांतर: ग्रीनिच से पूर्व या पश्चिम, 0 से 180। देशांतर रेखाएँ ध्रुवों पर मिलती हैं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.lat-long-time:qr:02",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.distance.latitude-111",
+        "geography.earth-universe.lat-long-time.distance.longitude-shrinks",
+        "geography.earth-universe.lat-long-time.time.fifteen-per-hour",
+        "geography.earth-universe.lat-long-time.time.four-minute-rule"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Latitude: 111 km per degree, everywhere.",
+          "hi": "अक्षांश: प्रति डिग्री 111 किमी, हर जगह।"
+        },
+        {
+          "en": "Longitude: 111 km at the equator, 56 km at 60 degrees, 0 at the poles.",
+          "hi": "देशांतर: भूमध्य रेखा पर 111 किमी, 60 डिग्री पर 56 किमी, ध्रुवों पर 0।"
+        },
+        {
+          "en": "15 degrees = 1 hour. 1 degree of longitude = 4 minutes.",
+          "hi": "15 डिग्री = 1 घंटा। देशांतर का 1 डिग्री = 4 मिनट।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.lat-long-time:qr:03",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.time.east-ahead",
+        "geography.earth-universe.lat-long-time.time.standard-meridian",
+        "geography.earth-universe.lat-long-time.time.zone-width",
+        "geography.earth-universe.lat-long-time.india.standard-meridian",
+        "geography.earth-universe.lat-long-time.india.ist-offset"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "East ahead, west behind.",
+          "hi": "पूर्व आगे, पश्चिम पीछे।"
+        },
+        {
+          "en": "One standard meridian gives one clock for the whole country.",
+          "hi": "एक मानक देशांतर पूरे देश के लिए एक घड़ी देता है।"
+        },
+        {
+          "en": "Zones are about 15 degrees wide and follow borders.",
+          "hi": "समय क्षेत्र लगभग 15 डिग्री चौड़े हैं और सीमाओं के अनुसार चलते हैं।"
+        },
+        {
+          "en": "India: 82°30′ E, UTC+05:30, no daylight saving.",
+          "hi": "भारत: 82°30′ पूर्व, UTC+05:30, डेलाइट सेविंग नहीं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.lat-long-time:qr:04",
+      "type": "common_traps",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.distance.latitude-111",
+        "geography.earth-universe.lat-long-time.time.east-ahead"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Quick traps",
+        "hi": "त्वरित गलतियाँ"
+      },
+      "traps": [
+        {
+          "mistake": {
+            "en": "111 km for every degree of longitude.",
+            "hi": "देशांतर के हर डिग्री के लिए 111 किमी।"
+          },
+          "correct": {
+            "en": "Only latitude. Longitude shrinks to 0 at the poles.",
+            "hi": "केवल अक्षांश। देशांतर ध्रुवों पर 0 हो जाता है।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "West is ahead in time.",
+            "hi": "पश्चिम समय में आगे है।"
+          },
+          "correct": {
+            "en": "East is ahead. West is behind.",
+            "hi": "पूर्व आगे है। पश्चिम पीछे है।"
+          }
+        }
+      ]
+    }
+  ]
+}

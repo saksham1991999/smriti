@@ -14,6 +14,17 @@ const U = (dimension: string, factor: number, offset?: number): UnitInfo =>
   offset === undefined ? { dimension, factor } : { dimension, factor, offset };
 
 const TABLE: Record<string, UnitInfo> = {
+  // money (Rs); Indian place names: 1 lakh = 1e5, 1 crore = 1e7
+  Rs: U("money", 1),
+  "₹": U("money", 1),
+  "Rs lakh": U("money", 1e5),
+  "Rs crore": U("money", 1e7),
+  "Rs lakh crore": U("money", 1e12),
+  "₹ crore": U("money", 1e7),
+  "₹ lakh crore": U("money", 1e12),
+  // counts and dimensionless indices
+  persons: U("count", 1),
+  index: U("dimensionless_index", 1),
   // length (m)
   m: U("length", 1),
   km: U("length", 1e3),

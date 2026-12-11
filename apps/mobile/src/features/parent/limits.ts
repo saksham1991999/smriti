@@ -10,10 +10,9 @@ import {
   type TimeLimits,
   type TimeUse,
 } from '@smriti/app-core';
-import type { components } from '@smriti/api-client';
+import { unwrap, type components } from '@smriti/api-client';
 import { createStore, type StoreApi } from 'zustand/vanilla';
 
-import { unwrap } from '../../services/api';
 import type { SmritiApp } from '../../services/app';
 
 export type MyLimits = components['schemas']['MyLimits'];
@@ -54,16 +53,19 @@ export function parentSettingsFrom(l: MyLimits | null): ParentSettings {
 export class DeviceLimits {
   readonly store: StoreApi<DeviceLimitsState> = createStore<DeviceLimitsState>()(() => ({ limits: null, use: null, request: null }));
   private loaded: Promise<void> | null = null;
+  /** Bumped by reset(); a load or refresh that began earlier must not write. */
+  private generation = 0;
 
   constructor(private readonly app: SmritiApp) {}
 
   load(): Promise<void> {
     if (!this.loaded) {
       this.loaded = (async () => {
+        const gen = this.generation;
         const kv = this.app.deps.stores.kv;
         const limits = parse<MyLimits>(await kv.get(LIMITS_KEY));
         const use = parse<TimeUse>(await kv.get(USE_KEY));
-        this.store.setState({ limits, use: timeUseFor(use, this.app.today()), request: limits?.request ?? null });
+        if (gen === this.generation) this.store.setState({ limits, use: timeUseFor(use, this.app.today()), request: limits?.request ?? null });
       })();
     }
     return this.loaded;
@@ -71,23 +73,33 @@ export class DeviceLimits {
 
   /** `GET /v1/me/limits`. Offline keeps the cached answer. */
   async refresh(): Promise<MyLimits | null> {
+    const gen = this.generation;
     await this.load();
     try {
       const limits = await unwrap(this.app.api.GET('/v1/me/limits'));
-      const use = timeUseFor(this.store.getState().use, this.app.today());
+      if (gen !== this.generation) return null;
+      await this.app.deps.stores.kv.set(LIMITS_KEY, JSON.stringify(limits));
       // The server counts synced minutes from every device; the device counts unsynced ones.
-      const merged: TimeUse = {
+      if (gen !== this.generation) return null;
+      await this.updateUse((use) => ({
         ...use,
         usedMinutes: Math.max(use.usedMinutes, limits.minutes_today),
         extraMinutes: Math.max(use.extraMinutes, limits.extra_minutes),
-      };
-      await this.app.deps.stores.kv.set(LIMITS_KEY, JSON.stringify(limits));
-      await this.saveUse(merged);
+      }));
+      if (gen !== this.generation) return null;
       this.store.setState({ limits, request: limits.request ?? null });
       return limits;
     } catch {
       return this.store.getState().limits;
     }
+  }
+
+  /** AUTH-25: the next profile on this phone starts with no limits and no minutes until it refreshes. */
+  async reset(): Promise<void> {
+    this.generation += 1;
+    for (const k of [LIMITS_KEY, USE_KEY]) await this.app.deps.stores.kv.delete(k);
+    this.loaded = null;
+    this.store.setState({ limits: null, use: null, request: null });
   }
 
   timeLimits(): TimeLimits {
@@ -100,8 +112,7 @@ export class DeviceLimits {
 
   /** One more active minute on this device. */
   async addMinutes(minutes: number): Promise<void> {
-    const u = this.use();
-    await this.saveUse({ ...u, usedMinutes: u.usedMinutes + minutes });
+    await this.updateUse((u) => ({ ...u, usedMinutes: u.usedMinutes + minutes }));
   }
 
   state(inActivity: boolean): TimeLimitState {
@@ -121,8 +132,7 @@ export class DeviceLimits {
       const code = (res.error as { code?: string } | undefined)?.code;
       return code === 'declined_today' ? { kind: 'declined_today' } : { kind: 'needs_internet' };
     }
-    const u = this.use();
-    await this.saveUse({ ...u, requestsToday: u.requestsToday + 1 });
+    await this.updateUse((u) => ({ ...u, requestsToday: u.requestsToday + 1 }));
     this.store.setState({ request: res.data });
     this.app.track('time_request_sent', { decision: 'sent' });
     return { kind: 'sent', request: res.data };
@@ -133,15 +143,17 @@ export class DeviceLimits {
     const limits = await this.refresh();
     const req = limits?.request ?? null;
     if (req?.status === 'allowed') {
-      const u = this.use();
-      if (u.extraMinutes < (limits?.extra_minutes ?? 0)) await this.saveUse(grantMoreTime(u, (limits?.extra_minutes ?? 0) - u.extraMinutes));
+      const granted = limits?.extra_minutes ?? 0;
+      if (this.use().extraMinutes < granted) await this.updateUse((u) => (u.extraMinutes < granted ? grantMoreTime(u, granted - u.extraMinutes) : u));
     }
     return req;
   }
 
-  private async saveUse(use: TimeUse): Promise<void> {
-    await this.app.deps.stores.kv.set(USE_KEY, JSON.stringify(use));
+  /** The store changes first, before any await, so overlapping updates each see the last one. */
+  private async updateUse(change: (u: TimeUse) => TimeUse): Promise<void> {
+    const use = change(this.use());
     this.store.setState({ use });
+    await this.app.deps.stores.kv.set(USE_KEY, JSON.stringify(use));
   }
 }
 

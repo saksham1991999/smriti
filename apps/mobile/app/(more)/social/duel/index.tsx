@@ -7,6 +7,7 @@ import { findRandom, leaveRandom, loadFriends, personName, randomState, startDue
 import { avatarOf, useGate } from '../../../../src/features/social/ui';
 import { useApp, useT } from '../../../../src/services/context';
 import { BackHeader, Screen, Stack } from '../../../../src/ui/Screen';
+import { useOnline } from '../../../../src/ui/hooks';
 
 /**
  * SOC-15 (who to play) and SOC-16 for a random match (finding, then Keep looking, Practise solo
@@ -27,22 +28,36 @@ export default function DuelSetup() {
   const friends = useQuery({ queryKey: ['social', 'friends'], queryFn: () => loadFriends(app), enabled: canFriend });
   const count = Number(app.flags.get('duel.question_count') ?? 10);
   const seconds = Number(app.flags.get('duel.question_seconds') ?? 20);
-  const online = app.deps.network.isOnline();
+  const online = useOnline();
   const back = () => (router.canGoBack() ? router.back() : router.replace('/friends' as Href));
 
   const open = (id: string) => router.replace(`/social/duel/${id}` as Href);
 
   useEffect(() => {
     if (queue?.state !== 'waiting' || queue.timed_out) return;
+    // One poll at a time, and none after a match: a slow answer must not open the duel twice.
+    let polling = false;
+    let matched = false;
     const timer = setInterval(() => {
-      void randomState(app).then((q) => {
-        if (q.state === 'matched' && q.duel) {
-          app.track('duel_match_wait', { result: 'found', wait_ms: app.deps.clock() - started.current });
-          open(q.duel.id);
-        } else setQueue(q);
-      });
+      if (polling || matched) return;
+      polling = true;
+      void randomState(app)
+        .then((q) => {
+          if (matched) return;
+          if (q.state === 'matched' && q.duel) {
+            matched = true;
+            clearInterval(timer);
+            app.track('duel_match_wait', { result: 'found', wait_ms: app.deps.clock() - started.current });
+            open(q.duel.id);
+          } else setQueue(q);
+        })
+        .catch(() => undefined)
+        .finally(() => { polling = false; });
     }, 1000);
-    return () => clearInterval(timer);
+    return () => {
+      matched = true;
+      clearInterval(timer);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [app, queue?.state, queue?.timed_out]);
 

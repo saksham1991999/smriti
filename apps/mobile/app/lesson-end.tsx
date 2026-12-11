@@ -5,7 +5,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useApp, useT, useUiState } from '../src/services/context';
 import { BuddyLine } from '../src/ui/Onboarding';
-import { minutesOf } from '../src/ui/hooks';
+import { minutesOf, useOnline } from '../src/ui/hooks';
 import { Screen } from '../src/ui/Screen';
 
 /**
@@ -19,7 +19,7 @@ export default function LessonEnd() {
   const end = useUiState((s) => s.lessonEnd);
   const streak = useAppStore((s) => s.streak);
   const plant = useAppStore((s) => s.plant);
-  const online = app.deps.network.isOnline();
+  const online = useOnline();
   if (!end) return <Redirect href={'/learn' as Href} />;
   const little = app.isLittleLearner();
   const s = end.summary;
@@ -59,7 +59,7 @@ export default function LessonEnd() {
       <View style={styles.tiles}>
         <StatTile style={styles.tile} icon="Lightning" tint value={`+${s.xp}`} label={t('learn:LES-08.stat_labels.1')} testID="end-xp" />
         {s.accuracy !== null ? <StatTile style={styles.tile} icon="CheckCircle" value={`${Math.round(s.accuracy * 100)}%`} label={t('learn:LES-08.stat_labels.2')} testID="end-accuracy" /> : null}
-        <StatTile style={styles.tile} icon="Timer" value={app.tPending('learn:WEB-01.minutes', { n: minutesOf(s.msTotal) })} label={t('learn:LES-08.stat_labels.3')} />
+        <StatTile style={styles.tile} icon="Timer" value={app.t('learn:WEB-01.minutes', { n: minutesOf(s.msTotal) })} label={t('learn:LES-08.stat_labels.3')} />
       </View>
       <View style={styles.row}>
         <PlantView stage={plant?.stage ?? 'sprout'} health={plant?.health ?? 'thriving'} size={72} decorative />

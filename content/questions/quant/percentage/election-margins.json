@@ -1,0 +1,1495 @@
+{
+ "schema": "questions@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:question-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "15 single-answer MCQs. Answers rotate across a to d. Facts rows F036 to F039; the margin rule is checked by hand.",
+ "topic": "quant.percentage.election-margins",
+ "questions": [
+  {
+   "id": "q.quant.percentage.election-margins.0001",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.election-margins.winning-margin.winning-margin",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "The winner has 55% of the valid votes and wins by 3,000 votes. How many valid votes were cast?",
+    "hi": "विजेता को वैध मतों का 55% मिलता है और वह 3,000 मतों से जीतता है। कितने वैध मत पड़े?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "30,000",
+      "hi": "30,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "27,500",
+      "hi": "27,500"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "33,000",
+      "hi": "33,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "25,000",
+      "hi": "25,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "First find the margin percent.",
+     "hi": "पहले अंतर का प्रतिशत निकालें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "The margin is 10% of valid votes. 3,000 ÷ 0.10 = 30,000.",
+     "hi": "अंतर वैध मतों का 10% है। 3,000 ÷ 0.10 = 30,000।"
+    },
+    "steps": [
+     {
+      "en": "2 × 55 - 100 = 10%.",
+      "hi": "2 × 55 - 100 = 10%।"
+     },
+     {
+      "en": "3,000 ÷ 0.10 = 30,000.",
+      "hi": "3,000 ÷ 0.10 = 30,000।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "27,500 uses 55% of 50,000, which uses polled votes as base.",
+       "hi": "27,500, 50,000 का 55% है, जो पड़े मतों को आधार लेता है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "33,000 is 30,000 plus 3,000, which treats the margin as an extra.",
+       "hi": "33,000 = 30,000 + 3,000, जो अंतर को अतिरिक्त मानता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 90,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.election-margins.0002",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.election-margins.valid-votes.valid-votes-base",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Valid votes are 25,000. Candidate A gets 60% and B gets 40%. What is A's winning margin?",
+    "hi": "वैध मत 25,000 हैं। उम्मीदवार A को 60% और B को 40% मिलता है। A का जीत का अंतर क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "2,500",
+      "hi": "2,500"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "5,000",
+      "hi": "5,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "10,000",
+      "hi": "10,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "6,000",
+      "hi": "6,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Subtract the shares, then take that percent of valid votes.",
+     "hi": "हिस्से घटाएँ, फिर वैध मतों का वह प्रतिशत लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "The margin is 20% of 25,000 = 5,000.",
+     "hi": "अंतर 25,000 का 20% = 5,000 है।"
+    },
+    "steps": [
+     {
+      "en": "60% - 40% = 20% of valid votes.",
+      "hi": "60% - 40% = वैध मतों का 20%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "2,500 uses 10% of valid votes.",
+       "hi": "2,500, वैध मतों का 10% है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "10,000 uses 40% of valid votes.",
+       "hi": "10,000, वैध मतों का 40% है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.election-margins.0003",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.election-margins.valid-votes.valid-votes-base",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A poll has 50,000 votes polled and 10,000 invalid votes. How many valid votes are there?",
+    "hi": "एक चुनाव में 50,000 मत पड़े और 10,000 अवैध मत हैं। कितने वैध मत हैं?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "50,000",
+      "hi": "50,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "60,000",
+      "hi": "60,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "40,000",
+      "hi": "40,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "45,000",
+      "hi": "45,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Valid + invalid = polled.",
+     "hi": "वैध + अवैध = पड़े।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Valid = polled - invalid = 50,000 - 10,000 = 40,000.",
+     "hi": "वैध = पड़े - अवैध = 50,000 - 10,000 = 40,000।"
+    },
+    "steps": [
+     {
+      "en": "Subtract invalid votes from votes polled.",
+      "hi": "पड़े मतों में से अवैध मत घटाएँ।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "50,000 is the votes polled, not the valid votes.",
+       "hi": "50,000 पड़े मत हैं, वैध मत नहीं।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "60,000 adds the invalid votes.",
+       "hi": "60,000 में अवैध मत जोड़े गए हैं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 45,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.election-margins.0004",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.election-margins.winning-margin.winning-margin",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Valid votes are 20,000. The winner has 52%. What is the margin in votes?",
+    "hi": "वैध मत 20,000 हैं। विजेता के पास 52% है। मतों में अंतर क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "400",
+      "hi": "400"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "1,000",
+      "hi": "1,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "2,000",
+      "hi": "2,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "800",
+      "hi": "800"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use the margin percent on valid votes.",
+     "hi": "वैध मतों पर अंतर का प्रतिशत लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "2 × 52 - 100 = 4%. 4% of 20,000 = 800.",
+     "hi": "2 × 52 - 100 = 4%। 20,000 का 4% = 800।"
+    },
+    "steps": [
+     {
+      "en": "The loser has 48%, so 52 - 48 = 4%.",
+      "hi": "हारने वाले के पास 48% है, अतः 52 - 48 = 4%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "400 is 2% of 20,000.",
+       "hi": "400, 20,000 का 2% है।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "2,000 is 10% of 20,000.",
+       "hi": "2,000, 20,000 का 10% है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.election-margins.0005",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.election-margins.winning-margin.winning-margin",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Valid votes are 40,000. The winner has 55%. The loser has 45%. What is the margin?",
+    "hi": "वैध मत 40,000 हैं। विजेता के पास 55% और हारने वाले के पास 45% है। अंतर क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "3,000",
+      "hi": "3,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "4,000",
+      "hi": "4,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "2,000",
+      "hi": "2,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "5,000",
+      "hi": "5,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Subtract the shares first.",
+     "hi": "पहले हिस्से घटाएँ।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "55% - 45% = 10% of 40,000 = 4,000.",
+     "hi": "55% - 45% = 40,000 का 10% = 4,000।"
+    },
+    "steps": [
+     {
+      "en": "Winner 22,000 and loser 18,000 give 4,000.",
+      "hi": "विजेता 22,000 और हारने वाला 18,000, अतः 4,000।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "3,000 is 7.5% of 40,000.",
+       "hi": "3,000, 40,000 का 7.5% है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "2,000 is 5% of 40,000.",
+       "hi": "2,000, 40,000 का 5% है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 45,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.election-margins.0006",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.election-margins.valid-votes.valid-votes-base",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A candidate gets 30% of the valid votes. Valid votes are 90,000. How many votes does the candidate get?",
+    "hi": "एक उम्मीदवार को वैध मतों का 30% मिलता है। वैध मत 90,000 हैं। उसे कितने मत मिलते हैं?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "30,000",
+      "hi": "30,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "9,000",
+      "hi": "9,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "27,000",
+      "hi": "27,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "63,000",
+      "hi": "63,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply valid votes by the share.",
+     "hi": "वैध मतों को हिस्से से गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "30% of 90,000 = 27,000.",
+     "hi": "90,000 का 30% = 27,000।"
+    },
+    "steps": [
+     {
+      "en": "0.3 × 90,000 = 27,000.",
+      "hi": "0.3 × 90,000 = 27,000।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "30,000 takes 30% of 1,00,000.",
+       "hi": "30,000, 1,00,000 का 30% है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "9,000 is 10% of 90,000.",
+       "hi": "9,000, 90,000 का 10% है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 45,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.election-margins.0007",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.election-margins.valid-votes.valid-votes-base",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Polled votes are 80,000. Invalid votes are 5,000. How many valid votes are there?",
+    "hi": "पड़े मत 80,000 हैं। अवैध मत 5,000 हैं। कितने वैध मत हैं?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "80,000",
+      "hi": "80,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "85,000",
+      "hi": "85,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "73,000",
+      "hi": "73,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "75,000",
+      "hi": "75,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Subtract the invalid votes.",
+     "hi": "अवैध मत घटाएँ।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Valid = 80,000 - 5,000 = 75,000.",
+     "hi": "वैध = 80,000 - 5,000 = 75,000।"
+    },
+    "steps": [
+     {
+      "en": "Valid = polled minus invalid.",
+      "hi": "वैध = पड़े मत में से अवैध मत घटाएँ।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "80,000 is the polled votes.",
+       "hi": "80,000 पड़े मत हैं।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "85,000 adds the invalid votes.",
+       "hi": "85,000 में अवैध मत जोड़े गए हैं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 45,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.election-margins.0008",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.election-margins.winning-margin.winning-margin",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Valid votes are 30,000. The winner has 58%. What is the margin in votes?",
+    "hi": "वैध मत 30,000 हैं। विजेता के पास 58% है। मतों में अंतर क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "4,800",
+      "hi": "4,800"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "6,000",
+      "hi": "6,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "3,000",
+      "hi": "3,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "2,400",
+      "hi": "2,400"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use 2 × winner's percent - 100.",
+     "hi": "2 × विजेता का प्रतिशत - 100 लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "2 × 58 - 100 = 16%. 16% of 30,000 = 4,800.",
+     "hi": "2 × 58 - 100 = 16%। 30,000 का 16% = 4,800।"
+    },
+    "steps": [
+     {
+      "en": "58 - 42 = 16% of valid votes.",
+      "hi": "58 - 42 = वैध मतों का 16%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "6,000 is 20% of 30,000.",
+       "hi": "6,000, 30,000 का 20% है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "3,000 is 10% of 30,000.",
+       "hi": "3,000, 30,000 का 10% है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.election-margins.0009",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.election-margins.valid-votes.valid-votes-base",
+     "weight": 1
+    }
+   ],
+   "depth": 3,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A winner has 51% of valid votes and wins by 1,000. How many valid votes were cast?",
+    "hi": "विजेता को वैध मतों का 51% मिलता है और वह 1,000 मतों से जीतता है। कितने वैध मत पड़े?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "40,000",
+      "hi": "40,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "25,000",
+      "hi": "25,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "50,000",
+      "hi": "50,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "60,000",
+      "hi": "60,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Divide the margin by its percent.",
+     "hi": "अंतर को उसके प्रतिशत से भाग दें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Margin percent = 2 × 51 - 100 = 2%. Valid = 1,000 ÷ 0.02 = 50,000.",
+     "hi": "अंतर प्रतिशत = 2 × 51 - 100 = 2%। वैध = 1,000 ÷ 0.02 = 50,000।"
+    },
+    "steps": [
+     {
+      "en": "2% of valid votes is 1,000.",
+      "hi": "वैध मतों का 2%, 1,000 है।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "40,000 gives a margin of 800, not 1,000.",
+       "hi": "40,000 पर अंतर 800 आता है, 1,000 नहीं।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "25,000 gives a margin of 500.",
+       "hi": "25,000 पर अंतर 500 आता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 120,
+   "difficulty_estimate": "hard",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.election-margins.0010",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.election-margins.valid-votes.valid-votes-base",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Turnout is 70% of 1,00,000 voters. 5% of votes polled are invalid. How many votes are valid?",
+    "hi": "1,00,000 मतदाताओं में से 70% मतदान करते हैं। पड़े मतों में 5% अवैध हैं। कितने मत वैध हैं?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "70,000",
+      "hi": "70,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "63,000",
+      "hi": "63,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "67,000",
+      "hi": "67,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "66,500",
+      "hi": "66,500"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Apply the invalid share to polled votes, not to all voters.",
+     "hi": "अवैध हिस्सा पड़े मतों पर लगाएँ, सभी मतदाताओं पर नहीं।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Polled = 70,000. Invalid = 5% of 70,000 = 3,500. Valid = 66,500.",
+     "hi": "पड़े = 70,000। अवैध = 70,000 का 5% = 3,500। वैध = 66,500।"
+    },
+    "steps": [
+     {
+      "en": "0.95 × 70,000 = 66,500.",
+      "hi": "0.95 × 70,000 = 66,500।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "70,000 ignores the invalid votes.",
+       "hi": "70,000 अवैध मतों को छोड़ता है।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "63,000 takes 10% of 70,000 as invalid.",
+       "hi": "63,000 में 70,000 का 10% अवैध लिया गया है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 90,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.election-margins.0011",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.election-margins.valid-votes.valid-votes-base",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A candidate gets 60% of valid votes. Valid votes are 10,000. Invalid votes are 2,000. How many votes did the other candidate get?",
+    "hi": "एक उम्मीदवार को वैध मतों का 60% मिलता है। वैध मत 10,000 हैं और अवैध मत 2,000 हैं। दूसरे उम्मीदवार को कितने मत मिले?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "4,000",
+      "hi": "4,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "6,000",
+      "hi": "6,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "2,000",
+      "hi": "2,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "5,000",
+      "hi": "5,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use the remaining share of valid votes.",
+     "hi": "वैध मतों का शेष हिस्सा लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Other candidate has 40% of valid votes: 0.4 × 10,000 = 4,000.",
+     "hi": "दूसरे उम्मीदवार को वैध मतों का 40% मिला: 0.4 × 10,000 = 4,000।"
+    },
+    "steps": [
+     {
+      "en": "100 - 60 = 40%.",
+      "hi": "100 - 60 = 40%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "6,000 takes 60% of 10,000.",
+       "hi": "6,000, 10,000 का 60% है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "2,000 is the invalid votes.",
+       "hi": "2,000 अवैध मत हैं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.election-margins.0012",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.election-margins.valid-votes.valid-votes-base",
+     "weight": 1
+    }
+   ],
+   "depth": 1,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A candidate gets 30% of valid votes. Valid votes are 90,000. What is the candidate's count?",
+    "hi": "एक उम्मीदवार को वैध मतों का 30% मिलता है। वैध मत 90,000 हैं। उसके मत क्या हैं?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "30,000",
+      "hi": "30,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "27,000",
+      "hi": "27,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "9,000",
+      "hi": "9,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "63,000",
+      "hi": "63,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply valid votes by 0.30.",
+     "hi": "वैध मतों को 0.30 से गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "0.30 × 90,000 = 27,000.",
+     "hi": "0.30 × 90,000 = 27,000।"
+    },
+    "steps": [
+     {
+      "en": "0.30 × 90,000 = 27,000.",
+      "hi": "0.30 × 90,000 = 27,000।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "30,000 takes 30% of 1,00,000.",
+       "hi": "30,000, 1,00,000 का 30% है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "9,000 is 10% of 90,000.",
+       "hi": "9,000, 90,000 का 10% है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 45,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.election-margins.0013",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.election-margins.winning-margin.winning-margin",
+     "weight": 1
+    }
+   ],
+   "depth": 3,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "The margin is 2,400 when the winner has 54% of valid votes. How many valid votes were cast?",
+    "hi": "जब विजेता के पास वैध मतों का 54% है, तब अंतर 2,400 है। कितने वैध मत पड़े?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "24,000",
+      "hi": "24,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "28,800",
+      "hi": "28,800"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "32,000",
+      "hi": "32,000"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "30,000",
+      "hi": "30,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Find the margin percent first.",
+     "hi": "पहले अंतर का प्रतिशत निकालें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Margin percent = 2 × 54 - 100 = 8%. Valid = 2,400 ÷ 0.08 = 30,000.",
+     "hi": "अंतर प्रतिशत = 2 × 54 - 100 = 8%। वैध = 2,400 ÷ 0.08 = 30,000।"
+    },
+    "steps": [
+     {
+      "en": "8% of valid votes is 2,400.",
+      "hi": "वैध मतों का 8%, 2,400 है।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "24,000 treats the margin as 10% of valid votes.",
+       "hi": "24,000 में अंतर को वैध मतों का 10% माना गया है।"
+      }
+     },
+     {
+      "option_id": "c",
+      "why": {
+       "en": "28,800 is 2,400 × 12.",
+       "hi": "28,800, 2,400 × 12 है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 120,
+   "difficulty_estimate": "hard",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.election-margins.0014",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.election-margins.winning-margin.winning-margin",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Valid votes are 25,000. The winner has 58%. How many votes did the winner get?",
+    "hi": "वैध मत 25,000 हैं। विजेता के पास 58% है। विजेता को कितने मत मिले?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "14,500",
+      "hi": "14,500"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "12,500",
+      "hi": "12,500"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "10,500",
+      "hi": "10,500"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "15,000",
+      "hi": "15,000"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply valid votes by the share.",
+     "hi": "वैध मतों को हिस्से से गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "0.58 × 25,000 = 14,500.",
+     "hi": "0.58 × 25,000 = 14,500।"
+    },
+    "steps": [
+     {
+      "en": "58% of 25,000 = 14,500.",
+      "hi": "25,000 का 58% = 14,500।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "12,500 is 50% of 25,000.",
+       "hi": "12,500, 25,000 का 50% है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "10,500 is 42% of 25,000, the loser's share.",
+       "hi": "10,500, 25,000 का 42% है, जो हारने वाले का हिस्सा है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.election-margins.0015",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.election-margins.winning-margin.winning-margin",
+     "weight": 1
+    }
+   ],
+   "depth": 3,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Polled votes are 90,000 and 10% are invalid. The winner has 60% of valid votes. What is the margin?",
+    "hi": "पड़े मत 90,000 हैं और 10% अवैध हैं। विजेता के पास वैध मतों का 60% है। अंतर क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "20,000",
+      "hi": "20,000"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "12,000",
+      "hi": "12,000"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "16,200",
+      "hi": "16,200"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "8,100",
+      "hi": "8,100"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Find valid votes, then take the margin percent.",
+     "hi": "पहले वैध मत निकालें, फिर अंतर का प्रतिशत लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Valid = 81,000. Margin percent = 2 × 60 - 100 = 20%. Margin = 0.20 × 81,000 = 16,200.",
+     "hi": "वैध = 81,000। अंतर प्रतिशत = 2 × 60 - 100 = 20%। अंतर = 0.20 × 81,000 = 16,200।"
+    },
+    "steps": [
+     {
+      "en": "Valid = 90,000 - 9,000 = 81,000.",
+      "hi": "वैध = 90,000 - 9,000 = 81,000।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "20,000 takes 20% of 1,00,000.",
+       "hi": "20,000, 1,00,000 का 20% है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "8,100 is 10% of 81,000.",
+       "hi": "8,100, 81,000 का 10% है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 120,
+   "difficulty_estimate": "hard",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  }
+ ]
+}

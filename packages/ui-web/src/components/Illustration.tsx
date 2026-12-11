@@ -7,7 +7,9 @@ import {
   type PetViewContract,
   type PlantViewContract,
 } from "@smriti/tokens/ui";
+import { icon3dFromIllustration } from "@smriti/tokens/ui";
 import { useUI } from "../provider";
+import { Icon3D } from "./Icon3D";
 import { cx } from "../util";
 
 export interface IllustrationProps extends IllustrationContract {
@@ -20,7 +22,18 @@ export interface IllustrationProps extends IllustrationContract {
  * names if the file is missing, and shows the P6 placeholder tile (subject tint) while loading.
  * Never draw art here: every image comes from skills/visual-director.
  */
-export function Illustration({ name, fallback, alt, decorative, width, height, fit = "contain", dimmed, className, style, testID }: IllustrationProps) {
+export function Illustration(props: IllustrationProps) {
+  // A finished 3D icon plays its loop (tools/icon3d); every other name is a still Agnes image.
+  const { altFor } = useUI();
+  const three = icon3dFromIllustration(props.name);
+  if (three) {
+    const size = props.width ?? props.height ?? 96;
+    return <Icon3D name={three} size={size} label={props.decorative ? undefined : (props.alt ?? altFor(props.name))} className={props.className} testID={props.testID} />;
+  }
+  return <IllustrationImage {...props} />;
+}
+
+function IllustrationImage({ name, fallback, alt, decorative, width, height, fit = "contain", dimmed, className, style, testID }: IllustrationProps) {
   const { assetUrl, altFor, t } = useUI();
   const chainKey = [name, ...(fallback ?? [])].join("|");
   const chain = useMemo(() => chainKey.split("|"), [chainKey]);

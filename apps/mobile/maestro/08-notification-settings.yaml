@@ -1,0 +1,26 @@
+# A guest changes the daily reminder from settings using the fake API.
+appId: ${APP_ID}
+name: Notification settings
+---
+- runFlow: subflows/onboard-guest.yaml
+- tapOn:
+    id: tab-bar-me
+- scrollUntilVisible:
+    element:
+      id: me-settings
+    direction: DOWN
+    centerElement: true
+- tapOn:
+    id: me-settings
+- tapOn:
+    id: set-notifications
+- assertVisible:
+    id: SET-03
+- assertNotVisible:
+    id: notify-error
+- tapOn:
+    id: notify-time
+- tapOn: After school 5 PM
+- tapOn:
+    id: notify-time-save
+- assertVisible: '.*17:00.*'

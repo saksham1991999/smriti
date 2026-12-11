@@ -10,7 +10,8 @@ import { activityByDay, localDate, type HttpResponse, type WireEvent } from '@sm
 import type { components } from '@smriti/api-client';
 
 import type { FeatureContext, FeatureModule, FeatureRequest } from './features';
-import { json, raw, type FakeUser } from './server';
+import { json, raw } from './http';
+import type { FakeUser } from './server';
 
 type S = components['schemas'];
 type Feature = NonNullable<S['Gate']['features']>[number];
@@ -89,6 +90,8 @@ export class SocialFakes implements FeatureModule {
   readonly decks: FakeSharedDeck[] = [];
   /** Minors whose guardian said yes to social features (stands in for SET-18 consent). */
   readonly consent = new Set<string>();
+  /** Whether a minor has a guardian request waiting (set by ./guardian, the API reads the same row). */
+  consentPending: (userId: string) => boolean = () => false;
   readonly joinedLeague = new Set<string>();
   readonly handles = new Map<string, string>();
   /** Duel questions; a test or demo fills these from the device's bundles. */
@@ -134,6 +137,12 @@ export class SocialFakes implements FeatureModule {
   acceptDuelAs(userId: string, duelId: string): void {
     const d = this.duels.get(duelId);
     if (d && d.status === 'pending' && d.players.some((p) => p.userId === userId && p.role === 'opponent')) this.goLive(d);
+  }
+
+  /** `from` sends `to` a live friend-duel invite (the SOC-20 banner's pending row). */
+  challengeAs(from: string, to: string): FakeDuel | null {
+    if (!this.friendsOf(from).has(to) || !this.questions.length) return null;
+    return this.newDuel(from, to, 'friend', '');
   }
 
   /** The key of the duel's current question (tests answer right or wrong on purpose). */
@@ -274,7 +283,7 @@ export class SocialFakes implements FeatureModule {
     if (u.isAnonymous) return { ...base, state: 'guest', features: [] };
     if (!band) return { ...base, state: 'age_unknown', features: [] };
     if (band === 'u10') return { ...base, state: 'little_learner', features: [] };
-    if (band !== '18p' && !this.consent.has(u.id)) return { ...base, state: 'minor_no_consent', features: [] };
+    if (band !== '18p' && !this.consent.has(u.id)) return { ...base, state: this.consentPending(u.id) ? 'consent_pending' : 'minor_no_consent', features: [] };
     // Under 13s get friends, friend duels and cheers only (R46).
     const features = band === '10_12' ? ALL_FEATURES.filter((f) => f === 'friends' || f === 'friend_duel' || f === 'cheer') : ALL_FEATURES;
     return { ...base, state: 'ok', features };
@@ -477,6 +486,28 @@ export class SocialFakes implements FeatureModule {
 
   // ── Duels ─────────────────────────────────────────────────────────────────────────
 
+  /** `GET /v1/duels`: my recent duels, newest first (the SOC-20 banner polls it for a live invite). */
+  private duelList(u: FakeUser): S['DuelListItem'][] {
+    const out: S['DuelListItem'][] = [];
+    for (const d of this.duels.values()) {
+      const me = d.players.find((x) => x.userId === u.id);
+      if (!me || d.relation === 'solo') continue;
+      const them = d.players.find((x) => x.userId !== u.id);
+      out.push({
+        id: d.id,
+        code: null,
+        mode: d.mode,
+        relation: d.relation,
+        status: d.status,
+        opponent: them ? this.person(u, them.userId) : null,
+        created_at: new Date(d.createdAt).toISOString(),
+        winner: d.status === 'finished' || d.status === 'abandoned' ? (d.winner === null ? 'draw' : d.winner === u.id ? 'me' : 'them') : null,
+        my_turn: d.status === 'pending' && me.role === 'opponent',
+      });
+    }
+    return out.sort((a, b) => b.created_at.localeCompare(a.created_at));
+  }
+
   private duelRoute(req: FeatureRequest): HttpResponse | null {
     const { method: m, path: p, user: u, body } = req;
     if (p === '/v1/duels/random') {
@@ -507,7 +538,7 @@ export class SocialFakes implements FeatureModule {
       if (!this.friendsOf(u.id).has(opp)) return json(403, { code: 'not_friends' });
       return json(201, this.duelState(u, this.newDuel(u.id, opp, 'friend', String(body.exam_profile_id ?? ''))));
     }
-    if (m === 'GET' && p === '/v1/duels') return json(200, []);
+    if (m === 'GET' && p === '/v1/duels') return json(200, this.duelList(u));
     const r = /^\/v1\/duels\/([^/]+)(?:\/(accept|decline|answers|leave|async|events))?$/.exec(p);
     const d = r ? this.duels.get(r[1]!) : undefined;
     const me = d?.players.find((x) => x.userId === u.id);

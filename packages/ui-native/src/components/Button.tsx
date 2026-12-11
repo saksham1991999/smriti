@@ -37,7 +37,7 @@ export interface ButtonProps extends ButtonContract {
   style?: StyleProp<ViewStyle>;
 }
 
-/** DESIGN.md §5 Button: primary (filled, glow), secondary, ghost, destructive; 56 or 40 tall. */
+/** DESIGN.md §5 Button: primary (filled, tight fill-tinted shadow), secondary, ghost, destructive; 56 or 40 tall. */
 export function Button({ label, variant = "primary", size = "lg", icon, iconPosition = "start", loading, disabled, fullWidth, onPress, accessibilityLabel, testID, style }: ButtonProps) {
   const theme = useTheme();
   const { t } = useUI();
@@ -110,7 +110,7 @@ export function IconButton({ icon, label, variant = "plain", weight = "bold", di
       hitSlop={hitSlopFor(size, size)}
       style={[
         { width: size, height: size, borderRadius: size / 2, backgroundColor: bg, alignItems: "center", justifyContent: "center" },
-        variant === "filled" ? theme.shadow.card : variant === "primary" ? theme.shadow.raised : null,
+        variant === "filled" ? theme.shadow.card : variant === "primary" ? theme.shadow.cta : null,
         style,
       ]}
       pressedStyle={variant === "plain" ? { backgroundColor: c.surfaceSunken } : undefined}

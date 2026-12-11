@@ -1,0 +1,499 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 3 Money and Banking",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI, Handbook of Statistics on Indian Economy (money stock measures); RBI currency management pages",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (money, legal tender, M3 stems)",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "id": "economy.money-banking-institutions.money-functions-types:deep_dive",
+  "topic": "economy.money-banking-institutions.money-functions-types",
+  "mode": "deep_dive",
+  "estimated_minutes": 45,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.money-banking-institutions.money-functions-types.functions.barter-problem",
+    "economy.money-banking-institutions.money-functions-types.functions.four-functions",
+    "economy.money-banking-institutions.money-functions-types.types.money-types",
+    "economy.money-banking-institutions.money-functions-types.types.legal-tender",
+    "economy.money-banking-institutions.money-functions-types.types.near-money-and-digital",
+    "economy.money-banking-institutions.money-functions-types.issue.currency-issue",
+    "economy.money-banking-institutions.money-functions-types.issue.demonetisation-2000-notes",
+    "economy.money-banking-institutions.money-functions-types.supply.money-measures",
+    "economy.money-banking-institutions.money-functions-types.supply.reserve-money",
+    "economy.money-banking-institutions.money-functions-types.supply.gresham-law"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Functions of money",
+        "hi": "मुद्रा के कार्य"
+      },
+      "subtopic": "economy.money-banking-institutions.money-functions-types.functions",
+      "card_ids": [
+        "economy.money-banking-institutions.money-functions-types:dd:01",
+        "economy.money-banking-institutions.money-functions-types:dd:02",
+        "economy.money-banking-institutions.money-functions-types:dd:03",
+        "economy.money-banking-institutions.money-functions-types:dd:04",
+        "economy.money-banking-institutions.money-functions-types:dd:05"
+      ],
+      "estimated_minutes": 13
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Types of money",
+        "hi": "मुद्रा के प्रकार"
+      },
+      "subtopic": "economy.money-banking-institutions.money-functions-types.types",
+      "card_ids": [
+        "economy.money-banking-institutions.money-functions-types:dd:06",
+        "economy.money-banking-institutions.money-functions-types:dd:07",
+        "economy.money-banking-institutions.money-functions-types:dd:08"
+      ],
+      "estimated_minutes": 9
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Who issues money",
+        "hi": "मुद्रा कौन जारी करता है"
+      },
+      "subtopic": "economy.money-banking-institutions.money-functions-types.issue",
+      "card_ids": [
+        "economy.money-banking-institutions.money-functions-types:dd:09",
+        "economy.money-banking-institutions.money-functions-types:dd:10",
+        "economy.money-banking-institutions.money-functions-types:dd:11"
+      ],
+      "estimated_minutes": 8
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Money supply",
+        "hi": "मुद्रा आपूर्ति"
+      },
+      "subtopic": "economy.money-banking-institutions.money-functions-types.supply",
+      "card_ids": [
+        "economy.money-banking-institutions.money-functions-types:dd:12",
+        "economy.money-banking-institutions.money-functions-types:dd:13",
+        "economy.money-banking-institutions.money-functions-types:dd:14",
+        "economy.money-banking-institutions.money-functions-types:dd:15",
+        "economy.money-banking-institutions.money-functions-types:dd:16"
+      ],
+      "estimated_minutes": 13
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "Money supply",
+        "hi": "मुद्रा आपूर्ति"
+      },
+      "subtopic": "economy.money-banking-institutions.money-functions-types.supply",
+      "card_ids": [
+        "economy.money-banking-institutions.money-functions-types:dd:17"
+      ],
+      "estimated_minutes": 2
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:01",
+      "type": "story",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.functions.barter-problem"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Two farmers, one problem",
+        "hi": "दो किसान, एक समस्या"
+      },
+      "body": {
+        "en": "A potter wants grain. The farmer wants a pot, but only next month. Neither can pay the other at once. Trade stops.\n\nThis is the problem that money solves.",
+        "hi": "एक कुम्हार को अनाज चाहिए। किसान को घड़ा चाहिए, पर अगले महीने। दोनों तुरंत एक-दूसरे को भुगतान नहीं कर सकते। व्यापार रुक जाता है।\n\nयही वह समस्या है जिसे मुद्रा हल करती है।"
+      },
+      "media": "img.money-banking-institutions.mft-barter"
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.functions.barter-problem"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Why barter fails",
+        "hi": "वस्तु-विनिमय क्यों असफल होता है"
+      },
+      "body": {
+        "en": "Barter is goods for goods. It needs a double coincidence of wants: each person must have what the other wants, at the same time.\n\nMoney removes this need. Everyone accepts money, so trade can happen in two steps.",
+        "hi": "वस्तु-विनिमय में वस्तु के बदले वस्तु दी जाती है। इसमें आवश्यकताओं का दोहरा संयोग चाहिए: दोनों के पास एक-दूसरे की ज़रूरत की चीज़ें एक ही समय पर होनी चाहिए।\n\nमुद्रा यह ज़रूरत हटा देती है। सब मुद्रा स्वीकार करते हैं, इसलिए लेन-देन दो चरणों में हो सकता है।"
+      },
+      "media": "img.money-banking-institutions.mft-barter",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.functions.four-functions"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Money does four jobs",
+        "hi": "मुद्रा चार काम करती है"
+      },
+      "body": {
+        "en": "Two functions are primary: money is a medium of exchange and a measure of value. Two are secondary: a store of value and a standard of deferred payment.\n\nAs a store of value, money keeps its worth over time, but inflation weakens this role.",
+        "hi": "दो कार्य मुख्य हैं: मुद्रा विनिमय का माध्यम है और मूल्य का माप है। दो कार्य गौण हैं: मूल्य का संचय और स्थगित भुगतान का मानक।\n\nमूल्य के संचय के रूप में मुद्रा समय के साथ अपना मूल्य रखती है, पर मुद्रास्फीति इस भूमिका को कमज़ोर करती है।"
+      },
+      "media": "img.money-banking-institutions.mft-think",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:04",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.functions.four-functions"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.money-banking-institutions.money-functions-types.functions.four-functions.1",
+        "hi": "m.economy.money-banking-institutions.money-functions-types.functions.four-functions.2"
+      }
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:05",
+      "type": "summary",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.functions.four-functions"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Primary: medium of exchange, measure of value.",
+          "hi": "मुख्य: विनिमय का माध्यम, मूल्य का माप।"
+        },
+        {
+          "en": "Secondary: store of value, standard of deferred payment.",
+          "hi": "गौण: मूल्य का संचय, स्थगित भुगतान का मानक।"
+        },
+        {
+          "en": "Liquidity is how easily an asset becomes cash without loss.",
+          "hi": "तरलता वह है जिससे कोई परिसंपत्ति बिना हानि के आसानी से नकद बन सके।"
+        }
+      ]
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.types.money-types"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "From grain to digital money",
+        "hi": "अनाज से डिजिटल मुद्रा तक"
+      },
+      "body": {
+        "en": "Money has taken many forms: cattle, grain and shells (commodity money), metal coins (metallic money), government-declared notes (fiat money), cheques (fiduciary money), and cards and digital payments (plastic or digital money).",
+        "hi": "मुद्रा कई रूपों में रही है: पशु, अनाज और शंख (वस्तु मुद्रा), धातु के सिक्के (धातु मुद्रा), सरकार द्वारा घोषित नोट (फ़िएट मुद्रा), चेक (विश्वास मुद्रा), और कार्ड व डिजिटल भुगतान (प्लास्टिक या डिजिटल मुद्रा)।"
+      },
+      "media": "img.money-banking-institutions.mft-worried",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.types.legal-tender"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Legal tender must be accepted",
+        "hi": "वैध मुद्रा को स्वीकार करना होता है"
+      },
+      "body": {
+        "en": "Notes and coins are legal tender: a creditor must accept them in payment. A cheque is fiduciary money. It works on trust and can be refused.\n\nCheck this trap in every exam: a cheque is not legal tender.",
+        "hi": "नोट और सिक्के वैध मुद्रा हैं: लेनदार को भुगतान में इन्हें स्वीकार करना होता है। चेक विश्वास मुद्रा है। वह भरोसे पर चलता है और उसे मना किया जा सकता है।\n\nहर परीक्षा में यह जाल देखिए: चेक वैध मुद्रा नहीं है।"
+      },
+      "media": "img.money-banking-institutions.mft-paper",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.types.near-money-and-digital"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Near money and the digital rupee",
+        "hi": "निकट मुद्रा और डिजिटल रुपया"
+      },
+      "body": {
+        "en": "Near money is quick to turn into cash: a time deposit or a treasury bill. The digital rupee (e₹) is the RBI's central bank digital currency. It began as a wholesale pilot on 1 November 2022 and a retail pilot on 1 December 2022.",
+        "hi": "निकट मुद्रा जल्दी नकद बन जाती है: समय जमा या ट्रेज़री बिल। डिजिटल रुपया (e₹) RBI की केंद्रीय बैंक डिजिटल मुद्रा है। यह 1 नवंबर 2022 को थोक पायलट और 1 दिसंबर 2022 को खुदरा पायलट के रूप में शुरू हुआ।"
+      },
+      "media": "img.money-banking-institutions.mft-happy",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.issue.currency-issue"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Who prints and mints",
+        "hi": "कौन छापता और ढालता है"
+      },
+      "body": {
+        "en": "The RBI issues all notes except the one-rupee note. The Government of India issues the one-rupee note and all coins. Notes are printed at four presses and coins are minted at four mints.\n\nSince 1957 the RBI must hold gold and foreign exchange worth at least Rs 200 crore, of which at least Rs 115 crore is gold.",
+        "hi": "RBI एक रुपये के नोट को छोड़कर सभी नोट जारी करता है। एक रुपये का नोट और सभी सिक्के भारत सरकार जारी करती है। नोट चार प्रेस में छपते हैं और सिक्के चार टकसालों में ढलते हैं।\n\n1957 से RBI को कम-से-कम 200 करोड़ रुपये का सोना और विदेशी मुद्रा रखनी होती है, जिसमें कम-से-कम 115 करोड़ रुपये का सोना हो।"
+      },
+      "media": "img.money-banking-institutions.mft-paper",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.issue.demonetisation-2000-notes"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Two note withdrawals",
+        "hi": "नोटों को चलन से हटाने की दो घटनाएँ"
+      },
+      "body": {
+        "en": "On 8 November 2016 the old Rs 500 and Rs 1,000 notes stopped being legal tender. This is called demonetisation.\n\nOn 19 May 2023 the RBI withdrew Rs 2,000 notes from circulation. They remain legal tender, but are no longer in circulation.",
+        "hi": "8 नवंबर 2016 को पुराने 500 और 1,000 रुपये के नोट वैध मुद्रा नहीं रहे। इसे विमुद्रीकरण (demonetisation) कहते हैं।\n\n19 मई 2023 को RBI ने 2,000 रुपये के नोट चलन से हटाए। वे अब भी वैध मुद्रा हैं, पर चलन में नहीं हैं।"
+      },
+      "media": "img.money-banking-institutions.mft-worried",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:11",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.issue.demonetisation-2000-notes"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.money-banking-institutions.money-functions-types.issue.demonetisation-2000-notes.1",
+        "hi": "m.economy.money-banking-institutions.money-functions-types.issue.demonetisation-2000-notes.2"
+      }
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:12",
+      "type": "formula",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.supply.money-measures"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The money supply ladder",
+        "hi": "मुद्रा आपूर्ति की सीढ़ी"
+      },
+      "latex": "M_1 = C + DD + OD_{RBI}; \\; M_2 = M_1 + SD_{PO}; \\; M_3 = M_1 + TD; \\; M_4 = M_3 + PO_{total}",
+      "symbols": [
+        {
+          "symbol": "M_1",
+          "meaning": {
+            "en": "narrow money: currency with the public, demand deposits, other RBI deposits",
+            "hi": "संकीर्ण मुद्रा: जनता के पास मुद्रा, माँग जमा, RBI की अन्य जमा"
+          },
+          "unit": null
+        },
+        {
+          "symbol": "M_2",
+          "meaning": {
+            "en": "M1 plus savings deposits of post office savings banks",
+            "hi": "M1 + डाकघर बचत बैंकों की बचत जमा"
+          },
+          "unit": null
+        },
+        {
+          "symbol": "M_3",
+          "meaning": {
+            "en": "M1 plus time deposits with banks (broad money)",
+            "hi": "M1 + बैंकों की समय जमा (व्यापक मुद्रा)"
+          },
+          "unit": null
+        },
+        {
+          "symbol": "M_4",
+          "meaning": {
+            "en": "M3 plus all post office deposits except NSC",
+            "hi": "M3 + NSC को छोड़कर सभी डाकघर जमा"
+          },
+          "unit": null
+        }
+      ],
+      "media": "img.money-banking-institutions.mft-think"
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:13",
+      "type": "worked_example",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.supply.money-measures"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "Assume (for practice only) that currency with the public is Rs 100, demand deposits are Rs 50, other RBI deposits are Rs 10, and time deposits with banks are Rs 240. Find M1 and M3.",
+        "hi": "मान लीजिए (केवल अभ्यास के लिए) जनता के पास मुद्रा 100 रुपये, माँग जमा 50 रुपये, RBI की अन्य जमा 10 रुपये और बैंकों की समय जमा 240 रुपये है। M1 और M3 निकालिए।"
+      },
+      "solution_steps": [
+        {
+          "en": "M1 = 100 + 50 + 10 = 160.",
+          "hi": "M1 = 100 + 50 + 10 = 160।"
+        },
+        {
+          "en": "M3 = M1 + time deposits = 160 + 240 = 400.",
+          "hi": "M3 = M1 + समय जमा = 160 + 240 = 400।"
+        }
+      ],
+      "answer": {
+        "en": "M3 = 400",
+        "hi": "M3 = 400"
+      },
+      "hints": [],
+      "common_trap": {
+        "en": "Do not add time deposits to M1 twice, and do not forget other RBI deposits.",
+        "hi": "समय जमा को M1 में दो बार न जोड़ें और RBI की अन्य जमा न भूलें।"
+      }
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:14",
+      "type": "formula",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.supply.reserve-money"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Reserve money and the multiplier",
+        "hi": "आरक्षित मुद्रा और गुणक"
+      },
+      "latex": "M_0 = C + BD + OD_{RBI}; \\qquad \\text{Multiplier} = \\frac{M_3}{M_0}",
+      "symbols": [
+        {
+          "symbol": "M_0",
+          "meaning": {
+            "en": "reserve money, also called high-powered money",
+            "hi": "आरक्षित मुद्रा, जिसे उच्च-शक्ति मुद्रा भी कहते हैं"
+          },
+          "unit": null
+        },
+        {
+          "symbol": "C",
+          "meaning": {
+            "en": "currency in circulation",
+            "hi": "चलन में मुद्रा"
+          },
+          "unit": null
+        },
+        {
+          "symbol": "BD",
+          "meaning": {
+            "en": "bankers' deposits with the RBI",
+            "hi": "RBI में बैंकों की जमा"
+          },
+          "unit": null
+        }
+      ],
+      "media": "img.money-banking-institutions.mft-happy"
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:15",
+      "type": "worked_example",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.supply.reserve-money"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "Assume M3 is Rs 1,200 crore and reserve money M0 is Rs 300 crore. Find the money multiplier.",
+        "hi": "मान लीजिए M3 1,200 करोड़ रुपये और आरक्षित मुद्रा M0 300 करोड़ रुपये है। मुद्रा गुणक निकालिए।"
+      },
+      "solution_steps": [
+        {
+          "en": "Multiplier = M3 ÷ M0 = 1,200 ÷ 300.",
+          "hi": "गुणक = M3 ÷ M0 = 1,200 ÷ 300।"
+        },
+        {
+          "en": "Multiplier = 4.",
+          "hi": "गुणक = 4।"
+        }
+      ],
+      "answer": {
+        "en": "4",
+        "hi": "4"
+      },
+      "hints": [],
+      "common_trap": {
+        "en": "Use M3 (broad money) on top, not M1.",
+        "hi": "शीर्ष पर M3 (व्यापक मुद्रा) लें, M1 नहीं।"
+      }
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.supply.gresham-law"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Bad money pushes out good money",
+        "hi": "खोटी मुद्रा अच्छी मुद्रा को बाहर करती है"
+      },
+      "body": {
+        "en": "Suppose two coins look the same, but one is debased. People keep the good coin for its metal and spend the bad one. The good coin leaves circulation. This is Gresham's law.",
+        "hi": "मान लीजिए दो सिक्के एक जैसे दिखते हैं, पर एक में खोट है। लोग अच्छे सिक्के को उसकी धातु के लिए रख लेते हैं और खोटा सिक्का खर्च करते हैं। अच्छा सिक्का चलन से बाहर हो जाता है। यही ग्रेशम का नियम है।"
+      },
+      "media": "img.money-banking-institutions.mft-worried",
+      "highlights": []
+    },
+    {
+      "id": "economy.money-banking-institutions.money-functions-types:dd:17",
+      "type": "summary",
+      "concepts": [
+        "economy.money-banking-institutions.money-functions-types.supply.money-measures"
+      ],
+      "depth": 3,
+      "points": [
+        {
+          "en": "M1: narrow money. M3: broad money, the most used measure.",
+          "hi": "M1: संकीर्ण मुद्रा। M3: व्यापक मुद्रा, सबसे अधिक प्रयुक्त माप।"
+        },
+        {
+          "en": "M0 = currency + bankers' deposits + other RBI deposits.",
+          "hi": "M0 = मुद्रा + बैंकों की जमा + RBI की अन्य जमा।"
+        },
+        {
+          "en": "Multiplier = M3 ÷ M0.",
+          "hi": "गुणक = M3 ÷ M0।"
+        }
+      ]
+    }
+  ]
+}

@@ -2,6 +2,9 @@
  * Seed packs: what a store variant ships inside the app, so the first lessons work offline from
  * the first launch (TRD §7). One pack per variant and locale, at most `max_bytes` (8 MB).
  */
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import type { SeedPack, SeedPackSpecFile } from "@smriti/content-schema";
 import { ACTIVITY_KINDS, validateWith } from "@smriti/content-schema";
 import type { ContentSet } from "@smriti/content-schema/check";
@@ -14,6 +17,8 @@ import { type AssetFile, lenientMedia, type MediaContext, resolveMedia } from ".
 import type { ProfilePlan } from "./plan.js";
 
 export const DEFAULT_SEED_MAX_BYTES = 8 * 1024 * 1024;
+/** The all-exams app carries every profile's manifest, so its pack may grow past 8 MB. */
+export const ALL_SEED_MAX_BYTES = 16 * 1024 * 1024;
 
 export interface SeedInputs {
   set: ContentSet;
@@ -33,6 +38,53 @@ export interface BuiltSeedPack {
   root: string;
   /** Files relative to root, including seed-pack.json. */
   files: { path: string; bytes: Uint8Array }[];
+  /** Assets left out because their bytes are not here (local builds; they live in R2). */
+  missingAssets: string[];
+}
+
+/**
+ * Seed-pack specs for app variants that have no `content/seed-packs/{variant}.json`: one per
+ * `packages/config/variants/*.json`, with that variant's published exam profiles and their
+ * manifests only. No lessons, questions or images ship in the app: it fetches them from the CDN
+ * when a chapter opens (owner decision, 2026-11-08). Variants with no published profile get
+ * no pack (a warning says so). Only for real content; the fixture course has its own spec.
+ */
+export function variantSeedSpecs(
+  repoRoot: string,
+  explicit: readonly string[],
+  plans: Map<string, ProfilePlan>,
+  now: string,
+  warn: (line: string) => void,
+): SeedPackSpecFile[] {
+  const dir = join(repoRoot, "packages", "config", "variants");
+  if (!existsSync(dir)) return [];
+  const specs: SeedPackSpecFile[] = [];
+  for (const file of readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
+    const v = JSON.parse(readFileSync(join(dir, file), "utf8")) as { id: string; examProfileIds: string[] };
+    if (explicit.includes(v.id)) continue;
+    const profiles = v.examProfileIds.filter((p) => plans.has(p));
+    const left = v.examProfileIds.filter((p) => !plans.has(p));
+    if (!profiles.length) {
+      warn(`seed pack ${v.id}: none of its exam profiles (${v.examProfileIds.join(", ")}) has published content, no pack`);
+      continue;
+    }
+    if (left.length) warn(`seed pack ${v.id}: ${left.join(", ")} has no published content, left out`);
+    const locales = (["en", "hi"] as const).filter((l) => profiles.every((p) => plans.get(p)?.locales.includes(l)));
+    specs.push({
+      schema: "seed-pack-spec@1",
+      status: "published",
+      authored_by: "content-publish",
+      updated: now.slice(0, 10),
+      variant_id: v.id,
+      exam_profiles: profiles,
+      locales: [...locales],
+      chapters: [],
+      include_placement: false,
+      art: [],
+      ...(v.id === "all" ? { max_bytes: ALL_SEED_MAX_BYTES } : {}),
+    });
+  }
+  return specs;
 }
 
 export async function buildSeedPack(inp: SeedInputs): Promise<BuiltSeedPack> {
@@ -100,9 +152,15 @@ export async function buildSeedPack(inp: SeedInputs): Promise<BuiltSeedPack> {
     if (r.asset) assets.set(r.asset.key, r.asset);
     else if (!lenientMedia(inp.media)) throw new PublishError("seed_art", `${ref} is not ready`);
   }
+  const missingAssets: string[] = [];
   for (const a of [...assets.values()].sort((x, y) => x.key.localeCompare(y.key))) {
     const data = await inp.readAsset(a);
-    if (!data) throw new PublishError("seed_asset_missing", `${a.ref} (${a.key}) is not available to copy into the seed pack`);
+    if (!data) {
+      // Staging and local builds go on without it: the app loads it from the content base URL.
+      if (!lenientMedia(inp.media)) throw new PublishError("seed_asset_missing", `${a.ref} (${a.key}) is not available to copy into the seed pack`);
+      missingAssets.push(a.ref);
+      continue;
+    }
     files.set(a.key, data);
     pack.assets.push({ ref: a.ref, sha256: a.sha256, path: a.key, bytes: data.length });
   }
@@ -123,5 +181,5 @@ export async function buildSeedPack(inp: SeedInputs): Promise<BuiltSeedPack> {
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([path, bytes]) => ({ path, bytes }));
   list.push({ path: "seed-pack.json", bytes: Buffer.from(`${JSON.stringify(pack, null, 2)}\n`) });
-  return { pack, root, files: list };
+  return { pack, root, files: list, missingAssets };
 }

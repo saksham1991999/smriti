@@ -11,8 +11,10 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import httpx
+import pytest
 from sqlalchemy import text
 
+from smriti_api.core.config import AppEnv
 from smriti_api.core.deps import AppServices
 from smriti_api.integrations import DEV_IDENTITY_PEPPER, DEV_RAZORPAY_KEY_SECRET
 from smriti_api.integrations.billing import RazorpayProvider, RevenueCatProvider
@@ -495,3 +497,28 @@ def test_identity_keys_are_peppered_hmacs() -> None:
     k = billing.identity_key(DEV_IDENTITY_PEPPER, "google", "1234")
     assert k == hmac.new(DEV_IDENTITY_PEPPER.encode(), b"google:1234", hashlib.sha256).hexdigest()
     assert k != billing.identity_key("another-pepper", "google", "1234")
+
+
+async def test_dev_approve_is_refused_with_live_razorpay(
+    client: httpx.AsyncClient, services: AppServices, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The dev approve route marks a subscription active without payment. It answers only with the
+    fake Razorpay provider, so a deploy with live keys refuses it whatever APP_ENV says."""
+    s = await signed_in(client)
+    body = {"subscription_id": "sub_missing_0001"}
+    fake = await client.post("/v1/dev/billing/approve", json=body, headers=s.headers)
+    assert (fake.status_code, fake.json()["code"]) == (404, "subscription_not_found")
+    assert services.integrations is not None
+    monkeypatch.setattr(services.integrations, "razorpay", object())
+    live = await client.post("/v1/dev/billing/approve", json=body, headers=s.headers)
+    assert (live.status_code, live.json()["code"]) == (404, "not_found")
+
+
+@pytest.mark.parametrize("env", [AppEnv.staging, AppEnv.production])
+async def test_dev_approve_is_refused_outside_local_and_test(
+    client: httpx.AsyncClient, services: AppServices, monkeypatch: pytest.MonkeyPatch, env: AppEnv
+) -> None:
+    body = {"subscription_id": "sub_missing_0001"}
+    monkeypatch.setattr(services.settings, "app_env", env)
+    r = await client.post("/v1/dev/billing/approve", json=body)
+    assert (r.status_code, r.json()["code"]) == (404, "not_found")

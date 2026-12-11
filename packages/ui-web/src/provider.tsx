@@ -25,6 +25,8 @@ export interface UIContextValue {
   /** Alt text for an illustration name in the current locale (from the image index), if known. */
   altFor: (name: string) => string | undefined;
   reducedMotion: boolean;
+  /** Content CDN root ({CDN}/c/) where the 3D icon loops live; undefined shows their stills. */
+  contentBaseUrl?: string;
   renderPet?: PetRenderer;
   renderPlant?: PlantRenderer;
 }
@@ -40,6 +42,8 @@ export interface UIProviderProps {
   altText?: (name: string, locale: Locale) => string | undefined;
   /** Forces reduced motion on or off; by default follows prefers-reduced-motion. */
   reducedMotion?: boolean;
+  /** Content CDN root ({CDN}/c/): 3D icons play their loops from {root}assets/{sha256}.webp. */
+  contentBaseUrl?: string;
   renderPet?: PetRenderer;
   renderPlant?: PlantRenderer;
   children: ReactNode;
@@ -68,7 +72,7 @@ const UIContext = createContext<UIContextValue>({
   reducedMotion: false,
 });
 
-export function UIProvider({ locale = "en", strings, assetBaseUrl = DEFAULT_ASSET_BASE_URL, resolveAsset, altText, reducedMotion, renderPet, renderPlant, children }: UIProviderProps) {
+export function UIProvider({ locale = "en", strings, assetBaseUrl = DEFAULT_ASSET_BASE_URL, resolveAsset, altText, reducedMotion, contentBaseUrl, renderPet, renderPlant, children }: UIProviderProps) {
   const system = useSystemReducedMotion();
   const value = useMemo<UIContextValue>(
     () => ({
@@ -77,10 +81,11 @@ export function UIProvider({ locale = "en", strings, assetBaseUrl = DEFAULT_ASSE
       assetUrl: resolveAsset ?? ((name) => joinAssetUrl(assetBaseUrl, name)),
       altFor: (name) => altText?.(name, locale),
       reducedMotion: reducedMotion ?? system,
+      contentBaseUrl,
       renderPet,
       renderPlant,
     }),
-    [locale, strings, assetBaseUrl, resolveAsset, altText, reducedMotion, system, renderPet, renderPlant],
+    [locale, strings, assetBaseUrl, resolveAsset, altText, reducedMotion, system, contentBaseUrl, renderPet, renderPlant],
   );
   return <UIContext.Provider value={value}>{children}</UIContext.Provider>;
 }

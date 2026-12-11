@@ -602,7 +602,7 @@ flowchart LR
 | Data | On the device | On the server | Endpoint |
 |---|---|---|---|
 | Home summary (streak, freezes, rest day, plant, pet, XP, entitlement) | `profile_snapshot` | `app.profiles`, `game.*`, entitlements | `GET /v1/me/summary` |
-| Today's plan | cached in `session_state` | `learn.daily_plans` | `GET /v1/plan/today`; changes as events (gap G5) |
+| Today's plan | cached in `session_state` | `learn.daily_plans` | `GET /v1/plan/today`; changes go to `POST /v1/plan/today/changes`, and offline changes are replayed there when the app is back online the same day, not sent as sync events (`docs/contracts/plan.md`, gap G5) |
 | Exams | `profile_snapshot` | `app.user_exams` | `PATCH /v1/me` |
 | Catalogue, free set | manifest + `bundles` | `content.*` | `GET /v1/catalog/*`, `GET /v1/content/manifest` |
 | Lesson cards, placement sets | bundle files, `cards_index` | R2 | CDN |
@@ -644,7 +644,7 @@ flowchart LR
 | G2 | `content-format.md` §7, DB_SCHEMA §5.1 | No bite structure; `lesson_progress` has no bites | Add `bites[]` (`id`, `title`, `subtopic`, `card_ids[]`, `estimated_minutes`) and `learn.lesson_progress.bites_completed text[]`. Fallback: a bite ends at each `summary` card. Resolved in consistency pass: `learn.lesson_progress.bites_completed` added (DB_SCHEMA §5.1); the `bites[]` content field is still open. |
 | G3 | `content-format.md` §8 | No `hints[]` on questions | Add optional localised `hints[]`. |
 | G4 | TRD §5.1 | No search endpoint | `GET /v1/search?q=&exam=&locale=&groups=` |
-| G5 | TRD §5.1 | No plan-change, AI Cornell, AI mind-map endpoints; sync coverage of user tables not stated | State that user-owned learn tables sync as events; add `POST /v1/plan/today/changes`, `POST /v1/ai/cornell-fill`, `POST /v1/ai/mind-map-links`. |
+| G5 | TRD §5.1 | No plan-change, AI Cornell, AI mind-map endpoints; sync coverage of user tables not stated | State that user-owned learn tables sync as events; add `POST /v1/plan/today/changes`, `POST /v1/ai/cornell-fill`, `POST /v1/ai/mind-map-links`. Plan part resolved: `GET /v1/plan/today` and `POST /v1/plan/today/changes` (`docs/contracts/plan.md`); plan changes are not sync events, offline changes are replayed to the endpoint online. |
 | G6 | DB_SCHEMA §4.3 | Static `is_free` can't express rotating free chapters | `content.free_rotations (day, exam_profile_id, chapter_id)` or flag `free.rotating_chapters`, served in the manifest. Resolved in consistency pass: flag `free.rotating_chapters` in the manifest, noted on `content.content_items.is_free`. |
 | G7 | DB_SCHEMA §4.4 | `content.questions.type` lacks `order_steps` | Add it. Resolved in consistency pass: `order_steps` added to `content.questions.type`. |
 | G8 | DB_SCHEMA §5.1 | `self_confidence` comment says topic; `question_attempts` has no `attempt_no` | Fix the comment; add `attempt_no smallint`. Resolved in consistency pass: comment fixed; `attempt_no` added to `learn.question_attempts`. |

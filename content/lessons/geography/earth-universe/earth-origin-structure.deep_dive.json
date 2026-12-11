@@ -1,0 +1,608 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "USGS: Inside the Earth (crust, mantle, core; Moho; core discovery; Kola hole; volume shares)",
+      "url": "https://pubs.usgs.gov/gip/interior/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Internal structure of Earth (chemical and mechanical layers; core boundary 2890 km; inner core discovery 1936)",
+      "url": "https://en.wikipedia.org/wiki/Internal_structure_of_Earth",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Nebular hypothesis (Kant 1755, Laplace 1796, planetesimal 1901, tidal 1917)",
+      "url": "https://en.wikipedia.org/wiki/Nebular_hypothesis",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Formation and evolution of the Solar System (4.6 billion years; molecular cloud; protoplanetary disk)",
+      "url": "https://en.wikipedia.org/wiki/Formation_and_evolution_of_the_Solar_System",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Earth Fact Sheet (NSSDC): mean density, core radius, radii",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Inge Lehmann (discovery of the solid inner core, 1936)",
+      "url": "https://www.britannica.com/biography/Inge-Lehmann",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Kola Superdeep Borehole (deepest human-made hole since 1979, Kola Peninsula)",
+      "url": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A (2026-11-08), topic earth-origin-structure. Facts from facts.md F58201 to F58212. Two sources per taught fact, or one source plus the facts.md row: the layer depths and names (USGS, Wikipedia Internal structure of Earth), the nebular dates (Wikipedia Nebular hypothesis), the 4.6 billion year age (Wikipedia Formation of the Solar System), the density and radii (NASA Earth Fact Sheet), the 1936 discovery (Britannica, Inge Lehmann) and the Kola hole (Wikipedia, Kola Superdeep Borehole). Left out by scope: core temperature, core rotation stories, mantle plumes, mantle drilling, the light-element debate, and any Earth age beyond 4.6 billion years. Images: 2 new Agnes images (origin-disk, layers-cutaway) and 13 reused video stills from work/images, all text-free. Hindi numbers match English digit for digit. No video card (no ledger row). Cheat sheet, questions, mnemonics, revision sheet and inventory are Run B.",
+  "id": "geography.earth-universe.earth-origin-structure:deep_dive",
+  "topic": "geography.earth-universe.earth-origin-structure",
+  "mode": "deep_dive",
+  "estimated_minutes": 18,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.earth-universe.earth-origin-structure.composition.crust-thickness",
+    "geography.earth-universe.earth-origin-structure.composition.inner-core-solid",
+    "geography.earth-universe.earth-origin-structure.composition.mantle-to-core-boundary",
+    "geography.earth-universe.earth-origin-structure.composition.moho",
+    "geography.earth-universe.earth-origin-structure.composition.outer-core-liquid",
+    "geography.earth-universe.earth-origin-structure.composition.three-layers",
+    "geography.earth-universe.earth-origin-structure.evidence.density-rises",
+    "geography.earth-universe.earth-origin-structure.evidence.kola-hole",
+    "geography.earth-universe.earth-origin-structure.evidence.other-clues",
+    "geography.earth-universe.earth-origin-structure.evidence.seismic-waves",
+    "geography.earth-universe.earth-origin-structure.mechanical.asthenosphere",
+    "geography.earth-universe.earth-origin-structure.mechanical.crust-vs-lithosphere",
+    "geography.earth-universe.earth-origin-structure.mechanical.five-layers",
+    "geography.earth-universe.earth-origin-structure.mechanical.lithosphere",
+    "geography.earth-universe.earth-origin-structure.origin.age-of-solar-system",
+    "geography.earth-universe.earth-origin-structure.origin.nebular-hypothesis",
+    "geography.earth-universe.earth-origin-structure.origin.rival-theories"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Where the Solar System came from",
+        "hi": "सौरमंडल कहाँ से आया"
+      },
+      "subtopic": "geography.earth-universe.earth-origin-structure.origin",
+      "card_ids": [
+        "geography.earth-universe.earth-origin-structure:dd:01",
+        "geography.earth-universe.earth-origin-structure:dd:02",
+        "geography.earth-universe.earth-origin-structure:dd:03",
+        "geography.earth-universe.earth-origin-structure:dd:04"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "The age of the Solar System",
+        "hi": "सौरमंडल की आयु"
+      },
+      "subtopic": "geography.earth-universe.earth-origin-structure.origin",
+      "card_ids": [
+        "geography.earth-universe.earth-origin-structure:dd:05",
+        "geography.earth-universe.earth-origin-structure:dd:06"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Crust, mantle and core",
+        "hi": "भूपर्पटी, मैंटल और क्रोड"
+      },
+      "subtopic": "geography.earth-universe.earth-origin-structure.composition",
+      "card_ids": [
+        "geography.earth-universe.earth-origin-structure:dd:07",
+        "geography.earth-universe.earth-origin-structure:dd:08",
+        "geography.earth-universe.earth-origin-structure:dd:09",
+        "geography.earth-universe.earth-origin-structure:dd:10"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Mantle and core depths",
+        "hi": "मैंटल और क्रोड की गहराई"
+      },
+      "subtopic": "geography.earth-universe.earth-origin-structure.composition",
+      "card_ids": [
+        "geography.earth-universe.earth-origin-structure:dd:11",
+        "geography.earth-universe.earth-origin-structure:dd:12",
+        "geography.earth-universe.earth-origin-structure:dd:13",
+        "geography.earth-universe.earth-origin-structure:dd:14"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "Five layers by behaviour",
+        "hi": "व्यवहार के आधार पर पाँच परतें"
+      },
+      "subtopic": "geography.earth-universe.earth-origin-structure.mechanical",
+      "card_ids": [
+        "geography.earth-universe.earth-origin-structure:dd:15",
+        "geography.earth-universe.earth-origin-structure:dd:16",
+        "geography.earth-universe.earth-origin-structure:dd:17",
+        "geography.earth-universe.earth-origin-structure:dd:18",
+        "geography.earth-universe.earth-origin-structure:dd:19"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-6",
+      "title": {
+        "en": "How we know the interior",
+        "hi": "भीतर की जानकारी कैसे मिलती है"
+      },
+      "subtopic": "geography.earth-universe.earth-origin-structure.evidence",
+      "card_ids": [
+        "geography.earth-universe.earth-origin-structure:dd:20",
+        "geography.earth-universe.earth-origin-structure:dd:21",
+        "geography.earth-universe.earth-origin-structure:dd:22",
+        "geography.earth-universe.earth-origin-structure:dd:23",
+        "geography.earth-universe.earth-origin-structure:dd:24"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.origin.nebular-hypothesis"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A cloud, not a blast",
+        "hi": "बादल, विस्फोट नहीं"
+      },
+      "body": {
+        "en": "Picture a huge spinning cloud of gas and dust, with no Sun and no planets yet. How did such a cloud become the Solar System? Scientists have offered answers for centuries.",
+        "hi": "कल्पना कीजिए गैस और धूल का एक विशाल घूमता बादल, जिसमें न सूर्य है न ग्रह। ऐसा बादल सौरमंडल कैसे बना? वैज्ञानिकों ने सदियों से इसके उत्तर दिए हैं।"
+      }
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.origin.nebular-hypothesis"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The nebular hypothesis",
+        "hi": "नेबुलर परिकल्पना"
+      },
+      "body": {
+        "en": "The nebular hypothesis says the Solar System formed from a rotating cloud of gas and dust. Immanuel Kant published this idea in 1755. Pierre Laplace revised it in 1796. It is the most widely accepted model today.",
+        "hi": "नेबुलर परिकल्पना (nebular hypothesis) कहती है कि सौरमंडल गैस और धूल के एक घूमते बादल से बना। इम्मानुएल कांट (Immanuel Kant) ने यह विचार 1755 में प्रकाशित किया। पियरे लाप्लास (Pierre Laplace) ने इसे 1796 में संशोधित किया। आज यह सबसे व्यापक रूप से स्वीकृत मॉडल है।"
+      },
+      "media": "img.earth-universe.origin-disk"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.origin.rival-theories"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Three rivals, one accepted model",
+        "hi": "तीन प्रतिद्वंद्वी, एक स्वीकृत मॉडल"
+      },
+      "body": {
+        "en": "Two rival ideas also had their turn. Thomas Chamberlin and Forest Moulton proposed the planetesimal hypothesis in 1901. James Jeans proposed the tidal hypothesis in 1917. Both are historical now. The nebular model is the accepted one.",
+        "hi": "दो प्रतिद्वंद्वी विचार भी सामने आए। थॉमस चेम्बरलिन (Thomas Chamberlin) और फ़ॉरेस्ट मल्टन (Forest Moulton) ने 1901 में ग्रहाणु परिकल्पना (planetesimal hypothesis) रखी। जेम्स जीन्स (James Jeans) ने 1917 में ज्वारीय परिकल्पना (tidal hypothesis) रखी। अब दोनों ऐतिहासिक हैं। स्वीकृत मॉडल नेबुलर है।"
+      },
+      "media": "img.earth-universe.origin-rivals"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:04",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.origin.nebular-hypothesis",
+        "geography.earth-universe.earth-origin-structure.origin.rival-theories"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Nebular hypothesis: Kant 1755, Laplace 1796. It is the accepted model.",
+          "hi": "नेबुलर परिकल्पना: कांट 1755, लाप्लास 1796। यही स्वीकृत मॉडल है।"
+        },
+        {
+          "en": "Rivals: planetesimal (Chamberlin and Moulton, 1901) and tidal (Jeans, 1917). Both are historical.",
+          "hi": "प्रतिद्वंद्वी: ग्रहाणु (चेम्बरलिन और मल्टन, 1901) और ज्वारीय (जीन्स, 1917)। दोनों ऐतिहासिक हैं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.origin.age-of-solar-system"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "About 4.6 billion years",
+        "hi": "लगभग 4.6 अरब वर्ष"
+      },
+      "body": {
+        "en": "The Solar System began about 4.6 billion years ago. Part of a molecular cloud collapsed under its own gravity. Its centre became the Sun, and the rest flattened into a protoplanetary disk.",
+        "hi": "सौरमंडल लगभग 4.6 अरब वर्ष पहले शुरू हुआ। एक आणविक बादल (molecular cloud) का हिस्सा अपने ही गुरुत्व में सिकुड़ा। उसका केंद्र सूर्य बना और बाकी हिस्सा चपटा होकर प्रोटोप्लैनेटरी डिस्क (protoplanetary disk) बन गया।"
+      },
+      "media": "img.earth-universe.origin-cloud"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:06",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.origin.age-of-solar-system"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "The Solar System began about 4.6 billion years ago.",
+          "hi": "सौरमंडल लगभग 4.6 अरब वर्ष पहले शुरू हुआ।"
+        },
+        {
+          "en": "A molecular cloud collapsed and flattened into a protoplanetary disk.",
+          "hi": "एक आणविक बादल सिकुड़कर प्रोटोप्लैनेटरी डिस्क में चपटा हुआ।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:07",
+      "type": "story",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.composition.three-layers",
+        "geography.earth-universe.earth-origin-structure.mechanical.five-layers"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Two ways to cut the Earth",
+        "hi": "पृथ्वी को काटने के दो तरीके"
+      },
+      "body": {
+        "en": "You can split the Earth into layers in two ways. One way asks what the layers are made of. The other asks how they behave under force. Textbooks often mix the two. Keep them apart, and the layers make sense.",
+        "hi": "पृथ्वी को परतों में दो तरह से बाँटा जा सकता है। एक तरीका पूछता है कि परतें किससे बनी हैं। दूसरा पूछता है कि बल लगने पर वे कैसे व्यवहार करती हैं। किताबें अक्सर दोनों को मिला देती हैं। इन्हें अलग रखें, तो परतें समझ आती हैं।"
+      }
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.composition.three-layers"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Crust, mantle and core",
+        "hi": "भूपर्पटी, मैंटल और क्रोड"
+      },
+      "body": {
+        "en": "By composition, the Earth has 3 layers: the crust, the mantle and the core. The crust is the thin outer skin. The mantle is the thick layer below it. The core is the innermost layer.",
+        "hi": "संघटन के आधार पर पृथ्वी की 3 परतें हैं: भूपर्पटी (crust), मैंटल (mantle) और क्रोड (core)। भूपर्पटी सबसे बाहरी पतली परत है। मैंटल उसके नीचे की मोटी परत है। क्रोड सबसे भीतरी परत है।"
+      },
+      "media": "img.earth-universe.layers-cutaway"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.composition.crust-thickness"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The crust is thin",
+        "hi": "भूपर्पटी पतली है"
+      },
+      "body": {
+        "en": "The crust is about 5 km thick under the oceans. Under the continents it is 25 to 60 km thick. One figure does not fit all, because oceanic and continental crust differ by a large margin.",
+        "hi": "महासागरों के नीचे भूपर्पटी लगभग 5 किमी मोटी है। महाद्वीपों के नीचे यह 25 से 60 किमी मोटी है। एक ही आँकड़ा सब जगह लागू नहीं होता, क्योंकि महासागरीय और महाद्वीपीय भूपर्पटी में बड़ा अंतर है।"
+      },
+      "media": "img.earth-universe.layer-crust"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.composition.moho"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The Moho: the crust's floor",
+        "hi": "मोहो: भूपर्पटी का तल"
+      },
+      "body": {
+        "en": "The boundary between the crust and the mantle is the Mohorovicic discontinuity, or Moho. It is named after Andrija Mohorovicic. Seismic waves speed up sharply here, which is how the boundary was detected.",
+        "hi": "भूपर्पटी और मैंटल की सीमा को मोहोरोविसिक असंततता (Mohorovicic discontinuity), या मोहो (Moho) कहते हैं। यह नाम आंद्रिया मोहोरोविचिक (Andrija Mohorovicic) के नाम पर है। यहाँ भूकंपीय तरंगों की गति अचानक बढ़ती है, इसी से इस सीमा की पहचान हुई।"
+      },
+      "media": "img.earth-universe.layer-moho"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.composition.mantle-to-core-boundary"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Mantle down to about 2890 km",
+        "hi": "लगभग 2890 किमी तक मैंटल"
+      },
+      "body": {
+        "en": "The mantle runs from the Moho down to the core boundary, at about 2890 km depth. It makes up about 84 percent of the Earth's volume.",
+        "hi": "मैंटल मोहो से नीचे क्रोड की सीमा तक जाता है, जो लगभग 2890 किमी गहराई पर है। पृथ्वी के आयतन का लगभग 84 प्रतिशत भाग मैंटल है।"
+      },
+      "media": "img.earth-universe.layer-mantle"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.composition.outer-core-liquid"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Outer core: liquid",
+        "hi": "बाहरी क्रोड: द्रव"
+      },
+      "body": {
+        "en": "The outer core is liquid. Shear waves cannot pass through a liquid, so they stop at this layer. The outer core lies between about 2890 km and about 5150 km depth.",
+        "hi": "बाहरी क्रोड द्रव अवस्था में है। शियर तरंगें (shear waves) द्रव से होकर नहीं गुज़रतीं, इसलिए वे इस परत पर रुक जाती हैं। बाहरी क्रोड लगभग 2890 किमी से लगभग 5150 किमी गहराई के बीच है।"
+      },
+      "media": "img.earth-universe.layers-cutaway"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.composition.inner-core-solid"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Inner core: solid",
+        "hi": "भीतरी क्रोड: ठोस"
+      },
+      "body": {
+        "en": "The inner core is solid. Inge Lehmann discovered it in 1936 by studying seismic waves. It reaches the centre of the Earth at about 6371 km depth.",
+        "hi": "भीतरी क्रोड ठोस है। इसकी खोज इंगे लेहमन (Inge Lehmann) ने 1936 में भूकंपीय तरंगों के अध्ययन से की। यह पृथ्वी के केंद्र तक, लगभग 6371 किमी गहराई पर पहुँचता है।"
+      },
+      "media": "img.earth-universe.layer-inner-core"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:14",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.composition.three-layers",
+        "geography.earth-universe.earth-origin-structure.composition.crust-thickness",
+        "geography.earth-universe.earth-origin-structure.composition.moho",
+        "geography.earth-universe.earth-origin-structure.composition.mantle-to-core-boundary",
+        "geography.earth-universe.earth-origin-structure.composition.outer-core-liquid",
+        "geography.earth-universe.earth-origin-structure.composition.inner-core-solid"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Composition: crust, mantle, core.",
+          "hi": "संघटन: भूपर्पटी, मैंटल, क्रोड।"
+        },
+        {
+          "en": "Moho: crust to mantle. Seismic speed rises sharply there.",
+          "hi": "मोहो: भूपर्पटी से मैंटल तक। वहाँ भूकंपीय गति अचानक बढ़ती है।"
+        },
+        {
+          "en": "Core boundary about 2890 km. Outer core liquid to about 5150 km. Inner core solid to the centre, 6371 km.",
+          "hi": "क्रोड की सीमा लगभग 2890 किमी। बाहरी क्रोड द्रव, लगभग 5150 किमी तक। भीतरी क्रोड ठोस, केंद्र (6371 किमी) तक।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.mechanical.five-layers"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The five mechanical layers",
+        "hi": "पाँच यांत्रिक परतें"
+      },
+      "body": {
+        "en": "By mechanical behaviour there are 5 layers: the lithosphere, the asthenosphere, the mesosphere or lower mantle, the outer core and the inner core. Each one is named for how it behaves, not what it is made of.",
+        "hi": "यांत्रिक व्यवहार के आधार पर 5 परतें हैं: स्थलमंडल (lithosphere), दुर्बलमंडल (asthenosphere), मध्यमंडल (mesosphere) या निचला मैंटल, बाहरी क्रोड और भीतरी क्रोड। हर परत का नाम उसके व्यवहार से है, उसके संघटन से नहीं।"
+      },
+      "media": "img.earth-universe.layers-five"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.mechanical.lithosphere"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Lithosphere: rigid",
+        "hi": "स्थलमंडल: कठोर"
+      },
+      "body": {
+        "en": "The lithosphere is rigid. It is the crust plus the uppermost mantle. It is the layer that breaks into tectonic plates.",
+        "hi": "स्थलमंडल कठोर है। इसमें भूपर्पटी और ऊपरी मैंटल शामिल हैं। यही परत विवर्तनिक प्लेटों (tectonic plates) में टूटती है।"
+      },
+      "media": "img.earth-universe.layer-rigid"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.mechanical.asthenosphere"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Asthenosphere: ductile",
+        "hi": "दुर्बलमंडल: लचीला"
+      },
+      "body": {
+        "en": "Below the lithosphere lies the asthenosphere. It is ductile, so it can deform under stress without breaking.",
+        "hi": "स्थलमंडल के नीचे दुर्बलमंडल (asthenosphere) है। यह लचीला (ductile) है, यानी बल लगने पर बिना टूटे मुड़ सकता है।"
+      },
+      "media": "img.earth-universe.layer-ductile"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:18",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.mechanical.crust-vs-lithosphere"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Crust is not the lithosphere",
+        "hi": "भूपर्पटी स्थलमंडल नहीं है"
+      },
+      "body": {
+        "en": "Students often treat crust and lithosphere as the same word. They are not. The crust is a composition layer that ends at the Moho. The lithosphere is a mechanical layer: the crust plus the top of the mantle.",
+        "hi": "छात्र अक्सर भूपर्पटी और स्थलमंडल को एक ही शब्द मान लेते हैं। ये एक नहीं हैं। भूपर्पटी संघटन की परत है जो मोहो पर खत्म होती है। स्थलमंडल यांत्रिक परत है: भूपर्पटी और मैंटल का ऊपरी भाग।"
+      },
+      "media": "img.earth-universe.layer-trap"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:19",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.mechanical.five-layers",
+        "geography.earth-universe.earth-origin-structure.mechanical.lithosphere",
+        "geography.earth-universe.earth-origin-structure.mechanical.asthenosphere",
+        "geography.earth-universe.earth-origin-structure.mechanical.crust-vs-lithosphere"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Mechanical layers: lithosphere, asthenosphere, mesosphere or lower mantle, outer core, inner core.",
+          "hi": "यांत्रिक परतें: स्थलमंडल, दुर्बलमंडल, मध्यमंडल या निचला मैंटल, बाहरी क्रोड, भीतरी क्रोड।"
+        },
+        {
+          "en": "Lithosphere is rigid. Asthenosphere is ductile and lies below it.",
+          "hi": "स्थलमंडल कठोर है। दुर्बलमंडल लचीला है और उसके नीचे है।"
+        },
+        {
+          "en": "Crust is a composition layer. Lithosphere is a mechanical layer.",
+          "hi": "भूपर्पटी संघटन की परत है। स्थलमंडल यांत्रिक परत है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:20",
+      "type": "story",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.evidence.seismic-waves"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Nobody has dug far",
+        "hi": "किसी ने बहुत गहरी खुदाई नहीं की"
+      },
+      "body": {
+        "en": "No one has drilled past about 12 km. The core starts about 2890 km down. So how do we know the outer core is liquid? Earthquake waves tell us. They cross the layers and carry the news back to the surface.",
+        "hi": "किसी ने लगभग 12 किमी से आगे खुदाई नहीं की है। क्रोड लगभग 2890 किमी नीचे से शुरू होता है। तो हम कैसे जानते हैं कि बाहरी क्रोड द्रव है? भूकंपीय तरंगें बताती हैं। वे परतों से गुज़रती हैं और सतह तक जानकारी लाती हैं।"
+      }
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:21",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.evidence.seismic-waves",
+        "geography.earth-universe.earth-origin-structure.composition.outer-core-liquid"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Seismic waves: the main evidence",
+        "hi": "भूकंपीय तरंगें: मुख्य प्रमाण"
+      },
+      "body": {
+        "en": "Most of what we know about the interior comes from seismic waves. Their speed changes at each boundary. Shear waves do not pass through the liquid outer core. That silence is the evidence for a liquid layer.",
+        "hi": "भीतर के बारे में ज़्यादातर जानकारी भूकंपीय तरंगों (seismic waves) से आती है। हर सीमा पर उनकी गति बदलती है। शियर तरंगें द्रव बाहरी क्रोड से नहीं गुज़रतीं। उनकी यह चुप्पी द्रव परत का प्रमाण है।"
+      },
+      "media": "img.earth-universe.evidence-waves"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:22",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.evidence.kola-hole"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The Kola hole: about 12 km",
+        "hi": "कोला छिद्र: लगभग 12 किमी"
+      },
+      "body": {
+        "en": "The deepest hole is the Kola Superdeep Borehole, on the Kola Peninsula in Russia. It reaches about 12 km. That is a very small part of the way to the centre, which is about 6371 km down.",
+        "hi": "सबसे गहरा छिद्र कोला सुपरडीप बोरहोल (Kola Superdeep Borehole) है, जो रूस के कोला प्रायद्वीप (Kola Peninsula) में है। यह लगभग 12 किमी तक पहुँचता है। केंद्र तक की लगभग 6371 किमी की दूरी का यह बहुत छोटा भाग है।"
+      },
+      "media": "img.earth-universe.evidence-kola"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:23",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.evidence.other-clues"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Other clues",
+        "hi": "अन्य सुराग"
+      },
+      "body": {
+        "en": "Other clues help too: the Earth's gravity, its magnetic field, meteorites, and deep drilling. Together with seismic waves, they build the picture of the interior.",
+        "hi": "अन्य सुराग भी मदद करते हैं: पृथ्वी का गुरुत्व, उसका चुंबकीय क्षेत्र, उल्काएँ (meteorites) और गहरी ड्रिलिंग। भूकंपीय तरंगों के साथ मिलकर ये भीतर की तस्वीर बनाते हैं।"
+      },
+      "media": "img.earth-universe.evidence-magnet"
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure:dd:24",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.evidence.seismic-waves",
+        "geography.earth-universe.earth-origin-structure.evidence.kola-hole",
+        "geography.earth-universe.earth-origin-structure.evidence.other-clues",
+        "geography.earth-universe.earth-origin-structure.evidence.density-rises"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Seismic waves are the main evidence. Shear waves stop at the liquid outer core.",
+          "hi": "भूकंपीय तरंगें मुख्य प्रमाण हैं। शियर तरंगें द्रव बाहरी क्रोड पर रुकती हैं।"
+        },
+        {
+          "en": "The Kola hole reaches about 12 km. Drilling cannot show the core.",
+          "hi": "कोला छिद्र लगभग 12 किमी तक है। ड्रिलिंग से क्रोड नहीं दिखता।"
+        },
+        {
+          "en": "Mean density 5513 kg per cubic metre. Core radius 3485 km. Density rises with depth.",
+          "hi": "औसत घनत्व 5513 किलोग्राम प्रति घन मीटर। क्रोड की त्रिज्या 3485 किमी। गहराई के साथ घनत्व बढ़ता है।"
+        }
+      ]
+    }
+  ]
+}

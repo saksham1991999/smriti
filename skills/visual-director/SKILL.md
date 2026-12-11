@@ -46,7 +46,7 @@ curl https://apihub.agnes-ai.com/v1/images/generations \
 
 ## Presets
 
-One file per preset in `presets/`, matching `DESIGN.md` §6.2: `sunny-object`, `sunny-scene`, `sunny-diagram`, `pet-cat`, `pet-dog`, `plant-stage`, `storybook`, `roleplay-portrait`, `memory-hook`, `pano-360`, `badge`, `league-tier`, `empty-state`. Each file has the size, background, composition notes, the additions to the base prompt and the review points specific to that preset.
+One file per preset in `presets/`, matching `DESIGN.md` §6.2: `sunny-object`, `sunny-scene`, `sunny-diagram`, `pet-cat`, `pet-dog`, `plant-stage`, `storybook`, `roleplay-portrait`, `memory-hook`, `pano-360`, `badge`, `league-tier`, `empty-state`, `icon3d` (3D feature and subject icons, made with `tools/icon3d`). Each file has the size, background, composition notes, the additions to the base prompt and the review points specific to that preset.
 
 ## Special cases
 

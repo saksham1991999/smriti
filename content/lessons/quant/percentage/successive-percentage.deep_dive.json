@@ -1,0 +1,402 @@
+{
+ "schema": "lesson@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:lesson-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "Deep Dive from the video script and _shared/facts.md rows F021 to F026 (F027 is not taught, see inventory). Rewritten as card text; facts unchanged. Images: none yet. The chapter's stills bake in labels and were rejected; text, formula and worked cards carry the topic.",
+ "id": "quant.percentage.successive-percentage:deep_dive",
+ "topic": "quant.percentage.successive-percentage",
+ "mode": "deep_dive",
+ "estimated_minutes": 13,
+ "min_depth": 1,
+ "max_depth": 3,
+ "concepts": [
+  "quant.percentage.successive-percentage.successive-change.successive-change",
+  "quant.percentage.successive-percentage.successive-discounts.successive-discounts"
+ ],
+ "cards": [
+  {
+   "id": "quant.percentage.successive-percentage:dd:01",
+   "type": "story",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-change.successive-change"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Two changes, one bag",
+    "hi": "दो बदलाव, एक थैला"
+   },
+   "body": {
+    "en": "A shop cuts the price of a bag by 20%. A week later it cuts the new price by another 20%. Is the total cut 40%? Read on to find out.",
+    "hi": "एक दुकान थैले का मूल्य 20% घटाती है। एक सप्ताह बाद वह नए मूल्य पर फिर 20% घटाती है। क्या कुल कटौती 40% है? आगे पढ़ें।"
+   }
+  },
+  {
+   "id": "quant.percentage.successive-percentage:dd:02",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-change.successive-change"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Two successive changes",
+    "hi": "दो क्रमिक परिवर्तन"
+   },
+   "latex": "\\text{net} = a + b + \\frac{ab}{100}\\ \\%",
+   "symbols": [
+    {
+     "symbol": "a",
+     "meaning": {
+      "en": "the first change, with its sign",
+      "hi": "पहला परिवर्तन, चिह्न सहित"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "b",
+     "meaning": {
+      "en": "the second change, with its sign",
+      "hi": "दूसरा परिवर्तन, चिह्न सहित"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "Keep the signs: a fall is negative. The ab/100 term is the change on the change.",
+    "hi": "चिह्न रखें: कमी ऋणात्मक होती है। ab/100 पद परिवर्तन पर परिवर्तन है।"
+   }
+  },
+  {
+   "id": "quant.percentage.successive-percentage:dd:03",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-change.successive-change"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "Length rises 8% and breadth rises 5%. Find the percent rise in area.",
+    "hi": "लंबाई 8% और चौड़ाई 5% बढ़ती है। क्षेत्रफल में प्रतिशत वृद्धि निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "Net = 8 + 5 + (8 × 5)/100 = 8 + 5 + 0.4 = 13.4.",
+     "hi": "शुद्ध = 8 + 5 + (8 × 5)/100 = 8 + 5 + 0.4 = 13.4।"
+    },
+    {
+     "en": "Check with factors: 1.08 × 1.05 = 1.134, so +13.4%.",
+     "hi": "गुणनखंड से जाँच: 1.08 × 1.05 = 1.134, अतः +13.4%।"
+    }
+   ],
+   "answer": {
+    "en": "The area rises 13.4%.",
+    "hi": "क्षेत्रफल 13.4% बढ़ता है।"
+   },
+   "common_trap": {
+    "en": "Adding 8 and 5 gives 13. It misses the 0.4 from the product of the two changes.",
+    "hi": "8 और 5 जोड़ने पर 13 आता है। इसमें दोनों परिवर्तनों के गुणनफल का 0.4 छूट जाता है।"
+   }
+  },
+  {
+   "id": "quant.percentage.successive-percentage:dd:04",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-change.successive-change"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Three successive changes",
+    "hi": "तीन क्रमिक परिवर्तन"
+   },
+   "latex": "\\text{final} = P \\times \\left(1 + \\frac{a}{100}\\right)\\left(1 + \\frac{b}{100}\\right)\\left(1 + \\frac{c}{100}\\right)",
+   "symbols": [
+    {
+     "symbol": "P",
+     "meaning": {
+      "en": "the starting value",
+      "hi": "आरंभिक मान"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "a, b, c",
+     "meaning": {
+      "en": "the three changes, with signs",
+      "hi": "तीन परिवर्तन, चिह्न सहित"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "Multiply the factors, then subtract 1 and multiply by 100 to get the net percent.",
+    "hi": "गुणनखंड गुणा करें, फिर 1 घटाएँ और 100 से गुणा करें।"
+   }
+  },
+  {
+   "id": "quant.percentage.successive-percentage:dd:05",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-change.successive-change"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "Three successive increases of 10%, 5% and 15%. Find the net percent change.",
+    "hi": "तीन क्रमिक वृद्धि 10%, 5% और 15%। शुद्ध प्रतिशत परिवर्तन निकालें।"
+   },
+   "solution_steps": [
+    {
+     "en": "1.1 × 1.05 = 1.155. Then 1.155 × 1.15 = 1.32825.",
+     "hi": "1.1 × 1.05 = 1.155। फिर 1.155 × 1.15 = 1.32825।"
+    },
+    {
+     "en": "Net change = (1.32825 - 1) × 100 = 32.825%.",
+     "hi": "शुद्ध परिवर्तन = (1.32825 - 1) × 100 = 32.825%।"
+    }
+   ],
+   "answer": {
+    "en": "A net rise of 32.825%.",
+    "hi": "शुद्ध वृद्धि 32.825%।"
+   }
+  },
+  {
+   "id": "quant.percentage.successive-percentage:dd:06",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-change.successive-change"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "A price of 100 rises 20%, then rises 20% again. Is the total rise 40%?",
+    "hi": "100 का मूल्य 20% बढ़ता है, फिर फिर 20% बढ़ता है। क्या कुल वृद्धि 40% है?"
+   },
+   "solution_steps": [
+    {
+     "en": "100 → 120 → 144. Net = 44%.",
+     "hi": "100 → 120 → 144। शुद्ध = 44%।"
+    },
+    {
+     "en": "Formula: 20 + 20 + 400/100 = 44.",
+     "hi": "सूत्र: 20 + 20 + 400/100 = 44।"
+    }
+   ],
+   "answer": {
+    "en": "No. The total rise is 44%, not 40%.",
+    "hi": "नहीं। कुल वृद्धि 44% है, 40% नहीं।"
+   },
+   "common_trap": {
+    "en": "Successive percentages are not added. The second change applies to the new value.",
+    "hi": "क्रमिक प्रतिशत जोड़े नहीं जाते। दूसरा परिवर्तन नए मान पर लगता है।"
+   }
+  },
+  {
+   "id": "quant.percentage.successive-percentage:dd:07",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-change.successive-change"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.successive-percentage.0001"
+  },
+  {
+   "id": "quant.percentage.successive-percentage:dd:08",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-discounts.successive-discounts"
+   ],
+   "depth": 2,
+   "title": {
+    "en": "Successive discounts as one discount",
+    "hi": "क्रमिक छूट एक छूट के रूप में"
+   },
+   "latex": "\\text{single discount} = x + y - \\frac{xy}{100}\\ \\%",
+   "symbols": [
+    {
+     "symbol": "x",
+     "meaning": {
+      "en": "the first discount",
+      "hi": "पहली छूट"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "y",
+     "meaning": {
+      "en": "the second discount",
+      "hi": "दूसरी छूट"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "Same rule as successive changes, with both changes negative.",
+    "hi": "वही नियम जो क्रमिक परिवर्तनों पर है, पर दोनों परिवर्तन ऋणात्मक।"
+   }
+  },
+  {
+   "id": "quant.percentage.successive-percentage:dd:09",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-discounts.successive-discounts"
+   ],
+   "depth": 2,
+   "problem": {
+    "en": "A bill has a 15% discount and then a 5% discount. What single discount gives the same final price?",
+    "hi": "एक बिल पर 15% और फिर 5% छूट है। कौन-सी एक छूट वही अंतिम मूल्य देती है?"
+   },
+   "solution_steps": [
+    {
+     "en": "15 + 5 - (15 × 5)/100 = 20 - 0.75 = 19.25.",
+     "hi": "15 + 5 - (15 × 5)/100 = 20 - 0.75 = 19.25।"
+    },
+    {
+     "en": "Check: 0.85 × 0.95 = 0.8075, so the discount is 19.25%.",
+     "hi": "जाँच: 0.85 × 0.95 = 0.8075, अतः छूट 19.25% है।"
+    }
+   ],
+   "answer": {
+    "en": "A single discount of 19.25%.",
+    "hi": "एक बार में 19.25% छूट।"
+   }
+  },
+  {
+   "id": "quant.percentage.successive-percentage:dd:10",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-discounts.successive-discounts"
+   ],
+   "depth": 3,
+   "problem": {
+    "en": "Option A: a single 30% discount. Option B: 25% then 5%. Both on 3,840. Which is better, and by how much?",
+    "hi": "विकल्प A: एक बार 30% छूट। विकल्प B: 25% फिर 5%। दोनों 3,840 पर। कौन-सा बेहतर है और कितना?"
+   },
+   "solution_steps": [
+    {
+     "en": "B is a single 25 + 5 - 1.25 = 28.75%.",
+     "hi": "B एक बार में 25 + 5 - 1.25 = 28.75% है।"
+    },
+    {
+     "en": "The gap is 30 - 28.75 = 1.25 percentage points. 1.25% of 3,840 = 48.",
+     "hi": "अंतर 30 - 28.75 = 1.25 प्रतिशत अंक है। 3,840 का 1.25% = 48।"
+    }
+   ],
+   "answer": {
+    "en": "Option A gives a discount larger by 1.25%, which is 48 rupees.",
+    "hi": "विकल्प A में 1.25% अधिक छूट है, जो 48 रुपये है।"
+   }
+  },
+  {
+   "id": "quant.percentage.successive-percentage:dd:11",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-discounts.successive-discounts",
+    "quant.percentage.successive-percentage.successive-change.successive-change"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.successive-percentage.0002"
+  },
+  {
+   "id": "quant.percentage.successive-percentage:dd:12",
+   "type": "summary",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-change.successive-change",
+    "quant.percentage.successive-percentage.successive-discounts.successive-discounts"
+   ],
+   "depth": 2,
+   "points": [
+    {
+     "en": "Successive changes a% and b%: net = a + b + ab/100 %, keeping the signs.",
+     "hi": "क्रमिक परिवर्तन a% और b%: शुद्ध = a + b + ab/100 %, चिह्न सहित।"
+    },
+    {
+     "en": "Successive percentages are not added. Multiply the factors.",
+     "hi": "क्रमिक प्रतिशत जोड़े नहीं जाते। गुणनखंड गुणा करें।"
+    },
+    {
+     "en": "Successive discounts x% and y%: one discount of x + y - xy/100 %.",
+     "hi": "क्रमिक छूट x% और y%: एक छूट x + y - xy/100 %।"
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.successive-percentage:dd:13",
+   "type": "video",
+   "concepts": [
+    "quant.percentage.successive-percentage.successive-change.successive-change",
+    "quant.percentage.successive-percentage.successive-discounts.successive-discounts"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Successive Percentages",
+    "hi": "क्रमिक प्रतिशत"
+   },
+   "youtube_id": {
+    "en": "tTxYhXPOTow",
+    "hi": "GXWVhnKcSCE"
+   },
+   "start_s": 0,
+   "end_s": 190
+  }
+ ],
+ "bites": [
+  {
+   "id": "bite-1",
+   "title": {
+    "en": "Two changes",
+    "hi": "दो परिवर्तन"
+   },
+   "subtopic": "quant.percentage.successive-percentage.successive-change",
+   "card_ids": [
+    "quant.percentage.successive-percentage:dd:01",
+    "quant.percentage.successive-percentage:dd:02",
+    "quant.percentage.successive-percentage:dd:03",
+    "quant.percentage.successive-percentage:dd:04",
+    "quant.percentage.successive-percentage:dd:05",
+    "quant.percentage.successive-percentage:dd:06",
+    "quant.percentage.successive-percentage:dd:07"
+   ],
+   "estimated_minutes": 6
+  },
+  {
+   "id": "bite-2",
+   "title": {
+    "en": "Discounts",
+    "hi": "छूट"
+   },
+   "subtopic": "quant.percentage.successive-percentage.successive-discounts",
+   "card_ids": [
+    "quant.percentage.successive-percentage:dd:08",
+    "quant.percentage.successive-percentage:dd:09",
+    "quant.percentage.successive-percentage:dd:10",
+    "quant.percentage.successive-percentage:dd:11",
+    "quant.percentage.successive-percentage:dd:12",
+    "quant.percentage.successive-percentage:dd:13"
+   ],
+   "estimated_minutes": 7
+  }
+ ]
+}

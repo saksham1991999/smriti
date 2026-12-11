@@ -22,7 +22,7 @@ export function TextField({
         data-testid={testID}
         aria-invalid={error ? true : undefined}
         aria-describedby={helper || error ? note : undefined}
-        className={`h-14 w-full rounded-md bg-surface-sunken px-4 text-heading text-ink outline-none placeholder:text-ink-muted focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary ${error ? "ring-2 ring-inset ring-error" : ""}`}
+        className={`h-14 w-full rounded-md border-2 bg-surface-sunken px-4 text-heading text-ink outline-none placeholder:text-ink-muted focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-primary ${error ? "border-error" : "border-track focus:border-primary"}`}
         {...input}
       />
       {(error || helper) && (

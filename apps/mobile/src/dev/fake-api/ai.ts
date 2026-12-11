@@ -9,7 +9,8 @@ import type { components } from '@smriti/api-client';
 import type { HttpResponse } from '@smriti/app-core';
 
 import type { FeatureContext, FeatureModule, FeatureRequest } from './features';
-import { json, type FakeUser } from './server';
+import { json } from './http';
+import type { FakeUser } from './server';
 
 type S = components['schemas'];
 

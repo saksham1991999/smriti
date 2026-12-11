@@ -57,7 +57,7 @@ export function mergeDays(a: DayActivity, b: DayActivity): DayActivity {
   };
 }
 
-type EventLike = Pick<OutboxRow, 'type' | 'occurred_at'>;
+type EventLike = Pick<OutboxRow, 'type' | 'occurred_at'> & { payload?: unknown };
 
 /**
  * Folds learning events into per-day activity, by the student's local day in `timeZone`
@@ -70,6 +70,9 @@ export function activityByDay(events: readonly EventLike[], timeZone: string): M
     const cur = out.get(day) ?? { ...EMPTY_DAY };
     switch (e.type) {
       case 'lesson_completed':
+        if ((e.payload as { mode?: string } | undefined)?.mode === 'quick_check') continue;
+        cur.lessonsCompleted += 1;
+        break;
       case 'activity_completed': // a little learner's story, song or play counts as a lesson (v1.4)
       case 'topic_tested_out': // a passed Test out counts as one lesson (learn Q7, sync v1.6)
         cur.lessonsCompleted += 1;

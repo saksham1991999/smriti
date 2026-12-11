@@ -1,7 +1,7 @@
 import type { BundleCard } from "@smriti/content-schema";
 import { describe, expect, it } from "vitest";
 
-import { checkInteractive, checkSimTask, widgetHasTask } from "../src/index.js";
+import { checkInteractive, checkSimTask, simSlot, widgetHasTask, type SimSlotAction } from "../src/index.js";
 import { fixtureBundle } from "./fixture.js";
 
 type Interactive = Extract<BundleCard, { type: "interactive" }>;
@@ -62,5 +62,43 @@ describe("sim tasks", () => {
     expect(checkSimTask(sim, "task-1", { value: 2.5, unit: "A" }).correct).toBe(false);
     expect(checkSimTask(sim, "task-1", { value: 2, unit: "m" })).toEqual({ correct: false, known: true });
     expect(checkSimTask(sim, "task-9", { value: 2, unit: "A" })).toEqual({ correct: false, known: false });
+  });
+});
+
+describe("sim slot (one contract for both players)", () => {
+  const sim = () => card<Sim>("b", "07"); // task-1: 2 A ± 5%
+  const slot = (online = true) => {
+    const sent: SimSlotAction[] = [];
+    return { sent, s: simSlot(sim(), online, (a) => sent.push(a)) };
+  };
+
+  it("a measurement is checked by lesson-core: pass and fail both finish the task", () => {
+    const { sent, s } = slot();
+    expect(s.tasks.map((t) => t.id)).toEqual(["task-1"]);
+    expect(s.onMeasurement("task-1", { value: 2000, unit: "mA" })).toEqual({ correct: true });
+    expect(s.onMeasurement("task-1", { value: 2.5, unit: "A" })).toEqual({ correct: false });
+    expect(s.onMeasurement("task-9", { value: 2, unit: "A" })).toBeNull();
+    expect(sent).toEqual([
+      { type: "sim_task", taskId: "task-1", correct: true },
+      { type: "sim_task", taskId: "task-1", correct: false },
+    ]);
+  });
+
+  it("a result the sim checked itself, skip, and the old names", () => {
+    const { sent, s } = slot(false);
+    expect(s.online).toBe(false);
+    s.onTaskResult("task-1", true);
+    s.onTaskResult("nope", true);
+    s.onSkip();
+    s.reportTask("task-1", { value: 2, unit: "A" });
+    s.measure("task-1", { value: 9, unit: "A" });
+    s.skip();
+    expect(sent).toEqual([
+      { type: "sim_task", taskId: "task-1", correct: true },
+      { type: "skip_task" },
+      { type: "sim_task", taskId: "task-1", correct: true },
+      { type: "sim_task", taskId: "task-1", correct: false },
+      { type: "skip_task" },
+    ]);
   });
 });

@@ -29,7 +29,7 @@ export async function seedStudent(page: Page, locale: Locale, opts: { pro?: bool
     { locale, pet: PET[locale], birthYear: opts.birthYear ?? 1998 },
   );
   await page.goto("/learn");
-  await expect(page.getByTestId("lrn-01").or(page.getByTestId("home"))).toBeVisible({ timeout: 20_000 }).catch(() => undefined);
+  await expect(page.getByTestId("lrn-01").or(page.getByTestId("home-01"))).toBeVisible({ timeout: 20_000 }).catch(() => undefined);
   // Wait until the fake server has a user for this browser (the guest session).
   await expect.poll(async () => page.evaluate((k) => Object.keys(JSON.parse(localStorage.getItem(k) ?? "{}").users ?? {}).length, FAKE_DB), { timeout: 20_000 }).toBeGreaterThan(0);
   if (opts.pro) await makePro(page);

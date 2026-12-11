@@ -18,6 +18,11 @@ class RoleplayStart(BaseModel):
     """Starts the chat for a role-play card, or returns the open one for it."""
 
     card_id: CardId
+    locale: Literal["en", "hi"] | None = Field(
+        default=None,
+        description="The lesson's language, used for the whole chat; without it, the tutor "
+        "language. An open chat keeps the language it started in",
+    )
 
 
 class RoleplayTurnIn(BaseModel):
@@ -58,6 +63,7 @@ class RoleplaySummary(BaseModel):
 class RoleplayChat(BaseModel):
     session_id: uuid.UUID
     card_id: str
+    locale: Literal["en", "hi"] = Field(description="The chat's language, fixed when it started")
     status: Literal["open", "ended"]
     end_reason: Literal["goals_met", "turn_cap", "wrap_up"] | None = None
     turns: int

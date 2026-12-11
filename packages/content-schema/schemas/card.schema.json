@@ -1089,7 +1089,22 @@
           "$ref": "common.schema.json#/$defs/I18nText"
         },
         "youtube_id": {
-          "$ref": "#/$defs/YoutubeId"
+          "description": "One id, or one per locale when each language has its own upload. The bundle keeps only the bundle locale's id.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/YoutubeId"
+            },
+            {
+              "type": "object",
+              "minProperties": 1,
+              "propertyNames": {
+                "$ref": "common.schema.json#/$defs/Locale"
+              },
+              "additionalProperties": {
+                "$ref": "#/$defs/YoutubeId"
+              }
+            }
+          ]
         },
         "start_s": {
           "type": "integer",

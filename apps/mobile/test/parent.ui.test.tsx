@@ -51,7 +51,8 @@ test('SET-14 shows the child from the guardian API, SET-15 the week, SET-16 save
   await setUp(rig);
   await renderRouter(appDir, { initialUrl: '/parent' });
   await screen.findByTestId('SET-14', {}, { timeout: 10_000 });
-  expect(await screen.findByText('Meera')).toBeTruthy();
+  // The child's name is the card heading and the group title below it.
+  expect((await screen.findAllByText('Meera')).length).toBeGreaterThan(0);
   expect(screen.getByTestId('set14-week-minutes')).toHaveTextContent(/12 min this week/);
   // The guardian calls carried the parent's token, not the child's.
   expect(rig.fake.log.some((l) => l.path === '/v1/guardian/dashboard' && l.status === 200)).toBe(true);

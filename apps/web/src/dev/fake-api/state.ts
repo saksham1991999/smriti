@@ -7,6 +7,7 @@ import {
   EMPTY_STREAK,
   NEW_PLANT,
   activityByDay,
+  applyTopicMark,
   addDays,
   closePlantDay,
   derivePetState,
@@ -25,7 +26,13 @@ import {
   type SyncEventPayloads,
   type SyncStateResponse,
   type WireEvent,
+  type TopicMarkContext,
+  type TopicMarkEvent,
+  type TopicMarkRow,
 } from "@smriti/app-core";
+import type { components } from "@smriti/api-client";
+import type { Manifest } from "@smriti/content-schema";
+import type { FakePayLink } from "./childPay";
 
 export interface FakeUser {
   id: string;
@@ -40,14 +47,17 @@ export interface FakeUser {
   entitlement: EntitlementSection;
   introClaimed: boolean;
   guardianConsent: boolean;
+  notificationPrefs?: components["schemas"]["NotificationPrefs"];
 }
 
 export interface FakeDbData {
   users: Record<string, FakeUser>;
   refresh: Record<string, string>;
-  mergeIntents: Record<string, { guestId: string; email: string }>;
+  mergeIntents: Record<string, { guestId: string; email: string; deviceId?: string; unsent?: boolean; mergeId?: string; key?: string; targetId?: string; include?: boolean }>;
   merges?: Record<string, { userId: string; at: number; include: boolean }>;
   checkouts: Record<string, { userId: string; intro: boolean; amount: number }>;
+  /** PAY-17 links by token (childPay.ts). */
+  payLinks?: Record<string, FakePayLink>;
 }
 
 export const emptyDb = (): FakeDbData => ({ users: {}, refresh: {}, mergeIntents: {}, checkouts: {} });
@@ -75,7 +85,7 @@ function ageBandFrom(u: FakeUser, now: number): AgeBand | null {
 }
 
 /** Recomputes everything the client shows from the user's events. */
-export function computeState(u: FakeUser, now: number): SyncStateResponse {
+export function computeState(u: FakeUser, now: number, manifest?: Manifest): SyncStateResponse {
   const tz = latestTz(u);
   const today = localDate(now, tz);
   const yesterday = addDays(today, -1);
@@ -121,9 +131,20 @@ export function computeState(u: FakeUser, now: number): SyncStateResponse {
   const goalSetting = payloadsOf(u, "settings_changed").filter(({ p }) => p.key === "daily_goal_minutes").at(-1)?.p.value;
 
   // Topic progress.
-  const progress = new Map<string, { status: "in_progress" | "learned"; percent: number }>();
-  for (const { p } of payloadsOf(u, "lesson_started")) if (!progress.has(p.topic_id)) progress.set(p.topic_id, { status: "in_progress", percent: 10 });
-  for (const { p } of lessons) progress.set(p.topic_id, { status: "learned", percent: 100 });
+  const progress: Record<string, TopicMarkRow> = {};
+  const chapterTopics: Record<string, string[]> = {};
+  const subjectTopics: Record<string, string[]> = {};
+  const ctx: TopicMarkContext = { chapterTopics, subjectTopics, checks: {}, placements: {} };
+  for (const subject of manifest?.subjects ?? []) {
+    subjectTopics[subject.id] = subject.chapters.flatMap((chapter) => chapter.topics);
+    for (const chapter of subject.chapters) chapterTopics[chapter.id] = chapter.topics;
+  }
+  for (const e of u.events) {
+    if (e.type === "lesson_started") {
+      const p = e.payload as SyncEventPayloads["lesson_started"];
+      if (p.mode !== "quick_check" && !progress[p.topic_id]) progress[p.topic_id] = { status: "in_progress", learned_via: null };
+    } else if (e.type === "lesson_completed" || e.type === "topic_tested_out" || e.type === "topic_test_out_undone" || e.type === "chapter_reset" || e.type === "placement_checked") applyTopicMark(progress, e as TopicMarkEvent, ctx);
+  }
 
   // FSRS mirror: the latest client state per card (the real server re-runs FSRS; same parameters).
   const srs = new Map<string, SyncStateResponse["srs"] extends infer S ? (S extends { cards: (infer C)[] } ? C : never) : never>();
@@ -167,7 +188,7 @@ export function computeState(u: FakeUser, now: number): SyncStateResponse {
     pet,
     wallet: { xp_total: xpTotal, xp_today: xpToday, gems },
     srs: { cards: [...srs.values()], deleted: [] },
-    topic_progress: [...progress.entries()].map(([topic_id, v]) => ({ topic_id, ...v })),
+    topic_progress: Object.entries(progress).map(([topic_id, row]) => ({ topic_id, ...row, percent: row.status === "learned" ? 100 : row.status === "in_progress" ? 10 : 0 })),
     entitlement: u.entitlement,
   };
 }
@@ -183,6 +204,7 @@ export function validateEvent(e: WireEvent): string | null {
   if (e.type === "answer_submitted") {
     const p = e.payload as SyncEventPayloads["answer_submitted"];
     if (typeof p.response === "string" && p.response.length > 64) return "free_text_not_allowed";
+    if (p.response !== null && typeof p.response === "object" && !Array.isArray(p.response)) return "invalid_payload";
     if (!ANSWER_CONTEXTS.has(String(p.context))) return "invalid_payload";
     if (!("card_id" in p) && !("question_id" in p)) return "invalid_payload";
   }

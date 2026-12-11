@@ -1,0 +1,730 @@
+{
+  "schema": "inventory@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "NASA Earth Fact Sheet (NSSDC): orbital and bulk parameters [01-solar-system facts.md S1]",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: Pluto & Dwarf Planets (IAU 2006 definition, three criteria) [01-solar-system facts.md S2 class of source]",
+      "url": "https://science.nasa.gov/dwarf-planets/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Library of Congress, Everyday Mysteries: Why is Pluto no longer a planet? [01-solar-system facts.md S2]",
+      "url": "https://www.loc.gov/everyday-mysteries/astronomy/item/why-is-pluto-no-longer-a-planet/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Asteroid belt [01-solar-system facts.md S3]",
+      "url": "https://en.wikipedia.org/wiki/Asteroid_belt",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Kuiper belt [01-solar-system facts.md S4]",
+      "url": "https://en.wikipedia.org/wiki/Kuiper_belt",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Earth's orbit [01-solar-system facts.md S5]",
+      "url": "https://en.wikipedia.org/wiki/Earth%27s_orbit",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Astronomy magazine, Aug. 24, 2006: Pluto is demoted (IAU vote on 24 Aug 2006; Pluto meets criteria 1 and 2, fails criterion 3)",
+      "url": "https://www.astronomy.com/today-in-the-history-of-astronomy/aug-24-2006-pluto-is-demoted/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NOAA: what is the international date line (line of demarcation; roughly 180 degrees; no legal international status; zigzags around political borders; one day later on crossing west)",
+      "url": "https://oceanservice.noaa.gov/facts/international-date-line.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: International Date Line (eastbound crossing decreases the date by 1 day; deviations around Kiribati, Samoa and the Diomede Islands at about 168 degrees 58 minutes west; cartographic convention; nautical date line of 1917; not drawn through Antarctica on most maps)",
+      "url": "https://en.wikipedia.org/wiki/International_Date_Line",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NOAA: longitude (the antimeridian at 180 degrees is opposite the prime meridian at Greenwich)",
+      "url": "https://oceanservice.noaa.gov/facts/longitude.html",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:syllabus-mapper",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "chapter": "geography.earth-universe",
+  "notes": "Run B. One item per facts.md row of 01-solar-system (F57901 to F57912). Items with a concept map to that concept in the graph. F57911 maps to perihelion-aphelion, but the Deep Dive does not state the perihelion and aphelion dates; see the report. Run B (2026-11-08): 12 items for topic earth-origin-structure, one per facts.md row F58201 to F58212. Run B (2026-11-08): 12 items for topic solstice-equinox-dates, one per facts.md row F58301 to F58312, merged by id. Existing items unchanged. Run B (2026-11-08): 12 items for topic date-line, one per facts.md row F58401 to F58412, merged by id. F58412 (maps leave Antarctica off the line) maps to line.pole-to-pole. Existing items unchanged.",
+  "items": [
+    {
+      "id": "solar-system-f57901",
+      "kind": "list",
+      "title": "The Solar System has 8 planets, in order from the Sun",
+      "source_ref": "01-solar-system facts.md F57901 (src S2)",
+      "concepts": [
+        "geography.earth-universe.solar-system.planets.eight-planets-order"
+      ]
+    },
+    {
+      "id": "solar-system-f57902",
+      "kind": "definition",
+      "title": "IAU definition of a planet, 24 August 2006: 3 tests",
+      "source_ref": "01-solar-system facts.md F57902 (src S2)",
+      "concepts": [
+        "geography.earth-universe.solar-system.planets.planet-definition-2006"
+      ]
+    },
+    {
+      "id": "solar-system-f57903",
+      "kind": "fact",
+      "title": "Pluto meets tests 1 and 2, fails test 3: dwarf planet",
+      "source_ref": "01-solar-system facts.md F57903 (src S2)",
+      "concepts": [
+        "geography.earth-universe.solar-system.planets.pluto-dwarf-planet"
+      ]
+    },
+    {
+      "id": "solar-system-f57904",
+      "kind": "list",
+      "title": "4 inner rocky planets and 4 outer giant planets",
+      "source_ref": "01-solar-system facts.md F57904 (src S2)",
+      "concepts": [
+        "geography.earth-universe.solar-system.planets.inner-outer-families"
+      ]
+    },
+    {
+      "id": "solar-system-f57905",
+      "kind": "fact",
+      "title": "Asteroid belt: ring of small bodies between the orbits of Mars and Jupiter",
+      "source_ref": "01-solar-system facts.md F57905 (src S3)",
+      "concepts": [
+        "geography.earth-universe.solar-system.belts.asteroid-belt"
+      ]
+    },
+    {
+      "id": "solar-system-f57906",
+      "kind": "fact",
+      "title": "Kuiper belt: disc of icy bodies beyond Neptune (30 to 50 AU, single source, not used in cards or questions)",
+      "source_ref": "01-solar-system facts.md F57906 (src S4)",
+      "concepts": [
+        "geography.earth-universe.solar-system.belts.kuiper-belt"
+      ]
+    },
+    {
+      "id": "solar-system-f57907",
+      "kind": "constant",
+      "title": "Earth's mean distance from the Sun: 149.598 million km = 1 AU",
+      "source_ref": "01-solar-system facts.md F57907 (src S1)",
+      "concepts": [
+        "geography.earth-universe.solar-system.earth-numbers.mean-distance"
+      ]
+    },
+    {
+      "id": "solar-system-f57908",
+      "kind": "fact",
+      "title": "Distance at perihelion 147.095 million km and at aphelion 152.100 million km",
+      "source_ref": "01-solar-system facts.md F57908 (src S1)",
+      "concepts": [
+        "geography.earth-universe.solar-system.earth-numbers.perihelion-aphelion"
+      ]
+    },
+    {
+      "id": "solar-system-f57909",
+      "kind": "constant",
+      "title": "Earth's axis tilt: 23.44 degrees from the perpendicular to the orbital plane",
+      "source_ref": "01-solar-system facts.md F57909 (src S1)",
+      "concepts": [
+        "geography.earth-universe.solar-system.earth-numbers.axial-tilt"
+      ]
+    },
+    {
+      "id": "solar-system-f57910",
+      "kind": "constant",
+      "title": "Sidereal rotation 23 h 56 min 4 s; sidereal revolution 365.256 days",
+      "source_ref": "01-solar-system facts.md F57910 (src S1)",
+      "concepts": [
+        "geography.earth-universe.solar-system.earth-numbers.rotation-revolution"
+      ]
+    },
+    {
+      "id": "solar-system-f57911",
+      "kind": "fact",
+      "title": "Perihelion around 3 January, aphelion around 4 July",
+      "source_ref": "01-solar-system facts.md F57911 (src S1, S5)",
+      "concepts": [
+        "geography.earth-universe.solar-system.earth-numbers.perihelion-aphelion"
+      ]
+    },
+    {
+      "id": "solar-system-f57912",
+      "kind": "fact",
+      "title": "1 natural satellite (the Moon); sunlight takes about 8.3 minutes to reach Earth",
+      "source_ref": "01-solar-system facts.md F57912 (src S1, S5)",
+      "concepts": [
+        "geography.earth-universe.solar-system.earth-numbers.mean-distance"
+      ]
+    },
+    {
+      "id": "earth-motions-f58001",
+      "kind": "constant",
+      "title": "Sidereal rotation 23 h 56 min 4 s; mean solar day 24 hours",
+      "source_ref": "02-earth-motions facts.md F58001 (src S1, S3)",
+      "concepts": [
+        "geography.earth-universe.earth-motions.rotation.spin-west-to-east",
+        "geography.earth-universe.earth-motions.rotation.solar-day-length"
+      ]
+    },
+    {
+      "id": "earth-motions-f58002",
+      "kind": "fact",
+      "title": "Rotation causes day and night: only the half facing the Sun is lit",
+      "source_ref": "02-earth-motions facts.md F58002 (src S3)",
+      "concepts": [
+        "geography.earth-universe.earth-motions.rotation.day-and-night"
+      ]
+    },
+    {
+      "id": "earth-motions-f58003",
+      "kind": "definition",
+      "title": "Revolution: the Earth's orbit round the Sun, 365.256 days, anticlockwise from above the North Pole",
+      "source_ref": "02-earth-motions facts.md F58003 (src S1, S5)",
+      "concepts": [
+        "geography.earth-universe.earth-motions.revolution.orbit-one-lap"
+      ]
+    },
+    {
+      "id": "earth-motions-f58004",
+      "kind": "fact",
+      "title": "Revolution with the 23.44 degree tilt causes the seasons",
+      "source_ref": "02-earth-motions facts.md F58004 (src S4, S1)",
+      "concepts": [
+        "geography.earth-universe.earth-motions.seasons.tilt-with-revolution"
+      ]
+    },
+    {
+      "id": "earth-motions-f58005",
+      "kind": "fact",
+      "title": "Distance does not cause seasons: Earth nearest the Sun in early January",
+      "source_ref": "02-earth-motions facts.md F58005 (src S1, S5)",
+      "concepts": [
+        "geography.earth-universe.earth-motions.seasons.distance-not-cause"
+      ]
+    },
+    {
+      "id": "earth-motions-f58006",
+      "kind": "definition",
+      "title": "Solar eclipse at new moon: the Moon between the Sun and Earth",
+      "source_ref": "02-earth-motions facts.md F58006 (src S2)",
+      "concepts": [
+        "geography.earth-universe.earth-motions.eclipses.geometry.solar-eclipse"
+      ]
+    },
+    {
+      "id": "earth-motions-f58007",
+      "kind": "definition",
+      "title": "Lunar eclipse at full moon: the Earth between the Sun and Moon",
+      "source_ref": "02-earth-motions facts.md F58007 (src S2)",
+      "concepts": [
+        "geography.earth-universe.earth-motions.eclipses.geometry.lunar-eclipse"
+      ]
+    },
+    {
+      "id": "earth-motions-f58008",
+      "kind": "list",
+      "title": "Solar eclipses: 4 kinds (total, partial, annular, hybrid); lunar: 3 kinds (total, partial, penumbral)",
+      "source_ref": "02-earth-motions facts.md F58008 (src S2)",
+      "concepts": [
+        "geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types"
+      ]
+    },
+    {
+      "id": "earth-motions-f58009",
+      "kind": "fact",
+      "title": "No eclipse every month: the Moon's orbit is inclined just over 5 degrees",
+      "source_ref": "02-earth-motions facts.md F58009 (src S6, S2)",
+      "concepts": [
+        "geography.earth-universe.earth-motions.eclipses.timing.inclined-orbit"
+      ]
+    },
+    {
+      "id": "earth-motions-f58010",
+      "kind": "fact",
+      "title": "Eclipse seasons about 173.3 days apart; 2 to 5 solar eclipses a year",
+      "source_ref": "02-earth-motions facts.md F58010 (src S6, S2)",
+      "concepts": [
+        "geography.earth-universe.earth-motions.eclipses.timing.eclipse-seasons"
+      ]
+    },
+    {
+      "id": "earth-motions-f58011",
+      "kind": "fact",
+      "title": "The 23.44 degree tilt keeps one direction in space through the year",
+      "source_ref": "02-earth-motions facts.md F58011 (src S4)",
+      "concepts": [
+        "geography.earth-universe.earth-motions.seasons.tilt-fixed-direction"
+      ]
+    },
+    {
+      "id": "earth-motions-f58012",
+      "kind": "fact",
+      "title": "The Earth travels about 940 million km in one revolution",
+      "source_ref": "02-earth-motions facts.md F58012 (src S5)",
+      "concepts": [
+        "geography.earth-universe.earth-motions.revolution.orbit-path-length"
+      ]
+    },
+    {
+      "id": "lat-long-time-f58101",
+      "kind": "definition",
+      "title": "Latitude is measured north or south of the equator, 0 to 90 degrees, along parallels",
+      "source_ref": "03-lat-long-time facts.md F58101",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.latitude.definition"
+      ]
+    },
+    {
+      "id": "lat-long-time-f58102",
+      "kind": "definition",
+      "title": "Longitude is measured east or west of the prime meridian at Greenwich, 0 to 180 degrees",
+      "source_ref": "03-lat-long-time facts.md F58102",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.longitude.definition"
+      ]
+    },
+    {
+      "id": "lat-long-time-f58103",
+      "kind": "constant",
+      "title": "1 degree of latitude covers about 111 km everywhere; 1 minute is about 1.85 km",
+      "source_ref": "03-lat-long-time facts.md F58103",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.distance.latitude-111"
+      ]
+    },
+    {
+      "id": "lat-long-time-f58104",
+      "kind": "fact",
+      "title": "1 degree of longitude is about 111 km at the equator, about 56 km at 60 degrees, and 0 at the poles",
+      "source_ref": "03-lat-long-time facts.md F58104",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.distance.longitude-shrinks"
+      ]
+    },
+    {
+      "id": "lat-long-time-f58105",
+      "kind": "constant",
+      "title": "The Earth turns 360 degrees in 24 hours: 15 degrees per hour, so 1 degree of longitude is 4 minutes",
+      "source_ref": "03-lat-long-time facts.md F58105",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.time.fifteen-per-hour",
+        "geography.earth-universe.lat-long-time.time.four-minute-rule"
+      ]
+    },
+    {
+      "id": "lat-long-time-f58106",
+      "kind": "formula",
+      "title": "Time difference in minutes = 4 × difference in degrees of longitude",
+      "source_ref": "03-lat-long-time facts.md F58106",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.time.four-minute-rule"
+      ]
+    },
+    {
+      "id": "lat-long-time-f58107",
+      "kind": "fact",
+      "title": "Places to the east see the Sun earlier and are ahead in local time; places to the west are behind",
+      "source_ref": "03-lat-long-time facts.md F58107",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.time.east-ahead"
+      ]
+    },
+    {
+      "id": "lat-long-time-f58108",
+      "kind": "fact",
+      "title": "Indian Standard Time is UTC+05:30, from the reference longitude 82°30′ E near Vindhyachal, Mirzapur",
+      "source_ref": "03-lat-long-time facts.md F58108",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.india.ist-offset",
+        "geography.earth-universe.lat-long-time.india.standard-meridian"
+      ]
+    },
+    {
+      "id": "lat-long-time-f58109",
+      "kind": "definition",
+      "title": "A country adopts one standard meridian for a single clock; zones follow political boundaries",
+      "source_ref": "03-lat-long-time facts.md F58109",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.time.standard-meridian",
+        "geography.earth-universe.lat-long-time.time.zone-width"
+      ]
+    },
+    {
+      "id": "lat-long-time-f58110",
+      "kind": "fact",
+      "title": "Tropic of Cancer about 23 degrees north, Tropic of Capricorn about 23 degrees south, Arctic and Antarctic Circles about 66 degrees",
+      "source_ref": "03-lat-long-time facts.md F58110",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.latitude.special-lines"
+      ]
+    },
+    {
+      "id": "lat-long-time-f58111",
+      "kind": "fact",
+      "title": "15 degrees of longitude equal 1 hour, so nominal time zones are 15 degrees wide",
+      "source_ref": "03-lat-long-time facts.md F58111",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.time.zone-width"
+      ]
+    },
+    {
+      "id": "lat-long-time-f58112",
+      "kind": "fact",
+      "title": "Parallels stay the same distance apart everywhere; meridians converge and meet at the poles",
+      "source_ref": "03-lat-long-time facts.md F58112",
+      "concepts": [
+        "geography.earth-universe.lat-long-time.longitude.meridians-meet"
+      ]
+    },
+    {
+      "id": "earth-origin-structure-f58201",
+      "kind": "list",
+      "title": "By composition the Earth has 3 layers: crust, mantle, core",
+      "source_ref": "04-earth-origin-structure facts.md F58201 (src S1)",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.composition.three-layers"
+      ]
+    },
+    {
+      "id": "earth-origin-structure-f58202",
+      "kind": "fact",
+      "title": "Crust about 5 km under oceans, 25 to 60 km under continents",
+      "source_ref": "04-earth-origin-structure facts.md F58202 (src S1)",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.composition.crust-thickness"
+      ]
+    },
+    {
+      "id": "earth-origin-structure-f58203",
+      "kind": "definition",
+      "title": "Moho: crust-mantle boundary, named after Andrija Mohorovicic",
+      "source_ref": "04-earth-origin-structure facts.md F58203 (src S1)",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.composition.moho"
+      ]
+    },
+    {
+      "id": "earth-origin-structure-f58204",
+      "kind": "fact",
+      "title": "Mantle extends down to the core boundary at about 2890 km",
+      "source_ref": "04-earth-origin-structure facts.md F58204 (src S1)",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.composition.mantle-to-core-boundary"
+      ]
+    },
+    {
+      "id": "earth-origin-structure-f58205",
+      "kind": "fact",
+      "title": "Outer core is liquid because shear waves do not pass through it",
+      "source_ref": "04-earth-origin-structure facts.md F58205 (src S1)",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.composition.outer-core-liquid"
+      ]
+    },
+    {
+      "id": "earth-origin-structure-f58206",
+      "kind": "fact",
+      "title": "Inner core is solid, discovered by Inge Lehmann in 1936",
+      "source_ref": "04-earth-origin-structure facts.md F58206 (src S2)",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.composition.inner-core-solid"
+      ]
+    },
+    {
+      "id": "earth-origin-structure-f58207",
+      "kind": "list",
+      "title": "By mechanical behaviour: lithosphere, asthenosphere, mesosphere, outer core, inner core",
+      "source_ref": "04-earth-origin-structure facts.md F58207 (src S2)",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.mechanical.five-layers",
+        "geography.earth-universe.earth-origin-structure.mechanical.lithosphere",
+        "geography.earth-universe.earth-origin-structure.mechanical.asthenosphere",
+        "geography.earth-universe.earth-origin-structure.mechanical.crust-vs-lithosphere"
+      ]
+    },
+    {
+      "id": "earth-origin-structure-f58208",
+      "kind": "fact",
+      "title": "Interior knowledge from seismic waves, gravity, magnetism, meteorites, deep drilling; Kola hole about 12 km",
+      "source_ref": "04-earth-origin-structure facts.md F58208 (src S1)",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.evidence.other-clues",
+        "geography.earth-universe.earth-origin-structure.evidence.seismic-waves",
+        "geography.earth-universe.earth-origin-structure.evidence.kola-hole"
+      ]
+    },
+    {
+      "id": "earth-origin-structure-f58209",
+      "kind": "definition",
+      "title": "Nebular hypothesis: rotating cloud of gas and dust (Kant 1755, Laplace 1796)",
+      "source_ref": "04-earth-origin-structure facts.md F58209 (src S3)",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.origin.nebular-hypothesis"
+      ]
+    },
+    {
+      "id": "earth-origin-structure-f58210",
+      "kind": "list",
+      "title": "Rival origin theories: planetesimal (Chamberlin and Moulton, 1901), tidal (James Jeans, 1917)",
+      "source_ref": "04-earth-origin-structure facts.md F58210 (src S3)",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.origin.rival-theories"
+      ]
+    },
+    {
+      "id": "earth-origin-structure-f58211",
+      "kind": "date",
+      "title": "Solar System began about 4.6 billion years ago, from a collapsing molecular cloud",
+      "source_ref": "04-earth-origin-structure facts.md F58211 (src S4)",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.origin.age-of-solar-system"
+      ]
+    },
+    {
+      "id": "earth-origin-structure-f58212",
+      "kind": "constant",
+      "title": "Mean density 5513 kg per cubic metre; core radius 3485 km",
+      "source_ref": "04-earth-origin-structure facts.md F58212 (src S5)",
+      "concepts": [
+        "geography.earth-universe.earth-origin-structure.evidence.density-rises"
+      ]
+    },
+    {
+      "id": "solstice-equinox-dates-f58301",
+      "kind": "date",
+      "title": "June solstice falls around 21 June; Sun overhead at Tropic of Cancer, 23.5 degrees north",
+      "source_ref": "05-solstice-equinox-dates facts.md F58301 (src S1, S2, S3)",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.dates.june-solstice"
+      ]
+    },
+    {
+      "id": "solstice-equinox-dates-f58302",
+      "kind": "date",
+      "title": "December solstice falls around 22 December; Sun overhead at Tropic of Capricorn, 23.5 degrees south",
+      "source_ref": "05-solstice-equinox-dates facts.md F58302 (src S1, S3)",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.dates.december-solstice"
+      ]
+    },
+    {
+      "id": "solstice-equinox-dates-f58303",
+      "kind": "date",
+      "title": "March and September equinoxes fall around 20 or 21 March and 22 or 23 September; Sun overhead at the equator",
+      "source_ref": "05-solstice-equinox-dates facts.md F58303 (src S1)",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.dates.equinoxes"
+      ]
+    },
+    {
+      "id": "solstice-equinox-dates-f58304",
+      "kind": "constant",
+      "title": "Sun's declination: 23.5 degrees north at June solstice, 0 at equinoxes, 23.5 degrees south at December solstice",
+      "source_ref": "05-solstice-equinox-dates facts.md F58304 (src S1, S3)",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.overhead-sun.declination"
+      ]
+    },
+    {
+      "id": "solstice-equinox-dates-f58305",
+      "kind": "fact",
+      "title": "June solstice: Northern Hemisphere longest day, Southern shortest; reverse at December solstice",
+      "source_ref": "05-solstice-equinox-dates facts.md F58305 (src S2)",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.day-length.hemisphere-swap"
+      ]
+    },
+    {
+      "id": "solstice-equinox-dates-f58306",
+      "kind": "fact",
+      "title": "June solstice: no sunset north of Arctic Circle (66.5 degrees north), no sunrise south of Antarctic Circle (66.5 degrees south)",
+      "source_ref": "05-solstice-equinox-dates facts.md F58306 (src S1, S2)",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.day-length.polar-circles"
+      ]
+    },
+    {
+      "id": "solstice-equinox-dates-f58307",
+      "kind": "fact",
+      "title": "At equinoxes day and night are about equal at every latitude",
+      "source_ref": "05-solstice-equinox-dates facts.md F58307 (src S1)",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.equinox.equal-day-night"
+      ]
+    },
+    {
+      "id": "solstice-equinox-dates-f58308",
+      "kind": "fact",
+      "title": "At the poles one day of about 6 months and one night of about 6 months, divided by the equinoxes",
+      "source_ref": "05-solstice-equinox-dates facts.md F58308 (src S1)",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.poles.six-month-day-night"
+      ]
+    },
+    {
+      "id": "solstice-equinox-dates-f58309",
+      "kind": "definition",
+      "title": "A solstice or equinox is an instant, the moment the Sun reaches a particular declination",
+      "source_ref": "05-solstice-equinox-dates facts.md F58309 (src S1)",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.dates.instant"
+      ]
+    },
+    {
+      "id": "solstice-equinox-dates-f58310",
+      "kind": "date",
+      "title": "2026 solstice and equinox instants in Universal Time: 20 March, 21 June, 23 September, 21 December",
+      "source_ref": "05-solstice-equinox-dates facts.md F58310 (src S1)",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.dates.instant"
+      ]
+    },
+    {
+      "id": "solstice-equinox-dates-f58311",
+      "kind": "fact",
+      "title": "Dates move by a day from year to year: calendar year and tropical year do not match exactly",
+      "source_ref": "05-solstice-equinox-dates facts.md F58311 (src S1)",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.dates.year-drift"
+      ]
+    },
+    {
+      "id": "solstice-equinox-dates-f58312",
+      "kind": "fact",
+      "title": "At the equinoxes the Sun rises almost exactly in the east and sets almost exactly in the west",
+      "source_ref": "05-solstice-equinox-dates facts.md F58312 (src S1)",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.equinox.equal-day-night"
+      ]
+    },
+    {
+      "id": "date-line-f58401",
+      "kind": "fact",
+      "title": "The International Date Line is the boundary between one calendar day and the next, pole to pole through the Pacific Ocean",
+      "source_ref": "06-date-line facts.md F58401 (src S1, S2)",
+      "concepts": [
+        "geography.earth-universe.date-line.line.boundary"
+      ]
+    },
+    {
+      "id": "date-line-f58402",
+      "kind": "fact",
+      "title": "The line roughly follows the 180 degree meridian, halfway around the world from the prime meridian at Greenwich",
+      "source_ref": "06-date-line facts.md F58402 (src S1, S3)",
+      "concepts": [
+        "geography.earth-universe.date-line.line.antimeridian"
+      ]
+    },
+    {
+      "id": "date-line-f58403",
+      "kind": "fact",
+      "title": "Crossing the line westward adds 1 day; crossing it eastward subtracts 1 day",
+      "source_ref": "06-date-line facts.md F58403 (src S1, S2)",
+      "concepts": [
+        "geography.earth-universe.date-line.crossing.direction-rule"
+      ]
+    },
+    {
+      "id": "date-line-f58404",
+      "kind": "fact",
+      "title": "The change is exactly 1 day: a traveller loses or gains a date, not an hour",
+      "source_ref": "06-date-line facts.md F58404 (src S2)",
+      "concepts": [
+        "geography.earth-universe.date-line.crossing.exact-one-day"
+      ]
+    },
+    {
+      "id": "date-line-f58405",
+      "kind": "fact",
+      "title": "The line zigzags away from 180 degrees so that islands and territories keep the date of the country they belong to",
+      "source_ref": "06-date-line facts.md F58405 (src S1, S2)",
+      "concepts": [
+        "geography.earth-universe.date-line.zigzag.keep-country-date"
+      ]
+    },
+    {
+      "id": "date-line-f58406",
+      "kind": "fact",
+      "title": "The line swings east around Kiribati almost to 150 degrees west, so all the islands share 1 date",
+      "source_ref": "06-date-line facts.md F58406 (src S2)",
+      "concepts": [
+        "geography.earth-universe.date-line.zigzag.kiribati"
+      ]
+    },
+    {
+      "id": "date-line-f58407",
+      "kind": "fact",
+      "title": "The line passes between Samoa and American Samoa, so the 2 groups keep different dates",
+      "source_ref": "06-date-line facts.md F58407 (src S2)",
+      "concepts": [
+        "geography.earth-universe.date-line.zigzag.samoa"
+      ]
+    },
+    {
+      "id": "date-line-f58408",
+      "kind": "fact",
+      "title": "West of the line the date is 1 day ahead of the date east of the line",
+      "source_ref": "06-date-line facts.md F58408 (src S1, S2)",
+      "concepts": [
+        "geography.earth-universe.date-line.crossing.west-is-ahead"
+      ]
+    },
+    {
+      "id": "date-line-f58409",
+      "kind": "definition",
+      "title": "The line has no legal international status: it is a cartographic convention, and each country chooses its own time zone and date",
+      "source_ref": "06-date-line facts.md F58409 (src S1, S2)",
+      "concepts": [
+        "geography.earth-universe.date-line.status.convention"
+      ]
+    },
+    {
+      "id": "date-line-f58410",
+      "kind": "fact",
+      "title": "Near the Bering Strait the line passes between the Diomede Islands at about 168 degrees 58 minutes west: Russia west, the United States east",
+      "source_ref": "06-date-line facts.md F58410 (src S2)",
+      "concepts": [
+        "geography.earth-universe.date-line.zigzag.bering-strait"
+      ]
+    },
+    {
+      "id": "date-line-f58411",
+      "kind": "fact",
+      "title": "A separate nautical date line, agreed in 1917 for ships at sea, follows 180 degrees except where territorial waters interrupt it",
+      "source_ref": "06-date-line facts.md F58411 (src S2)",
+      "concepts": [
+        "geography.earth-universe.date-line.status.nautical-line"
+      ]
+    },
+    {
+      "id": "date-line-f58412",
+      "kind": "fact",
+      "title": "Most world maps do not draw the date line through Antarctica",
+      "source_ref": "06-date-line facts.md F58412 (src S2)",
+      "concepts": [
+        "geography.earth-universe.date-line.line.pole-to-pole"
+      ]
+    }
+  ]
+}

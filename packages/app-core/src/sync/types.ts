@@ -8,7 +8,7 @@ export type Locale = 'en' | 'hi';
 export type Confidence = 'sure' | 'fifty_fifty' | 'guess';
 export type LessonMode = 'deep_dive' | 'quick_revision' | 'onboarding' | 'quick_check';
 /** `mock`: an answer in a submitted mock attempt (contract v1.3); it carries `attempt_id`. */
-export type AnswerContext = 'lesson' | 'practice' | 'review' | 'challenge' | 'chapter_test' | 'mock';
+export type AnswerContext = 'lesson' | 'check' | 'fix' | 'practice' | 'review' | 'challenge' | 'chapter_test' | 'mock';
 export type ReviewRating = 1 | 2 | 3 | 4;
 export type AgeBand = 'u10' | '10_12' | '13_17' | '18p';
 
@@ -33,7 +33,7 @@ export interface SyncEventPayloads {
     question_id?: string;
     context: AnswerContext;
     /** Option ids, a number or a text key: never free text typed by the student. */
-    response: string[] | number | string;
+    response: string[] | number | string | null;
     correct: boolean;
     attempt: 1 | 2;
     confidence: Confidence | null;
@@ -85,8 +85,11 @@ export interface SyncEventPayloads {
   rescue_completed: { cards: number; ms_total: number };
   /** memory-labs §5.14: ids only. */
   cards_queued: { concept_ids: string[]; source: CardsQueuedSource };
-  /** memory-labs §5.2. */
-  comeback_plan_started: { days_away: number; cards: number };
+  /**
+   * memory-labs §5.2. `start_day`, `plan_days` and `daily_chunk` (optional) let the server's plan
+   * (`GET /v1/plan/today`) use the device's comeback window; every server version accepts them.
+   */
+  comeback_plan_started: { days_away: number; cards: number; start_day?: string; plan_days?: number; daily_chunk?: number };
   /**
    * (v1.4) A little learner finished a story, song or play activity (lesson-core
    * `ActivityCompletion`, see `activityCompletedPayload`). Ids and counts only, no free text.
@@ -262,6 +265,9 @@ export interface WalletSection {
 
 export interface SrsCardState {
   card_ref: string;
+  topic_id?: string | null;
+  concept_ids?: string[] | null;
+  sibling_key?: string | null;
   due: string;
   stability: number;
   difficulty: number;

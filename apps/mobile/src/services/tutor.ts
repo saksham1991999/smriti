@@ -1,4 +1,4 @@
-import { unwrap, type Schemas } from '@smriti/api-client';
+import { ApiError, streamPhotoDoubtSolve, unwrap, type Schemas, type TutorStreamEvent } from '@smriti/api-client';
 
 import type { PickedPhoto } from '../platform/photos';
 import type { SmritiApp } from './app';
@@ -53,19 +53,62 @@ export async function saveTutorCard(app: SmritiApp, front: string, back: string)
 
 // ── Photo doubts (AI-16 to AI-18) ─────────────────────────────────────────────
 
-export type PhotoDoubtResult = { status: 'read'; questionText: string } | { status: 'unavailable' } | { status: 'error' };
+export type PhotoDoubtResult = Schemas['DoubtPhotoOut'];
+export type PhotoSimilar = Schemas['DoubtSimilarOut'];
 
-/**
- * Sends one photo of one question to be read. apps/api has no photo-doubt route yet, so the only
- * implementation reports `unavailable` and the screen says so; the capture, permission and crop
- * steps are real and swap onto the route when it lands.
- */
-export interface PhotoDoubts {
-  read(photo: PickedPhoto): Promise<PhotoDoubtResult>;
+/** Re-encode before upload so the original file and its metadata are never sent. */
+export async function readPhotoDoubt(app: SmritiApp, photo: PickedPhoto, key: string): Promise<PhotoDoubtResult> {
+  if (!app.deps.photos || !app.deps.photoUploadFetch) throw new Error('Photo upload unavailable');
+  await app.ensureSession();
+  const consent = await unwrap(app.api.GET('/v1/guardian/consent'));
+  if (consent.age_band !== '18p' && !(consent.scopes.includes('account') && consent.scopes.includes('uploads'))) {
+    throw new ApiError({ type: 'guardian_consent_required', title: 'Consent required', status: 403, code: 'guardian_consent_required' });
+  }
+  const token = await app.auth.getAccessToken();
+  if (!token) throw new Error('No session');
+  const prepared = await app.deps.photos.prepare(photo);
+  try {
+    const exam = app.examProfileId();
+    const query = exam ? `?${new URLSearchParams({ exam }).toString()}` : '';
+    const response = await app.deps.photoUploadFetch(`${app.deps.env.API_BASE_URL.replace(/\/$/, '')}/v1/ai/doubt-photos${query}`, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'image/jpeg',
+        'Idempotency-Key': key,
+        'X-App-Variant': app.deps.variant.id,
+        'X-Device-Id': app.deps.deviceId,
+        'X-Platform': app.deps.platform,
+      },
+      body: prepared.body,
+    });
+    const body: unknown = response.ok ? await response.json() : await response.json().catch(() => undefined);
+    if (!response.ok) throw ApiError.from(response, body);
+    return body as PhotoDoubtResult;
+  } finally {
+    prepared.cleanup();
+  }
 }
 
-export const unavailablePhotoDoubts: PhotoDoubts = {
-  async read() {
-    return { status: 'unavailable' };
-  },
-};
+export async function similarPhotoQuestions(app: SmritiApp, photoId: string): Promise<PhotoSimilar> {
+  await app.ensureSession();
+  return unwrap(app.api.GET('/v1/ai/doubt-photos/{photo_id}/similar', { params: { path: { photo_id: photoId } } }));
+}
+
+/** Start or continue the photo's hints-first solution. */
+export async function solvePhotoDoubt(
+  app: SmritiApp,
+  photoId: string,
+  question: string,
+  reveal: boolean,
+  message: string,
+  messageId: string,
+  onEvent: (event: TutorStreamEvent) => void,
+): Promise<void> {
+  await app.ensureSession();
+  const stream = streamPhotoDoubtSolve(app.api, photoId, {
+    client_message_id: messageId, input: 'typed', text: message, question_text: question,
+    reveal, exam: app.examProfileId(),
+  }, app.deps.streamFetch ? { fetch: app.deps.streamFetch } : undefined);
+  for await (const event of stream) onEvent(event);
+}

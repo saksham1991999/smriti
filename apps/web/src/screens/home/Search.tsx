@@ -1,7 +1,8 @@
 /**
  * HOME-05 global search as a command palette: topics from the content catalogue, labs from the
- * sims index and the student's decks, all searched on this device. Formula and PYQ search wait for
- * a server search route, so those scopes are not offered yet. Analytics get the query length only.
+ * sims index and the student's decks, all searched on this device. Topics and PYQs also come from
+ * the server's full-text search (`/v1/search`) when the device is online. Formulas still wait for
+ * a formula index, so that scope is not offered. Analytics get the query length only.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
@@ -16,6 +17,7 @@ import {
   Text,
   type IconName,
 } from "@smriti/ui-web";
+import { unwrap } from "@smriti/api-client";
 import { useServices } from "../../boot/context";
 import { useCatalog } from "../../lib/content";
 import { useI18n } from "../../lib/i18n";
@@ -24,8 +26,8 @@ import { useTutorUI } from "../../lib/tutor";
 import { prefs } from "../../platform/web";
 import { useSearchUI } from "../../shell/SearchHost";
 
-type Scope = "all" | "topics" | "labs" | "mine";
-type Group = "topics" | "labs" | "mine";
+type Scope = "all" | "topics" | "pyq" | "labs" | "mine";
+type Group = "topics" | "pyq" | "labs" | "mine";
 
 interface Hit {
   id: string;
@@ -106,6 +108,20 @@ export function SearchPalette() {
     return () => clearTimeout(id);
   }, [query]);
 
+  const serverQuery = debounced.trim();
+  // The server's full-text search (topics and PYQs). Two characters is the server's minimum.
+  const server = useQuery({
+    queryKey: ["search", "server", serverQuery, locale],
+    enabled: online && serverQuery.length >= 2,
+    retry: false,
+    staleTime: 60_000,
+    queryFn: () =>
+      unwrap(
+        s.client.GET("/v1/search", { params: { query: { q: serverQuery, locale } } }),
+        s.client,
+      ),
+  });
+
   const remember = (q: string) => {
     const next = [q, ...recent.filter((x) => x !== q)].slice(0, maxRecent ?? 0); // owner flag: no recents until it is set
     setRecent(next);
@@ -136,6 +152,30 @@ export function SearchPalette() {
                 go: () =>
                   void navigate({ to: "/learn/topic/$topicId", params: { topicId: tp.id } }),
               });
+    if (server.data) {
+      const seen = new Set(out.map((h) => h.id));
+      // Concept hits are left out: the web app has no concept screen to open them on yet.
+      for (const h of server.data.hits) {
+        if (h.ref_kind === "topic" && (scope === "all" || scope === "topics") && !seen.has(`topic:${h.ref_id}`))
+          out.push({
+            id: `topic:${h.ref_id}`,
+            group: "topics",
+            title: h.title,
+            meta: t("learn:HOME-05.group_headings.1"),
+            icon: "BookBookmark",
+            go: () => void navigate({ to: "/learn/topic/$topicId", params: { topicId: h.ref_id } }),
+          });
+        if (h.ref_kind === "pyq" && (scope === "all" || scope === "pyq"))
+          out.push({
+            id: `pyq:${h.ref_id}`,
+            group: "pyq",
+            title: h.title,
+            meta: [h.session_label, h.body].filter(Boolean).join(" · "),
+            icon: "Question",
+            go: () => void navigate({ to: "/practice/pyq" }),
+          });
+      }
+    }
     if (scope === "all" || scope === "labs")
       for (const sim of sims.data ?? []) {
         const title = sim.title[locale] ?? sim.title.en ?? sim.id;
@@ -161,7 +201,7 @@ export function SearchPalette() {
             go: () => void navigate({ to: "/review", search: { deck: d.id } }),
           });
     return out;
-  }, [debounced, scope, catalog.subjects, sims.data, decks.data, locale, navigate, t]);
+  }, [debounced, scope, catalog.subjects, sims.data, decks.data, server.data, locale, navigate, t]);
 
   useEffect(() => {
     setActive(0);
@@ -178,6 +218,7 @@ export function SearchPalette() {
 
   const groups: { key: Group; title: string }[] = [
     { key: "topics", title: t("learn:HOME-05.group_headings.1") },
+    { key: "pyq", title: t("learn:HOME-05.group_headings.3") },
     { key: "labs", title: t("learn:HOME-05.group_headings.4") },
     { key: "mine", title: t("learn:HOME-05.group_headings.5") },
   ];
@@ -245,6 +286,7 @@ export function SearchPalette() {
           options={[
             { value: "all", label: t("learn:HOME-05.scopes.1") },
             { value: "topics", label: t("learn:HOME-05.scopes.2") },
+            { value: "pyq", label: t("learn:HOME-05.scopes.4") },
             { value: "labs", label: t("learn:HOME-05.scopes.5") },
             { value: "mine", label: t("learn:HOME-05.scopes.6") },
           ]}
@@ -358,7 +400,7 @@ export function SearchPalette() {
                       size="sm"
                       label={t("learn:HOME-05.see_all", { n: total })}
                       onPress={() =>
-                        setScope(g.key === "topics" ? "topics" : g.key === "labs" ? "labs" : "mine")
+                        setScope(g.key)
                       }
                     />
                   )}

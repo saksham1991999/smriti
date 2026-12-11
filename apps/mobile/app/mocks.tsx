@@ -12,6 +12,8 @@ import { BuddyLine } from '../src/ui/Onboarding';
 import { BackHeader, Screen } from '../src/ui/Screen';
 
 type Filter = 'all' | 'full' | 'sectional' | 'chapter' | 'pyq_paper';
+const DAY: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short' };
+const TIME: Intl.DateTimeFormatOptions = { hour: 'numeric', minute: '2-digit' };
 
 /**
  * MOCK-01, the mock list, from `/v1/mocks` (cards carry their own `access`, so a locked mock opens
@@ -30,10 +32,13 @@ export default function Mocks() {
   const hub = useQuery({ queryKey: practiceKeys.hub(scope, exam), queryFn: () => fetchPracticeHub(app) });
   const back = () => (router.canGoBack() ? router.back() : router.replace('/practice' as Href));
   const shown = (mocks.data ?? []).filter((m) => filter === 'all' || m.kind === filter);
+  const when = (iso: string, o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(locale === 'hi' ? 'hi-IN' : 'en-IN', { ...o, timeZone: app.deps.timeZone() }).format(new Date(iso));
   const sectional = hub.data?.limits.sectional_mocks;
 
   const open = (m: MockCard) => {
     if (m.in_progress_attempt_id) router.push({ pathname: '/attempt/[id]', params: { id: m.in_progress_attempt_id } });
+    // MOCK-03: a live mock opens its room, which handles registration, Pro and the window.
+    else if (m.kind === 'live') router.push({ pathname: '/live/[id]', params: { id: m.id } });
     else if (!m.access.allowed) router.push({ pathname: '/paywall', params: { from: m.access.paywall_source ?? 'mock_lock' } });
     else router.push({ pathname: '/mock/[id]', params: { id: m.id } });
   };
@@ -67,36 +72,42 @@ export default function Mocks() {
       {mocks.isError ? <Banner tone="warning" icon="Warning" text={t('learn:LES-11.error')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void mocks.refetch() }} testID="mock-error" /> : null}
       {mocks.data && shown.length === 0 ? <EmptyState illustration="ui-all-caught-up" alt="" text={t('practice:MOCK-01.empty', { exam_short: examShort })} testID="mock-empty" /> : null}
 
-      {shown.map((m) => (
-        <Card key={m.id} outlined testID={`mock-${m.id}`}>
-          <View style={styles.gap}>
-            <View style={styles.row}>
-              <Text variant="heading" style={styles.grow}>
-                {m.title[locale] ?? m.title.en ?? m.paper_code}
+      {shown.map((m) => {
+        const live = m.kind === 'live';
+        const windowOpen = live && m.window_start && m.window_end && Date.parse(m.window_start) <= app.now() && app.now() < Date.parse(m.window_end);
+        return (
+          <Card key={m.id} outlined testID={`mock-${m.id}`}>
+            <View style={styles.gap}>
+              <View style={styles.row}>
+                <Text variant="heading" style={styles.grow}>
+                  {m.title[locale] ?? m.title.en ?? m.paper_code}
+                </Text>
+                {live ? <Chip label={t('practice:MOCK-01.live')} tone="error" icon="Lightning" /> : m.is_free ? <Chip label={t('practice:MOCK-01.free_chip')} tone="success" /> : null}
+              </View>
+              <Text variant="caption" tone="muted" numeric>
+                {live && m.window_start && m.window_end
+                  ? t('practice:MOCK-01.live_window', { date: when(m.window_start, DAY), start_time: when(m.window_start, TIME), end_time: when(m.window_end, TIME) })
+                  : `${t('practice:MOCK-01.duration_fact', { duration_min: m.duration_min })} · ${t('practice:MOCK-01.questions_fact', { question_count: m.question_count })}`}
               </Text>
-              {m.is_free ? <Chip label={t('practice:MOCK-01.free_chip')} tone="success" /> : null}
+              <View style={styles.actions}>
+                {m.in_progress_attempt_id ? (
+                  <Chip label={t('practice:MOCK-01.in_progress')} tone="primary" />
+                ) : m.attempts > 0 ? (
+                  <Chip label={t('practice:MOCK-01.attempted.1')} tone="neutral" />
+                ) : null}
+                <Button
+                  size="sm"
+                  variant={live || m.access.allowed ? 'primary' : 'secondary'}
+                  icon={live || m.access.allowed ? undefined : 'Lock'}
+                  label={m.in_progress_attempt_id ? t('practice:MOCK-02.resume') : m.attempts > 0 ? t('practice:MOCK-01.view') : live ? (windowOpen ? t('practice:MOCK-01.join_now') : t('practice:MOCK-01.view')) : t('practice:MOCK-01.start')}
+                  onPress={() => open(m)}
+                  testID={`mock-start-${m.id}`}
+                />
+              </View>
             </View>
-            <Text variant="caption" tone="muted" numeric>
-              {`${t('practice:MOCK-01.duration_fact', { duration_min: m.duration_min })} · ${t('practice:MOCK-01.questions_fact', { question_count: m.question_count })}`}
-            </Text>
-            <View style={styles.actions}>
-              {m.in_progress_attempt_id ? (
-                <Chip label={t('practice:MOCK-01.in_progress')} tone="primary" />
-              ) : m.attempts > 0 ? (
-                <Chip label={t('practice:MOCK-01.attempted.1')} tone="neutral" />
-              ) : null}
-              <Button
-                size="sm"
-                variant={m.access.allowed ? 'primary' : 'secondary'}
-                icon={m.access.allowed ? undefined : 'Lock'}
-                label={m.in_progress_attempt_id ? t('practice:MOCK-02.resume') : m.attempts > 0 ? t('practice:MOCK-01.view') : t('practice:MOCK-01.start')}
-                onPress={() => open(m)}
-                testID={`mock-start-${m.id}`}
-              />
-            </View>
-          </View>
-        </Card>
-      ))}
+          </Card>
+        );
+      })}
 
       <Card tone="tint" onPress={() => router.push('/custom-mock' as Href)} accessibilityLabel={t('practice:MOCK-01.custom_card')} testID="mock-custom">
         <Text variant="heading">{t('practice:MOCK-01.custom_card')}</Text>

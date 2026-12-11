@@ -331,7 +331,7 @@ async def test_read_aloud_cache_and_free_cap(
         body = first.json()
         assert body["cached"] is False and body["quota"]["remaining"] == 0
         audio = await client.get(httpx.URL(body["url"]).raw_path.decode())
-        assert audio.content.startswith(b"FAKE-AUDIO:")
+        assert audio.content.startswith(b"\xff\xfb")  # an MP3 frame header
         capped = await client.post(
             "/v1/speech/read-aloud", json={"text": words, "locale": "en"}, headers=free.headers
         )

@@ -42,6 +42,78 @@ log = structlog.get_logger(__name__)
 BOOKS_PER_DAY = 5
 EXPIRES_DAYS = 30
 SIGNED_URL_TTL_S = 15 * 60
+DATA_EXPORTS_PER_DAY = 1
+
+# The DPDP data export (PRD §16.4): every table that holds this user's personal data, as
+# ``(schema.table, user columns (any-of) or None, row cap, custom where or None)``. The user
+# column is checked against information_schema at render time, so a table that has moved on is
+# skipped, never fatal; a custom where reaches rows the user owns indirectly. Big histories are
+# capped so one export stays a download, not a warehouse dump.
+DATA_EXPORT_TABLES: tuple[tuple[str, tuple[str, ...] | None, int, str | None], ...] = (
+    ("app.profiles", ("user_id",), 1, None),
+    ("app.user_exams", ("user_id",), 100, None),
+    ("app.devices", ("user_id",), 100, None),
+    ("app.guardian_links", ("guardian_user_id", "learner_user_id"), 100, None),
+    ("app.guardian_consents", ("user_id", "guardian_user_id"), 100, None),
+    ("app.exports", ("user_id",), 100, None),
+    ("app.data_requests", ("user_id",), 100, None),
+    ("learn.activity_days", ("user_id",), 2000, None),
+    ("learn.concept_mastery", ("user_id",), 5000, None),
+    ("learn.lesson_progress", ("user_id",), 5000, None),
+    ("learn.topic_status", ("user_id",), 5000, None),
+    ("learn.daily_plans", ("user_id",), 400, None),
+    ("learn.srs_cards", ("user_id",), 5000, None),
+    ("learn.srs_reviews", ("user_id",), 5000, None),
+    ("learn.question_attempts", ("user_id",), 5000, None),
+    ("learn.practice_sessions", ("user_id",), 2000, None),
+    ("learn.mock_attempts", ("user_id",), 500, None),
+    ("learn.mock_registrations", ("user_id",), 200, None),
+    ("learn.bookmarks", ("user_id",), 2000, None),
+    ("learn.notes", ("user_id",), 2000, None),
+    ("learn.emotion_tags", ("user_id",), 2000, None),
+    ("learn.mind_maps", ("user_id",), 500, None),
+    ("learn.decks", ("owner_user_id",), 500, None),
+    ("learn.cards", ("owner_user_id",), 5000, None),
+    ("learn.user_mnemonics", ("user_id",), 2000, None),
+    ("learn.palaces", ("user_id",), 200, None),
+    (
+        "learn.palace_rooms",
+        None,
+        500,
+        "palace_id in (select id from learn.palaces where user_id = :u)",
+    ),
+    (
+        "learn.palace_items",
+        None,
+        2000,
+        "palace_id in (select id from learn.palaces where user_id = :u)",
+    ),
+    ("learn.weak_area_alerts", ("user_id",), 500, None),
+    ("game.user_stats", ("user_id",), 1, None),
+    ("game.xp_ledger", ("user_id",), 5000, None),
+    ("game.gem_ledger", ("user_id",), 5000, None),
+    ("game.inventory", ("user_id",), 1000, None),
+    ("game.pets", ("user_id",), 10, None),
+    ("game.plants", ("user_id",), 10, None),
+    ("game.plant_history", ("user_id",), 2000, None),
+    ("game.user_quests", ("user_id",), 2000, None),
+    ("game.user_badges", ("user_id",), 500, None),
+    ("game.user_collection_items", ("user_id",), 5000, None),
+    ("game.streak_freezes", ("user_id",), 500, None),
+    ("social.friendships", ("user_a", "user_b"), 1000, None),
+    ("social.duos", ("user_a", "user_b"), 100, None),
+    ("social.nudges", ("from_user", "to_user"), 1000, None),
+    ("social.squad_members", ("user_id",), 100, None),
+    ("billing.subscriptions", ("user_id",), 100, None),
+    (
+        "billing.payments",
+        None,
+        500,
+        "subscription_id in (select id from billing.subscriptions where user_id = :u)",
+    ),
+    ("ai.tutor_sessions", ("user_id",), 500, None),
+    ("ai.tutor_messages", ("user_id",), 2000, None),
+)
 
 CSS = """
 @page { size: A4; margin: 18mm 16mm; @bottom-center { content: counter(page); font-size: 9pt; } }
@@ -266,6 +338,77 @@ async def create_pdf(
     return _out(row)
 
 
+async def create_data_export(db: Database, jobs: JobQueue, auth: AuthContext) -> x.ExportOut:
+    """``POST /v1/exports/data``: a machine-readable copy of the student's data (DPDP §16.4,
+    AUTH-13's "export your data"). Free, once a day, on the same ``export_ready`` push."""
+    now = datetime.now(UTC)
+    async with db.system_tx() as session:
+        today = (
+            await session.execute(
+                text(
+                    "select count(*) from app.exports where user_id = :u and kind = 'data_export'"
+                    " and requested_at > :since"
+                ),
+                {"u": auth.user_id, "since": now - timedelta(days=1)},
+            )
+        ).scalar_one()
+        limit = await flag_service.server_pos_int(
+            session, "export.data_exports_per_day", DATA_EXPORTS_PER_DAY
+        )
+        if int(today) >= limit:
+            raise ApiError(
+                429, "export_limit", "That's the most data exports for today", limit=limit
+            )
+        row = (
+            await session.execute(
+                text(
+                    "insert into app.exports (user_id, kind, spec, status) values"
+                    " (:u, 'data_export', cast(:spec as jsonb), 'queued') returning *"
+                ),
+                {"u": auth.user_id, "spec": "{}"},
+            )
+        ).one()
+    await jobs.enqueue("render_data_export", str(row.id), job_id=f"render_data_export:{row.id}")
+    return _out(row)
+
+
+async def data_export_payload(
+    session: AsyncSession, user_id: uuid.UUID, now: datetime
+) -> dict[str, Any]:
+    """The student's personal data, table by table (DATA_EXPORT_TABLES). A table whose user
+    column has moved on is skipped rather than failing the whole export."""
+    tables: dict[str, list[Any]] = {}
+    for key, cols, cap, custom in DATA_EXPORT_TABLES:
+        schema, _, table = key.partition(".")
+        known = {
+            r[0]
+            for r in await session.execute(
+                text(
+                    "select column_name from information_schema.columns"
+                    " where table_schema = :s and table_name = :t"
+                ),
+                {"s": schema, "t": table},
+            )
+        }
+        where = custom
+        if where is None:
+            matches = [c for c in cols or () if c in known]
+            if not matches:
+                continue
+            where = " or ".join(f"{c} = :u" for c in matches)
+        rows = (
+            await session.execute(
+                text(
+                    f"select to_jsonb(t) as row from {schema}.{table} t where {where} limit :cap"  # noqa: S608
+                ),
+                {"u": user_id, "cap": cap},
+            )
+        ).all()
+        if rows:
+            tables[key] = [r.row for r in rows]
+    return {"kind": "data_export", "generated_at": now.isoformat(), "tables": tables}
+
+
 async def get_export(
     db: Database, ints: Integrations | None, auth: AuthContext, export_id: uuid.UUID
 ) -> x.ExportOut:
@@ -281,12 +424,23 @@ async def get_export(
     url = None
     if row.status == "ready" and row.r2_key and ints is not None:
         if row.expires_at is not None and row.expires_at <= datetime.now(UTC):
-            return _out(row._replace(status="expired"))
+            return _out(row).model_copy(update={"status": "expired"})
         url = ints.storage.signed_url("uploads", row.r2_key, SIGNED_URL_TTL_S)
     return _out(row, url)
 
 
-async def list_exports(db: Database, auth: AuthContext, kind: str | None) -> x.ExportList:
+def _listed(ints: Integrations | None, row: Any) -> x.ExportOut:
+    """A list row with its signed link, as get_export gives it."""
+    if row.status != "ready" or not row.r2_key or ints is None:
+        return _out(row)
+    if row.expires_at is not None and row.expires_at <= datetime.now(UTC):
+        return _out(row).model_copy(update={"status": "expired"})
+    return _out(row, ints.storage.signed_url("uploads", row.r2_key, SIGNED_URL_TTL_S))
+
+
+async def list_exports(
+    db: Database, ints: Integrations | None, auth: AuthContext, kind: str | None
+) -> x.ExportList:
     async with db.user_tx(auth.claims) as session:
         rows = (
             await session.execute(
@@ -297,7 +451,7 @@ async def list_exports(db: Database, auth: AuthContext, kind: str | None) -> x.E
                 {"u": auth.user_id, "k": kind},
             )
         ).all()
-    return x.ExportList(exports=[_out(r) for r in rows])
+    return x.ExportList(exports=[_listed(ints, r) for r in rows])
 
 
 # --- the job ----------------------------------------------------------------------------------------
@@ -306,8 +460,13 @@ async def list_exports(db: Database, auth: AuthContext, kind: str | None) -> x.E
 async def render_export(deps: JobDeps, export_id: str) -> dict[str, Any]:
     ints = deps.integrations
     if ints is None:
-        raise RuntimeError("render_pdf needs integrations (storage, push)")
+        raise RuntimeError("render_export needs integrations (storage, push)")
     now = datetime.now(UTC)
+    document: str | None = None
+    body: bytes | None = None
+    content_type: str | None = None
+    pages: int | None = None
+    kind = "pdf_book"
     async with deps.db.system_tx() as session:
         row = (
             await session.execute(
@@ -320,30 +479,39 @@ async def render_export(deps: JobDeps, export_id: str) -> dict[str, Any]:
         ).one_or_none()
         if row is None:
             return {"status": "skipped"}
+        kind = row.kind
         locale = (
             await session.execute(
                 text("select locale from app.profiles where user_id = :u"), {"u": row.user_id}
             )
         ).scalar_one_or_none() or "en"
         spec = row.spec if isinstance(row.spec, dict) else {}
-        if spec.get("template") == "progress_report":
+        if kind == "data_export":
+            payload = await data_export_payload(session, row.user_id, now)
+            body = json.dumps(payload, ensure_ascii=False, default=str, sort_keys=True).encode()
+            content_type = "application/json"
+        elif spec.get("template") == "progress_report":
             document = await progress_report_html(session, row.user_id, locale, now)
         else:
             document = await formula_sheet_html(session, spec, locale)
-    try:
-        pdf, pages = render_pdf(document)
-    except Exception:
-        log.exception("pdf_render_failed", export=export_id)
-        async with deps.db.system_tx() as session:
-            await session.execute(
-                text(
-                    "update app.exports set status = 'failed', completed_at = :now where id = :id"
-                ),
-                {"id": export_id, "now": now},
-            )
-        return {"status": "failed"}
-    key = f"exports/{row.user_id}/{export_id}.pdf"
-    await ints.storage.put("uploads", key, pdf, "application/pdf")
+    if body is None:
+        try:
+            pdf, pages = render_pdf(document or "")
+        except Exception:
+            log.exception("pdf_render_failed", export=export_id)
+            async with deps.db.system_tx() as session:
+                await session.execute(
+                    text(
+                        "update app.exports set status = 'failed', completed_at = :now where id = :id"
+                    ),
+                    {"id": export_id, "now": now},
+                )
+            return {"status": "failed"}
+        body, content_type = pdf, "application/pdf"
+    assert body is not None and content_type is not None
+    ext = "json" if content_type == "application/json" else "pdf"
+    key = f"exports/{row.user_id}/{export_id}.{ext}"
+    await ints.storage.put("uploads", key, body, content_type)
     async with deps.db.system_tx() as session:
         expiry_days = await flag_service.server_pos_int(session, "export.expiry_days", EXPIRES_DAYS)
         await session.execute(
@@ -355,7 +523,7 @@ async def render_export(deps: JobDeps, export_id: str) -> dict[str, Any]:
                 "id": export_id,
                 "k": key,
                 "p": pages,
-                "b": len(pdf),
+                "b": len(body),
                 "now": now,
                 "exp": now + timedelta(days=expiry_days),
             },
@@ -363,9 +531,10 @@ async def render_export(deps: JobDeps, export_id: str) -> dict[str, Any]:
         await notify.enqueue(
             session,
             user_id=row.user_id,
-            kind="export_ready",
+            # A data copy gets its own line of copy; a PDF book the book's.
+            kind="data_export_ready" if kind == "data_export" else "export_ready",
             payload={"export_id": export_id},
             dedupe_key=f"export_ready:{export_id}",
         )
-    log.info("pdf_rendered", export=export_id, pages=pages, bytes=len(pdf))
-    return {"status": "ready", "pages": pages, "bytes": len(pdf)}
+    log.info("export_rendered", export=export_id, kind=kind, bytes=len(body), pages=pages)
+    return {"status": "ready", "pages": pages, "bytes": len(body)}

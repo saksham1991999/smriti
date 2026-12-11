@@ -2,11 +2,12 @@ import { useEffect, useState } from "react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider } from "@tanstack/react-router";
 import { AppStoreProvider, useAppStore } from "@smriti/app-core/react";
-import { TooltipProvider, UIProvider } from "@smriti/ui-web";
+import { UIProvider } from "@smriti/ui-web";
 import type { Locale } from "@smriti/i18n";
 import { ServicesProvider, useServices } from "./boot/context";
 import type { Services } from "./boot/services";
 import { I18nProvider, useI18n } from "./lib/i18n";
+import { mascotPetRenderer } from "./platform/mascotPet";
 import { useTheme } from "./lib/theme";
 import { createAppRouter } from "./router";
 import altText from "./assets/alt-text.json";
@@ -24,15 +25,18 @@ function examKey(profileId: string | undefined): "jee" | "neet" | "upsc" | "ssc"
 function Themed({ children }: { children: React.ReactNode }) {
   const { locale } = useI18n();
   const reduced = useTheme((s) => s.reducedMotion);
+  const { contentBaseUrl } = useServices();
   const exam = useAppStore((s) => s.profile?.exam_profile_ids[0]);
   useEffect(() => {
     const k = examKey(exam);
     if (k) document.documentElement.setAttribute("data-exam", k);
     else document.documentElement.removeAttribute("data-exam");
   }, [exam]);
+  // No app-wide TooltipProvider: it sat in the same module as Sheet and Dialog and pulled the whole
+  // Radix dialog stack into the first route. ui-web's Tooltip brings its own provider.
   return (
-    <UIProvider locale={locale} altText={altFor} reducedMotion={reduced === "on" ? true : undefined}>
-      <TooltipProvider delayDuration={300}>{children}</TooltipProvider>
+    <UIProvider locale={locale} altText={altFor} reducedMotion={reduced === "on" ? true : undefined} contentBaseUrl={contentBaseUrl} renderPet={mascotPetRenderer}>
+      {children}
     </UIProvider>
   );
 }

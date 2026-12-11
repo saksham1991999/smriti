@@ -9,6 +9,7 @@ import type { Offer } from '../src/billing/types';
 import { useApp, useT, useUiState } from '../src/services/context';
 import { BuddyLine } from '../src/ui/Onboarding';
 import { Screen } from '../src/ui/Screen';
+import { useOnline } from '../src/ui/hooks';
 
 const BENEFITS = ['benefit_deep_dives', 'benefit_practice', 'benefit_mocks', 'benefit_tutor', 'benefit_freezes'] as const;
 
@@ -29,7 +30,7 @@ export default function Paywall() {
   const pet = useAppStore((s) => s.pet);
   const [offer, setOffer] = useState<Offer | null>(null);
   const [fakeAsk, setFakeAsk] = useState(false);
-  const online = app.deps.network.isOnline();
+  const online = useOnline();
 
   useEffect(() => {
     app.ui.setState({ purchase: { status: 'idle' } });
@@ -88,7 +89,7 @@ export default function Paywall() {
     return (
       <Screen
         testID="PAY-08"
-        footer={purchase.status === 'pending' ? <Button variant="secondary" label={t('me_money:PAY-08.check_again')} onPress={() => void app.purchasePro()} fullWidth testID="pay-check-again" /> : undefined}
+        footer={purchase.status === 'pending' ? <Button variant="secondary" label={t('me_money:PAY-08.check_again')} onPress={() => void app.confirmPro()} fullWidth testID="pay-check-again" /> : undefined}
       >
         <View style={styles.center}>
           <Spinner size={32} label={t('me_money:PAY-08.title')} />
@@ -158,10 +159,10 @@ export default function Paywall() {
       <Dialog
         open={fakeAsk}
         onOpenChange={setFakeAsk}
-        title={app.tPending('learn:WEB-01.fake_pay_title')}
-        description={app.tPending('learn:WEB-01.fake_pay_body')}
-        confirm={{ label: app.tPending('learn:WEB-01.fake_pay_approve'), onPress: () => void fakePay(true) }}
-        cancel={{ label: app.tPending('learn:WEB-01.fake_pay_decline'), onPress: () => void fakePay(false) }}
+        title={app.t('learn:WEB-01.fake_pay_title')}
+        description={app.t('learn:WEB-01.fake_pay_body')}
+        confirm={{ label: app.t('learn:WEB-01.fake_pay_approve'), onPress: () => void fakePay(true) }}
+        cancel={{ label: app.t('learn:WEB-01.fake_pay_decline'), onPress: () => void fakePay(false) }}
         testID="fake-pay"
       />
     </Screen>

@@ -735,12 +735,13 @@ create table learn.concept_mastery (
   primary key (user_id, concept_id)
 );
 
-create table learn.daily_plans (
+create table learn.daily_plans (                -- today's plan, one row per local day (docs/contracts/plan.md)
   user_id       uuid not null references auth.users(id) on delete cascade,
-  day           date not null,
-  items         jsonb not null,                -- ordered: reviews, new topic, drill, mock
-  done_items    jsonb not null default '[]',
+  day           date not null,                 -- the student's local day (profile timezone)
+  items         jsonb not null,                -- ordered: review, topic (learn or revise), drill, mock, daily challenge
+  done_items    jsonb not null default '[]',   -- ids of done items; only grows during the day
   generated_at  timestamptz not null default now(),
+  basis         jsonb,                         -- what the plan was built for: {exam, minutes, goal, is_pro}; null = rebuild on the next read (20261101110001)
   primary key (user_id, day)
 );
 
@@ -1807,7 +1808,7 @@ Policy patterns (each uses `(select auth.uid())` so Postgres evaluates it once p
 
 | Pattern | Tables | Policy |
 |---|---|---|
-| Owner only | `app.*` user tables (except the guardian tables below), `learn.*` (including `topic_status`, `lab_progress`, `practice_sessions`, `mock_registrations`, `deck_helpful_votes`), `game.user_stats`, `plants`, `plant_history`, `pets`, `ai.*` (including `message_feedback`, `generated_stories`), `notify.prefs`, `content.mnemonic_votes` | `using (user_id = (select auth.uid()))`, and the same `with check` for writes |
+| Owner only | `app.*` user tables (except the guardian tables below), `learn.*` (except `activity_days`, `concept_mastery` and `daily_plans`, below; including `topic_status`, `lab_progress`, `practice_sessions`, `mock_registrations`, `deck_helpful_votes`), `game.user_stats`, `plants`, `plant_history`, `pets`, `ai.*` (including `message_feedback`, `generated_stories`), `notify.prefs`, `content.mnemonic_votes` | `using (user_id = (select auth.uid()))`, and the same `with check` for writes |
 | Owner insert, server read | `learn.content_reports`, `social.user_reports`, `ops.support_tickets` | `insert` with `with check (user_id = (select auth.uid()))` (or `reporter_id`); the owner reads their own rows; staff read through the service role. A report never exposes the reporter to the person or author reported |
 | Owner via parent | `learn.palace_rooms`, `palace_loci`, `learn.mock_answers` | `exists` on the parent row owned by the user |
 | Learner or guardian read, server write | `app.guardian_consents`, `app.guardian_links`, `app.parental_controls`, `app.time_requests` | `select` when `user_id` (or `learner_user_id`) `= (select auth.uid())` or `guardian_user_id = (select auth.uid())`. Writes only through the API's service-role functions after its checks (flow §6.10). |
@@ -1816,7 +1817,7 @@ Policy patterns (each uses `(select auth.uid())` so Postgres evaluates it once p
 | Guardian reads a managed child | Child's `learn.*`, `game.*` summaries (Parent mode, Phase 3) | Through `security definer` views filtered by an active `app.guardian_links` row. Notes, tutor chats and uploads are never in these views. |
 | Public read | `content.*` (published rows), `app.institutions` (active rows), `game.badges`, `quests`, `squad_quests`, `shop_items`, `collections` | `select` to `anon, authenticated` with a status filter |
 | Service only | `content.question_keys`, `billing.payment_events`, `billing.intro_claims`, `billing.payment_links`, `app.account_merges` (the owner reads its merge through the API), `ops.*` (except the reporter's own `support_tickets`), `ai.moderation_flags` | RLS on, no policies |
-| Owner read, server write | `billing.subscriptions`, `billing.entitlements`, `billing.promo_grants`, `game.xp_ledger`, `gem_ledger`, `learn.mock_reports` | `select` for the owner. Writes only from the service role. Scores on `learn.mock_attempts` are set only by the scoring job. |
+| Owner read, server write | `billing.subscriptions`, `billing.entitlements`, `billing.promo_grants`, `game.xp_ledger`, `gem_ledger`, `learn.mock_reports`, `learn.activity_days`, `learn.concept_mastery`, `learn.daily_plans` | `select` for the owner. Writes only from the service role (for `activity_days` and `concept_mastery` the client's write grants are revoked too, migration `20261101100001`; for `daily_plans`, migration `20261101120001`). Scores on `learn.mock_attempts` are set only by the scoring job. |
 | Social | `social.friendships`, `duos`, `duels`, `duel_answers` | Visible to either participant. `social.activity_items` and `social.reactions` are visible to the owner's accepted, unblocked friends; `social.nudges` to sender and recipient. Friend profiles are read through a `security definer` view that exposes only handle, display name, avatar, streak, league and pet. For a minor the view returns the nickname and pet avatar on public surfaces and the pet name only to friends added by link or QR, never the display name or handle. |
 | Squads | `social.squads`, `squad_members`, `game.squad_quest_progress` | Visible to members. Writes by owner or admin; quest progress by the service role only. |
 | Realtime | `realtime.messages` | Private channels. A user may join `duel:{id}` only if they are a participant, and `mock:{id}` only if they have an attempt. |

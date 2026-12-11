@@ -1,0 +1,715 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT, India Physical Environment, Class 11, Ch 5 'Natural Vegetation' (Reprint 2026-27): five forest groups, rainfall bands and regions, montane zones, wetlands and mangroves, forest policy and social forestry",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy105.pdf",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "PIB release ID 2086742, 21 December 2024: ISFR 2023 major findings (forest cover 7,15,343 sq km at 21.76 per cent, tree cover 1,12,014 sq km at 3.41 per cent, mangrove cover 4,992 sq km)",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=2086742",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "Forest Survey of India, India State of Forest Report 2023, Volume I (second check of the cover and mangrove figures)",
+      "url": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "notes": "Deep dive for natural-vegetation-india. All forest-type facts come from NCERT Class 11 India Physical Environment Ch 5 (fetched 2026-27 reprint, kegy105.pdf). Cover figures come from ISFR 2023 via the PIB release, second-checked against the FSI report PDF. Note: the fetched NCERT reprint states thorn forests receive less than 50 cm rainfall; many exam sources state below 70 cm. The 4,992 sq km mangrove figure matches in both NCERT and ISFR 2023.",
+  "hi_source": "translation",
+  "id": "geography.india-soils-vegetation.natural-vegetation-india:deep_dive",
+  "topic": "geography.india-soils-vegetation.natural-vegetation-india",
+  "mode": "deep_dive",
+  "estimated_minutes": 19,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "geography.india-soils-vegetation.natural-vegetation-india.overview.meaning-groups",
+    "geography.india-soils-vegetation.natural-vegetation-india.overview.forest-cover-isfr",
+    "geography.india-soils-vegetation.natural-vegetation-india.overview.rainfall-bands",
+    "geography.india-soils-vegetation.natural-vegetation-india.tropical.evergreen",
+    "geography.india-soils-vegetation.natural-vegetation-india.tropical.semi-evergreen",
+    "geography.india-soils-vegetation.natural-vegetation-india.tropical.moist-deciduous",
+    "geography.india-soils-vegetation.natural-vegetation-india.tropical.dry-deciduous",
+    "geography.india-soils-vegetation.natural-vegetation-india.tropical.thorn",
+    "geography.india-soils-vegetation.natural-vegetation-india.montane-littoral.northern-montane",
+    "geography.india-soils-vegetation.natural-vegetation-india.montane-littoral.southern-montane",
+    "geography.india-soils-vegetation.natural-vegetation-india.montane-littoral.littoral-mangroves",
+    "geography.india-soils-vegetation.natural-vegetation-india.forest-policy.social-forestry"
+  ],
+  "bites": [
+    {
+      "id": "overview",
+      "title": {
+        "en": "Reading India's forests",
+        "hi": "भारत के वनों को पढ़ना"
+      },
+      "subtopic": "geography.india-soils-vegetation.natural-vegetation-india.overview",
+      "card_ids": [
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:01",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:02",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:03",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:04",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:05"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "tropical",
+      "title": {
+        "en": "Rain decides: evergreen to thorn",
+        "hi": "वर्षा तय करती है: सदाहरित से कँटीले तक"
+      },
+      "subtopic": "geography.india-soils-vegetation.natural-vegetation-india.tropical",
+      "card_ids": [
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:06",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:07",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:08",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:09",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:10",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:11",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:12",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:13"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "montane",
+      "title": {
+        "en": "Forests that climb the mountains",
+        "hi": "पहाड़ों पर चढ़ने वाले वन"
+      },
+      "subtopic": "geography.india-soils-vegetation.natural-vegetation-india.montane-littoral",
+      "card_ids": [
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:14",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:15",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:16",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:17"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "coast-policy",
+      "title": {
+        "en": "Mangrove coasts and people's forests",
+        "hi": "मैन्ग्रोव तट और जन-वन"
+      },
+      "subtopic": "geography.india-soils-vegetation.natural-vegetation-india.forest-policy",
+      "card_ids": [
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:18",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:19",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:20",
+        "geography.india-soils-vegetation.natural-vegetation-india:dd:21"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.overview.meaning-groups"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "One country, many forests",
+        "hi": "एक देश, अनेक वन"
+      },
+      "body": {
+        "en": "Take a train from Rajasthan to Kerala in your mind. You start among thorny babool trees in the dry north-west, cross a sea of teak forest in the middle of the peninsula, and end under giant dark-green trees on the wet slopes of the Western Ghats. Same country, same season, different forests. The switch that changes them is rainfall.",
+        "hi": "अपने मन में राजस्थान से केरल तक एक ट्रेन की सवारी करें। सूखे उत्तर-पश्चिम में आप कँटीले बबूल के बीच से शुरू करते हैं, प्रायद्वीप के बीचों-बीच सागवान के वनों के समुद्र को पार करते हैं, और पश्चिमी घाट की गीली ढालों पर विशाल गहरे-हरे वृक्षों के नीचे पहुँचते हैं। वही देश, वही ऋतु, पर वन अलग-अलग। इन्हें बदलने वाला स्विच है वर्षा।"
+      },
+      "media": "img.india-soils-vegetation.forest-map"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.overview.meaning-groups"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Natural vegetation and the five groups",
+        "hi": "प्राकृतिक वनस्पति और पाँच समूह"
+      },
+      "body": {
+        "en": "Natural vegetation is a plant community left undisturbed over a long time, so its species adjust fully to climate and soil. India holds temperate plants on Himalayan heights, rain forest in the Western Ghats and the Andaman and Nicobar Islands, mangroves in the deltas, and thorny bushes in Rajasthan's desert. Indian forests fall into five groups: tropical evergreen and semi-evergreen, tropical deciduous, tropical thorn, montane, and littoral and swamp.",
+        "hi": "प्राकृतिक वनस्पति वह पादप समुदाय है जिसे लंबे समय तक बिना छुआ छोड़ दिया जाए, ताकि उसकी जातियाँ जलवायु और मृदा के अनुरूप पूरी तरह ढल जाएँ। भारत में हिमालय की ऊँचाइयों पर शीतोष्ण वनस्पति है, पश्चिमी घाट और अंडमान-निकोबार द्वीपों में वर्षा-वन, डेल्टाओं में मैन्ग्रोव, और राजस्थान के मरुस्थल में कँटीली झाड़ियाँ। भारतीय वन पाँच समूहों में बँटते हैं: उष्णकटिबंधीय सदाहरित एवं अर्ध-सदाहरित, उष्णकटिबंधीय पतझड़ी, उष्णकटिबंधीय कँटीले, पर्वतीय, और तटीय एवं दलदली।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Natural vegetation",
+            "hi": "प्राकृतिक वनस्पति"
+          },
+          "definition": {
+            "en": "A plant community that has grown without human disturbance long enough for its species to adjust to climate and soil.",
+            "hi": "वह पादप समुदाय जो मानव-हस्तक्षेप के बिना इतने लंबे समय तक उगा है कि उसकी जातियाँ जलवायु और मृदा के अनुरूप ढल जाएँ।"
+          }
+        }
+      ],
+      "media": "img.india-soils-vegetation.forest-map"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.overview.forest-cover-isfr"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "What the ISFR 2023 counts",
+        "hi": "आईएसएफआर 2023 क्या गिनता है"
+      },
+      "body": {
+        "en": "The Forest Survey of India publishes the India State of Forest Report every two years; the 2023 report, released on 21 December 2024, is the 18th. It counts forest and tree cover at 8,27,357 sq km, which is 25.17 per cent of the geographical area. Forest cover alone is 7,15,343 sq km (21.76 per cent) and tree cover is 1,12,014 sq km (3.41 per cent). Madhya Pradesh holds the largest forest cover by area (77,073 sq km); by percentage, Lakshadweep leads (91.33), then Mizoram (85.34) and the Andaman and Nicobar Islands (81.62).",
+        "hi": "भारतीय वन सर्वेक्षण हर दो वर्ष में भारत राज्य के वन रिपोर्ट (आईएसएफआर) प्रकाशित करता है; 21 दिसंबर 2024 को जारी 2023 की रिपोर्ट शृंखला की 18वीं है। इसके अनुसार वन एवं वृक्ष आवरण 8,27,357 वर्ग किमी है, जो भौगोलिक क्षेत्रफल का 25.17 प्रतिशत है। केवल वन आवरण 7,15,343 वर्ग किमी (21.76 प्रतिशत) और वृक्ष आवरण 1,12,014 वर्ग किमी (3.41 प्रतिशत) है। क्षेत्रफल में सबसे बड़ा वन आवरण मध्य प्रदेश का है (77,073 वर्ग किमी); प्रतिशत में लक्षद्वीप सबसे आगे है (91.33), फिर मिज़ोरम (85.34) और अंडमान-निकोबार द्वीप (81.62)।"
+      },
+      "media": "img.india-soils-vegetation.forest-map"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.overview.rainfall-bands"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The rainfall ladder",
+        "hi": "वर्षा की सीढ़ी"
+      },
+      "body": {
+        "en": "Rainfall decides which forest you meet. Above 200 cm stands tropical evergreen forest, in warm and humid air with a mean annual temperature above 22 °C. Between 100 and 200 cm you meet moist deciduous forest; between 70 and 100 cm dry deciduous; and below 50 cm thorn forest (NCERT 2026-27 reprint). Together the deciduous forests, 70 to 200 cm, are the most widespread forests of India. In the mountains altitude takes over from rainfall: temperature falls with height, so the green cover changes from tropical in the foothills to alpine near 4,000 m.",
+        "hi": "वर्षा तय करती है कि आप किस वन से मिलेंगे। 200 सेमी से ऊपर उष्णकटिबंधीय सदाहरित वन खड़ा है, गर्म और आर्द्र हवा में, जहाँ औसत वार्षिक तापमान 22 डिग्री सेल्सियस से ऊपर रहता है। 100 से 200 सेमी के बीच आर्द्र पतझड़ी वन मिलता है; 70 से 100 सेमी के बीच शुष्क पतझड़ी; और 50 सेमी से कम में कँटीला वन (एनसीईआरटी 2026-27 पुनर्मुद्रण)। पतझड़ी वन मिलकर, 70 से 200 सेमी, भारत के सर्वाधिक व्यापक वन हैं। पर्वतों में वर्षा की जगह ऊँचाई ले लेती है: ऊँचाई के साथ तापमान घटता है, इसलिए हरित आवरण तलहटी के उष्णकटिबंधीय से लगभग 4,000 मी पर अल्पाइन तक बदल जाता है।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Over 200 cm",
+            "hi": "200 सेमी से अधिक"
+          },
+          "definition": {
+            "en": "Tropical evergreen forest: warm, humid, mean annual temperature above 22 °C.",
+            "hi": "उष्णकटिबंधीय सदाहरित वन: गर्म, आर्द्र, औसत वार्षिक तापमान 22 डिग्री सेल्सियस से ऊपर।"
+          }
+        },
+        {
+          "term": {
+            "en": "Below 50 cm",
+            "hi": "50 सेमी से कम"
+          },
+          "definition": {
+            "en": "Tropical thorn forests and scrubs (NCERT 2026-27).",
+            "hi": "उष्णकटिबंधीय कँटीले वन और झाड़ियाँ (एनसीईआरटी 2026-27)।"
+          }
+        }
+      ],
+      "media": "img.india-soils-vegetation.forest-map"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:05",
+      "type": "summary",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.overview.meaning-groups",
+        "geography.india-soils-vegetation.natural-vegetation-india.overview.forest-cover-isfr",
+        "geography.india-soils-vegetation.natural-vegetation-india.overview.rainfall-bands"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Natural vegetation = a plant community left undisturbed over a long time, adjusted to climate and soil.",
+          "hi": "प्राकृतिक वनस्पति = लंबे समय तक बिना छुआ छोड़ा गया पादप समुदाय, जलवायु और मृदा के अनुरूप।"
+        },
+        {
+          "en": "Five groups: tropical evergreen and semi-evergreen, tropical deciduous, tropical thorn, montane, littoral and swamp.",
+          "hi": "पाँच समूह: उष्णकटिबंधीय सदाहरित एवं अर्ध-सदाहरित, उष्णकटिबंधीय पतझड़ी, उष्णकटिबंधीय कँटीले, पर्वतीय, तटीय एवं दलदली।"
+        },
+        {
+          "en": "ISFR 2023: forest and tree cover 8,27,357 sq km (25.17 per cent); forest cover 7,15,343 sq km (21.76 per cent); tree cover 1,12,014 sq km (3.41 per cent).",
+          "hi": "आईएसएफआर 2023: वन एवं वृक्ष आवरण 8,27,357 वर्ग किमी (25.17 प्रतिशत); वन आवरण 7,15,343 वर्ग किमी (21.76 प्रतिशत); वृक्ष आवरण 1,12,014 वर्ग किमी (3.41 प्रतिशत)।"
+        },
+        {
+          "en": "Rainfall ladder: over 200 cm evergreen, 100 to 200 cm moist deciduous, 70 to 100 cm dry deciduous, below 50 cm thorn.",
+          "hi": "वर्षा की सीढ़ी: 200 सेमी से अधिक सदाहरित, 100 से 200 सेमी आर्द्र पतझड़ी, 70 से 100 सेमी शुष्क पतझड़ी, 50 सेमी से कम कँटीले।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:06",
+      "type": "story",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.tropical.evergreen"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Giants that never go bare",
+        "hi": "दिग्गज जो कभी नंगे नहीं होते"
+      },
+      "body": {
+        "en": "On the western slope of the Western Ghats, the rain never really stops. There the trees grow straight up to 60 m or more, layered so close to the ground that the sky almost disappears above you. Creepers and shrubs fill every gap. No tree picks a season to shed leaves, so the forest stays green through the year. This is the tropical evergreen forest.",
+        "hi": "पश्चिमी घाट की पश्चिमी ढाल पर बारिश सचमुच कभी रुकती नहीं। वहाँ वृक्ष सीधे 60 मी या उससे ऊपर बढ़ते हैं, परतें ज़मीन के इतने पास तक उतरती हैं कि ऊपर आकाश लगभग गायब हो जाता है। लताएँ और झाड़ियाँ हर खाली जगह भर देती हैं। कोई वृक्ष पत्ते गिराने के लिए ऋतु नहीं चुनता, इसलिए वन पूरे वर्ष हरा रहता है। यही उष्णकटिबंधीय सदाहरित वन है।"
+      },
+      "media": "img.india-soils-vegetation.evergreen-forest"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.tropical.evergreen"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Evergreen forest: over 200 cm of rain",
+        "hi": "सदाहरित वन: 200 सेमी से अधिक वर्षा"
+      },
+      "body": {
+        "en": "Tropical evergreen forests grow in warm and humid areas with annual precipitation over 200 cm and mean annual temperature above 22 °C. They cover the western slope of the Western Ghats, the hills of the north-eastern region and the Andaman and Nicobar Islands. The forests are well stratified: layers run from ground-level shrubs and creepers up to short trees and then tall ones reaching 60 m or above. Rosewood, mahogany, aini and ebony are typical species. With no fixed season for leaf fall, flowering or fruiting, the forest appears green all year round.",
+        "hi": "उष्णकटिबंधीय सदाहरित वन 200 सेमी से अधिक वार्षिक वर्षा और 22 डिग्री सेल्सियस से ऊपर औसत वार्षिक तापमान वाले गर्म, आर्द्र क्षेत्रों में उगते हैं। ये पश्चिमी घाट की पश्चिमी ढाल, उत्तर-पूर्वी क्षेत्र की पहाड़ियों और अंडमान-निकोबार द्वीपों को ढकते हैं। वन सुव्यवस्थित स्तरों वाले हैं: परतें ज़मीन के पास की झाड़ियों-लताओं से छोटे वृक्षों होते हुई 60 मी या ऊपर के लंबे वृक्षों तक चलती हैं। रोज़वुड, महोगनी, ऐनी और आबनूस सामान्य जातियाँ हैं। पत्ते गिराने, फूलने या फल लगाने का निश्चित मौसम न होने से वन पूरे वर्ष हरा दिखता है।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Stratified",
+            "hi": "स्तरीय (स्ट्रैटिफाइड)"
+          },
+          "definition": {
+            "en": "Arranged in distinct vertical layers, from ground-level shrubs to the tall canopy.",
+            "hi": "स्पष्ट लंबवत परतों में व्यवस्थित, ज़मीन की झाड़ियों से ऊँची छत्र-परत तक।"
+          }
+        }
+      ],
+      "media": "img.india-soils-vegetation.evergreen-forest"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.tropical.semi-evergreen"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Semi-evergreen: the less rainy edge",
+        "hi": "अर्ध-सदाहरित: कम बरसात वाला किनारा"
+      },
+      "body": {
+        "en": "Where the evergreen regions get less rain, semi-evergreen forests take over. They mix evergreen and moist deciduous trees in one stand. The climbers growing underneath keep giving these forests an evergreen look even when some trees shed. The main species are white cedar, hollock and kail.",
+        "hi": "जहाँ सदाहरित क्षेत्रों को कम बारिश मिलती है, वहाँ अर्ध-सदाहरित वन ले लेते हैं। इनमें एक ही स्थान पर सदाहरित और आर्द्र पतझड़ी वृक्षों का मिश्रण होता है। नीचे उगी लताएँ इन वनों को तब भी सदाहरित रूप देती हैं, जब कुछ वृक्ष पत्ते गिरा देते हैं। मुख्य जातियाँ व्हाइट सीडर, होलॉक और कैल हैं।"
+      },
+      "media": "img.india-soils-vegetation.evergreen-forest"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.tropical.moist-deciduous"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Moist deciduous: the monsoon's own forest",
+        "hi": "आर्द्र पतझड़ी: मानसून का अपना वन"
+      },
+      "body": {
+        "en": "Tropical deciduous forests are the most widespread forests of India, spread over 70 to 200 cm of rainfall, and are also called monsoon forests. Their moist variant grows where rainfall is 100 to 200 cm: in the north-eastern states along the Himalayan foothills, on the eastern slopes of the Western Ghats, and in Odisha. Teak leads the list of species, with sal, shisham, hurra, mahua, amla, semul, kusum and sandalwood. Sandalwood trips many students: it is a deciduous-forest tree, not an evergreen.",
+        "hi": "उष्णकटिबंधीय पतझड़ी वन भारत के सर्वाधिक व्यापक वन हैं, 70 से 200 सेमी वर्षा में फैले हैं, और मानसूनी वन भी कहलाते हैं। इनका आर्द्र रूप 100 से 200 सेमी वर्षा में उगता है: हिमालय की तलहटी के साथ उत्तर-पूर्वी राज्यों, पश्चिमी घाट की पूर्वी ढालों और ओडिशा में। जातियों में सागवान (टीक) आगे है, साथ में साल, शीशम, हर्रा, महुआ, आँवला, सेमल, कुसुम और चंदन। चंदन बहुतों को चकमा देता है: वह पतझड़ी वन का वृक्ष है, सदाहरित का नहीं।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Monsoon forests",
+            "hi": "मानसूनी वन"
+          },
+          "definition": {
+            "en": "The other name of tropical deciduous forests, the most widespread forests of India.",
+            "hi": "उष्णकटिबंधीय पतझड़ी वनों का दूसरा नाम, जो भारत के सर्वाधिक व्यापक वन हैं।"
+          }
+        }
+      ],
+      "media": "img.india-soils-vegetation.teak-deciduous"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.tropical.dry-deciduous"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Dry deciduous: the parkland forest",
+        "hi": "शुष्क पतझड़ी: पार्कलैंड वन"
+      },
+      "body": {
+        "en": "Dry deciduous forest covers vast areas where rainfall runs between 70 and 100 cm. On its wetter margins it passes into moist deciduous forest; on its drier margins it blends into thorn forest. You find it in the rainier areas of the Peninsula and the plains of Uttar Pradesh and Bihar. In the higher-rainfall parts of the Peninsular plateau and the northern plain it forms a parkland landscape: open stretches where teak and other trees stand among patches of grass. When the dry season begins, the trees shed their leaves completely and the forest looks like a grassland with naked trees. Tendu, palas, amaltas, bel, khair and axlewood are the common trees.",
+        "hi": "शुष्क पतझड़ी वन उन विशाल भागों में फैला है जहाँ वर्षा 70 से 100 सेमी के बीच रहती है। इसके गीले किनारे आर्द्र पतझड़ी वन में मिल जाते हैं; सूखे किनारे कँटीले वन में घुल जाते हैं। यह प्रायद्वीप के अधिक बरसात वाले भागों और उत्तर प्रदेश तथा बिहार के मैदानों में मिलता है। प्रायद्वीपीय पठार और उत्तरी मैदान के अधिक वर्षा वाले भागों में यह पार्कलैंड दृश्य बनाता है: खुले इलाके, जहाँ सागवान और अन्य वृक्ष घास के टुकड़ों के बीच खड़े रहते हैं। शुष्क ऋतु शुरू होते ही वृक्ष पत्ते पूरी तरह गिरा देते हैं और वन नंगे वृक्षों वाला घास-मैदान लगता है। तेंदू, पलाश, अमलतास, बेल, खैर और एक्सलवुड सामान्य वृक्ष हैं।"
+      },
+      "media": "img.india-soils-vegetation.teak-deciduous"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.tropical.thorn"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Thorn forests: under 50 cm of rain",
+        "hi": "कँटीले वन: 50 सेमी से कम वर्षा"
+      },
+      "body": {
+        "en": "Tropical thorn forests grow where rainfall is less than 50 cm (NCERT 2026-27 reprint), in the semi-arid areas of south-west Punjab, Haryana, Rajasthan, Gujarat, Madhya Pradesh and Uttar Pradesh. Plants stay leafless for most of the year and the land reads as scrub. Babool, ber, wild date palm, khair, neem, khejri and palas are the important species, and tussocky grass grows up to 2 m as undergrowth. In western and southern Rajasthan the cover is very scanty, because of low rainfall and overgrazing.",
+        "hi": "उष्णकटिबंधीय कँटीले वन वहाँ उगते हैं जहाँ वर्षा 50 सेमी से कम होती है (एनसीईआरटी 2026-27 पुनर्मुद्रण), दक्षिण-पश्चिम पंजाब, हरियाणा, राजस्थान, गुजरात, मध्य प्रदेश और उत्तर प्रदेश के अर्ध-शुष्क क्षेत्रों में। पौधे वर्ष का अधिकांश समय बिना पत्ते रहते हैं और भूमि झाड़ी-इलाका लगती है। बबूल, बेर, जंगली खजूर, खैर, नीम, खेजड़ी और पलाश महत्वपूर्ण जातियाँ हैं, और नीचे गुच्छेदार घास 2 मी तक ऊँची होती है। पश्चिमी और दक्षिणी राजस्थान में कम वर्षा और अतिचारण के कारण आवरण बहुत छितरा है।"
+      },
+      "media": "img.india-soils-vegetation.thorn-scrub"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:12",
+      "type": "interactive",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.overview.rainfall-bands",
+        "geography.india-soils-vegetation.natural-vegetation-india.tropical.moist-deciduous",
+        "geography.india-soils-vegetation.natural-vegetation-india.tropical.thorn"
+      ],
+      "depth": 2,
+      "prompt": {
+        "en": "Drop each forest into its rainfall band.",
+        "hi": "हर वन को उसकी वर्षा-सीमा में डालें।"
+      },
+      "widget": "drag_sort",
+      "config": {
+        "items": [
+          {
+            "id": "evergreen",
+            "text": {
+              "en": "Tropical evergreen",
+              "hi": "उष्णकटिबंधीय सदाहरित"
+            }
+          },
+          {
+            "id": "moist",
+            "text": {
+              "en": "Moist deciduous",
+              "hi": "आर्द्र पतझड़ी"
+            }
+          },
+          {
+            "id": "dry",
+            "text": {
+              "en": "Dry deciduous",
+              "hi": "शुष्क पतझड़ी"
+            }
+          },
+          {
+            "id": "thorn",
+            "text": {
+              "en": "Thorn forest",
+              "hi": "कँटीला वन"
+            }
+          }
+        ],
+        "bins": [
+          {
+            "id": "over200",
+            "label": {
+              "en": "Over 200 cm",
+              "hi": "200 सेमी से अधिक"
+            }
+          },
+          {
+            "id": "m100-200",
+            "label": {
+              "en": "100 to 200 cm",
+              "hi": "100 से 200 सेमी"
+            }
+          },
+          {
+            "id": "m70-100",
+            "label": {
+              "en": "70 to 100 cm",
+              "hi": "70 से 100 सेमी"
+            }
+          },
+          {
+            "id": "under50",
+            "label": {
+              "en": "Below 50 cm",
+              "hi": "50 सेमी से कम"
+            }
+          }
+        ],
+        "answer": [
+          { "item": "evergreen", "bin": "over200" },
+          { "item": "moist", "bin": "m100-200" },
+          { "item": "dry", "bin": "m70-100" },
+          { "item": "thorn", "bin": "under50" }
+        ]
+      },
+      "feedback": {
+        "correct": {
+          "en": "The ladder is set: 200, 100 to 200, 70 to 100, below 50.",
+          "hi": "सीढ़ी तैयार: 200, 100 से 200, 70 से 100, 50 से कम।"
+        },
+        "wrong": {
+          "en": "Read the ladder again: each band drops as the forest gets drier.",
+          "hi": "सीढ़ी दोबारा पढ़ें: वन सूखा होते-होते हर सीमा गिरती है।"
+        }
+      }
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:13",
+      "type": "summary",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.tropical.evergreen",
+        "geography.india-soils-vegetation.natural-vegetation-india.tropical.semi-evergreen",
+        "geography.india-soils-vegetation.natural-vegetation-india.tropical.moist-deciduous",
+        "geography.india-soils-vegetation.natural-vegetation-india.tropical.dry-deciduous",
+        "geography.india-soils-vegetation.natural-vegetation-india.tropical.thorn"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Evergreen: over 200 cm rain, above 22 °C; Western Ghats west slope, north-east hills, Andaman and Nicobar; up to 60 m; rosewood, mahogany, aini, ebony.",
+          "hi": "सदाहरित: 200 सेमी से अधिक वर्षा, 22 डिग्री सेल्सियस से ऊपर; पश्चिमी घाट की पश्चिमी ढाल, उत्तर-पूर्व की पहाड़ियाँ, अंडमान-निकोबार; 60 मी तक; रोज़वुड, महोगनी, ऐनी, आबनूस।"
+        },
+        {
+          "en": "Semi-evergreen: less rainy parts; mixture of evergreen and moist deciduous; white cedar, hollock, kail.",
+          "hi": "अर्ध-सदाहरित: कम बरसात वाले भाग; सदाहरित और आर्द्र पतझड़ी का मिश्रण; व्हाइट सीडर, होलॉक, कैल।"
+        },
+        {
+          "en": "Deciduous = monsoon forests, most widespread (70 to 200 cm). Moist (100 to 200 cm): teak, sal, sandalwood; north-east foothills, east slope of Western Ghats, Odisha.",
+          "hi": "पतझड़ी = मानसूनी वन, सर्वाधिक व्यापक (70 से 200 सेमी)। आर्द्र (100 से 200 सेमी): सागवान, साल, चंदन; उत्तर-पूर्व की तलहटी, पश्चिमी घाट की पूर्वी ढाल, ओडिशा।"
+        },
+        {
+          "en": "Dry deciduous (70 to 100 cm): Peninsular and UP-Bihar plains; parkland; tendu, palas, amaltas, bel, khair.",
+          "hi": "शुष्क पतझड़ी (70 से 100 सेमी): प्रायद्वीप और उत्तर प्रदेश-बिहार के मैदान; पार्कलैंड; तेंदू, पलाश, अमलतास, बेल, खैर।"
+        },
+        {
+          "en": "Thorn (below 50 cm): semi-arid Punjab, Haryana, Rajasthan, Gujarat, MP, UP; babool, ber, khejri, neem; tussocky grass to 2 m.",
+          "hi": "कँटीले (50 सेमी से कम): अर्ध-शुष्क पंजाब, हरियाणा, राजस्थान, गुजरात, मध्य प्रदेश, उत्तर प्रदेश; बबूल, बेर, खेजड़ी, नीम; गुच्छेदार घास 2 मी तक।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:14",
+      "type": "story",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.montane-littoral.northern-montane"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Climb the Himalaya, change the forest",
+        "hi": "हिमालय चढ़ो, वन बदलो"
+      },
+      "body": {
+        "en": "Walk up a Himalayan slope and you cross many climates in one afternoon. The foothills carry deciduous forest. Keep climbing and broad-leaf oak and chestnut woods take over between 1,000 and 2,000 m. Around 1,500-1,750 m the chir pine belt begins. Higher still come deodar, then blue pine and spruce, and near 3,000-4,000 m silver fir, juniper, birch and rhododendron, until only alpine grasslands survive. You did not travel north; you travelled up.",
+        "hi": "हिमालय की ढाल चढ़ते जाइए और एक ही दोपहर में अनेक जलवायु पार कर लेंगे। तलहटी में पतझड़ी वन है। ऊपर चढ़ते रहें तो 1,000 से 2,000 मी के बीच बांज और चेस्टनट के चौड़ी-पत्ती वाले वन ले लेते हैं। लगभग 1,500-1,750 मी पर चीड़ का मंडल शुरू होता है। उससे ऊपर देवदार, फिर ब्लू पाइन और स्प्रूस, और 3,000-4,000 मी के पास सिल्वर फर, जुनिपर, भोजपत्र और बुरांश, जब तक कि केवल अल्पाइन घास के मैदान बचें। आप उत्तर की ओर नहीं गए; आप ऊपर गए।"
+      },
+      "media": "img.india-soils-vegetation.montane-forest"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.montane-littoral.northern-montane"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The Himalayan ladder, zone by zone",
+        "hi": "हिमालयी सीढ़ी, ज़ोन दर ज़ोन"
+      },
+      "body": {
+        "en": "The northern mountain forests change with altitude. Deciduous forest stands in the foothills; wet temperate forest with evergreen broad-leaf oak and chestnut covers the higher hills of the north-east, West Bengal and Uttarakhand between 1,000-2,000 m. Chir pine, a useful commercial tree, is well developed between 1,500-1,750 m. Deodar, a highly valued endemic species whose durable wood goes into construction, grows mainly in the western Himalaya, together with chinar and walnut that sustain Kashmir's handicrafts. Blue pine and spruce appear between 2,225-3,048 m. Between 3,000-4,000 m grow silver firs, junipers, pines, birch and rhododendrons; higher still lie alpine pastures, used for transhumance by tribes such as the Gujjars, Bakarwals, Bhotiyas and Gaddis. The southern slopes carry thicker vegetation than the drier north-facing slopes, and at the top mosses and lichens make up the tundra.",
+        "hi": "उत्तरी पर्वतीय वन ऊँचाई के साथ बदलते हैं। तलहटी में पतझड़ी वन; 1,000-2,000 मी के बीच उत्तर-पूर्व, पश्चिम बंगाल और उत्तराखंड की ऊँची पहाड़ियों पर सदाहरित चौड़ी-पत्ती वाले बांज और चेस्टनट के आर्द्र शीतोष्ण वन। 1,500-1,750 मी के बीच चीड़, एक उपयोगी व्यावसायिक वृक्ष, अच्छी तरह विकसित है। देवदार, निर्माण में काम आने वाले टिकाऊ लकड़ी वाला बहुमूल्य स्थानिक (एंडेमिक) वृक्ष, मुख्यतः पश्चिमी हिमालय में उगता है, साथ में चीनार और अखरोट, जो कश्मीरी हस्तशिल्प टिकाए रखते हैं। ब्लू पाइन और स्प्रूस 2,225-3,048 मी के बीच मिलते हैं। 3,000-4,000 मी के बीच सिल्वर फर, जुनिपर, पाइन, भोजपत्र और बुरांश उगते हैं; इससे ऊपर अल्पाइन चरागाह हैं, जिनका उपयोग गुर्जर, बकरवाल, भोटिया और गड्डी जैसी जनजातियों का स्थानांतरी पशुचारण (transhumance) करता है। दक्षिणी ढालों पर सूखी उत्तर-मुखी ढालों से मोटी वनस्पति है, और सबसे ऊपर काई और लाइकेन टुंड्रा वनस्पति बनाते हैं।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Transhumance",
+            "hi": "स्थानांतरी पशुचारण"
+          },
+          "definition": {
+            "en": "Seasonal movement of herders with their animals between fixed summer and winter pastures.",
+            "hi": "पशुपालकों का अपने झुंड के साथ निश्चित ग्रीष्म और शीत चरागाहों के बीच मौसमी आवागमन।"
+          }
+        }
+      ],
+      "media": "img.india-soils-vegetation.montane-forest"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.montane-littoral.southern-montane"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Southern mountains and the Sholas",
+        "hi": "दक्षिणी पर्वत और शोला"
+      },
+      "body": {
+        "en": "The southern mountain forests cover three Peninsular areas: the Western Ghats, the Vindhyas and the Nilgiris. Closer to the tropics and only about 1,500 m above the sea, they run subtropical on the lower slopes of the Western Ghats in Kerala, Tamil Nadu and Karnataka, and temperate higher up. The temperate forests of the Nilgiris, Anaimalai and Palani hills carry the local name Sholas. Magnolia, laurel, cinchona and wattle are trees of economic value here, and similar forests also grow on the Satpura and Maikal ranges.",
+        "hi": "दक्षिणी पर्वतीय वन प्रायद्वीप के तीन क्षेत्रों को ढकते हैं: पश्चिमी घाट, विंध्य और नीलगिरि। उष्णकटिबंध के पास होने और समुद्र तल से केवल लगभग 1,500 मी ऊँचे होने से ये केरल, तमिलनाडु और कर्नाटक में पश्चिमी घाट की निचली ढालों पर उपोष्णकटिबंधीय और ऊपर शीतोष्ण चलते हैं। नीलगिरि, अनाइमलाई और पलनी की पहाड़ियों के शीतोष्ण वनों का स्थानीय नाम शोला है। मैग्नोलिया, लॉरेल, सिंकोना और वैटल यहाँ आर्थिक मूल्य के वृक्ष हैं, और इसी तरह के वन सतपुड़ा और मैकाल शृंखलाओं पर भी उगते हैं।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Shola",
+            "hi": "शोला"
+          },
+          "definition": {
+            "en": "The temperate forest patches of the Nilgiris, Anaimalai and Palani hills.",
+            "hi": "नीलगिरि, अनाइमलाई और पलनी की पहाड़ियों के शीतोष्ण वन।"
+          }
+        }
+      ],
+      "media": "img.india-soils-vegetation.montane-forest"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:17",
+      "type": "summary",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.montane-littoral.northern-montane",
+        "geography.india-soils-vegetation.natural-vegetation-india.montane-littoral.southern-montane"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Himalayan zones: foothills deciduous; 1,000-2,000 m wet temperate oak and chestnut; 1,500-1,750 m chir pine; blue pine and spruce 2,225-3,048 m; 3,000-4,000 m silver fir, juniper, birch, rhododendron; then alpine pastures.",
+          "hi": "हिमालयी मंडल: तलहटी पतझड़ी; 1,000-2,000 मी आर्द्र शीतोष्ण बांज-चेस्टनट; 1,500-1,750 मी चीड़; ब्लू पाइन और स्प्रूस 2,225-3,048 मी; 3,000-4,000 मी सिल्वर फर, जुनिपर, भोजपत्र, बुरांश; फिर अल्पाइन चरागाह।"
+        },
+        {
+          "en": "Deodar: valued endemic species of the western Himalaya, construction wood. Chinar and walnut sustain Kashmir's handicrafts.",
+          "hi": "देवदार: पश्चिमी हिमालय का बहुमूल्य स्थानिक वृक्ष, निर्माण की लकड़ी। चीनार और अखरोट कश्मीरी हस्तशिल्प टिकाए रखते हैं।"
+        },
+        {
+          "en": "Alpine pastures serve transhumance: Gujjars, Bakarwals, Bhotiyas, Gaddis. Southern Himalayan slopes carry thicker vegetation than the northern ones.",
+          "hi": "अल्पाइन चरागाह स्थानांतरी पशुचारण के काम आते हैं: गुर्जर, बकरवाल, भोटिया, गड्डी। दक्षिणी हिमालयी ढालों पर उत्तरी से मोटी वनस्पति।"
+        },
+        {
+          "en": "Southern mountain forests: Western Ghats, Vindhyas, Nilgiris; subtropical below, temperate above; Sholas in Nilgiris, Anaimalai, Palani; also Satpura and Maikal.",
+          "hi": "दक्षिणी पर्वतीय वन: पश्चिमी घाट, विंध्य, नीलगिरि; नीचे उपोष्णकटिबंधीय, ऊपर शीतोष्ण; शोला नीलगिरि, अनाइमलाई, पलनी में; सतपुड़ा और मैकाल में भी।"
+        }
+      ]
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:18",
+      "type": "story",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.montane-littoral.littoral-mangroves"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The forest that walks into the sea",
+        "hi": "समुद्र में उतरने वाला वन"
+      },
+      "body": {
+        "en": "In the Sunderbans the forest stands in the water itself. Mangrove trees hold the mud with curved stilt roots while the tide walks in and out around them twice a day. These salt-tolerant woods shelter hundreds of birds and crabs, and they are India's littoral and swamp forests: a green wall that lives where land, river and sea meet.",
+        "hi": "सुंदरबन में वन पानी के भीतर ही खड़ा है। मैन्ग्रोव के वृक्ष मुड़े स्टिल्ट जड़ों से कीचड़ को थामे रहते हैं, जबकि ज्वार दिन में दो बार उनके चारों ओर आता-जाता है। ये लवण-सहनशील वन सैकड़ों पक्षियों और केकड़ों को आश्रय देते हैं, और यही भारत के तटीय एवं दलदली वन हैं: हरी दीवार, जो वहाँ जीती है जहाँ थल, नदी और समुद्र मिलते हैं।"
+      },
+      "media": "img.india-soils-vegetation.mangrove-creek"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:19",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.montane-littoral.littoral-mangroves"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Wetlands and the mangrove count",
+        "hi": "आर्द्रभूमि और मैन्ग्रोव की गिनती"
+      },
+      "body": {
+        "en": "India holds a rich variety of wetland habitats, about 3.9 million hectares in total; about 70 per cent of that is paddy cultivation. Chilika Lake in Odisha and Keoladeo National Park in Bharatpur are protected as water-fowl habitats under the Ramsar Convention. Mangroves grow along the coasts in salt marshes, tidal creeks, mud flats and estuaries, salt-tolerant trees crisscrossed by stagnant creeks and tidal flows that shelter many birds. Mangrove forest covers 4,992 sq km (ISFR 2023), about 7 per cent of the world's mangroves. It is most developed in the Andaman and Nicobar Islands and the Sunderbans of West Bengal; the Mahanadi, Godavari and Krishna deltas are other key areas.",
+        "hi": "भारत में आर्द्रभूमि आवासों की समृद्ध विविधता है, कुल लगभग 3.9 मिलियन हेक्टेयर; इसका लगभग 70 प्रतिशत धान की खेती में है। ओडिशा की चिल्का झील और भरतपुर के केवलादेव राष्ट्रीय उद्यान रैमसर अभिसमय के अंतर्गत जल-पक्षी आवास के रूप में संरक्षित हैं। मैन्ग्रोव तटों पर लवण दलदलों, ज्वारीय धाराओं, कीचड़ के मैदानों और मुहानों में उगते हैं, लवण-सहनशील वृक्ष ठहरी धाराओं और ज्वार-बहाव से कटे-फटे होते हैं जो अनेक पक्षियों को आश्रय देते हैं। मैन्ग्रोव वन 4,992 वर्ग किमी (आईएसएफआर 2023) में फैला है, जो विश्व के मैन्ग्रोव का लगभग 7 प्रतिशत है। अंडमान-निकोबार द्वीपों और पश्चिम बंगाल के सुंदरबन में यह सबसे विकसित है; महानदी, गोदावरी और कृष्णा के डेल्टा अन्य प्रमुख क्षेत्र हैं।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Mangroves",
+            "hi": "मैन्ग्रोव"
+          },
+          "definition": {
+            "en": "Salt-tolerant trees of tidal creeks, mud flats and estuaries.",
+            "hi": "ज्वारीय धाराओं, कीचड़ के मैदानों और मुहानों के लवण-सहनशील वृक्ष।"
+          }
+        },
+        {
+          "term": {
+            "en": "Ramsar sites here",
+            "hi": "यहाँ के रैमसर स्थल"
+          },
+          "definition": {
+            "en": "Chilika Lake (Odisha) and Keoladeo National Park (Bharatpur).",
+            "hi": "चिल्का झील (ओडिशा) और केवलादेव राष्ट्रीय उद्यान (भरतपुर)।"
+          }
+        }
+      ],
+      "media": "img.india-soils-vegetation.mangrove-creek"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:20",
+      "type": "explainer",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.forest-policy.social-forestry"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The 33 per cent goal and social forestry",
+        "hi": "33 प्रतिशत का लक्ष्य और सामाजिक वानिकी"
+      },
+      "body": {
+        "en": "India adopted a forest policy in 1952 and modified it in 1988. The policy aims to bring 33 per cent of the geographical area under forest cover, keep environmental stability, and expand forests through social forestry and afforestation of degraded land. Social forestry means managing and protecting forests and planting trees on barren lands to help environmental, social and rural development. The National Commission on Agriculture (1976) split it into three kinds: urban forestry (green belts, parks, roadside avenues), rural forestry (agro-forestry on the same land as crops, and community forestry on village and public land) and farm forestry (farmers growing trees on their own farm land, often with free seedlings from state forest departments).",
+        "hi": "भारत ने 1952 में वन नीति अपनाई और 1988 में उसे संशोधित किया। नीति का लक्ष्य है भौगोलिक क्षेत्रफल का 33 प्रतिशत वन आवरण में लाना, पर्यावरणीय स्थिरता बनाए रखना, और सामाजिक वानिकी तथा अवनत भूमि पर आवृक्षीकरण से वन बढ़ाना। सामाजिक वानिकी का अर्थ है पर्यावरणीय, सामाजिक और ग्रामीण विकास में सहायता के लिए वनों का प्रबंधन एवं संरक्षण और बंजर भूमि पर वृक्ष लगाना। राष्ट्रीय कृषि आयोग (1976) ने इसे तीन रूपों में बाँटा: नगरीय वानिकी (हरित पट्टियाँ, पार्क, सड़क किनारे की कतारें), ग्रामीण वानिकी (फसल के साथ उसी भूमि पर कृषि-वानिकी, और गाँव व सार्वजनिक भूमि पर सामुदायिक वानिकी) और कृषि वानिकी (किसानों द्वारा अपनी खेत की भूमि पर वृक्ष उगाना, अक्सर राज्य वन विभागों से मुफ्त पौधे पाकर)।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Agro-forestry",
+            "hi": "कृषि-वानिकी"
+          },
+          "definition": {
+            "en": "Raising trees and agricultural crops together on the same land, including waste patches.",
+            "hi": "उसी भूमि पर, बंजर टुकड़ों समेत, वृक्ष और कृषि फसलें साथ-साथ उगाना।"
+          }
+        }
+      ],
+      "media": "img.india-soils-vegetation.social-forestry"
+    },
+    {
+      "id": "geography.india-soils-vegetation.natural-vegetation-india:dd:21",
+      "type": "summary",
+      "concepts": [
+        "geography.india-soils-vegetation.natural-vegetation-india.montane-littoral.littoral-mangroves",
+        "geography.india-soils-vegetation.natural-vegetation-india.forest-policy.social-forestry"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Wetlands: about 3.9 million hectares, about 70 per cent under paddy; Ramsar sites Chilika Lake and Keoladeo National Park.",
+          "hi": "आर्द्रभूमि: लगभग 3.9 मिलियन हेक्टेयर, लगभग 70 प्रतिशत धान में; रैमसर स्थल चिल्का झील और केवलादेव राष्ट्रीय उद्यान।"
+        },
+        {
+          "en": "Mangroves: salt-tolerant forests of tidal creeks, mud flats, estuaries; 4,992 sq km (ISFR 2023), about 7 per cent of world's mangroves; best in A&N Islands and Sunderbans; also Mahanadi, Godavari, Krishna deltas.",
+          "hi": "मैन्ग्रोव: ज्वारीय धाराओं, कीचड़ के मैदानों, मुहानों के लवण-सहनशील वन; 4,992 वर्ग किमी (आईएसएफआर 2023), विश्व के मैन्ग्रोव का लगभग 7 प्रतिशत; सबसे विकसित अंडमान-निकोबार और सुंदरबन में; महानदी, गोदावरी, कृष्णा डेल्टा भी।"
+        },
+        {
+          "en": "Forest policy 1952, modified 1988; goal of 33 per cent forest cover; expansion via social forestry and afforestation of degraded land.",
+          "hi": "वन नीति 1952, संशोधन 1988; 33 प्रतिशत वन आवरण का लक्ष्य; सामाजिक वानिकी और अवनत भूमि पर आवृक्षीकरण से विस्तार।"
+        },
+        {
+          "en": "Social forestry (NCA, 1976): urban forestry, rural forestry (agro + community) and farm forestry.",
+          "hi": "सामाजिक वानिकी (राकृआ, 1976): नगरीय वानिकी, ग्रामीण वानिकी (कृषि + सामुदायिक) और कृषि वानिकी।"
+        }
+      ]
+    }
+  ]
+}

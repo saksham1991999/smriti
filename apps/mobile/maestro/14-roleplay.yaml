@@ -1,0 +1,78 @@
+# AI-21 role play inside a lesson (LES-01.16). Opens the fixture topic with a role-play card (the
+# seed pack's fx chapter, built from content/fixtures in dev), moves through the cards before it
+# without answering ("I don't know yet", "Skip task"), skips the first-use demo, taps a reply
+# chip, waits for the character's answer, then leaves with [Continue lesson]. Needs the local API
+# (or the in-app fake).
+appId: ${APP_ID}
+name: Role play
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "HOME-01"
+    timeout: 30000
+- openLink: "${SCHEME}://lesson/fx.chapter-a.topic-c?bite=bite-2"
+- extendedWaitUntil:
+    visible:
+      id: "LES-01"
+    timeout: 10000
+- repeat:
+    times: 30
+    while:
+      notVisible:
+        id: "AI-21"
+    commands:
+      - runFlow:
+          when:
+            visible:
+              id: "lesson-dont-know"
+          commands:
+            - tapOn:
+                id: "lesson-dont-know"
+      - runFlow:
+          when:
+            visible:
+              id: "lesson-got-it"
+          commands:
+            - tapOn:
+                id: "lesson-got-it"
+      - runFlow:
+          when:
+            visible:
+              id: "skip-task"
+          commands:
+            - tapOn:
+                id: "skip-task"
+      - runFlow:
+          when:
+            visible:
+              id: "skip-online"
+          commands:
+            - tapOn:
+                id: "skip-online"
+      - runFlow:
+          when:
+            visible:
+              id: "lesson-continue"
+          commands:
+            - tapOn:
+                id: "lesson-continue"
+- runFlow:
+    when:
+      visible:
+        id: "roleplay-demo-skip"
+    commands:
+      - tapOn:
+          id: "roleplay-demo-skip"
+- assertVisible:
+    id: "roleplay-goals"
+- tapOn:
+    id: "roleplay-reply-0"
+- extendedWaitUntil:
+    visible:
+      id: "roleplay-continue"
+    timeout: 30000
+- tapOn:
+    id: "roleplay-continue"
+- assertNotVisible:
+    id: "AI-21"

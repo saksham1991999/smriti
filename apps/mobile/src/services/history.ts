@@ -1,4 +1,4 @@
-import { localDate } from '@smriti/app-core';
+import { addDays, localDate } from '@smriti/app-core';
 import type { Schemas } from '@smriti/api-client';
 
 /**
@@ -72,7 +72,7 @@ export interface DayGroup {
 
 export function groupByDay(rows: readonly HistoryRow[], now: number, timeZone: string): DayGroup[] {
   const today = localDate(now, timeZone);
-  const yesterday = localDate(now - 86_400_000, timeZone);
+  const yesterday = addDays(today, -1);
   const out: DayGroup[] = [];
   for (const r of rows) {
     const day = localDate(Date.parse(r.at), timeZone);

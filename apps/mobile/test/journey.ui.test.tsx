@@ -112,7 +112,7 @@ test('guest to Pro through the screens', async () => {
   await fireEvent.press(screen.getByRole('tab', { name: rig.app.t('me_money:ME-01.title') }));
   await press('pro-card');
   await press('pay-cta');
-  await fireEvent.press(await screen.findByText(rig.app.tPending('learn:WEB-01.fake_pay_approve')));
+  await fireEvent.press(await screen.findByText(rig.app.t('learn:WEB-01.fake_pay_approve')));
   await screen.findByTestId('PAY-09', {}, { timeout: 20_000 });
   await waitFor(() => expect(rig.app.store.getState().entitlement?.plan).toBe('pro'));
   expect(rig.app.isPro()).toBe(true);

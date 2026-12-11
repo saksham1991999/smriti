@@ -2,11 +2,15 @@
  * HOME-01: greeting, streak card with plant and daily goal, one hero from app-core `selectHero`,
  * the "up next" strip, one secondary row, subject tiles, and Memory. No Pro upsell here (R15).
  */
+import { subjectArtName } from "@smriti/tokens/ui";
 import { lazy, Suspense, useMemo, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { displayInterval } from "@smriti/app-core";
 import { useAppStore } from "@smriti/app-core/react";
 import {
   Banner,
+  Button,
   Card,
   Chip,
   ContinueCard,
@@ -21,15 +25,18 @@ import {
 import { useServices } from "../../boot/context";
 import { SoftPromptSheet } from "../../components/SignIn";
 import { chooseCheckin, localDay, readAndMarkOpen } from "../../lib/checkin";
+import { placementDismissKey, placementResultKey, usePreparedCheck } from "../../lib/checks";
 import { useCatalog } from "../../lib/content";
 import { useHomeModel } from "../../lib/home";
 import { parts, useI18n, withNamespaces, type T } from "../../lib/i18n";
 import { useOnline } from "../../lib/network";
 import { useOnboarding } from "../../lib/onboarding";
-import { useExams, useProfileIds, useTopicStatuses } from "../../lib/queries";
+import { useExams, useProfileIds, useSrsCards, useTopicStatuses } from "../../lib/queries";
+import { intervalText } from "../../lib/srs";
 import { LocaleThemeToggles } from "../../shell/AppShell";
 import { useSearchUI } from "../../shell/SearchHost";
 import { LoadError, RouteLoading } from "../../shell/States";
+import { PlanCard } from "./Plan";
 
 const StreakCheckin = lazy(() =>
   withNamespaces(["me_money"], () => import("./StreakCheckin"))().then((m) => ({ default: m.StreakCheckin })),
@@ -68,6 +75,14 @@ export function Home() {
   const online = useOnline();
   const catalog = useCatalog();
   const model = useHomeModel();
+  const queryClient = useQueryClient();
+  const level = useOnboarding((x) => x.level);
+  const subjectId = catalog.subjects.find((subject) => subject.chapters.some((chapter) => chapter.id === model?.nextInChapter?.chapterId))?.id ?? null;
+  const placement = usePreparedCheck("placement", subjectId, level === "basics" || level === "revising");
+  const offer = useQuery({
+    queryKey: ["local", "placement-offer", subjectId], enabled: Boolean(subjectId),
+    queryFn: async () => ({ done: await s.storage.session_state.get(placementResultKey(subjectId!)), dismissed: await s.storage.session_state.get(placementDismissKey(subjectId!)) }),
+  });
   const statuses = useTopicStatuses().data;
   const exams = useExams().data;
   const profileId = useProfileIds()[0];
@@ -77,6 +92,13 @@ export function Home() {
   const plant = useAppStore((x) => x.plant);
   const wallet = useAppStore((x) => x.wallet);
   const pet = useAppStore((x) => x.pet);
+  // "Next review in {duration}": the next card due after now, when there is one.
+  const srsCards = useSrsCards().data;
+  const nextDue = useMemo(() => {
+    const now = Date.now();
+    const due = (srsCards ?? []).filter((c) => !c.suspended && Date.parse(c.due_at) > now).map((c) => Date.parse(c.due_at));
+    return due.length ? Math.min(...due) : null;
+  }, [srsCards]);
   const [soft, setSoft] = useState(false);
   const today = useMemo(() => localDay(), []);
   const opened = useMemo(() => readAndMarkOpen(today), [today]);
@@ -163,7 +185,7 @@ export function Home() {
         meta={`${info.subject.name} · ${t("learn:WEB-01.minutes", { n: a.type === "resume" ? a.bite.minutesLeft : p.minutes })}`}
         progress={h.kind === "continue" ? (statuses?.get(topicId)?.percent ?? 0) / 100 : undefined}
         progressLabel={h.kind === "continue" ? txt.meta[0] : undefined}
-        illustration={`subject-${info.subject.family === "maths" ? "maths" : info.subject.family}`}
+        illustration={subjectArtName(info.subject.id, info.subject.family)}
         actionLabel={action}
         onPress={() => openTopic(topicId, mode)}
         testID="hero"
@@ -175,16 +197,20 @@ export function Home() {
 
   return (
     <div className="flex flex-col gap-5 px-4 pt-3 pb-6 md:px-8 md:pt-6" data-testid="home-01">
+      {/* Fits 360 px: the exam chip gives way first (its name truncates), and the language and theme
+          toggles sit on the greeting row on phones. */}
       <header className="flex items-center gap-2">
         {exam && (
-          <Chip
-            kind="filter"
-            label={exam.name[locale] ?? exam.name.en ?? ""}
-            icon="CaretDown"
-            accessibilityLabel={t("learn:HOME-01.exam_chip_a11y", { exam_name: exam.name[locale] })}
-            onPress={() => void navigate({ to: "/me/settings" })}
-            testID="exam-chip"
-          />
+          <span className="flex min-w-0">
+            <Chip
+              kind="filter"
+              label={exam.name[locale] ?? exam.name.en ?? ""}
+              icon="CaretDown"
+              accessibilityLabel={t("learn:HOME-01.exam_chip_a11y", { exam_name: exam.name[locale] })}
+              onPress={() => void navigate({ to: "/me/settings" })}
+              testID="exam-chip"
+            />
+          </span>
         )}
         <span className="flex-1" />
         {(streak?.current ?? 0) > 0 && (
@@ -212,7 +238,6 @@ export function Home() {
           onPress={() => useSearchUI.getState().show()}
           testID="open-search"
         />
-        <LocaleThemeToggles className="md:hidden" />
       </header>
 
       {!online && <Banner tone="offline" text={t("learn:HOME-01.offline_banner")} />}
@@ -231,6 +256,7 @@ export function Home() {
         <Text variant="title" heading as="h1">
           {greeting}
         </Text>
+        <LocaleThemeToggles className="ms-auto shrink-0 md:hidden" />
       </div>
 
       {catalog.fixture && (
@@ -244,7 +270,7 @@ export function Home() {
         />
       )}
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="grid items-start gap-4 md:grid-cols-2">
         <div className="flex flex-col gap-2">
           <StreakCard
             message={streakMessage(t, streak, plant?.health)}
@@ -259,7 +285,7 @@ export function Home() {
             }
             freezes={
               streak
-                ? { ready: streak.freezes_available, slots: streak.freezes_equipped }
+                ? { ready: streak.freezes_equipped, slots: s.flags.get("streak.freeze_slots_max") }
                 : undefined
             }
             atRisk={streak?.at_risk}
@@ -278,7 +304,7 @@ export function Home() {
             </button>
           )}
         </div>
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 md:row-span-2">
           {hero}
           {model?.secondary?.kind === "reviews" && (
             <Card onPress={() => void navigate({ to: "/review" })} testID="secondary-reviews">
@@ -312,11 +338,15 @@ export function Home() {
                 </Card>
               ) : null;
             })()}
-          {model && model.hero.action.type === "none" && reviews === 0 && (
+          {model && model.hero.action.type === "none" && reviews === 0 && nextDue !== null && (
             <Text tone="muted" testID="all-caught-up">
-              {t("learn:HOME-01.all_caught_up", { duration: "—" })}
+              {t("learn:HOME-01.all_caught_up", { duration: intervalText(displayInterval(nextDue - Date.now()), t) })}
             </Text>
           )}
+        </div>
+        {/* Under the streak card from 768 px (left column), after the hero on phones. */}
+        <div className="flex flex-col md:col-start-1">
+          <PlanCard />
         </div>
       </div>
 
@@ -370,6 +400,17 @@ export function Home() {
         </section>
       )}
 
+      {placement.data && offer.data && !offer.data.done && !offer.data.dismissed && (level === "basics" || level === "revising") && <Card testID="find-level-card">
+        <div className="flex flex-col gap-3">
+          <Text variant="heading" heading>{t("learn:HOME-01.find_my_level_card.1")}</Text>
+          <Text tone="muted">{t("learn:HOME-01.find_my_level_card.2", { count: placement.data.plan.cards.length })}</Text>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="secondary" label={t("learn:HOME-01.find_my_level_card.3")} onPress={() => void navigate({ to: "/check/$kind/$scopeId", params: { kind: "placement", scopeId: placement.data!.subject.id } })} testID="find-level-start" />
+            <Button variant="ghost" label={t("learn:HOME-01.find_my_level_card.4")} onPress={() => { void s.storage.session_state.put({ key: placementDismissKey(placement.data!.subject.id), data: true, updated_at: new Date().toISOString() }).then(() => queryClient.invalidateQueries({ queryKey: ["local", "placement-offer", subjectId] })); }} testID="find-level-dismiss" />
+          </div>
+        </div>
+      </Card>}
+
       <section className="flex flex-col gap-3" aria-labelledby="subjects-heading">
         <Text variant="title" heading as="h2" id="subjects-heading">
           {t("learn:HOME-01.subjects_heading")}
@@ -388,7 +429,7 @@ export function Home() {
                 progress={topicsAll.length ? done / topicsAll.length : 0}
                 caption={t("learn:HOME-01.tile_meta", { n: sub.chapters.length })}
                 next={next ? t("learn:HOME-01.tile_next", { topic_title: next.name }) : undefined}
-                illustration={`subject-${sub.family}`}
+                illustration={subjectArtName(sub.id, sub.family)}
                 onPress={() =>
                   void navigate({ to: "/learn/subject/$subjectId", params: { subjectId: sub.id } })
                 }

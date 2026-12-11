@@ -1,0 +1,424 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "WIPO, 'India Ranking in the Global Innovation Index 2026' [facts.md S1]",
+      "url": "https://www.wipo.int/gii-ranking/en/india",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "UNDP Human Development Reports 2021/22, 2023/24 and 2025 [facts.md S2]",
+      "url": "https://hdr.undp.org",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "World Happiness Reports 2023 to 2026 [facts.md S3]",
+      "url": "https://worldhappiness.report",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "WEF Global Gender Gap Reports 2022 to 2025 [facts.md S3]",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "Global Hunger Index 2022 to 2025 [facts.md S3]",
+      "url": "https://www.globalhungerindex.org",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "pyq",
+      "ref": "Smriti SSC CGL study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (Economic Survey stems) [facts.md S4]",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive written as card text from the chapter facts (_shared/facts.md); fact ids are in the inventory. Hindi written for this file. No video card: the topic has no YouTube upload row.",
+  "id": "economy.surveys-reports.india-rank-tables:deep_dive",
+  "topic": "economy.surveys-reports.india-rank-tables",
+  "mode": "deep_dive",
+  "estimated_minutes": 17.1,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.surveys-reports.india-rank-tables.innovation.innovation-rank",
+    "economy.surveys-reports.india-rank-tables.hdi.hdi-rank",
+    "economy.surveys-reports.india-rank-tables.happiness.happiness-rank",
+    "economy.surveys-reports.india-rank-tables.gender-hunger.gender-hunger-ranks",
+    "economy.surveys-reports.india-rank-tables.trends.reading-trends"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Innovation rank",
+        "hi": "नवाचार रैंक"
+      },
+      "subtopic": "economy.surveys-reports.india-rank-tables.innovation",
+      "card_ids": [
+        "economy.surveys-reports.india-rank-tables:dd:01",
+        "economy.surveys-reports.india-rank-tables:dd:02",
+        "economy.surveys-reports.india-rank-tables:dd:03",
+        "economy.surveys-reports.india-rank-tables:dd:04"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "HDI and its reports",
+        "hi": "HDI और उसकी रिपोर्टें"
+      },
+      "subtopic": "economy.surveys-reports.india-rank-tables.innovation",
+      "card_ids": [
+        "economy.surveys-reports.india-rank-tables:dd:05",
+        "economy.surveys-reports.india-rank-tables:dd:06",
+        "economy.surveys-reports.india-rank-tables:dd:07",
+        "economy.surveys-reports.india-rank-tables:dd:08",
+        "economy.surveys-reports.india-rank-tables:dd:09"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Happiness rank",
+        "hi": "ख़ुशहाली रैंक"
+      },
+      "subtopic": "economy.surveys-reports.india-rank-tables.happiness",
+      "card_ids": [
+        "economy.surveys-reports.india-rank-tables:dd:10",
+        "economy.surveys-reports.india-rank-tables:dd:11",
+        "economy.surveys-reports.india-rank-tables:dd:12"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Gender and hunger",
+        "hi": "लैंगिक अंतर और भुखमरी"
+      },
+      "subtopic": "economy.surveys-reports.india-rank-tables.gender-hunger",
+      "card_ids": [
+        "economy.surveys-reports.india-rank-tables:dd:13",
+        "economy.surveys-reports.india-rank-tables:dd:14",
+        "economy.surveys-reports.india-rank-tables:dd:15",
+        "economy.surveys-reports.india-rank-tables:dd:16"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "Reading trends",
+        "hi": "प्रवृत्तियाँ पढ़ना"
+      },
+      "subtopic": "economy.surveys-reports.india-rank-tables.trends",
+      "card_ids": [
+        "economy.surveys-reports.india-rank-tables:dd:17",
+        "economy.surveys-reports.india-rank-tables:dd:18",
+        "economy.surveys-reports.india-rank-tables:dd:19"
+      ],
+      "estimated_minutes": 3
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:01",
+      "type": "story",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.innovation.innovation-rank"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Ranks climb, ranks slip",
+        "hi": "रैंक चढ़ती हैं, रैंक फिसलती हैं"
+      },
+      "body": {
+        "en": "A rank is a place in a list of countries. Over the years India moved up in some lists and down in others. The first list is the Global Innovation Index.",
+        "hi": "रैंक देशों की सूची में स्थान है। वर्षों में भारत कुछ सूचियों में ऊपर गया और कुछ में नीचे। पहली सूची वैश्विक नवाचार सूचकांक है।"
+      },
+      "media": "img.surveys-reports.05-podium"
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.innovation.innovation-rank"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Innovation climbs",
+        "hi": "नवाचार में चढ़ाई"
+      },
+      "body": {
+        "en": "India's Global Innovation Index rank rose from 81st in 2015 to 48th in 2020. It was 40th in 2022 and 2023, 39th in 2024, and 38th in 2025 and 2026.\n\nThe rank improved by 43 places from 2015 to 2025.",
+        "hi": "वैश्विक नवाचार सूचकांक में भारत की रैंक 2015 के 81वें से बढ़कर 2020 में 48वीं हुई। यह 2022 और 2023 में 40वीं, 2024 में 39वीं, और 2025 और 2026 में 38वीं रही।\n\n2015 से 2025 तक रैंक 43 स्थान सुधरी।"
+      },
+      "media": "img.surveys-reports.05-podium"
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:03",
+      "type": "question",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.innovation.innovation-rank"
+      ],
+      "depth": 1,
+      "question": "q.economy.surveys-reports.india-rank-tables.0001"
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:04",
+      "type": "summary",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.innovation.innovation-rank"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "81st (2015) to 48th (2020) to 38th (2025 and 2026).",
+          "hi": "81वाँ (2015) से 48वाँ (2020) और 38वाँ (2025 और 2026)।"
+        },
+        {
+          "en": "A gain of 43 places from 2015 to 2025.",
+          "hi": "2015 से 2025 तक 43 स्थानों का सुधार।"
+        }
+      ]
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.innovation.innovation-rank"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Who leads the list",
+        "hi": "सूची में कौन आगे है"
+      },
+      "body": {
+        "en": "In the Global Innovation Index, India has been first among lower-middle-income economies. Switzerland has topped the index for many years in a row.\n\nThe 2026 index covered 139 economies.",
+        "hi": "वैश्विक नवाचार सूचकांक में भारत निम्न-मध्यम आय वाली अर्थव्यवस्थाओं में पहले स्थान पर रहा है। स्विट्ज़रलैंड कई वर्षों से लगातार शीर्ष पर है।\n\n2026 के सूचकांक में 139 अर्थव्यवस्थाएँ थीं।"
+      },
+      "media": "img.surveys-reports.05-think"
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:06",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.trends.reading-trends"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.surveys-reports.india-rank-tables.trends.reading-trends.1",
+        "hi": "m.economy.surveys-reports.india-rank-tables.trends.reading-trends.2"
+      },
+      "media": "img.surveys-reports.05-think"
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.hdi.hdi-rank"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Human development",
+        "hi": "मानव विकास"
+      },
+      "body": {
+        "en": "India ranked 132nd in the Human Development Report 2021/22, 134th in 2023/24 and 130th in 2025.\n\nIndia's HDI value rose to 0.685 in the 2025 report, from 0.676 the year before. The 2025 report covered 193 countries.",
+        "hi": "मानव विकास रिपोर्ट 2021/22 में भारत 132वाँ, 2023/24 में 134वाँ और 2025 में 130वाँ रहा।\n\n2025 की रिपोर्ट में भारत का HDI मान 0.676 से बढ़कर 0.685 हुआ। 2025 की रिपोर्ट में 193 देश थे।"
+      },
+      "media": "img.surveys-reports.05-worry"
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:08",
+      "type": "question",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.hdi.hdi-rank"
+      ],
+      "depth": 2,
+      "question": "q.economy.surveys-reports.india-rank-tables.0002"
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:09",
+      "type": "summary",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.hdi.hdi-rank"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "HDI rank: 132nd (2021/22), 134th (2023/24), 130th (2025).",
+          "hi": "HDI रैंक: 132वाँ (2021/22), 134वाँ (2023/24), 130वाँ (2025)।"
+        },
+        {
+          "en": "HDI value 0.685 in 2025, up from 0.676.",
+          "hi": "2025 में HDI मान 0.685, 0.676 से बढ़कर।"
+        },
+        {
+          "en": "2023/24 report: March 2024. 2025 report: May 2025.",
+          "hi": "2023/24 रिपोर्ट: मार्च 2024। 2025 रिपोर्ट: मई 2025।"
+        }
+      ]
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.happiness.happiness-rank"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Happiness",
+        "hi": "ख़ुशहाली"
+      },
+      "body": {
+        "en": "In the World Happiness Report, India was 126th in 2023 and 2024, 118th in 2025 and 116th in 2026. The report covered 147 countries in 2026.\n\nIt ranks countries by people's own rating of their lives. Finland has topped it every year since 2018.",
+        "hi": "विश्व ख़ुशहाली रिपोर्ट में भारत 2023 और 2024 में 126वाँ, 2025 में 118वाँ और 2026 में 116वाँ रहा। 2026 की रिपोर्ट में 147 देश थे।\n\nयह रिपोर्ट देशों का क्रम लोगों के अपने जीवन के आकलन से तय करती है। फ़िनलैंड 2018 से हर वर्ष इसमें शीर्ष पर रहा है।"
+      },
+      "media": "img.surveys-reports.05-cheer"
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:11",
+      "type": "question",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.happiness.happiness-rank"
+      ],
+      "depth": 2,
+      "question": "q.economy.surveys-reports.india-rank-tables.0003"
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:12",
+      "type": "summary",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.happiness.happiness-rank"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "India: 126th (2023, 2024), 118th (2025), 116th (2026).",
+          "hi": "भारत: 126वाँ (2023, 2024), 118वाँ (2025), 116वाँ (2026)।"
+        },
+        {
+          "en": "The rating is people's own view of their lives.",
+          "hi": "आकलन लोगों के अपने जीवन के बारे में उनकी अपनी राय पर आधारित है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.gender-hunger.gender-hunger-ranks"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Gender gap and hunger",
+        "hi": "लैंगिक अंतर और भुखमरी"
+      },
+      "body": {
+        "en": "India was 135th in the Global Gender Gap Report in 2022, 127th in 2023, 129th in 2024 and 131st in 2025. The 2025 report covered 148 countries. India's gender gap rank is pulled down most by low economic participation of women.",
+        "hi": "वैश्विक लैंगिक अंतर रिपोर्ट में भारत 2022 में 135वाँ, 2023 में 127वाँ, 2024 में 129वाँ और 2025 में 131वाँ रहा। 2025 की रिपोर्ट में 148 देश थे। भारत की लैंगिक अंतर रैंक सबसे अधिक महिलाओं की कम आर्थिक भागीदारी से नीचे आती है।"
+      },
+      "media": "img.surveys-reports.05-worry"
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.gender-hunger.gender-hunger-ranks"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The Hunger Index",
+        "hi": "भुखमरी सूचकांक"
+      },
+      "body": {
+        "en": "India was 107th in the Global Hunger Index in 2022, 111th in 2023, 105th in 2024 and 102nd in 2025, out of 123 countries.\n\nThe index uses undernourishment, child stunting, child wasting and child mortality. The Government of India has questioned its method, which leans on child measures.",
+        "hi": "वैश्विक भुखमरी सूचकांक में भारत 2022 में 107वाँ, 2023 में 111वाँ, 2024 में 105वाँ और 2025 में 123 देशों में 102वाँ रहा।\n\nयह सूचकांक कुपोषण, बच्चों में स्टंटिंग, वेस्टिंग और बाल मृत्यु दर का उपयोग करता है। भारत सरकार ने इसकी पद्धति पर प्रश्न उठाए हैं, जो बच्चों के मापों पर आधारित है।"
+      },
+      "media": "img.surveys-reports.05-podium"
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:15",
+      "type": "question",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.gender-hunger.gender-hunger-ranks"
+      ],
+      "depth": 2,
+      "question": "q.economy.surveys-reports.india-rank-tables.0004"
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:16",
+      "type": "summary",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.gender-hunger.gender-hunger-ranks"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Gender Gap 2025: 131st of 148.",
+          "hi": "लैंगिक अंतर 2025: 148 में से 131वाँ।"
+        },
+        {
+          "en": "Hunger Index 2025: 102nd of 123.",
+          "hi": "भुखमरी सूचकांक 2025: 123 में से 102वाँ।"
+        }
+      ]
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.trends.reading-trends"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Reading trends",
+        "hi": "प्रवृत्तियाँ पढ़ना"
+      },
+      "body": {
+        "en": "A lower rank number is a better position. A rank can fall even when the score improves, if other countries improve faster.\n\nQuote the rank with the total number of countries, because the total can change between editions.",
+        "hi": "कम रैंक संख्या बेहतर स्थिति है। स्कोर सुधरने पर भी रैंक गिर सकती है, यदि दूसरे देश तेज़ी से सुधरें।\n\nरैंक के साथ देशों की कुल संख्या लिखें, क्योंकि संस्करणों के बीच कुल संख्या बदल सकती है।"
+      },
+      "media": "img.surveys-reports.05-note"
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:18",
+      "type": "question",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.trends.reading-trends"
+      ],
+      "depth": 2,
+      "question": "q.economy.surveys-reports.india-rank-tables.0005"
+    },
+    {
+      "id": "economy.surveys-reports.india-rank-tables:dd:19",
+      "type": "summary",
+      "concepts": [
+        "economy.surveys-reports.india-rank-tables.trends.reading-trends"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Lower rank number = better position.",
+          "hi": "कम रैंक संख्या = बेहतर स्थिति।"
+        },
+        {
+          "en": "Rank can fall while the score rises.",
+          "hi": "स्कोर बढ़ने पर भी रैंक गिर सकती है।"
+        }
+      ]
+    }
+  ]
+}

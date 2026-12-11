@@ -120,3 +120,63 @@ export function checkSimTask(
   }
   return { correct: near(value, want.value, want.tolerance), known: true };
 }
+
+export type SimMeasurement = { value: number; unit: string | null };
+
+/**
+ * The one in-lesson sim contract (LES-01.7), the same on web and native. Both players call
+ * `renderSim(card, slot)`; the host returns the live sim (a sim-bridge iframe or WebView), or
+ * null to show the card's static fallback (LAB-05): no renderer, the sim can't run on this
+ * device, it failed to load, or it is offline and not cached (`slot.online`).
+ */
+export interface SimSlot {
+  card: SimCardB;
+  /** The card's `params`, for the sim's `init`. */
+  params: Record<string, unknown>;
+  tasks: SimCardB["tasks"];
+  online: boolean;
+  /**
+   * A sim-bridge `measurement` for a task: lesson-core checks it (`checkSimTask`, unit-aware).
+   * Returns the check for the host's task row ("Close, but outside the expected range"), or null
+   * for a task the card does not have.
+   */
+  onMeasurement(taskId: string, measurement: SimMeasurement): { correct: boolean } | null;
+  /** A sim-bridge `task_result` the sim checked itself (its own `evaluateTask`). Unknown tasks are ignored. */
+  onTaskResult(taskId: string, correct: boolean): void;
+  /** [Skip task] or [Skip lab]: a skipped task never counts as wrong (learn §7.3 rule 11). */
+  onSkip(): void;
+  /** @deprecated The web player's old name for `onMeasurement`. */
+  reportTask(taskId: string, measurement: SimMeasurement): void;
+  /** @deprecated The native player's old name for `onMeasurement`. */
+  measure(taskId: string, measurement: SimMeasurement): void;
+  /** @deprecated The native player's old name for `onSkip`. */
+  skip(): void;
+}
+
+/** The lesson actions a sim slot sends (a subset of `LessonAction`). */
+export type SimSlotAction = { type: "sim_task"; taskId: string; correct: boolean } | { type: "skip_task" };
+
+/** Builds the slot both players pass to `renderSim`. `dispatch` is the lesson session's. */
+export function simSlot(card: SimCardB, online: boolean, dispatch: (a: SimSlotAction) => void): SimSlot {
+  const onMeasurement = (taskId: string, m: SimMeasurement) => {
+    const r = checkSimTask(card, taskId, m);
+    if (!r.known) return null;
+    dispatch({ type: "sim_task", taskId, correct: r.correct });
+    return { correct: r.correct };
+  };
+  const onSkip = () => dispatch({ type: "skip_task" });
+  return {
+    card,
+    params: (card.params ?? {}) as Record<string, unknown>,
+    tasks: card.tasks,
+    online,
+    onMeasurement,
+    onTaskResult: (taskId, correct) => {
+      if (card.tasks.some((t) => t.id === taskId)) dispatch({ type: "sim_task", taskId, correct });
+    },
+    onSkip,
+    reportTask: onMeasurement,
+    measure: onMeasurement,
+    skip: onSkip,
+  };
+}

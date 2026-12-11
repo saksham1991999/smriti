@@ -88,6 +88,12 @@ function Paper({ runner }: { runner: MockRunner }) {
     }
   };
 
+  // An autosave can learn that the server closed the paper (deadline, another device): show the report.
+  useEffect(() => {
+    // Discard (abandoned) goes back to the list itself; only a scored paper has a report.
+    if (runner.phase === 'submitted' && a.status !== 'abandoned' && !busy) router.replace({ pathname: '/report/[id]', params: { id: a.id } });
+  }, [runner.phase, a.status, busy, a.id]);
+
   // Autosave, a save when the app goes to the background, and the deadline.
   useEffect(() => {
     const timer = setInterval(() => {
@@ -193,7 +199,7 @@ function Paper({ runner }: { runner: MockRunner }) {
             {TYPE_KEY[q.type] ? <Chip label={t(`practice:MOCK-07.${TYPE_KEY[q.type]!}`)} tone="neutral" /> : null}
             <Chip label={t('practice:MOCK-07.marking', { correct: q.marking.correct, wrong: q.marking.wrong })} tone="sunken" />
           </View>
-          <QuestionHost>
+          <QuestionHost media={a.media} math={a.math} locale={a.language}>
             <QuestionView question={question} passage={null} draft={runner.draft} onChange={(d) => runner.setDraft(d)} result={null} struck={[]} disabled={false} />
           </QuestionHost>
           {rejectedCode === 'over_attempt' && section?.attempt_any ? <Banner tone="warning" icon="Warning" text={t('practice:MOCK-07.over_attempt', { attempt_any: section.attempt_any })} /> : null}

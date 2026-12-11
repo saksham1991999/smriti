@@ -1,0 +1,896 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "NASA Earth Fact Sheet (NSSDC): orbital and bulk parameters",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: Pluto & Dwarf Planets (IAU 2006 definition, three criteria)",
+      "url": "https://science.nasa.gov/dwarf-planets/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: Asteroids (main belt between Mars and Jupiter)",
+      "url": "https://science.nasa.gov/solar-system/asteroids/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: The Kuiper Belt (icy region beyond Neptune, home to Pluto)",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Library of Congress, Everyday Mysteries: Why is Pluto no longer a planet?",
+      "url": "https://www.loc.gov/everyday-mysteries/astronomy/item/why-is-pluto-no-longer-a-planet/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Astronomy magazine, Today in the History of Astronomy: Aug. 24, 2006: Pluto is demoted (IAU vote on 24 Aug 2006)",
+      "url": "https://www.astronomy.com/today-in-the-history-of-astronomy/aug-24-2006-pluto-is-demoted/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: IAU definition of planet (vote scheduled for 24 August 2006; cites IAU resolutions)",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run B. 30 single-answer MCQs, 3 per concept of the Solar System topic, one concept each. Answer letters rotate a, b, c, d (8, 8, 7, 7). Kuiper belt distances (30 to 50 AU), perihelion and aphelion dates, and the Northern Hemisphere statement are not used.",
+  "topic": "geography.earth-universe.solar-system",
+  "questions": [
+    {
+      "id": "q.geography.earth-universe.solar-system.0001",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.planets.eight-planets-order", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Which planet is 3rd from the Sun?", "hi": "सूर्य से 3रा ग्रह कौन सा है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Earth", "hi": "पृथ्वी" } },
+        { "id": "b", "text": { "en": "Venus", "hi": "शुक्र" } },
+        { "id": "c", "text": { "en": "Mars", "hi": "मंगल" } },
+        { "id": "d", "text": { "en": "Mercury", "hi": "बुध" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [{ "en": "Count outward from the Sun: Mercury, Venus, then the third one.", "hi": "सूर्य से बाहर गिनो: बुध (Mercury), शुक्र (Venus), फिर तीसरा।" }],
+      "solution": {
+        "feynman": { "en": "Count the planets from the Sun in order. The third one is the Earth.", "hi": "सूर्य से क्रम से गिनो। तीसरा ग्रह पृथ्वी है।" },
+        "steps": [{ "en": "Order: Mercury (1), Venus (2), Earth (3).", "hi": "क्रम: बुध (1), शुक्र (2), पृथ्वी (3)।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0002",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.planets.eight-planets-order", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Which planet is 5th from the Sun?", "hi": "सूर्य से 5वाँ ग्रह कौन सा है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Saturn", "hi": "शनि" } },
+        { "id": "b", "text": { "en": "Jupiter", "hi": "बृहस्पति" } },
+        { "id": "c", "text": { "en": "Mars", "hi": "मंगल" } },
+        { "id": "d", "text": { "en": "Uranus", "hi": "यूरेनस" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [{ "en": "Count Mars as the fourth planet.", "hi": "मंगल को चौथा ग्रह गिनो।" }],
+      "solution": {
+        "feynman": { "en": "The order is Mercury, Venus, Earth, Mars, Jupiter. The fifth is Jupiter.", "hi": "क्रम है बुध, शुक्र, पृथ्वी, मंगल, बृहस्पति। पाँचवाँ बृहस्पति है।" },
+        "steps": [{ "en": "Mercury (1), Venus (2), Earth (3), Mars (4), Jupiter (5).", "hi": "बुध (1), शुक्र (2), पृथ्वी (3), मंगल (4), बृहस्पति (5)।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0003",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.planets.eight-planets-order", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Which list gives the planets in order from the Sun, starting with Mercury?", "hi": "बुध से शुरू करके, सूर्य से बाहर की ओर सही क्रम कौन सा है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Mercury, Earth, Venus, Mars", "hi": "बुध, पृथ्वी, शुक्र, मंगल" } },
+        { "id": "b", "text": { "en": "Mercury, Venus, Mars, Earth", "hi": "बुध, शुक्र, मंगल, पृथ्वी" } },
+        { "id": "c", "text": { "en": "Mercury, Venus, Earth, Mars", "hi": "बुध, शुक्र, पृथ्वी, मंगल" } },
+        { "id": "d", "text": { "en": "Venus, Mercury, Earth, Mars", "hi": "शुक्र, बुध, पृथ्वी, मंगल" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [{ "en": "Venus comes right after Mercury.", "hi": "शुक्र बुध के ठीक बाद आता है।" }],
+      "solution": {
+        "feynman": { "en": "Venus is next after Mercury, then Earth, then Mars.", "hi": "बुध के बाद शुक्र, फिर पृथ्वी, फिर मंगल।" },
+        "steps": [{ "en": "Mercury, Venus, Earth, Mars.", "hi": "बुध, शुक्र, पृथ्वी, मंगल।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [{ "option_id": "b", "why": { "en": "Earth is placed after Mars here. Earth is planet 3, before Mars.", "hi": "यहाँ पृथ्वी मंगल के बाद रखी गई है। पृथ्वी ग्रह 3 है, मंगल से पहले।" } }]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0004",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.planets.inner-outer-families", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Which group contains only giant planets?", "hi": "कौन सा समूह केवल विशाल ग्रहों का है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Mercury, Venus, Earth, Mars", "hi": "बुध, शुक्र, पृथ्वी, मंगल" } },
+        { "id": "b", "text": { "en": "Mercury, Earth, Jupiter, Saturn", "hi": "बुध, पृथ्वी, बृहस्पति, शनि" } },
+        { "id": "c", "text": { "en": "Venus, Mars, Uranus, Neptune", "hi": "शुक्र, मंगल, यूरेनस, नेपच्यून" } },
+        { "id": "d", "text": { "en": "Jupiter, Saturn, Uranus, Neptune", "hi": "बृहस्पति, शनि, यूरेनस, नेपच्यून" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [{ "en": "The giants are the four outer planets.", "hi": "विशाल ग्रह चार बाहरी ग्रह हैं।" }],
+      "solution": {
+        "feynman": { "en": "The four giants are the planets after Mars, the outer planets.", "hi": "चार विशाल ग्रह मंगल के बाद के बाहरी ग्रह हैं।" },
+        "steps": [{ "en": "Giants: Jupiter, Saturn, Uranus, Neptune.", "hi": "विशाल ग्रह: बृहस्पति, शनि, यूरेनस, नेपच्यून।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [{ "option_id": "a", "why": { "en": "These are the four small rocky inner planets.", "hi": "ये चार छोटे चट्टानी अंदरूनी ग्रह हैं।" } }]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0005",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.planets.inner-outer-families", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Earth belongs to which group of planets?", "hi": "पृथ्वी ग्रहों के किस समूह में है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Inner rocky planets", "hi": "अंदरूनी चट्टानी ग्रह" } },
+        { "id": "b", "text": { "en": "Outer giant planets", "hi": "बाहरी विशाल ग्रह" } },
+        { "id": "c", "text": { "en": "Dwarf planets", "hi": "बौने ग्रह" } },
+        { "id": "d", "text": { "en": "Asteroids", "hi": "क्षुद्रग्रह" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [{ "en": "Earth is the third planet from the Sun.", "hi": "पृथ्वी सूर्य से तीसरा ग्रह है।" }],
+      "solution": {
+        "feynman": { "en": "Earth is small and rocky, and it lies among the first four planets.", "hi": "पृथ्वी छोटी और चट्टानी है, और पहले चार ग्रहों में है।" },
+        "steps": [{ "en": "Earth is planet 3, inside Mars. The inner planets are rocky.", "hi": "पृथ्वी ग्रह 3 है, मंगल से अंदर। अंदरूनी ग्रह चट्टानी हैं।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0006",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.planets.inner-outer-families", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Which of these is a small rocky planet?", "hi": "इनमें से कौन सा छोटा चट्टानी ग्रह है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Jupiter", "hi": "बृहस्पति" } },
+        { "id": "b", "text": { "en": "Mars", "hi": "मंगल" } },
+        { "id": "c", "text": { "en": "Saturn", "hi": "शनि" } },
+        { "id": "d", "text": { "en": "Neptune", "hi": "नेपच्यून" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [{ "en": "It is the fourth planet from the Sun.", "hi": "यह सूर्य से चौथा ग्रह है।" }],
+      "solution": {
+        "feynman": { "en": "Mars is inner and rocky. Jupiter, Saturn and Neptune are outer giants.", "hi": "मंगल अंदरूनी और चट्टानी है। बृहस्पति, शनि और नेपच्यून बाहरी विशाल ग्रह हैं।" },
+        "steps": [{ "en": "Mars: inner, rocky. Jupiter, Saturn, Neptune: outer, giant.", "hi": "मंगल: अंदरूनी, चट्टानी। बृहस्पति, शनि, नेपच्यून: बाहरी, विशाल।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0007",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.planets.planet-definition-2006", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "How many tests must a body pass to be called a planet under the 2006 IAU definition?", "hi": "2006 की IAU परिभाषा के अनुसार किसी पिंड को ग्रह कहने के लिए कितने परीक्षण पास करने होते हैं?" },
+      "options": [
+        { "id": "a", "text": { "en": "2", "hi": "2" } },
+        { "id": "b", "text": { "en": "4", "hi": "4" } },
+        { "id": "c", "text": { "en": "3", "hi": "3" } },
+        { "id": "d", "text": { "en": "5", "hi": "5" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [{ "en": "Count the criteria: orbit, round shape, cleared neighbourhood.", "hi": "मापदंड गिनो: परिक्रमा, गोल आकार, इलाका साफ़।" }],
+      "solution": {
+        "feynman": { "en": "The IAU set 3 tests. A body must pass all 3.", "hi": "IAU ने 3 परीक्षण तय किए। सभी 3 पास करने होते हैं।" },
+        "steps": [{ "en": "Test 1: orbit the Sun. Test 2: nearly round. Test 3: cleared its orbital neighbourhood.", "hi": "परीक्षण 1: सूर्य की परिक्रमा। परीक्षण 2: लगभग गोल। परीक्षण 3: कक्षा का इलाका साफ़।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0008",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.planets.planet-definition-2006", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Which of these is NOT one of the 3 tests for a planet?", "hi": "इनमें से कौन सा ग्रह के 3 परीक्षणों में से एक नहीं है?" },
+      "options": [
+        { "id": "a", "text": { "en": "It orbits the Sun", "hi": "वह सूर्य की परिक्रमा करता है" } },
+        { "id": "b", "text": { "en": "It is nearly round", "hi": "वह लगभग गोल है" } },
+        { "id": "c", "text": { "en": "It has cleared its orbital neighbourhood", "hi": "उसने अपनी कक्षा का इलाका साफ़ किया है" } },
+        { "id": "d", "text": { "en": "It is larger than Mercury", "hi": "वह बुध से बड़ा है" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [{ "en": "Size is not on the list.", "hi": "आकार इस सूची में नहीं है।" }],
+      "solution": {
+        "feynman": { "en": "The tests are about orbit, shape and clearing. Size is not one of them.", "hi": "परीक्षण परिक्रमा, आकार और इलाका साफ़ करने के बारे में हैं। आकार उनमें नहीं है।" },
+        "steps": [{ "en": "Tests: orbit, nearly round, cleared neighbourhood. Size: not a test.", "hi": "परीक्षण: परिक्रमा, लगभग गोल, इलाका साफ़। आकार: परीक्षण नहीं।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [{ "option_id": "a", "why": { "en": "Orbiting the Sun is test 1, so it is a test.", "hi": "सूर्य की परिक्रमा परीक्षण 1 है, इसलिए यह परीक्षण है।" } }]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0009",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.planets.planet-definition-2006", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "In which year did the IAU set the definition of a planet?", "hi": "IAU ने ग्रह की परिभाषा किस वर्ष तय की?" },
+      "options": [
+        { "id": "a", "text": { "en": "2006", "hi": "2006" } },
+        { "id": "b", "text": { "en": "2000", "hi": "2000" } },
+        { "id": "c", "text": { "en": "1930", "hi": "1930" } },
+        { "id": "d", "text": { "en": "1801", "hi": "1801" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [{ "en": "Pluto was reclassified in the same year.", "hi": "उसी वर्ष प्लूटो का वर्गीकरण बदला गया।" }],
+      "solution": {
+        "feynman": { "en": "The change came in 2006, on 24 August.", "hi": "बदलाव 2006 में, 24 अगस्त को आया।" },
+        "steps": [{ "en": "The IAU vote was on 24 August 2006.", "hi": "IAU का मतदान 24 अगस्त 2006 को हुआ।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0010",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.planets.pluto-dwarf-planet", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Why is Pluto classed as a dwarf planet?", "hi": "प्लूटो को बौना ग्रह क्यों माना जाता है?" },
+      "options": [
+        { "id": "a", "text": { "en": "It is too small", "hi": "वह बहुत छोटा है" } },
+        { "id": "b", "text": { "en": "It has not cleared its orbital neighbourhood", "hi": "उसने अपनी कक्षा का इलाका साफ़ नहीं किया" } },
+        { "id": "c", "text": { "en": "It does not orbit the Sun", "hi": "वह सूर्य की परिक्रमा नहीं करता" } },
+        { "id": "d", "text": { "en": "It is not nearly round", "hi": "वह लगभग गोल नहीं है" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [{ "en": "Look at test 3.", "hi": "परीक्षण 3 देखो।" }],
+      "solution": {
+        "feynman": { "en": "Pluto orbits the Sun and is round. It fails test 3, so it is not a planet. Size is not the reason.", "hi": "प्लूटो सूर्य की परिक्रमा करता है और गोल है। वह परीक्षण 3 में असफल है, इसलिए ग्रह नहीं है। आकार कारण नहीं है।" },
+        "steps": [{ "en": "Test 3 fails: the neighbourhood is not cleared.", "hi": "परीक्षण 3 असफल: इलाका साफ़ नहीं है।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [{ "option_id": "a", "why": { "en": "Size is never a test. Pluto fails test 3.", "hi": "आकार कभी परीक्षण नहीं था। प्लूटो परीक्षण 3 में असफल है।" } }]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0011",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.planets.pluto-dwarf-planet", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Which tests does Pluto pass?", "hi": "प्लूटो कौन से परीक्षण पास करता है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Only test 3", "hi": "केवल परीक्षण 3" } },
+        { "id": "b", "text": { "en": "Tests 1 and 3", "hi": "परीक्षण 1 और 3" } },
+        { "id": "c", "text": { "en": "Tests 1 and 2", "hi": "परीक्षण 1 और 2" } },
+        { "id": "d", "text": { "en": "Tests 2 and 3", "hi": "परीक्षण 2 और 3" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [{ "en": "Test 3 is the one Pluto fails.", "hi": "प्लूटो जिस परीक्षण में असफल है, वह परीक्षण 3 है।" }],
+      "solution": {
+        "feynman": { "en": "Pluto orbits the Sun (test 1) and is nearly round (test 2). It fails test 3.", "hi": "प्लूटो सूर्य की परिक्रमा करता है (परीक्षण 1) और लगभग गोल है (परीक्षण 2)। वह परीक्षण 3 में असफल है।" },
+        "steps": [{ "en": "Pass: tests 1 and 2. Fail: test 3.", "hi": "पास: परीक्षण 1 और 2। असफल: परीक्षण 3।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0012",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.planets.pluto-dwarf-planet", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Pluto shares its orbital neighbourhood with which group of objects?", "hi": "प्लूटो अपनी कक्षा के इलाके में किस समूह की वस्तुओं के साथ है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Asteroid belt objects", "hi": "क्षुद्रग्रह पट्टी की वस्तुएँ" } },
+        { "id": "b", "text": { "en": "Jupiter's moons", "hi": "बृहस्पति के उपग्रह" } },
+        { "id": "c", "text": { "en": "Inner rocky planets", "hi": "अंदरूनी चट्टानी ग्रह" } },
+        { "id": "d", "text": { "en": "Kuiper belt objects", "hi": "कुइपर पट्टी की वस्तुएँ" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [{ "en": "This group lies beyond Neptune.", "hi": "यह समूह नेपच्यून से आगे है।" }],
+      "solution": {
+        "feynman": { "en": "Pluto lives in the outer Solar System with other icy objects of the Kuiper belt.", "hi": "प्लूटो बाहरी सौरमंडल में कुइपर पट्टी की अन्य बर्फ़ीली वस्तुओं के साथ रहता है।" },
+        "steps": [{ "en": "Kuiper belt objects share Pluto's neighbourhood.", "hi": "कुइपर पट्टी की वस्तुएँ प्लूटो के इलाके में हैं।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0013",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.belts.asteroid-belt", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Where is the asteroid belt?", "hi": "क्षुद्रग्रह पट्टी कहाँ है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Between Mars and Jupiter", "hi": "मंगल और बृहस्पति के बीच" } },
+        { "id": "b", "text": { "en": "Between Earth and Mars", "hi": "पृथ्वी और मंगल के बीच" } },
+        { "id": "c", "text": { "en": "Between Jupiter and Saturn", "hi": "बृहस्पति और शनि के बीच" } },
+        { "id": "d", "text": { "en": "Beyond Neptune", "hi": "नेपच्यून से आगे" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [{ "en": "Think of the planets in order.", "hi": "ग्रहों का क्रम याद करो।" }],
+      "solution": {
+        "feynman": { "en": "The asteroid belt sits after Mars and before Jupiter.", "hi": "क्षुद्रग्रह पट्टी मंगल के बाद और बृहस्पति से पहले है।" },
+        "steps": [{ "en": "Mars, then the asteroid belt, then Jupiter.", "hi": "मंगल, फिर क्षुद्रग्रह पट्टी, फिर बृहस्पति।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0014",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.belts.asteroid-belt", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "What does the asteroid belt mainly contain?", "hi": "क्षुद्रग्रह पट्टी में मुख्य रूप से क्या है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Giant gas planets", "hi": "विशाल गैस ग्रह" } },
+        { "id": "b", "text": { "en": "Small rocky bodies", "hi": "छोटे चट्टानी पिंड" } },
+        { "id": "c", "text": { "en": "Frozen gases only", "hi": "केवल जमी हुई गैसें" } },
+        { "id": "d", "text": { "en": "Hot molten rock", "hi": "गर्म पिघली चट्टान" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [{ "en": "The name asteroid tells you the answer.", "hi": "क्षुद्रग्रह नाम ही उत्तर बताता है।" }],
+      "solution": {
+        "feynman": { "en": "Asteroids are small rocky bodies, and the belt is a ring of them.", "hi": "क्षुद्रग्रह छोटे चट्टानी पिंड हैं, और पट्टी उनका घेरा है।" },
+        "steps": [{ "en": "The belt is a ring of small rocky bodies called asteroids.", "hi": "पट्टी छोटे चट्टानी पिंडों (asteroids) का घेरा है।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0015",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.belts.asteroid-belt", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Which belt lies between Mars and Jupiter?", "hi": "मंगल और बृहस्पति के बीच कौन सी पट्टी है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Kuiper belt", "hi": "कुइपर पट्टी" } },
+        { "id": "b", "text": { "en": "Oort cloud", "hi": "ऊर्ट बादल" } },
+        { "id": "c", "text": { "en": "Asteroid belt", "hi": "क्षुद्रग्रह पट्टी" } },
+        { "id": "d", "text": { "en": "Van Allen belt", "hi": "वान एलन पट्टी" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [{ "en": "The belt's name matches the small rocky bodies.", "hi": "पट्टी का नाम छोटे चट्टानी पिंडों से मेल खाता है।" }],
+      "solution": {
+        "feynman": { "en": "Between Mars and Jupiter the belt is made of asteroids.", "hi": "मंगल और बृहस्पति के बीच की पट्टी क्षुद्रग्रहों से बनी है।" },
+        "steps": [{ "en": "Mars, then the asteroid belt, then Jupiter.", "hi": "मंगल, फिर क्षुद्रग्रह पट्टी, फिर बृहस्पति।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0016",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.belts.kuiper-belt", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Where is the Kuiper belt?", "hi": "कुइपर पट्टी कहाँ है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Between Mars and Jupiter", "hi": "मंगल और बृहस्पति के बीच" } },
+        { "id": "b", "text": { "en": "Between Venus and Earth", "hi": "शुक्र और पृथ्वी के बीच" } },
+        { "id": "c", "text": { "en": "Inside the orbit of Mercury", "hi": "बुध की कक्षा के भीतर" } },
+        { "id": "d", "text": { "en": "Beyond the orbit of Neptune", "hi": "नेपच्यून की कक्षा से आगे" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [{ "en": "It lies at the outer edge of the Solar System.", "hi": "यह सौरमंडल के बाहरी किनारे पर है।" }],
+      "solution": {
+        "feynman": { "en": "The Kuiper belt is past Neptune, the outermost planet.", "hi": "कुइपर पट्टी नेपच्यून से आगे है, जो सबसे बाहरी ग्रह है।" },
+        "steps": [{ "en": "Neptune is the outermost planet. The Kuiper belt lies beyond it.", "hi": "नेपच्यून सबसे बाहरी ग्रह है। कुइपर पट्टी उसके आगे है।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0017",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.belts.kuiper-belt", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "What kind of bodies does the Kuiper belt contain?", "hi": "कुइपर पट्टी में किस प्रकार के पिंड हैं?" },
+      "options": [
+        { "id": "a", "text": { "en": "Icy bodies", "hi": "बर्फ़ीले पिंड" } },
+        { "id": "b", "text": { "en": "Giant gas planets", "hi": "विशाल गैस ग्रह" } },
+        { "id": "c", "text": { "en": "Hot molten metal", "hi": "गर्म पिघला धातु" } },
+        { "id": "d", "text": { "en": "Stars that give light", "hi": "प्रकाश देने वाले तारे" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [{ "en": "Think of the cold outer region.", "hi": "ठंडे बाहरी क्षेत्र के बारे में सोचो।" }],
+      "solution": {
+        "feynman": { "en": "It is a cold region past Neptune, so its bodies are icy.", "hi": "यह नेपच्यून से आगे का ठंडा क्षेत्र है, इसलिए इसके पिंड बर्फ़ीले हैं।" },
+        "steps": [{ "en": "The Kuiper belt is a region of icy bodies beyond Neptune.", "hi": "कुइपर पट्टी नेपच्यून से आगे बर्फ़ीले पिंडों का क्षेत्र है।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0018",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.belts.kuiper-belt", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Which dwarf planet is in the Kuiper belt?", "hi": "कुइपर पट्टी में कौन सा बौना ग्रह है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Ceres", "hi": "सेरेस" } },
+        { "id": "b", "text": { "en": "Pluto", "hi": "प्लूटो" } },
+        { "id": "c", "text": { "en": "Mars", "hi": "मंगल" } },
+        { "id": "d", "text": { "en": "Titan", "hi": "टाइटन" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [{ "en": "Pluto was called a planet until 2006.", "hi": "प्लूटो 2006 तक ग्रह माना जाता था।" }],
+      "solution": {
+        "feynman": { "en": "Pluto is the dwarf planet that lives in the Kuiper belt.", "hi": "प्लूटो वह बौना ग्रह है जो कुइपर पट्टी में रहता है।" },
+        "steps": [{ "en": "Pluto is home in the Kuiper belt.", "hi": "प्लूटो कुइपर पट्टी में रहता है।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [{ "option_id": "a", "why": { "en": "Ceres is a dwarf planet, but it is in the asteroid belt.", "hi": "सेरेस बौना ग्रह है, पर वह क्षुद्रग्रह पट्टी में है।" } }]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0019",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.earth-numbers.mean-distance", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "What is the Earth's mean distance from the Sun?", "hi": "सूर्य से पृथ्वी की औसत दूरी कितनी है?" },
+      "options": [
+        { "id": "a", "text": { "en": "147.095 million km", "hi": "147.095 मिलियन किमी" } },
+        { "id": "b", "text": { "en": "152.100 million km", "hi": "152.100 मिलियन किमी" } },
+        { "id": "c", "text": { "en": "149.598 million km", "hi": "149.598 मिलियन किमी" } },
+        { "id": "d", "text": { "en": "1 light-year", "hi": "1 प्रकाश-वर्ष" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [{ "en": "This mean distance is 1 AU.", "hi": "यह औसत दूरी 1 AU है।" }],
+      "solution": {
+        "feynman": { "en": "The average Earth-Sun distance is 149.598 million km. That average is 1 AU.", "hi": "पृथ्वी और सूर्य की औसत दूरी 149.598 मिलियन किमी है। यह औसत 1 AU है।" },
+        "steps": [{ "en": "Mean distance = 149.598 million km = 1 AU.", "hi": "औसत दूरी = 149.598 मिलियन किमी = 1 AU।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [{ "option_id": "a", "why": { "en": "147.095 million km is the nearest point (perihelion), not the mean.", "hi": "147.095 मिलियन किमी सबसे नज़दीक का बिंदु (perihelion) है, औसत नहीं।" } }]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0020",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.earth-numbers.mean-distance", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "What is 1 astronomical unit (AU)?", "hi": "1 खगोलीय इकाई (AU) क्या है?" },
+      "options": [
+        { "id": "a", "text": { "en": "The Earth-Moon distance", "hi": "पृथ्वी और चंद्रमा के बीच की दूरी" } },
+        { "id": "b", "text": { "en": "The Sun's diameter", "hi": "सूर्य का व्यास" } },
+        { "id": "c", "text": { "en": "One Earth year", "hi": "पृथ्वी का एक वर्ष" } },
+        { "id": "d", "text": { "en": "The mean Earth-Sun distance", "hi": "पृथ्वी और सूर्य के बीच की औसत दूरी" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [{ "en": "The AU is linked to the mean distance.", "hi": "AU औसत दूरी से जुड़ी है।" }],
+      "solution": {
+        "feynman": { "en": "1 AU is the average Earth-Sun distance, about 149.598 million km.", "hi": "1 AU पृथ्वी और सूर्य की औसत दूरी है, 149.598 मिलियन किमी।" },
+        "steps": [{ "en": "1 AU = 149.598 million km.", "hi": "1 AU = 149.598 मिलियन किमी।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0021",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.earth-numbers.mean-distance", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "How many natural satellites does the Earth have?", "hi": "पृथ्वी के कितने प्राकृतिक उपग्रह हैं?" },
+      "options": [
+        { "id": "a", "text": { "en": "1", "hi": "1" } },
+        { "id": "b", "text": { "en": "0", "hi": "0" } },
+        { "id": "c", "text": { "en": "2", "hi": "2" } },
+        { "id": "d", "text": { "en": "8", "hi": "8" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [{ "en": "It is the Moon.", "hi": "यह चंद्रमा है।" }],
+      "solution": {
+        "feynman": { "en": "Earth has one natural satellite, the Moon.", "hi": "पृथ्वी का एक प्राकृतिक उपग्रह है, चंद्रमा।" },
+        "steps": [{ "en": "Natural satellite: the Moon. Count: 1.", "hi": "प्राकृतिक उपग्रह: चंद्रमा। संख्या: 1।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0022",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.earth-numbers.perihelion-aphelion", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "What is Earth's distance from the Sun at perihelion, its nearest point?", "hi": "उपसौर (perihelion), यानी सबसे नज़दीक के बिंदु पर, सूर्य से पृथ्वी की दूरी कितनी है?" },
+      "options": [
+        { "id": "a", "text": { "en": "152.100 million km", "hi": "152.100 मिलियन किमी" } },
+        { "id": "b", "text": { "en": "147.095 million km", "hi": "147.095 मिलियन किमी" } },
+        { "id": "c", "text": { "en": "149.598 million km", "hi": "149.598 मिलियन किमी" } },
+        { "id": "d", "text": { "en": "100 million km", "hi": "100 मिलियन किमी" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [{ "en": "The nearest point is the smaller of the two extremes.", "hi": "सबसे नज़दीक का बिंदु दो सीमाओं में छोटी दूरी वाला है।" }],
+      "solution": {
+        "feynman": { "en": "Perihelion is the closest point. The closest distance is 147.095 million km.", "hi": "उपसौर सबसे नज़दीक का बिंदु है। सबसे कम दूरी 147.095 मिलियन किमी है।" },
+        "steps": [{ "en": "Perihelion = 147.095 million km.", "hi": "उपसौर = 147.095 मिलियन किमी।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [{ "option_id": "a", "why": { "en": "152.100 million km is aphelion, the farthest point.", "hi": "152.100 मिलियन किमी अपसौर है, सबसे दूर का बिंदु।" } }]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0023",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.earth-numbers.perihelion-aphelion", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "What is Earth's distance at aphelion, its farthest point?", "hi": "अपसौर (aphelion), यानी सबसे दूर के बिंदु पर, पृथ्वी की दूरी कितनी है?" },
+      "options": [
+        { "id": "a", "text": { "en": "147.095 million km", "hi": "147.095 मिलियन किमी" } },
+        { "id": "b", "text": { "en": "149.598 million km", "hi": "149.598 मिलियन किमी" } },
+        { "id": "c", "text": { "en": "152.100 million km", "hi": "152.100 मिलियन किमी" } },
+        { "id": "d", "text": { "en": "180 million km", "hi": "180 मिलियन किमी" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [{ "en": "Aphelion is the larger of the two extremes.", "hi": "अपसौर दो सीमाओं में बड़ी दूरी वाला है।" }],
+      "solution": {
+        "feynman": { "en": "Aphelion is the farthest point. The distance there is 152.100 million km.", "hi": "अपसौर सबसे दूर का बिंदु है। वहाँ दूरी 152.100 मिलियन किमी है।" },
+        "steps": [{ "en": "Aphelion = 152.100 million km.", "hi": "अपसौर = 152.100 मिलियन किमी।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [{ "option_id": "a", "why": { "en": "147.095 million km is perihelion, the nearest point.", "hi": "147.095 मिलियन किमी उपसौर है, सबसे नज़दीक का बिंदु।" } }]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0024",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.earth-numbers.perihelion-aphelion", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Which statement about Earth's distance from the Sun is correct?", "hi": "सूर्य से पृथ्वी की दूरी के बारे में कौन सा कथन सही है?" },
+      "options": [
+        { "id": "a", "text": { "en": "It is always 149.598 million km", "hi": "वह सदा 149.598 मिलियन किमी रहती है" } },
+        { "id": "b", "text": { "en": "It is larger at perihelion than at aphelion", "hi": "उपसौर पर अपसौर से अधिक होती है" } },
+        { "id": "c", "text": { "en": "It changes by more than 50 million km in a year", "hi": "एक वर्ष में 50 मिलियन किमी से अधिक बदलती है" } },
+        { "id": "d", "text": { "en": "It changes by only a small amount through the year", "hi": "साल भर में थोड़ी ही बदलती है" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [{ "en": "Compare 147.095 with 152.100.", "hi": "147.095 और 152.100 की तुलना करो।" }],
+      "solution": {
+        "feynman": { "en": "The gap between the nearest and farthest distances is 5.005 million km. That is a small change.", "hi": "सबसे नज़दीक और सबसे दूर की दूरी का अंतर लगभग 5.005 मिलियन किमी है। यह छोटा बदलाव है।" },
+        "steps": [{ "en": "152.100 minus 147.095 = 5.005 million km.", "hi": "152.100 घटाओ 147.095 = 5.005 मिलियन किमी।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [{ "option_id": "a", "why": { "en": "The distance is not constant. It moves between 147.095 and 152.100 million km.", "hi": "दूरी स्थिर नहीं है। यह 147.095 और 152.100 मिलियन किमी के बीच बदलती है।" } }]
+      },
+      "ideal_time_s": 75,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0025",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.earth-numbers.axial-tilt", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "What is the tilt of the Earth's axis?", "hi": "पृथ्वी की धुरी का झुकाव कितना है?" },
+      "options": [
+        { "id": "a", "text": { "en": "23.44 degrees", "hi": "23.44 डिग्री" } },
+        { "id": "b", "text": { "en": "90 degrees", "hi": "90 डिग्री" } },
+        { "id": "c", "text": { "en": "45 degrees", "hi": "45 डिग्री" } },
+        { "id": "d", "text": { "en": "0 degrees", "hi": "0 डिग्री" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [{ "en": "It is a little under 24 degrees.", "hi": "यह 24 डिग्री से थोड़ा कम है।" }],
+      "solution": {
+        "feynman": { "en": "The Earth's axis leans 23.44 degrees from the upright.", "hi": "पृथ्वी की धुरी सीधी रेखा से 23.44 डिग्री झुकी है।" },
+        "steps": [{ "en": "Tilt = 23.44 degrees.", "hi": "झुकाव = 23.44 डिग्री।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0026",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.earth-numbers.axial-tilt", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Which two points does the Earth's axis run through?", "hi": "पृथ्वी की धुरी किन दो बिंदुओं से होकर जाती है?" },
+      "options": [
+        { "id": "a", "text": { "en": "The equator and the Sun", "hi": "भूमध्य रेखा और सूर्य" } },
+        { "id": "b", "text": { "en": "The North Pole and the South Pole", "hi": "उत्तरी ध्रुव और दक्षिणी ध्रुव" } },
+        { "id": "c", "text": { "en": "The Tropic of Cancer and the Tropic of Capricorn", "hi": "कर्क रेखा और मकर रेखा" } },
+        { "id": "d", "text": { "en": "The Earth and the Moon", "hi": "पृथ्वी और चंद्रमा" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [{ "en": "The axis passes through the poles.", "hi": "धुरी ध्रुवों से होकर जाती है।" }],
+      "solution": {
+        "feynman": { "en": "The axis is the imaginary line through the North and South Poles.", "hi": "धुरी वह काल्पनिक रेखा है जो उत्तरी और दक्षिणी ध्रुव से होकर जाती है।" },
+        "steps": [{ "en": "Axis: North Pole to South Pole.", "hi": "धुरी: उत्तरी ध्रुव से दक्षिणी ध्रुव तक।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0027",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.earth-numbers.axial-tilt", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "The tilt of 23.44 degrees is measured from the perpendicular to which plane?", "hi": "23.44 डिग्री का झुकाव किस तल के लंबवत से मापा जाता है?" },
+      "options": [
+        { "id": "a", "text": { "en": "The equatorial plane", "hi": "भूमध्यरेखीय तल" } },
+        { "id": "b", "text": { "en": "The Moon's orbital plane", "hi": "चंद्रमा का कक्षा-तल" } },
+        { "id": "c", "text": { "en": "The Earth's orbital plane", "hi": "पृथ्वी का कक्षा-तल" } },
+        { "id": "d", "text": { "en": "The plane of the Milky Way", "hi": "आकाशगंगा का तल" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [{ "en": "Think of the plane the Earth travels around the Sun on.", "hi": "उस तल के बारे में सोचो जिस पर पृथ्वी सूर्य का चक्कर लगाती है।" }],
+      "solution": {
+        "feynman": { "en": "The tilt is measured against the flat plane in which the Earth orbits the Sun.", "hi": "झुकाव उस समतल तल से मापा जाता है जिसमें पृथ्वी सूर्य की परिक्रमा करती है।" },
+        "steps": [{ "en": "Angle from the perpendicular to the orbital plane = 23.44 degrees.", "hi": "कक्षा-तल के लंबवत से कोण = 23.44 डिग्री।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [{ "option_id": "a", "why": { "en": "The equator is not the reference. The question asks about the orbital plane.", "hi": "भूमध्य रेखा संदर्भ नहीं है। प्रश्न कक्षा-तल के बारे में है।" } }]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0028",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.earth-numbers.rotation-revolution", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "How long does the Earth take for one orbit of the Sun (sidereal revolution)?", "hi": "पृथ्वी को सूर्य की एक परिक्रमा (नक्षत्रीय परिक्रमण) में कितना समय लगता है?" },
+      "options": [
+        { "id": "a", "text": { "en": "24 hours", "hi": "24 घंटे" } },
+        { "id": "b", "text": { "en": "23 hours 56 minutes 4 seconds", "hi": "23 घंटे 56 मिनट 4 सेकंड" } },
+        { "id": "c", "text": { "en": "30 days", "hi": "30 दिन" } },
+        { "id": "d", "text": { "en": "365.256 days", "hi": "365.256 दिन" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [{ "en": "This is a year, not a day.", "hi": "यह एक वर्ष है, दिन नहीं।" }],
+      "solution": {
+        "feynman": { "en": "One orbit of the Sun takes about one year: 365.256 days.", "hi": "सूर्य की एक परिक्रमा लगभग एक वर्ष में होती है: 365.256 दिन।" },
+        "steps": [{ "en": "Sidereal revolution = 365.256 days.", "hi": "नक्षत्रीय परिक्रमण = 365.256 दिन।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [{ "option_id": "b", "why": { "en": "23 hours 56 minutes 4 seconds is one spin, the rotation, not the revolution.", "hi": "23 घंटे 56 मिनट 4 सेकंड एक घूर्णन है, परिक्रमण नहीं।" } }]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0029",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.earth-numbers.rotation-revolution", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "What is the sidereal rotation period of the Earth?", "hi": "पृथ्वी का नक्षत्रीय घूर्णन काल कितना है?" },
+      "options": [
+        { "id": "a", "text": { "en": "23 hours 56 minutes 4 seconds", "hi": "23 घंटे 56 मिनट 4 सेकंड" } },
+        { "id": "b", "text": { "en": "365.256 days", "hi": "365.256 दिन" } },
+        { "id": "c", "text": { "en": "Exactly 24 hours", "hi": "ठीक 24 घंटे" } },
+        { "id": "d", "text": { "en": "12 hours", "hi": "12 घंटे" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [{ "en": "Rotation is one spin, measured against the stars.", "hi": "घूर्णन एक चक्कर है, तारों के सापेक्ष मापा गया।" }],
+      "solution": {
+        "feynman": { "en": "One spin of the Earth, measured against the stars, takes 23 hours 56 minutes 4 seconds.", "hi": "तारों के सापेक्ष पृथ्वी का एक चक्कर 23 घंटे 56 मिनट 4 सेकंड लेता है।" },
+        "steps": [{ "en": "Sidereal rotation = 23 hours 56 minutes 4 seconds.", "hi": "नक्षत्रीय घूर्णन = 23 घंटे 56 मिनट 4 सेकंड।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solar-system.0030",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solar-system.earth-numbers.rotation-revolution", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Which motion of the Earth takes one year?", "hi": "पृथ्वी की कौन सी गति एक वर्ष लेती है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Rotation", "hi": "घूर्णन" } },
+        { "id": "b", "text": { "en": "Revolution", "hi": "परिक्रमण" } },
+        { "id": "c", "text": { "en": "Precession", "hi": "पुरस्सरण" } },
+        { "id": "d", "text": { "en": "Tilt", "hi": "झुकाव" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [{ "en": "In this motion the Earth goes around the Sun.", "hi": "इस गति में पृथ्वी सूर्य का चक्कर लगाती है।" }],
+      "solution": {
+        "feynman": { "en": "Revolution is the orbit around the Sun, and one orbit takes 365.256 days.", "hi": "परिक्रमण सूर्य के चारों ओर कक्षा है, और एक परिक्रमा 365.256 दिन में होती है।" },
+        "steps": [{ "en": "Revolution = one orbit = 365.256 days.", "hi": "परिक्रमण = एक परिक्रमा = 365.256 दिन।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    }
+  ]
+}

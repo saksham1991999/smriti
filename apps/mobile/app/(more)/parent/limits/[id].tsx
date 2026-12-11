@@ -9,6 +9,7 @@ import { parentSession } from '../../../../src/features/parent/session';
 import { ParentOnly } from '../../../../src/features/parent/ui';
 import { useApp, useT } from '../../../../src/services/context';
 import { BackHeader, Screen, Stack } from '../../../../src/ui/Screen';
+import { useOnline } from '../../../../src/ui/hooks';
 
 /** Half-hour steps for the allowed hours (SET-16). */
 const TIMES = Array.from({ length: 36 }, (_, i) => {
@@ -36,7 +37,7 @@ function Limits() {
   const [draft, setDraft] = useState<Controls | null>(null);
   const [saved, setSaved] = useState(false);
   const [busy, setBusy] = useState(false);
-  const online = app.deps.network.isOnline();
+  const online = useOnline();
   const options = app.flags.get('parent.time_limit_options');
 
   useEffect(() => {

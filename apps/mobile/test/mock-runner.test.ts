@@ -93,3 +93,14 @@ test('answers survive a failed save and a restart on the device', async () => {
   expect(reopened.row('q1')!.palette).toBe('answered');
   expect(reopened.current).toBe('q2');
 });
+
+test('a failed submit leaves the paper open, and two submits send one request', async () => {
+  const { app, clock } = createTestApp();
+  await app.boot();
+  const r = await MockRunner.load(app, attempt(clock.now));
+  // No attempts routes on the dev fake: the submit fails like a phone with no signal.
+  const [one, two] = [r.submit(), r.submit()];
+  expect(one).toBe(two);
+  await expect(one).rejects.toBeDefined();
+  expect(r.phase).toBe('running');
+});

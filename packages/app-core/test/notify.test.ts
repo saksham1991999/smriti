@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { createFlags } from '@smriti/config';
 
 import {
   defaultQuietHours,
+  effectiveQuietHours,
+  inWindow,
   notifyConfigFromFlags,
   planLocalNotifications,
   reminderMinutes,
@@ -46,6 +49,26 @@ function input(over: Partial<NotificationPlanInput> = {}): NotificationPlanInput
 }
 
 describe('notification config', () => {
+  it('keeps the minimum minor quiet window while allowing stricter choices', () => {
+    expect(effectiveQuietHours('teen', { start: '19:00', end: '08:00' })).toEqual({ start: '19:00', end: '08:00' });
+    expect(effectiveQuietHours('teen', { start: '23:00', end: '06:00' })).toEqual({ start: '21:00', end: '07:00' });
+    expect(effectiveQuietHours('child', { start: '19:00', end: '09:00' })).toEqual({ start: '19:00', end: '09:00' });
+    expect(effectiveQuietHours('teen', { start: '07:00', end: '07:00' })).toEqual({ start: '21:00', end: '07:00' });
+    expect(effectiveQuietHours('adult', { start: '23:00', end: '06:00' })).toEqual({ start: '23:00', end: '06:00' });
+    const flags = createFlags({ 'notify.quiet_hours': { adult: { start: '22:00', end: '07:00' }, teen: { start: '19:00', end: '08:00' }, child: { start: '20:00', end: '08:00' } } });
+    expect(effectiveQuietHours('teen', { start: '20:00', end: '07:00' }, flags)).toEqual({ start: '19:00', end: '08:00' });
+    const invalid = createFlags({ 'notify.quiet_hours': { adult: { start: '22:00', end: '07:00' }, teen: { start: '21:00', end: '21:00' }, child: { start: '20:00', end: '08:00' } } });
+    expect(reminderMinutes(adultPrefs, '2026-10-31', 'teen', notifyConfigFromFlags('teen', invalid))).toBeNull();
+    for (const start of ['00:00', '06:00', '07:00', '08:00', '18:00', '21:00', '23:00']) {
+      for (const end of ['00:00', '06:00', '07:00', '08:00', '18:00', '21:00', '23:00']) {
+        const actual = effectiveQuietHours('teen', { start, end });
+        const toMinutes = (v: string) => Number(v.slice(0, 2)) * 60 + Number(v.slice(3, 5));
+        for (let minute = 0; minute < 1440; minute++) {
+          if (inWindow(minute, 21 * 60, 7 * 60)) expect(inWindow(minute, toMinutes(actual.start), toMinutes(actual.end))).toBe(true);
+        }
+      }
+    }
+  });
   it('reads the per-audience caps and quiet hours from flags', () => {
     expect(notifyConfigFromFlags('adult')).toMatchObject({ planDays: 7, autopauseAfterIgnored: 7, habitCap: 2, totalCap: 4 });
     expect(notifyConfigFromFlags('teen')).toMatchObject({ habitCap: 1, totalCap: 3 });
@@ -60,8 +83,21 @@ describe('notification config', () => {
     const teen = { ...adultPrefs, dailyReminderAt: '10:00', schoolHours: true };
     expect(reminderMinutes(teen, '2026-10-29', 'teen', cfg)).toBe(14 * 60); // Thursday
     expect(reminderMinutes(teen, '2026-10-31', 'teen', cfg)).toBe(10 * 60); // Saturday
-    expect(reminderMinutes(teen, '2026-10-29', 'adult', cfg)).toBe(10 * 60); // adults: no school hours
+    expect(reminderMinutes(teen, '2026-10-29', 'adult', cfg)).toBe(14 * 60); // adults can opt in
+    expect(reminderMinutes({ ...teen, schoolHours: false }, '2026-10-29', 'teen', cfg)).toBe(14 * 60); // minors always observe school hours
+    expect(reminderMinutes({ ...teen, schoolHours: false }, '2026-10-29', 'adult', cfg)).toBe(10 * 60);
+    expect(reminderMinutes({ ...teen, dailyReminderAt: '21:30', quietStart: '23:00', quietEnd: '06:00' }, '2026-10-31', 'teen', cfg)).toBe(7 * 60);
     expect(reminderMinutes({ ...adultPrefs, dailyReminderAt: null }, '2026-10-29', 'adult', cfg)).toBeNull();
+  });
+
+  it('does not move a reminder from school hours into quiet hours', () => {
+    const cfg = notifyConfigFromFlags('teen');
+    const noWeekdaySlot = { ...adultPrefs, dailyReminderAt: '10:00', quietStart: '13:00', quietEnd: '08:00', schoolHours: true };
+    expect(reminderMinutes(noWeekdaySlot, '2026-10-29', 'teen', cfg)).toBeNull();
+    expect(reminderMinutes(noWeekdaySlot, '2026-10-31', 'teen', cfg)).toBe(10 * 60);
+    const plan = planLocalNotifications(input({ audience: 'teen', prefs: noWeekdaySlot, config: cfg, lastActivityDay: null }));
+    expect(plan.items.some((item) => item.localDay === '2026-10-29')).toBe(false);
+    expect(plan.items.some((item) => item.localDay === '2026-10-31' && item.fireAt === ist('2026-10-31', '10:00'))).toBe(true);
   });
 
   it('puts the streak saver an hour before quiet hours, wrapping midnight', () => {

@@ -131,7 +131,9 @@ function GoalStep({ s, back, advance, progress }: StepProps) {
       pet={{ ...pet, text: reaction }}
       primary={{ label: t("onboarding:ONB-02.primary"), onPress: submit, disabled: count === 0, testID: "goal-continue" }}
     >
-      <div role="group" aria-label={t("onboarding:ONB-02.headline")} className="grid grid-cols-2 gap-3 md:grid-cols-3">
+      {/* One column on phones and two above: long exam names ("… Examination") keep whole words beside
+          the 56 px art. `break-words` (inherited by each label) wraps any word that still can't fit. */}
+      <div role="group" aria-label={t("onboarding:ONB-02.headline")} className="grid grid-cols-1 gap-3 break-words min-[480px]:grid-cols-2">
         {cards.map((e) => {
           const id = activeProfile(e) as string;
           return (
@@ -235,7 +237,7 @@ function BirthYearStep({ s, back, advance, progress }: StepProps) {
       progress={progress}
       title={t("onboarding:ONB-04.headline")}
       helper={t("onboarding:ONB-04.helper")}
-      pet={{ ...pet, text: year ? t("onboarding:ONB-04.pet_reaction") : t("onboarding:ONB-04.pet_line_first_question", { n: progress?.total ?? 1 }) }}
+      pet={{ ...pet, text: year ? t("onboarding:ONB-04.pet_reaction") : t("onboarding:ONB-04.pet_line_first_question", { n: progress ? progress.total - progress.done : 1 }) }}
       primary={{ label: t("onboarding:ONB-04.primary"), onPress: () => year && submit(Number(year)), disabled: !year, testID: "birth-continue" }}
       secondary={{ label: t("onboarding:ONB-04.decline"), onPress: () => submit("prefer_not"), testID: "birth-decline" }}
     >
@@ -366,7 +368,7 @@ function BuddyStep({ s, back, advance, progress }: StepProps) {
       onBack={back}
       progress={progress}
       title={t("onboarding:ONB-10.headline")}
-      pet={species ? { species, name: trimmed || t(species === "cat" ? "onboarding:ONB-10.cat_card" : "onboarding:ONB-10.dog_card"), text: trimmed && !error ? t("onboarding:ONB-10.name_reaction", { pet_name: trimmed }) : t(species === "cat" ? "onboarding:ONB-10.cat_line" : "onboarding:ONB-10.dog_line") } : undefined}
+      pet={{ species: species ?? "cat", name: trimmed || t(species === "dog" ? "onboarding:ONB-10.dog_card" : "onboarding:ONB-10.cat_card"), text: trimmed && !error ? t("onboarding:ONB-10.name_reaction", { pet_name: trimmed }) : t(species === "dog" ? "onboarding:ONB-10.dog_line" : "onboarding:ONB-10.cat_line") }}
       primary={{ label: t("onboarding:ONB-10.primary"), onPress: () => void submit(), disabled: !species, testID: "buddy-continue" }}
     >
       <div role="radiogroup" aria-label={t("onboarding:ONB-10.headline")} className="grid grid-cols-2 gap-3">

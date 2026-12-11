@@ -1,21 +1,12 @@
 import type { Fetch } from "@smriti/app-core";
-
-export class ApiError extends Error {
-  constructor(
-    readonly status: number,
-    readonly code: string,
-  ) {
-    super(code);
-    this.name = "ApiError";
-  }
-}
+import { ApiError } from "@smriti/api-client";
 
 export interface Api {
   get<T>(path: string, query?: Record<string, string | string[] | number | undefined>): Promise<T>;
   post<T>(path: string, body?: unknown): Promise<T>;
 }
 
-/** JSON over `/v1` with the session's bearer token. Errors carry the server's `code`, never bodies. */
+/** JSON over `/v1` for the dev and fake-API routes the typed client has no schema for. Errors are the api-client `ApiError`. */
 export function createApi(o: { baseUrl: string; fetch: Fetch; token: () => Promise<string | null>; variant: string }): Api {
   const headers = async () => {
     const token = await o.token();
@@ -35,7 +26,7 @@ export function createApi(o: { baseUrl: string; fetch: Fetch; token: () => Promi
       } catch {
         /* not JSON */
       }
-      throw new ApiError(res.status, code);
+      throw new ApiError({ type: "http_error", title: "Request failed", status: res.status, code });
     }
     return (await res.json()) as T;
   };

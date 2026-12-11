@@ -9,6 +9,7 @@ import {
   stageForPoints,
   type Confidence,
   type Json,
+  type LessonProgressRow,
   type NewOutboxRow,
   type PetSection,
   type PlantSection,
@@ -19,7 +20,7 @@ import {
   type WalletSection,
 } from "@smriti/app-core";
 import type { TypedBundle } from "@smriti/content-schema";
-import { visibleBites, type EventEnvelope, type LessonPlan, type LessonState } from "@smriti/lesson-core";
+import { toWireResponse, visibleBites, type AnswerSubmittedPayload, type EventEnvelope, type LessonPlan, type LessonState } from "@smriti/lesson-core";
 import type { Services } from "../boot/services";
 import { useOnboarding } from "./onboarding";
 
@@ -34,21 +35,22 @@ async function putSnapshot(tx: StorageTables, key: string, data: unknown) {
 
 /**
  * The wire context for an answer (sync contract v1.2): checks send `check`, Fix mistakes `fix`.
- * lesson-core emits `lesson` for every mode today, so the host maps it here.
+ * The host also flattens the answer response to the wire format.
  */
 export function wireContext(plan: LessonPlan): "lesson" | "check" | "fix" {
   return plan.mode === "quick_check" ? "check" : plan.mode === "fix_mistakes" ? "fix" : "lesson";
 }
 
 export function toOutboxRow(e: EventEnvelope, plan: LessonPlan): NewOutboxRow {
-  const payload = e.type === "answer_submitted" ? { ...e.payload, context: wireContext(plan) } : e.payload;
+  const answer = e.payload as AnswerSubmittedPayload;
+  const payload = e.type === "answer_submitted" ? { ...answer, response: toWireResponse(answer.response), context: wireContext(plan) } : e.payload;
   return { event_id: e.event_id, type: e.type, payload, occurred_at: e.occurred_at, tz: e.tz } as NewOutboxRow;
 }
 
 /** Writes one lesson-core event (and the topic's in-progress row on start). */
 export async function recordLessonEvent(s: Services, e: EventEnvelope, plan: LessonPlan) {
   await s.recordEnvelopes([toOutboxRow(e, plan)], async (tx) => {
-    if (e.type !== "lesson_started") return;
+    if (e.type !== "lesson_started" || plan.mode === "quick_check") return;
     const existing = await tx.topic_status.get(plan.topicId);
     if (!existing || existing.status === "not_started") {
       await tx.topic_status.put({ topic_id: plan.topicId, status: "in_progress", learned_via: null, percent: 10, updated_at: new Date().toISOString() });
@@ -57,22 +59,37 @@ export async function recordLessonEvent(s: Services, e: EventEnvelope, plan: Les
   if (e.type === "lesson_started") s.analytics.track("lesson_started", { topic_id: plan.topicId, mode: plan.mode });
 }
 
+/** The progress row with the bite its `last_card_index` belongs to (a device-only extra field). */
+export type ProgressWithBite = LessonProgressRow & { last_bite_id?: string | null };
+
+/** The card to resume at: only in the same bite of the same bundle, never in a finished lesson. */
+export function resumeCardIndex(row: ProgressWithBite | null | undefined, plan: LessonPlan, hash: string): number | undefined {
+  if (!row || plan.mode === "onboarding" || row.bundle_hash !== hash || row.completed_at || row.last_card_index <= 0) return undefined;
+  return (row.last_bite_id ?? null) === plan.biteId ? row.last_card_index : undefined;
+}
+
 /** Saves where to resume (learn §7.3 rule 1). No event: progress is local until the lesson ends. */
 export async function saveProgress(s: Services, plan: LessonPlan, lastCardIndex: number) {
   if (plan.mode !== "deep_dive" && plan.mode !== "quick_revision") return;
   const mode = plan.mode;
-  const prev = await s.storage.lesson_progress.get(`${plan.topicId}|${mode}`);
-  await s.storage.lesson_progress.put({
+  const prev = (await s.storage.lesson_progress.get(`${plan.topicId}|${mode}`)) as ProgressWithBite | undefined;
+  // Only opening another bite (its first card) keeps the last bite's place.
+  if (lastCardIndex === 0 && prev?.last_bite_id && prev.last_bite_id !== plan.biteId && prev.last_card_index > 0) return;
+  const row: ProgressWithBite = {
+    // Keeps device-only extras such as the role-play "to revisit" list (lib/rolePlay.ts).
+    ...prev,
     topic_id: plan.topicId,
     mode,
     bundle_hash: plan.bundleVersion,
     last_card_index: lastCardIndex,
+    last_bite_id: plan.biteId,
     cards_seen: Math.max(prev?.cards_seen ?? 0, lastCardIndex + 1),
     bites_completed: prev?.bites_completed ?? [],
     best_score: prev?.best_score ?? null,
     completed_at: prev?.completed_at ?? null,
     updated_at: new Date().toISOString(),
-  });
+  };
+  await s.storage.lesson_progress.put(row);
 }
 
 export interface LessonOutcome {
@@ -128,16 +145,19 @@ export async function finishLesson(s: Services, args: { plan: LessonPlan; state:
     const allDone = plan.mode === "quick_revision" || bites.every((b) => done.has(b.id));
     nextBiteId = plan.mode === "deep_dive" || plan.mode === "onboarding" ? (bites.find((b) => !done.has(b.id))?.id ?? null) : null;
     await tx.lesson_progress.put({
+      ...prev,
       topic_id: plan.topicId,
       mode,
       bundle_hash: plan.bundleVersion,
       last_card_index: 0,
+      // A finished bite leaves nothing to resume; the next bite starts at its first card.
+      last_bite_id: null,
       cards_seen: (prev?.cards_seen ?? 0) + summary.cardsSeen,
       bites_completed: [...done],
       best_score: summary.accuracy === null ? (prev?.best_score ?? null) : Math.max(prev?.best_score ?? 0, Math.round(summary.accuracy * 100)),
       completed_at: allDone ? now.toISOString() : (prev?.completed_at ?? null),
       updated_at: now.toISOString(),
-    });
+    } as ProgressWithBite);
     if (counts) {
       const status = await tx.topic_status.get(plan.topicId);
       topicLearned = allDone || status?.status === "learned";
@@ -182,6 +202,8 @@ export async function finishLesson(s: Services, args: { plan: LessonPlan; state:
     }
   });
   if (counts) s.store.setState({ streak, plant, wallet });
+  // Today's plan (HOME-02): the topic's item shows done at once; the server agrees once the event syncs.
+  if (counts && plan.mode !== "quick_check") for (const kind of ["learn", "revise"]) void s.planStore.getState().markDoneLocal(`${kind}:${plan.topicId}`);
   if (reviewEvents.length) void s.sync.flush();
   const lessonsCompleted = useOnboarding.getState().lessonsCompleted + (counts ? 1 : 0);
   useOnboarding.getState().update({ lessonsCompleted });

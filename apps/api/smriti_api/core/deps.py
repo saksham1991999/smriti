@@ -111,6 +111,10 @@ async def _authenticated(request: Request, services: Services) -> AuthContext:
     return ctx
 
 
+# For idempotent guest erase: a valid token may outlive its deleted account.
+VerifiedUser = Annotated[AuthContext, Depends(_authenticated)]
+
+
 async def _account_status(services: AppServices, user_id: uuid.UUID) -> Any:
     async with services.db.system_tx() as session:
         return (

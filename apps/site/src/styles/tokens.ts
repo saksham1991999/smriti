@@ -85,6 +85,32 @@ function scoped(mode: Mode): string {
 const nested = (prefix: string, css: string): string =>
   css.replace(/(^|\})\s*([^{}]+)\{/g, (_m, close: string, sel: string) => `${close}${prefix}${sel.trim()},${prefix} ${sel.trim()}{`);
 
+/**
+ * Local stand-ins for Plus Jakarta Sans while it loads (font-display: swap), sized to its width
+ * and line metrics so the swap does not re-wrap text (TRD §15 CLS). Measured with HarfBuzz on the
+ * built English and Hindi pages against Arial (Liberation Sans on Linux and Arimo on ChromeOS
+ * share its metrics). The space gets its own face: Plus Jakarta Sans's space is much narrower
+ * than Arial's, and Hindi text is Devanagari words joined by Latin spaces.
+ * - Space: 0.6227 of Arial's at weight 500, 0.6479 of Arial Bold's at 800.
+ * - Other Latin characters: 1.0922 times Arial at 500, 1.0526 times Arial Bold at 800.
+ * Plus Jakarta Sans: ascent 1038, descent 222 per 1000 units, line gap 0.
+ */
+const LATIN_FALLBACK = "Plus Jakarta Sans Fallback";
+const SPACES = "U+20,U+A0";
+const NOT_SPACES = "U+21-9F,U+A1-24F,U+2000-20CF,U+2100-22FF";
+const ARIAL = ["Arial", "ArialMT", "Liberation Sans", "LiberationSans", "Arimo"];
+const ARIAL_BOLD = ["Arial Bold", "Arial-BoldMT", "Liberation Sans Bold", "LiberationSans-Bold", "Arimo Bold", "Arimo-Bold"];
+const fallbackFace = (weight: string, names: string[], range: string, scale: number): string => {
+  const pct = (n: number) => `${(n * 100).toFixed(2)}%`;
+  const src = names.map((n) => `local("${n}")`).join(",");
+  return `@font-face{font-family:"${LATIN_FALLBACK}";font-weight:${weight};src:${src};unicode-range:${range};size-adjust:${pct(scale)};ascent-override:${pct(1.038 / scale)};descent-override:${pct(0.222 / scale)};line-gap-override:0%}`;
+};
+const latinFallbackCss =
+  fallbackFace("100 599", ARIAL, SPACES, 0.6227) +
+  fallbackFace("600 900", ARIAL_BOLD, SPACES, 0.6479) +
+  fallbackFace("100 599", ARIAL, NOT_SPACES, 1.0922) +
+  fallbackFace("600 900", ARIAL_BOLD, NOT_SPACES, 1.0526);
+
 const staticVars = (() => {
   const t = tokens.type;
   const typeVars = (["display", "title", "heading", "body", "label", "caption"] as const)
@@ -100,11 +126,12 @@ const staticVars = (() => {
   const e = tokens.motion.easing.standard;
   const motion = `--dur-fast:${d.fast}ms;--dur-base:${d.base}ms;--dur-slow:${d.slow}ms;--dur-emphasis:${d.emphasis}ms;--ease:cubic-bezier(${e.join(",")});--press-scale:${tokens.motion.pressScale};`;
   const size = `--touch:${tokens.size.touchMin}px;--btn-h:${tokens.size.buttonHeight}px;--btn-h-sm:${tokens.size.buttonHeightSmall}px;`;
-  const fonts = `--f-latin:"Plus Jakarta Sans Variable","${tokens.font.latin}","Noto Sans Devanagari Variable",system-ui,sans-serif;--f-deva:"Plus Jakarta Sans Variable","Noto Sans Devanagari Variable","${tokens.font.devanagari}",system-ui,sans-serif;--deva-lh:${tokens.type.devanagariLineHeightScale};`;
+  const fonts = `--f-latin:"Plus Jakarta Sans Variable","${tokens.font.latin}","${LATIN_FALLBACK}","Noto Sans Devanagari Variable",system-ui,sans-serif;--f-deva:"Plus Jakarta Sans Variable","${LATIN_FALLBACK}","Noto Sans Devanagari Variable","${tokens.font.devanagari}",system-ui,sans-serif;--deva-lh:${tokens.type.devanagariLineHeightScale};`;
   return typeVars + space + radius + motion + size + fonts;
 })();
 
 export const tokenCss: string =
+  latinFallbackCss +
   `:root{${staticVars}${modeBlock("light")}}` +
   scoped("light") +
   `@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${modeBlock("dark")}}${nested(':root:not([data-theme="light"])', scoped("dark"))}}` +

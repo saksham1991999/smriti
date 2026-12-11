@@ -1,0 +1,161 @@
+{
+ "schema": "mnemonics@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25): percentages, increase and decrease per cent, population growth",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum, percent change, sequential changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/formulas/quant-cheatcode.md section 1.2, not public); fact rows checked by the video pipeline [facts.md S1]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/concepts/quant/tricks.md, not public); fact rows checked by the video pipeline [facts.md S2]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/concepts/quant/index.md section 1.8, not public); fact rows checked by the video pipeline [facts.md S3]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "pyq",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/questions/by-subject/quant.jsonl, past papers 2022 to 2025, not public) [facts.md S4]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand [facts.md S5]",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:mnemonic-maker",
+ "reviewed_by": null,
+ "updated": "2026-11-05",
+ "hi_source": "translation",
+ "notes": "System mnemonics written for SSC quant; each locale written separately. decodes_to checked against the facts.md rows.",
+ "chapter": "quant.percentage",
+ "items": [
+  {
+   "id": "m.quant.percentage.percentage-basics.equivalents.fraction-equivalents.1",
+   "concept": "quant.percentage.percentage-basics.equivalents.fraction-equivalents",
+   "technique": "chunking",
+   "origin": "system",
+   "taught_in": null,
+   "locale": "en",
+   "text": "Double the bottom, halve the percent: 1/3 is 33 1/3%, 1/6 is 16 2/3%, 1/12 is 8 1/3%; 1/4 is 25%, 1/8 is 12.5%.",
+   "decodes_to": [
+    "1/3 = 33 1/3%",
+    "1/6 = 16 2/3%",
+    "1/12 = 8 1/3%",
+    "1/4 = 25%",
+    "1/8 = 12.5%"
+   ],
+   "exam_style": "ssc-cgl",
+   "media": null,
+   "audio": null,
+   "notes": "From facts.md F044 and F005-F006; the line the explainer video uses."
+  },
+  {
+   "id": "m.quant.percentage.percentage-basics.equivalents.fraction-equivalents.2",
+   "concept": "quant.percentage.percentage-basics.equivalents.fraction-equivalents",
+   "technique": "chunking",
+   "origin": "system",
+   "taught_in": null,
+   "locale": "hi",
+   "text": "नीचे दोगुना, प्रतिशत आधा: 1/3 = 33 1/3%, 1/6 = 16 2/3%, 1/12 = 8 1/3%; 1/4 = 25%, 1/8 = 12.5%।",
+   "decodes_to": [
+    "1/3 = 33 1/3%",
+    "1/6 = 16 2/3%",
+    "1/12 = 8 1/3%",
+    "1/4 = 25%",
+    "1/8 = 12.5%"
+   ],
+   "exam_style": "ssc-cgl",
+   "media": null,
+   "audio": null,
+   "notes": "Written in Hindi from facts.md F044 and F005-F006."
+  },
+  {
+   "id": "m.quant.percentage.percentage-change.change.base-old-value.1",
+   "concept": "quant.percentage.percentage-change.change.base-old-value",
+   "technique": "keyword",
+   "origin": "system",
+   "taught_in": null,
+   "locale": "en",
+   "text": "Old is the base; the new value is only a guest.",
+   "decodes_to": [
+    "the base is the old value",
+    "the new value is not the base"
+   ],
+   "exam_style": "ssc-cgl",
+   "media": null,
+   "audio": null,
+   "notes": "Confusable pair: old value (base) and new value. From facts.md F016."
+  },
+  {
+   "id": "m.quant.percentage.percentage-change.change.base-old-value.2",
+   "concept": "quant.percentage.percentage-change.change.base-old-value",
+   "technique": "keyword",
+   "origin": "system",
+   "taught_in": null,
+   "locale": "hi",
+   "text": "पुराना मान आधार है; नया मान केवल मेहमान है।",
+   "decodes_to": [
+    "आधार पुराना मान है",
+    "नया मान आधार नहीं है"
+   ],
+   "exam_style": "ssc-cgl",
+   "media": null,
+   "audio": null,
+   "notes": "Confusable pair: old value (base) and new value. From facts.md F016."
+  },
+  {
+   "id": "m.quant.percentage.successive-percentage.successive-change.successive-change.1",
+   "concept": "quant.percentage.successive-percentage.successive-change.successive-change",
+   "technique": "chunking",
+   "origin": "system",
+   "taught_in": null,
+   "locale": "en",
+   "text": "Add the two, then add the product over 100: a + b + ab/100.",
+   "decodes_to": [
+    "add a and b",
+    "then add a × b ÷ 100",
+    "keep the signs"
+   ],
+   "exam_style": "ssc-cgl",
+   "media": null,
+   "audio": null,
+   "notes": "Confusable pair: adding successive percents and the true net. From facts.md F021 and F025."
+  },
+  {
+   "id": "m.quant.percentage.successive-percentage.successive-change.successive-change.2",
+   "concept": "quant.percentage.successive-percentage.successive-change.successive-change",
+   "technique": "chunking",
+   "origin": "system",
+   "taught_in": null,
+   "locale": "hi",
+   "text": "दोनों जोड़ें, फिर गुणनफल को 100 से भाग देकर जोड़ें: a + b + ab/100।",
+   "decodes_to": [
+    "a और b जोड़ें",
+    "फिर a × b ÷ 100 जोड़ें",
+    "चिह्न रखें"
+   ],
+   "exam_style": "ssc-cgl",
+   "media": null,
+   "audio": null,
+   "notes": "Confusable pair: adding successive percents and the true net. From facts.md F021 and F025."
+  }
+ ]
+}

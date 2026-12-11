@@ -26,6 +26,8 @@ const ILLUSTRATIONS = [
   'subject-physics', 'subject-chemistry', 'subject-maths', 'subject-biology', 'subject-polity', 'subject-history',
   'lab-circuit', 'lab-optics', 'lab-titration',
   'object-gems', 'water-cup', 'badge-first-lesson', 'logo-mark',
+  // 3D icon stills (tools/icon3d): only finished icons, listed in loops.json. Their loops stay on the CDN.
+  ...Object.keys(JSON.parse(readFileSync(join(app, '..', '..', 'tools', 'icon3d', 'loops.json'), 'utf8'))).map((n) => `icon3d-${n}`),
 ];
 
 const meta = {};

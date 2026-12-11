@@ -9,10 +9,11 @@ import { create } from "zustand";
 import {
   DevAuthClient,
   MemoryKeyValueStore,
-  devIdToken,
   type AuthClient,
-  type DevIdentity,
   type KeyValueStore,
+  supabaseConfig,
+  guardianProblemFor,
+  type GuardianProblem,
 } from "@smriti/app-core";
 import { useAppStore } from "@smriti/app-core/react";
 import {
@@ -25,11 +26,11 @@ import {
 } from "@smriti/api-client";
 import { useServices } from "../boot/context";
 import type { Services } from "../boot/services";
+import { googleCredential, type GoogleIdentity } from "./googleIdentity";
 import { LazySupabaseAuthClient } from "../platform/lazyAuth";
 import {
   LocalStorageKeyValueStore,
   createFetch,
-  deviceId,
   prefs,
   requestFetch,
   withDevLinkFlag,
@@ -49,11 +50,7 @@ export const SCOPES: readonly Scope[] = ["account", "social", "community", "voic
 /** Scopes a teen asks for from a gated feature (AUTH-18 `{feature}`). */
 export const FEATURE_SCOPES: readonly Scope[] = ["social", "community", "voice", "uploads"];
 
-/**
- * The notice version recorded with a consent (`app.guardian_consents.notice_version`). The API has
- * no published notice yet, so this names the AUTH-20 copy the guardian read. Replace it with the
- * server's notice version once legal publishes one (reported).
- */
+/** The server accepts the on-screen copy version while no full notice version is configured. */
 export const CONSENT_NOTICE_VERSION = "auth-20.copy-1";
 
 const idem = () => ({ "Idempotency-Key": newIdempotencyKey() });
@@ -174,7 +171,7 @@ export interface GuardianSession {
   auth: AuthClient;
   client: ApiClient;
   /** Signs the guardian in (dev identity locally; a Google ID token with AUTH_MODE=supabase). */
-  signIn(identity: DevIdentity): Promise<{ userId: string }>;
+  signIn(identity: GoogleIdentity): Promise<{ userId: string }>;
   /** Ends the guardian session on this device only (flow §6.10 step 5). */
   signOut(): Promise<void>;
 }
@@ -188,11 +185,11 @@ export function createGuardianSession(
     ? new LocalStorageKeyValueStore("smriti.parent.")
     : new MemoryKeyValueStore();
   const env = s.env;
+  const sb = supabaseConfig(env);
   const auth: AuthClient =
-    env.AUTH_MODE === "supabase" && env.SUPABASE_URL && env.SUPABASE_ANON_KEY
+    sb
       ? new LazySupabaseAuthClient({
-          url: env.SUPABASE_URL,
-          anonKey: env.SUPABASE_ANON_KEY,
+          ...sb,
           storage: store,
           storageKey: "smriti-guardian-auth",
           detectSessionInUrl: false,
@@ -207,7 +204,7 @@ export function createGuardianSession(
     baseUrl: env.API_BASE_URL,
     getAccessToken: () => auth.getAccessToken(),
     appVariant: s.variant.id,
-    deviceId: deviceId(),
+    deviceId: s.deviceId,
     platform: "web",
     fetch: requestFetch(s.interceptor),
   });
@@ -215,11 +212,7 @@ export function createGuardianSession(
     auth,
     client,
     async signIn(identity) {
-      const session = await auth.signInWithIdToken({
-        provider: "google",
-        idToken: devIdToken(identity),
-        nonce: crypto.randomUUID(),
-      });
+      const session = await auth.signInWithIdToken(googleCredential(identity));
       return { userId: session.user.id };
     },
     async signOut() {
@@ -246,6 +239,7 @@ export async function confirmConsent(
   scopes: Scope[],
   method: "google_same_device" | "google_own_device",
   appVersion: string,
+  noticeVersion: string,
 ): Promise<ConsentDecision> {
   return unwrap(
     g.client.POST("/v1/guardian/consent-requests/{code}/confirm", {
@@ -253,7 +247,7 @@ export async function confirmConsent(
       body: {
         declaration: true,
         method,
-        notice_version: CONSENT_NOTICE_VERSION,
+        notice_version: noticeVersion,
         scopes,
         platform: "web",
         app_version: appVersion,
@@ -292,27 +286,27 @@ export async function withdrawScope(
 }
 
 /** The guardian-facing error for a failed step (AUTH-19/20/22 states, AUTH-30 otherwise). */
-export type GuardianProblem =
-  | "is_learner"
-  | "is_minor"
-  | "identity_required"
-  | "expired"
-  | "answered"
-  | "not_found"
-  | "rate_limited"
-  | "offline"
-  | "server";
+export type { GuardianProblem };
+
+/** AUTH-26: a managed child's age group from the class picked (auth.md: class 1 to 5 is under 10). */
+export const bandForClass = (classNo: number): "u10" | "10_12" => (classNo <= 5 ? "u10" : "10_12");
+
+/**
+ * AUTH-26 → AUTH-20 child variant: the parent creates the child and consents in one call. `key` is
+ * kept for the screen's life, so a retry after a lost answer never makes a second child.
+ */
+export async function createManagedChild(
+  client: ApiClient,
+  body: Schemas["ChildCreate"],
+  key: string,
+): Promise<Schemas["ManagedChildOut"]> {
+  return unwrap(
+    client.POST("/v1/guardian/children", { params: { header: { "Idempotency-Key": key } }, body }),
+    client,
+  );
+}
 
 export function guardianProblem(err: unknown): GuardianProblem {
-  if (err instanceof ApiError) {
-    if (err.code === "guardian_is_learner") return "is_learner";
-    if (err.code === "guardian_is_minor") return "is_minor";
-    if (err.code === "guardian_identity_required") return "identity_required";
-    if (err.code === "consent_request_expired" || err.status === 410) return "expired";
-    if (err.code === "consent_request_answered") return "answered";
-    if (err.status === 404) return "not_found";
-    if (err.status === 429) return "rate_limited";
-    return "server";
-  }
+  if (err instanceof ApiError) return guardianProblemFor(err.code, err.status);
   return typeof navigator !== "undefined" && !navigator.onLine ? "offline" : "server";
 }

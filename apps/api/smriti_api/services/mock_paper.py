@@ -31,6 +31,7 @@ from typing import Any
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from smriti_api.core.config import get_settings
 from smriti_api.core.errors import ApiError
 from smriti_api.services import question_bank as bank
 from smriti_api.services.usage import Flags, Learner, quota
@@ -138,16 +139,23 @@ def _blueprint(row: Any) -> Blueprint:
     )
 
 
+def _drafts_ok() -> list[str]:
+    """``draft`` when unreviewed blueprints may build papers (ALLOW_DRAFT_BLUEPRINTS, local and
+    test by default). A reviewed blueprint still wins over a draft for the same paper."""
+    return ["draft"] if get_settings().allow_draft_blueprints else []
+
+
 async def active_blueprints(session: AsyncSession, exam: str, today: date) -> list[Blueprint]:
-    """The newest reviewed blueprint per paper that is in effect today (``status = 'active'``)."""
+    """The newest reviewed blueprint per paper that is in effect today (``status = 'active'``),
+    else the newest draft when drafts are allowed (``_drafts_ok``)."""
     rows = (
         await session.execute(
             text(
                 f"select distinct on (paper_code) {_BP_COLS} from content.exam_blueprints"  # noqa: S608 - fixed column list
-                " where exam_profile_id = :e and status = 'active' and effective_from <= :d"
-                " order by paper_code, version desc"
+                " where exam_profile_id = :e and status = any(:st) and effective_from <= :d"
+                " order by paper_code, status = 'draft', version desc"
             ),
-            {"e": exam, "d": today},
+            {"e": exam, "d": today, "st": ["active", *_drafts_ok()]},
         )
     ).all()
     return [_blueprint(r) for r in rows]
@@ -173,12 +181,18 @@ async def _blueprint_for_paper(
             text(
                 f"select b.{_BP_COLS.replace(', ', ', b.')} from content.exam_blueprints b"  # noqa: S608 - fixed column list
                 " join content.exam_profiles ep on ep.id = b.exam_profile_id"
-                " where ep.exam_id = :x and b.status in ('active', 'retired')"
+                " where ep.exam_id = :x and b.status = any(:st)"
                 " and (cast(:pc as text) is null or b.paper_code = :pc)"
-                " order by (cast(:held as date) is not null and b.effective_from <= :held) desc,"
+                " order by b.status = 'draft',"
+                " (cast(:held as date) is not null and b.effective_from <= :held) desc,"
                 " b.effective_from desc, b.version desc"
             ),
-            {"x": exam_id, "pc": paper_code, "held": held_on},
+            {
+                "x": exam_id,
+                "pc": paper_code,
+                "held": held_on,
+                "st": ["active", "retired", *_drafts_ok()],
+            },
         )
     ).all()
     return _blueprint(rows[0]) if rows else None

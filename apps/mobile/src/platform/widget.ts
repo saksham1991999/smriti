@@ -202,7 +202,8 @@ export function buildWidgetPayload(snapshot: WidgetSnapshot, l: WidgetLocalizer)
       pet: link('/me'),
       review: under10 ? link('/learn') : link('/memory'),
       home: link('/learn'),
-      plan: link('/learn'),
+      // NTF-10 header → HOME-02.
+      plan: link('/plan'),
       items: snapshot.plan_items.map((i) => link(i.deep_link)),
     },
   };

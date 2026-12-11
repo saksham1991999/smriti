@@ -6,7 +6,7 @@ from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
@@ -56,11 +56,16 @@ class Settings(BaseSettings):
     content_local_dir: str = ""
     cdn_base_url: str = ""
     content_bundle_path: str = "bundles/{hash}.json"
-    content_manifest_path: str = "manifests/{exam}/{locale}.json"
+    # Same layout as tools/content-publish/src/manifest.ts: manifests/{profile}.{locale}.json.
+    content_manifest_path: str = "manifests/{exam}.{locale}.json"
     content_patch_path: str = "patches/{from_hash}-{to_hash}.json"
     variants_dir: str = str(REPO_ROOT / "packages" / "config" / "variants")
+    # Mocks and PYQ papers may use unreviewed (draft) exam blueprints. Unset: on only when
+    # APP_ENV is local or test (see _local_defaults); every other environment needs a reviewed one.
+    allow_draft_blueprints: bool = False
 
-    # AI (model names only from env, never in code)
+    # AI (model names only from env, never in code). APP_ENV=local without AI_PROVIDER uses
+    # `fake` (see _local_defaults), so a local run needs no AI keys.
     ai_provider: str = "agnes"
     agnes_base_url: str = "https://apihub.agnes-ai.com/v1"
     agnes_ai_api_key: str = ""
@@ -98,6 +103,16 @@ class Settings(BaseSettings):
     rate_merges_per_day: int = 5
     rate_default_per_min: int = 300
     rate_analytics_per_min: int = 60
+
+    @model_validator(mode="after")
+    def _local_defaults(self) -> Settings:
+        if self.app_env is AppEnv.local and (
+            not self.ai_provider or "ai_provider" not in self.model_fields_set
+        ):
+            self.ai_provider = "fake"
+        if "allow_draft_blueprints" not in self.model_fields_set:
+            self.allow_draft_blueprints = self.is_dev
+        return self
 
     @property
     def is_dev(self) -> bool:

@@ -1,4 +1,5 @@
-import { describe, expect, it } from 'vitest';
+import { createHash, webcrypto } from 'node:crypto';
+import { describe, expect, it, vi } from 'vitest';
 
 import {
   AuthError,
@@ -89,6 +90,15 @@ describe('DevAuthClient', () => {
     expect(events).toEqual(['SIGNED_IN']);
   });
 
+  it('reloads a session changed by another instance', async () => {
+    const { client, store, server } = setup();
+    const guest = await client.signInAnonymously();
+    const other = new DevAuthClient({ baseUrl: 'http://localhost:8000', fetch: server.fetch, store, clock: () => NOW });
+    const account = await other.signInWithIdToken({ provider: 'google', idToken: devIdToken({ email: 'other@test.dev', name: 'A' }), nonce: '' });
+    expect((await client.getSession())?.user).toEqual(guest.user);
+    expect((await client.reloadSession())?.user).toEqual(account.user);
+  });
+
   it('links a dev identity to the current guest in place', async () => {
     const { client, server } = setup();
     const guest = await client.signInAnonymously();
@@ -105,6 +115,22 @@ describe('DevAuthClient', () => {
     await client.signInAnonymously();
     const res = await client.linkIdentity({ provider: 'google', idToken: devIdToken({ email: 'b@test.dev', name: 'B' }), nonce: 'n' });
     expect(res).toEqual({ status: 'identity_already_exists' });
+  });
+
+  it('adopts a separately authenticated account only after its refresh token is verified', async () => {
+    const { client, server, setRefreshStatus } = setup();
+    const guest = await client.signInAnonymously();
+    const other = new DevAuthClient({ baseUrl: 'http://localhost:8000', fetch: server.fetch, store: new MemoryKeyValueStore(), clock: () => NOW });
+    const account = await other.signInWithIdToken({ provider: 'google', idToken: devIdToken({ email: 'restore@test.dev', name: 'A' }), nonce: '' });
+    await expect(client.adoptSession(other, { ...account.user, id: 'wrong' })).rejects.toMatchObject({ code: 'invalid_credentials' });
+    expect((await client.getSession())?.user).toEqual(guest.user);
+    setRefreshStatus(401);
+    await expect(client.adoptSession(other, account.user)).rejects.toMatchObject({ code: 'session_ended' });
+    expect((await client.getSession())?.user).toEqual(guest.user);
+    setRefreshStatus(200);
+    await other.signInWithIdToken({ provider: 'google', idToken: devIdToken({ email: 'restore@test.dev', name: 'A' }), nonce: '' });
+    expect((await client.adoptSession(other, account.user)).user).toEqual(account.user);
+    expect((await client.getSession())?.user).toEqual(account.user);
   });
 
   it('maps a 409 to identity_already_exists and a 429 to rate_limited', async () => {
@@ -249,13 +275,19 @@ describe('SupabaseAuthClient (real supabase-js, fake GoTrue)', () => {
       calls.push({ url, body, auth: headers.get('Authorization') });
       const json = (status: number, b: unknown) => new Response(JSON.stringify(b), { status, headers: { 'Content-Type': 'application/json' } });
       if (url.includes('/auth/v1/signup')) return json(200, session(true, 'a'));
+      if (url.includes('/auth/v1/user/identities/authorize')) return json(200, { url });
+      if (url.includes('grant_type=pkce')) {
+        anon = false;
+        return json(200, session(false, 'oauth'));
+      }
       if (url.includes('grant_type=id_token') && body?.['link_identity']) {
         if (opts.linkConflict) return json(422, { code: 422, error_code: 'identity_already_exists', msg: 'Identity is already linked to another user' });
         anon = false;
         return json(200, session(false, 'b'));
       }
-      if (url.includes('grant_type=id_token')) return json(200, session(false, 'c'));
+      if (url.includes('grant_type=id_token')) { anon = false; return json(200, session(false, 'c')); }
       if (url.includes('grant_type=refresh_token')) return json(200, session(anon, 'r'));
+      if (url.endsWith('/auth/v1/user')) return json(200, session(anon, 'user').user);
       if (url.includes('/auth/v1/logout')) return new Response(null, { status: 204 });
       return json(404, { msg: 'not found' });
     };
@@ -301,5 +333,114 @@ describe('SupabaseAuthClient (real supabase-js, fake GoTrue)', () => {
     await client.signOut();
     expect(await client.getSession()).toBeNull();
     expect(events).toContain('SIGNED_OUT');
+  });
+
+  it('verifies a separate account before adopting its session', async () => {
+    const g = gotrue();
+    const create = (storageKey: string) => new SupabaseAuthClient(createSupabaseClientForProfile({
+      url: 'https://proj.supabase.test', anonKey: 'anon-key', storage: new MemoryKeyValueStore(), storageKey, fetch: g.fetch,
+    }));
+    const primary = create('primary');
+    const guest = await primary.signInAnonymously();
+    const targetAuth = create('target');
+    const target = await targetAuth.signInWithIdToken({ provider: 'google', idToken: 'tok', nonce: 'raw' });
+    await expect(primary.adoptSession(targetAuth, { ...target.user, id: 'other' })).rejects.toMatchObject({ code: 'invalid_credentials' });
+    expect((await primary.getSession())?.user).toEqual(guest.user);
+    expect((await primary.adoptSession(targetAuth, target.user)).user).toEqual(target.user);
+    expect((await primary.getSession())?.user).toEqual(target.user);
+  });
+
+  it('rejects an expired candidate without changing the current session', async () => {
+    const { client } = make();
+    const guest = await client.signInAnonymously();
+    const expired = { refreshSession: async () => ({ ...guest, accessToken: jwt({ sub: guest.user.id, exp: 1 }) }) } as unknown as Parameters<typeof client.adoptSession>[0];
+    await expect(client.adoptSession(expired, guest.user)).rejects.toMatchObject({ code: 'session_ended' });
+    expect((await client.getSession())?.user).toEqual(guest.user);
+  });
+
+  it('does not switch when Supabase verifies the token as a different user', async () => {
+    const setSession = vi.fn();
+    const auth = {
+      getUser: async () => ({ data: { user: { id: 'other', is_anonymous: false } }, error: null }),
+      setSession,
+    };
+    const client = new SupabaseAuthClient({ auth } as unknown as ConstructorParameters<typeof SupabaseAuthClient>[0]);
+    const expected = { id: 'target', isAnonymous: false };
+    const source = { refreshSession: async () => ({
+      accessToken: jwt({ sub: 'target', exp: Math.floor(Date.now() / 1000) + 3600 }),
+      refreshToken: 'refresh', expiresAt: null, user: expected,
+    }) } as unknown as Parameters<typeof client.adoptSession>[0];
+    await expect(client.adoptSession(source, expected)).rejects.toMatchObject({ code: 'invalid_credentials' });
+    expect(setSession).not.toHaveBeenCalled();
+  });
+
+  it('links the guest with an S256 PKCE verifier and the same user ID', async () => {
+    const original = Object.getOwnPropertyDescriptor(globalThis, 'crypto');
+    Object.defineProperty(globalThis, 'crypto', { configurable: true, value: webcrypto });
+    try {
+      const { client, calls } = make();
+      const guest = await client.signInAnonymously();
+      let authorizeUrl = '';
+      const result = await client.googleOAuth({
+        redirectTo: 'smriti-all://auth/callback', link: true,
+        open: async (url) => { authorizeUrl = url; return 'smriti-all://auth/callback?code=test-code'; },
+      });
+      expect(result).toMatchObject({ status: 'signed_in', session: { user: { id: guest.user.id, isAnonymous: false } } });
+      const authorize = new URL(authorizeUrl);
+      const exchange = calls.find((c) => c.url.includes('grant_type=pkce'));
+      const verifier = exchange?.body?.['code_verifier'] as string;
+      expect(exchange?.body?.['auth_code']).toBe('test-code');
+      expect(authorize.searchParams.get('code_challenge_method')).toBe('s256');
+      expect(authorize.searchParams.get('code_challenge')).toBe(createHash('sha256').update(verifier).digest('base64url'));
+      expect(calls.find((c) => c.url.includes('/identities/authorize'))?.auth).toBe(`Bearer ${guest.accessToken}`);
+    } finally {
+      if (original) Object.defineProperty(globalThis, 'crypto', original);
+      else Reflect.deleteProperty(globalThis, 'crypto');
+    }
+  });
+
+  it('rejects forged callbacks and duplicate codes without exchanging them', async () => {
+    const { client, calls } = make();
+    for (const callback of ['smriti-all://auth.evil/callback?code=x', 'smriti-all://auth/callback?code=x&code=y', 'smriti-all://auth/callback?code=x#error']) {
+      await expect(client.googleOAuth({ redirectTo: 'smriti-all://auth/callback', link: false, open: async () => callback })).rejects.toMatchObject({ code: 'unknown' });
+    }
+    expect(calls.some((c) => c.url.includes('grant_type=pkce'))).toBe(false);
+  });
+
+  it('signs in a separate parent account through the browser', async () => {
+    const { client } = make();
+    const result = await client.googleOAuth({
+      redirectTo: 'smriti-all://auth/callback', link: false,
+      open: async (url) => {
+        expect(new URL(url).searchParams.get('provider')).toBe('google');
+        return 'smriti-all://auth/callback?code=parent-code';
+      },
+    });
+    expect(result).toMatchObject({ status: 'signed_in', session: { user: { id: 'u-1', isAnonymous: false } } });
+  });
+
+  it('preserves the guest on cancellation and an identity conflict', async () => {
+    const { client } = make();
+    const guest = await client.signInAnonymously();
+    const base = { redirectTo: 'smriti-all://auth/callback', link: true };
+    expect(await client.googleOAuth({ ...base, open: async () => null })).toEqual({ status: 'cancelled' });
+    expect(await client.googleOAuth({ ...base, open: async () => 'smriti-all://auth/callback?error=access_denied&error_code=identity_already_exists' })).toEqual({ status: 'identity_already_exists' });
+    expect(await client.googleOAuth({ ...base, open: async () => 'smriti-all://auth/callback?error=access_denied&error_code=identity_already_exists#error=access_denied&error_code=identity_already_exists&sb=' })).toEqual({ status: 'identity_already_exists' });
+    expect(await client.googleOAuth({ ...base, open: async () => 'smriti-all://auth/callback#error=access_denied&error_code=identity_already_exists' })).toEqual({ status: 'identity_already_exists' });
+    expect((await client.getSession())?.user).toEqual(guest.user);
+  });
+
+  it('restores the previous session when a different account returns', async () => {
+    const previous = { access_token: 'old', refresh_token: 'old-refresh', user: { id: 'parent', is_anonymous: false } };
+    const setSession = vi.fn(async () => ({ error: null }));
+    const auth = {
+      getSession: async () => ({ data: { session: previous }, error: null }),
+      signInWithOAuth: async () => ({ data: { url: 'https://auth.example', flowId: null }, error: null }),
+      exchangeCodeForSession: async () => ({ data: { session: { ...previous, user: { id: 'other', is_anonymous: false } } }, error: null }),
+      setSession,
+    };
+    const client = new SupabaseAuthClient({ auth } as unknown as ConstructorParameters<typeof SupabaseAuthClient>[0]);
+    await expect(client.googleOAuth({ redirectTo: 'smriti-all://auth/callback', link: false, expectedUserId: 'parent', open: async () => 'smriti-all://auth/callback?code=x' })).rejects.toMatchObject({ code: 'invalid_credentials' });
+    expect(setSession).toHaveBeenCalledWith({ access_token: 'old', refresh_token: 'old-refresh' });
   });
 });

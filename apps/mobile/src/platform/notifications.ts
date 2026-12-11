@@ -35,9 +35,45 @@ export async function applyNotificationPlan(notifier: LocalNotifier, plan: Notif
 
 const HABIT_CHANNEL = 'habit';
 
-/** expo-notifications. Daily reminders are scheduled locally so they work offline (TRD §3). */
+type Tap = { url: string | null; id: string | null };
+
+/**
+ * expo-notifications. Daily reminders are scheduled locally so they work offline (TRD §3).
+ *
+ * Taps: the OS listener is registered when the notifier is made (device.ts, before boot), and the
+ * response that launched the app (a tap on a closed app) is read then too. Taps that arrive before
+ * the app subscribes through `onOpened` wait in a queue and are handed over when it does, so a
+ * cold-start tap still opens its link. Each response is handled once.
+ */
 export class ExpoNotifier implements LocalNotifier {
   private channelReady = false;
+  private queued: Tap[] = [];
+  private listeners = new Set<(tap: Tap) => void>();
+  private seen = new Set<string>();
+
+  constructor() {
+    if (Platform.OS === 'web') return;
+    try {
+      Notifications.addNotificationResponseReceivedListener((r) => this.receive(r));
+      const launched = Notifications.getLastNotificationResponse();
+      if (launched) this.receive(launched);
+      // Handled now: a later reload of the JS must not open it again.
+      Notifications.clearLastNotificationResponse();
+    } catch {
+      /* No native module (Jest). */
+    }
+  }
+
+  private receive(r: Notifications.NotificationResponse) {
+    if (r.actionIdentifier !== Notifications.DEFAULT_ACTION_IDENTIFIER) return;
+    const key = `${r.notification.request.identifier}:${r.notification.date}`;
+    if (this.seen.has(key)) return;
+    this.seen.add(key);
+    const data = (r.notification.request.content.data ?? {}) as { url?: unknown; id?: unknown; class?: unknown };
+    const tap: Tap = { url: typeof data.url === 'string' ? data.url : null, id: data.class !== 'habit' && typeof data.id === 'string' ? data.id : null };
+    if (this.listeners.size) this.listeners.forEach((l) => l(tap));
+    else this.queued.push(tap);
+  }
 
   async permission() {
     const s = await Notifications.getPermissionsAsync();
@@ -79,13 +115,16 @@ export class ExpoNotifier implements LocalNotifier {
     }
   }
 
-  onOpened(listener: (tap: { url: string | null; id: string | null }) => void) {
-    if (Platform.OS === 'web') return () => undefined;
-    const sub = Notifications.addNotificationResponseReceivedListener((r) => {
-      const data = (r.notification.request.content.data ?? {}) as { url?: unknown; id?: unknown; class?: unknown };
-      listener({ url: typeof data.url === 'string' ? data.url : null, id: data.class !== 'habit' && typeof data.id === 'string' ? data.id : null });
-    });
-    return () => sub.remove();
+  onOpened(listener: (tap: Tap) => void) {
+    this.listeners.add(listener);
+    const waiting = this.queued.splice(0);
+    // After the subscriber's own effect has finished (it may still be mounting the navigator).
+    // Goes to whoever is subscribed at that moment; with nobody, the taps wait for the next subscriber.
+    if (waiting.length) setTimeout(() => {
+      if (this.listeners.size) waiting.forEach((t) => this.listeners.forEach((l) => l(t)));
+      else this.queued.unshift(...waiting);
+    }, 0);
+    return () => void this.listeners.delete(listener);
   }
 
   private async ensureChannel() {

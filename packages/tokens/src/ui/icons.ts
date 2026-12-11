@@ -76,6 +76,7 @@ export const iconNames = [
   "Snowflake",
   "Sparkle",
   "SpeakerHigh",
+  "SpeakerSlash",
   "Star",
   "Stop",
   "Sun",

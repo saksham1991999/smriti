@@ -18,7 +18,7 @@ export interface CatalogueExam {
 export const CATALOGUE_SNAPSHOT: CatalogueExam[] = [
   { exam_profile_id: 'jee-main-2027', exam_id: 'jee-main', name: { en: 'JEE Main', hi: 'जेईई मेन' }, category: 'engineering' },
   { exam_profile_id: 'jee-advanced-2027', exam_id: 'jee-advanced', name: { en: 'JEE Advanced', hi: 'जेईई एडवांस्ड' }, category: 'engineering' },
-  { exam_profile_id: 'neet-ug-2027', exam_id: 'neet-ug', name: { en: 'NEET UG', hi: 'नीट यूजी' }, category: 'medical' },
+  { exam_profile_id: 'neet-ug-2026', exam_id: 'neet-ug', name: { en: 'NEET UG', hi: 'नीट यूजी' }, category: 'medical' },
   { exam_profile_id: 'upsc-cse-2027', exam_id: 'upsc-cse', name: { en: 'UPSC Civil Services', hi: 'यूपीएससी सिविल सेवा' }, category: 'civil_services' },
 ];
 

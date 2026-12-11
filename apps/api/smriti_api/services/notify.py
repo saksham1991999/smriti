@@ -106,7 +106,11 @@ KINDS: dict[str, KindSpec] = {
     "billing_issue": KindSpec("transactional", ("NTF-01.billing_issue",), deep_link="/pro/fix"),
     "trial_ending": KindSpec("transactional", ("NTF-01.trial_ending",), deep_link="/pro/manage"),
     "export_ready": KindSpec(
-        "transactional", ("NTF-01.export_ready",), deep_link="/books/{export_id}"
+        "transactional", ("NTF-01.export_ready",), deep_link="/exports/{export_id}"
+    ),
+    # A DPDP data copy (services/exports.py); the same screen, its own line of copy.
+    "data_export_ready": KindSpec(
+        "transactional", ("NTF-01.data_export_ready",), deep_link="/exports/{export_id}"
     ),
     "consent_decided": KindSpec(
         "transactional",
@@ -136,7 +140,7 @@ KINDS: dict[str, KindSpec] = {
     ),
     # Live mocks the student registered for (practice §6.11, me-money §6.3).
     "mock_reminder": KindSpec(
-        "exam_alert", ("NTF-01.mock_reminder",), deep_link="/mock/{mock_id}", ttl=timedelta(hours=2)
+        "exam_alert", ("NTF-01.mock_reminder",), deep_link="/live/{mock_id}", ttl=timedelta(hours=2)
     ),
     # Parent mode (me-money §4.7): the SET-15 weekly report and the SET-19 time request.
     "parent_weekly_report": KindSpec(
@@ -279,6 +283,8 @@ class Prefs:
     streak_saver: bool = False
     pet_plant_nudges: bool = False
     friends: bool = True
+    weak_area_alerts: bool = True
+    exam_alerts: bool = True
     quiet_start: time = time(22, 0)
     quiet_end: time = time(7, 0)
     school_hours: bool = False
@@ -316,7 +322,20 @@ class UserCtx:
         if not self.minor:
             return self.prefs.quiet_start, self.prefs.quiet_end
         q = self.quiet_flag[self.audience]
-        return hhmm(q["start"]), hhmm(q["end"])
+        base_start, base_end = hhmm(q["start"]), hhmm(q["end"])
+
+        def offset(value: time) -> int:
+            seconds = value.hour * 3600 + value.minute * 60 + value.second
+            baseline = base_end.hour * 3600 + base_end.minute * 60 + base_end.second
+            return (seconds - baseline) % 86400
+
+        limit = offset(base_start)
+        if limit == 0:
+            return base_start, base_end
+        wanted_start = offset(self.prefs.quiet_start)
+        start = self.prefs.quiet_start if 0 < wanted_start <= limit else base_start
+        end = self.prefs.quiet_end if offset(self.prefs.quiet_end) < offset(start) else base_end
+        return start, end
 
     def school_window(self) -> tuple[time, time] | None:
         # School hours are on for minors (me-money §6.2), whatever the stored pref says.
@@ -350,6 +369,10 @@ def decide(kind: str, ctx: UserCtx, now: datetime, expires_at: datetime | None =
             return Decision("suppress", "pref_off")
     if cls == "learning" and ctx.minor:
         return Decision("suppress", "folded_into_reminder")
+    if kind == "weak_area" and not prefs.weak_area_alerts:
+        return Decision("suppress", "pref_off")
+    if cls == "exam_alert" and not prefs.exam_alerts:
+        return Decision("suppress", "pref_off")
     if cls in ("habit", "learning"):
         if prefs.paused_at is not None:
             return Decision("suppress", "paused")
@@ -378,6 +401,8 @@ def decide(kind: str, ctx: UserCtx, now: datetime, expires_at: datetime | None =
         return Decision("hold", "focus", prefs.focus_until)
 
     q_start, q_end = ctx.quiet()
+    if ctx.minor and q_start == q_end:
+        return Decision("suppress", "quiet_hours")
     if in_window(clock, q_start, q_end):
         if spec.drop_in_quiet:
             return Decision("suppress", "quiet_hours")
@@ -409,8 +434,9 @@ def _flag_caps(flags: dict[str, Any]) -> dict[str, dict[Audience, int]]:
     caps: dict[str, dict[Audience, int]] = {}
     for cls, default in DEFAULT_CAPS.items():
         value = flags.get(f"notify.cap.{cls}")
+        audiences: tuple[Audience, ...] = ("adult", "teen", "child")
         caps[cls] = (
-            {a: int(value.get(a, default[a])) for a in ("adult", "teen", "child")}
+            {a: int(value.get(a, default[a])) for a in audiences}
             if isinstance(value, dict)
             else dict(default)
         )
@@ -422,6 +448,7 @@ async def load_prefs(session: AsyncSession, user_id: uuid.UUID) -> Prefs:
         await session.execute(
             text(
                 "select reminder_enabled, daily_reminder_at, streak_saver, pet_plant_nudges, friends,"
+                " weak_area_alerts, exam_alerts,"
                 " quiet_start, quiet_end, school_hours, focus_until, paused_at"
                 " from notify.prefs where user_id = :u"
             ),

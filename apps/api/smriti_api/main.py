@@ -42,9 +42,11 @@ from smriti_api.routes import mocks as mock_routes
 from smriti_api.routes import notify as notify_routes
 from smriti_api.routes import palaces as palace_routes
 from smriti_api.routes import parent_mode as parent_routes
+from smriti_api.routes import plan as plan_routes
 from smriti_api.routes import practice as practice_routes
 from smriti_api.routes import reviews as reviews_routes
 from smriti_api.routes import roleplay as roleplay_routes
+from smriti_api.routes import search as search_routes
 from smriti_api.routes import shared_decks as shared_deck_routes
 from smriti_api.routes import social as social_routes
 from smriti_api.routes import tutor as tutor_routes
@@ -228,6 +230,7 @@ def create_app(settings: Settings | None = None, services: AppServices | None = 
     app.include_router(guardian_routes.me_router)
     app.include_router(notify_routes.router)
     app.include_router(exports_routes.router)
+    app.include_router(search_routes.router)  # Server search (HOME-05)
     app.include_router(voice_routes.router)
     app.include_router(insights_routes.router)
     app.include_router(integrity_routes.router)
@@ -235,6 +238,7 @@ def create_app(settings: Settings | None = None, services: AppServices | None = 
     app.include_router(palace_routes.router)
     app.include_router(analytics_routes.router)
     app.include_router(roleplay_routes.router)
+    app.include_router(plan_routes.router)  # Today's plan (docs/contracts/plan.md)
     # Wave 2 (Agent B): the Phase 2 social backend.
     for router in (
         social_routes.router,
@@ -248,6 +252,7 @@ def create_app(settings: Settings | None = None, services: AppServices | None = 
     if settings.is_dev:
         app.include_router(dev_auth.router)
         app.include_router(exports_routes.dev_router)
+        app.include_router(billing_routes.dev_router)
     return app
 
 

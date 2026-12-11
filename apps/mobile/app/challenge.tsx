@@ -21,7 +21,7 @@ import { ShareCard } from '../src/ui/ShareCard';
 /**
  * PRC-11 and PRC-12, today's challenge, on `/v1/daily-challenge/today`, `/start` and `/answer`.
  * The question arrives without its key (the server checks it), rendered by lesson-player-native's
- * `QuestionView`. Maths with no build-time SVG shows its TeX source.
+ * `QuestionView`, with the response's resolved `media` and pre-rendered `math` (QuestionHost).
  */
 
 export default function Challenge() {
@@ -68,6 +68,8 @@ export default function Challenge() {
     try {
       const began = shownAt.current || (c.started_at ? Date.parse(c.started_at) : app.deps.clock());
       update(await answerDailyChallenge(app, c.id, draft, app.deps.clock() - began));
+      // Today's plan: a played challenge marks the challenge item done (HOME-02).
+      void app.planStore.getState().markDoneLocal('daily_challenge');
     } catch {
       setFailed(true);
     }
@@ -105,7 +107,7 @@ export default function Challenge() {
     );
   } else if (c.started_at && question) {
     body = (
-      <QuestionHost>
+      <QuestionHost media={c.media} math={c.math}>
         <Card outlined testID="challenge-question">
           <QuestionView question={question} passage={null} draft={draft ?? initialDraft(question)} onChange={setDraft} result={null} struck={[]} disabled={busy} />
         </Card>

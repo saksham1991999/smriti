@@ -56,7 +56,11 @@ export interface ToastProps extends ToastContract {
   style?: StyleProp<ViewStyle>;
 }
 
-/** Bottom, above the tab bar, 4 s, one action at most. Errors stay until dismissed. Position it in the screen layout. */
+/**
+ * Bottom, above the tab bar, 4 s, one action at most. Errors stay until dismissed. Position it in the
+ * screen layout (on mobile, the Screen `overlay` slot). It enters with a 12 px rise (a transform only,
+ * never opacity), so the message is readable even if the animation never runs; reduced motion: none.
+ */
 export function Toast({ open, message, tone = "default", icon, action, onDismiss, durationMs = 4000, testID, style }: ToastProps) {
   const theme = useTheme();
   const { t, reducedMotion } = useUI();
@@ -71,7 +75,7 @@ export function Toast({ open, message, tone = "default", icon, action, onDismiss
   return (
     <Animated.View
       testID={testID}
-      entering={reducedMotion ? undefined : FadeInDown.duration(theme.motion.duration.base)}
+      entering={reducedMotion ? undefined : FadeInDown.duration(theme.motion.duration.base).withInitialValues({ opacity: 1, translateY: 12 })}
       exiting={reducedMotion ? undefined : FadeOut.duration(theme.motion.duration.fast)}
       accessibilityRole={tone === "error" ? "alert" : "text"}
       accessibilityLiveRegion={tone === "error" ? "assertive" : "polite"}

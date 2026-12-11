@@ -1,0 +1,112 @@
+{
+  "schema": "cheat_sheet@1",
+  "id": "cs.economy.money-banking-institutions.rbi-functions-tools",
+  "scope": "topic",
+  "topic": "economy.money-banking-institutions.rbi-functions-tools",
+  "title": {
+    "en": "RBI: Functions and Tools, cheat sheet",
+    "hi": "RBI: कार्य और उपकरण, चीट शीट"
+  },
+  "concepts": [
+    "economy.money-banking-institutions.rbi-functions-tools.establishment.rbi-setup",
+    "economy.money-banking-institutions.rbi-functions-tools.establishment.rbi-functions",
+    "economy.money-banking-institutions.rbi-functions-tools.corridor.repo-rate",
+    "economy.money-banking-institutions.rbi-functions-tools.corridor.policy-corridor",
+    "economy.money-banking-institutions.rbi-functions-tools.corridor.bank-rate",
+    "economy.money-banking-institutions.rbi-functions-tools.corridor.current-rates",
+    "economy.money-banking-institutions.rbi-functions-tools.tools.crr",
+    "economy.money-banking-institutions.rbi-functions-tools.tools.slr",
+    "economy.money-banking-institutions.rbi-functions-tools.tools.crr-slr-current",
+    "economy.money-banking-institutions.rbi-functions-tools.tools.open-market-operations",
+    "economy.money-banking-institutions.rbi-functions-tools.tools.quantitative-qualitative",
+    "economy.money-banking-institutions.rbi-functions-tools.role.governor"
+  ],
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "RBI, About us and Monetary Policy pages",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "RBI Monetary Policy Statement, 7 October 2026 (63rd MPC), reported by SCC Online",
+      "url": "https://www.scconline.com/blog/post/2026/10/09/rbi-hikes-repo-rate-to-5-50-percent-october-2026/",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 3 (central bank, instruments of credit control)",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (RBI, CRR, repo stems)",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "key_ideas": [
+    {
+      "en": "Corridor: SDF floor, repo middle, MSF ceiling (since April 2022).",
+      "hi": "गलियारा: SDF निचली सीमा, रेपो बीच में, MSF ऊपरी सीमा (अप्रैल 2022 से)।"
+    },
+    {
+      "en": "CRR: cash kept at the RBI, no interest. SLR: liquid assets kept by the bank.",
+      "hi": "CRR: RBI के पास नकद, बिना ब्याज। SLR: बैंक द्वारा रखी तरल परिसंपत्तियाँ।"
+    },
+    {
+      "en": "Inflation: raise repo or CRR, sell securities. Growth: the reverse.",
+      "hi": "मुद्रास्फीति: रेपो या CRR बढ़ाएँ, प्रतिभूतियाँ बेचें। विकास: उलटा।"
+    }
+  ],
+  "formulas": [
+    {
+      "name": {
+        "en": "Corridor order",
+        "hi": "गलियारे का क्रम"
+      },
+      "latex": "SDF \\le \\text{Repo} \\le \\text{MSF}",
+      "concept": "economy.money-banking-institutions.rbi-functions-tools.corridor.policy-corridor"
+    }
+  ],
+  "mnemonics": [
+    {
+      "en": "m.economy.money-banking-institutions.rbi-functions-tools.tools.quantitative-qualitative.1",
+      "hi": "m.economy.money-banking-institutions.rbi-functions-tools.tools.quantitative-qualitative.2"
+    },
+    {
+      "en": "m.economy.money-banking-institutions.rbi-functions-tools.corridor.current-rates.1",
+      "hi": "m.economy.money-banking-institutions.rbi-functions-tools.corridor.current-rates.2"
+    },
+    {
+      "en": "m.economy.money-banking-institutions.rbi-functions-tools.tools.crr-slr-current.1",
+      "hi": "m.economy.money-banking-institutions.rbi-functions-tools.tools.crr-slr-current.2"
+    }
+  ],
+  "traps": [
+    {
+      "mistake": {
+        "en": "The reverse repo is the floor.",
+        "hi": "रिवर्स रेपो निचली सीमा है।"
+      },
+      "correct": {
+        "en": "Since April 2022, the SDF is the floor.",
+        "hi": "अप्रैल 2022 से SDF निचली सीमा है।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "The MPC sets CRR and SLR.",
+        "hi": "MPC CRR और SLR तय करती है।"
+      },
+      "correct": {
+        "en": "The RBI sets CRR and SLR; the MPC sets the repo rate.",
+        "hi": "RBI CRR और SLR तय करता है; MPC रेपो दर।"
+      }
+    }
+  ]
+}

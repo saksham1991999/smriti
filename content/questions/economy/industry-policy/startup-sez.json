@@ -1,0 +1,498 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {"kind": "official", "ref": "PIB, Startup India statement (PRID 2253019), 17 April 2026 [facts.md S1]", "url": "https://inc42.com/buzz/centre-recognises-record-55200-startups-in-fy26/", "retrieved": "2026-10-24"},
+    {"kind": "official", "ref": "Startup India: launch 16 January 2016, Fund of Funds, Seed Fund, Section 80-IAC [facts.md S2]", "url": "https://www.startupindia.gov.in", "retrieved": "2026-10-24"},
+    {"kind": "official", "ref": "Department of Commerce, SEZ India: SEZ Policy 2000, SEZ Act 2005, SEZ Rules 2006 [facts.md S3]", "url": "https://sezindia.gov.in", "retrieved": "2026-10-24"},
+    {"kind": "pyq", "ref": "Smriti SSC CGL study corpus, Startup India, SEZ and EPZ stems (repo path exams/ssc-cgl/study/questions/by-subject/ga.jsonl, not public) [facts.md S4]", "retrieved": "2026-10-24"}
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "SSC CGL style single-answer MCQs. Every fact comes from the chapter facts.md (F33801-F33825). Correct options rotate a, b, c, d. Hindi written for this file.",
+  "topic": "economy.industry-policy.startup-sez",
+  "questions": [
+    {
+      "id": "q.economy.industry-policy.startup-sez.0001",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.startup-sez.startups.recognition", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "On which date was Startup India launched?", "hi": "स्टार्टअप इंडिया किस तिथि को शुरू हुआ?"},
+      "options": [
+        {"id": "a", "text": {"en": "25 September 2014", "hi": "25 सितंबर 2014"}},
+        {"id": "b", "text": {"en": "16 January 2016", "hi": "16 जनवरी 2016"}},
+        {"id": "c", "text": {"en": "1 July 2020", "hi": "1 जुलाई 2020"}},
+        {"id": "d", "text": {"en": "4 February 2026", "hi": "4 फ़रवरी 2026"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "The date is the same as National Startup Day.", "hi": "यह तिथि राष्ट्रीय स्टार्टअप दिवस वाली ही है।"}],
+      "solution": {
+        "feynman": {"en": "Startup India was launched on 16 January 2016, and that day is now National Startup Day.", "hi": "स्टार्टअप इंडिया 16 जनवरी 2016 को शुरू हुआ, और वह दिन अब राष्ट्रीय स्टार्टअप दिवस है।"},
+        "steps": [{"en": "Startup India = 16 January 2016.", "hi": "स्टार्टअप इंडिया = 16 जनवरी 2016।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "25 September 2014 is the launch of Make in India.", "hi": "25 सितंबर 2014 मेक इन इंडिया की शुरुआत है।"}},
+          {"option_id": "c", "why": {"en": "1 July 2020 is the Udyam portal launch.", "hi": "1 जुलाई 2020 उद्यम पोर्टल की शुरुआत है।"}},
+          {"option_id": "d", "why": {"en": "4 February 2026 is the new recognition framework.", "hi": "4 फ़रवरी 2026 नई मान्यता रूपरेखा है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.startup-sez.0002",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.startup-sez.startups.recognition", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Which body recognises startups in India?", "hi": "भारत में स्टार्टअप्स को कौन-सी संस्था मान्यता देती है?"},
+      "options": [
+        {"id": "a", "text": {"en": "SIDBI", "hi": "SIDBI"}},
+        {"id": "b", "text": {"en": "NITI Aayog", "hi": "नीति आयोग"}},
+        {"id": "c", "text": {"en": "DPIIT", "hi": "DPIIT"}},
+        {"id": "d", "text": {"en": "Reserve Bank of India", "hi": "भारतीय रिज़र्व बैंक"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "The same department runs Make in India.", "hi": "मेक इन इंडिया भी यही विभाग चलाता है।"}],
+      "solution": {
+        "feynman": {"en": "DPIIT recognises startups and gives them tax and compliance benefits.", "hi": "DPIIT स्टार्टअप्स को मान्यता देता है और उन्हें कर और अनुपालन लाभ देता है।"},
+        "steps": [{"en": "Startup recognition = DPIIT.", "hi": "स्टार्टअप मान्यता = DPIIT।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "SIDBI manages the Fund of Funds, but does not recognise startups.", "hi": "SIDBI फ़ंड ऑफ़ फ़ंड्स चलाता है, पर स्टार्टअप्स को मान्यता नहीं देता।"}},
+          {"option_id": "b", "why": {"en": "NITI Aayog is a planning body, not the recogniser.", "hi": "नीति आयोग एक नियोजन निकाय है, मान्यता देने वाला नहीं।"}},
+          {"option_id": "d", "why": {"en": "The RBI regulates banks, not startup recognition.", "hi": "RBI बैंकों को नियंत्रित करता है, स्टार्टअप मान्यता नहीं।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.startup-sez.0003",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.startup-sez.startups.recognition", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Which day is celebrated as National Startup Day?", "hi": "कौन-सा दिन राष्ट्रीय स्टार्टअप दिवस के रूप में मनाया जाता है?"},
+      "options": [
+        {"id": "a", "text": {"en": "16 January", "hi": "16 जनवरी"}},
+        {"id": "b", "text": {"en": "15 August", "hi": "15 अगस्त"}},
+        {"id": "c", "text": {"en": "4 February", "hi": "4 फ़रवरी"}},
+        {"id": "d", "text": {"en": "12 January", "hi": "12 जनवरी"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "The day Startup India was launched.", "hi": "जिस दिन स्टार्टअप इंडिया शुरू हुआ।"}],
+      "solution": {
+        "feynman": {"en": "16 January is National Startup Day, the launch day of Startup India.", "hi": "16 जनवरी राष्ट्रीय स्टार्टअप दिवस है, स्टार्टअप इंडिया के शुरू होने का दिन।"},
+        "steps": [{"en": "National Startup Day = 16 January.", "hi": "राष्ट्रीय स्टार्टअप दिवस = 16 जनवरी।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "15 August is Independence Day.", "hi": "15 अगस्त स्वतंत्रता दिवस है।"}},
+          {"option_id": "c", "why": {"en": "4 February is the date of the new recognition framework.", "hi": "4 फ़रवरी नई मान्यता रूपरेखा की तिथि है।"}},
+          {"option_id": "d", "why": {"en": "12 January is not the startup day.", "hi": "12 जनवरी स्टार्टअप दिवस नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.startup-sez.0004",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.startup-sez.startups.recognition", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "By 31 March 2026, over how many startups had been recognised?", "hi": "31 मार्च 2026 तक कितने से अधिक स्टार्टअप्स को मान्यता मिली थी?"},
+      "options": [
+        {"id": "a", "text": {"en": "36,400", "hi": "36,400"}},
+        {"id": "b", "text": {"en": "55,200", "hi": "55,200"}},
+        {"id": "c", "text": {"en": "1 lakh", "hi": "1 लाख"}},
+        {"id": "d", "text": {"en": "2.23 lakh", "hi": "2.23 लाख"}}
+      ],
+      "answer": {"option_ids": ["d"]},
+      "hints": [{"en": "The total is larger than the number added in one year.", "hi": "कुल संख्या एक वर्ष में जुड़ी संख्या से बड़ी है।"}],
+      "solution": {
+        "feynman": {"en": "Over 2.23 lakh startups were recognised by 31 March 2026.", "hi": "31 मार्च 2026 तक 2.23 लाख से अधिक स्टार्टअप्स को मान्यता मिली थी।"},
+        "steps": [{"en": "Total by 31 March 2026 = over 2.23 lakh.", "hi": "31 मार्च 2026 तक कुल = 2.23 लाख से अधिक।"}],
+        "shortcut": null,
+        "shortcut_fails_when": {"en": "55,200 is the count for 2025-26 alone, not the total.", "hi": "55,200 केवल 2025-26 की संख्या है, कुल नहीं।"},
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "36,400 is the number recognised in 2024-25.", "hi": "36,400 2024-25 में मान्यता प्राप्त संख्या है।"}},
+          {"option_id": "b", "why": {"en": "55,200 is the number recognised in 2025-26 alone.", "hi": "55,200 केवल 2025-26 में मान्यता प्राप्त संख्या है।"}},
+          {"option_id": "c", "why": {"en": "1 lakh is below the total by 31 March 2026.", "hi": "1 लाख 31 मार्च 2026 तक के कुल से कम है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.startup-sez.0005",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.startup-sez.startups.recognition", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "What was the record number of startups recognised in 2025-26 alone?", "hi": "2025-26 में अकेले कितने स्टार्टअप्स को मान्यता मिली, जो रिकॉर्ड था?"},
+      "options": [
+        {"id": "a", "text": {"en": "36,400", "hi": "36,400"}},
+        {"id": "b", "text": {"en": "55,200", "hi": "55,200"}},
+        {"id": "c", "text": {"en": "23.36 lakh", "hi": "23.36 लाख"}},
+        {"id": "d", "text": {"en": "2.40 lakh", "hi": "2.40 लाख"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "The record is a single-year figure.", "hi": "रिकॉर्ड एक वर्ष का आँकड़ा है।"}],
+      "solution": {
+        "feynman": {"en": "A record 55,200 startups were recognised in 2025-26.", "hi": "2025-26 में रिकॉर्ड 55,200 स्टार्टअप्स को मान्यता मिली।"},
+        "steps": [{"en": "2025-26 record = 55,200.", "hi": "2025-26 का रिकॉर्ड = 55,200।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "36,400 was the 2024-25 figure.", "hi": "36,400 2024-25 का आँकड़ा था।"}},
+          {"option_id": "c", "why": {"en": "23.36 lakh is the number of direct jobs created.", "hi": "23.36 लाख बने प्रत्यक्ष रोज़गार की संख्या है।"}},
+          {"option_id": "d", "why": {"en": "2.40 lakh is a later count, not the 2025-26 record.", "hi": "2.40 लाख बाद का आँकड़ा है, 2025-26 का रिकॉर्ड नहीं।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.startup-sez.0006",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.startup-sez.startups.recognition", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Under the 2019 framework, a startup was a firm up to how many years old, with turnover up to Rs 100 crore?", "hi": "2019 की रूपरेखा के अंतर्गत स्टार्टअप वह फ़र्म थी जो कितने वर्ष तक पुरानी हो और जिसका कारोबार 100 करोड़ रुपये तक हो?"},
+      "options": [
+        {"id": "a", "text": {"en": "5 years", "hi": "5 वर्ष"}},
+        {"id": "b", "text": {"en": "7 years", "hi": "7 वर्ष"}},
+        {"id": "c", "text": {"en": "10 years", "hi": "10 वर्ष"}},
+        {"id": "d", "text": {"en": "15 years", "hi": "15 वर्ष"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "A decade.", "hi": "एक दशक।"}],
+      "solution": {
+        "feynman": {"en": "Under the 2019 rules, the age limit was 10 years and the turnover limit Rs 100 crore.", "hi": "2019 के नियमों में आयु सीमा 10 वर्ष और कारोबार सीमा 100 करोड़ रुपये थी।"},
+        "steps": [{"en": "2019 framework: up to 10 years old, turnover up to Rs 100 crore.", "hi": "2019 रूपरेखा: 10 वर्ष तक पुरानी, 100 करोड़ रुपये तक कारोबार।"}],
+        "shortcut": null,
+        "shortcut_fails_when": {"en": "This was the 2019 framework, replaced in February 2026.", "hi": "यह 2019 की रूपरेखा थी, जो फ़रवरी 2026 में बदली।"},
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Five years is not the limit in this unit.", "hi": "पाँच वर्ष इस इकाई की सीमा नहीं है।"}},
+          {"option_id": "b", "why": {"en": "Seven years is not the limit in this unit.", "hi": "सात वर्ष इस इकाई की सीमा नहीं है।"}},
+          {"option_id": "d", "why": {"en": "Fifteen years is not the limit in this unit.", "hi": "पंद्रह वर्ष इस इकाई की सीमा नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.startup-sez.0007",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.startup-sez.startups.funding-tax", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Which body manages the Fund of Funds for Startups?", "hi": "स्टार्टअप्स के लिए फ़ंड ऑफ़ फ़ंड्स का प्रबंधन कौन-सी संस्था करती है?"},
+      "options": [
+        {"id": "a", "text": {"en": "NABARD", "hi": "NABARD"}},
+        {"id": "b", "text": {"en": "EXIM Bank", "hi": "EXIM बैंक"}},
+        {"id": "c", "text": {"en": "Reserve Bank of India", "hi": "भारतीय रिज़र्व बैंक"}},
+        {"id": "d", "text": {"en": "SIDBI", "hi": "SIDBI"}}
+      ],
+      "answer": {"option_ids": ["d"]},
+      "hints": [{"en": "Small Industries Development Bank of India.", "hi": "भारतीय लघु उद्योग विकास बैंक।"}],
+      "solution": {
+        "feynman": {"en": "SIDBI manages the Fund of Funds, Rs 10,000 crore, which invests through venture funds.", "hi": "SIDBI 10,000 करोड़ रुपये के फ़ंड ऑफ़ फ़ंड्स का प्रबंधन करता है, जो वेंचर फ़ंडों के ज़रिए निवेश करता है।"},
+        "steps": [{"en": "Fund of Funds = SIDBI.", "hi": "फ़ंड ऑफ़ फ़ंड्स = SIDBI।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "NABARD supports agriculture and rural credit.", "hi": "NABARD कृषि और ग्रामीण ऋण का समर्थन करता है।"}},
+          {"option_id": "b", "why": {"en": "EXIM Bank finances trade.", "hi": "EXIM बैंक व्यापार को वित्त देता है।"}},
+          {"option_id": "c", "why": {"en": "The RBI is the central bank; it does not manage this fund.", "hi": "RBI केंद्रीय बैंक है; यह फ़ंड उसके पास नहीं।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.startup-sez.0008",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.startup-sez.startups.funding-tax", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Under Section 80-IAC, how many years out of its first 10 can an eligible startup pay no income tax?", "hi": "धारा 80-IAC के अंतर्गत पात्र स्टार्टअप अपने पहले 10 वर्षों में से कितने वर्ष आयकर नहीं देता?"},
+      "options": [
+        {"id": "a", "text": {"en": "3", "hi": "3"}},
+        {"id": "b", "text": {"en": "5", "hi": "5"}},
+        {"id": "c", "text": {"en": "10", "hi": "10"}},
+        {"id": "d", "text": {"en": "1", "hi": "1"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "Three out of ten.", "hi": "दस में से तीन।"}],
+      "solution": {
+        "feynman": {"en": "An eligible startup pays no income tax for any 3 years out of its first 10.", "hi": "पात्र स्टार्टअप अपने पहले 10 वर्षों में से किन्हीं 3 वर्षों तक आयकर नहीं देता।"},
+        "steps": [{"en": "Section 80-IAC: 3 of the first 10 years.", "hi": "धारा 80-IAC: पहले 10 में से 3 वर्ष।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "Five is not the number in Section 80-IAC.", "hi": "धारा 80-IAC में पाँच संख्या नहीं है।"}},
+          {"option_id": "c", "why": {"en": "Ten is the window, not the tax-free count.", "hi": "दस अवधि है, कर-मुक्त वर्षों की संख्या नहीं।"}},
+          {"option_id": "d", "why": {"en": "One is not the number in Section 80-IAC.", "hi": "धारा 80-IAC में एक संख्या नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.startup-sez.0009",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.startup-sez.startups.funding-tax", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Budget 2024-25 abolished which tax on startup investments?", "hi": "बजट 2024-25 ने स्टार्टअप निवेश पर कौन-सा कर समाप्त किया?"},
+      "options": [
+        {"id": "a", "text": {"en": "GST", "hi": "GST"}},
+        {"id": "b", "text": {"en": "Angel tax", "hi": "एंजल टैक्स"}},
+        {"id": "c", "text": {"en": "Capital gains tax", "hi": "पूंजीगत लाभ कर"}},
+        {"id": "d", "text": {"en": "Customs duty", "hi": "सीमा शुल्क"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "The tax was named after investors who put money into startups.", "hi": "यह कर स्टार्टअप्स में पैसा लगाने वाले निवेशकों के नाम पर था।"}],
+      "solution": {
+        "feynman": {"en": "Budget 2024-25 abolished the angel tax for all classes of investors.", "hi": "बजट 2024-25 ने सभी प्रकार के निवेशकों के लिए एंजल टैक्स समाप्त किया।"},
+        "steps": [{"en": "Angel tax abolished in Budget 2024-25.", "hi": "बजट 2024-25 में एंजल टैक्स समाप्त।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "GST was not abolished for startups in this unit.", "hi": "इस इकाई में स्टार्टअप्स के लिए GST समाप्त नहीं हुआ।"}},
+          {"option_id": "c", "why": {"en": "Capital gains tax is not the tax in this unit.", "hi": "पूंजीगत लाभ कर इस इकाई का कर नहीं है।"}},
+          {"option_id": "d", "why": {"en": "Customs duty is not the tax in this unit.", "hi": "सीमा शुल्क इस इकाई का कर नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.startup-sez.0010",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.startup-sez.sez.origins", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "In which month and year did India's SEZ Policy come?", "hi": "भारत की SEZ नीति किस माह और वर्ष में आई?"},
+      "options": [
+        {"id": "a", "text": {"en": "1965", "hi": "1965"}},
+        {"id": "b", "text": {"en": "2005", "hi": "2005"}},
+        {"id": "c", "text": {"en": "April 2000", "hi": "अप्रैल 2000"}},
+        {"id": "d", "text": {"en": "February 2006", "hi": "फ़रवरी 2006"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "The policy came first; the Act came after.", "hi": "नीति पहले आई; अधिनियम बाद में आया।"}],
+      "solution": {
+        "feynman": {"en": "The SEZ Policy came in April 2000. The SEZ Act followed in 2005.", "hi": "SEZ नीति अप्रैल 2000 में आई। SEZ अधिनियम 2005 में आया।"},
+        "steps": [{"en": "SEZ Policy = April 2000; SEZ Act = 2005.", "hi": "SEZ नीति = अप्रैल 2000; SEZ अधिनियम = 2005।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "1965 is the year Kandla's EPZ was set up.", "hi": "1965 कांडला EPZ बनने का वर्ष है।"}},
+          {"option_id": "b", "why": {"en": "2005 is the year the SEZ Act was passed.", "hi": "2005 वह वर्ष है जब SEZ अधिनियम पारित हुआ।"}},
+          {"option_id": "d", "why": {"en": "February 2006 is when the SEZ Rules came into force.", "hi": "फ़रवरी 2006 में SEZ नियम लागू हुए।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.startup-sez.0011",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.startup-sez.sez.origins", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Asia's first Export Processing Zone, set up in 1965, was at which place?", "hi": "1965 में बना एशिया का पहला निर्यात प्रसंस्करण क्षेत्र किस स्थान पर था?"},
+      "options": [
+        {"id": "a", "text": {"en": "Kandla, Gujarat", "hi": "कांडला, गुजरात"}},
+        {"id": "b", "text": {"en": "Santacruz, Mumbai", "hi": "सांताक्रूज़, मुंबई"}},
+        {"id": "c", "text": {"en": "Dholera, Gujarat", "hi": "ढोलेरा, गुजरात"}},
+        {"id": "d", "text": {"en": "Shenzhen, China", "hi": "शेनज़ेन, चीन"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "A port in Gujarat.", "hi": "गुजरात का एक बंदरगाह।"}],
+      "solution": {
+        "feynman": {"en": "Kandla in Gujarat had Asia's first EPZ, set up in 1965.", "hi": "गुजरात के कांडला में 1965 में एशिया का पहला EPZ बना।"},
+        "steps": [{"en": "1965 + first in Asia = Kandla.", "hi": "1965 + एशिया में पहला = कांडला।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "Santacruz EPZ in Mumbai was set up in 1973.", "hi": "मुंबई का सांताक्रूज़ EPZ 1973 में बना।"}},
+          {"option_id": "c", "why": {"en": "Dholera is a greenfield smart city on the Delhi-Mumbai corridor.", "hi": "ढोलेरा दिल्ली-मुंबई कॉरिडोर पर एक ग्रीनफ़ील्ड स्मार्ट शहर है।"}},
+          {"option_id": "d", "why": {"en": "Shenzhen inspired India's policy; it is not in India.", "hi": "शेनज़ेन ने भारत की नीति को प्रेरित किया; यह भारत में नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.startup-sez.0012",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.startup-sez.sez.origins", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "In which year was the Santacruz Electronics Export Processing Zone in Mumbai set up?", "hi": "मुंबई का सांताक्रूज़ इलेक्ट्रॉनिक्स निर्यात प्रसंस्करण क्षेत्र किस वर्ष बना?"},
+      "options": [
+        {"id": "a", "text": {"en": "1965", "hi": "1965"}},
+        {"id": "b", "text": {"en": "2000", "hi": "2000"}},
+        {"id": "c", "text": {"en": "2005", "hi": "2005"}},
+        {"id": "d", "text": {"en": "1973", "hi": "1973"}}
+      ],
+      "answer": {"option_ids": ["d"]},
+      "hints": [{"en": "It came after Kandla, and before the SEZ Policy.", "hi": "यह कांडला के बाद और SEZ नीति से पहले आया।"}],
+      "solution": {
+        "feynman": {"en": "Santacruz Electronics EPZ in Mumbai was set up in 1973.", "hi": "मुंबई का सांताक्रूज़ इलेक्ट्रॉनिक्स EPZ 1973 में बना।"},
+        "steps": [{"en": "Santacruz EPZ = 1973.", "hi": "सांताक्रूज़ EPZ = 1973।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "1965 is the year of Kandla's EPZ.", "hi": "1965 कांडला EPZ का वर्ष है।"}},
+          {"option_id": "b", "why": {"en": "2000 is the year of the SEZ Policy.", "hi": "2000 SEZ नीति का वर्ष है।"}},
+          {"option_id": "c", "why": {"en": "2005 is the year the SEZ Act was passed.", "hi": "2005 SEZ अधिनियम के पारित होने का वर्ष है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.startup-sez.0013",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.startup-sez.sez.rules", "weight": 1}],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "How are goods sold from an SEZ into India treated?", "hi": "SEZ से भारत में बेचे गए माल को किस रूप में माना जाता है?"},
+      "options": [
+        {"id": "a", "text": {"en": "As exports", "hi": "निर्यात के रूप में"}},
+        {"id": "b", "text": {"en": "As imports, with customs duty", "hi": "आयात के रूप में, सीमा शुल्क सहित"}},
+        {"id": "c", "text": {"en": "As domestic supply, with no duty", "hi": "घरेलू आपूर्ति के रूप में, बिना शुल्क"}},
+        {"id": "d", "text": {"en": "As re-exports", "hi": "पुनःनिर्यात के रूप में"}}
+      ],
+      "answer": {"option_ids": ["b"]},
+      "hints": [{"en": "An SEZ is foreign territory for trade; sales into India are not.", "hi": "व्यापार के लिए SEZ विदेशी क्षेत्र है; भारत में बिक्री नहीं।"}],
+      "solution": {
+        "feynman": {"en": "Since an SEZ is foreign territory for trade, goods sold into India count as imports and pay customs duty.", "hi": "चूँकि SEZ व्यापार के लिए विदेशी क्षेत्र है, भारत में बेचा माल आयात गिना जाता है और उस पर सीमा शुल्क लगता है।"},
+        "steps": [{"en": "SEZ sale into India = import = customs duty.", "hi": "SEZ से भारत में बिक्री = आयात = सीमा शुल्क।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "Sales into India are not exports.", "hi": "भारत में बिक्री निर्यात नहीं है।"}},
+          {"option_id": "c", "why": {"en": "Sales into India are not domestic supply and do pay duty.", "hi": "भारत में बिक्री घरेलू आपूर्ति नहीं है और उस पर शुल्क लगता है।"}},
+          {"option_id": "d", "why": {"en": "Re-export is not the treatment in this unit.", "hi": "पुनःनिर्यात इस इकाई में लागू व्यवहार नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.startup-sez.0014",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.startup-sez.sez.rules", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "Under Section 10AA, the income-tax holiday for SEZ units applies only to units that started by which date?", "hi": "धारा 10AA के अंतर्गत SEZ इकाइयों की आयकर छूट केवल किस तिथि तक शुरू हुई इकाइयों पर लागू है?"},
+      "options": [
+        {"id": "a", "text": {"en": "31 March 2016", "hi": "31 मार्च 2016"}},
+        {"id": "b", "text": {"en": "1 April 2010", "hi": "1 अप्रैल 2010"}},
+        {"id": "c", "text": {"en": "31 March 2020", "hi": "31 मार्च 2020"}},
+        {"id": "d", "text": {"en": "31 March 2025", "hi": "31 मार्च 2025"}}
+      ],
+      "answer": {"option_ids": ["c"]},
+      "hints": [{"en": "The end of the 2019-20 financial year.", "hi": "वित्त वर्ष 2019-20 का अंत।"}],
+      "solution": {
+        "feynman": {"en": "The Section 10AA holiday covers only units that started by 31 March 2020.", "hi": "धारा 10AA की छूट केवल 31 मार्च 2020 तक शुरू इकाइयों पर लागू है।"},
+        "steps": [{"en": "Section 10AA: started by 31 March 2020.", "hi": "धारा 10AA: 31 मार्च 2020 तक शुरू।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "a", "why": {"en": "31 March 2016 is not the cut-off date in this unit.", "hi": "31 मार्च 2016 इस इकाई की अंतिम तिथि नहीं है।"}},
+          {"option_id": "b", "why": {"en": "1 April 2010 is not the cut-off date in this unit.", "hi": "1 अप्रैल 2010 इस इकाई की अंतिम तिथि नहीं है।"}},
+          {"option_id": "d", "why": {"en": "31 March 2025 is not the cut-off date in this unit.", "hi": "31 मार्च 2025 इस इकाई की अंतिम तिथि नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.industry-policy.startup-sez.0015",
+      "type": "mcq_single",
+      "concepts": [{"id": "economy.industry-policy.startup-sez.sez.rules", "weight": 1}],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": {"en": "What kind of clearance do SEZ units get?", "hi": "SEZ इकाइयों को किस प्रकार की मंज़ूरी मिलती है?"},
+      "options": [
+        {"id": "a", "text": {"en": "Single-window clearance", "hi": "एक खिड़की मंज़ूरी"}},
+        {"id": "b", "text": {"en": "Clearance from each state separately", "hi": "हर राज्य से अलग मंज़ूरी"}},
+        {"id": "c", "text": {"en": "No clearance is needed", "hi": "कोई मंज़ूरी आवश्यक नहीं"}},
+        {"id": "d", "text": {"en": "Clearance only from the RBI", "hi": "केवल RBI से मंज़ूरी"}}
+      ],
+      "answer": {"option_ids": ["a"]},
+      "hints": [{"en": "One window, not many.", "hi": "एक खिड़की, अनेक नहीं।"}],
+      "solution": {
+        "feynman": {"en": "SEZ units get single-window clearance, so they deal with one office.", "hi": "SEZ इकाइयों को एक खिड़की मंज़ूरी मिलती है, इसलिए वे एक ही कार्यालय से काम करती हैं।"},
+        "steps": [{"en": "SEZ = single-window clearance.", "hi": "SEZ = एक खिड़की मंज़ूरी।"}],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {"option_id": "b", "why": {"en": "Single-window means one clearance point, not one per state.", "hi": "एक खिड़की का अर्थ एक मंज़ूरी केंद्र है, हर राज्य का अलग नहीं।"}},
+          {"option_id": "c", "why": {"en": "SEZ units do need clearance, through one window.", "hi": "SEZ इकाइयों को मंज़ूरी चाहिए, एक खिड़की से।"}},
+          {"option_id": "d", "why": {"en": "The RBI is not the clearance source in this unit.", "hi": "इस इकाई में RBI मंज़ूरी का स्रोत नहीं है।"}}
+        ]
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice", "lesson"],
+      "source": "original"
+    }
+  ]
+}

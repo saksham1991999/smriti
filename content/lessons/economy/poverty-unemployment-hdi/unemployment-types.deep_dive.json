@@ -1,0 +1,356 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "MoSPI, Periodic Labour Force Survey (PLFS) Annual Report July 2023 to June 2024 [facts.md S1]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI, PLFS monthly bulletin (Current Weekly Status), first released May 2025 [facts.md S2]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Indian Economic Development (Class 11), chapter on employment; Economics (Class 9), chapter on people as resource [facts.md S3]",
+      "url": "https://ncert.nic.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: SSC CGL and UPSC CSE General Awareness and Economy question stems (not public); fact rows checked by the video pipeline [facts.md S4]",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive written from the video content.json sections (card text, English and Hindi from the same file), the shared facts block for this topic, and new story, formula, summary and memory cards.",
+  "id": "economy.poverty-unemployment-hdi.unemployment-types:deep_dive",
+  "topic": "economy.poverty-unemployment-hdi.unemployment-types",
+  "mode": "deep_dive",
+  "estimated_minutes": 17,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.poverty-unemployment-hdi.unemployment-types.measures.labour-force-terms",
+    "economy.poverty-unemployment-hdi.unemployment-types.measures.unemployment-rate",
+    "economy.poverty-unemployment-hdi.unemployment-types.survey.nsso-and-plfs-origin",
+    "economy.poverty-unemployment-hdi.unemployment-types.survey.status-types",
+    "economy.poverty-unemployment-hdi.unemployment-types.types.cyclical",
+    "economy.poverty-unemployment-hdi.unemployment-types.types.disguised-and-seasonal",
+    "economy.poverty-unemployment-hdi.unemployment-types.types.educated-and-underemployment",
+    "economy.poverty-unemployment-hdi.unemployment-types.types.structural-frictional"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Kinds of idle time",
+        "hi": "खाली समय के प्रकार"
+      },
+      "subtopic": "economy.poverty-unemployment-hdi.unemployment-types.types",
+      "card_ids": [
+        "economy.poverty-unemployment-hdi.unemployment-types:dd:01",
+        "economy.poverty-unemployment-hdi.unemployment-types:dd:02",
+        "economy.poverty-unemployment-hdi.unemployment-types:dd:03",
+        "economy.poverty-unemployment-hdi.unemployment-types:dd:04",
+        "economy.poverty-unemployment-hdi.unemployment-types:dd:05"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Counting the jobless",
+        "hi": "बेरोज़गारों की गिनती"
+      },
+      "subtopic": "economy.poverty-unemployment-hdi.unemployment-types.measures",
+      "card_ids": [
+        "economy.poverty-unemployment-hdi.unemployment-types:dd:06",
+        "economy.poverty-unemployment-hdi.unemployment-types:dd:07",
+        "economy.poverty-unemployment-hdi.unemployment-types:dd:08",
+        "economy.poverty-unemployment-hdi.unemployment-types:dd:09",
+        "economy.poverty-unemployment-hdi.unemployment-types:dd:10"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Check and remember",
+        "hi": "जाँचें और याद रखें"
+      },
+      "subtopic": "economy.poverty-unemployment-hdi.unemployment-types.survey",
+      "card_ids": [
+        "economy.poverty-unemployment-hdi.unemployment-types:dd:11",
+        "economy.poverty-unemployment-hdi.unemployment-types:dd:12",
+        "economy.poverty-unemployment-hdi.unemployment-types:dd:13",
+        "economy.poverty-unemployment-hdi.unemployment-types:dd:14"
+      ],
+      "estimated_minutes": 5
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.poverty-unemployment-hdi.unemployment-types:dd:01",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.unemployment-types.types.disguised-and-seasonal"
+      ],
+      "depth": 1,
+      "type": "story",
+      "title": {
+        "en": "The pot visits a field in the off-season",
+        "hi": "घड़ा ऑफ़-सीज़न में एक खेत पर जाता है"
+      },
+      "body": {
+        "en": "The clay-pot character walks through a field in the off-season. Some workers have nothing to do. Others have work for only a few months. Each kind of idle time has its own name.",
+        "hi": "मिट्टी का घड़ा-पात्र ऑफ़-सीज़न में एक खेत से गुज़रता है। कुछ कामगारों के पास कोई काम नहीं है। कुछ के पास केवल कुछ महीनों का काम है। खाली समय के हर प्रकार का अपना नाम है।"
+      },
+      "media": "img.poverty-unemployment-hdi.unemployment-types-hook"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.unemployment-types:dd:02",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.unemployment-types.types.disguised-and-seasonal"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "Types of unemployment",
+        "hi": "बेरोज़गारी के प्रकार"
+      },
+      "body": {
+        "en": "Disguised unemployment means more people work on a job than it needs, so the extra workers add nothing to output. Disguised unemployment is most common in Indian agriculture, where the marginal productivity of extra workers is close to zero. Seasonal unemployment happens when work is available only in some months, as in farming.",
+        "hi": "प्रच्छन्न बेरोज़गारी का अर्थ है किसी काम पर ज़रूरत से ज़्यादा लोग लगे हैं, इसलिए अतिरिक्त श्रमिक उत्पादन में कुछ नहीं जोड़ते। प्रच्छन्न बेरोज़गारी भारतीय कृषि में सबसे आम है, जहाँ अतिरिक्त श्रमिकों की सीमांत उत्पादकता लगभग शून्य है। मौसमी बेरोज़गारी तब होती है जब काम केवल कुछ महीनों में मिलता है, जैसे खेती में।"
+      },
+      "media": "img.poverty-unemployment-hdi.unemployment-types-group"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.unemployment-types:dd:03",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.unemployment-types.types.structural-frictional"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Types of unemployment",
+        "hi": "बेरोज़गारी के प्रकार"
+      },
+      "body": {
+        "en": "Structural unemployment comes from a mismatch between workers' skills and the jobs available. Frictional unemployment is the short gap while a person moves from one job to another.",
+        "hi": "संरचनात्मक बेरोज़गारी श्रमिकों के कौशल और उपलब्ध नौकरियों के बीच बेमेल से आती है। घर्षणात्मक बेरोज़गारी वह छोटा अंतराल है जब कोई व्यक्ति एक नौकरी से दूसरी में जाता है।"
+      },
+      "media": "img.poverty-unemployment-hdi.unemployment-types-prop"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.unemployment-types:dd:04",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.unemployment-types.types.cyclical"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Types of unemployment",
+        "hi": "बेरोज़गारी के प्रकार"
+      },
+      "body": {
+        "en": "Cyclical unemployment rises when the economy slows down and demand falls.",
+        "hi": "चक्रीय बेरोज़गारी तब बढ़ती है जब अर्थव्यवस्था धीमी पड़ती है और माँग घटती है।"
+      },
+      "media": "img.poverty-unemployment-hdi.unemployment-types-worry"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.unemployment-types:dd:05",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.unemployment-types.types.educated-and-underemployment",
+        "economy.poverty-unemployment-hdi.unemployment-types.types.structural-frictional"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Types of unemployment",
+        "hi": "बेरोज़गारी के प्रकार"
+      },
+      "body": {
+        "en": "Educated unemployment is when people with degrees cannot find suitable jobs. Underemployment is when a person works fewer hours, or below their skill, than they want. Open unemployment means a person is willing and able to work but has no work at all. Frictional and structural unemployment together make up the natural rate of unemployment.",
+        "hi": "शिक्षित बेरोज़गारी तब होती है जब डिग्री वाले लोगों को उपयुक्त नौकरी नहीं मिलती। अल्प-रोज़गार तब होता है जब व्यक्ति चाहे जितने घंटे से कम, या अपने कौशल से नीचे काम करता है। खुली बेरोज़गारी का अर्थ है व्यक्ति काम करने को तैयार और सक्षम है, पर उसके पास बिल्कुल काम नहीं है। घर्षणात्मक और संरचनात्मक बेरोज़गारी मिलकर बेरोज़गारी की प्राकृतिक दर बनाती हैं।"
+      },
+      "media": "img.poverty-unemployment-hdi.unemployment-types-scene"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.unemployment-types:dd:06",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.unemployment-types.measures.unemployment-rate"
+      ],
+      "depth": 2,
+      "type": "formula",
+      "title": {
+        "en": "Unemployment rate",
+        "hi": "बेरोज़गारी दर"
+      },
+      "latex": "\\text{Unemployment rate} = \\frac{\\text{Unemployed persons}}{\\text{Labour force}} \\times 100",
+      "symbols": [
+        {
+          "symbol": "\\text{Unemployed persons}",
+          "meaning": {
+            "en": "People in the labour force who have no work",
+            "hi": "श्रम शक्ति के वे लोग जिनके पास काम नहीं है"
+          },
+          "unit": null
+        },
+        {
+          "symbol": "\\text{Labour force}",
+          "meaning": {
+            "en": "Employed plus unemployed people",
+            "hi": "काम करने वाले और बेरोज़गार लोगों का योग"
+          },
+          "unit": null
+        }
+      ],
+      "spoken": {
+        "en": "Unemployment rate equals unemployed persons divided by the labour force, times 100.",
+        "hi": "बेरोज़गारी दर बेरोज़गार व्यक्तियों को श्रम शक्ति से भाग देकर 100 से गुणा करने के बराबर है।"
+      },
+      "conditions": {
+        "en": "Labour force = everyone who is working or looking for work.",
+        "hi": "श्रम शक्ति = काम कर रहे या काम खोज रहे सभी लोग।"
+      }
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.unemployment-types:dd:07",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.unemployment-types.survey.nsso-and-plfs-origin"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "How India measures jobs",
+        "hi": "भारत नौकरियाँ कैसे मापता है"
+      },
+      "body": {
+        "en": "The NSSO was set up in 1950; in 2019 it was merged with the Central Statistics Office to form the National Statistical Office. Before PLFS, India measured jobs in five-yearly NSSO employment surveys; the last was in 2011-12. The Periodic Labour Force Survey (PLFS) was launched by the NSSO in 2017 to measure jobs more often. Since May 2025, PLFS also gives a monthly unemployment rate by current weekly status.",
+        "hi": "NSSO 1950 में बना; 2019 में इसे केंद्रीय सांख्यिकी कार्यालय के साथ मिलाकर राष्ट्रीय सांख्यिकी कार्यालय बनाया गया। PLFS से पहले भारत नौकरियाँ पाँच-वर्षीय NSSO रोज़गार सर्वेक्षणों से मापता था; अंतिम 2011-12 में हुआ। आवधिक श्रम बल सर्वेक्षण (PLFS) NSSO ने 2017 में नौकरियों को अधिक बार मापने के लिए शुरू किया। मई 2025 से PLFS वर्तमान साप्ताहिक स्थिति से मासिक बेरोज़गारी दर भी देता है।"
+      },
+      "media": "img.poverty-unemployment-hdi.unemployment-types-group"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.unemployment-types:dd:08",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.unemployment-types.survey.status-types"
+      ],
+      "depth": 3,
+      "type": "explainer",
+      "title": {
+        "en": "How India measures jobs",
+        "hi": "भारत नौकरियाँ कैसे मापता है"
+      },
+      "body": {
+        "en": "PLFS measures status in three ways: usual status over 365 days, current weekly status over 7 days, and current daily status for each day. Usual status has two parts: principal status, the main activity, and subsidiary status, work of at least 30 days. Usual status gives lower unemployment rates than current weekly status, because it looks at a whole year.",
+        "hi": "PLFS स्थिति को तीन तरह से मापता है: 365 दिनों की सामान्य स्थिति, 7 दिनों की वर्तमान साप्ताहिक स्थिति, और हर दिन की वर्तमान दैनिक स्थिति। सामान्य स्थिति के दो भाग हैं: प्रमुख स्थिति, यानी मुख्य गतिविधि, और सहायक स्थिति, कम से कम 30 दिन का काम। सामान्य स्थिति वर्तमान साप्ताहिक स्थिति से कम बेरोज़गारी दर देती है, क्योंकि यह पूरा साल देखती है।"
+      },
+      "media": "img.poverty-unemployment-hdi.unemployment-types-hook"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.unemployment-types:dd:09",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.unemployment-types.measures.labour-force-terms"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "Key rates",
+        "hi": "मुख्य दरें"
+      },
+      "body": {
+        "en": "The labour force is everyone who is working or looking for work. A person not working and not looking for work, such as a full-time student, is outside the labour force. The worker population ratio is the share of the whole population that is working.",
+        "hi": "श्रम बल में वे सभी हैं जो काम कर रहे हैं या काम ढूँढ रहे हैं। जो व्यक्ति न काम कर रहा है न काम ढूँढ रहा है, जैसे पूर्णकालिक छात्र, श्रम बल से बाहर है। श्रमिक जनसंख्या अनुपात पूरी जनसंख्या में काम कर रहे लोगों का हिस्सा है।"
+      },
+      "media": "img.poverty-unemployment-hdi.unemployment-types-prop"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.unemployment-types:dd:10",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.unemployment-types.measures.unemployment-rate"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Key rates",
+        "hi": "मुख्य दरें"
+      },
+      "body": {
+        "en": "The unemployment rate is the number of unemployed people divided by the labour force, times 100. In PLFS 2023-24, by usual status for people aged 15 and above, the unemployment rate was 3.2%. In PLFS 2023-24, the labour force participation rate was 60.1% and the worker population ratio was 58.2%.",
+        "hi": "बेरोज़गारी दर बेरोज़गार लोगों की संख्या को श्रम बल से भाग देकर 100 से गुणा करने पर मिलती है। PLFS 2023-24 में 15 वर्ष और उससे अधिक आयु के लोगों के लिए सामान्य स्थिति से बेरोज़गारी दर 3.2% थी। PLFS 2023-24 में श्रम बल भागीदारी दर 60.1% और श्रमिक जनसंख्या अनुपात 58.2% था।"
+      },
+      "media": "img.poverty-unemployment-hdi.unemployment-types-cheer"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.unemployment-types:dd:11",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.unemployment-types.types.disguised-and-seasonal"
+      ],
+      "depth": 1,
+      "type": "question",
+      "question": "q.economy.poverty-unemployment-hdi.unemployment-types.0001"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.unemployment-types:dd:12",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.unemployment-types.types.disguised-and-seasonal"
+      ],
+      "depth": 2,
+      "type": "question",
+      "question": "q.economy.poverty-unemployment-hdi.unemployment-types.0002"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.unemployment-types:dd:13",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.unemployment-types.types.disguised-and-seasonal",
+        "economy.poverty-unemployment-hdi.unemployment-types.types.structural-frictional",
+        "economy.poverty-unemployment-hdi.unemployment-types.types.cyclical"
+      ],
+      "depth": 2,
+      "type": "memory_hook",
+      "mnemonic": {
+        "en": "m.economy.poverty-unemployment-hdi.unemployment-types.types.disguised-and-seasonal.1",
+        "hi": "m.economy.poverty-unemployment-hdi.unemployment-types.types.disguised-and-seasonal.2"
+      },
+      "media": "img.poverty-unemployment-hdi.unemployment-types-worry"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.unemployment-types:dd:14",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.unemployment-types.types.disguised-and-seasonal",
+        "economy.poverty-unemployment-hdi.unemployment-types.types.structural-frictional",
+        "economy.poverty-unemployment-hdi.unemployment-types.types.cyclical",
+        "economy.poverty-unemployment-hdi.unemployment-types.measures.unemployment-rate",
+        "economy.poverty-unemployment-hdi.unemployment-types.survey.status-types"
+      ],
+      "depth": 1,
+      "type": "summary",
+      "points": [
+        {
+          "en": "Disguised: extra workers add nothing. Seasonal: work only in some months.",
+          "hi": "प्रच्छन्न: अतिरिक्त कामगार कुछ नहीं जोड़ते। मौसमी: केवल कुछ महीनों में काम।"
+        },
+        {
+          "en": "Structural: skill mismatch. Frictional: between jobs. Cyclical: slowdown.",
+          "hi": "संरचनात्मक: कौशल का बेमेल। घर्षणात्मक: नौकरियों के बीच। चक्रीय: मंदी।"
+        },
+        {
+          "en": "Unemployment rate = unemployed divided by labour force, times 100.",
+          "hi": "बेरोज़गारी दर = बेरोज़गार ÷ श्रम शक्ति × 100।"
+        },
+        {
+          "en": "PLFS 2023-24 usual status: 3.2%. Usual status is lower than weekly status.",
+          "hi": "PLFS 2023-24 सामान्य स्थिति: 3.2%। सामान्य स्थिति, साप्ताहिक स्थिति से कम होती है।"
+        }
+      ]
+    }
+  ]
+}

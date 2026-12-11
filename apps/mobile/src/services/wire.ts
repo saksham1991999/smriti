@@ -1,4 +1,4 @@
-import type { EventEnvelope, EventResponse } from '@smriti/lesson-core';
+import { toWireResponse, type EventEnvelope, type EventResponse } from '@smriti/lesson-core';
 
 /**
  * Shapes the API accepts that lesson-core and the onboarding answers do not produce directly.
@@ -7,21 +7,9 @@ import type { EventEnvelope, EventResponse } from '@smriti/lesson-core';
  */
 
 /**
- * `answer_submitted.response` on the wire is "the option ids, number or text key" (sync.md):
- * a list of keys, one key, a number or null (`ResponseKey` = `[A-Za-z0-9_.:-]{0,64}`).
- * lesson-core emits a tagged object, so it is flattened here without losing what was chosen.
+ * Envelope payloads as the API takes them: `answer_submitted.response` flattened by lesson-core's
+ * `toWireResponse` (the option ids, number or text key of sync.md).
  */
-export function toWireResponse(r: EventResponse): string[] | number | null {
-  if (r === null) return null;
-  if ('option_ids' in r) return r.option_ids;
-  if ('value' in r) return r.value;
-  if ('pairs' in r) return r.pairs.map((p) => `${p.left}:${p.right}`);
-  if ('rows' in r) return r.rows.flatMap((row) => row.columns.map((c) => `${row.row}:${c}`));
-  if ('blanks' in r) return r.blanks.map((b) => `${b.blank}:${b.key ?? ''}`);
-  return r.order;
-}
-
-/** Envelope payloads as the API takes them. */
 export function toWireEnvelope(env: EventEnvelope): EventEnvelope {
   if (env.type !== 'answer_submitted') return env;
   const p = env.payload as { response: EventResponse };

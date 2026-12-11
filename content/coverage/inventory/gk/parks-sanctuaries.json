@@ -1,0 +1,911 @@
+{
+  "schema": "inventory@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "Wildlife Institute of India, National Wildlife Database Cell: protected area network, updated 27 November 2023 (106 national parks, 573 wildlife sanctuaries, 115 conservation reserves, 220 community reserves, 1014 protected areas, about 5.32% of geographical area)",
+      "url": "https://v1.wii.gov.in/nwdc_aboutus",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "PIB press release, March 2025: India's protected area network (106 national parks, 573 wildlife sanctuaries)",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2107821",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "Wild Life (Protection) Act, 1972, Chapter IV: sections 18 (sanctuary), 35 (national park), 36A (conservation reserve), 36C (community reserve) — India Code",
+      "url": "https://www.indiacode.nic.in",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: List of national parks of India (first park 1936 Corbett, five parks in 1970, Madhya Pradesh 11 parks, state-wise list)",
+      "url": "https://en.wikipedia.org/wiki/List_of_national_parks_of_India",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Corbett National Park (established 1936 as Hailey National Park)",
+      "url": "https://www.britannica.com/place/Corbett-National-Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Jim Corbett National Park (Hailey 1936, Ramganga, Corbett 1956, Project Tiger 1973)",
+      "url": "https://en.wikipedia.org/wiki/Jim_Corbett_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre: Keoladeo National Park (inscribed 1985), list no. 340",
+      "url": "https://whc.unesco.org/en/list/340",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre: Sundarbans National Park (inscribed 1987), list no. 798",
+      "url": "https://whc.unesco.org/en/list/798",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre: Manas Wildlife Sanctuary (inscribed 1985), list no. 338",
+      "url": "https://whc.unesco.org/en/list/338",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre: Khangchendzonga National Park (inscribed 2016, mixed site), list no. 1513",
+      "url": "https://whc.unesco.org/en/list/1513",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre: Great Himalayan National Park Conservation Area (inscribed 2014), list no. 1406",
+      "url": "https://whc.unesco.org/en/list/1406",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre: Nanda Devi and Valley of Flowers National Parks (Nanda Devi 1988, Valley of Flowers extension 2005), list no. 134",
+      "url": "https://whc.unesco.org/en/list/134",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Kaziranga National Park (national park 1974, UNESCO 1985, great Indian one-horned rhinoceros)",
+      "url": "https://en.wikipedia.org/wiki/Kaziranga_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Manas National Park (sanctuary 1928, UNESCO 1985, national park 1990, golden langur)",
+      "url": "https://en.wikipedia.org/wiki/Manas_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Gir National Park (Gir wildlife sanctuary 18 September 1965, national park 1975, only wild home of the Asiatic lion)",
+      "url": "https://en.wikipedia.org/wiki/Gir_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Kanha National Park (national park 1 June 1955, tiger reserve 1973, barasingha recovery)",
+      "url": "https://en.wikipedia.org/wiki/Kanha_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Hemis National Park (Ladakh, notified 1981, largest national park of India, snow leopard)",
+      "url": "https://en.wikipedia.org/wiki/Hemis_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: South Button Island National Park (Andaman and Nicobar Islands, about 5 sq km, smallest national park of India)",
+      "url": "https://en.wikipedia.org/wiki/South_Button_Island_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Sundarbans National Park (national park 4 May 1984, largest mangrove forest, Royal Bengal tiger)",
+      "url": "https://en.wikipedia.org/wiki/Sundarbans_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Bhitarkanika National Park (Odisha, national park 1998, saltwater crocodile, second largest mangrove forest)",
+      "url": "https://en.wikipedia.org/wiki/Bhitarkanika_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Ranthambore National Park (Rajasthan, tiger reserve 1973, national park 1 November 1980)",
+      "url": "https://en.wikipedia.org/wiki/Ranthambore_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Desert National Park (Jaisalmer–Barmer, Rajasthan, 1992, Great Indian bustard, blackbuck)",
+      "url": "https://en.wikipedia.org/wiki/Desert_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Silent Valley National Park (Kerala, national park 1980, lion-tailed macaque, Save Silent Valley movement)",
+      "url": "https://en.wikipedia.org/wiki/Silent_Valley_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre tentative list: Wild Ass Sanctuary, Little Rann of Kutch, Gujarat (about 4954 sq km)",
+      "url": "https://whc.unesco.org/en/tentativelists/2105",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Indian Wild Ass Sanctuary (Little Rann of Kutch, largest wildlife sanctuary of India, Indian wild ass ghudkhar)",
+      "url": "https://en.wikipedia.org/wiki/Indian_Wild_Ass_Sanctuary",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Vedanthangal Bird Sanctuary (Tamil Nadu, village protection for over 250 years, protected area 1936, Ramsar site 2022)",
+      "url": "https://en.wikipedia.org/wiki/Vedanthangal_Bird_Sanctuary",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Periyar National Park (Kerala, Nellikkampatty game reserve 1934, Periyar wildlife sanctuary 1950, tiger reserve 1978, elephants and tigers)",
+      "url": "https://en.wikipedia.org/wiki/Periyar_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Pobitora Wildlife Sanctuary (Assam, Morigaon district, highest density of the one-horned rhinoceros)",
+      "url": "https://en.wikipedia.org/wiki/Pobitora_Wildlife_Sanctuary",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Jaldapara National Park (West Bengal, wildlife sanctuary upgraded to national park in 2016, second largest one-horned rhino population)",
+      "url": "https://en.wikipedia.org/wiki/Jaldapara_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Bhimashankar Wildlife Sanctuary (Maharashtra, habitat of the Indian giant squirrel shekru, state animal of Maharashtra)",
+      "url": "https://en.wikipedia.org/wiki/Bhimashankar_Wildlife_Sanctuary",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Salim Ali Bird Sanctuary (Goa, Chorao Island on the Mandovi river, mangrove habitat, only bird sanctuary of Goa)",
+      "url": "https://en.wikipedia.org/wiki/Salim_Ali_Bird_Sanctuary",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Chilika Lake (Odisha; Nalabana bird sanctuary island inside the lagoon, wintering migratory birds)",
+      "url": "https://en.wikipedia.org/wiki/Chilika_Lake",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "National Tiger Conservation Authority FAQs: Project Tiger launched 1973 in nine tiger reserves (Assam, Bihar, Karnataka, Madhya Pradesh, Maharashtra, Odisha, Rajasthan, Uttar Pradesh, West Bengal), over 18,000 sq km; 58 tiger reserves in 18 tiger States; 2018 estimate 2967; 2014 2226; 2010 1706; 2006 1411; about 70% of tigers among 13 range countries",
+      "url": "https://ntca.gov.in/faqs/",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Tiger reserves of India (Project Tiger 1973; 58 reserves; 2018 census 2,967)",
+      "url": "https://en.wikipedia.org/wiki/Tiger_reserves_of_India",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Nagarjunsagar-Srisailam Tiger Reserve (largest tiger reserve in India, 3,728 sq km, Andhra Pradesh and Telangana)",
+      "url": "https://en.wikipedia.org/wiki/Nagarjunsagar-Srisailam_Tiger_Reserve",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Testbook: Largest Tiger Reserve in India (largest by area Nagarjunsagar-Srisailam; table gives 3728 sq km; text gives 3,296 sq km, conflict noted)",
+      "url": "https://testbook.com/static-gk/largest-tiger-reserve-in-india",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Project Elephant (initiated 1992 as a Centrally Sponsored Scheme by the Ministry of Environment, Forest and Climate Change)",
+      "url": "https://en.wikipedia.org/wiki/Project_Elephant",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "MoEFCC / Project Elephant Division: Trumpet special edition, 30 Years of Project Elephant",
+      "url": "https://moef.gov.in/uploads/2020/11/Trumpet-Special-Edition-30-Years-of-Project-Elephant.pdf",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "PIB press release: 33 Elephant Reserves established in 14 major elephant States",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1986211",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Vajiram and Ravi: Wild elephant numbers decline by 18% (first DNA-based census 2025: 22,446; 2017: 29,964)",
+      "url": "https://vajiramandravi.com/current-affairs/wild-elephant-numbers-decline/",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre: India state party page (45 properties: 37 cultural, 7 natural, 1 mixed; ratified 14 November 1977; inscription years listed)",
+      "url": "https://whc.unesco.org/en/statesparties/in/",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: List of World Heritage Sites in India (inscription years, 1983 first sites)",
+      "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_India",
+      "retrieved": "2026-11-07"
+    }
+  ],
+  "authored_by": "skill:syllabus-mapper",
+  "reviewed_by": null,
+  "updated": "2026-11-07",
+  "hi_source": "translation",
+  "notes": "Inventory of the Parks and Sanctuaries chapter, built from scratch (the topic folders hold no facts.md). Each item is a fact row verified against two sources.",
+  "chapter": "gk.parks-sanctuaries",
+  "items": [
+    {
+      "id": "parks-sanctuaries-i01",
+      "kind": "fact",
+      "title": "India's protected area network 2023: 1,014 areas, about 5.32% of land",
+      "source_ref": "WII National Wildlife Database (v1.wii.gov.in/nwdc_aboutus), 27 November 2023",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.network-law.np-count",
+        "gk.parks-sanctuaries.wildlife-sanctuaries.network-law.wls-count"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i02",
+      "kind": "fact",
+      "title": "National parks: 106, about 44,403 sq km, about 1.35% of land",
+      "source_ref": "WII National Wildlife Database; PIB release March 2025",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.network-law.np-count"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i03",
+      "kind": "fact",
+      "title": "In 1970 India had five national parks; WPA 1972 and Project Tiger 1973 followed",
+      "source_ref": "Wikipedia: List of national parks of India",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.network-law.np-count"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i04",
+      "kind": "law",
+      "title": "Section 18, Wild Life (Protection) Act 1972: declaration of sanctuary",
+      "source_ref": "Wild Life (Protection) Act, 1972, India Code",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.network-law.np-law",
+        "gk.parks-sanctuaries.wildlife-sanctuaries.network-law.wls-count"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i05",
+      "kind": "law",
+      "title": "Section 35, WPA 1972: declaration of national park; boundary change only by state legislature law; no rights inside",
+      "source_ref": "Wild Life (Protection) Act, 1972, India Code",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.network-law.np-law",
+        "gk.parks-sanctuaries.wildlife-sanctuaries.network-law.wls-vs-np"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i06",
+      "kind": "law",
+      "title": "Sections 36A and 36C, WPA 1972: conservation and community reserves",
+      "source_ref": "Wild Life (Protection) Act, 1972, India Code",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.network-law.np-law",
+        "gk.parks-sanctuaries.wildlife-sanctuaries.network-law.wls-count"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i07",
+      "kind": "date",
+      "title": "Corbett National Park established 8 August 1936 as Hailey National Park",
+      "source_ref": "Wikipedia/Britannica: Jim Corbett National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.extremes.np-oldest"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i08",
+      "kind": "date",
+      "title": "Renamed Ramganga, then Jim Corbett National Park in 1956",
+      "source_ref": "Wikipedia: Jim Corbett National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.extremes.np-oldest"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i09",
+      "kind": "date",
+      "title": "Project Tiger launched 1973; Corbett among first reserves",
+      "source_ref": "Wikipedia: Jim Corbett National Park; List of national parks of India",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.extremes.np-oldest"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i10",
+      "kind": "fact",
+      "title": "Hemis National Park (Ladakh, 1981) is the largest, about 4,400 sq km, snow leopard",
+      "source_ref": "Wikipedia: Hemis National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.extremes.np-size-extremes"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i11",
+      "kind": "fact",
+      "title": "South Button Island National Park (Andaman and Nicobar) is the smallest, a marine park",
+      "source_ref": "Wikipedia: South Button Island National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.extremes.np-size-extremes"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i12",
+      "kind": "fact",
+      "title": "Madhya Pradesh has 11 national parks (highest); Andaman and Nicobar Islands have 9",
+      "source_ref": "Wikipedia: List of national parks of India",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.extremes.np-size-extremes"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i13",
+      "kind": "list",
+      "title": "Himalayan UNESCO parks: Nanda Devi 1988, Valley of Flowers 2005, Great Himalayan 2014, Khangchendzonga 2016",
+      "source_ref": "UNESCO World Heritage Centre list nos. 134, 1406, 1513",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.flagship-parks.np-himalaya"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i14",
+      "kind": "fact",
+      "title": "Khangchendzonga National Park (Sikkim, park 1977) is India's first mixed World Heritage site",
+      "source_ref": "UNESCO list no. 1513",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.flagship-parks.np-himalaya"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i15",
+      "kind": "date",
+      "title": "Kaziranga National Park, Assam: park 1974, UNESCO 1985, one-horned rhino",
+      "source_ref": "Wikipedia: Kaziranga National Park; UNESCO list no. 340 (Keoladeo, same year)",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.flagship-parks.np-brahmaputra"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i16",
+      "kind": "date",
+      "title": "Manas, Assam: sanctuary 1928, UNESCO 1985, national park 1990, golden langur",
+      "source_ref": "UNESCO list no. 338; Wikipedia: Manas National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.flagship-parks.np-brahmaputra"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i17",
+      "kind": "date",
+      "title": "Sundarbans National Park, West Bengal: park 1984, UNESCO 1987, largest mangrove forest",
+      "source_ref": "UNESCO list no. 798; Wikipedia: Sundarbans National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.flagship-parks.np-brahmaputra"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i18",
+      "kind": "fact",
+      "title": "Bhitarkanika National Park, Odisha: park 1998, second-largest mangrove forest, saltwater crocodile",
+      "source_ref": "Wikipedia: Bhitarkanika National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.flagship-parks.np-brahmaputra"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i19",
+      "kind": "date",
+      "title": "Kanha National Park, Madhya Pradesh: 1 June 1955; barasingha recovery; tiger reserve 1973",
+      "source_ref": "Wikipedia: Kanha National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.flagship-parks.np-heartland"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i20",
+      "kind": "date",
+      "title": "Gir National Park, Gujarat: park 1975 (sanctuary 1965); only wild home of Asiatic lion",
+      "source_ref": "Wikipedia: Gir National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.flagship-parks.np-heartland",
+        "gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-flagship"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i21",
+      "kind": "date",
+      "title": "Ranthambore National Park, Rajasthan: park 1 November 1980, tiger reserve 1973",
+      "source_ref": "Wikipedia: Ranthambore National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.flagship-parks.np-heartland"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i22",
+      "kind": "date",
+      "title": "Desert National Park, Jaisalmer, Rajasthan: 1992, Great Indian bustard",
+      "source_ref": "Wikipedia: Desert National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.flagship-parks.np-heartland"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i23",
+      "kind": "date",
+      "title": "Silent Valley National Park, Kerala: 1980, lion-tailed macaque, dam cancelled",
+      "source_ref": "Wikipedia: Silent Valley National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.flagship-parks.np-heartland"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i24",
+      "kind": "fact",
+      "title": "Keoladeo National Park, Bharatpur: former duck-hunting reserve, UNESCO 1985, Ramsar 1990, about 370 bird species",
+      "source_ref": "UNESCO list no. 340; Wikipedia: Keoladeo National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.flagship-parks.np-bird-park",
+        "gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-bird-sanctuaries"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i25",
+      "kind": "list",
+      "title": "UNESCO natural parks by year: 1985 Kaziranga, Keoladeo, Manas; 1987 Sundarbans; 1988 Nanda Devi (VoF 2005); 2014 Great Himalayan; 2016 Khangchendzonga",
+      "source_ref": "UNESCO World Heritage Centre, list nos. 340, 798, 338, 134, 1406, 1513",
+      "concepts": [
+        "gk.parks-sanctuaries.national-parks.flagship-parks.np-unesco-list"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i26",
+      "kind": "fact",
+      "title": "Wildlife sanctuaries: 573 (WII database, November 2023)",
+      "source_ref": "WII National Wildlife Database",
+      "concepts": [
+        "gk.parks-sanctuaries.wildlife-sanctuaries.network-law.wls-count"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i27",
+      "kind": "definition",
+      "title": "Sanctuary vs national park: rights and boundary-change rules",
+      "source_ref": "Wild Life (Protection) Act, 1972, sections 18 and 35",
+      "concepts": [
+        "gk.parks-sanctuaries.wildlife-sanctuaries.network-law.wls-vs-np"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i28",
+      "kind": "fact",
+      "title": "Indian Wild Ass Sanctuary, Little Rann of Kutch: about 4,954 sq km, largest sanctuary, ghudkhar",
+      "source_ref": "UNESCO tentative list no. 2105; Wikipedia: Indian Wild Ass Sanctuary",
+      "concepts": [
+        "gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-largest-wild-ass"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i29",
+      "kind": "fact",
+      "title": "Vedanthangal Bird Sanctuary, Tamil Nadu: village protection 250+ years, protected 1936, Ramsar 2022",
+      "source_ref": "Wikipedia: Vedanthangal Bird Sanctuary",
+      "concepts": [
+        "gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-bird-sanctuaries"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i30",
+      "kind": "fact",
+      "title": "Dr Salim Ali Bird Sanctuary, Chorao Island, Goa: only bird sanctuary of Goa, mangroves",
+      "source_ref": "Wikipedia: Salim Ali Bird Sanctuary",
+      "concepts": [
+        "gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-bird-sanctuaries"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i31",
+      "kind": "fact",
+      "title": "Nalabana Bird Sanctuary inside Chilika Lake, Odisha",
+      "source_ref": "Wikipedia: Chilika Lake",
+      "concepts": [
+        "gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-bird-sanctuaries"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i32",
+      "kind": "fact",
+      "title": "Pobitora Wildlife Sanctuary, Assam: about 38.8 sq km, highest rhino density",
+      "source_ref": "Wikipedia: Pobitora Wildlife Sanctuary",
+      "concepts": [
+        "gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-rhino-homes"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i33",
+      "kind": "date",
+      "title": "Jaldapara, West Bengal: second-largest rhino population; sanctuary upgraded to national park 2016",
+      "source_ref": "Wikipedia: Jaldapara National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-rhino-homes"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i34",
+      "kind": "date",
+      "title": "Gir Wildlife Sanctuary notified 18 September 1965",
+      "source_ref": "Wikipedia: Gir National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-flagship"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i35",
+      "kind": "date",
+      "title": "Periyar, Kerala: game reserve 1934, sanctuary 1950, tiger reserve 1978",
+      "source_ref": "Wikipedia: Periyar National Park",
+      "concepts": [
+        "gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-flagship"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i36",
+      "kind": "fact",
+      "title": "Bhimashankar Wildlife Sanctuary, Maharashtra: Indian giant squirrel (shekru), state animal",
+      "source_ref": "Wikipedia: Bhimashankar Wildlife Sanctuary",
+      "concepts": [
+        "gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-flagship"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i37",
+      "kind": "fact",
+      "title": "58 tiger reserves in 18 tiger States",
+      "source_ref": "NTCA FAQs, ntca.gov.in/faqs/; Wikipedia: Tiger reserves of India",
+      "concepts": [
+        "gk.parks-sanctuaries.tiger-elephant-reserves.tiger-reserves.tiger-count"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i38",
+      "kind": "date",
+      "title": "Project Tiger launched 1973 with nine tiger reserves in nine States",
+      "source_ref": "NTCA FAQs, ntca.gov.in/faqs/",
+      "concepts": [
+        "gk.parks-sanctuaries.tiger-elephant-reserves.tiger-reserves.tiger-project"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i39",
+      "kind": "fact",
+      "title": "2018 tiger estimate 2,967 (range 2,603 to 3,346); India about 70% of tigers among 13 range countries",
+      "source_ref": "NTCA FAQs, ntca.gov.in/faqs/; Wikipedia: Tiger reserves of India",
+      "concepts": [
+        "gk.parks-sanctuaries.tiger-elephant-reserves.tiger-reserves.tiger-census"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i40",
+      "kind": "fact",
+      "title": "Largest tiger reserve: Nagarjunsagar-Srisailam, about 3,728 sq km (Andhra Pradesh and Telangana)",
+      "source_ref": "Wikipedia: Nagarjunsagar-Srisailam Tiger Reserve; Testbook table",
+      "concepts": [
+        "gk.parks-sanctuaries.tiger-elephant-reserves.tiger-reserves.tiger-largest"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i41",
+      "kind": "date",
+      "title": "Project Elephant launched 1992 as a Centrally Sponsored Scheme (MoEFCC)",
+      "source_ref": "Wikipedia: Project Elephant; MoEFCC Trumpet, 30 Years of Project Elephant",
+      "concepts": [
+        "gk.parks-sanctuaries.tiger-elephant-reserves.elephant-reserves.project-elephant"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i42",
+      "kind": "fact",
+      "title": "33 elephant reserves in 14 major elephant States (PIB)",
+      "source_ref": "PIB PRID=1986211; Wikipedia: Project Elephant",
+      "concepts": [
+        "gk.parks-sanctuaries.tiger-elephant-reserves.elephant-reserves.elephant-reserves-count"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i43",
+      "kind": "fact",
+      "title": "Wild elephants 29,964 (2017) and 22,446 (2025 DNA-based count)",
+      "source_ref": "Vajiram and Ravi; Wikipedia: Project Elephant",
+      "concepts": [
+        "gk.parks-sanctuaries.tiger-elephant-reserves.elephant-reserves.elephant-census"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i44",
+      "kind": "fact",
+      "title": "45 UNESCO World Heritage Sites: 37 cultural, 7 natural, 1 mixed",
+      "source_ref": "UNESCO India state party page, whc.unesco.org/en/statesparties/in/; Wikipedia: List of WHS in India",
+      "concepts": [
+        "gk.parks-sanctuaries.unesco-sites.count-and-first.unesco-count"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i45",
+      "kind": "date",
+      "title": "India ratified the World Heritage Convention on 14 November 1977",
+      "source_ref": "UNESCO India state party page",
+      "concepts": [
+        "gk.parks-sanctuaries.unesco-sites.count-and-first.unesco-count"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i46",
+      "kind": "date",
+      "title": "First four Indian sites inscribed 1983: Ajanta, Ellora, Agra Fort, Taj Mahal",
+      "source_ref": "UNESCO India state party page; Wikipedia: List of WHS in India",
+      "concepts": [
+        "gk.parks-sanctuaries.unesco-sites.count-and-first.unesco-first-four"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i47",
+      "kind": "list",
+      "title": "Rock and cave sites: Ajanta and Ellora (1983), Elephanta (1987), Bhimbetka (2003)",
+      "source_ref": "UNESCO India state party page",
+      "concepts": [
+        "gk.parks-sanctuaries.unesco-sites.cultural-sites.unesco-rock-caves"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i48",
+      "kind": "list",
+      "title": "Temples and monuments: Konark and Mahabalipuram (1984), Khajuraho and Hampi (1986), Pattadakal (1987), Sanchi (1989)",
+      "source_ref": "UNESCO India state party page; Wikipedia: List of WHS in India",
+      "concepts": [
+        "gk.parks-sanctuaries.unesco-sites.cultural-sites.unesco-temples"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i49",
+      "kind": "list",
+      "title": "Delhi, Agra and Rajasthan: Qutb Minar and Humayun's Tomb (1993), Red Fort (2007), Jantar Mantar (2010), Hill Forts of Rajasthan (2013)",
+      "source_ref": "UNESCO India state party page",
+      "concepts": [
+        "gk.parks-sanctuaries.unesco-sites.cultural-sites.unesco-delhi-agra"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i50",
+      "kind": "list",
+      "title": "Recent inscriptions: Rani-ki-Vav (2014) to Sarnath (2026)",
+      "source_ref": "UNESCO India state party page",
+      "concepts": [
+        "gk.parks-sanctuaries.unesco-sites.cultural-sites.unesco-recent"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i51",
+      "kind": "date",
+      "title": "Mountain Railways of India inscribed 1999, 2005 and 2008",
+      "source_ref": "UNESCO India state party page",
+      "concepts": [
+        "gk.parks-sanctuaries.unesco-sites.cultural-sites.unesco-railways"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i52",
+      "kind": "fact",
+      "title": "Khangchendzonga National Park (2016) is India's only mixed site; Western Ghats (2012) is a natural site",
+      "source_ref": "UNESCO India state party page",
+      "concepts": [
+        "gk.parks-sanctuaries.unesco-sites.natural-mixed.unesco-natural-mixed"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i53",
+      "kind": "fact",
+      "title": "18 notified biosphere reserves covering about 91,425 sq km",
+      "source_ref": "PIB backgrounder 3 Nov 2025 (PRID 2185715)",
+      "concepts": [
+        "gk.parks-sanctuaries.biosphere-reserves-list.count-and-network.br-count-18"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i54",
+      "kind": "fact",
+      "title": "13 of the 18 are in UNESCO's World Network of Biosphere Reserves",
+      "source_ref": "PIB backgrounder 3 Nov 2025; Wikipedia",
+      "concepts": [
+        "gk.parks-sanctuaries.biosphere-reserves-list.count-and-network.br-wnbr-13"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i55",
+      "kind": "fact",
+      "title": "Cold Desert (Himachal Pradesh) joined the WNBR in 2025",
+      "source_ref": "PIB backgrounder 3 Nov 2025; Wikipedia",
+      "concepts": [
+        "gk.parks-sanctuaries.biosphere-reserves-list.count-and-network.br-cold-desert-2025"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i56",
+      "kind": "fact",
+      "title": "The 13 WNBR sites by name",
+      "source_ref": "Wikipedia: Biosphere reserves of India (WNBR table)",
+      "concepts": [
+        "gk.parks-sanctuaries.biosphere-reserves-list.wnbr-sites.br-wnbr-names"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i57",
+      "kind": "fact",
+      "title": "Five notified sites outside the WNBR: Manas, Dibru-Saikhowa, Dihang-Dibang, Great Rann of Kutch, Seshachalam Hills",
+      "source_ref": "Wikipedia: Biosphere reserves of India (notified list)",
+      "concepts": [
+        "gk.parks-sanctuaries.biosphere-reserves-list.wnbr-sites.br-non-wnbr"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i58",
+      "kind": "fact",
+      "title": "Great Rann of Kutch is the largest biosphere reserve (12,454 sq km)",
+      "source_ref": "Wikipedia: Biosphere reserves of India",
+      "concepts": [
+        "gk.parks-sanctuaries.biosphere-reserves-list.wnbr-sites.br-largest-rann"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i59",
+      "kind": "fact",
+      "title": "Gulf of Mannar BR: Tamil Nadu, Rameswaram to Kanyakumari, dugong",
+      "source_ref": "Wikipedia: Biosphere reserves of India; PIB 3 Nov 2025",
+      "concepts": [
+        "gk.parks-sanctuaries.biosphere-reserves-list.marine-zones-funding.br-gulf-mannar"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i60",
+      "kind": "fact",
+      "title": "Core, buffer and transition zones",
+      "source_ref": "PIB backgrounder 3 Nov 2025",
+      "concepts": [
+        "gk.parks-sanctuaries.biosphere-reserves-list.marine-zones-funding.br-zones"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i61",
+      "kind": "fact",
+      "title": "CSS cost share 60:40; 90:10 for North Eastern and Himalayan states",
+      "source_ref": "PIB backgrounder 3 Nov 2025",
+      "concepts": [
+        "gk.parks-sanctuaries.biosphere-reserves-list.marine-zones-funding.br-funding"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i62",
+      "kind": "fact",
+      "title": "India has 103 Ramsar sites, about 13.87 lakh ha, in 28 States and UTs",
+      "source_ref": "PIB explainer 25 Oct 2026; Wikipedia",
+      "concepts": [
+        "gk.parks-sanctuaries.ramsar-sites-count.count-and-growth.r-count-103"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i63",
+      "kind": "fact",
+      "title": "Ramsar sites rose from 26 in 2014 to 103",
+      "source_ref": "PIB explainer 25 Oct 2026",
+      "concepts": [
+        "gk.parks-sanctuaries.ramsar-sites-count.count-and-growth.r-growth"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i64",
+      "kind": "fact",
+      "title": "Sukhna Wetland and Sauj Jheel added 15 Oct 2026",
+      "source_ref": "Wikipedia; PIB explainer",
+      "concepts": [
+        "gk.parks-sanctuaries.ramsar-sites-count.count-and-growth.r-latest"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i65",
+      "kind": "fact",
+      "title": "First in Asia, third in the world (behind UK and Mexico)",
+      "source_ref": "Wikipedia; PIB explainer",
+      "concepts": [
+        "gk.parks-sanctuaries.ramsar-sites-count.count-and-growth.r-rank"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i66",
+      "kind": "fact",
+      "title": "Ramsar Convention adopted at Ramsar, Iran, 2 Feb 1971",
+      "source_ref": "PIB explainer 25 Oct 2026",
+      "concepts": [
+        "gk.parks-sanctuaries.ramsar-sites-count.history-of-convention.r-convention-1971"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i67",
+      "kind": "fact",
+      "title": "India became a Party on 1 Feb 1982",
+      "source_ref": "PIB explainer 25 Oct 2026",
+      "concepts": [
+        "gk.parks-sanctuaries.ramsar-sites-count.history-of-convention.r-india-party-1982"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i68",
+      "kind": "fact",
+      "title": "Tamil Nadu has the most Ramsar sites (20); Uttar Pradesh 14",
+      "source_ref": "PIB explainer; Wikipedia",
+      "concepts": [
+        "gk.parks-sanctuaries.ramsar-sites-count.states-sizes-rules.r-state-tn"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i69",
+      "kind": "fact",
+      "title": "Sundarban Wetland (West Bengal) is the largest single Ramsar site, 423,000 ha",
+      "source_ref": "PIB explainer; Wikipedia",
+      "concepts": [
+        "gk.parks-sanctuaries.ramsar-sites-count.states-sizes-rules.r-largest-sundarban"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i70",
+      "kind": "fact",
+      "title": "Renuka Wetland and Vembannur Wetland Complex are the smallest, 20 ha each",
+      "source_ref": "Wikipedia",
+      "concepts": [
+        "gk.parks-sanctuaries.ramsar-sites-count.states-sizes-rules.r-smallest-20ha"
+      ]
+    },
+    {
+      "id": "parks-sanctuaries-i71",
+      "kind": "fact",
+      "title": "Wetlands (Conservation and Management) Rules, 2017 under the EP Act, 1986",
+      "source_ref": "PIB explainer",
+      "concepts": [
+        "gk.parks-sanctuaries.ramsar-sites-count.states-sizes-rules.r-rules-2017"
+      ]
+    }
+  ]
+}

@@ -136,7 +136,7 @@ function CalibrationTable({ bars: list }: { bars: Bar[] }) {
       </thead>
       <tbody>
         {list.map((b) => (
-          <tr key={b.level} className="border-t border-hairline">
+          <tr key={b.level} className="border-t border-line">
             <th scope="row" className="py-2 text-start font-normal">{t(LEVEL_KEY[b.level])}</th>
             <td className="py-2 text-end tabular-nums">{b.pct === null ? "–" : `${b.pct}%`}</td>
             <td className="py-2 text-end tabular-nums">{b.answers}</td>

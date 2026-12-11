@@ -25,12 +25,21 @@ METRICS: dict[str, str] = {
 }
 
 
+def as_rule(raw: object) -> dict[str, Any]:
+    """A badge's rule as a mapping. A malformed rule is no rule, so it never matches."""
+    return raw if isinstance(raw, dict) else {}
+
+
 def rule_met(rule: dict[str, Any], metrics: dict[str, int]) -> bool:
     metric = rule.get("metric")
     threshold = rule.get("gte")
-    if metric not in METRICS or not isinstance(threshold, int | float):
+    if (
+        not isinstance(metric, str)
+        or metric not in METRICS
+        or not isinstance(threshold, int | float)
+    ):
         return False
-    return metrics.get(str(metric), 0) >= threshold
+    return metrics.get(metric, 0) >= threshold
 
 
 async def award_badges(session: AsyncSession, user_id: uuid.UUID) -> list[str]:
@@ -46,12 +55,12 @@ async def award_badges(session: AsyncSession, user_id: uuid.UUID) -> list[str]:
     ).all()
     if not pending:
         return []
-    needed = {str(dict(r.rule).get("metric")) for r in pending} & set(METRICS)
+    needed = {str(as_rule(r.rule).get("metric")) for r in pending} & set(METRICS)
     metrics: dict[str, int] = {}
     for name in needed:
         value = (await session.execute(text(METRICS[name]), {"u": user_id})).scalar_one_or_none()
         metrics[name] = int(value or 0)
-    earned = [r.id for r in pending if rule_met(dict(r.rule), metrics)]
+    earned = [r.id for r in pending if rule_met(as_rule(r.rule), metrics)]
     for badge_id in earned:
         await session.execute(
             text(

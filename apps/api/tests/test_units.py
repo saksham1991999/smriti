@@ -14,6 +14,7 @@ from smriti_api.core.errors import ApiError
 from smriti_api.core.idempotency import body_fingerprint, validate_key
 from smriti_api.core.pagination import clamp_limit, decode_cursor, encode_cursor, page_from_rows
 from smriti_api.schemas.sync import PetNamed
+from smriti_api.services.badges import as_rule, rule_met
 from smriti_api.services.flags import FlagContext, FlagRow, evaluate, parse_version
 from smriti_api.services.srs import (
     TS_FSRS_DEFAULT_RETENTION,
@@ -130,6 +131,15 @@ def test_flag_rules_first_match_wins() -> None:
 def test_parse_version() -> None:
     assert parse_version("1.10.2-beta") == (1, 10, 2)
     assert parse_version(None) == ()
+
+
+def test_badge_rules_ignore_malformed_config() -> None:
+    metrics = {"xp_total": 10}
+    assert rule_met({"metric": "xp_total", "gte": 5}, metrics)
+    assert not rule_met({"metric": ["xp_total"], "gte": 5}, metrics)
+    assert not rule_met({"gte": 5}, metrics)
+    assert as_rule(["xp_total"]) == {}
+    assert as_rule({"metric": "xp_total"}) == {"metric": "xp_total"}
 
 
 # --- pagination and idempotency ----------------------------------------------------------------

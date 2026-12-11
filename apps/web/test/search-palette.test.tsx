@@ -177,6 +177,31 @@ describe("the search palette (HOME-05)", () => {
     expect(performed()[0]?.[1]).toMatchObject({ result_count: 1 });
   });
 
+  it("keeps the keyboard selection on its row when a result arrives above it", async () => {
+    const h = harness({
+      userId: "u1",
+      gated: true,
+      decks: [
+        { id: "d1", title: "Osmosis deck", deleted_at: null },
+        { id: "d2", title: "Osmosis deck two", deleted_at: null },
+      ],
+      pyqHits: [{ ref_kind: "pyq", ref_id: "x1", title: "Osmosis law", session_label: "2024", body: "" }],
+    });
+    const view = render(<SearchPalette />, { wrapper: h.wrap });
+    await userEvent.type(view.getByTestId("search-input"), "Osmosis");
+    await view.findByTestId("search-hit-deck:d1");
+    await view.findByTestId("search-hit-deck:d2");
+    await userEvent.keyboard("{ArrowDown}");
+    const selected = () =>
+      view.container.querySelector('[aria-selected="true"] [data-testid^="search-hit-"]')?.getAttribute("data-testid");
+    const before = selected();
+    expect(before).toMatch(/^search-hit-deck:d[12]$/);
+    await waitFor(() => expect(h.gate.release).toBeDefined());
+    await act(async () => h.gate.release?.());
+    await view.findByTestId("search-hit-pyq:x1");
+    expect(selected()).toBe(before);
+  });
+
   it("shows the no-results state when no manifest is published", async () => {
     const saved = catalog.data;
     catalog.data = null as never;

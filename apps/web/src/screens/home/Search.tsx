@@ -138,7 +138,7 @@ export function SearchPalette() {
   const [debounced, setDebounced] = useState("");
   const [scope, setScope] = useState<Scope>("all");
   const [recent, setRecent] = useState(readRecent);
-  const [active, setActive] = useState(0);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const trackedQuery = useRef("");
   const input = useRef<HTMLInputElement>(null);
   const maxRecent = s.flags.get("search.recent_max");
@@ -237,10 +237,12 @@ export function SearchPalette() {
   };
   const views = groupRows.map((g) => ({ ...g, rows: g.rows.map((r): View => ({ ...r, ...present(r) })) }));
   const flat = views.flatMap((g) => g.rows);
+  // Follow the selected row by id, so a result that arrives above it does not move the highlight.
+  const activeIndex = Math.max(0, flat.findIndex((r) => r.id === activeId));
 
   // Reset the keyboard selection only when the query or scope changes, not on each result update.
   useEffect(() => {
-    setActive(0);
+    setActiveId(null);
   }, [debounced, scope]);
 
   useEffect(() => {
@@ -275,13 +277,13 @@ export function SearchPalette() {
     if (e.key === "Escape") close();
     else if (e.key === "ArrowDown") {
       e.preventDefault();
-      setActive((a) => Math.min(flat.length - 1, a + 1));
+      setActiveId(flat[Math.min(flat.length - 1, activeIndex + 1)]?.id ?? null);
     } else if (e.key === "ArrowUp") {
       e.preventDefault();
-      setActive((a) => Math.max(0, a - 1));
-    } else if (e.key === "Enter" && flat[active]) {
+      setActiveId(flat[Math.max(0, activeIndex - 1)]?.id ?? null);
+    } else if (e.key === "Enter" && flat[activeIndex]) {
       e.preventDefault();
-      open(flat[active], active);
+      open(flat[activeIndex], activeIndex);
     }
   };
 
@@ -432,12 +434,12 @@ export function SearchPalette() {
                     {list.map((h) => {
                       const i = flat.indexOf(h);
                       return (
-                        <li key={h.id} role="option" aria-selected={i === active}>
+                        <li key={h.id} role="option" aria-selected={i === activeIndex}>
                           <button
                             type="button"
                             onClick={() => open(h, i)}
-                            onMouseEnter={() => setActive(i)}
-                            className={`flex w-full items-center gap-3 rounded-md px-2 py-2 text-left focus-visible:outline-[3px] focus-visible:outline-primary ${i === active ? "bg-primary-tint" : ""}`}
+                            onMouseEnter={() => setActiveId(h.id)}
+                            className={`flex w-full items-center gap-3 rounded-md px-2 py-2 text-left focus-visible:outline-[3px] focus-visible:outline-primary ${i === activeIndex ? "bg-primary-tint" : ""}`}
                             data-testid={`search-hit-${h.id}`}
                           >
                             <Icon name={h.icon} color="primary" />

@@ -59,7 +59,7 @@ export function SubjectScreen() {
         {shown.length === 0 && (
           <EmptyState
             illustration="ui-search-empty"
-            text={t("learn:LRN-01.empty_filter")}
+            text={t(filter === "all" ? "learn:LRN-01.empty_subject" : "learn:LRN-01.empty_filter")}
             action={filter === "all" ? { label: t("ui:common.back"), onPress: back } : { label: t("learn:LRN-01.filters.1"), onPress: () => setFilter("all") }}
             testID="subject-empty"
           />

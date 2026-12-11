@@ -528,6 +528,7 @@ The little learner break screen moved to **SET-19 "Time's up"** (me+money), whic
 | PYQ chip | {n} PYQs | {n} PYQ |
 | Overflow | Download subject · Subject mind map · Find my level | पूरा विषय डाउनलोड करें · विषय का माइंड मैप · अपना लेवल जानें |
 | Empty filter | Nothing here yet. Try "All". | अभी यहाँ कुछ नहीं। "सभी" देखें। |
+| Empty subject | No chapters here yet. | अभी यहाँ कोई अध्याय नहीं। |
 | Weak filter empty | No weak chapters right now. Nice! | अभी कोई कमज़ोर अध्याय नहीं। बढ़िया! |
 | Ring a11y | {percent}% done | {percent}% पूरा |
 

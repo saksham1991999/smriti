@@ -80,6 +80,15 @@ test('an approval that lands under another screen does not return until focus', 
   });
   expect(back).not.toHaveBeenCalled();
   expect(replace).not.toHaveBeenCalled();
+  back.mockRestore();
+  await act(async () => {
+    router.back();
+  });
+  const returned = jest.spyOn(router, 'back').mockImplementation(() => undefined);
+  await act(async () => {
+    jest.advanceTimersByTime(1_500);
+  });
+  expect(returned).toHaveBeenCalled();
 });
 
 test('an approved ask does not navigate when the screen unmounts before the return', async () => {

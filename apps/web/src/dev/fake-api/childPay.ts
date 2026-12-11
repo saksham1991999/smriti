@@ -78,9 +78,10 @@ export function createChildPayHandlers(o: { url: (p: string) => string; now: () 
     // The local test approve step (rzp_test_fake) plays Razorpay's activation webhook; the next view grants Pro.
     http.post(o.url("/v1/dev/billing/approve"), async ({ request }) => {
       const body = (await request.json()) as { link_token?: string; subscription_id?: string };
+      if (!body.subscription_id || body.subscription_id.length < 3) return o.problem(422, "validation_error");
       const found = lookup(body.link_token);
       if (!found?.link.startedAt) return o.problem(404, "not_found");
-      if (!body.subscription_id || body.subscription_id !== found.link.subscriptionId) return o.problem(404, "subscription_not_found");
+      if (body.subscription_id !== found.link.subscriptionId) return o.problem(404, "subscription_not_found");
       found.link.approved = true;
       o.save();
       return HttpResponse.json({});

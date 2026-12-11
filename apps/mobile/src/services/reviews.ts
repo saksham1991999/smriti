@@ -45,6 +45,8 @@ const STATS_KEY = (day: string) => `review-stats:${day}`;
 const HISTORY_KEY = 'review-history';
 const PLAN_KEY = 'comeback-plan';
 const DAY = 86_400_000;
+/** A gap this long makes the comeback's first session short (comeback.ts, A44). */
+const LONG_BREAK_DAYS = 30;
 
 interface DayStats {
   reviewed: number;
@@ -263,9 +265,13 @@ export class Reviews {
     const h = await this.history();
     const active = Object.values(h).filter((n) => n > 0).slice(-14);
     if (!shouldOfferComeback(q.dueTotal, active, this.config.comeback)) return null;
-    const lastDay = Object.keys(h).sort().pop();
-    const daysAway = lastDay ? Math.max(0, Math.round((this.app.now() - Date.parse(`${lastDay}T00:00:00Z`)) / DAY)) : 0;
-    return { plan: await this.buildPlan(), daysAway };
+    return { plan: await this.buildPlan(), daysAway: await this.daysAway() };
+  }
+
+  /** Whole days since the last active day; 0 with no history. */
+  private async daysAway(): Promise<number> {
+    const lastDay = Object.keys(await this.history()).sort().pop();
+    return lastDay ? Math.max(0, Math.round((this.app.now() - Date.parse(`${lastDay}T00:00:00Z`)) / DAY)) : 0;
   }
 
   async buildPlan(chosenDays?: number): Promise<ComebackPlan> {
@@ -273,6 +279,7 @@ export class Reviews {
     const all = await this.cards();
     const backlog = all.filter((c) => !c.suspended && Date.parse(c.due_at) <= now);
     const s = await this.stats();
+    const longBreak = (await this.daysAway()) >= LONG_BREAK_DAYS;
     return buildComebackPlan({
       backlog,
       now,
@@ -282,7 +289,7 @@ export class Reviews {
       secondsPerCard: secondsPerCard(s.durations, this.config.comeback),
       isCore: () => false,
       ...(chosenDays ? { chosenDays } : {}),
-      longBreak: false,
+      longBreak,
       config: this.config.comeback,
     });
   }

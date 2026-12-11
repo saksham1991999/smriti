@@ -130,3 +130,18 @@ test('the widget counts the review queue, not every card due today', async () =>
   expect((await widgetData(app)).dueCards).toBe(1);
   app.stop();
 });
+
+test('a return after 30 days gets a short first comeback session', async () => {
+  const { app, clock } = createTestApp();
+  await app.boot();
+  await app.ensureSession();
+  const s = new SrsScheduler({ enableFuzz: false });
+  const now = clock.now;
+  const due = { ...s.newCard('c:fx.chapter-a.topic-a:dd:01', now - 86_400_000), state: 2 as const, stability: 3, difficulty: 5, reps: 3, due_at: new Date(now - 86_400_000).toISOString(), last_review_at: new Date(now - 4 * 86_400_000).toISOString() };
+  await app.deps.stores.storage.srs_cards.putMany([due]);
+  // The last active day was 35 days ago (2026-09-25 in the test clock's zone).
+  await app.deps.stores.kv.set('review-history', JSON.stringify({ '2026-09-25': 12 }));
+  const plan = await new Reviews(app).buildPlan();
+  expect(plan.firstSession).toEqual(['c:fx.chapter-a.topic-a:dd:01']);
+  app.stop();
+});

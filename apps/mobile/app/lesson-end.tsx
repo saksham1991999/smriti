@@ -1,5 +1,5 @@
 import { useAppStore } from '@smriti/app-core/react';
-import { Button, Chip, Illustration, PlantView, StatTile, Text } from '@smriti/ui-native';
+import { Button, Card, Chip, Illustration, PlantView, StatTile, Text } from '@smriti/ui-native';
 import { Redirect, router, type Href } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
 
@@ -27,7 +27,6 @@ export default function LessonEnd() {
   const petLine = t(`learn:LES-08.pet_lines_rotate.${((app.ui.getState().lessonsCompleted % 3) + 1) as 1 | 2 | 3}`);
   const next = () => {
     if (end.extra === 'soft_login') router.push({ pathname: '/sign-in', params: { mode: 'soft', reason: 'lesson_3', from: 'lesson_end' } });
-    else if (end.extra === 'upsell') router.replace({ pathname: '/paywall', params: { from: 'lesson_end' } });
     else if (end.nextBiteId && !onboarding) router.replace({ pathname: '/lesson/[topicId]', params: { topicId: end.topicId, bite: end.nextBiteId, mode: end.mode } });
     else router.replace('/learn' as Href);
   };
@@ -45,6 +44,15 @@ export default function LessonEnd() {
             <Text variant="caption" tone="muted" align="center">
               {t('learn:LES-08.next_caption.1', { bite_title: end.nextBiteTitle })}
             </Text>
+          ) : null}
+          {end.extra === 'grown_up' ? (
+            <Button variant="ghost" icon="Lock" label={t('learn:LES-08.little_learner_save_stars_row')} onPress={() => router.push('/grown-ups' as Href)} fullWidth testID="lesson-end-grown-up" />
+          ) : null}
+          {end.extra === 'upsell' ? (
+            <Card outlined testID="lesson-end-upsell">
+              <Text variant="body">{t('me_money:PAY-19.lesson_complete_not_eligible')}</Text>
+              <Button variant="secondary" label={t('me_money:PAY-19.see_pro')} onPress={() => router.push({ pathname: '/paywall', params: { from: 'lesson_end' } })} fullWidth testID="lesson-end-upsell-see-pro" />
+            </Card>
           ) : null}
         </>
       }

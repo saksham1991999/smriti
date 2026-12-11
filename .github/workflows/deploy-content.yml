@@ -68,9 +68,10 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          LOG_HASH_SALT: ${{ secrets.LOG_HASH_SALT }}
         run: |
           missing=""
-          for name in R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY DATABASE_URL R2_BUCKET_CONTENT R2_BUCKET_ASSETS; do
+          for name in R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY DATABASE_URL LOG_HASH_SALT R2_BUCKET_CONTENT R2_BUCKET_ASSETS; do
             if [ -z "${!name}" ]; then missing="$missing $name"; fi
           done
           if [ -n "$missing" ]; then

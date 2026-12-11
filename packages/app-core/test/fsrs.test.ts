@@ -284,6 +284,14 @@ describe('comeback plan (R22)', () => {
     expect(new Set(refs).size).toBe(60);
   });
 
+  it('a card buried past today stays out of the plan, so no chunk shows a card that the session would hide', () => {
+    const backlog = Array.from({ length: 6 }, (_, i) => reviewCard(`c:${i}`, { s: 60, daysAgo: 5, topic: 'kin' })).map((c, i) => (i === 0 ? { ...c, buried_until: '2026-10-31' } : c));
+    const plan = buildComebackPlan({ backlog, now: NOW, today: '2026-10-29', scheduler: sched, goalMinutes: 5, secondsPerCard: 10, isCore: () => false, config: cfg });
+    const refs = plan.chunks.flatMap((c) => c.cardRefs);
+    expect(refs).not.toContain('c:0');
+    expect(refs).toHaveLength(5);
+  });
+
   it('a backlog too big for 7 days still uses 7 days, and the student can choose', () => {
     const backlog = Array.from({ length: 1000 }, (_, i) => reviewCard(`c:${i}`, { s: 20, daysAgo: 3 }));
     const base = { backlog, now: NOW, today: '2026-10-29', scheduler: sched, goalMinutes: 5, secondsPerCard: 10, isCore: () => false, config: cfg };

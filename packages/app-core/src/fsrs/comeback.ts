@@ -82,7 +82,10 @@ export interface ComebackPlan {
 
 export function buildComebackPlan(input: ComebackInput): ComebackPlan {
   const cfg = input.config;
-  const scored = input.backlog.map((c) => ({ c, r: input.scheduler.retrievability(c, input.now), core: input.isCore(c) }));
+  // Cards buried past today stay out of the plan, as the daily queue leaves them out.
+  const scored = input.backlog
+    .filter((c) => !(c.buried_until && c.buried_until > input.today))
+    .map((c) => ({ c, r: input.scheduler.retrievability(c, input.now), core: input.isCore(c) }));
 
   const relearn = new Map<string, string[]>();
   const keep: typeof scored = [];

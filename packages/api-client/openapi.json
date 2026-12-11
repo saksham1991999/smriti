@@ -9484,6 +9484,15 @@
               "pattern": "^[A-Za-z0-9_-]+$",
               "title": "Code"
             }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [{ "type": "string", "maxLength": 128 }, { "type": "null" }],
+              "title": "Idempotency-Key"
+            }
           }
         ],
         "responses": {

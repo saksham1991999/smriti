@@ -7,8 +7,10 @@ import uuid
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Path, Query
+from fastapi.responses import JSONResponse
 
-from smriti_api.core.deps import CurrentUser, Services
+from smriti_api.core.deps import CurrentUser, IdempotencyKey, Services
+from smriti_api.routes._idempotent import idempotent
 from smriti_api.schemas import social as so
 from smriti_api.services import shared_decks
 
@@ -52,8 +54,18 @@ async def preview(code: Code, services: Services, auth: CurrentUser) -> so.Share
 @router.post(
     "/shared-decks/{code}/copy", response_model=so.DeckCopy, status_code=201, summary="Add a copy"
 )
-async def copy(code: Code, services: Services, auth: CurrentUser) -> so.DeckCopy:
-    return await shared_decks.copy(services.db, auth, code)
+async def copy(
+    code: Code, services: Services, auth: CurrentUser, key: IdempotencyKey
+) -> JSONResponse:
+    return await idempotent(
+        services,
+        scope="shared_deck_copy",
+        subject=auth.user_id,
+        key=key,
+        body={"code": code},
+        fn=lambda: shared_decks.copy(services.db, auth, code),
+        status=201,
+    )
 
 
 @router.put(

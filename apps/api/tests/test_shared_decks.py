@@ -122,6 +122,10 @@ async def test_share_find_copy_and_vote(client: httpx.AsyncClient, services: App
     copy = await client.post(f"/v1/shared-decks/{code}/copy", headers=stranger.headers)
     assert copy.status_code == 201, copy.text
     assert len(copy.json()["cards"]) == 4 and copy.json()["deck_id"] != deck_id
+    keyed = {**stranger.headers, "Idempotency-Key": "shared-copy-0001"}
+    first = await client.post(f"/v1/shared-decks/{code}/copy", headers=keyed)
+    again = await client.post(f"/v1/shared-decks/{code}/copy", headers=keyed)
+    assert first.status_code == 201 and again.json() == first.json()
 
     voted = await client.put(
         f"/v1/shared-decks/{code}/helpful", json={"on": True}, headers=stranger.headers

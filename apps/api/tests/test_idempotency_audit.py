@@ -85,7 +85,6 @@ EXEMPT: dict[tuple[str, str], str] = {
     ("POST", "/v1/squads"): _TRANSITION,
     ("POST", "/v1/squads/join/{code}"): _TRANSITION,
     ("POST", "/v1/squads/{squad_id}/code"): _TRANSITION,
-    ("POST", "/v1/shared-decks/{code}/copy"): _TRANSITION,
     ("POST", "/v1/decks/{deck_id}/share"): _TRANSITION,
     ("POST", "/v1/content/reports"): _SOCIAL,
     ("POST", "/v1/duos/{duo_id}/nudge"): _SOCIAL,

@@ -17211,7 +17211,9 @@ export interface operations {
   copy_v1_shared_decks__code__copy_post: {
     parameters: {
       query?: never;
-      header?: never;
+      header?: {
+        "Idempotency-Key"?: string | null;
+      };
       path: {
         code: string;
       };

@@ -69,7 +69,7 @@ jobs:
           if [ "$EVENT" != "workflow_run" ]; then
             # Tags and manual runs: every required workflow must have a successful run on this exact commit.
             for wf in $CI_WORKFLOWS; do
-              ok=$(gh run list -R "$REPO" --workflow "$wf" --commit "$sha" --status success --limit 1 --json databaseId --jq 'length')
+              ok=$(gh run list -R "$REPO" --workflow "$wf" --commit "$sha" --event push --branch main --status success --limit 1 --json databaseId --jq 'length')
               if [ "$ok" -lt 1 ]; then echo "::error::$wf has not passed for $sha; push it to main first"; exit 1; fi
             done
           fi

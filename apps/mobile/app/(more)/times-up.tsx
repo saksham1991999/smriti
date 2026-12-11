@@ -20,7 +20,6 @@ export default function TimesUp() {
   const from = useStoreSelector(limits.store, (s) => s.limits?.allowed_from ?? null);
   const open = useStoreSelector(limits.store, (s) => s.request);
   const [ask, setAsk] = useState<Ask>(open?.status === 'pending' ? 'asked' : 'idle');
-  const [done, setDone] = useState(false);
   const [toast, setToast] = useState(false);
 
   // A pending ask: look for the parent's answer when the screen is open.
@@ -89,8 +88,8 @@ export default function TimesUp() {
         </View>
       ) : null}
       <Stack gap={12}>
-        {!done ? <Button label={t('me_money:SET-19.ok')} onPress={() => setDone(true)} fullWidth testID="set19-ok" /> : null}
-        {!done && (ask === 'idle' || ask === 'offline') ? <Button variant="secondary" label={t('me_money:SET-19.ask')} onPress={() => void askMore()} fullWidth testID="set19-ask" /> : null}
+        <Button label={t('me_money:SET-19.ok')} onPress={() => router.replace('/learn')} fullWidth testID="set19-ok" />
+        {ask === 'idle' || ask === 'offline' ? <Button variant="secondary" label={t('me_money:SET-19.ask')} onPress={() => void askMore()} fullWidth testID="set19-ask" /> : null}
         <Button variant="ghost" label={t('me_money:SET-19.parent_unlock')} onPress={() => router.push('/grown-ups')} fullWidth testID="set19-unlock" />
       </Stack>
       <Toast open={toast} message={t('me_money:SET-19.approved')} icon="CheckCircle" onDismiss={() => setToast(false)} />

@@ -3,6 +3,7 @@
  * fake API: SET-14 dashboard, SET-15 weekly report, SET-16 limits, the device-side limit opening
  * SET-19, and a time request asked by the child and decided by the parent.
  */
+import { router } from 'expo-router';
 import { fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import path from 'node:path';
 
@@ -86,6 +87,11 @@ test('the limit opens SET-19; the child asks for 15 more and the parent allows i
   await screen.findByTestId('SET-19', {}, { timeout: 10_000 });
   expect(screen.getByTestId('set19-title')).toHaveTextContent('Bholu is sleepy');
   expect(screen.getByTestId('set19-body')).toHaveTextContent(/That's today's study time/);
+
+  const replace = jest.spyOn(router, 'replace');
+  await fireEvent.press(screen.getByTestId('set19-ok'));
+  expect(replace).toHaveBeenCalledWith('/learn');
+  replace.mockRestore();
 
   await fireEvent.press(screen.getByTestId('set19-ask'));
   expect(await screen.findByTestId('set19-status')).toHaveTextContent(/Asked\. A grown-up will see it/);

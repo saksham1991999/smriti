@@ -4,12 +4,8 @@ import { useCallback, useEffect, useRef } from 'react';
 import { onForeground } from '../../platform/network';
 import { useApp } from '../../services/context';
 import { useExperience } from '../little/experience';
+import { isActivityPath, isExemptPath } from './activity';
 import { deviceLimits } from './limits';
-
-/** Screens where a lesson card, mock section or challenge is running: it finishes first. */
-const IN_ACTIVITY = /^\/(lesson|mock|challenge|lab)/;
-/** Screens the limit never interrupts: SET-19 itself and the way to a parent. */
-const EXEMPT = /^\/(times-up|grown-ups|parent)/;
 
 /**
  * SET-16 on the child's device: counts active minutes here, and when the daily limit or the
@@ -25,8 +21,8 @@ export function TimeLimitGuard() {
 
   const check = useCallback(() => {
     const p = pathRef.current;
-    if (EXEMPT.test(p)) return;
-    const s = deviceLimits(app).state(IN_ACTIVITY.test(p));
+    if (isExemptPath(p)) return;
+    const s = deviceLimits(app).state(isActivityPath(p));
     if (s.kind === 'times_up') {
       app.track('time_limit_reached', { limit_type: s.reason });
       router.push({ pathname: '/times-up', params: { reason: s.reason } });

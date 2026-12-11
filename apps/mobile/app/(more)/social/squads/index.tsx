@@ -17,10 +17,10 @@ export default function Squads() {
   const app = useApp();
   const t = useT();
   const qc = useQueryClient();
-  const params = useLocalSearchParams<{ tab?: string }>();
+  const params = useLocalSearchParams<{ tab?: string; code?: string }>();
   const [tab, setTab] = useState<'create' | 'join'>(params.tab === 'join' ? 'join' : 'create');
   const [examOnly, setExamOnly] = useState(true);
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState(typeof params.code === 'string' ? params.code : '');
   const [preview, setPreview] = useState<Preview | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);

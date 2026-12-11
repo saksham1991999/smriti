@@ -7,7 +7,7 @@ build. They do not receive production data and are not shipped in the app.
 
 | Tool | Scope | Pin | Licence |
 |---|---|---|---|
-| Local `impeccable` | Product-aware critique, audit, harden, adapt and polish | `/Users/sakshammittal/.agents/skills/impeccable` (snapshot observed 2026-11-06) | Local skill |
+| `impeccable` | Product-aware critique, audit, harden, adapt and polish | `https://github.com/pbakaus/impeccable` at version 4.8.0 (commit pin pending) | Not checked: the installed skill has no licence file |
 | Vercel Agent Skills | Web and React Native review rules | `vercel-labs/agent-skills@5a37a6329fbad3666c3207392a6a7c0110e92efb` | MIT |
 | Web Quality Skills | WCAG, performance and best-practice review | `addyosmani/web-quality-skills@afa8da942115f2961fdbfa80807ea0b232ff6c00` | MIT |
 | Playwright MCP | Browser automation and accessibility-tree evidence | `@playwright/mcp@0.0.86` from `microsoft/playwright-mcp@1c3292069e5e04b6f206734eaa64464c6fc10cea` | Apache-2.0 |

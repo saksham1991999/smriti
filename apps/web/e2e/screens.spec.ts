@@ -156,6 +156,8 @@ for (const locale of ["en", "hi"] as Locale[]) {
       await sweep.getByTestId("pay-06-cta").click();
       await expect(sweep.getByTestId("fake-pay-approve")).toBeVisible({ timeout: 15_000 });
       await sweep.getByTestId("fake-pay-approve").click();
+      await expect(sweep.getByTestId("pay-08")).toBeVisible({ timeout: 15_000 });
+      await shoot(sweep, locale, "PAY-08");
       await expect(sweep.getByTestId("pay-09")).toBeVisible({ timeout: 30_000 });
       await shoot(sweep, locale, "PAY-09");
       await sweep.getByTestId("pay-09-continue").click();

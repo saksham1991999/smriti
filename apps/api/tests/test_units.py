@@ -16,6 +16,7 @@ from smriti_api.core.config import REPO_ROOT
 from smriti_api.core.errors import ApiError
 from smriti_api.core.idempotency import body_fingerprint, validate_key
 from smriti_api.core.pagination import clamp_limit, decode_cursor, encode_cursor, page_from_rows
+from smriti_api.integrations import mail
 from smriti_api.schemas.sync import PetNamed
 from smriti_api.services import copy as copy_svc
 from smriti_api.services.badges import as_rule, rule_met
@@ -173,6 +174,36 @@ def test_every_plural_copy_resolves_for_each_count(locale: str) -> None:
                 values.update({name: count for name in counted})
                 out = copy_svc.text(path.stem, key, locale, **values)
                 assert "plural," not in out and "{" not in out, (path.stem, key, out)
+
+
+def test_smtp_upgrades_to_tls_before_it_logs_in(monkeypatch: pytest.MonkeyPatch) -> None:
+    steps: list[str] = []
+
+    class RecordingSMTP:
+        def __init__(self, host: str, port: int, timeout: float) -> None:
+            steps.append("connect")
+
+        def __enter__(self) -> RecordingSMTP:
+            return self
+
+        def __exit__(self, *exc: object) -> None:
+            return None
+
+        def starttls(self, context: object) -> None:
+            steps.append("starttls")
+
+        def login(self, user: str, password: str) -> None:
+            steps.append("login")
+
+        def send_message(self, msg: object) -> None:
+            steps.append("send")
+
+    monkeypatch.setattr(mail.smtplib, "SMTP", RecordingSMTP)
+    mailer = mail.SmtpMailer(
+        host="smtp.example", port=587, username="u", password="p", sender="s@example.com"
+    )
+    mailer._send_sync(mail.Email(to="a@example.com", subject="Hi", text="Body"))
+    assert steps == ["connect", "starttls", "login", "send"]
 
 
 # --- pagination and idempotency ----------------------------------------------------------------

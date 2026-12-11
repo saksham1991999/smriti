@@ -61,7 +61,6 @@ class IntegrationSettings(BaseSettings):
     smtp_port: int = 587
     smtp_username: str = ""
     smtp_password: str = ""
-    smtp_starttls: bool = True
 
     # Push: expo | fake (TRD §12)
     push_provider: str = ""

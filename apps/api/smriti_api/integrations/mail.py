@@ -111,12 +111,10 @@ class SmtpMailer:
         username: str,
         password: str,
         sender: str,
-        starttls: bool = True,
     ) -> None:
         self._host, self._port = host, port
         self._username, self._password = username, password
         self._from = sender
-        self._starttls = starttls
 
     def _send_sync(self, message: Email) -> str:
         msg = EmailMessage()
@@ -127,8 +125,8 @@ class SmtpMailer:
         if message.html:
             msg.add_alternative(message.html, subtype="html")
         with smtplib.SMTP(self._host, self._port, timeout=20) as smtp:
-            if self._starttls:
-                smtp.starttls(context=ssl.create_default_context())
+            # Required: credentials and mail never cross the wire in clear text.
+            smtp.starttls(context=ssl.create_default_context())
             if self._username:
                 smtp.login(self._username, self._password)
             smtp.send_message(msg)

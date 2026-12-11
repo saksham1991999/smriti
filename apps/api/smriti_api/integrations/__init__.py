@@ -104,7 +104,6 @@ def _mailer(cfg: IntegrationSettings, http: httpx.AsyncClient, dev: bool) -> Mai
             username=cfg.smtp_username,
             password=cfg.smtp_password,
             sender=cfg.mail_from,
-            starttls=cfg.smtp_starttls,
         )
     return FakeMailer() if dev or provider == "fake" else DisabledMailer()
 

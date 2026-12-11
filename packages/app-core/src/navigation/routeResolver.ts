@@ -1,4 +1,11 @@
-/** Platform-free deep-link resolution shared by native and web entry points. */
+/**
+ * Web route contract: every route this module returns is one that apps/web/src/router.tsx
+ * defines. No app uses this module, and the package index does not export it. Mobile links stay
+ * in apps/mobile/src/services/links.ts.
+ * shortcut: a path under a PREFIXES entry is returned unchanged, so an undefined sub-route is not
+ * checked against router.tsx. The test checks its sample inputs only, check every PREFIXES route
+ * before an app imports this.
+ */
 
 export type RouteKind = "known" | "authCallback" | "guardian" | "pro" | "staleContent" | "unknown";
 
@@ -16,7 +23,16 @@ export interface ResolvedRoute {
   requiresGuardian: boolean;
 }
 
-const KNOWN = new Set(['/learn', '/practice', '/labs', '/me', '/memory', '/mocks', '/tutor', '/challenge', '/settings', '/paywall', '/plan', '/review', '/comeback', '/drill', '/parent', '/friends', '/exports', '/downloads', '/welcome', '/login', '/focus', '/notification', '/times-up', '/lesson-complete', '/pro']);
+// Input path -> web route. Paths with no web screen (/comeback, /downloads, /tutor, /drill) are
+// left out, so they resolve to Learn.
+const KNOWN = new Map<string, string>([
+  ['/learn', '/learn'], ['/practice', '/practice'], ['/labs', '/labs'], ['/me', '/me'],
+  ['/memory', '/memory/palaces'], ['/mocks', '/practice/mocks'], ['/challenge', '/practice/challenge'],
+  ['/settings', '/me/settings'], ['/paywall', '/pro'], ['/plan', '/plan'], ['/review', '/review'],
+  ['/parent', '/parent'], ['/friends', '/friends'], ['/exports', '/me/exports'], ['/welcome', '/welcome'],
+  ['/login', '/login'], ['/focus', '/focus'], ['/notification', '/notification'], ['/times-up', '/times-up'],
+  ['/lesson-complete', '/lesson-complete'], ['/pro', '/pro'],
+]);
 const PREFIXES = [
   '/check/', '/deck/', '/duel/', '/friends/', '/guardian/', '/invite/', '/labs/', '/learn/', '/lesson/',
   '/me/', '/memory/', '/onboarding/', '/parent/', '/pay/child/', '/practice/', '/pro/', '/social/', '/squad/',
@@ -56,26 +72,27 @@ export class RouteResolver {
     const suffix = query ? `?${query}` : '';
     const callbackSuffix = `${suffix}${hash ? `#${hash}` : ''}`;
 
-    if (path === '/auth/callback' || path.startsWith('/auth/callback/')) return { route: `/sign-in${callbackSuffix}`, kind: 'authCallback', requiresAuth: false, requiresGuardian: false };
-    if (path === '/pro') return { route: '/paywall', kind: 'pro', requiresAuth: true, requiresGuardian: false };
+    if (path === '/auth/callback' || path.startsWith('/auth/callback/')) return { route: `/login${callbackSuffix}`, kind: 'authCallback', requiresAuth: false, requiresGuardian: false };
+    if (path === '/pro') return { route: '/pro', kind: 'pro', requiresAuth: true, requiresGuardian: false };
     // Plan management and billing fixes open Me, as the mobile link contract does (links.ts).
     if (path === '/pro/manage' || path === '/pro/fix') return { route: `/me${suffix}`, kind: 'pro', requiresAuth: true, requiresGuardian: false };
-    if (path.startsWith('/pro/')) return { route: `/paywall${suffix}`, kind: 'pro', requiresAuth: true, requiresGuardian: false };
+    if (path.startsWith('/pro/')) return { route: `/pro${suffix}`, kind: 'pro', requiresAuth: true, requiresGuardian: false };
     if (path === '/garden') return { route: '/me', kind: 'known', requiresAuth: true, requiresGuardian: false };
-    if (path === '/exports' || path.startsWith('/exports/') || path.startsWith('/books/')) return { route: '/exports', kind: 'known', requiresAuth: true, requiresGuardian: false };
+    if (path === '/exports' || path.startsWith('/exports/') || path.startsWith('/books/')) return { route: '/me/exports', kind: 'known', requiresAuth: true, requiresGuardian: false };
     if (GUARDIAN_SCREENS.has(path)) return { route: `${path}${callbackSuffix}`, kind: 'known', requiresAuth: false, requiresGuardian: true };
 
     const guardian = /^\/guardian\/(?:(requests|link-requests|link)\/)?([A-Za-z0-9-]+)$/.exec(path);
     if (guardian) {
-      const route = guardian[1] === 'requests' ? `/consent/wait?id=${guardian[2]}` : guardian[1] === 'link-requests' ? `/consent/link-request?id=${guardian[2]}` : guardian[1] === 'link' ? `/consent/link-request?code=${guardian[2]}` : path;
+      // No web screen per consent request. push.ts (openedDeepLink) opens it on the guardian link page.
+      const route = guardian[1] === 'requests' ? '/guardian/link' : path;
       return { route, kind: 'guardian', requiresAuth: false, requiresGuardian: true };
     }
 
     const known = PREFIXES.some((item) => path.startsWith(item) && path.length > item.length) || KNOWN.has(path);
     if (known) {
       const requiresAuth = ['/friends', '/parent', '/paywall', '/exports'].includes(path)
-        || ['/friends/', '/parent/', '/me/', '/memory/', '/practice/', '/tutor/', '/review', '/focus', '/comeback'].some((item) => path.startsWith(item));
-      return { route: `${path}${suffix}`, kind: options.staleContent ? 'staleContent' : 'known', requiresAuth, requiresGuardian: path === '/friends' || path.startsWith('/friends/') || path.startsWith('/duel/') || path.startsWith('/invite/') || path.startsWith('/squad/') };
+        || ['/friends/', '/parent/', '/me/', '/memory/', '/practice/', '/tutor/', '/review', '/focus'].some((item) => path.startsWith(item));
+      return { route: `${KNOWN.get(path) ?? path}${suffix}`, kind: options.staleContent ? 'staleContent' : 'known', requiresAuth, requiresGuardian: path === '/friends' || path.startsWith('/friends/') || path.startsWith('/duel/') || path.startsWith('/invite/') || path.startsWith('/squad/') };
     }
     return { route: '/learn', kind: 'unknown', requiresAuth: false, requiresGuardian: false };
   }

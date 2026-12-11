@@ -18,7 +18,7 @@ from sqlalchemy import text
 from smriti_api.core.deps import AppServices
 from smriti_api.integrations.realtime import RecordingRealtime, RedisRealtime
 from smriti_api.services import live_mocks
-from tests.helpers import Session
+from tests.helpers import Session, new_guest
 from tests.money_helpers import grant_pro, set_profile, signed_in
 from tests.practice_helpers import flags
 
@@ -303,3 +303,37 @@ async def test_server_sent_events_stream(services: AppServices) -> None:
     await task
     assert 'data: {"server_time": "t"}' in seen[-1]
     await stream.aclose()  # type: ignore[attr-defined]
+
+
+async def test_mock_broadcast_listeners_need_an_attempt(
+    client: httpx.AsyncClient, services: AppServices
+) -> None:
+    attempted = await new_guest(client)
+    outsider = await new_guest(client)
+    mock = f"mock-{uuid.uuid4().hex[:8]}"
+    async with services.db.admin_tx() as session:
+        await session.execute(
+            text(
+                "insert into learn.mock_attempts (id, user_id, mock_id, blueprint_id, language, status,"
+                " started_at, server_deadline_at) values (:id, :u, :m, :b, 'en', 'in_progress', now(),"
+                " now() + interval '1 hour')"
+            ),
+            {"id": uuid.uuid4(), "u": attempted.user_id, "m": mock, "b": uuid.uuid4()},
+        )
+
+        async def listens(m: str, u: uuid.UUID) -> bool:
+            row = await session.execute(
+                text("select learn.has_mock_attempt(:m, :u)"), {"m": m, "u": u}
+            )
+            return bool(row.scalar_one())
+
+        assert await listens(mock, attempted.user_id) is True
+        assert await listens(mock, outsider.user_id) is False
+        assert await listens(f"{mock}-other", attempted.user_id) is False
+        grants = await session.execute(
+            text(
+                "select has_function_privilege('authenticated', 'learn.has_mock_attempt(text, uuid)', 'execute'),"
+                " has_function_privilege('anon', 'learn.has_mock_attempt(text, uuid)', 'execute')"
+            )
+        )
+        assert grants.one() == (True, False)

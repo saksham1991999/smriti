@@ -45,6 +45,8 @@ export default function Me() {
   const managedIn = planManagedIn(entitlement);
   const storePlan = pro && (managedIn === 'play' || managedIn === 'app_store');
   const store = Platform.OS === 'ios' ? t('auth:AUTH-14.store_names.2') : t('auth:AUTH-14.store_names.1');
+  // Free students see the paywall; a store plan opens its store page; other Pro students have no action.
+  const proCardAction = !pro ? () => router.push({ pathname: '/paywall', params: { from: 'me_card' } }) : storePlan ? () => void manage() : undefined;
   const runRestore = async () => {
     setRestore('checking');
     try {
@@ -125,7 +127,7 @@ export default function Me() {
       )}
 
       {!little ? (
-        <Card tone={pro ? 'surface' : 'tint'} outlined onPress={() => router.push({ pathname: '/paywall', params: { from: 'me_card' } })} accessibilityLabel={pro ? t('me_money:ME-01.pro_card_pro.1') : t('me_money:ME-01.pro_card_eligible')} testID="pro-card">
+        <Card tone={pro ? 'surface' : 'tint'} outlined onPress={proCardAction} accessibilityLabel={pro ? t('me_money:ME-01.pro_card_pro.1') : t('me_money:ME-01.pro_card_eligible')} testID="pro-card">
           <Text variant="heading">{pro ? t('me_money:ME-01.pro_card_pro.1') : t('me_money:ME-01.pro_card_eligible')}</Text>
         </Card>
       ) : null}

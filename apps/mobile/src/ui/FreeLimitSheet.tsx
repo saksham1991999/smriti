@@ -68,7 +68,7 @@ export function FreeLimitSheet({ open, onOpenChange, kind, limit, weekday, trigg
         <Button variant="secondary" label={t('practice:PRC-17.reviews')} icon="Cards" onPress={() => go('/memory' as Href)} testID="limit-reviews" />
         <Button variant="secondary" label={t('practice:PRC-17.next_lesson')} icon="BookBookmark" onPress={() => go('/learn' as Href)} testID="limit-lesson" />
         {child ? (
-          <Button label={t('practice:PRC-17.ask_a_grown_up')} onPress={() => go({ pathname: '/paywall', params: { from: trigger, grownup: '1' } })} testID="limit-grown-up" />
+          <Button label={t('practice:PRC-17.ask_a_grown_up')} onPress={() => go('/grown-ups' as Href)} testID="limit-grown-up" />
         ) : (
           <>
             <Text variant="body">{t('practice:PRC-17.benefit')}</Text>

@@ -49,6 +49,7 @@ export default function SessionSummary() {
   const firstConcept = concepts[0] ?? null;
   const topicId = local?.topicId ?? s?.questions[0]?.topic_id ?? null;
   const lastFree = local?.lastFree ?? (s ? !s.quota.unlimited && s.quota.remaining === 0 : false);
+  const child = app.ageBand() === '10_12' || app.ageBand() === 'u10';
   const done = () => router.replace('/practice' as Href);
 
   return (
@@ -75,7 +76,7 @@ export default function SessionSummary() {
             <Text variant="body" style={styles.grow}>
               {t('practice:PRC-17.title_daily_cap', { limit: s?.quota.limit ?? 0 })}
             </Text>
-            <Button size="sm" variant="ghost" label={app.ageBand() === '10_12' ? t('practice:PRC-01.ask_a_grown_up_under_13') : t('practice:PRC-01.pro_link')} onPress={() => router.push({ pathname: '/paywall', params: { from: 'practice_limit' } })} />
+            <Button size="sm" variant="ghost" label={child ? t('practice:PRC-01.ask_a_grown_up_under_13') : t('practice:PRC-01.pro_link')} onPress={() => (child ? router.push('/grown-ups') : router.push({ pathname: '/paywall', params: { from: 'practice_limit' } }))} />
           </View>
         </Card>
       ) : null}

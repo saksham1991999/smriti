@@ -133,6 +133,13 @@ export function sessionSlice<T>(queue: readonly T[], sessionSize: number | 'all'
   return sessionSize === 'all' ? [...queue] : queue.slice(0, sessionSize);
 }
 
+/** A deck's session (MEM-03 from MEM-07): its live cards due now, oldest due first. The Study button counts the same cards. */
+export function dueInDeck(cards: readonly SrsCardRow[], deckId: string, now: Instant): SrsCardRow[] {
+  return cards
+    .filter((c) => !c.suspended && c.deck_id === deckId && toMs(c.due_at) <= toMs(now))
+    .sort((a, b) => toMs(a.due_at) - toMs(b.due_at));
+}
+
 /** Quick review (widgets): up to 5 due cards, lowest retrievability first (memory-labs §5.4). */
 export function quickReviewSet(queue: readonly SrsCardRow[], scheduler: SrsScheduler, now: Instant, size = 5): SrsCardRow[] {
   return [...queue]

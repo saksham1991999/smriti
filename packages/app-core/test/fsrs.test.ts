@@ -12,8 +12,10 @@ import {
   comebackChunkFor,
   comebackStartedPayload,
   displayInterval,
+  dueInDeck,
   interleaveTopics,
   isLeechMoment,
+  knownPercent,
   median,
   parseCardRef,
   queueCardsForConcepts,
@@ -309,4 +311,28 @@ describe('2-minute rescue', () => {
 
 it('addDays sanity for plan chunks', () => {
   expect(addDays('2026-10-29', 4)).toBe('2026-11-02');
+});
+
+describe('deck summary and session', () => {
+  it('knownPercent counts live review cards that still recall at 90% or more', () => {
+    const rows = [
+      reviewCard('c:strong', { s: 100, daysAgo: 1 }),
+      reviewCard('c:weak', { s: 2, daysAgo: 30 }),
+      reviewCard('c:learning', { s: 100, daysAgo: 1, state: 1 }),
+      { ...reviewCard('c:gone', { s: 100, daysAgo: 1 }), suspended: true },
+    ];
+    expect(knownPercent(rows, NOW, sched)).toBe(33);
+    expect(knownPercent([], NOW, sched)).toBe(0);
+  });
+
+  it('dueInDeck takes one deck live cards due now, oldest due first', () => {
+    const rows = [
+      { ...reviewCard('d:late'), deck_id: 'a', due_at: '2026-10-28T00:00:00.000Z' },
+      { ...reviewCard('d:early'), deck_id: 'a', due_at: '2026-10-27T00:00:00.000Z' },
+      { ...reviewCard('d:future'), deck_id: 'a', due_at: '2026-11-05T00:00:00.000Z' },
+      { ...reviewCard('d:other'), deck_id: 'b', due_at: '2026-10-27T00:00:00.000Z' },
+      { ...reviewCard('d:off'), deck_id: 'a', due_at: '2026-10-27T00:00:00.000Z', suspended: true },
+    ];
+    expect(dueInDeck(rows, 'a', NOW).map((c) => c.card_ref)).toEqual(['d:early', 'd:late']);
+  });
 });

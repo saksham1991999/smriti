@@ -49,14 +49,14 @@ function cardType(ref: string): string {
  * MEM-03, a review session, and MEM-04, its end. Front, [Show answer], optional "How sure?",
  * then Again / Hard / Good / Easy with each button's next interval from FSRS on the device.
  * Cards whose content isn't on the device are skipped and counted (MEM-03 "needs internet").
- * `?kind=rescue` is the 2-minute rescue (R23).
+ * `?kind=rescue` is the 2-minute rescue (R23). `?deck=` (MEM-07) and `?topic=` limit the session to that deck or topic.
  */
 export default function Review() {
   const app = useApp();
   const t = useT();
   const theme = useTheme();
   const queries = useQueryClient();
-  const params = useLocalSearchParams<{ kind?: string; topic?: string }>();
+  const params = useLocalSearchParams<{ kind?: string; topic?: string; deck?: string }>();
   const rescue = params.kind === 'rescue';
   const reviews = useMemo(() => new Reviews(app), [app]);
   const streak = useAppStore((s) => s.streak);
@@ -79,7 +79,7 @@ export default function Review() {
   useEffect(() => {
     let alive = true;
     void (async () => {
-      const rows = await reviews.session(rescue ? 'rescue' : 'normal', params.topic);
+      const rows = await reviews.session(rescue ? 'rescue' : 'normal', { topic: params.topic, deck: params.deck });
       const out: Item[] = [];
       let missing = 0;
       for (const row of rows) {
@@ -96,7 +96,7 @@ export default function Review() {
     return () => {
       alive = false;
     };
-  }, [app, reviews, rescue, params.topic]);
+  }, [app, reviews, rescue, params.topic, params.deck]);
 
   const item = items?.[index] ?? null;
   const previews = useMemo<IntervalPreview[]>(() => (item ? reviews.preview(item.row) : []), [item, reviews]);
@@ -131,7 +131,7 @@ export default function Review() {
   const finish = async () => {
     await commit();
     setDone(true);
-    if (!rescue) void markReviewDoneOnDevice(app);
+    if (!rescue && !params.deck) void markReviewDoneOnDevice(app);
     if (rescue && items) await reviews.finishRescue(items.length, app.now() - startedAt.current);
     void queries.invalidateQueries({ queryKey: ['smriti', 'memory'] });
   };

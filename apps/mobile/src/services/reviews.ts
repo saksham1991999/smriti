@@ -4,6 +4,7 @@ import {
   buildRescueSet,
   comebackChunkFor,
   comebackStartedPayload,
+  dueInDeck,
   localDate,
   memoryConfigFromFlags,
   parseCardRef,
@@ -159,11 +160,12 @@ export class Reviews {
     return { ...q, plan: null };
   }
 
-  /** One session's cards: the queue sliced to `memory.session_size`; `topic` keeps one topic's (LRN-02 review row). */
-  async session(kind: 'normal' | 'rescue', topic?: string): Promise<SrsCardRow[]> {
+  /** One session's cards, sliced to `memory.session_size`. `deck` takes the deck's cards due now (what its Study button counts); `topic` keeps one topic's (LRN-02 review row). */
+  async session(kind: 'normal' | 'rescue', scope: { topic?: string; deck?: string } = {}): Promise<SrsCardRow[]> {
     if (kind === 'rescue') return buildRescueSet(await this.cards(), this.app.now(), this.scheduler, this.config.rescueCards);
+    if (scope.deck) return sessionSlice(dueInDeck(await this.cards(), scope.deck, this.app.now()), this.config.sessionSize);
     const cards = (await this.queue()).cards;
-    return sessionSlice(topic ? cards.filter((c) => cardTopic(c) === topic) : cards, this.config.sessionSize);
+    return sessionSlice(scope.topic ? cards.filter((c) => cardTopic(c) === scope.topic) : cards, this.config.sessionSize);
   }
 
   preview(row: SrsCardRow): IntervalPreview[] {

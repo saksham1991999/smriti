@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 import path from 'node:path';
 
@@ -72,4 +73,47 @@ test('HOME-05 finds formulas by their spoken text', async () => {
   await fireEvent.press(within(screen.getByTestId('search-scopes')).getByText('Formulas'));
   await fireEvent.changeText(screen.getByTestId('search-input-input'), 'two x plus one');
   expect(await screen.findByTestId('search-result-formula:fx.chapter-a.topic-a:fx.chapter-a.topic-a:dd:06')).toBeTruthy();
+});
+
+async function finishOnboarding() {
+  await rig.app.boot();
+  await rig.app.ensureSession();
+  await rig.app.chooseLocale('en');
+  await rig.app.answerGoal(['jee-main-2027'], null);
+  await rig.app.answerBirthYear(2008);
+  await rig.app.answerLevel('starting');
+  await rig.app.nameBuddy('cat', 'Miko');
+  await rig.app.plantSeed();
+  await rig.app.setDailyGoal(10, true);
+  await rig.app.answerReminder(null);
+}
+
+test('HOME-05 opens a palace result on its palace', async () => {
+  await finishOnboarding();
+  const stamp = new Date().toISOString();
+  await rig.app.deps.stores.storage.palaces.put({ id: 'palace-1', name: 'Kitchen palace', template: 'home', pano_asset_id: null, created_at: stamp, updated_at: stamp, deleted_at: null });
+  rig.network.set(false);
+  await renderRouter(appDir, { initialUrl: '/search' });
+  await screen.findByTestId('HOME-05');
+  await fireEvent.press(within(screen.getByTestId('search-scopes')).getByText('Mine'));
+  await fireEvent.changeText(screen.getByTestId('search-input-input'), 'kitchen');
+  const push = jest.spyOn(router, 'push').mockImplementation(() => undefined);
+  await fireEvent.press(await screen.findByTestId('search-result-palace:palace-1'));
+  expect(push).toHaveBeenCalledWith('/palace/palace-1');
+  push.mockRestore();
+});
+
+test('HOME-05 opens a custom deck result as a session for that deck', async () => {
+  await finishOnboarding();
+  const stamp = new Date().toISOString();
+  await rig.app.deps.stores.storage.decks.put({ id: 'deck-1', owner_user_id: null, source: 'user', title: 'Physics deck', topic_id: 'fx.chapter-a.topic-a', share_code: null, is_public: false, started_at: null, created_at: stamp, updated_at: stamp, deleted_at: null });
+  rig.network.set(false);
+  await renderRouter(appDir, { initialUrl: '/search' });
+  await screen.findByTestId('HOME-05');
+  await fireEvent.press(within(screen.getByTestId('search-scopes')).getByText('Mine'));
+  await fireEvent.changeText(screen.getByTestId('search-input-input'), 'physics');
+  const push = jest.spyOn(router, 'push').mockImplementation(() => undefined);
+  await fireEvent.press(await screen.findByTestId('search-result-deck:deck-1'));
+  expect(push).toHaveBeenCalledWith({ pathname: '/review', params: { deck: 'deck-1' } });
+  push.mockRestore();
 });

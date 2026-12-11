@@ -1,4 +1,5 @@
 import type { DeckRow, NoteRow, PalaceRow, UserCardRow } from '@smriti/app-core';
+import { formulaMatches, matchesQuery } from '@smriti/app-core';
 import { unwrap } from '@smriti/api-client';
 import { searchElements } from '@smriti/content-schema/elements';
 import {
@@ -42,11 +43,6 @@ interface LocalSearchData {
 }
 
 const GROUP_ORDER: Group[] = ['topics', 'formulas', 'pyq', 'labs', 'memory', 'notes'];
-
-function matches(text: string, query: string): boolean {
-  const normalize = (value: string) => value.normalize('NFKD').replace(/\p{M}/gu, '').toLocaleLowerCase();
-  return normalize(text).includes(normalize(query.trim()));
-}
 
 function localized(value: unknown, locale: 'en' | 'hi'): string {
   if (typeof value === 'string') return value;
@@ -136,7 +132,7 @@ export default function SearchScreen() {
       for (const subject of subjects) {
         for (const chapter of subject.chapters) {
           for (const topic of chapter.topics) {
-            if (!matches(topic.name, q) && !matches(chapter.name, q)) continue;
+            if (!matchesQuery(topic.name, q) && !matchesQuery(chapter.name, q)) continue;
             result.push({
               id: `topic:${topic.id}`,
               group: 'topics',
@@ -156,10 +152,11 @@ export default function SearchScreen() {
             const bundle = app.deps.content.load(locale, topic.id, 'deep_dive', app.examProfileId());
             for (const card of bundle?.bundle.cards ?? []) {
               if (card.type !== 'formula') continue;
-              const title = localized((card as { title?: unknown }).title, locale) || localized((card as { latex?: unknown }).latex, locale);
+              const rawTitle = localized((card as { title?: unknown }).title, locale);
               const latex = localized((card as { latex?: unknown }).latex, locale);
               const spoken = localized((card as { spoken?: unknown }).spoken, locale);
-              if (!matches([title, latex, spoken, chapter.name].join(' '), q)) continue;
+              if (!formulaMatches({ title: rawTitle, latex, spoken, chapter_name: chapter.name }, q)) continue;
+              const title = rawTitle || latex;
               result.push({ id: `formula:${topic.id}:${card.id}`, group: 'formulas', title, meta: `${subject.name} · ${chapter.name}`, icon: 'FileText', onPress: () => router.push({ pathname: '/lesson/[topicId]', params: { topicId: topic.id } }) });
             }
           }
@@ -175,30 +172,30 @@ export default function SearchScreen() {
     if (scopeHas(filter, 'labs')) {
       for (const lab of LABS) {
         const title = lab.title[locale] ?? lab.title.en;
-        if (!matches(title, q) && !matches(lab.subject, q)) continue;
+        if (!matchesQuery(title, q) && !matchesQuery(lab.subject, q)) continue;
         result.push({ id: `lab:${lab.id}`, group: 'labs', title, meta: t('learn:HOME-05.group_headings.4'), icon: 'Flask', onPress: () => router.push({ pathname: '/lab/[id]', params: { id: lab.id } }) });
       }
       for (const element of searchElements) {
-        if (!matches(element.name_en, q) && !matches(element.symbol, q) && !String(element.z).includes(q.trim())) continue;
+        if (!matchesQuery(element.name_en, q) && !matchesQuery(element.symbol, q) && !String(element.z).includes(q.trim())) continue;
         result.push({ id: `element:${element.z}`, group: 'labs', title: `${element.name_en} (${element.symbol})`, meta: t('learn:HOME-05.element_meta', { number: element.z }), icon: 'FileText', onPress: () => router.push('/labs' as Href) });
       }
     }
     if (filter === 'all' || filter === 'mine') {
       for (const deck of local.data?.decks ?? []) {
-        if (deck.deleted_at || !matches(deck.title, q)) continue;
-        result.push({ id: `deck:${deck.id}`, group: 'memory', title: deck.title, meta: t('learn:HOME-05.deck_meta', { n: local.data?.cards.filter((card) => card.deck_id === deck.id && !card.deleted_at).length ?? 0 }), icon: 'Cards', onPress: () => router.push(deck.topic_id ? { pathname: '/review', params: { topic: deck.topic_id } } : '/review' as Href) });
+        if (deck.deleted_at || !matchesQuery(deck.title, q)) continue;
+        result.push({ id: `deck:${deck.id}`, group: 'memory', title: deck.title, meta: t('learn:HOME-05.deck_meta', { n: local.data?.cards.filter((card) => card.deck_id === deck.id && !card.deleted_at).length ?? 0 }), icon: 'Cards', onPress: () => router.push({ pathname: '/review', params: { deck: deck.id } }) });
       }
       for (const note of local.data?.notes ?? []) {
-        if (note.deleted_at || !matches(note.title, q)) continue;
+        if (note.deleted_at || !matchesQuery(note.title, q)) continue;
         result.push({ id: `note:${note.id}`, group: 'notes', title: note.title, meta: t('learn:HOME-05.group_headings.6'), icon: 'NotePencil', onPress: () => router.push('/memory' as Href) });
       }
       for (const palace of local.data?.palaces ?? []) {
-        if (palace.deleted_at || !matches(palace.name, q)) continue;
-        result.push({ id: `palace:${palace.id}`, group: 'memory', title: palace.name, meta: t('learn:HOME-05.group_headings.5'), icon: 'Cards', onPress: () => router.push('/memory' as Href) });
+        if (palace.deleted_at || !matchesQuery(palace.name, q)) continue;
+        result.push({ id: `palace:${palace.id}`, group: 'memory', title: palace.name, meta: t('learn:HOME-05.group_headings.5'), icon: 'Cards', onPress: () => router.push(`/palace/${palace.id}` as Href) });
       }
       for (const card of local.data?.cards ?? []) {
         const title = jsonText(card.front, locale);
-        if (card.deleted_at || !matches(title, q)) continue;
+        if (card.deleted_at || !matchesQuery(title, q)) continue;
         result.push({ id: `card:${card.id}`, group: 'notes', title, meta: t('learn:HOME-05.group_headings.6'), icon: 'NotePencil', onPress: () => router.push('/memory' as Href) });
       }
     }

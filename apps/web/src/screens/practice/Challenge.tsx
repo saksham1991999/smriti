@@ -9,7 +9,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { useAppStore } from "@smriti/app-core/react";
 import { workedSolution, type Answer } from "@smriti/lesson-core";
 import { PlayerProvider, QuestionView, RichText, canSubmit, contentUrl, initialDraft } from "@smriti/lesson-player-web";
-import { Button, ConfidenceRow, EmptyState, LeaderboardRow, PetLine, StatTile, Text, Timer, TopBar } from "@smriti/ui-web";
+import { Button, ConfidenceRow, EmptyState, LeaderboardRow, PetLine, StatTile, Text, Timer, TopBar, PageMain } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
 import { answerChallenge, mss, startChallenge, useChallengeLeaderboard, useDailyChallenge, type Confidence, type DailyChallenge } from "../../lib/challenge";
 import { useI18n } from "../../lib/i18n";
@@ -96,7 +96,7 @@ function ChallengePlay({ c, onUpdate }: { c: DailyChallenge; onUpdate: (c: Daily
 
   if (!q || !startedAt) {
     return (
-      <main id="main" className="flex flex-col gap-4 md:flex-row md:items-start md:gap-8" data-testid="prc-11-before">
+      <PageMain id="main" className="flex flex-col gap-4 md:flex-row md:items-start md:gap-8" data-testid="prc-11-before">
         <div className="flex flex-1 flex-col gap-3">
           <PetLine pet={{ species, mood: "curious" }} petName={pet?.name ?? ""} text={t("practice:PRC-11.pet_line")} />
           <Text variant="title" heading as="h1">
@@ -119,12 +119,12 @@ function ChallengePlay({ c, onUpdate }: { c: DailyChallenge; onUpdate: (c: Daily
           {!online && <Text tone="muted">{t("practice:PRC-11.offline")}</Text>}
           <Button label={t("practice:PRC-11.start")} onPress={() => void start()} loading={starting} disabled={!online} testID="challenge-start" />
         </div>
-      </main>
+      </PageMain>
     );
   }
 
   return (
-    <main id="main" className="mx-auto flex w-full max-w-[720px] flex-col gap-4" data-testid="prc-11-playing">
+    <PageMain id="main" className="mx-auto flex w-full max-w-[720px] flex-col gap-4" data-testid="prc-11-playing">
       <div className="flex items-center justify-between gap-3">
         <Text variant="caption" tone="muted">
           {t("practice:PRC-11.resume_note", { time: new Date(startedAt).toLocaleTimeString(locale === "hi" ? "hi-IN" : "en-IN", { hour: "numeric", minute: "2-digit" }) })}
@@ -138,7 +138,7 @@ function ChallengePlay({ c, onUpdate }: { c: DailyChallenge; onUpdate: (c: Daily
       </PlayerProvider>
       <ConfidenceRow value={confidence} onChange={setConfidence} testID="challenge-confidence" />
       <Button label={t("practice:PRC-11.submit")} onPress={() => void submit()} loading={sending} disabled={!canSubmit(q, draft) || !online} testID="challenge-submit" />
-    </main>
+    </PageMain>
   );
 }
 
@@ -165,7 +165,7 @@ function ChallengeResult({ c }: { c: DailyChallenge }) {
   const minPlayers = board.data?.min_players_for_rank ?? r.min_players_for_rank;
 
   return (
-    <main id="main" className="grid gap-6 md:grid-cols-2" data-testid="prc-12">
+    <PageMain id="main" className="grid gap-6 md:grid-cols-2" data-testid="prc-12">
       {q && <TutorButton context={{ ref: `question:${q.id}`, kind: "question", title: t("practice:PRC-11.title") }} />}
       <section className="flex flex-col gap-4">
         <PetLine pet={{ species, mood: r.correct ? "proud" : "thinking" }} petName={pet?.name ?? ""} text={r.correct ? t("practice:PRC-12.pet_line_right") : t("practice:PRC-12.pet_line_wrong")} />
@@ -231,6 +231,6 @@ function ChallengeResult({ c }: { c: DailyChallenge }) {
         )}
         {guest && r.rank ? <Text variant="caption" tone="muted">{t("practice:PRC-12.guest_private_rank", { rank: r.rank })}</Text> : null}
       </section>
-    </main>
+    </PageMain>
   );
 }

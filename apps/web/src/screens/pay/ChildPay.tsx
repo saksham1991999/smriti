@@ -7,7 +7,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useParams } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { Button, Icon, PetView, Sheet, Spinner, Text, cx } from "@smriti/ui-web";
+import { Button, Icon, PetView, Sheet, Spinner, Text, cx, PageMain } from "@smriti/ui-web";
 // Below 48 px the mark drops its rays: the favicon version (DESIGN.md §12, brand/logo/README.md).
 import faviconMark from "../../../../../brand/logo/svg/smriti-favicon.svg?url";
 import { useServices } from "../../boot/context";
@@ -51,7 +51,7 @@ function Frame({ pet, header, state, live, children }: { pet: { species: "cat" |
         </span>
         <Button variant="ghost" size="sm" label={w4Text(locale, "PAY-17.language")} onPress={() => setLocale(other)} buttonProps={{ lang: other }} testID="pay-17-language" />
       </header>
-      <main id="main" className="overflow-hidden rounded-card-large bg-surface shadow-card">
+      <PageMain id="main" className="overflow-hidden rounded-card-large bg-surface shadow-card">
         <div className="flex items-end gap-3 bg-primary-tint px-5 pt-4">
           <PetView species={pet.species} mood={pet.mood} size={112} alt={pet.alt} decorative={!pet.alt} />
           {header && (
@@ -65,7 +65,7 @@ function Frame({ pet, header, state, live, children }: { pet: { species: "cat" |
         <p className="sr-only" aria-live="polite">
           {live}
         </p>
-      </main>
+      </PageMain>
     </div>
   );
 }

@@ -8,7 +8,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { newIdempotencyKey, unwrap } from "@smriti/api-client";
 import { useAppStore } from "@smriti/app-core/react";
-import { Banner, Button, Illustration, Text, TopBar } from "@smriti/ui-web";
+import { Banner, Button, Illustration, Text, TopBar, PageMain } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
 import { CONSENT_NOTICE_VERSION } from "../../lib/guardian";
 import { useI18n } from "../../lib/i18n";
@@ -69,7 +69,7 @@ export function LinkRequest() {
   return (
     <div className="flex min-h-dvh flex-col bg-bg" data-testid="auth-27">
       <TopBar onBack={back} />
-      <main id="main" className="mx-auto flex w-full max-w-[560px] flex-col gap-4 px-4 pb-8">
+      <PageMain id="main" className="mx-auto flex w-full max-w-[560px] flex-col gap-4 px-4 pb-8">
         <Illustration name="scene-grown-up-first" decorative fit="cover" className="aspect-[3/2] w-full rounded-card-large" />
         {req ? (
           <>
@@ -87,7 +87,7 @@ export function LinkRequest() {
             {t("auth:AUTH-27.no_result")}
           </Text>
         )}
-      </main>
+      </PageMain>
     </div>
   );
 }

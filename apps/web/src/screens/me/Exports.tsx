@@ -6,7 +6,7 @@
 import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ApiError } from "@smriti/api-client";
-import { Button, Card, EmptyState, Text, TopBar } from "@smriti/ui-web";
+import { Button, Card, EmptyState, Text, TopBar, PageMain } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
 import {
   exportLink,
@@ -81,7 +81,7 @@ export function ExportsPanel() {
   const rows = list.data ?? [];
 
   return (
-    <main id="main" className="flex flex-col gap-4">
+    <PageMain id="main" className="flex flex-col gap-4">
       <Card tone="tint">
         <div className="flex flex-col gap-3">
           <Text variant="label">{t("me_money:SET-11.export")}</Text>
@@ -147,6 +147,6 @@ export function ExportsPanel() {
           ))}
         </ul>
       )}
-    </main>
+    </PageMain>
   );
 }

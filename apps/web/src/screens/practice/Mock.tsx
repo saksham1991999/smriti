@@ -38,6 +38,7 @@ import {
   Text,
   Timer,
   TopBar,
+  PageMain,
 } from "@smriti/ui-web";
 import type { MessageKey } from "@smriti/i18n";
 import type { MockPaletteState } from "@smriti/tokens";
@@ -143,14 +144,14 @@ function LoadFailed({
       data-testid="mock-load-failed"
     >
       <TopBar title={title} onBack={onBack} />
-      <main id="main">
+      <PageMain id="main">
         <EmptyState
           illustration="ui-search-empty"
           text={missing ? f1("MOCK-05.paper_unavailable") : t("practice:WEB-06.mock_load_failed")}
           action={missing ? { label: t("practice:MOCK-01.title"), onPress: onBack } : { label: t("practice:WEB-06.try_again"), onPress: onRetry }}
           testID={missing ? "mock-missing" : undefined}
         />
-      </main>
+      </PageMain>
     </div>
   );
 }
@@ -371,7 +372,7 @@ export function MockInstructions({ mockId }: { mockId: string }) {
       data-testid="mock-06"
     >
       <TopBar title={t("practice:MOCK-05.header", { exam_name: examName })} onBack={back} />
-      <main id="main" className="flex flex-col gap-4">
+      <PageMain id="main" className="flex flex-col gap-4">
         <section className="flex flex-col gap-2" data-testid="mock-05">
           <Text variant="title" heading as="h1">
             {pickText(m.title, locale)}
@@ -515,7 +516,7 @@ export function MockInstructions({ mockId }: { mockId: string }) {
             testID="mock-unlock"
           />
         )}
-      </main>
+      </PageMain>
     </div>
   );
 }
@@ -1041,7 +1042,7 @@ function Runner({ attempt }: { attempt: Attempt }) {
         testID="mock-sections"
       />
       <div className="flex flex-1 gap-6 px-4 pt-3 pb-40 md:px-8 md:pb-28">
-        <main id="main" className="flex min-w-0 flex-1 flex-col" data-testid="mock-08">
+        <PageMain id="main" className="flex min-w-0 flex-1 flex-col" data-testid="mock-08">
           <div
             role="tabpanel"
             id={panel?.id}
@@ -1096,7 +1097,7 @@ function Runner({ attempt }: { attempt: Attempt }) {
               {t("practice:MOCK-08.shortcut_hint")}
             </Text>
           </div>
-        </main>
+        </PageMain>
         <aside
           className="hidden w-[300px] shrink-0 md:block"
           aria-label={t("practice:MOCK-09.title")}
@@ -1247,7 +1248,7 @@ export function MockReport({ attemptId }: { attemptId: string }) {
       data-testid="mock-19"
     >
       <TopBar title={pickText(r.title, locale)} onBack={done} backIcon="X" />
-      <main id="main" className="flex flex-col gap-4">
+      <PageMain id="main" className="flex flex-col gap-4">
         <div className="flex flex-col items-center gap-2">
           {scoreKnown && r.max_score ? (
             <ScoreRing
@@ -1381,7 +1382,7 @@ export function MockReport({ attemptId }: { attemptId: string }) {
           onPress={done}
           testID="mock-done"
         />
-      </main>
+      </PageMain>
     </div>
   );
 }
@@ -1478,7 +1479,7 @@ export function MockSolutions({ attemptId }: { attemptId: string }) {
         onChange={(v) => setFilter((v[0] as SolFilter | undefined) ?? "all")}
         testID="solutions-filter"
       />
-      <main id="main" className="flex flex-col gap-4">
+      <PageMain id="main" className="flex flex-col gap-4">
         {shown.length === 0 && <Text tone="muted">{t("practice:MOCK-22.filter_empty")}</Text>}
         <PlayerProvider
           value={{ t, bundle, contentBaseUrl: contentUrl(s.contentBaseUrl, ""), online }}
@@ -1543,7 +1544,7 @@ export function MockSolutions({ attemptId }: { attemptId: string }) {
             );
           })}
         </PlayerProvider>
-      </main>
+      </PageMain>
     </div>
   );
 }

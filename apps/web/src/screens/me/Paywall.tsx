@@ -24,6 +24,7 @@ import {
   TopBar,
   TrialTimeline,
   TrustLine,
+  PageMain,
 } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
 import type { CheckoutOutcome, CheckoutSession } from "../../lib/billing";
@@ -197,7 +198,7 @@ export function Paywall() {
         data-testid="pay-01"
       >
         <TopBar onBack={close} backIcon="X" />
-        <main id="main" className="flex flex-col gap-4">
+        <PageMain id="main" className="flex flex-col gap-4">
           <Text variant="title" heading as="h1">
             {t("me_money:PAY-09.title")}
           </Text>
@@ -205,7 +206,7 @@ export function Paywall() {
             label={t("me_money:PAY-12.title")}
             onPress={() => void navigate({ to: "/me/plan" })}
           />
-        </main>
+        </PageMain>
       </div>
     );
   }
@@ -246,7 +247,7 @@ export function Paywall() {
           </p>
         </div>
       </div>
-      <main id="main" className="flex flex-col gap-4 px-4 pt-4">
+      <PageMain id="main" className="flex flex-col gap-4 px-4 pt-4">
         <div className="flex flex-col gap-1">
           <Text variant="title" heading as="h1">
             {eligible
@@ -312,7 +313,7 @@ export function Paywall() {
         <Text variant="caption" tone="muted">
           {t("me_money:PAY-01.everywhere", { brand })}
         </Text>
-      </main>
+      </PageMain>
       <footer className="fixed inset-x-0 bottom-0 border-t border-line bg-surface px-4 py-3">
         <div className="mx-auto flex max-w-[560px] flex-col gap-2">
           {!online && (
@@ -459,7 +460,7 @@ export function Checkout() {
         </Text>
       )}
       {phase === "confirming" || phase === "pending" ? (
-        <main id="main" className="flex flex-col items-center gap-4 py-8" data-testid="pay-08">
+        <PageMain id="main" className="flex flex-col items-center gap-4 py-8" data-testid="pay-08">
           {phase === "confirming" ? (
             <Spinner label={t("me_money:PAY-08.title")} />
           ) : (
@@ -476,9 +477,9 @@ export function Checkout() {
           <Text tone="muted" align="center">
             {t("me_money:PAY-08.pet_line")}
           </Text>
-        </main>
+        </PageMain>
       ) : (
-        <main id="main" className="flex flex-col gap-4">
+        <PageMain id="main" className="flex flex-col gap-4">
           <Card tone="sunken">
             <span className="flex flex-col gap-2">
               <Text variant="heading">{t("me_money:PAY-06.plan")}</Text>
@@ -530,7 +531,7 @@ export function Checkout() {
             testID="pay-06-cta"
           />
           <TrustLine />
-        </main>
+        </PageMain>
       )}
       <Sheet
         open={phase === "approve" && !!session}
@@ -574,7 +575,7 @@ export function ProWelcome() {
       className="mx-auto flex min-h-dvh max-w-[560px] flex-col items-center gap-4 px-4 py-8 text-center"
       data-testid="pay-09"
     >
-      <main id="main" className="flex flex-col items-center gap-4">
+      <PageMain id="main" className="flex flex-col items-center gap-4">
         <PetView species={pet?.species === "dog" ? "dog" : "cat"} mood="excited" size={220} decorative />
         <Text variant="title" heading as="h1" align="center" testID="pro-on">
           {t("me_money:PAY-09.title")}
@@ -607,7 +608,7 @@ export function ProWelcome() {
           label={t("me_money:PAY-09.cancel_link")}
           onPress={() => void navigate({ to: "/me/plan" })}
         />
-      </main>
+      </PageMain>
     </div>
   );
 }

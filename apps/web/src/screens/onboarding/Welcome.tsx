@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { Button, Illustration, Text } from "@smriti/ui-web";
+import { Button, Illustration, Text, PageMain } from "@smriti/ui-web";
 import type { Locale } from "@smriti/i18n";
 import { useServices } from "../../boot/context";
 import { useI18n } from "../../lib/i18n";
@@ -28,7 +28,7 @@ export function Welcome() {
       <div className="relative h-[44dvh] min-h-[260px] overflow-hidden md:h-auto md:flex-1">
         <Illustration name="scene-welcome" fit="cover" className="absolute inset-0 size-full" />
       </div>
-      <main id="main" className="mx-auto flex w-full max-w-[480px] flex-1 flex-col justify-center gap-4 px-4 py-6 md:px-10">
+      <PageMain id="main" className="mx-auto flex w-full max-w-[480px] flex-1 flex-col justify-center gap-4 px-4 py-6 md:px-10">
         <Text variant="display" heading as="h1" align="center">
           {t("onboarding:ONB-01.headline_all_exams")}
         </Text>
@@ -42,7 +42,7 @@ export function Welcome() {
         <Text variant="caption" tone="muted" align="center">
           {t("onboarding:ONB-01.legal")}
         </Text>
-      </main>
+      </PageMain>
     </div>
   );
 }

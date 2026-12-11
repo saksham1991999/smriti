@@ -37,6 +37,7 @@ import {
   StatTile,
   Text,
   TopBar,
+  PageMain,
 } from "@smriti/ui-web";
 import type { Rating } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
@@ -228,7 +229,7 @@ export function Review() {
           label={t("ui:progress.segments", { done: index + 1, total: session.length })}
         />
       </header>
-      <main id="main" className="flex flex-1 flex-col gap-4 pb-6">
+      <PageMain id="main" className="flex flex-1 flex-col gap-4 pb-6">
         <ReviewCard
           key={row.card_ref}
           row={row}
@@ -242,7 +243,7 @@ export function Review() {
             text={t("memory_labs:MEM-03.pet_half")}
           />
         )}
-      </main>
+      </PageMain>
     </div>
   );
 }
@@ -335,7 +336,7 @@ function ComebackPlanView({
       data-testid="mem-02"
     >
       <TopBar onBack={onClose} backIcon="X" />
-      <main id="main" className="flex flex-col gap-4">
+      <PageMain id="main" className="flex flex-col gap-4">
         <Illustration
           name={pet?.species === "dog" ? "dog-wave" : "cat-watering"}
           width={200}
@@ -411,7 +412,7 @@ function ComebackPlanView({
           }}
           testID="comeback-normal"
         />
-      </main>
+      </PageMain>
     </div>
   );
 }
@@ -494,7 +495,7 @@ function ReviewComplete({
       data-testid="mem-04"
     >
       <TopBar onBack={onDone} backIcon="X" />
-      <main id="main" className="flex flex-col items-center gap-4 text-center">
+      <PageMain id="main" className="flex flex-col items-center gap-4 text-center">
         <Illustration
           name={
             ratings.length
@@ -566,7 +567,7 @@ function ReviewComplete({
           )}
         </div>
         {fresh.isPending && <Spinner label={t("learn:WEB-01.loading")} />}
-      </main>
+      </PageMain>
     </div>
   );
 }

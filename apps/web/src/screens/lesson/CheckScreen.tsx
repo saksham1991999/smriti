@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useAppStore } from "@smriti/app-core/react";
 import { type EventEnvelope, type LessonSession, type LessonState } from "@smriti/lesson-core";
 import { LessonPlayer, contentUrl } from "@smriti/lesson-player-web";
-import { Button, Chip, ChoiceChips, Dialog, IconButton, PetAvatar, Text } from "@smriti/ui-web";
+import { Button, Chip, ChoiceChips, Dialog, IconButton, PetAvatar, Text, PageMain } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
 import { type CheckKind, type CheckOutcome, type PreparedCheck, PLACEMENT_PLAN_KEY, placementResultKey, saveCheck, suggestedChapter, undoCheck, usePlacementSubjects, usePreparedCheck } from "../../lib/checks";
 import { lessonConfigFrom, useCatalog, type CatalogSubject, type LoadedManifest } from "../../lib/content";
@@ -31,7 +31,7 @@ export function CheckScreen() {
   if (!exists) return <NotFound />;
   if (check.isPending) return <RouteLoading />;
   if (check.isError) return <LoadError onRetry={() => void check.refetch()} />;
-  if (!check.data) return <main id="main" className="mx-auto flex min-h-[50dvh] max-w-[520px] flex-col justify-center gap-4 px-4" data-testid="check-empty"><Text>{t(kind === "placement" ? "learn:HOME-08.no_questions" : "learn:LRN-06.no_questions")}</Text><Button variant="secondary" label={t("ui:common.back")} onPress={() => void navigate({ to: "/learn" })} /></main>;
+  if (!check.data) return <PageMain id="main" className="mx-auto flex min-h-[50dvh] max-w-[520px] flex-col justify-center gap-4 px-4" data-testid="check-empty"><Text>{t(kind === "placement" ? "learn:HOME-08.no_questions" : "learn:LRN-06.no_questions")}</Text><Button variant="secondary" label={t("ui:common.back")} onPress={() => void navigate({ to: "/learn" })} /></PageMain>;
   return <CheckRun key={`${kind}:${scopeId}:${topic ?? ""}`} prepared={check.data} subjects={catalog.subjects} loaded={catalog.data} />;
 }
 
@@ -83,7 +83,7 @@ function CheckRun({ prepared, subjects, loaded }: { prepared: PreparedCheck; sub
   const lastName = typeof lastId === "string" ? prepared.subject.chapters.find((c) => c.id === lastId)?.name : null;
 
   if (!running && !outcome) return (
-    <main id="main" className="mx-auto flex min-h-dvh max-w-[520px] flex-col gap-5 px-4 py-6" data-testid="check-intro">
+    <PageMain id="main" className="mx-auto flex min-h-dvh max-w-[520px] flex-col gap-5 px-4 py-6" data-testid="check-intro">
       <IconButton icon="CaretLeft" label={t("ui:common.back")} onPress={back} />
       {pet && <PetAvatar species={pet.species as "cat" | "dog"} size={72} alt={pet.name} />}
       <Text variant="title" heading as="h1">{t(prepared.kind === "placement" ? "learn:HOME-08.title" : "learn:LRN-06.test_out")}</Text>
@@ -95,7 +95,7 @@ function CheckRun({ prepared, subjects, loaded }: { prepared: PreparedCheck; sub
         <Button label={t(prepared.kind === "placement" ? "learn:HOME-08.start" : "learn:LRN-06.buttons.1")} onPress={() => setRunning(true)} testID="check-start" />
         <Button variant="ghost" label={t("learn:HOME-08.not_now")} onPress={back} />
       </div>
-    </main>
+    </PageMain>
   );
 
   if (outcome) {
@@ -118,7 +118,7 @@ function CheckRun({ prepared, subjects, loaded }: { prepared: PreparedCheck; sub
       } catch { setError(true); setBusy(false); }
     };
     return (
-      <main id="main" className="mx-auto flex min-h-dvh max-w-[520px] flex-col gap-4 px-4 py-6" data-testid="check-result">
+      <PageMain id="main" className="mx-auto flex min-h-dvh max-w-[520px] flex-col gap-4 px-4 py-6" data-testid="check-result">
         {pet && <PetAvatar species={pet.species as "cat" | "dog"} size={96} alt={pet.name} />}
         <Text variant="title" heading as="h1">{result.kind === "placement" && recommendation ? t("learn:LES-13.placement_title", { chapter_title: recommendation.name }) : hasPassed ? t("learn:LES-13.test_out_title", { n: passed.size }) : t("learn:LES-13.test_out_title_none")}</Text>
         <Text tone="muted">{t(result.kind === "placement" ? (hasPassed ? "learn:LES-13.placement_line" : "learn:LES-13.placement_line_none") : (hasPassed ? "learn:LES-13.test_out_line" : "learn:LES-13.test_out_line_none"))}</Text>
@@ -147,7 +147,7 @@ function CheckRun({ prepared, subjects, loaded }: { prepared: PreparedCheck; sub
         } }} cancel={{ label: t("learn:LES-13.undo_keep"), onPress: () => { if (!busy) { setUndo(false); setError(false); } } }} testID="check-undo-dialog">
           {error && <div role="alert"><Text tone="error">{t("learn:WEB-01.load_error")}</Text></div>}
         </Dialog>
-      </main>
+      </PageMain>
     );
   }
 
@@ -170,11 +170,11 @@ function CheckRun({ prepared, subjects, loaded }: { prepared: PreparedCheck; sub
     try { await queue.drain(); setExit(false); back(); } catch { setExit(false); setError(true); }
   };
   return (
-    <main id="main" className="mx-auto min-h-dvh max-w-[720px] bg-bg" data-testid="check-player">
+    <PageMain id="main" className="mx-auto min-h-dvh max-w-[720px] bg-bg" data-testid="check-player">
       <div className="px-4 pt-3"><Chip icon="Rocket" tone="primary" label={t(prepared.kind === "placement" ? "learn:LES-12.placement_chip.1" : "learn:LRN-06.test_out")} /></div>
       {error && !completed.current && <div role="alert"><Text tone="error">{t("learn:WEB-01.load_error")}</Text></div>}
       {error && completed.current ? <LoadError onRetry={() => void finish(completed.current!)} /> : <LessonPlayer plan={prepared.plan} bundle={prepared.bundle} config={config} tz={timeZone()} t={t} contentBaseUrl={contentUrl(prepared.baseUrl, "")} subject={prepared.subject.family} online={online} sessionRef={session} onEvent={queue.push} onComplete={(state) => void finish(state)} onPreviewEnd={() => undefined} onRequestExit={() => setExit(true)} />}
       <Dialog open={exit} onOpenChange={setExit} title={t("learn:LES-05.check_title")} description={t("learn:LES-05.check_line")} confirm={{ label: t("learn:LES-05.check_buttons.1"), onPress: () => setExit(false) }} cancel={{ label: t("learn:LES-05.check_buttons.2"), onPress: () => void leave() }} />
-    </main>
+    </PageMain>
   );
 }

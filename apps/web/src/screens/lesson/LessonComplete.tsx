@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import { Navigate, useNavigate } from "@tanstack/react-router";
 import { lessonEndExtra, type LessonEndExtra } from "@smriti/app-core";
 import { useAppStore } from "@smriti/app-core/react";
-import { Button, Card, IconButton, PetView, PlantView, StatTile, Text } from "@smriti/ui-web";
+import { Button, Card, IconButton, PetView, PlantView, StatTile, Text, PageMain } from "@smriti/ui-web";
 import { useServices } from "../../boot/context";
 import { SoftPromptSheet, useAgeBand, type SoftReason } from "../../components/SignIn";
 import { parts, useI18n } from "../../lib/i18n";
@@ -96,7 +96,7 @@ export function LessonComplete() {
         <header className="flex h-14 items-center">
           <IconButton icon="X" label={t("ui:common.close")} onPress={() => void navigate({ to: "/learn", replace: true })} testID="les-08-close" />
         </header>
-        <main id="main" className="flex flex-col gap-4">
+        <PageMain id="main" className="flex flex-col gap-4">
           <div className="grid h-[220px] place-items-center overflow-hidden rounded-card-large bg-streak-tint">
             <PetView species={pet?.species === "dog" ? "dog" : "cat"} mood="excited" size={200} decorative />
           </div>
@@ -147,7 +147,7 @@ export function LessonComplete() {
               {t("learn:LES-08.offline_caption")}
             </Text>
           )}
-        </main>
+        </PageMain>
       </div>
       <SoftPromptSheet open={softOpen} reason={softReason} onClose={() => setSoftOpen(false)} />
     </div>

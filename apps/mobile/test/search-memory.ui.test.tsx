@@ -52,3 +52,24 @@ test('HOME-05 finds labs and device decks through their scopes', async () => {
   expect(within(deck).getByText('1 card')).toBeTruthy();
   expect(screen.queryByTestId(`search-result-lab:${lab.id}`)).toBeNull();
 });
+
+test('HOME-05 finds formulas by their spoken text', async () => {
+  await rig.app.boot();
+  await rig.app.ensureSession();
+  await rig.app.chooseLocale('en');
+  await rig.app.answerGoal(['jee-main-2027'], null);
+  await rig.app.answerBirthYear(2008);
+  await rig.app.answerLevel('starting');
+  await rig.app.nameBuddy('cat', 'Miko');
+  await rig.app.plantSeed();
+  await rig.app.setDailyGoal(10, true);
+  await rig.app.answerReminder(null);
+
+  rig.network.set(false);
+  await renderRouter(appDir, { initialUrl: '/search' });
+  await screen.findByTestId('HOME-05');
+
+  await fireEvent.press(within(screen.getByTestId('search-scopes')).getByText('Formulas'));
+  await fireEvent.changeText(screen.getByTestId('search-input-input'), 'two x plus one');
+  expect(await screen.findByTestId('search-result-formula:fx.chapter-a.topic-a:fx.chapter-a.topic-a:dd:06')).toBeTruthy();
+});

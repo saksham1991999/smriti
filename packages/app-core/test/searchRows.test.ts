@@ -98,6 +98,7 @@ describe('HOME-05 search rows', () => {
     const groups = buildSearchGroups(
       source({
         decks: [{ id: 'd1', title: 'Work deck', deleted_at: '2026-01-01' }],
+        palaces: [{ id: 'p1', name: 'Work palace', deleted_at: '2026-01-01' }],
         notes: [{ id: 'n1', title: 'Work note', deleted_at: null }],
         cards: [{ id: 'c1', title: 'Work card', deleted_at: '2026-01-01' }],
       }),

@@ -672,7 +672,8 @@ const STATE_LABELS: Record<Locale, Record<string, string>> = {
   en: { ready: "Ready", loading: "Loading", empty: "Empty", error: "Error", offline: "Offline", proLocked: "Pro locked", minorGuardianGate: "Guardian gate", permissionDenied: "Permission denied", signedOut: "Signed out", notFound: "Not found" },
   hi: { ready: "तैयार", loading: "लोड हो रहा है", empty: "खाली", error: "त्रुटि", offline: "ऑफ़लाइन", proLocked: "प्रो लॉक", minorGuardianGate: "अभिभावक गेट", permissionDenied: "अनुमति नहीं", signedOut: "साइन आउट", notFound: "नहीं मिला" },
 };
-const GALLERY_STATES = ["ready", "loading", "empty", "error", "offline", "proLocked", "minorGuardianGate", "permissionDenied", "signedOut", "notFound"] as const;
+// Sections render only the ready state, so the strip lists only that until a section renders another.
+const GALLERY_STATES = ["ready"] as const;
 
 function StateStrip({ locale, id }: { locale: Locale; id: string }) {
   return (

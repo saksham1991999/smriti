@@ -722,6 +722,12 @@ describe("gallery", () => {
     expect(screen.getByTestId("gallery-mock")).toBeTruthy();
   });
 
+  it("state strip lists only ready until a section renders the other states", async () => {
+    await renderUI(<Gallery initialPane="light-en" sections={["type"]} />);
+    expect(screen.getByTestId("type-state-ready")).toBeTruthy();
+    expect(screen.queryByTestId("type-state-loading")).toBeNull();
+  });
+
   it("state chips speak the localized state name alone", async () => {
     await renderUI(<Gallery initialPane="light-hi" sections={["type"]} />);
     expect(screen.getByTestId("type-state-ready").props.accessibilityLabel).toBe("तैयार");

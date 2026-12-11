@@ -279,9 +279,12 @@ describe("cards", () => {
     const spy = vi.spyOn(katex, "render").mockImplementation(() => {
       throw new Error("renderer unavailable");
     });
-    wrap(<FormulaBox latex="\\frac{a}{b}" label="a readable formula" />);
-    expect(screen.getByRole("img", { name: "a readable formula" })).toHaveTextContent("a readable formula");
-    spy.mockRestore();
+    try {
+      wrap(<FormulaBox latex="\\frac{a}{b}" label="a readable formula" />);
+      expect(screen.getByRole("img", { name: "a readable formula" })).toHaveTextContent("a readable formula");
+    } finally {
+      spy.mockRestore();
+    }
   });
 });
 

@@ -85,7 +85,7 @@ test('offline: HOME-02 shows the device plan with the footer, and opens the firs
   expect(screen.getByTestId(`plan-item-${topic.id}`).props.accessibilityLabel).toMatch(new RegExp(`^Learn ${name}, ${topic.minutes} min · .+, Start$`));
   // No exam date on the device: no countdown, but the goal ring is there with its text.
   expect(screen.queryByTestId('plan-countdown')).toBeNull();
-  expect(screen.getByText('0 of 10 min today')).toBeTruthy();
+  expect(screen.getByText(`0 of ${plan.items.length} done`)).toBeTruthy();
   expect(track).toHaveBeenCalledWith('plan_viewed', {});
 
   await fireEvent.press(screen.getByTestId(`plan-start-${topic.id}`));
@@ -119,6 +119,18 @@ test('online: HOME-02 shows the server plan with names, the countdown and every 
   expect(screen.getByText("Today's challenge")).toBeTruthy();
   expect(screen.getByTestId('plan-countdown')).toBeTruthy();
   expect(screen.getByText('JEE Main in 120 days')).toBeTruthy();
+});
+
+test('the goal ring counts finished plan items, not plan minutes', async () => {
+  await onboard(rig);
+  await act(async () => rig.network.set(false));
+  await renderRouter(appDir, { initialUrl: '/plan' });
+  await screen.findByTestId('plan-local', {}, { timeout: 10_000 });
+  const plan = rig.app.planStore.getState().plan!;
+  const topic = plan.items.find((i) => i.kind === 'learn')!;
+  expect(topic.minutes).toBeGreaterThan(1);
+  await act(async () => rig.app.planStore.getState().markDoneLocal(topic.id));
+  await waitFor(() => expect(screen.getByText(`1 of ${plan.items.length} done`)).toBeTruthy());
 });
 
 test('Start opens the right screen for every kind', () => {

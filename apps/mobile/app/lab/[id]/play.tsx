@@ -494,7 +494,7 @@ export default function LabPlayer() {
             label={t('memory_labs:LAB-18.report')}
             onPress={() => {
               setMenu(false);
-              router.push({ pathname: '/report-content', params: { kind: 'sim', ref: lab.id } });
+              router.push({ pathname: '/report-content', params: { kind: 'lab', ref: lab.id } });
             }}
           />
         </View>

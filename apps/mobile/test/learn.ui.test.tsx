@@ -213,3 +213,14 @@ test('LRN-01 with no chapters says so, and a narrower filter keeps its own messa
   await fireEvent.press(within(screen.getByTestId('subject-filters')).getByText('In progress'));
   expect(await screen.findByText('Nothing here yet. Try "All".')).toBeTruthy();
 });
+
+test('LRN-02: reporting a chapter sends it as a lesson card', async () => {
+  await onboard(rig);
+  const push = jest.spyOn(router, 'push');
+  await renderRouter(appDir, { initialUrl: `/chapter/${CHAPTER}` });
+  await screen.findByTestId('LRN-02', {}, { timeout: 10_000 });
+  await fireEvent.press(screen.getByTestId('chapter-menu'));
+  await fireEvent.press(await screen.findByTestId('chapter-report'));
+  expect(push).toHaveBeenCalledWith({ pathname: '/report-content', params: { kind: 'lesson_card', ref: CHAPTER } });
+  push.mockRestore();
+});

@@ -86,7 +86,7 @@ function SolutionCard({ item, locale }: { item: Item; locale: 'en' | 'hi' }) {
         ) : null}
         <View style={styles.row}>
           <Button size="sm" variant="ghost" icon="Sparkle" label={t('practice:MOCK-22.ask_tutor')} onPress={() => router.push({ pathname: '/tutor', params: { context: `question:${item.question_id}` } })} />
-          <Button size="sm" variant="ghost" icon="Flag" label={t('practice:MOCK-22.report')} onPress={() => router.push({ pathname: '/report-content', params: { ref: `question:${item.question_id}` } })} />
+          <Button size="sm" variant="ghost" icon="Flag" label={t('practice:MOCK-22.report')} onPress={() => router.push({ pathname: '/report-content', params: { kind: 'solution', ref: `question:${item.question_id}` } })} />
         </View>
       </View>
     </Card>

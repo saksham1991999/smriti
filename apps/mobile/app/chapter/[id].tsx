@@ -279,7 +279,7 @@ export default function Chapter() {
             label={t('learn:LRN-02.overflow.3')}
             onPress={() => {
               setMenu(false);
-              router.push({ pathname: '/report-content', params: { kind: 'chapter', ref: chapter.id } });
+              router.push({ pathname: '/report-content', params: { kind: 'lesson_card', ref: chapter.id } });
             }}
             testID="chapter-report"
           />

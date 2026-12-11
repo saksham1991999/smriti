@@ -59,9 +59,9 @@ export * from './entitlements/price';
 export * from './store/appStore';
 
 export * from './content/manager';
+export * from './content/search';
 export * from './notify/planner';
 export * from './notify/widget';
-export * from './navigation/routeResolver';
 
 export * from './little/experience';
 export * from './little/gentle';

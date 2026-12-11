@@ -37,6 +37,7 @@ export * from './rules/pet';
 export * from './rules/gems';
 export * from './rules/quests';
 export * from './pet/room';
+export * from './pet/buddyName';
 export * from './shop/shelf';
 export * from './quests/board';
 

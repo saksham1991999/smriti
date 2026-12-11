@@ -1,3 +1,4 @@
+import { buddyNameError } from '@smriti/app-core';
 import { Button, Card, Chip, Icon, PetView, Text, useTheme } from '@smriti/ui-native';
 import { router, type Href } from 'expo-router';
 import { useState } from 'react';
@@ -6,8 +7,6 @@ import { StyleSheet, TextInput, View } from 'react-native';
 import { useApp, useT, useUiState } from '../../src/services/context';
 import { questionSteps, STEP_ROUTE } from '../../src/services/onboarding';
 import { OnboardingFrame } from '../../src/ui/Onboarding';
-
-const MAX = 12;
 
 /** ONB-10: pick and name the study buddy (R42). The name is prefilled, so one tap on Continue keeps it. */
 export default function Buddy() {
@@ -19,7 +18,8 @@ export default function Buddy() {
   const [species, setSpecies] = useState<'cat' | 'dog'>(ob.pet?.species ?? 'cat');
   const [name, setName] = useState(ob.pet?.name ?? suggestions[0] ?? '');
   const trimmed = name.trim();
-  const error = trimmed.length === 0 ? t('onboarding:ONB-10.error_empty') : [...trimmed].length > MAX ? t('onboarding:ONB-10.error_too_long') : null;
+  const nameError = buddyNameError(name);
+  const error = nameError === 'empty' ? t('onboarding:ONB-10.error_empty') : nameError === 'too_long' ? t('onboarding:ONB-10.error_too_long') : nameError === 'letters' ? t('onboarding:ONB-10.error_letters_only') : null;
   const steps = questionSteps(ob, app.deps.variant.examProfileIds.length !== 1);
   const go = async () => {
     if (error) return;

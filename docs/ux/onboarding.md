@@ -869,6 +869,7 @@ The Hindi body avoids a gendered verb for the child (R3); the child-facing butto
 | Error, blocked word | Let's pick a kinder name. | कोई प्यारा-सा नाम चुनें। |
 | Error, empty | Your buddy needs a name. | बडी को एक नाम चाहिए। |
 | Error, too long | That's a bit long. Up to 12 letters. | नाम थोड़ा लंबा है। 12 अक्षर तक। |
+| Error, letters only | Use letters and single spaces only. | सिर्फ़ अक्षर लिखें। |
 | Name reaction | {pet_name}! I love it. | {pet_name}! बहुत प्यारा नाम है। |
 | Cat line (little learner) | Meow! Let's play and learn! | म्याऊँ! चलो, खेलें और सीखें! |
 | Dog line (little learner) | Woof! I love stories! | भौं-भौं! मुझे कहानियाँ बहुत पसंद हैं! |

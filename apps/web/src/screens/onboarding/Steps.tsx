@@ -5,6 +5,7 @@
  */
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "@tanstack/react-router";
+import { buddyNameError } from "@smriti/app-core";
 import { Chip, ChoiceChips, Illustration, OptionCard, Picker, PlantView, Text } from "@smriti/ui-web";
 import type { Services } from "../../boot/services";
 import { useServices } from "../../boot/context";
@@ -341,8 +342,6 @@ function LevelStep({ s, back, advance, progress }: StepProps) {
   );
 }
 
-const NAME_MAX = 12;
-
 /** ONB-10: pick a study buddy and name it (1 to 12 letters). */
 function BuddyStep({ s, back, advance, progress }: StepProps) {
   const { t } = useI18n();
@@ -352,8 +351,9 @@ function BuddyStep({ s, back, advance, progress }: StepProps) {
   const [touched, setTouched] = useState(false);
   const [usedSuggestion, setUsedSuggestion] = useState(false);
   const trimmed = name.trim();
-  const error = !touched ? null : !trimmed ? t("onboarding:ONB-10.error_empty") : [...trimmed].length > NAME_MAX ? t("onboarding:ONB-10.error_too_long") : null;
-  const valid = !!species && !!trimmed && [...trimmed].length <= NAME_MAX;
+  const nameError = buddyNameError(name);
+  const error = !touched ? null : nameError === "empty" ? t("onboarding:ONB-10.error_empty") : nameError === "too_long" ? t("onboarding:ONB-10.error_too_long") : nameError === "letters" ? t("onboarding:ONB-10.error_letters_only") : null;
+  const valid = !!species && !nameError;
   const submit = async () => {
     setTouched(true);
     if (!valid || !species) return;

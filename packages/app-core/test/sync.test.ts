@@ -17,6 +17,7 @@ import {
   backoffDelay,
   readSnapshotSection,
   readStateVersion,
+  saveStateOf,
   unsyncedSummary,
   type Logger,
   type SyncEventsRequest,
@@ -24,6 +25,15 @@ import {
   type TokenSource,
 } from '../src';
 import { fakeFetch, jsonResponse, nodeCrypto } from './helpers';
+
+describe('saveStateOf', () => {
+  it('shows saved only when idle, saving while events go up or retry, and saved_offline otherwise', () => {
+    expect(saveStateOf('idle')).toBe('saved');
+    expect(saveStateOf('flushing')).toBe('saving');
+    expect(saveStateOf('backing_off')).toBe('saving');
+    for (const s of ['offline', 'waiting_for_session', 'session_ended', 'paused'] as const) expect(saveStateOf(s)).toBe('saved_offline');
+  });
+});
 
 const T0 = Date.UTC(2026, 9, 29, 6, 0, 0);
 const T0Iso = new Date(T0).toISOString();

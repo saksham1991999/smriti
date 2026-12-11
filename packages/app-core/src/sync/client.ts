@@ -37,6 +37,12 @@ export interface TokenSource {
 
 export type SyncStatus = 'idle' | 'flushing' | 'backing_off' | 'offline' | 'waiting_for_session' | 'session_ended' | 'paused';
 
+/** The AUTH-33 save chip for a sync status: `saving` while events go up or retry, `saved` only when idle. */
+export function saveStateOf(status: SyncStatus): 'saving' | 'saved' | 'saved_offline' {
+  if (status === 'flushing' || status === 'backing_off') return 'saving';
+  return status === 'idle' ? 'saved' : 'saved_offline';
+}
+
 export interface FlushResult {
   sent: number;
   accepted: number;

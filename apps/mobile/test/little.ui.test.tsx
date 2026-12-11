@@ -3,6 +3,7 @@
  * shell (R14), HOME-06's path, the gentle pet, the 2-second "For grown-ups" hold, and SET-13's
  * parent sign-in and PIN.
  */
+import { router } from 'expo-router';
 import { fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import path from 'node:path';
 
@@ -143,4 +144,15 @@ test('gentle mood: a tired pet shows sleepy for a little learner, as it is for o
   expect(gentleMood('missing_you', true)).toBe('sleepy');
   expect(gentleMood('content', true)).toBe('happy');
   expect(gentleMood('tired', false)).toBe('sleepy');
+});
+
+test('a little learner sees the guest save chip, and tapping it does not open sign-in', async () => {
+  await onboardLittle(rig);
+  const push = jest.spyOn(router, 'push');
+  await renderRouter(appDir, { initialUrl: '/me' });
+  await screen.findByTestId('ME-01', {}, { timeout: 10_000 });
+  expect(screen.getByTestId('save-state')).toBeTruthy();
+  fireEvent.press(screen.getByTestId('save-state'));
+  expect(push).not.toHaveBeenCalledWith(expect.objectContaining({ pathname: '/sign-in' }));
+  push.mockRestore();
 });

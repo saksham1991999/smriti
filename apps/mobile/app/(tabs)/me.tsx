@@ -1,4 +1,4 @@
-import { petRoomState, planManagedIn } from '@smriti/app-core';
+import { petRoomState, planManagedIn, saveStateOf } from '@smriti/app-core';
 import { useAppStore } from '@smriti/app-core/react';
 import { Card, Chip, GoogleButton, PetAvatar, PlantView, SaveStateChip, SettingsGroup, SettingsRow, StatTile, Text, TrustLine, useTheme } from '@smriti/ui-native';
 import { useQuery } from '@tanstack/react-query';
@@ -24,7 +24,7 @@ export default function Me() {
   const wallet = useAppStore((s) => s.wallet);
   const profile = useAppStore((s) => s.profile);
   const entitlement = useAppStore((s) => s.entitlement);
-  const syncing = useAppStore((s) => s.syncStatus === 'flushing');
+  const syncStatus = useAppStore((s) => s.syncStatus);
   const signedIn = useAppStore((s) => s.session.status === 'signed_in');
   const lessons = useUiState((s) => s.lessonsCompleted);
   const pro = entitlement?.plan === 'pro';
@@ -37,7 +37,8 @@ export default function Me() {
   const linked = useQuery({ queryKey: ['account', 'linked', userId], enabled: signedIn, queryFn: () => app.linkedAccount() });
   const account = linked.data ?? { provider: 'none' as const, email: null };
   const managed = signedIn && exp.signIn === 'parent';
-  const saved = signedIn && !syncing;
+  const saveState = signedIn ? saveStateOf(syncStatus) : 'guest';
+  const saved = saveState === 'saved';
   // PAY-12 [Restore purchases] and SET-02 [Manage Pro]: the store keeps the subscription, the server
   // decides Pro (`/v1/sync/state`), so a restore ends with a pull of the server's state.
   const [restore, setRestore] = useState<'idle' | 'checking' | 'restored' | 'nothing' | 'error'>('idle');
@@ -74,7 +75,7 @@ export default function Me() {
               <Chip tone="success" icon="CloudCheck" label={t((account.provider === 'google' ? 'auth:AUTH-33.saved_google' : 'auth:AUTH-33.saved_account') as MessageKey)} testID="save-state" />
             </View>
           ) : (
-            <SaveStateChip state={!signedIn ? 'guest' : syncing ? 'saving' : 'saved'} managed={managed} provider={account.provider === 'apple' ? 'apple' : 'google'} {...(account.email ? { email: account.email } : {})} {...(!signedIn ? { onPress: goSignIn } : {})} testID="save-state" />
+            <SaveStateChip state={saveState} managed={managed} provider={account.provider === 'apple' ? 'apple' : 'google'} {...(account.email ? { email: account.email } : {})} {...(!signedIn && !little ? { onPress: goSignIn } : {})} testID="save-state" />
           )}
         </View>
       </View>

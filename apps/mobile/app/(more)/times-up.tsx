@@ -1,7 +1,7 @@
 import { useAppStore, useStoreSelector } from '@smriti/app-core/react';
 import { Button, Icon, PetView, Text, Toast } from '@smriti/ui-native';
-import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 import { deviceLimits } from '../../src/features/parent/limits';
@@ -22,9 +22,15 @@ export default function TimesUp() {
   const [ask, setAsk] = useState<Ask>(open?.status === 'pending' ? 'asked' : 'idle');
   const [done, setDone] = useState(false);
   const [toast, setToast] = useState(false);
-  // Kept apart from the poll: approving re-runs the poll effect, which must not cancel the return.
-  const leaveTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
-  useEffect(() => () => clearTimeout(leaveTimer.current), []);
+  // The return waits for focus: an approval can land while a parent screen covers this one.
+  const [returning, setReturning] = useState(false);
+  useFocusEffect(
+    useCallback(() => {
+      if (!returning) return;
+      const id = setTimeout(() => (router.canGoBack() ? router.back() : router.replace('/learn')), 1200);
+      return () => clearTimeout(id);
+    }, [returning]),
+  );
 
   // A pending ask: look for the parent's answer when the screen is open.
   useEffect(() => {
@@ -37,7 +43,7 @@ export default function TimesUp() {
           clearInterval(timer);
           setAsk('approved');
           setToast(true);
-          leaveTimer.current = setTimeout(() => (router.canGoBack() ? router.back() : router.replace('/learn')), 1200);
+          setReturning(true);
         } else if (r?.status === 'declined') setAsk('declined');
         // Nobody answered in time: the ask button comes back instead of polling forever.
         else if (r?.status === 'expired') setAsk('idle');

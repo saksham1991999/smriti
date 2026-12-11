@@ -46,6 +46,7 @@ test('an approved ask shows the confirmation, then goes back', async () => {
     jest.advanceTimersByTime(15_000);
   });
   await waitFor(() => expect(replace).toHaveBeenCalledWith('/learn'), { timeout: 4_000 });
+  expect(screen.getByTestId('set19-status').props.children).toBe(rig.app.t('me_money:SET-19.approved'));
 });
 
 test('a check that answers after the screen has gone does not navigate', async () => {
@@ -58,6 +59,36 @@ test('a check that answers after the screen has gone does not navigate', async (
   await act(async () => {
     answer({ status: 'allowed' });
   });
+  await act(async () => {
+    jest.advanceTimersByTime(1_500);
+  });
+  expect(replace).not.toHaveBeenCalled();
+});
+
+test('an approval that lands under another screen does not return until focus', async () => {
+  const { replace } = await openTimesUp(async () => ({ status: 'allowed' }));
+  const back = jest.spyOn(router, 'back').mockImplementation(() => undefined);
+  jest.spyOn(router, 'canGoBack').mockReturnValue(true);
+  await act(async () => {
+    router.push('/grown-ups');
+  });
+  await act(async () => {
+    jest.advanceTimersByTime(15_000);
+  });
+  await act(async () => {
+    jest.advanceTimersByTime(1_500);
+  });
+  expect(back).not.toHaveBeenCalled();
+  expect(replace).not.toHaveBeenCalled();
+});
+
+test('an approved ask does not navigate when the screen unmounts before the return', async () => {
+  const { replace } = await openTimesUp(async () => ({ status: 'allowed' }));
+  await act(async () => {
+    jest.advanceTimersByTime(15_000);
+  });
+  await waitFor(() => expect(screen.getByTestId('set19-status').props.children).toBe(rig.app.t('me_money:SET-19.approved')));
+  await screen.unmount();
   await act(async () => {
     jest.advanceTimersByTime(1_500);
   });

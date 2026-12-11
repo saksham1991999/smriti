@@ -91,9 +91,13 @@ test('offline: HOME-02 shows the device plan with the footer, and opens the firs
 
 test('the offline plan minutes come from the chosen mode bundle, 20 s a card', async () => {
   await onboard(rig);
+  const load = jest.spyOn(rig.app.deps.content, 'load');
+  load.mockReturnValue({ bundle: { cards: Array(9).fill({}) } } as never);
   const topic = (await localPlanInput(rig.app)).newTopic!;
-  const bundle = rig.app.deps.content.load('en', topic.topicId, topic.mode, rig.app.examProfileId());
-  expect(topic.minutes).toBe(Math.max(1, Math.round((bundle!.bundle.cards.length * 20) / 60)));
+  expect(load).toHaveBeenLastCalledWith('en', topic.topicId, topic.mode, expect.anything());
+  expect(topic.minutes).toBe(3);
+  load.mockReturnValue(undefined as never);
+  expect((await localPlanInput(rig.app)).newTopic!.minutes).toBe(5);
 });
 
 test('online: HOME-02 shows the server plan with names, the countdown and every kind', async () => {

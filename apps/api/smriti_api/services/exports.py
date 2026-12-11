@@ -424,7 +424,7 @@ async def get_export(
     url = None
     if row.status == "ready" and row.r2_key and ints is not None:
         if row.expires_at is not None and row.expires_at <= datetime.now(UTC):
-            return _out(row._replace(status="expired"))
+            return _out(row).model_copy(update={"status": "expired"})
         url = ints.storage.signed_url("uploads", row.r2_key, SIGNED_URL_TTL_S)
     return _out(row, url)
 
@@ -434,7 +434,7 @@ def _listed(ints: Integrations | None, row: Any) -> x.ExportOut:
     if row.status != "ready" or not row.r2_key or ints is None:
         return _out(row)
     if row.expires_at is not None and row.expires_at <= datetime.now(UTC):
-        return _out(row._replace(status="expired"))
+        return _out(row).model_copy(update={"status": "expired"})
     return _out(row, ints.storage.signed_url("uploads", row.r2_key, SIGNED_URL_TTL_S))
 
 

@@ -31,6 +31,9 @@ export async function widgetData(app: SmritiApp): Promise<WidgetData> {
   const dueCards = Math.min(due.length, app.flags.get('memory.daily_review_cap'));
 
   // Today's plan: the one Home and HOME-02 show (server or device), else a fresh device plan.
+  // A fresh launch or a background sync holds no plan yet, so load it first.
+  const held = app.planStore.getState().plan;
+  if (held === null || held.day < today) await app.planStore.getState().load();
   const { plan: cur, doneIds } = app.planStore.getState();
   const current = cur !== null && cur.day >= today;
   const plan = current ? cur : buildLocalPlan(await localPlanInput(app));

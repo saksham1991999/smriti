@@ -286,7 +286,9 @@ describe('SmritiApp.writeWidget', () => {
   });
 
   it("writes the pet state, today's due cards and plan, and clears on sign-out", async () => {
-    const { app } = createTestApp({ variant: 'all' });
+    const { app, fake } = createTestApp({ variant: 'all' });
+    // The server has no plan items, so the widget shows the device plan (HOME-02's empty-server state).
+    fake.features.plan.empty = true;
     await app.boot();
     await app.ensureSession();
     await app.chooseLocale('en');

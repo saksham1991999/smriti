@@ -40,6 +40,10 @@ async function onboard(r: TestRig, opts: { locale?: 'en' | 'hi'; schoolClass?: n
   await app.answerReminder(null);
   // The fake API plans from what the device synced (goal, daily goal, lessons).
   await app.syncNow();
+  // The widget loads the plan while onboarding writes; this device starts with no plan on record.
+  await app.planStore.getState().reset();
+  // The fake keeps one plan per day: the first plan built after this must see the test's own fixtures.
+  r.fake.features.plan.rows.clear();
 }
 
 /** Drill, mock and daily challenge items, as the real generator adds them (the fake has none of its own). */
@@ -248,6 +252,15 @@ test('the widget lists every plan kind with its deep link, and its header opens 
   const payload = buildWidgetPayload(snapshot, { t: (k, v) => rig.app.t(k, v), scheme: 'smriti-jee', goalMinutes: 10 });
   expect(payload.links.plan).toBe('smriti-jee://plan');
   expect(payload.links.items).toContain(`smriti-jee://drill?concepts=${concept}&source=plan&count=5`);
+});
+
+test('widget: a fresh store loads the server plan, so the countdown is the server one', async () => {
+  await onboard(rig);
+  rig.fake.features.plan.daysLeft = 30;
+  // Nothing has loaded the plan yet, as after a fresh launch or a background sync.
+  expect(rig.app.planStore.getState().plan).toBeNull();
+  const live = await widgetData(rig.app);
+  expect(live.exam).toEqual({ name: expect.any(String), target_date: addDays(rig.app.today(), 30), date_precision: 'day' });
 });
 
 test('deep links: /plan opens HOME-02 and plan item links keep their query', () => {

@@ -27,8 +27,12 @@ const GUARDIAN_SCREENS = new Set(['/guardian/ask', '/guardian/handoff', '/guardi
 
 function pathFromUrl(url: string | null): string {
   if (!url) return '/';
-  const scheme = /^[a-z][a-z0-9+.-]*:\/\/[^/?#]*(\/[^#]*)?/i.exec(url);
-  return scheme ? scheme[1] ?? '/' : url;
+  const scheme = /^([a-z][a-z0-9+.-]*):\/\/([^/?#]*)([\s\S]*)$/i.exec(url);
+  if (!scheme) return url;
+  const [, protocol = '', authority = '', rest = ''] = scheme;
+  // A custom scheme carries its first path segment in the authority: smriti-jee://practice.
+  if (authority && !/^https?$/i.test(protocol)) return `/${authority}${rest}`;
+  return rest || '/';
 }
 
 function hasPrefix(path: string, prefix: string): boolean {
@@ -54,6 +58,8 @@ export class RouteResolver {
 
     if (path === '/auth/callback' || path.startsWith('/auth/callback/')) return { route: `/sign-in${callbackSuffix}`, kind: 'authCallback', requiresAuth: false, requiresGuardian: false };
     if (path === '/pro') return { route: '/paywall', kind: 'pro', requiresAuth: true, requiresGuardian: false };
+    // Plan management and billing fixes open Me, as the mobile link contract does (links.ts).
+    if (path === '/pro/manage' || path === '/pro/fix') return { route: `/me${suffix}`, kind: 'pro', requiresAuth: true, requiresGuardian: false };
     if (path.startsWith('/pro/')) return { route: `/paywall${suffix}`, kind: 'pro', requiresAuth: true, requiresGuardian: false };
     if (path === '/garden') return { route: '/me', kind: 'known', requiresAuth: true, requiresGuardian: false };
     if (path === '/exports' || path.startsWith('/exports/') || path.startsWith('/books/')) return { route: '/exports', kind: 'known', requiresAuth: true, requiresGuardian: false };

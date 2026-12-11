@@ -41,9 +41,9 @@ const PENDING_KEY = 'feynman.pending.v1';
 type PendingAttempt = { fingerprint: string; clientAttemptId: string; idempotencyKey: string };
 
 /** FNV-1a of the attempt, so the student's text is not kept on the device once it is sent. */
-function fingerprint(conceptId: string, explanation: string, followUpOf: string | null): string {
+function fingerprint(conceptId: string, explanation: string, input: 'text' | 'voice', followUpOf: string | null): string {
   let h = 0x811c9dc5;
-  for (const ch of `${conceptId}\u0000${followUpOf ?? ''}\u0000${explanation}`) h = Math.imul(h ^ ch.codePointAt(0)!, 0x01000193) >>> 0;
+  for (const ch of `${conceptId}\u0000${input}\u0000${followUpOf ?? ''}\u0000${explanation}`) h = Math.imul(h ^ ch.codePointAt(0)!, 0x01000193) >>> 0;
   return h.toString(16);
 }
 
@@ -63,7 +63,7 @@ async function pendingAttempt(app: SmritiApp, fp: string): Promise<PendingAttemp
 export async function submitExplanation(app: SmritiApp, conceptId: string, explanation: string, input: 'text' | 'voice', followUpOf: string | null = null): Promise<FeynmanResult> {
   if (!app.deps.network.isOnline()) return { kind: 'offline' };
   await app.ensureSession();
-  const pending = await pendingAttempt(app, fingerprint(conceptId, explanation, followUpOf));
+  const pending = await pendingAttempt(app, fingerprint(conceptId, explanation, input, followUpOf));
   const res = await app.api
     .POST('/v1/feynman/attempts', { body: { client_attempt_id: pending.clientAttemptId, concept_id: conceptId, explanation, input_mode: input, follow_up_of: followUpOf }, headers: { 'Idempotency-Key': pending.idempotencyKey } })
     .catch(() => null);

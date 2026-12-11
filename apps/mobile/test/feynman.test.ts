@@ -29,3 +29,17 @@ test('a retry after a lost response sends the same attempt id and Idempotency-Ke
   post.mockRestore();
   app.stop();
 });
+
+test('a voice submit of the same text does not reuse the text attempt\'s Idempotency-Key', async () => {
+  const { app } = createTestApp();
+  await app.boot();
+  await app.ensureSession();
+  const graded = { data: { status: 'graded' }, error: undefined, response: new Response(null, { status: 200 }) };
+  const post = jest.spyOn(app.api, 'POST').mockRejectedValueOnce(new Error('connection lost')).mockResolvedValue(graded as never);
+  await submitExplanation(app, 'concept-1', 'a short explanation', 'text');
+  await submitExplanation(app, 'concept-1', 'a short explanation', 'voice');
+  const keys = post.mock.calls.map((c) => (c[1] as { headers: Record<string, string> }).headers['Idempotency-Key']);
+  expect(keys[1]).not.toBe(keys[0]);
+  post.mockRestore();
+  app.stop();
+});

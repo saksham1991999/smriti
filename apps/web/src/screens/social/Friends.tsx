@@ -24,7 +24,7 @@ const firstVisitShown = new Set<string>();
 export function Friends() {
   const { t } = useI18n();
   const g = useSocialGate();
-  const state = g.isPending ? "loading" : g.isError ? "error" : !g.gate ? "notFound" : g.ok ? "ready" : "minorGuardianGate";
+  const state = g.isPending ? "loading" : g.isError ? "error" : !g.gate ? "notFound" : g.gate.state === "guest" ? "signedOut" : g.ok ? "ready" : "minorGuardianGate";
   return (
     <div className="flex flex-col gap-4 px-4 pt-3 pb-8 min-[600px]:px-6" data-testid="soc-01" data-id="SOC-01" data-state={state}>
       <header className="flex min-h-14 items-center gap-2">

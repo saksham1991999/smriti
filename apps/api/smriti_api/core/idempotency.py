@@ -90,13 +90,13 @@ class IdempotencyStore:
             return status, result
         finally:
             renewal.cancel()
-            await self._redis.eval(_RELEASE, 1, lock, token)
+            await self._redis.register_script(_RELEASE)(keys=[lock], args=[token])
 
     async def _renew(self, lock: str, token: str) -> None:
         """Keeps the lock alive while the mutation runs, so a slow AI call cannot outlive it."""
         while True:
             await asyncio.sleep(LOCK_TTL_S / 3)
-            await self._redis.eval(_EXTEND, 1, lock, token, LOCK_TTL_S)
+            await self._redis.register_script(_EXTEND)(keys=[lock], args=[token, LOCK_TTL_S])
 
     @staticmethod
     def _replay(stored: str, fingerprint: str) -> tuple[int, Any]:

@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import re
+import smtplib
 import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any, cast
@@ -202,7 +203,7 @@ def test_smtp_upgrades_to_tls_before_it_logs_in(monkeypatch: pytest.MonkeyPatch)
         def send_message(self, msg: object) -> None:
             steps.append("send")
 
-    monkeypatch.setattr(mail.smtplib, "SMTP", RecordingSMTP)
+    monkeypatch.setattr(smtplib, "SMTP", RecordingSMTP)
     mailer = mail.SmtpMailer(
         host="smtp.example", port=587, username="u", password="p", sender="s@example.com"
     )

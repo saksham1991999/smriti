@@ -12,6 +12,7 @@ from typing import Any
 import httpx
 import pytest
 from sqlalchemy import text
+from starlette.types import Message, Receive, Scope, Send
 
 from smriti_api.core.body_limit import BodyLimit
 from smriti_api.core.deps import AppServices
@@ -264,21 +265,26 @@ def test_the_catalogue_is_the_package_export() -> None:
     assert "email" in cat.blocked_names and "gaid" in cat.blocked_names
 
 
-async def _refused(headers: list[tuple[bytes, bytes]]) -> dict[str, Any]:
+async def _refused(headers: list[tuple[bytes, bytes]]) -> Message:
     """The first message the body limit sends for a batch POST, without reading the body."""
 
-    async def app(scope: Any, receive: Any, send: Any) -> None:
+    async def app(scope: Scope, receive: Receive, send: Send) -> None:
         raise AssertionError("the route must not run")
 
-    async def receive() -> dict[str, Any]:
+    async def receive() -> Message:
         raise AssertionError("the body must not be read")
 
-    sent: list[dict[str, Any]] = []
+    sent: list[Message] = []
 
-    async def send(message: dict[str, Any]) -> None:
+    async def send(message: Message) -> None:
         sent.append(message)
 
-    scope = {"type": "http", "method": "POST", "path": "/v1/analytics/events", "headers": headers}
+    scope: Scope = {
+        "type": "http",
+        "method": "POST",
+        "path": "/v1/analytics/events",
+        "headers": headers,
+    }
     limit = BodyLimit(app, path="/v1/analytics/events", max_bytes=MAX_BODY_BYTES)
     await limit(scope, receive, send)
     return sent[0]

@@ -7,7 +7,7 @@ import type { SimSlot, WidgetResponse } from "@smriti/lesson-core";
 import { youtubeEmbedUrl } from "@smriti/lesson-core";
 import { usePlayer } from "./context";
 import { Media } from "./Media";
-import { DisplayMath, InlineMath, RichText, safeSvg } from "./RichText";
+import { DisplayMath, InlineMath, RichText } from "./RichText";
 import { InteractiveCardView } from "./widgets";
 
 export type SimCardData = Extract<BundleCard, { type: "sim" }>;
@@ -103,7 +103,7 @@ export function CardView(props: CardViewProps) {
       return (
         <div className="flex flex-col gap-3">
           <Title>{card.title}</Title>
-          <FormulaBox latex={card.latex} svg={safeSvg(bundle.math[mathKey.display(card.latex)]?.svg) ?? undefined} label={card.spoken ?? card.latex} />
+          <FormulaBox latex={card.latex} label={card.spoken ?? card.latex} />
           <Section title={t("learn:WEB-02.symbols")}>
             <dl className="m-0 flex flex-col gap-1.5">
               {card.symbols.map((s, i) => (

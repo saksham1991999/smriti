@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Button, IconButton, PetLine, SegmentedProgress, Text } from "@smriti/ui-web";
+import { Button, IconButton, PetLine, SegmentedProgress, Text, PageMain } from "@smriti/ui-web";
 import { useT } from "../lib/i18n";
 
 export interface PrimaryAction {
@@ -52,7 +52,7 @@ export function StepFrame({
             <SegmentedProgress className="flex-1" total={progress.total} done={progress.done} current={progress.done} label={t("ui:progress.segments", { done: progress.done + 1, total: progress.total })} />
           )}
         </header>
-        <main id="main" className="flex flex-1 flex-col gap-4 pb-4">
+        <PageMain id="main" className="flex flex-1 flex-col gap-4 pb-4">
           {title && (
             <Text variant="title" heading as="h1">
               {title}
@@ -61,7 +61,7 @@ export function StepFrame({
           {helper && <Text tone="muted">{helper}</Text>}
           {children}
           {pet && <PetLine pet={{ species: pet.species }} petName={pet.name} text={pet.text} />}
-        </main>
+        </PageMain>
         {(primary || secondary || footer) && (
           <div className="sticky bottom-0 flex flex-col gap-2 bg-bg pt-2 pb-[max(16px,env(safe-area-inset-bottom))]">
             {primary && <Button label={primary.label} onPress={primary.onPress} disabled={primary.disabled} loading={primary.loading} testID={primary.testID ?? "primary"} />}

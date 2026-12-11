@@ -189,10 +189,10 @@ describe("LessonPlayer on lesson-core with published fixture bundles", () => {
     expect(JSON.stringify(events)).not.toContain("Fixtures");
   });
 
-  it("renders bundle maths as safe SVG and lets the student go back to a read-only card", async () => {
+  it("renders the formula card with KaTeX and lets the student go back to a read-only card", async () => {
     const { user } = setup(plan("topic-a", { biteId: "bite-2" }));
     expect(screen.getByTestId("lesson-card-kind")).toHaveTextContent("Formula");
-    expect(document.querySelector("figure svg")).not.toBeNull();
+    expect(document.querySelector("figure .katex")).not.toBeNull();
     await user.click(cont());
     expect(screen.getByTestId("lesson-card-kind")).toHaveTextContent("Worked example");
     await user.click(screen.getByTestId("show-solution"));

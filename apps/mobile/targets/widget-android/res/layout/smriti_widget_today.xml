@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/smriti_widget_background"
-    android:padding="12dp">
+    android:padding="8dp">
 
     <include layout="@layout/smriti_widget_placeholder" />
 
@@ -39,8 +39,8 @@
 
                 <ImageView
                     android:id="@+id/smriti_widget_pet_image"
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
                     android:scaleType="fitCenter" />
 
                 <TextView
@@ -58,7 +58,7 @@
                 android:id="@+id/smriti_widget_progress_text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
+                android:layout_marginTop="2dp"
                 android:maxLines="1"
                 android:textColor="@color/smriti_widget_ink"
                 android:textSize="14sp"
@@ -69,7 +69,7 @@
                 style="@android:style/Widget.ProgressBar.Horizontal"
                 android:layout_width="match_parent"
                 android:layout_height="6dp"
-                android:layout_marginTop="4dp"
+                android:layout_marginTop="2dp"
                 android:importantForAccessibility="no"
                 android:max="100"
                 android:progressBackgroundTint="@color/smriti_widget_track"

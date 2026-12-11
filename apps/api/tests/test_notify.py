@@ -173,6 +173,12 @@ async def register(client: httpx.AsyncClient, s: Session, **body: Any) -> httpx.
     return await client.post("/v1/devices", json=payload, headers=s.headers)
 
 
+async def test_web_registration_rejects_an_expo_token(client: httpx.AsyncClient) -> None:
+    s = await signed_in(client)
+    r = await register(client, s, platform="web", push_token="ExponentPushToken[abc123]")
+    assert r.status_code == 422
+
+
 async def test_device_registration_moves_tokens(
     client: httpx.AsyncClient, services: AppServices
 ) -> None:

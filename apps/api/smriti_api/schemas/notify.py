@@ -6,7 +6,7 @@ import uuid
 from datetime import datetime, time
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, Field, HttpUrl, model_validator
 
 Permission = Literal["not_asked", "granted", "denied", "provisional", "not_required"]
 
@@ -31,6 +31,13 @@ class DeviceRegister(BaseModel):
     push_enabled: bool = True
     timezone: Annotated[str, Field(max_length=64)] | None = None
     locale: Literal["en", "hi"] | None = None
+
+    @model_validator(mode="after")
+    def _web_has_no_expo_token(self) -> DeviceRegister:
+        # Dispatch sends every push_token through Expo, so a web device must not carry one.
+        if self.platform == "web" and self.push_token is not None:
+            raise ValueError("web devices register Web Push, not an Expo push_token")
+        return self
 
 
 class DeviceOut(BaseModel):

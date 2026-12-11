@@ -304,7 +304,7 @@ function Paper({ runner }: { runner: MockRunner }) {
 
       <Sheet open={closing !== null} onOpenChange={(o) => !o && setClosing(null)} title={t('practice:MOCK-13.submit_section')} description={closing ? t('practice:MOCK-13.early_confirm', { section_title: a.sections.find((s) => s.code === closing)?.title[locale] ?? closing }) : ''} testID="MOCK-13">
         <View style={styles.gap}>
-          <Button label={t('practice:MOCK-13.submit_section')} onPress={() => closing && void runner.submitSection(closing).finally(() => { setClosing(null); checkTimeLimitAfterStep(app); })} testID="mock-section-yes" />
+          <Button label={t('practice:MOCK-13.submit_section')} onPress={() => closing && void runner.submitSection(closing).then(() => { setClosing(null); checkTimeLimitAfterStep(app); }, () => setClosing(null))} testID="mock-section-yes" />
           <Button variant="ghost" label={t('practice:MOCK-13.go_back')} onPress={() => setClosing(null)} />
         </View>
       </Sheet>

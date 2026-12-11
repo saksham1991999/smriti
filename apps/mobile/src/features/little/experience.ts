@@ -44,7 +44,7 @@ export function useExperience(): LearnerExperience {
   const band = useStoreSelector(app.store, (s) => s.profile?.age_band ?? null);
   const limits = useStoreSelector(deviceLimits(app).store, (s) => s.limits);
   useEffect(() => {
-    void deviceLimits(app).load();
+    void deviceLimits(app).refresh();
   }, [app]);
   return useMemo(() => experienceFor(app), [app, schoolClass, birthYear, flags, band, limits]);
 }

@@ -88,7 +88,7 @@ test('the limit opens SET-19; the child asks for 15 more and the parent allows i
   expect(screen.getByTestId('set19-title')).toHaveTextContent('Bholu is sleepy');
   expect(screen.getByTestId('set19-body')).toHaveTextContent(/That's today's study time/);
 
-  const replace = jest.spyOn(router, 'replace');
+  const replace = jest.spyOn(router, 'replace').mockImplementation(() => undefined);
   await fireEvent.press(screen.getByTestId('set19-ok'));
   expect(replace).toHaveBeenCalledWith('/learn');
   replace.mockRestore();

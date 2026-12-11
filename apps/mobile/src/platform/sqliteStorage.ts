@@ -407,8 +407,16 @@ export class SqliteKeyValueStore implements KeyValueStore {
     await this.db.runAsync('DELETE FROM kv WHERE k = ?', key);
   }
   async clearExcept(keep: (key: string) => boolean) {
-    const rows = await this.db.getAllAsync<{ k: string }>('SELECT k FROM kv');
-    for (const { k } of rows) if (!keep(k)) await this.db.runAsync('DELETE FROM kv WHERE k = ?', k);
+    // One transaction: an interruption keeps the pending-wipe marker until the whole cleanup commits.
+    await this.db.runAsync('BEGIN');
+    try {
+      const rows = await this.db.getAllAsync<{ k: string }>('SELECT k FROM kv');
+      for (const { k } of rows) if (!keep(k)) await this.db.runAsync('DELETE FROM kv WHERE k = ?', k);
+      await this.db.runAsync('COMMIT');
+    } catch (e) {
+      await this.db.runAsync('ROLLBACK');
+      throw e;
+    }
   }
 }
 

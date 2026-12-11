@@ -86,15 +86,16 @@ test('guest to Pro through the screens', async () => {
   expect(rig.app.store.getState().streak?.current).toBe(1);
   expect(rig.app.store.getState().plant?.study_days).toBe(1);
 
-  // Two more lessons from the Home hero; the third ends with the soft login prompt (R15)
-  for (let n = 0; n < 2; n++) {
-    rig.clock.advance(60 * 60 * 1000);
-    await press('hero');
-    await screen.findByTestId('LES-01');
-    await playLesson('LES-08');
-    await press('lesson-end-continue');
-    if (n === 0) await screen.findByTestId('HOME-01');
-  }
+  // Two more lessons from the Home hero. Continue on the first opens the topic's next bite, so the
+  // third lesson is that bite and ends with the soft login prompt (R15).
+  rig.clock.advance(60 * 60 * 1000);
+  await press('hero');
+  await screen.findByTestId('LES-01');
+  await playLesson('LES-08');
+  await press('lesson-end-continue');
+  await screen.findByTestId('LES-01');
+  await playLesson('LES-08');
+  await press('lesson-end-continue');
   await screen.findByTestId('AUTH-01');
 
   // AUTH-04 (dev Google): links the guest in place, same user id

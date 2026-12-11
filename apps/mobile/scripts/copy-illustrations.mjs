@@ -30,6 +30,13 @@ const ILLUSTRATIONS = [
   ...Object.keys(JSON.parse(readFileSync(join(app, '..', '..', 'tools', 'icon3d', 'loops.json'), 'utf8'))).map((n) => `icon3d-${n}`),
 ];
 
+// Only approved art is bundled (DESIGN.md §6): check every entry before the first copy.
+for (const name of ILLUSTRATIONS) {
+  const m = byFile.get(`${name}.webp`);
+  if (!m) throw new Error(`${name}.webp is not in the mock manifest`);
+  if (!String(m.status ?? '').startsWith('approved')) throw new Error(`${name}.webp is not approved (status: ${m.status ?? 'none'})`);
+}
+
 const meta = {};
 for (const name of ILLUSTRATIONS) {
   const file = `${name}.webp`;

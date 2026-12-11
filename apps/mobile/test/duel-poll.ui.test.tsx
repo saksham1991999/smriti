@@ -1,6 +1,7 @@
 import { router } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import path from 'node:path';
+import { setImmediate as realSetImmediate } from 'node:timers';
 
 import { FakeApiServer } from '../src/dev/fake-api/server';
 import { provideAppForTests } from '../src/services/device';
@@ -53,8 +54,6 @@ test('a random match that answers after the player left the setup does not open 
   await screen.findByTestId('SOC-15');
   release();
   await waitFor(() => expect(answered).toBe(true));
-  await act(async () => {
-    for (let i = 0; i < 50; i++) await Promise.resolve();
-  });
+  await act(async () => { await new Promise((resolve) => realSetImmediate(resolve)); });
   expect(replace).not.toHaveBeenCalledWith(expect.stringContaining('duel-late'));
 });

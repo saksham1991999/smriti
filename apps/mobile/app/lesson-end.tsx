@@ -22,11 +22,13 @@ export default function LessonEnd() {
   const online = useOnline();
   if (!end) return <Redirect href={'/learn' as Href} />;
   const little = app.isLittleLearner();
+  const onboarding = end.mode === 'onboarding';
   const s = end.summary;
   const petLine = t(`learn:LES-08.pet_lines_rotate.${((app.ui.getState().lessonsCompleted % 3) + 1) as 1 | 2 | 3}`);
   const next = () => {
     if (end.extra === 'soft_login') router.push({ pathname: '/sign-in', params: { mode: 'soft', reason: 'lesson_3', from: 'lesson_end' } });
     else if (end.extra === 'upsell') router.replace({ pathname: '/paywall', params: { from: 'lesson_end' } });
+    else if (end.nextBiteId && !onboarding) router.replace({ pathname: '/lesson/[topicId]', params: { topicId: end.topicId, bite: end.nextBiteId, mode: end.mode } });
     else router.replace('/learn' as Href);
   };
   const stars = s.total > 0 ? Math.max(1, Math.round((s.correct / s.total) * 3)) : 3;

@@ -133,7 +133,8 @@ export async function finishLesson(app: SmritiApp, prepared: Pick<PreparedLesson
   const states = await loadTopicStates(app);
   const done = states.get(prepared.plan.topicId)?.bitesCompleted ?? [];
   const nextId = nextBiteFor(app, prepared.plan.topicId, done);
-  const nextBiteTitle = nextId && nextId !== prepared.plan.biteId ? (prepared.bundle.bites.find((b) => b.id === nextId)?.title ?? null) : null;
+  const nextBiteId = nextId && nextId !== prepared.plan.biteId ? nextId : null;
+  const nextBiteTitle = nextBiteId ? (prepared.bundle.bites.find((b) => b.id === nextBiteId)?.title ?? null) : null;
   const end: LessonEnd = {
     topicId: prepared.plan.topicId,
     topicTitle: prepared.topicTitle,
@@ -142,6 +143,7 @@ export async function finishLesson(app: SmritiApp, prepared: Pick<PreparedLesson
     extra: r.extra,
     streakUp: r.streakUp,
     stageUp: r.stageUp,
+    nextBiteId,
     nextBiteTitle,
   };
   app.ui.setState({ lessonEnd: end });

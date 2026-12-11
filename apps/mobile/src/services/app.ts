@@ -128,6 +128,7 @@ export interface LessonEnd {
   streakUp: boolean;
   stageUp: boolean;
   /** The next bite of the same topic, if there is one. */
+  nextBiteId: string | null;
   nextBiteTitle: string | null;
 }
 

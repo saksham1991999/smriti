@@ -59,7 +59,8 @@ export class ExportsFake implements FeatureModule {
     }
     if (m === 'POST' && p === '/v1/exports/data') {
       const key = req.headers?.['Idempotency-Key'] ?? req.headers?.['idempotency-key'] ?? null;
-      if (!key) return json(400, { code: 'idempotency_key_required' });
+      if (key === null) return json(400, { code: 'idempotency_key_required' });
+      if (!/^[A-Za-z0-9_.:-]{8,128}$/.test(key)) return json(400, { code: 'idempotency_key_invalid' });
       // Keyed by person too: the API's idempotency store is per subject.
       const slot = `${user.id}:${key}`;
       const made = this.byKey.get(slot);

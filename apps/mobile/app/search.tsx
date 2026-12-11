@@ -184,7 +184,7 @@ export default function SearchScreen() {
     if (filter === 'all' || filter === 'mine') {
       for (const deck of local.data?.decks ?? []) {
         if (deck.deleted_at || !matches(deck.title, q)) continue;
-        result.push({ id: `deck:${deck.id}`, group: 'memory', title: deck.title, meta: t('learn:HOME-05.deck_meta', { n: 0 }), icon: 'Cards', onPress: () => router.push(deck.topic_id ? { pathname: '/review', params: { topic: deck.topic_id } } : '/review' as Href) });
+        result.push({ id: `deck:${deck.id}`, group: 'memory', title: deck.title, meta: t('learn:HOME-05.deck_meta', { n: local.data?.cards.filter((card) => card.deck_id === deck.id && !card.deleted_at).length ?? 0 }), icon: 'Cards', onPress: () => router.push(deck.topic_id ? { pathname: '/review', params: { topic: deck.topic_id } } : '/review' as Href) });
       }
       for (const note of local.data?.notes ?? []) {
         if (note.deleted_at || !matches(note.title, q)) continue;
@@ -208,11 +208,12 @@ export default function SearchScreen() {
       trackedQuery.current = '';
       return;
     }
+    if (server.isFetching || local.isFetching) return;
     const trackingKey = `${remoteQuery}|${online}`;
     if (trackedQuery.current === trackingKey) return;
     trackedQuery.current = trackingKey;
     app.track('search_performed', { query_length: String(Math.min(remoteQuery.length, 20)), result_count: rows.length, groups_with_results: String(new Set(rows.map((row) => row.group)).size), is_offline: !online });
-  }, [app, online, remoteQuery, rows]);
+  }, [app, online, remoteQuery, rows, server.isFetching, local.isFetching]);
 
   const remember = (value: string) => {
     const next = [value, ...recent.filter((item) => item !== value)].slice(0, 8);
@@ -273,7 +274,7 @@ export default function SearchScreen() {
           <View style={styles.chips}>{tryTopics.map((topic) => <Button key={topic.id} size="sm" variant="ghost" label={topic.name} onPress={() => setQuery(topic.name)} />)}</View>
           {!recent.length && !tryTopics.length ? <EmptyState illustration="ui-search-empty" text={t('learn:HOME-05.placeholder')} testID="search-empty" /> : null}
         </View>
-      ) : server.isPending && online && remoteQuery === activeQuery && !rows.length ? (
+      ) : server.isPending && online && remoteQuery.length >= 2 && remoteQuery === activeQuery && !rows.length ? (
         <Spinner label={t('learn:WEB-10.search')} />
       ) : !rows.length ? (
         <EmptyState illustration="ui-search-empty" text={t('learn:HOME-05.no_results', { pet_name: petName })} action={{ label: t('learn:HOME-05.no_results_cta', { pet_name: petName }), onPress: () => router.push({ pathname: '/tutor', params: { query: activeQuery } }) }} testID="search-no-results" />

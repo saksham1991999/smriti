@@ -1,4 +1,4 @@
-import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
+import { fireEvent, renderRouter, screen, within } from 'expo-router/testing-library';
 import path from 'node:path';
 
 import { LABS } from '../src/content/labs';
@@ -31,9 +31,24 @@ test('HOME-05 finds labs and device decks through their scopes', async () => {
   await rig.app.answerReminder(null);
 
   const lab = LABS[0]!;
+  const query = lab.title.en.slice(0, 4);
+  const deckTitle = `${lab.title.en} deck`;
+  const stamp = new Date().toISOString();
+  await rig.app.deps.stores.storage.decks.put({ id: 'deck-1', owner_user_id: null, source: 'user', title: deckTitle, topic_id: null, share_code: null, is_public: false, started_at: null, created_at: stamp, updated_at: stamp, deleted_at: null });
+  await rig.app.deps.stores.storage.cards.put({ id: 'card-1', deck_id: 'deck-1', kind: 'basic', front: { en: 'Force' }, back: { en: 'Newton' }, image_asset_id: null, concept_id: null, source_ref: null, created_at: stamp, updated_at: stamp, deleted_at: null });
   rig.network.set(false);
   await renderRouter(appDir, { initialUrl: '/search' });
   await screen.findByTestId('HOME-05');
-  fireEvent.changeText(screen.getByTestId('search-input-input'), lab.title.en.slice(0, 4));
+
+  await fireEvent.press(within(screen.getByTestId('search-scopes')).getByText('Labs'));
+  await fireEvent.changeText(screen.getByTestId('search-input-input'), query);
   expect(await screen.findByTestId(`search-result-lab:${lab.id}`)).toBeTruthy();
+  expect(screen.queryByTestId('search-result-deck:deck-1')).toBeNull();
+
+  await fireEvent.changeText(screen.getByTestId('search-input-input'), '');
+  await fireEvent.press(within(screen.getByTestId('search-scopes')).getByText('Mine'));
+  await fireEvent.changeText(screen.getByTestId('search-input-input'), query);
+  const deck = await screen.findByTestId('search-result-deck:deck-1');
+  expect(within(deck).getByText('1 card')).toBeTruthy();
+  expect(screen.queryByTestId(`search-result-lab:${lab.id}`)).toBeNull();
 });

@@ -1,6 +1,6 @@
 import { expect, it, vi } from "vitest";
 import type { Services } from "../src/boot/services";
-import { connectGoogle, eraseGuest, signOut } from "../src/lib/auth";
+import { connectGoogle, eraseGuest, signOut, unsentBeforeSignOut } from "../src/lib/auth";
 
 it("preserves the guest when a production Google account already exists", async () => {
   const credential = { provider: "google" as const, idToken: "google-token", nonce: "raw-nonce" };
@@ -93,4 +93,15 @@ it("waits for sync before wiping a signed-out profile and starts a fresh session
   await signOut(s);
   expect(order).toEqual(["pause", "stop", "signout", "wipe", "plan", "device", "unpause", "start", "guest"]);
   expect(put).toHaveBeenCalledWith(expect.objectContaining({ key: "device.id", data: "device-id" }));
+});
+
+it("keeps unsent lessons and reviews before sign-out, and allows sign-out when none are left", async () => {
+  const counts = { lesson_completed: 2, review_rated: 1 } as Record<string, number>;
+  const s = {
+    sync: { flush: async () => undefined },
+    storage: { outbox: { countByType: async () => counts } },
+  } as unknown as Services;
+  await expect(unsentBeforeSignOut(s)).resolves.toEqual({ lessons: 2, reviews: 1 });
+  for (const key of Object.keys(counts)) delete counts[key];
+  await expect(unsentBeforeSignOut(s)).resolves.toBeNull();
 });

@@ -27,7 +27,7 @@ import { useServices } from "../../boot/context";
 import { SoftPromptSheet, useAgeBand } from "../../components/SignIn";
 import { ApiError } from "@smriti/api-client";
 import { useManifest } from "../../lib/content";
-import { eraseGuest, requestDeletion, savedEmail, signOut } from "../../lib/auth";
+import { eraseGuest, requestDeletion, savedEmail, signOut, unsentBeforeSignOut } from "../../lib/auth";
 import { formatDate, parts, useI18n } from "../../lib/i18n";
 import { useSound } from "../../lib/narration";
 import { usePriceValues } from "../../lib/pricing";
@@ -136,6 +136,7 @@ export function Settings() {
   const [dialog, setDialog] = useState<"sign_out" | "erase" | "delete" | null>(null);
   const [prompt, setPrompt] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [unsaved, setUnsaved] = useState<{ lessons: number; reviews: number } | null>(null);
   const [analyticsOn, setAnalyticsOn] = useState(prefs.get("analytics_opt_in") !== "0");
   const soundMuted = useSound((x) => x.muted);
   const setSoundMuted = useSound((x) => x.setMuted);
@@ -154,9 +155,16 @@ export function Settings() {
     setLocale(l);
     void s.record("settings_changed", { key: "content_locale", value: l });
   };
-  const doSignOut = async () => {
+  const doSignOut = async (anyway = false) => {
+    setUnsaved(null);
     setBusy(true);
     try {
+      const left = anyway ? null : await unsentBeforeSignOut(s);
+      if (left) {
+        setDialog(null);
+        setUnsaved(left);
+        return;
+      }
       await signOut(s);
       void navigate({ to: "/welcome", replace: true });
     } catch (err) {
@@ -380,6 +388,19 @@ export function Settings() {
         }}
         cancel={{ label: t("auth:AUTH-12.cancel"), onPress: () => setDialog(null) }}
         testID="auth-12"
+      />
+      <Dialog
+        open={unsaved !== null}
+        onOpenChange={(o) => !o && setUnsaved(null)}
+        title={t("auth:AUTH-12.title", { app_name: brand })}
+        description={t("auth:AUTH-12.unsynced_counts", { n: unsaved?.lessons ?? 0, m: unsaved?.reviews ?? 0 })}
+        confirm={{
+          label: t("auth:AUTH-12.sign_out_anyway"),
+          onPress: () => void doSignOut(true),
+          destructive: true,
+        }}
+        cancel={{ label: t("auth:AUTH-12.stay_signed_in"), onPress: () => setUnsaved(null) }}
+        testID="auth-12-unsynced"
       />
       <Dialog
         open={dialog === "erase"}

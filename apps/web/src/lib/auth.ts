@@ -3,7 +3,7 @@
  * sign-in on a new device, sign-out and account deletion. Locally a dev identity (an email the
  * tester types) stands in for Google; with AUTH_MODE=supabase the same calls take a real ID token.
  */
-import { AuthError } from "@smriti/app-core";
+import { AuthError, unsyncedSummary } from "@smriti/app-core";
 import { ApiError, newIdempotencyKey, unwrap } from "@smriti/api-client";
 import type { Services } from "../boot/services";
 import { useOnboarding } from "./onboarding";
@@ -86,6 +86,16 @@ export function signInErrorCode(err: unknown): string {
   if (err instanceof AuthError) return err.code;
   if (err instanceof ApiError) return err.code ?? `http_${err.status}`;
   return "unknown";
+}
+
+/**
+ * AUTH-12: sign-out clears this browser, so lessons and reviews that have not reached the server
+ * are sent first. Returns what is still unsent, or null when nothing is left to lose.
+ */
+export async function unsentBeforeSignOut(s: Services): Promise<{ lessons: number; reviews: number } | null> {
+  await s.sync.flush().catch(() => undefined);
+  const left = await unsyncedSummary(s.storage);
+  return left.total > 0 ? { lessons: left.lessons, reviews: left.reviews } : null;
 }
 
 /** AUTH-12: sign out and clear this browser for the next person. */

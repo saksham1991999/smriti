@@ -33,7 +33,9 @@ _cache: tuple[float, dict[str, FlagRow]] | None = None
 def parse_version(v: str | None) -> tuple[int, ...]:
     if not v:
         return ()
-    return tuple(int(p) for p in re.findall(r"\d+", v)[:3])
+    parts = tuple(int(p) for p in re.findall(r"\d+", v)[:3])
+    # Padded, so "1.2" equals "1.2.0" as in the client's version contract.
+    return parts + (0,) * (3 - len(parts)) if parts else ()
 
 
 @dataclass(frozen=True)

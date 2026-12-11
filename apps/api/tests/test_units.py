@@ -131,6 +131,10 @@ def test_flag_rules_first_match_wins() -> None:
 def test_parse_version() -> None:
     assert parse_version("1.10.2-beta") == (1, 10, 2)
     assert parse_version(None) == ()
+    # Shortened versions are padded, so "1.2" matches a "1.2.0" minimum.
+    assert parse_version("1.2") == parse_version("1.2.0") == (1, 2, 0)
+    assert parse_version("3") == (3, 0, 0)
+    assert parse_version("beta") == ()
 
 
 def test_badge_rules_ignore_malformed_config() -> None:

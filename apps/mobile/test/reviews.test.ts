@@ -6,6 +6,7 @@ import { SrsScheduler } from '@smriti/app-core';
 import { createFlags } from '@smriti/config';
 
 import { cardFace, Reviews, topicOfRef } from '../src/services/reviews';
+import { widgetData } from '../src/services/widgetData';
 import { createTestApp } from './harness';
 
 test('a due content card is queued, shown from the bundle, rated and sent', async () => {
@@ -113,5 +114,19 @@ test('a deck session leaves out a card buried until tomorrow', async () => {
   await app.deps.stores.storage.srs_cards.putMany([card('d:card-a', null), card('d:card-b', '2026-10-31')]);
   const reviews = new Reviews(app);
   expect((await reviews.session('normal', { deck: 'deck-1' })).map((c) => c.card_ref)).toEqual(['d:card-a']);
+  app.stop();
+});
+
+test('the widget counts the review queue, not every card due today', async () => {
+  const { app, clock } = createTestApp();
+  await app.boot();
+  await app.ensureSession();
+  const s = new SrsScheduler({ enableFuzz: false });
+  const now = clock.now;
+  const due = { ...s.newCard('c:fx.chapter-a.topic-a:dd:01', now - 86_400_000), state: 2 as const, stability: 3, difficulty: 5, reps: 3, due_at: new Date(now - 86_400_000).toISOString(), last_review_at: new Date(now - 4 * 86_400_000).toISOString() };
+  const buried = { ...due, card_ref: 'c:fx.chapter-a.topic-b:dd:01', buried_until: '2026-10-31' };
+  await app.deps.stores.storage.srs_cards.putMany([due, buried]);
+  expect((await widgetData(app)).dueCards).toBe((await new Reviews(app).queue()).cards.length);
+  expect((await widgetData(app)).dueCards).toBe(1);
   app.stop();
 });

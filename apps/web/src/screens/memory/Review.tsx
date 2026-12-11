@@ -145,7 +145,7 @@ export function Review() {
 
   const fromPlan =
     stored.data && active && !skipPlan && !filtered
-      ? comebackSessionCards(stored.data.plan, today, all)
+      ? comebackSessionCards(stored.data.plan, today, all, Date.now())
       : null;
   const session =
     cards ??

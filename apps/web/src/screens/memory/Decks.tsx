@@ -84,10 +84,10 @@ export function Decks() {
 
   if (srs.isPending || own.isPending || stored.isPending) return <RouteLoading />;
   const shown = decks.filter((d) => filter === "all" || d.kind === filter);
-  // While a comeback plan is active, Study all opens today's chunk (as /review does), so it counts that chunk's due cards.
-  const chunk = stored.data && srs.data ? comebackSessionCards(stored.data.plan, localDate(Date.now(), timeZone()), srs.data) : null;
+  // While a comeback plan is active, Study all opens today's chunk (as /review does), so it counts the chunk's due cards.
   const now = Date.now();
-  const due = chunk ? chunk.filter((c) => Date.parse(c.due_at) <= now).length : (queue?.cards.length ?? 0);
+  const chunk = stored.data && srs.data ? comebackSessionCards(stored.data.plan, localDate(now, timeZone()), srs.data, now) : null;
+  const due = chunk ? chunk.length : (queue?.cards.length ?? 0);
   const study = (deck: string) => void navigate({ to: "/review", search: { deck } });
 
   return (

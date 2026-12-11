@@ -1,7 +1,7 @@
 import type { BundleQuestion } from "@smriti/content-schema";
 import { describe, expect, it } from "vitest";
 
-import { checkAnswer, findQuestion, normalizeTyped, parseNumber, scoreAnswer, shownAnswer, shownOptionIds, wrongMarks, type AnyQuestion } from "../src/index.js";
+import { checkAnswer, findQuestion, normalizeTyped, parseNumber, scoreAnswer, shownAnswer, shownOptionIds, toWireResponse, wrongMarks, type AnyQuestion } from "../src/index.js";
 import { fixtureBundle } from "./fixture.js";
 
 const pool: Record<string, BundleQuestion> = {
@@ -165,5 +165,11 @@ describe("shownAnswer (the guided finish)", () => {
     const para = Object.values(pool).find((x) => x.type === "paragraph");
     expect(para).toBeDefined();
     expect(shownAnswer(para!)).toBeNull();
+  });
+});
+
+describe("toWireResponse", () => {
+  it("leaves unanswered blanks out of the wire response", () => {
+    expect(toWireResponse({ blanks: [{ blank: "b1", key: "c2" }, { blank: "b2", key: null }] })).toEqual(["b1:c2"]);
   });
 });

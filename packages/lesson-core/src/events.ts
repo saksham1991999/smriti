@@ -15,7 +15,7 @@ export function toWireResponse(response: EventResponse): string[] | number | nul
   if ("value" in response) return response.value;
   if ("pairs" in response) return response.pairs.map((p) => `${p.left}:${p.right}`);
   if ("rows" in response) return response.rows.flatMap((r) => r.columns.map((c) => `${r.row}:${c}`));
-  if ("blanks" in response) return response.blanks.map((b) => `${b.blank}:${b.key ?? ""}`);
+  if ("blanks" in response) return response.blanks.flatMap((b) => (b.key === null ? [] : [`${b.blank}:${b.key}`]));
   return response.order;
 }
 

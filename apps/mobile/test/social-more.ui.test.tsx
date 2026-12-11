@@ -93,6 +93,15 @@ test('SOC-10 offers All time on the all-India board only, and asks for the week 
   expect(boardRequests(handle)).not.toContain('city/all_time');
 });
 
+test("SOC-10 says the board is not ready when it fails to load, not that duels need internet", async () => {
+  await setUp(rig);
+  const handle = rig.fake.handle.bind(rig.fake);
+  jest.spyOn(rig.fake, 'handle').mockImplementation((url, init) => (new URL(url, 'http://fake.local').pathname === '/v1/leaderboards' ? Promise.resolve(json(500, { code: 'unavailable' })) : handle(url, init)));
+  await renderRouter(appDir, { initialUrl: '/social/leaderboards' });
+  expect(await screen.findByText("This board isn't ready yet.", {}, { timeout: 15_000 })).toBeTruthy();
+  expect(screen.queryByText('Duels need internet.')).toBeNull();
+});
+
 test('SOC-09 shows no title when the result cannot load and nothing is cached', async () => {
   await setUp(rig);
   const handle = rig.fake.handle.bind(rig.fake);
@@ -116,7 +125,7 @@ test('SOC-25 shows the Duo, and End Duo ends it on the server', async () => {
   const { me, ravi } = await setUp(rig);
   rig.fake.features.social.duos.push({ id: 'duo-1', a: me, b: ravi.id, status: 'active', at: rig.clock.now });
   await renderRouter(appDir, { initialUrl: '/social/duos' });
-  await fireEvent.press(await screen.findByTestId('soc12-duo-duo-1', {}, { timeout: 10_000 }));
+  await fireEvent.press(await screen.findByTestId('soc12-open-duo-1', {}, { timeout: 10_000 }));
   await screen.findByTestId('SOC-25');
   expect(screen.getByText('Duo with Ravi Kumar')).toBeTruthy();
   // Ravi studied today, so there is nothing to nudge; a cheer is still offered.
@@ -128,6 +137,18 @@ test('SOC-25 shows the Duo, and End Duo ends it on the server', async () => {
   await waitFor(() => expect(rig.fake.features.social.duos[0]?.status).toBe('ended'));
 });
 
+test('SOC-12 keeps the Nudge button outside the Duo card, so a screen reader reaches it', async () => {
+  const { me } = await setUp(rig);
+  const asha = rig.fake.addLearner({ name: 'Asha Rao', email: 'asha@example.com', birthYear: 2005, lessonsXp: [] });
+  rig.fake.features.social.befriend(me, asha.id);
+  rig.fake.features.social.duos.push({ id: 'duo-2', a: me, b: asha.id, status: 'active', at: rig.clock.now });
+  await renderRouter(appDir, { initialUrl: '/social/duos' });
+  expect(await screen.findByTestId('soc12-nudge-duo-2', {}, { timeout: 10_000 })).toBeTruthy();
+  // The card is a plain view. Its one button is the open control, which does not contain the nudge.
+  expect(screen.getByTestId('soc12-duo-duo-2').props.accessibilityRole).toBeUndefined();
+  expect(screen.getByTestId('soc12-open-duo-2').props.accessibilityLabel).toBe('Duo with Asha Rao');
+});
+
 test('SOC-01 friend activity with one preset reaction', async () => {
   const { ravi } = await setUp(rig);
   rig.fake.features.socialMore.feed.push({ id: 'act-1', userId: ravi.id, kind: 'streak_milestone', ref: '7:2026-10-30', at: rig.clock.now });
@@ -137,6 +158,16 @@ test('SOC-01 friend activity with one preset reaction', async () => {
   expect(within(screen.getByTestId('soc01-react-act-1-clap')).queryByText('0')).toBeNull();
   await fireEvent.press(screen.getByTestId('soc01-react-act-1-clap'));
   await waitFor(() => expect(rig.fake.log.some((l) => l.path === '/v1/social/reactions' && l.method === 'POST')).toBe(true));
+});
+
+test('SOC-01 a reaction that does not send says so', async () => {
+  const { ravi } = await setUp(rig);
+  rig.fake.features.socialMore.feed.push({ id: 'act-1', userId: ravi.id, kind: 'streak_milestone', ref: '7:2026-10-30', at: rig.clock.now });
+  const handle = rig.fake.handle.bind(rig.fake);
+  jest.spyOn(rig.fake, 'handle').mockImplementation((url, init) => (new URL(url, 'http://fake.local').pathname === '/v1/social/reactions' ? Promise.resolve(json(500, { code: 'unavailable' })) : handle(url, init)));
+  await renderRouter(appDir, { initialUrl: '/friends' });
+  await fireEvent.press(await screen.findByTestId('soc01-react-act-1-clap', {}, { timeout: 10_000 }));
+  expect(await screen.findByText("That didn't go through. Try again.", {}, { timeout: 15_000 })).toBeTruthy();
 });
 
 test('SOC-03: a taken username offers free ones, and Continue saves the pick', async () => {

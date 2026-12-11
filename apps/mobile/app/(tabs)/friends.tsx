@@ -5,7 +5,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { joinLeague, loadFeed, loadOverview, personName, react, type FeedItem, type FriendRow as Friend } from '../../src/features/social/services';
-import { avatarOf, CheerSheet, crestFor, GatePanel, socialKeys, useGate, useLocale } from '../../src/features/social/ui';
+import { avatarOf, CheerSheet, crestFor, GatePanel, SocialToast, socialKeys, useGate, useLocale } from '../../src/features/social/ui';
 import { useApp, useT } from '../../src/services/context';
 import { Screen, Stack } from '../../src/ui/Screen';
 
@@ -228,6 +228,7 @@ function Activity() {
   const t = useT();
   const locale = useLocale();
   const qc = useQueryClient();
+  const [toast, setToast] = useState<string | null>(null);
   const feed = useQuery({ queryKey: ['social', 'feed'], queryFn: () => loadFeed(app) });
   const tiers = app.flags.get('league.tier_names') as { en: string; hi: string }[] | null;
   const line = (f: FeedItem): string | null => {
@@ -259,7 +260,7 @@ function Activity() {
                     sent={f.mine === r}
                     disabled={f.mine != null}
                     onPress={async () => {
-                      await react(app, f.id, r).catch(() => undefined);
+                      await react(app, f.id, r).catch(() => setToast(t('me_money:SET-14.decision_failed')));
                       await qc.invalidateQueries({ queryKey: ['social', 'feed'] });
                     }}
                     testID={`soc01-react-${f.id}-${r}`}
@@ -270,6 +271,7 @@ function Activity() {
           </Stack>
         </Card>
       ))}
+      <SocialToast message={toast} onDismiss={() => setToast(null)} testID="soc01-toast" />
     </Stack>
   );
 }

@@ -44,7 +44,7 @@ function Leaderboards() {
       <ChoiceChips label={t('tutor_social:SOC-10.title')} hideLabel options={SCOPES.map((s, i) => ({ value: s, label: t(`tutor_social:SOC-10.scopes.${i + 1}` as never) }))} value={[scope]} onChange={(v) => v[0] && setScope(v[0] as Board['scope'])} testID="soc10-scope" />
       <ChoiceChips label={t('tutor_social:SOC-10.periods')} hideLabel options={[{ value: 'week', label: t('tutor_social:SOC-10.periods.1') }, ...(scope === 'all_india' ? [{ value: 'all_time', label: t('tutor_social:SOC-10.periods.2') }] : [])]} value={[per]} onChange={(v) => v[0] && setPeriod(v[0] as Board['period'])} testID="soc10-period" />
       {board.isPending ? <Spinner label={t('tutor_social:SOC-10.title')} /> : null}
-      {board.isError ? <Banner tone="offline" icon="WifiSlash" text={t('tutor_social:SOC-15.offline')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void board.refetch() }} /> : null}
+      {board.isError ? <Banner tone="offline" icon="WifiSlash" text={t('tutor_social:SOC-10.unavailable')} action={{ label: t('tutor_social:AI-02.try_again'), onPress: () => void board.refetch() }} /> : null}
       {reason ? (
         <Text variant="body" tone="muted" testID="soc10-reason">
           {reason}

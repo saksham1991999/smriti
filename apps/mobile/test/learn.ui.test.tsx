@@ -5,6 +5,7 @@
 import { SrsScheduler } from '@smriti/app-core';
 import { UIProvider } from '@smriti/ui-native';
 import { render } from '@testing-library/react-native';
+import { router, type Href } from 'expo-router';
 import { act, fireEvent, renderRouter, screen, waitFor, within } from 'expo-router/testing-library';
 import path from 'node:path';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -185,4 +186,20 @@ test('LRN-15: [Manage downloads] is hidden while a chapter downloads', async () 
   await waitFor(() => expect(screen.getByTestId('download-start')).not.toBeDisabled());
   await fireEvent.press(screen.getByTestId('download-start'));
   await waitFor(() => expect(screen.queryByTestId('download-manage')).toBeNull());
+});
+
+test.each([
+  ['subject', 'subject-not-found', '/subject/not-a-subject'],
+  ['chapter', 'chapter-not-found', '/chapter/not-a-chapter'],
+])('LRN-01 and LRN-02: Go to Home on an unknown %s opens Learn, not the previous screen', async (_kind, notFound, href) => {
+  await onboard(rig);
+  // render is async in this Testing Library; the router helpers sit on the returned object.
+  const r = renderRouter(appDir, { initialUrl: '/labs' });
+  await r;
+  await screen.findByTestId('LAB-01', {}, { timeout: 10_000 });
+  await act(() => router.push(href as Href));
+  await screen.findByTestId(notFound, {}, { timeout: 10_000 });
+  await fireEvent.press(screen.getByText('Go to Home'));
+  await waitFor(() => expect(r.getPathname()).toBe('/learn'), { timeout: 10_000 });
+  await screen.findByTestId('HOME-01', {}, { timeout: 10_000 });
 });

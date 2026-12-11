@@ -1,5 +1,13 @@
 import type { DeckRow, NoteRow, PalaceRow, UserCardRow } from '@smriti/app-core';
-import { formulaMatches, matchesQuery } from '@smriti/app-core';
+import {
+  buildSearchGroups,
+  SEARCH_GROUP_ORDER,
+  searchGroupInScope,
+  type SearchFormula,
+  type SearchGroupRows,
+  type SearchRow,
+  type SearchScope,
+} from '@smriti/app-core';
 import { unwrap } from '@smriti/api-client';
 import { searchElements } from '@smriti/content-schema/elements';
 import {
@@ -23,17 +31,13 @@ import { useApp, useQueryScope, useT, useUiState } from '../src/services/context
 import { useOnline } from '../src/ui/hooks';
 import { Screen } from '../src/ui/Screen';
 
-type Scope = 'all' | 'topics' | 'formulas' | 'pyq' | 'labs' | 'mine';
-type Group = 'topics' | 'formulas' | 'pyq' | 'labs' | 'memory' | 'notes';
-
-interface SearchRow {
-  id: string;
-  group: Group;
-  title: string;
+type ResultIcon = 'BookBookmark' | 'FileText' | 'Question' | 'Flask' | 'Cards' | 'NotePencil';
+interface Presented {
+  icon: ResultIcon;
   meta: string;
-  icon: 'BookBookmark' | 'FileText' | 'Question' | 'Flask' | 'Cards' | 'NotePencil';
   onPress: () => void;
 }
+type ResultRow = SearchRow & Presented;
 
 interface LocalSearchData {
   decks: DeckRow[];
@@ -41,8 +45,6 @@ interface LocalSearchData {
   notes: NoteRow[];
   palaces: PalaceRow[];
 }
-
-const GROUP_ORDER: Group[] = ['topics', 'formulas', 'pyq', 'labs', 'memory', 'notes'];
 
 function localized(value: unknown, locale: 'en' | 'hi'): string {
   if (typeof value === 'string') return value;
@@ -64,10 +66,6 @@ function jsonText(value: unknown, locale: 'en' | 'hi'): string {
   return '';
 }
 
-function scopeHas(scope: Scope, group: Group): boolean {
-  return scope === 'all' || scope === group || (scope === 'mine' && (group === 'memory' || group === 'notes'));
-}
-
 /** HOME-05: global search with local content, device memory and online PYQ results. */
 export default function SearchScreen() {
   const app = useApp();
@@ -77,7 +75,7 @@ export default function SearchScreen() {
   const scope = useQueryScope();
   const [query, setQuery] = useState('');
   const [debounced, setDebounced] = useState('');
-  const [filter, setFilter] = useState<Scope>('all');
+  const [filter, setFilter] = useState<SearchScope>('all');
   const [recent, setRecent] = useState<string[]>([]);
   const trackedQuery = useRef('');
   const activeQuery = query.trim();
@@ -92,7 +90,13 @@ export default function SearchScreen() {
   useEffect(() => {
     void app.deps.stores.kv
       .get('search.recent')
-      .then((raw) => setRecent(raw ? (JSON.parse(raw) as unknown[]).filter((item): item is string => typeof item === 'string').slice(0, recentMax) : []))
+      .then((raw) => {
+        const stored = raw ? (JSON.parse(raw) as unknown[]).filter((item): item is string => typeof item === 'string') : [];
+        const trimmed = stored.slice(0, recentMax);
+        setRecent(trimmed);
+        // Skip while the flag is unset (0): it may not have loaded yet, and a write now would drop the stored list.
+        if (recentMax > 0 && trimmed.length < stored.length) void app.deps.stores.kv.set('search.recent', JSON.stringify(trimmed));
+      })
       .catch(() => undefined);
   }, [app, recentMax]);
 
@@ -130,31 +134,15 @@ export default function SearchScreen() {
     return first?.chapters.flatMap((chapter) => chapter.topics).slice(0, 5) ?? [];
   }, [app, locale]);
 
-  const rows = useMemo<SearchRow[]>(() => {
+  const groups = useMemo<SearchGroupRows[]>(() => {
     const q = deferredQuery;
     if (!q) return [];
-    const result: SearchRow[] = [];
     const subjects = app.deps.content.subjects(locale, app.examProfileId());
-    if (scopeHas(filter, 'topics')) {
-      for (const subject of subjects) {
-        for (const chapter of subject.chapters) {
-          for (const topic of chapter.topics) {
-            if (!matchesQuery(topic.name, q) && !matchesQuery(chapter.name, q)) continue;
-            result.push({
-              id: `topic:${topic.id}`,
-              group: 'topics',
-              title: topic.name,
-              meta: `${subject.name} · ${chapter.name}`,
-              icon: 'BookBookmark',
-              onPress: () => router.push({ pathname: '/lesson/[topicId]', params: { topicId: topic.id } }),
-            });
-          }
-        }
-      }
-    }
-    if (scopeHas(filter, 'formulas')) {
-      for (const subject of subjects) {
-        for (const chapter of subject.chapters) {
+    // Formulas come from downloaded bundles, so load them only when the scope shows them.
+    const formulas: SearchFormula[] = [];
+    if (searchGroupInScope(filter, 'formulas')) {
+      for (const subject of subjects)
+        for (const chapter of subject.chapters)
           for (const topic of chapter.topics) {
             const bundle = app.deps.content.load(locale, topic.id, 'deep_dive', app.examProfileId());
             for (const card of bundle?.bundle.cards ?? []) {
@@ -162,52 +150,54 @@ export default function SearchScreen() {
               const rawTitle = localized((card as { title?: unknown }).title, locale);
               const latex = localized((card as { latex?: unknown }).latex, locale);
               const spoken = localized((card as { spoken?: unknown }).spoken, locale);
-              if (!formulaMatches({ title: rawTitle, latex, spoken, chapter_name: chapter.name }, q)) continue;
-              const title = rawTitle || latex;
-              result.push({ id: `formula:${topic.id}:${card.id}`, group: 'formulas', title, meta: `${subject.name} · ${chapter.name}`, icon: 'FileText', onPress: () => router.push({ pathname: '/lesson/[topicId]', params: { topicId: topic.id } }) });
+              formulas.push({ topicId: topic.id, id: card.id, title: rawTitle, label: rawTitle || latex, latex, spoken, chapterName: chapter.name, meta: `${subject.name} · ${chapter.name}` });
             }
           }
-        }
-      }
     }
-    if (scopeHas(filter, 'pyq')) {
-      for (const hit of server.data?.hits ?? []) {
-        if (hit.ref_kind !== 'pyq') continue;
-        result.push({ id: `pyq:${hit.ref_id}`, group: 'pyq', title: hit.title, meta: [hit.session_label, hit.body].filter(Boolean).join(' · '), icon: 'Question', onPress: () => router.push('/pyq' as Href) });
+    return buildSearchGroups(
+      {
+        subjects,
+        formulas,
+        // Mobile shows the server's PYQ hits. Its topics come from the local catalogue.
+        serverHits: (server.data?.hits ?? []).filter((hit) => hit.ref_kind === 'pyq'),
+        labs: LABS.map((lab) => ({ id: lab.id, title: lab.title[locale] ?? lab.title.en, subject: lab.subject })),
+        elements: searchElements,
+        decks: local.data?.decks ?? [],
+        palaces: local.data?.palaces ?? [],
+        notes: local.data?.notes ?? [],
+        cards: (local.data?.cards ?? []).map((card) => ({ id: card.id, title: jsonText(card.front, locale), deleted_at: card.deleted_at })),
+      },
+      filter,
+      q,
+    );
+  }, [app, deferredQuery, filter, local.data, locale, server.data]);
+
+  const present = (row: SearchRow): Presented => {
+    const lesson = () => router.push({ pathname: '/lesson/[topicId]', params: { topicId: row.refId } });
+    switch (row.kind) {
+      case 'topic':
+        return { icon: 'BookBookmark', meta: row.meta ?? '', onPress: lesson };
+      case 'serverTopic':
+        return { icon: 'BookBookmark', meta: t('learn:HOME-05.group_headings.1'), onPress: lesson };
+      case 'formula':
+        return { icon: 'FileText', meta: row.meta ?? '', onPress: lesson };
+      case 'pyq':
+        return { icon: 'Question', meta: row.meta ?? '', onPress: () => router.push('/pyq' as Href) };
+      case 'lab':
+        return { icon: 'Flask', meta: t('learn:HOME-05.group_headings.4'), onPress: () => router.push({ pathname: '/lab/[id]', params: { id: row.refId } }) };
+      case 'element':
+        return { icon: 'FileText', meta: t('learn:HOME-05.element_meta', { number: Number(row.refId) }), onPress: () => router.push('/labs' as Href) };
+      case 'deck': {
+        const cards = local.data?.cards.filter((card) => card.deck_id === row.refId && !card.deleted_at).length ?? 0;
+        return { icon: 'Cards', meta: t('learn:HOME-05.deck_meta', { n: cards }), onPress: () => router.push({ pathname: '/review', params: { deck: row.refId } }) };
       }
+      case 'palace':
+        return { icon: 'Cards', meta: t('learn:HOME-05.group_headings.5'), onPress: () => router.push(`/palace/${row.refId}` as Href) };
+      default:
+        // Note and card rows.
+        return { icon: 'NotePencil', meta: t('learn:HOME-05.group_headings.6'), onPress: () => router.push('/memory' as Href) };
     }
-    if (scopeHas(filter, 'labs')) {
-      for (const lab of LABS) {
-        const title = lab.title[locale] ?? lab.title.en;
-        if (!matchesQuery(title, q) && !matchesQuery(lab.subject, q)) continue;
-        result.push({ id: `lab:${lab.id}`, group: 'labs', title, meta: t('learn:HOME-05.group_headings.4'), icon: 'Flask', onPress: () => router.push({ pathname: '/lab/[id]', params: { id: lab.id } }) });
-      }
-      for (const element of searchElements) {
-        if (!matchesQuery(element.name_en, q) && !matchesQuery(element.symbol, q) && !String(element.z).includes(q.trim())) continue;
-        result.push({ id: `element:${element.z}`, group: 'labs', title: `${element.name_en} (${element.symbol})`, meta: t('learn:HOME-05.element_meta', { number: element.z }), icon: 'FileText', onPress: () => router.push('/labs' as Href) });
-      }
-    }
-    if (filter === 'all' || filter === 'mine') {
-      for (const deck of local.data?.decks ?? []) {
-        if (deck.deleted_at || !matchesQuery(deck.title, q)) continue;
-        result.push({ id: `deck:${deck.id}`, group: 'memory', title: deck.title, meta: t('learn:HOME-05.deck_meta', { n: local.data?.cards.filter((card) => card.deck_id === deck.id && !card.deleted_at).length ?? 0 }), icon: 'Cards', onPress: () => router.push({ pathname: '/review', params: { deck: deck.id } }) });
-      }
-      for (const note of local.data?.notes ?? []) {
-        if (note.deleted_at || !matchesQuery(note.title, q)) continue;
-        result.push({ id: `note:${note.id}`, group: 'notes', title: note.title, meta: t('learn:HOME-05.group_headings.6'), icon: 'NotePencil', onPress: () => router.push('/memory' as Href) });
-      }
-      for (const palace of local.data?.palaces ?? []) {
-        if (palace.deleted_at || !matchesQuery(palace.name, q)) continue;
-        result.push({ id: `palace:${palace.id}`, group: 'memory', title: palace.name, meta: t('learn:HOME-05.group_headings.5'), icon: 'Cards', onPress: () => router.push(`/palace/${palace.id}` as Href) });
-      }
-      for (const card of local.data?.cards ?? []) {
-        const title = jsonText(card.front, locale);
-        if (card.deleted_at || !matchesQuery(title, q)) continue;
-        result.push({ id: `card:${card.id}`, group: 'notes', title, meta: t('learn:HOME-05.group_headings.6'), icon: 'NotePencil', onPress: () => router.push('/memory' as Href) });
-      }
-    }
-    return result;
-  }, [app, deferredQuery, filter, local.data, locale, server.data, t]);
+  };
 
   useEffect(() => {
     if (!remoteQuery) {
@@ -218,8 +208,8 @@ export default function SearchScreen() {
     const trackingKey = `${remoteQuery}|${online}`;
     if (trackedQuery.current === trackingKey) return;
     trackedQuery.current = trackingKey;
-    app.track('search_performed', { query_length: String(Math.min(remoteQuery.length, 20)), result_count: rows.length, groups_with_results: String(new Set(rows.map((row) => row.group)).size), is_offline: !online });
-  }, [app, online, remoteQuery, rows, server.isFetching, local.isFetching]);
+    app.track('search_performed', { query_length: String(Math.min(remoteQuery.length, 20)), result_count: groups.reduce((n, entry) => n + entry.total, 0), groups_with_results: String(groups.length), is_offline: !online });
+  }, [app, online, remoteQuery, groups, server.isFetching, local.isFetching]);
 
   const remember = (value: string) => {
     const next = [value, ...recent.filter((item) => item !== value)].slice(0, recentMax);
@@ -240,13 +230,13 @@ export default function SearchScreen() {
     app.track('search_recent_tapped', {});
     setQuery(value);
   };
-  const open = (row: SearchRow, position: number) => {
+  const open = (row: ResultRow, position: number) => {
     app.track('search_result_tapped', { group: row.group, position });
     if (activeQuery) remember(activeQuery);
     row.onPress();
   };
   const petName = app.store.getState().pet?.name ?? '';
-  const grouped = GROUP_ORDER.map((group) => ({ group, rows: rows.filter((row) => row.group === group) })).filter((entry) => entry.rows.length > 0);
+  const views = groups.map((entry) => ({ ...entry, rows: entry.rows.map((row): ResultRow => ({ ...row, ...present(row) })) }));
 
   return (
     <Screen testID="HOME-05">
@@ -267,7 +257,7 @@ export default function SearchScreen() {
           { value: 'mine', label: t('learn:HOME-05.scopes.6') },
         ]}
         value={[filter]}
-        onChange={(values) => setFilter((values[0] as Scope | undefined) ?? 'all')}
+        onChange={(values) => setFilter((values[0] as SearchScope | undefined) ?? 'all')}
         testID="search-scopes"
       />
       {!online ? <Text variant="caption" tone="muted">{t('learn:HOME-05.offline')}</Text> : null}
@@ -280,21 +270,21 @@ export default function SearchScreen() {
           <View style={styles.chips}>{tryTopics.map((topic) => <Button key={topic.id} size="sm" variant="ghost" label={topic.name} onPress={() => setQuery(topic.name)} />)}</View>
           {!recent.length && !tryTopics.length ? <EmptyState illustration="ui-search-empty" text={t('learn:HOME-05.placeholder')} testID="search-empty" /> : null}
         </View>
-      ) : server.isPending && online && remoteQuery.length >= 2 && remoteQuery === activeQuery && !rows.length ? (
+      ) : server.isPending && online && remoteQuery.length >= 2 && remoteQuery === activeQuery && !groups.length ? (
         <Spinner label={t('learn:WEB-10.search')} />
-      ) : !rows.length ? (
+      ) : !groups.length ? (
         <EmptyState illustration="ui-search-empty" text={t('learn:HOME-05.no_results', { pet_name: petName })} action={{ label: t('learn:HOME-05.no_results_cta', { pet_name: petName }), onPress: () => router.push({ pathname: '/tutor', params: { query: activeQuery } }) }} testID="search-no-results" />
       ) : (
         <View style={styles.stack} testID="search-results">
-          {grouped.map(({ group, rows: groupRows }) => (
+          {views.map(({ group, total, rows: groupRows }) => (
             <View key={group} style={styles.stack} testID={`search-group-${group}`}>
-              <Text variant="heading">{t(`learn:HOME-05.group_headings.${GROUP_ORDER.indexOf(group) + 1}` as never)}</Text>
-              {groupRows.slice(0, filter === 'all' ? 3 : 50).map((row, index) => (
+              <Text variant="heading">{t(`learn:HOME-05.group_headings.${SEARCH_GROUP_ORDER.indexOf(group) + 1}` as never)}</Text>
+              {groupRows.map((row, index) => (
                 <Card key={row.id} outlined onPress={() => open(row, index)} testID={`search-result-${row.id}`} accessibilityLabel={`${row.title}, ${row.meta}`}>
                   <View style={styles.row}><Icon name={row.icon} color="primary" /><View style={styles.grow}><Text variant="body">{row.title}</Text><Text variant="caption" tone="muted">{row.meta}</Text></View><Icon name="CaretRight" color="inkMuted" size={20} /></View>
                 </Card>
               ))}
-              {filter === 'all' && groupRows.length > 3 ? <Text variant="caption" tone="muted">{t('learn:HOME-05.see_all', { n: groupRows.length })}</Text> : null}
+              {filter === 'all' && total > groupRows.length ? <Text variant="caption" tone="muted">{t('learn:HOME-05.see_all', { n: total })}</Text> : null}
             </View>
           ))}
         </View>

@@ -16,6 +16,7 @@ import { jsonText, SearchPalette } from "../src/screens/home/Search";
 
 const navigate = vi.hoisted(() => vi.fn());
 const catalog = vi.hoisted(() => ({ data: { profile: "test", baseUrl: "http://fixture.test/" }, subjects: [] }));
+const SERVER_ERROR = "Search isn't working right now. Showing results on this device.";
 
 vi.mock("@tanstack/react-router", async (orig) => ({ ...(await orig<object>()), useNavigate: () => navigate }));
 vi.mock("../src/lib/content", async (orig) => ({ ...(await orig<object>()), useCatalog: () => catalog }));
@@ -28,6 +29,8 @@ interface Fixture {
   cards?: unknown[];
   pyqHits?: unknown[];
   gated?: boolean;
+  hold?: "sims" | "local";
+  serverFails?: boolean;
 }
 
 function harness(f: Fixture) {
@@ -35,10 +38,13 @@ function harness(f: Fixture) {
   const searches: string[] = [];
   const reads: string[] = [];
   const gate: { release?: () => void } = {};
+  const hold: { release?: () => void } = {};
+  const holdUntilReleased = () => new Promise<void>((r) => (hold.release = r));
   const client = {
     GET: async (path: string) => {
       if (path === "/v1/search") {
         searches.push(path);
+        if (f.serverFails) throw new Error("search failed");
         if (f.gated) await new Promise<void>((r) => (gate.release = r));
         return { data: { hits: f.pyqHits ?? [] }, response: new Response(null, { status: 200 }) };
       }
@@ -48,12 +54,16 @@ function harness(f: Fixture) {
   const services = {
     client,
     analytics,
-    fetch: async () => new Response(JSON.stringify({ sims: [] }), { status: 200 }),
+    fetch: async (url: string) => {
+      if (f.hold === "sims" && url === "/sims/index.json") await holdUntilReleased();
+      return new Response(JSON.stringify({ sims: [] }), { status: 200 });
+    },
     flags: { get: () => 0 },
     storage: {
       decks: {
         all: async () => {
           reads.push("decks");
+          if (f.hold === "local") await holdUntilReleased();
           return store.getState().session.userId === "u1" ? f.decks ?? [] : [];
         },
       },
@@ -89,7 +99,7 @@ function harness(f: Fixture) {
       </AppStoreProvider>
     </QueryClientProvider>
   );
-  return { analytics, wrap, store, searches, reads, gate };
+  return { analytics, wrap, store, searches, reads, gate, hold };
 }
 
 beforeEach(async () => {
@@ -178,5 +188,35 @@ describe("the search palette (HOME-05)", () => {
     } finally {
       catalog.data = saved;
     }
+  });
+  it("shows the spinner, not the no-results state, while the labs index loads", async () => {
+    const h = harness({ userId: "u1", hold: "sims" });
+    const view = render(<SearchPalette />, { wrapper: h.wrap });
+    await userEvent.click(view.getByRole("radio", { name: "Labs" }));
+    await userEvent.type(view.getByTestId("search-input"), "Osmosis");
+    expect(await view.findByRole("status")).toBeTruthy();
+    expect(view.queryByTestId("search-empty")).toBeNull();
+    await act(async () => h.hold.release?.());
+    expect(await view.findByTestId("search-empty")).toBeTruthy();
+  });
+
+  it("shows the spinner, not the no-results state, while the device memory loads on Mine", async () => {
+    const h = harness({ userId: "u1", hold: "local" });
+    const view = render(<SearchPalette />, { wrapper: h.wrap });
+    await userEvent.click(view.getByRole("radio", { name: "Mine" }));
+    await userEvent.type(view.getByTestId("search-input"), "Osmosis");
+    expect(await view.findByRole("status")).toBeTruthy();
+    expect(view.queryByTestId("search-empty")).toBeNull();
+    await act(async () => h.hold.release?.());
+    expect(await view.findByTestId("search-empty")).toBeTruthy();
+  });
+
+  it("shows the server error only while a server scope is active", async () => {
+    const h = harness({ userId: "u1", serverFails: true });
+    const view = render(<SearchPalette />, { wrapper: h.wrap });
+    await userEvent.type(view.getByTestId("search-input"), "Newton");
+    expect(await view.findByText(SERVER_ERROR)).toBeTruthy();
+    await userEvent.click(view.getByRole("radio", { name: "Labs" }));
+    await waitFor(() => expect(view.queryByText(SERVER_ERROR)).toBeNull());
   });
 });

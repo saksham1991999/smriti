@@ -165,3 +165,22 @@ test('HOME-05 keeps search.recent_max recent searches, when loaded and when stor
   await fireEvent.press(await screen.findByTestId('search-result-deck:deck-t'));
   expect(await rig.app.deps.stores.kv.get('search.recent')).toBe(JSON.stringify(['Text deck', 'Newton']));
 });
+
+test('HOME-05 trims the stored recent searches to search.recent_max when they load', async () => {
+  await finishOnboarding();
+  rig.app.flags = createFlags({ 'search.recent_max': 2 });
+  await rig.app.deps.stores.kv.set('search.recent', JSON.stringify(['Newton', 'Kepler', 'Galileo']));
+  rig.network.set(false);
+  await renderRouter(appDir, { initialUrl: '/search' });
+  await screen.findByTestId('search-recent');
+  expect(await rig.app.deps.stores.kv.get('search.recent')).toBe(JSON.stringify(['Newton', 'Kepler']));
+});
+
+test('HOME-05 keeps the stored recent searches when search.recent_max is unset', async () => {
+  await finishOnboarding();
+  await rig.app.deps.stores.kv.set('search.recent', JSON.stringify(['Newton', 'Kepler', 'Galileo']));
+  rig.network.set(false);
+  await renderRouter(appDir, { initialUrl: '/search' });
+  await screen.findByTestId('HOME-05');
+  expect(await rig.app.deps.stores.kv.get('search.recent')).toBe(JSON.stringify(['Newton', 'Kepler', 'Galileo']));
+});

@@ -8,6 +8,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useAppStore } from "@smriti/app-core/react";
+import { buildSearchGroups, type SearchGroupRows, type SearchRow } from "@smriti/app-core";
 import {
   Button,
   ChoiceChips,
@@ -32,14 +33,13 @@ import { useSearchUI } from "../../shell/SearchHost";
 type Scope = "all" | "topics" | "formulas" | "pyq" | "labs" | "mine";
 type Group = "topics" | "formulas" | "pyq" | "labs" | "memory";
 
-interface Hit {
-  id: string;
-  group: Group;
-  title: string;
-  meta: string;
+interface Presented {
   icon: IconName;
+  meta: string;
   go: () => void;
 }
+
+type View = SearchRow & Presented;
 
 export function jsonText(value: unknown, locale: "en" | "hi"): string {
   if (typeof value === "string") return value;
@@ -60,13 +60,6 @@ function readRecent(): string[] {
   } catch {
     return [];
   }
-}
-
-/** Case- and accent-insensitive match on any word start or substring. */
-export function matches(text: string, query: string): boolean {
-  const norm = (x: string) => x.normalize("NFKD").replace(/[\u0300-\u036F]/g, "").toLocaleLowerCase();
-  const q = norm(query.trim());
-  return q.length > 0 && norm(text).includes(q);
 }
 
 function Highlight({ text, query }: { text: string; query: string }) {
@@ -180,116 +173,70 @@ export function SearchPalette() {
     setRecent(next);
     prefs.set(RECENT_KEY, JSON.stringify(next));
   };
-  const open = (hit: Hit, position: number) => {
-    s.analytics.track("search_result_tapped", { group: hit.group, position });
+  const open = (view: View, position: number) => {
+    s.analytics.track("search_result_tapped", { group: view.group, position });
     if (debounced.trim()) remember(debounced.trim());
     close();
-    hit.go();
+    view.go();
   };
 
-  const hits = useMemo<Hit[]>(() => {
-    const q = debounced;
-    if (!q.trim()) return [];
-    const out: Hit[] = [];
-    if (scope === "all" || scope === "topics")
-      for (const sub of catalog.subjects)
-        for (const ch of sub.chapters)
-          for (const tp of ch.topics)
-            if (matches(tp.name, q) || matches(ch.name, q))
-              out.push({
-                id: `topic:${tp.id}`,
-                group: "topics",
-                title: tp.name,
-                meta: `${sub.name} · ${ch.name}`,
-                icon: "BookBookmark",
-                go: () =>
-                  void navigate({ to: "/learn/topic/$topicId", params: { topicId: tp.id } }),
-              });
-    if (scope === "all" || scope === "formulas")
-      for (const formula of formulaIndex.data?.formulas ?? []) {
-        if (!matches([formula.title, formula.latex, formula.spoken ?? "", formula.chapter_name].join(" "), q)) continue;
-        out.push({
-          id: `formula:${formula.topic_id}:${formula.id}`,
-          group: "formulas",
-          title: formula.title,
-          meta: formula.chapter_name,
-          icon: "FileText",
-          go: () => void navigate({ to: "/learn/topic/$topicId", params: { topicId: formula.topic_id } }),
-        });
-      }
-    if (server.data) {
-      const seen = new Set(out.map((h) => h.id));
-      // Concept hits are left out: the web app has no concept screen to open them on yet.
-      for (const h of server.data.hits) {
-        if (h.ref_kind === "topic" && (scope === "all" || scope === "topics") && !seen.has(`topic:${h.ref_id}`))
-          out.push({
-            id: `topic:${h.ref_id}`,
-            group: "topics",
-            title: h.title,
-            meta: t("learn:HOME-05.group_headings.1"),
-            icon: "BookBookmark",
-            go: () => void navigate({ to: "/learn/topic/$topicId", params: { topicId: h.ref_id } }),
-          });
-        if (h.ref_kind === "pyq" && (scope === "all" || scope === "pyq"))
-          out.push({
-            id: `pyq:${h.ref_id}`,
-            group: "pyq",
-            title: h.title,
-            meta: [h.session_label, h.body].filter(Boolean).join(" · "),
-            icon: "Question",
-            go: () => void navigate({ to: "/practice/pyq" }),
-          });
-      }
+  const groupRows = useMemo<SearchGroupRows[]>(
+    () =>
+      buildSearchGroups(
+        {
+          subjects: catalog.subjects,
+          formulas: (formulaIndex.data?.formulas ?? []).map((f) => ({
+            topicId: f.topic_id,
+            id: f.id,
+            title: f.title,
+            label: f.title,
+            latex: f.latex,
+            spoken: f.spoken,
+            chapterName: f.chapter_name,
+            meta: f.chapter_name,
+          })),
+          // Web shows the server's topic and PYQ hits. It has no notes or cards screen, so it passes none.
+          serverHits: server.data?.hits ?? [],
+          // Web matches labs by title only.
+          labs: (sims.data ?? []).map((sim) => ({ id: sim.id, title: sim.title[locale] ?? sim.title.en ?? sim.id })),
+          elements: searchElements,
+          decks: local.data?.decks ?? [],
+          palaces: local.data?.palaces ?? [],
+          notes: [],
+          cards: [],
+        },
+        scope,
+        debounced,
+      ),
+    [debounced, scope, catalog.subjects, formulaIndex.data, sims.data, local.data, server.data, locale],
+  );
+
+  const present = (r: SearchRow): Presented => {
+    const lesson = () => void navigate({ to: "/learn/topic/$topicId", params: { topicId: r.refId } });
+    switch (r.kind) {
+      case "topic":
+        return { icon: "BookBookmark", meta: r.meta ?? "", go: lesson };
+      case "serverTopic":
+        return { icon: "BookBookmark", meta: t("learn:HOME-05.group_headings.1"), go: lesson };
+      case "formula":
+        return { icon: "FileText", meta: r.meta ?? "", go: lesson };
+      case "pyq":
+        return { icon: "Question", meta: r.meta ?? "", go: () => void navigate({ to: "/practice/pyq" }) };
+      case "lab":
+        return { icon: "Flask", meta: t("learn:HOME-05.group_headings.4"), go: () => void navigate({ to: "/labs/$simId", params: { simId: r.refId } }) };
+      case "element":
+        return { icon: "FileText", meta: t("learn:HOME-05.element_meta", { number: Number(r.refId) }), go: () => void navigate({ to: "/labs" }) };
+      case "deck":
+        return { icon: "Cards", meta: t("learn:HOME-05.group_headings.5"), go: () => void navigate({ to: "/review", search: { deck: r.refId } }) };
+      case "palace":
+        return { icon: "Cards", meta: t("learn:HOME-05.group_headings.5"), go: () => void navigate({ to: "/memory/palaces/$palaceId", params: { palaceId: r.refId } }) };
+      default:
+        // Web passes no notes or cards, so this branch does not run.
+        return { icon: "NotePencil", meta: t("learn:HOME-05.group_headings.6"), go: () => undefined };
     }
-    if (scope === "all" || scope === "labs")
-      for (const sim of sims.data ?? []) {
-        const title = sim.title[locale] ?? sim.title.en ?? sim.id;
-        if (matches(title, q))
-          out.push({
-            id: `lab:${sim.id}`,
-            group: "labs",
-            title,
-            meta: t("learn:HOME-05.group_headings.4"),
-            icon: "Flask",
-            go: () => void navigate({ to: "/labs/$simId", params: { simId: sim.id } }),
-          });
-      }
-    if (scope === "all" || scope === "labs")
-      for (const element of searchElements) {
-        if (!matches(element.name_en, q) && !matches(element.symbol, q) && !String(element.z).includes(q.trim())) continue;
-        out.push({
-          id: `element:${element.z}`,
-          group: "labs",
-          title: `${element.name_en} (${element.symbol})`,
-          meta: t("learn:HOME-05.element_meta", { number: element.z }),
-          icon: "FileText",
-          go: () => void navigate({ to: "/labs" }),
-        });
-      }
-    if (scope === "all" || scope === "mine")
-      for (const d of local.data?.decks ?? [])
-        if (!d.deleted_at && matches(d.title, q))
-          out.push({
-            id: `deck:${d.id}`,
-            group: "memory",
-            title: d.title,
-            meta: t("learn:HOME-05.group_headings.5"),
-            icon: "Cards",
-            go: () => void navigate({ to: "/review", search: { deck: d.id } }),
-          });
-    if (scope === "all" || scope === "mine")
-      for (const palace of local.data?.palaces ?? [])
-        if (!palace.deleted_at && matches(palace.name, q))
-          out.push({
-            id: `palace:${palace.id}`,
-            group: "memory",
-            title: palace.name,
-            meta: t("learn:HOME-05.group_headings.5"),
-            icon: "Cards",
-            go: () => void navigate({ to: "/memory/palaces/$palaceId", params: { palaceId: palace.id } }),
-          });
-    return out;
-  }, [debounced, scope, catalog.subjects, formulaIndex.data, sims.data, local.data, server.data, locale, navigate, t]);
+  };
+  const views = groupRows.map((g) => ({ ...g, rows: g.rows.map((r): View => ({ ...r, ...present(r) })) }));
+  const flat = views.flatMap((g) => g.rows);
 
   useEffect(() => {
     setActive(0);
@@ -305,11 +252,11 @@ export function SearchPalette() {
     trackedQuery.current = trackingKey;
     s.analytics.track("search_performed", {
       query_length: String(Math.min(normalized.length, 20)),
-      result_count: hits.length,
-      groups_with_results: String(new Set(hits.map((h) => h.group)).size),
+      result_count: groupRows.reduce((n, g) => n + g.total, 0),
+      groups_with_results: String(groupRows.length),
       is_offline: !online,
     });
-  }, [debounced, hits, online, s, server.isFetching, formulaIndex.isFetching, sims.isFetching, local.isFetching]);
+  }, [debounced, groupRows, online, s, server.isFetching, formulaIndex.isFetching, sims.isFetching, local.isFetching]);
 
   const groups: { key: Group; title: string }[] = [
     { key: "topics", title: t("learn:HOME-05.group_headings.1") },
@@ -318,9 +265,6 @@ export function SearchPalette() {
     { key: "labs", title: t("learn:HOME-05.group_headings.4") },
     { key: "memory", title: t("learn:HOME-05.group_headings.5") },
   ];
-  const flat = groups.flatMap((g) =>
-    hits.filter((h) => h.group === g.key).slice(0, scope === "all" ? 3 : 50),
-  );
   const petName = pet?.name ?? "";
 
   const onKey = (e: React.KeyboardEvent) => {
@@ -396,7 +340,7 @@ export function SearchPalette() {
             {t("learn:HOME-05.offline")}
           </Text>
         )}
-        {server.isError && (
+        {serverScope && server.isError && (
           <Text variant="caption" tone="error">
             {t("learn:HOME-05.error")}
           </Text>
@@ -441,7 +385,7 @@ export function SearchPalette() {
                 ))}
               </section>
             )
-          ) : flat.length === 0 && ((serverScope && server.isPending && online && serverQuery.length >= 2) || (formulaIndex.isLoading && (scope === "all" || scope === "formulas"))) ? (
+          ) : flat.length === 0 && ((serverScope && server.isPending && online && serverQuery.length >= 2) || (formulaIndex.isLoading && (scope === "all" || scope === "formulas")) || (sims.isLoading && (scope === "all" || scope === "labs")) || (local.isLoading && (scope === "all" || scope === "mine"))) ? (
             <Spinner label={t("learn:WEB-10.search")} />
           ) : flat.length === 0 ? (
             <div data-testid="search-empty">
@@ -463,8 +407,8 @@ export function SearchPalette() {
             </div>
           ) : (
             groups.map((g) => {
-              const list = flat.filter((h) => h.group === g.key);
-              const total = hits.filter((h) => h.group === g.key).length;
+              const list = views.find((v) => v.group === g.key)?.rows ?? [];
+              const total = groupRows.find((v) => v.group === g.key)?.total ?? 0;
               if (!list.length) return null;
               return (
                 <section

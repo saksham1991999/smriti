@@ -7,6 +7,7 @@ import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'reac
 import { AppState, StyleSheet, View } from 'react-native';
 
 import { useApp, useT, useUiState } from '../../src/services/context';
+import { checkTimeLimitAfterStep } from '../../src/features/parent/TimeLimitGuard';
 import { examName } from '../../src/services/exams';
 import { fetchAttempt, localQuestion, MockRunner, PALETTE_TOKEN, type Confidence } from '../../src/services/mocks';
 import { QuestionHost } from '../../src/ui/QuestionHost';
@@ -303,7 +304,7 @@ function Paper({ runner }: { runner: MockRunner }) {
 
       <Sheet open={closing !== null} onOpenChange={(o) => !o && setClosing(null)} title={t('practice:MOCK-13.submit_section')} description={closing ? t('practice:MOCK-13.early_confirm', { section_title: a.sections.find((s) => s.code === closing)?.title[locale] ?? closing }) : ''} testID="MOCK-13">
         <View style={styles.gap}>
-          <Button label={t('practice:MOCK-13.submit_section')} onPress={() => closing && void runner.submitSection(closing).finally(() => setClosing(null))} testID="mock-section-yes" />
+          <Button label={t('practice:MOCK-13.submit_section')} onPress={() => closing && void runner.submitSection(closing).finally(() => { setClosing(null); checkTimeLimitAfterStep(app); })} testID="mock-section-yes" />
           <Button variant="ghost" label={t('practice:MOCK-13.go_back')} onPress={() => setClosing(null)} />
         </View>
       </Sheet>

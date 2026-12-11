@@ -7,6 +7,7 @@ import { useMemo, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Platform, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { checkTimeLimitAfterStep } from '../../src/features/parent/TimeLimitGuard';
 import { renderLessonSim } from '../../src/features/lesson/LessonSim';
 import { renderLessonVideo } from '../../src/features/lesson/LessonVideo';
 import { renderRolePlay } from '../../src/features/roleplay/RolePlayView';
@@ -38,6 +39,7 @@ export default function LessonScreen() {
   );
   const sink = useMemo(() => eventSink(app), [app]);
   const sessionRef = useRef<LessonSession | null>(null);
+  const lastStep = useRef<number | null>(null);
   const [exitAsk, setExitAsk] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
   const [saveFailed, setSaveFailed] = useState<LessonState | null>(null);
@@ -115,6 +117,11 @@ export default function LessonScreen() {
         online={online}
         resolveMedia={(url) => app.deps.content.asset(locale, url)}
         onEvent={sink.push}
+        onProgress={(p) => {
+          // The first report is the start point; each later card change ends a step (me-money §4.7).
+          if (lastStep.current !== null && lastStep.current !== p.lastCardIndex) checkTimeLimitAfterStep(app);
+          lastStep.current = p.lastCardIndex;
+        }}
         onComplete={(s) => void complete(s)}
         onPreviewEnd={() => router.replace({ pathname: '/paywall', params: { from: 'preview' } })}
         onRequestExit={(left) => setExitAsk(left)}

@@ -2,10 +2,25 @@ import { router, usePathname } from 'expo-router';
 import { useCallback, useEffect, useRef } from 'react';
 
 import { onForeground } from '../../platform/network';
+import type { SmritiApp } from '../../services/app';
 import { useApp } from '../../services/context';
 import { useExperience } from '../little/experience';
 import { isActivityPath, isExemptPath } from './activity';
 import { deviceLimits } from './limits';
+
+/** Opens SET-19 when the limit has ended. `inActivity` lets a running card or section finish. */
+function enforce(app: SmritiApp, inActivity: boolean): void {
+  const s = deviceLimits(app).state(inActivity);
+  if (s.kind === 'times_up') {
+    app.track('time_limit_reached', { limit_type: s.reason });
+    router.push({ pathname: '/times-up', params: { reason: s.reason } });
+  }
+}
+
+/** Call when a card or mock section ends inside an activity: SET-19 opens if the limit has ended (me-money §4.7). */
+export function checkTimeLimitAfterStep(app: SmritiApp): void {
+  enforce(app, false);
+}
 
 /**
  * SET-16 on the child's device: counts active minutes here, and when the daily limit or the
@@ -21,12 +36,7 @@ export function TimeLimitGuard() {
 
   const check = useCallback(() => {
     const p = pathRef.current;
-    if (isExemptPath(p)) return;
-    const s = deviceLimits(app).state(isActivityPath(p));
-    if (s.kind === 'times_up') {
-      app.track('time_limit_reached', { limit_type: s.reason });
-      router.push({ pathname: '/times-up', params: { reason: s.reason } });
-    }
+    if (!isExemptPath(p)) enforce(app, isActivityPath(p));
   }, [app]);
 
   useEffect(() => {

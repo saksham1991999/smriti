@@ -40,6 +40,7 @@ from smriti_api.ai.interfaces import (
 from smriti_api.core.db import Database
 from smriti_api.core.logging import hash_user_id
 from smriti_api.core.telemetry import tracer
+from smriti_api.services.flags import server_pos_int
 
 log = structlog.get_logger("ai")
 
@@ -77,17 +78,19 @@ class NoBudget:
 
 @dataclass
 class DailyRequestBudget:
-    """Daily request caps per tier from ``ai.usage_daily`` (limits from config). Jobs without a
-    user (content generation) are not capped here."""
+    """Daily request caps per user and tier, counted in ``ai.usage_daily``. The cap for a tier is
+    the owner flag ``ai.daily_<tier>``; unset means no cap. Jobs without a user (content
+    generation) are not capped here."""
 
     db: Database
-    limits: dict[str, int]
 
     async def check(self, user_id: uuid.UUID | None, tier: UsageTier) -> None:
-        limit = self.limits.get(tier)
-        if user_id is None or not limit:
+        if user_id is None:
             return
         async with self.db.system_tx() as session:
+            limit = await server_pos_int(session, f"ai.daily_{tier}", 0)
+            if not limit:
+                return
             used = (
                 await session.execute(
                     text(

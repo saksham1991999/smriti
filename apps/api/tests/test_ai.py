@@ -26,7 +26,14 @@ from smriti_api.ai.fakes import (
     FakeSTTProvider,
     FakeTTSProvider,
 )
-from smriti_api.ai.gateway import AIGateway, MemoryUsageRecorder, UsageTier
+from smriti_api.ai.gateway import (
+    AIGateway,
+    DailyRequestBudget,
+    DbUsageRecorder,
+    MemoryUsageRecorder,
+    Usage,
+    UsageTier,
+)
 from smriti_api.ai.interfaces import (
     AIConfigError,
     AIError,
@@ -37,6 +44,8 @@ from smriti_api.ai.interfaces import (
 from smriti_api.ai.tiers import ModelTiers
 from smriti_api.core.config import Settings
 from smriti_api.core.deps import AppServices
+from tests.helpers import new_guest
+from tests.practice_helpers import flags
 
 TIERS = ModelTiers(tutor="tier-tutor", cheap="tier-cheap", author="tier-author", image="tier-image")
 HELLO = [ChatMessage(role="user", content="hello")]
@@ -267,3 +276,20 @@ async def test_live_agnes_image() -> None:
             "a plain blue circle on a white background", size="1K", ratio="1:1"
         )
     assert result.images and (result.images[0].url or result.images[0].b64_json)
+
+
+async def test_daily_cap_comes_from_the_tier_flag(
+    client: httpx.AsyncClient, services: AppServices
+) -> None:
+    user = (await new_guest(client)).user_id
+    tutor = Usage(
+        user_id=user, tier="tutor", feature="test", provider="fake", model="m",
+        status="ok", latency_ms=1, tokens_in=1,
+    )  # fmt: skip
+    await DbUsageRecorder(services.db).record(tutor)
+    budget = DailyRequestBudget(services.db)
+    await budget.check(user, "tutor")  # unset: no cap
+    async with flags(services, {"ai.daily_tutor": 1}):
+        with pytest.raises(BudgetExceeded):
+            await budget.check(user, "tutor")
+        await budget.check(user, "cheap")  # another tier stays open

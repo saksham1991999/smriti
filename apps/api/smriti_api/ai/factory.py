@@ -72,8 +72,6 @@ def build_gateway(
     settings: Settings,
     db: Database,
     http: httpx.AsyncClient,
-    *,
-    daily_limits: dict[str, int] | None = None,
 ) -> AIGateway:
     tiers = ModelTiers.from_settings(settings)
     llm: LLMProvider
@@ -138,6 +136,6 @@ def build_gateway(
         tts=tts,
         stt=stt,
         voice=voice,
-        budget=DailyRequestBudget(db, daily_limits or {}),
+        budget=DailyRequestBudget(db),
         recorder=DbUsageRecorder(db),
     )

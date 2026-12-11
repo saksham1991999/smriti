@@ -13,6 +13,7 @@ import { useColorScheme } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { tabsFor, useExperience } from '../src/features/little/experience';
 import { bundledIllustrations } from '../src/seed/illustrations';
 import type { SmritiApp } from '../src/services/app';
 import { TimeLimitGuard } from '../src/features/parent/TimeLimitGuard';
@@ -94,6 +95,8 @@ export default function RootLayout() {
 
 function Themed({ variant }: { variant: ExamKey }) {
   const app = useApp();
+  // The exit routes follow the tabs shown, so /friends is listed only while its tab is on.
+  const tabs = tabsFor(app, useExperience());
   const queries = useQueryClient();
   useEffect(() => {
     // A screen's `GET /v1/guardian/consent` (a grant, a withdrawal) reaches the analytics policy at
@@ -119,7 +122,7 @@ function Themed({ variant }: { variant: ExamKey }) {
   const mode = pref === 'system' ? (system === 'dark' ? 'dark' : 'light') : pref;
   return (
     <UIProvider mode={mode} exam={variant} locale={locale} resolveAsset={resolveAsset} contentBaseUrl={contentBaseUrl}>
-      <ScreenFrame descriptor={SHELL_DESCRIPTOR} state="ready" testID="mobile-shell">
+      <ScreenFrame descriptor={{ ...SHELL_DESCRIPTOR, exitRoutes: tabs.map((k) => `/${k}`) }} state="ready" testID="mobile-shell">
         <StatusBar style={mode === 'dark' ? 'light' : 'dark'} />
         <Stack screenOptions={{ headerShown: false, animation: 'slide_from_right' }}>
           <Stack.Screen name="lesson/[topicId]" options={{ gestureEnabled: false, animation: 'slide_from_bottom' }} />

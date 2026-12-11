@@ -32,4 +32,8 @@ describe('RouteResolver', () => {
     }
     expect(resolver.resolve('/pro/checkout?source=me').route).toBe('/paywall?source=me');
   });
+
+  it('classifies the friends hub as a known route that needs sign-in and a guardian', () => {
+    expect(resolver.resolve('/friends')).toEqual({ route: '/friends', kind: 'known', requiresAuth: true, requiresGuardian: true });
+  });
 });

@@ -711,6 +711,12 @@ async def confirm(
             text("update app.profiles set guardian_consent_state = 'granted' where user_id = :u"),
             {"u": learner},
         )
+        if "social" not in granted:
+            # Matches withdraw_scope: without social consent the learner is not discoverable.
+            await session.execute(
+                text("update app.profiles set discoverable = false where user_id = :u"),
+                {"u": learner},
+            )
         await bump(session, learner, {"profile"})
         await notify.enqueue(
             session,

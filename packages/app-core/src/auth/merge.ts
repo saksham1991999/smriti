@@ -47,6 +47,7 @@ export class MergeCoordinator {
     start: (intent: string, key: string, accessToken: string, convertGuardian: boolean) => Promise<string>;
     status: (mergeId: string, accessToken: string) => Promise<MergeStatus>;
     isGuardianError: (error: unknown) => boolean;
+    isExpiredIntentError: (error: unknown) => boolean;
   }) {}
 
   async hasPending(): Promise<boolean> {
@@ -183,6 +184,12 @@ export class MergeCoordinator {
       try {
         pending.mergeId = await this.deps.start(pending.intent, pending.requestKey, target.accessToken, pending.convertGuardian);
       } catch (error) {
+        // An expired intent (410) means the server never started the merge: drop the record and resume sync.
+        if (this.deps.isExpiredIntentError(error) && current?.user.id === pending.sourceUserId && current.user.isAnonymous) {
+          await this.deps.store.delete(PENDING_KEY);
+          await this.deps.sync.unpause();
+          throw error;
+        }
         if (!this.deps.isGuardianError(error)) throw error;
         pending.guardianRequired = true;
         await this.save(pending);

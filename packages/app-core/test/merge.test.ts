@@ -31,7 +31,7 @@ function setup() {
   };
   const start = vi.fn(async (_intent: string, _key: string, _token: string, _convertGuardian: boolean) => 'merge-1');
   const status = vi.fn(async (_id: string, _token: string) => mergeStatus);
-  const deps = { primary, target, sync, outboxCount: async () => outboxCount, store, newKey: () => `request-${++keyCount}`, createIntent: async () => 'intent-1', start, status, isGuardianError: (error: unknown) => error instanceof Error && error.message === 'account_is_guardian' };
+  const deps = { primary, target, sync, outboxCount: async () => outboxCount, store, newKey: () => `request-${++keyCount}`, createIntent: async () => 'intent-1', start, status, isGuardianError: (error: unknown) => error instanceof Error && error.message === 'account_is_guardian', isExpiredIntentError: (error: unknown) => error instanceof Error && error.message === 'merge_intent_invalid' };
   return {
     deps, store, sync, start, status, primary,
     coordinator: () => new MergeCoordinator(deps),
@@ -180,5 +180,30 @@ describe('MergeCoordinator', () => {
     expect(t.start.mock.calls.map((args) => [args[1], args[3]])).toEqual([
       ['request-1', false], ['request-2', true], ['request-2', true],
     ]);
+  });
+
+  it('clears an unstarted merge whose intent expired, resumes sync, and lets the guest start again', async () => {
+    const t = setup();
+    t.start.mockRejectedValueOnce(new Error('offline'));
+    await expect(t.coordinator().begin()).rejects.toThrow('offline');
+    expect(t.isPaused()).toBe(true);
+    t.start.mockRejectedValueOnce(new Error('merge_intent_invalid'));
+    await expect(t.coordinator().resume()).rejects.toThrow('merge_intent_invalid');
+    expect(await t.coordinator().hasPending()).toBe(false);
+    expect(t.isPaused()).toBe(false);
+    expect(t.primarySession()?.user.id).toBe('guest');
+    expect((await t.coordinator().begin()).status).toBe('done');
+    expect(t.start).toHaveBeenLastCalledWith('intent-1', 'request-2', 'token-target', false);
+  });
+
+  it('keeps the record when an expired intent arrives after the primary account changed', async () => {
+    const t = setup();
+    t.start.mockRejectedValueOnce(new Error('offline'));
+    await expect(t.coordinator().begin()).rejects.toThrow('offline');
+    t.setPrimary(session('target', false));
+    t.start.mockRejectedValueOnce(new Error('merge_intent_invalid'));
+    await expect(t.coordinator().resume()).rejects.toThrow('merge_intent_invalid');
+    expect(await t.coordinator().hasPending()).toBe(true);
+    expect(t.isPaused()).toBe(true);
   });
 });

@@ -2,6 +2,7 @@ jest.mock('expo-router', () => ({ router: { push: jest.fn() }, usePathname: () =
 import { router } from 'expo-router';
 import { isActivityPath, isExemptPath } from '../src/features/parent/activity';
 import { checkTimeLimitAfterStep } from '../src/features/parent/TimeLimitGuard';
+import { experienceFor } from '../src/features/little/experience';
 import { deviceLimits } from '../src/features/parent/limits';
 import { createTestApp } from './harness';
 
@@ -31,5 +32,14 @@ test('a finished step opens SET-19 only once the daily limit is used up', async 
   await limits.addMinutes(1);
   checkTimeLimitAfterStep(app);
   expect(router.push).toHaveBeenCalledWith({ pathname: '/times-up', params: { reason: 'daily_limit' } });
+  app.stop();
+});
+
+test('a child under parent controls gets the time limits outside little-learner mode', async () => {
+  const { app } = createTestApp();
+  await app.boot();
+  expect(experienceFor(app).timeLimits).toBe(false);
+  deviceLimits(app).store.setState({ limits: { controlled: true, today: '2026-06-01' } as never });
+  expect(experienceFor(app).timeLimits).toBe(true);
   app.stop();
 });

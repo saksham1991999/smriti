@@ -17,7 +17,7 @@ export function friendsTabEnabled(app: SmritiApp): boolean {
 /** The learner experience for this profile, from app-core's rules (R14, R46, gentle mode). */
 export function experienceFor(app: SmritiApp): LearnerExperience {
   return learnerExperience(
-    { ageBand: app.ageBand(), schoolClass: app.ui.getState().onboarding.schoolClass },
+    { ageBand: app.ageBand(), schoolClass: app.ui.getState().onboarding.schoolClass, managedChild: deviceLimits(app).store.getState().limits?.controlled === true },
     {
       littleLearnerEnabled: app.flags.get('feature.little_learner') === true,
       friendsEnabled: friendsTabEnabled(app),

@@ -211,7 +211,7 @@ async def test_a_child_that_loses_the_limit_race_is_removed(
     assert left == (1 if adopted else 0)
 
 
-@pytest.mark.parametrize("exc_type", [AuthAdminError, httpx.ConnectError])
+@pytest.mark.parametrize("exc_type", [AuthAdminError, httpx.ConnectError, RuntimeError])
 async def test_a_failed_cleanup_still_returns_the_limit_error(
     client: httpx.AsyncClient,
     services: AppServices,

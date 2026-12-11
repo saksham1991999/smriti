@@ -393,7 +393,7 @@ export function Settings() {
         open={unsaved !== null}
         onOpenChange={(o) => !o && setUnsaved(null)}
         title={t("auth:AUTH-12.title", { app_name: brand })}
-        description={t("auth:AUTH-12.unsynced_counts", { n: unsaved?.lessons ?? 0, m: unsaved?.reviews ?? 0 })}
+        description={unsaved && unsaved.lessons + unsaved.reviews === 0 ? t("auth:AUTH-12.unsynced_other") : t("auth:AUTH-12.unsynced_counts", { n: unsaved?.lessons ?? 0, m: unsaved?.reviews ?? 0 })}
         confirm={{
           label: t("auth:AUTH-12.sign_out_anyway"),
           onPress: () => void doSignOut(true),

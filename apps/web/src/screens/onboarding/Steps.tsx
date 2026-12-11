@@ -350,7 +350,7 @@ function BuddyStep({ s, back, advance, progress }: StepProps) {
   const [name, setName] = useState(d.petName ?? "");
   const [touched, setTouched] = useState(false);
   const [usedSuggestion, setUsedSuggestion] = useState(false);
-  const trimmed = name.trim();
+  const trimmed = name.trim().replace(/\s+/g, " ");
   const nameError = buddyNameError(name);
   const error = !touched ? null : nameError === "empty" ? t("onboarding:ONB-10.error_empty") : nameError === "too_long" ? t("onboarding:ONB-10.error_too_long") : nameError === "letters" ? t("onboarding:ONB-10.error_letters_only") : null;
   const valid = !!species && !nameError;

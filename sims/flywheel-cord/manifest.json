@@ -1,0 +1,317 @@
+{
+  "id": "flywheel-cord",
+  "version": "1.0.1",
+  "protocolVersion": "1.0.0",
+  "title": {
+    "en": "Flywheel and cord",
+    "hi": "गतिपालक पहिया और डोरी"
+  },
+  "subject": "phy",
+  "concepts": [
+    "phy.rotational-motion.rotational-dynamics.core.rotational-equations",
+    "phy.rotational-motion.torque-angular-momentum.core.torque",
+    "phy.rotational-motion.moment-of-inertia-topic.core.standard-moments-of-inertia"
+  ],
+  "origin": "own",
+  "licence": "owned",
+  "attribution": null,
+  "aspect": "4:3",
+  "preferredOrientation": "any",
+  "entry": "index.html",
+  "capabilities": [
+    "tasks",
+    "record",
+    "pause",
+    "set_params",
+    "snapshot",
+    "resize"
+  ],
+  "params": {
+    "mass": {
+      "type": "number",
+      "default": 20,
+      "min": 1,
+      "max": 40,
+      "step": 0.5,
+      "unit": "kg"
+    },
+    "radius": {
+      "type": "number",
+      "default": 0.2,
+      "min": 0.05,
+      "max": 0.5,
+      "step": 0.01,
+      "unit": "m"
+    },
+    "pull": {
+      "type": "number",
+      "default": 25,
+      "min": 1,
+      "max": 50,
+      "step": 0.5,
+      "unit": "N"
+    },
+    "ring": {
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 1,
+      "step": 1
+    },
+    "cord_length": {
+      "type": "number",
+      "default": 2,
+      "min": 0.5,
+      "max": 4,
+      "step": 0.1,
+      "unit": "m"
+    }
+  },
+  "readings": [
+    {
+      "name": "torque",
+      "unit": "N m",
+      "label": {
+        "en": "Torque τ = FR",
+        "hi": "बल आघूर्ण τ = FR"
+      }
+    },
+    {
+      "name": "moment_of_inertia",
+      "unit": "kg m²",
+      "label": {
+        "en": "Moment of inertia I",
+        "hi": "जड़त्व आघूर्ण I"
+      }
+    },
+    {
+      "name": "alpha",
+      "unit": "rad/s²",
+      "label": {
+        "en": "Angular acceleration α",
+        "hi": "कोणीय त्वरण α"
+      }
+    },
+    {
+      "name": "unwound",
+      "unit": "m",
+      "label": {
+        "en": "Cord unwound s",
+        "hi": "खुली डोरी s"
+      }
+    },
+    {
+      "name": "omega",
+      "unit": "rad/s",
+      "label": {
+        "en": "Angular speed ω",
+        "hi": "कोणीय चाल ω"
+      }
+    },
+    {
+      "name": "work",
+      "unit": "J",
+      "label": {
+        "en": "Work done W = Fs",
+        "hi": "किया गया कार्य W = Fs"
+      }
+    },
+    {
+      "name": "kinetic_energy",
+      "unit": "J",
+      "label": {
+        "en": "Kinetic energy K = Iω²/2",
+        "hi": "गतिज ऊर्जा K = Iω²/2"
+      }
+    },
+    {
+      "name": "mass",
+      "unit": "kg",
+      "label": {
+        "en": "Mass M",
+        "hi": "द्रव्यमान M"
+      }
+    },
+    {
+      "name": "radius",
+      "unit": "m",
+      "label": {
+        "en": "Radius R",
+        "hi": "त्रिज्या R"
+      }
+    },
+    {
+      "name": "pull",
+      "unit": "N",
+      "label": {
+        "en": "Pull F",
+        "hi": "खिंचाव F"
+      }
+    },
+    {
+      "name": "ring",
+      "unit": "",
+      "label": {
+        "en": "Ring (1) or disc (0)",
+        "hi": "वलय (1) या चकती (0)"
+      }
+    }
+  ],
+  "conditions": [],
+  "tasks": [
+    {
+      "id": "disc",
+      "prompt": {
+        "en": "Keep a 20 kg disc of radius 0.2 m and pull the cord with 25 N. Read the angular acceleration.",
+        "hi": "20 kg और 0.2 m त्रिज्या की चकती रखिए और डोरी को 25 N से खींचिए। कोणीय त्वरण पढ़िए।"
+      },
+      "hint": {
+        "en": "Choose Disc, with mass 20 kg, radius 0.20 m and pull 25 N, then press Start.",
+        "hi": "चकती चुनिए, द्रव्यमान 20 kg, त्रिज्या 0.20 m और खिंचाव 25 N रखिए, फिर शुरू करें दबाइए।"
+      },
+      "check": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "target",
+            "quantity": "mass",
+            "value": 20,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "radius",
+            "value": 0.2,
+            "tolerance": 0.001
+          },
+          {
+            "kind": "target",
+            "quantity": "pull",
+            "value": 25,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "ring",
+            "value": 0,
+            "tolerance": 0
+          },
+          {
+            "kind": "range",
+            "quantity": "unwound",
+            "min": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "alpha",
+            "value": 12.5,
+            "tolerance": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "id": "energy",
+      "prompt": {
+        "en": "With the same settings, let 2 m of cord unwind from rest. Read the kinetic energy of the wheel.",
+        "hi": "उन्हीं मानों के साथ, विराम से 2 m डोरी खुलने दीजिए। पहिए की गतिज ऊर्जा पढ़िए।"
+      },
+      "hint": {
+        "en": "Set the cord to unwind to 2.0 m and press Start. Wait until the run stops.",
+        "hi": "खुलने वाली डोरी 2.0 m रखिए और शुरू करें दबाइए। रुकने तक प्रतीक्षा कीजिए।"
+      },
+      "check": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "target",
+            "quantity": "pull",
+            "value": 25,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "unwound",
+            "value": 2,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "kinetic_energy",
+            "value": 50,
+            "tolerance": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "ring",
+      "prompt": {
+        "en": "Switch the wheel to a ring of the same mass and radius and pull with 25 N again. Read the angular acceleration.",
+        "hi": "पहिए को समान द्रव्यमान और त्रिज्या के वलय में बदलिए और फिर 25 N से खींचिए। कोणीय त्वरण पढ़िए।"
+      },
+      "hint": {
+        "en": "Choose Ring. Keep mass 20 kg, radius 0.20 m and pull 25 N, then press Start.",
+        "hi": "वलय चुनिए। द्रव्यमान 20 kg, त्रिज्या 0.20 m और खिंचाव 25 N ही रखिए, फिर शुरू करें दबाइए।"
+      },
+      "check": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "target",
+            "quantity": "mass",
+            "value": 20,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "radius",
+            "value": 0.2,
+            "tolerance": 0.001
+          },
+          {
+            "kind": "target",
+            "quantity": "pull",
+            "value": 25,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "ring",
+            "value": 1,
+            "tolerance": 0
+          },
+          {
+            "kind": "range",
+            "quantity": "unwound",
+            "min": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "alpha",
+            "value": 6.25,
+            "tolerance": 0.05
+          }
+        ]
+      }
+    }
+  ],
+  "third_party": [
+    {
+      "name": "Plus Jakarta Sans",
+      "licence": "OFL-1.1",
+      "source": "@fontsource/plus-jakarta-sans 5.3.0"
+    },
+    {
+      "name": "Noto Sans Devanagari",
+      "licence": "OFL-1.1",
+      "source": "@fontsource/noto-sans-devanagari 5.3.0"
+    },
+    {
+      "name": "Phosphor Icons",
+      "licence": "MIT",
+      "source": "@phosphor-icons/core 2.1.1"
+    }
+  ],
+  "size_bytes": 371197
+}

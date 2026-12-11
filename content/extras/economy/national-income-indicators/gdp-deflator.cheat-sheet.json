@@ -1,0 +1,129 @@
+{
+  "schema": "cheat_sheet@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 2 National Income Accounting [facts.md S1]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S2]",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI press note, Provisional Estimates of GDP for 2025-26, 5 Jun 2026 [facts.md S3]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI, Monetary Policy Framework [facts.md S4]",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Cheat sheet for this topic. Hindi written for this file.",
+  "id": "cs.economy.national-income-indicators.gdp-deflator",
+  "scope": "topic",
+  "topic": "economy.national-income-indicators.gdp-deflator",
+  "title": {
+    "en": "GDP Deflator",
+    "hi": "GDP अवमूल्यक"
+  },
+  "concepts": [
+    "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula",
+    "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi",
+    "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation",
+    "economy.national-income-indicators.gdp-deflator.india.implicit-deflator"
+  ],
+  "key_ideas": [
+    {
+      "en": "Deflator = nominal GDP ÷ real GDP × 100. It is 100 in the base year.",
+      "hi": "अवमूल्यक = नॉमिनल GDP ÷ वास्तविक GDP × 100। आधार वर्ष में यह 100 होता है।"
+    },
+    {
+      "en": "The CPI has a fixed basket with imports. The deflator has a changing basket without imports.",
+      "hi": "CPI में तय टोकरी है, आयात सहित। अवमूल्यक में बदलती टोकरी है, आयात बिना।"
+    },
+    {
+      "en": "The RBI targets CPI at 4%, with a band of 2% to 6%.",
+      "hi": "RBI CPI को 4% पर लक्षित करता है, 2% से 6% की सीमा के साथ।"
+    }
+  ],
+  "formulas": [
+    {
+      "name": {
+        "en": "GDP deflator",
+        "hi": "GDP अवमूल्यक"
+      },
+      "latex": "Deflator = Nominal GDP / Real GDP × 100",
+      "concept": "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+    },
+    {
+      "name": {
+        "en": "Deflator inflation",
+        "hi": "अवमूल्यक मुद्रास्फीति"
+      },
+      "latex": "π_D = (D_t - D_{t-1}) / D_{t-1} × 100",
+      "concept": "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+    },
+    {
+      "name": {
+        "en": "Nominal growth",
+        "hi": "नॉमिनल वृद्धि"
+      },
+      "latex": "g_nominal ≈ g_real + g_deflator",
+      "concept": "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation"
+    }
+  ],
+  "mnemonics": [
+    {
+      "en": "m.economy.national-income-indicators.gdp-deflator.deflator.deflator-formula.1",
+      "hi": "m.economy.national-income-indicators.gdp-deflator.deflator.deflator-formula.2"
+    },
+    {
+      "en": "m.economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi.1",
+      "hi": "m.economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi.2"
+    }
+  ],
+  "traps": [
+    {
+      "mistake": {
+        "en": "Invert the deflator.",
+        "hi": "अवमूल्यक उलटना।"
+      },
+      "correct": {
+        "en": "Nominal goes on top.",
+        "hi": "नॉमिनल ऊपर।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "Use the deflator for consumer prices.",
+        "hi": "उपभोक्ता कीमतों के लिए अवमूल्यक लेना।"
+      },
+      "correct": {
+        "en": "Use the CPI.",
+        "hi": "CPI लें।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "Think the deflator includes imports.",
+        "hi": "अवमूल्यक में आयात मानना।"
+      },
+      "correct": {
+        "en": "It leaves imports out.",
+        "hi": "वह आयात बाहर रखता है।"
+      }
+    }
+  ]
+}

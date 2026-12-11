@@ -1,0 +1,3086 @@
+{
+  "schema": "chapter@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "NASA Earth Fact Sheet (NSSDC): orbital and bulk parameters",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: Pluto & Dwarf Planets (IAU 2006 definition, three criteria)",
+      "url": "https://science.nasa.gov/dwarf-planets/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: Asteroids (main belt between Mars and Jupiter)",
+      "url": "https://science.nasa.gov/solar-system/asteroids/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: The Kuiper Belt (icy region beyond Neptune, home to Pluto)",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Library of Congress, Everyday Mysteries: Why is Pluto no longer a planet?",
+      "url": "https://www.loc.gov/everyday-mysteries/astronomy/item/why-is-pluto-no-longer-a-planet/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: IAU definition of planet (cites IAU General Assembly Resolutions 5 and 6, 2006-08-24)",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "USGS: Inside the Earth (crust, mantle, core; Moho; core discovery; Kola hole; volume shares)",
+      "url": "https://pubs.usgs.gov/gip/interior/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Internal structure of Earth (chemical and mechanical layers; core boundary 2890 km; inner core discovery 1936)",
+      "url": "https://en.wikipedia.org/wiki/Internal_structure_of_Earth",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Nebular hypothesis (Kant 1755, Laplace 1796, planetesimal 1901, tidal 1917)",
+      "url": "https://en.wikipedia.org/wiki/Nebular_hypothesis",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Formation and evolution of the Solar System (4.6 billion years; molecular cloud; protoplanetary disk)",
+      "url": "https://en.wikipedia.org/wiki/Formation_and_evolution_of_the_Solar_System",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Inge Lehmann (discovery of the solid inner core, 1936)",
+      "url": "https://www.britannica.com/biography/Inge-Lehmann",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Kola Superdeep Borehole (deepest human-made hole since 1979, Kola Peninsula)",
+      "url": "https://en.wikipedia.org/wiki/Kola_Superdeep_Borehole",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:syllabus-mapper",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A. 8.3 minutes of sunlight travel time is derived from NASA's mean distance and the speed of light (299,792 km/s), not quoted from one source. Kuiper belt distances (30 to 50 AU), perihelion and aphelion dates, and the statement on the Northern Hemisphere are left out (single source or not in scope). Cheat sheet, questions and mnemonics come in Run B. Earth-motions topic added in Run A (2026-11-08): concepts for rotation, revolution, seasons and eclipses. Sidereal day figure checked against two sources; 940 million km derived from the mean distance. Run A (2026-11-08) topic earth-origin-structure: 17 concepts for the origin of the Solar System (nebular, rival theories, 4.6 billion years) and for the interior by composition and by mechanical behaviour (Moho, 2890 km, 5150 km, 6371 km, lithosphere, asthenosphere), and the evidence (seismic waves, Kola about 12 km, other clues). Facts from facts.md F58201 to F58212, rechecked on the web: Lehmann 1936 and the Kola hole (Britannica; Wikipedia).",
+  "id": "geography.earth-universe",
+  "subject": "geography",
+  "unit": "geography.core",
+  "name": {
+    "en": "The Earth and the Universe",
+    "hi": "पृथ्वी और ब्रह्मांड"
+  },
+  "ncert_ref": null,
+  "topics": [
+    {
+      "id": "geography.earth-universe.solar-system",
+      "name": {
+        "en": "Solar System",
+        "hi": "सौरमंडल"
+      },
+      "summary": {
+        "en": "The 8 planets, the 2006 rule, the two belts, and the Earth's distance, tilt and periods.",
+        "hi": "8 ग्रह, 2006 का नियम, दो पट्टियाँ, और पृथ्वी की दूरी, झुकाव तथा समय।"
+      },
+      "subtopics": [
+        {
+          "id": "geography.earth-universe.solar-system.planets",
+          "name": {
+            "en": "Planets and the 2006 rule",
+            "hi": "ग्रह और 2006 का नियम"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.solar-system.planets.eight-planets-order",
+              "name": {
+                "en": "The eight planets in order",
+                "hi": "आठ ग्रह और उनका क्रम"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The Solar System has 8 planets, in a fixed order from the Sun. Earth is planet 3.",
+                "hi": "सौरमंडल में सूर्य से एक निश्चित क्रम में 8 ग्रह हैं। पृथ्वी ग्रह 3 है।"
+              },
+              "key_points": [
+                {
+                  "en": "Order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+                  "hi": "सूर्य से क्रम: बुध (Mercury), शुक्र (Venus), पृथ्वी (Earth), मंगल (Mars), बृहस्पति (Jupiter), शनि (Saturn), यूरेनस (Uranus), नेपच्यून (Neptune)।"
+                },
+                {
+                  "en": "There are 8 planets. Pluto is not one of them since 24 August 2006.",
+                  "hi": "8 ग्रह हैं। 24 अगस्त 2006 से प्लूटो इनमें नहीं है।"
+                },
+                {
+                  "en": "Earth is planet 3.",
+                  "hi": "पृथ्वी ग्रह 3 है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.solar-system.planets.inner-outer-families",
+              "name": {
+                "en": "Inner rocky planets and outer giant planets",
+                "hi": "अंदरूनी चट्टानी ग्रह और बाहरी विशाल ग्रह"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The four inner planets are small and rocky. The four outer planets are giants.",
+                "hi": "चार अंदरूनी ग्रह छोटे और चट्टानी हैं। चार बाहरी ग्रह विशाल हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Mercury, Venus, Earth and Mars: small rocky planets (inner planets).",
+                  "hi": "बुध, शुक्र, पृथ्वी और मंगल: छोटे चट्टानी ग्रह (अंदरूनी ग्रह)।"
+                },
+                {
+                  "en": "Jupiter, Saturn, Uranus and Neptune: giant planets (outer planets).",
+                  "hi": "बृहस्पति, शनि, यूरेनस और नेपच्यून: विशाल ग्रह (बाहरी ग्रह)।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.solar-system.planets.eight-planets-order"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.solar-system.planets.planet-definition-2006",
+              "name": {
+                "en": "The 2006 definition of a planet",
+                "hi": "2006 में ग्रह की परिभाषा"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "A planet must orbit the Sun, be nearly round, and have cleared its orbital neighbourhood. Size is not a test.",
+                "hi": "ग्रह को सूर्य की परिक्रमा करनी चाहिए, लगभग गोल होना चाहिए, और अपनी कक्षा का इलाका साफ़ किया होना चाहिए। आकार परीक्षण नहीं है।"
+              },
+              "key_points": [
+                {
+                  "en": "On 24 August 2006 the International Astronomical Union (IAU) set 3 tests for a planet.",
+                  "hi": "24 अगस्त 2006 को अंतर्राष्ट्रीय खगोलीय संघ (IAU) ने ग्रह के लिए 3 परीक्षण तय किए।"
+                },
+                {
+                  "en": "Test 1: it orbits the Sun. Test 2: its own gravity makes it nearly round. Test 3: it has cleared its orbital neighbourhood.",
+                  "hi": "परीक्षण 1: सूर्य की परिक्रमा। परीक्षण 2: अपने गुरुत्व से लगभग गोल। परीक्षण 3: कक्षा के आसपास का इलाका साफ़।"
+                },
+                {
+                  "en": "A body must pass all 3 tests. Failing one means it is not a planet.",
+                  "hi": "सभी 3 परीक्षण पास करने होते हैं। एक भी असफल हुआ, तो वह ग्रह नहीं है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.solar-system.planets.eight-planets-order"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.solar-system.planets.pluto-dwarf-planet",
+              "name": {
+                "en": "Pluto as a dwarf planet",
+                "hi": "प्लूटो: एक बौना ग्रह"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Pluto is a dwarf planet because it fails test 3, not because it is small.",
+                "hi": "प्लूटो बौना ग्रह है क्योंकि वह परीक्षण 3 में असफल है, छोटा होने के कारण नहीं।"
+              },
+              "key_points": [
+                {
+                  "en": "Pluto passes test 1 (it orbits the Sun) and test 2 (it is nearly round).",
+                  "hi": "प्लूटो परीक्षण 1 (सूर्य की परिक्रमा) और परीक्षण 2 (लगभग गोल) पास करता है।"
+                },
+                {
+                  "en": "Pluto fails test 3: it has not cleared its orbital neighbourhood.",
+                  "hi": "प्लूटो परीक्षण 3 में असफल है: उसने अपनी कक्षा का इलाका साफ़ नहीं किया।"
+                },
+                {
+                  "en": "So Pluto is a dwarf planet. It shares its neighbourhood with Kuiper belt objects.",
+                  "hi": "इसलिए प्लूटो एक बौना ग्रह है। वह कुइपर पट्टी की वस्तुओं के इलाके में है।"
+                },
+                {
+                  "en": "Size is not one of the tests.",
+                  "hi": "आकार परीक्षणों में नहीं है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.solar-system.planets.planet-definition-2006"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.solar-system.belts",
+          "name": {
+            "en": "Asteroid belt and Kuiper belt",
+            "hi": "क्षुद्रग्रह और कुइपर पट्टी"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.solar-system.belts.asteroid-belt",
+              "name": {
+                "en": "Asteroid belt",
+                "hi": "क्षुद्रग्रह पट्टी (asteroid belt)"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The asteroid belt is a ring of small rocky bodies between the orbits of Mars and Jupiter.",
+                "hi": "क्षुद्रग्रह पट्टी मंगल और बृहस्पति के बीच छोटे चट्टानी पिंडों का घेरा है।"
+              },
+              "key_points": [
+                {
+                  "en": "It lies between the orbits of Mars and Jupiter.",
+                  "hi": "यह मंगल और बृहस्पति की कक्षाओं के बीच है।"
+                },
+                {
+                  "en": "It is made of small rocky bodies called asteroids.",
+                  "hi": "यह छोटे चट्टानी पिंडों (asteroids) से बनी है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.solar-system.belts.kuiper-belt",
+              "name": {
+                "en": "Kuiper belt",
+                "hi": "कुइपर पट्टी (Kuiper belt)"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The Kuiper belt is a region of icy bodies beyond Neptune, and it is home to Pluto.",
+                "hi": "कुइपर पट्टी नेपच्यून से आगे बर्फ़ीले पिंडों का क्षेत्र है, और वहीं प्लूटो है।"
+              },
+              "key_points": [
+                {
+                  "en": "It lies beyond the orbit of Neptune.",
+                  "hi": "यह नेपच्यून की कक्षा से आगे है।"
+                },
+                {
+                  "en": "It is a region of icy bodies. Pluto is home here.",
+                  "hi": "यह बर्फ़ीले पिंडों का क्षेत्र है। प्लूटो यहीं है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.solar-system.earth-numbers",
+          "name": {
+            "en": "Earth's distance, tilt and periods",
+            "hi": "पृथ्वी की दूरी, झुकाव और समय"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.solar-system.earth-numbers.mean-distance",
+              "name": {
+                "en": "Earth's mean distance: 1 AU",
+                "hi": "पृथ्वी की औसत दूरी: 1 खगोलीय इकाई"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Earth is 149.598 million km from the Sun on average, which is 1 astronomical unit (AU).",
+                "hi": "पृथ्वी सूर्य से औसतन 149.598 मिलियन किमी दूर है, यानी 1 खगोलीय इकाई (astronomical unit, AU)।"
+              },
+              "key_points": [
+                {
+                  "en": "Mean distance from the Sun: 149.598 million km, which is 1 astronomical unit (AU).",
+                  "hi": "सूर्य से औसत दूरी: 149.598 मिलियन किमी, यानी 1 खगोलीय इकाई (astronomical unit, AU)।"
+                },
+                {
+                  "en": "Sunlight takes about 8.3 minutes to reach Earth.",
+                  "hi": "सूर्य का प्रकाश पृथ्वी तक लगभग 8.3 मिनट में पहुँचता है।"
+                },
+                {
+                  "en": "Earth has 1 natural satellite, the Moon.",
+                  "hi": "पृथ्वी का 1 प्राकृतिक उपग्रह है, चंद्रमा (Moon)।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.solar-system.earth-numbers.perihelion-aphelion",
+              "name": {
+                "en": "Perihelion and aphelion",
+                "hi": "उपसौर और अपसौर (perihelion, aphelion)"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Earth's distance from the Sun ranges from 147.095 million km to 152.100 million km.",
+                "hi": "पृथ्वी की सूर्य से दूरी 147.095 मिलियन किमी से 152.100 मिलियन किमी के बीच रहती है।"
+              },
+              "key_points": [
+                {
+                  "en": "Perihelion (nearest point): 147.095 million km.",
+                  "hi": "उपसौर (perihelion, सबसे नज़दीक): 147.095 मिलियन किमी।"
+                },
+                {
+                  "en": "Aphelion (farthest point): 152.100 million km.",
+                  "hi": "अपसौर (aphelion, सबसे दूर): 152.100 मिलियन किमी।"
+                },
+                {
+                  "en": "The distance changes by only a small amount through the year.",
+                  "hi": "साल भर में दूरी थोड़ी ही बदलती है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.solar-system.earth-numbers.mean-distance"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.solar-system.earth-numbers.axial-tilt",
+              "name": {
+                "en": "Earth's axial tilt",
+                "hi": "पृथ्वी का अक्षीय झुकाव"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Earth's axis is tilted 23.44 degrees.",
+                "hi": "पृथ्वी की धुरी 23.44 डिग्री झुकी है।"
+              },
+              "key_points": [
+                {
+                  "en": "The axis is tilted 23.44 degrees from the perpendicular to the orbital plane.",
+                  "hi": "धुरी कक्षा-तल के लंबवत से 23.44 डिग्री झुकी है।"
+                },
+                {
+                  "en": "The axis is the line through the North and South Poles.",
+                  "hi": "धुरी उत्तरी और दक्षिणी ध्रुव से होकर जाने वाली रेखा है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.solar-system.earth-numbers.rotation-revolution",
+              "name": {
+                "en": "Sidereal rotation and revolution",
+                "hi": "नक्षत्रीय घूर्णन और परिक्रमण"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "One spin takes 23 hours 56 minutes 4 seconds. One orbit takes 365.256 days.",
+                "hi": "एक घूर्णन में 23 घंटे 56 मिनट 4 सेकंड लगते हैं। एक परिक्रमा में 365.256 दिन लगते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Sidereal rotation (one spin, measured against the stars): 23 hours 56 minutes 4 seconds.",
+                  "hi": "नक्षत्रीय घूर्णन (तारों के सापेक्ष एक चक्कर): 23 घंटे 56 मिनट 4 सेकंड।"
+                },
+                {
+                  "en": "Sidereal revolution (one orbit of the Sun): 365.256 days.",
+                  "hi": "नक्षत्रीय परिक्रमण (सूर्य की एक परिक्रमा): 365.256 दिन।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.earth-motions",
+      "name": {
+        "en": "Rotation, Revolution, Eclipses",
+        "hi": "घूर्णन, परिक्रमण, ग्रहण"
+      },
+      "summary": {
+        "en": "Spin gives day and night. Orbit plus tilt gives seasons. Eclipses are shadows at new and full moon.",
+        "hi": "घूर्णन से दिन और रात। परिक्रमण और झुकाव से मौसम। ग्रहण अमावस्या और पूर्णिमा की छाया से।"
+      },
+      "subtopics": [
+        {
+          "id": "geography.earth-universe.earth-motions.rotation",
+          "name": {
+            "en": "Rotation: the spin",
+            "hi": "घूर्णन: अपनी धुरी पर घूमना"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.earth-motions.rotation.spin-west-to-east",
+              "name": {
+                "en": "Rotation: spin about the axis",
+                "hi": "घूर्णन: अपनी धुरी पर घूमना"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Rotation is the spin of the Earth about its own axis, from west to east.",
+                "hi": "घूर्णन पृथ्वी का अपनी धुरी पर पश्चिम से पूर्व की ओर घूमना है।"
+              },
+              "key_points": [
+                {
+                  "en": "Rotation is one spin of the Earth about its axis, from west to east.",
+                  "hi": "घूर्णन पृथ्वी का अपनी धुरी (axis) पर पश्चिम से पूर्व की ओर एक चक्कर है।"
+                },
+                {
+                  "en": "One spin takes 23 hours 56 minutes 4 seconds, measured against the stars (sidereal rotation).",
+                  "hi": "तारों के सापेक्ष एक चक्कर 23 घंटे 56 मिनट 4 सेकंड में पूरा होता है (नक्षत्रीय घूर्णन, sidereal rotation)।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-motions.rotation.solar-day-length",
+              "name": {
+                "en": "Solar day: 24 hours",
+                "hi": "सौर दिन: 24 घंटे"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Noon to noon takes 24 hours. This is the solar day, and it is not the spin period.",
+                "hi": "दोपहर से दोपहर तक 24 घंटे लगते हैं। यह सौर दिन है, घूर्णन काल नहीं।"
+              },
+              "key_points": [
+                {
+                  "en": "Noon to noon takes 24 hours. This is the solar day.",
+                  "hi": "दोपहर से दोपहर तक 24 घंटे लगते हैं। यह सौर दिन (solar day) है।"
+                },
+                {
+                  "en": "The solar day is longer than one spin, because the Earth also moves along its orbit.",
+                  "hi": "सौर दिन एक चक्कर से लंबा है, क्योंकि पृथ्वी अपनी कक्षा में भी आगे बढ़ती है।"
+                },
+                {
+                  "en": "Do not call 24 hours the rotation period. The spin is 23 h 56 min 4 s.",
+                  "hi": "24 घंटे को घूर्णन काल न कहें। घूर्णन 23 घंटे 56 मिनट 4 सेकंड का है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.rotation.spin-west-to-east"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-motions.rotation.day-and-night",
+              "name": {
+                "en": "Day and night",
+                "hi": "दिन और रात"
+              },
+              "kind": "process",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Only the half of the Earth facing the Sun has day. The spin makes the Sun seem to rise in the east.",
+                "hi": "पृथ्वी का केवल सूर्य की ओर वाला आधा भाग दिन में होता है। घूर्णन से सूर्य पूर्व में उगता दिखता है।"
+              },
+              "key_points": [
+                {
+                  "en": "At any moment only the half of the Earth facing the Sun is lit, and that half has day.",
+                  "hi": "किसी भी क्षण पृथ्वी का केवल सूर्य की ओर वाला आधा भाग रोशन होता है, और उस भाग में दिन होता है।"
+                },
+                {
+                  "en": "The other half has night. The Sun appears to rise in the east.",
+                  "hi": "दूसरे आधे भाग में रात होती है। सूर्य पूर्व में उगता दिखता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.rotation.spin-west-to-east"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.earth-motions.revolution",
+          "name": {
+            "en": "Revolution: the orbit",
+            "hi": "परिक्रमण: सूर्य की कक्षा"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.earth-motions.revolution.orbit-one-lap",
+              "name": {
+                "en": "Revolution: one orbit of the Sun",
+                "hi": "परिक्रमण: सूर्य की एक कक्षा"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Revolution is the Earth's movement along its orbit around the Sun, one lap in 365.256 days.",
+                "hi": "परिक्रमण सूर्य के चारों ओर पृथ्वी की कक्षा में गति है। एक चक्कर में 365.256 दिन लगते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "One lap of the Sun takes 365.256 days.",
+                  "hi": "सूर्य की एक परिक्रमा में 365.256 दिन लगते हैं।"
+                },
+                {
+                  "en": "Seen from above the North Pole, the Earth moves anticlockwise.",
+                  "hi": "उत्तरी ध्रुव के ऊपर से देखने पर पृथ्वी वामावर्त (anticlockwise) चलती है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-motions.revolution.orbit-path-length",
+              "name": {
+                "en": "Orbit length: about 940 million km",
+                "hi": "कक्षा की लंबाई: लगभग 940 मिलियन किमी"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "In one revolution the Earth travels about 940 million km.",
+                "hi": "एक परिक्रमा में पृथ्वी लगभग 940 मिलियन किमी चलती है।"
+              },
+              "key_points": [
+                {
+                  "en": "One revolution covers about 940 million km.",
+                  "hi": "एक परिक्रमा में पृथ्वी लगभग 940 मिलियन किमी चलती है।"
+                },
+                {
+                  "en": "That distance is covered in one revolution, which takes 365.256 days.",
+                  "hi": "यह दूरी एक परिक्रमा में तय होती है, और उसमें 365.256 दिन लगते हैं।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.revolution.orbit-one-lap"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.earth-motions.seasons",
+          "name": {
+            "en": "Seasons: tilt, not distance",
+            "hi": "ऋतुएँ: झुकाव, दूरी नहीं"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.earth-motions.seasons.distance-not-cause",
+              "name": {
+                "en": "Distance does not cause seasons",
+                "hi": "दूरी मौसम का कारण नहीं"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Earth is nearest the Sun in early January, in northern winter. So distance cannot cause seasons.",
+                "hi": "पृथ्वी जनवरी की शुरुआत में सूर्य के सबसे नज़दीक होती है, उत्तरी सर्दी में। इसलिए दूरी मौसम का कारण नहीं हो सकती।"
+              },
+              "key_points": [
+                {
+                  "en": "Earth is nearest the Sun in early January, when the Northern Hemisphere has winter.",
+                  "hi": "पृथ्वी जनवरी की शुरुआत में सूर्य के सबसे नज़दीक होती है, जब उत्तरी गोलार्ध में सर्दी होती है।"
+                },
+                {
+                  "en": "Distance cannot be the cause of seasons.",
+                  "hi": "इसलिए दूरी मौसम का कारण नहीं हो सकती।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.revolution.orbit-one-lap"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-motions.seasons.tilt-with-revolution",
+              "name": {
+                "en": "Revolution plus tilt makes seasons",
+                "hi": "परिक्रमण और झुकाव से मौसम"
+              },
+              "kind": "process",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Seasons come from revolution together with the 23.44 degree tilt of the axis.",
+                "hi": "मौसम परिक्रमण और धुरी के 23.44 डिग्री झुकाव से बनते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Seasons come from revolution together with the axis tilt of 23.44 degrees.",
+                  "hi": "मौसम परिक्रमण और धुरी के 23.44 डिग्री झुकाव से बनते हैं।"
+                },
+                {
+                  "en": "Revolution alone does not make seasons. The tilt must be joined to it.",
+                  "hi": "अकेला परिक्रमण मौसम नहीं बनाता। उसके साथ झुकाव होना ज़रूरी है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.revolution.orbit-one-lap"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-motions.seasons.tilt-fixed-direction",
+              "name": {
+                "en": "The tilt points one way all year",
+                "hi": "झुकाव वर्ष भर एक दिशा में"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The tilt keeps pointing the same way in space, so the hemisphere tilted towards the Sun changes.",
+                "hi": "झुकाव अंतरिक्ष में एक ही दिशा में रहता है, इसलिए सूर्य की ओर झुकने वाला गोलार्ध बदलता है।"
+              },
+              "key_points": [
+                {
+                  "en": "The tilt keeps pointing the same way in space all year.",
+                  "hi": "झुकाव पूरे साल अंतरिक्ष में एक ही दिशा में रहता है।"
+                },
+                {
+                  "en": "So the hemisphere tilted towards the Sun changes through the year.",
+                  "hi": "इसलिए सूर्य की ओर झुकने वाला गोलार्ध साल भर बदलता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.seasons.tilt-with-revolution"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.geometry",
+          "name": {
+            "en": "Eclipses: the geometry",
+            "hi": "ग्रहण: ज्यामिति"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.earth-motions.eclipses.geometry.solar-eclipse",
+              "name": {
+                "en": "Solar eclipse at new moon",
+                "hi": "सूर्य ग्रहण: अमावस्या को"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "A solar eclipse happens at new moon, when the Moon's shadow falls on the Earth.",
+                "hi": "सूर्य ग्रहण अमावस्या को होता है, जब चंद्रमा की छाया पृथ्वी पर पड़ती है।"
+              },
+              "key_points": [
+                {
+                  "en": "A solar eclipse happens at new moon.",
+                  "hi": "सूर्य ग्रहण अमावस्या (new moon) को होता है।"
+                },
+                {
+                  "en": "The Moon comes between the Sun and the Earth, and its shadow falls on the Earth.",
+                  "hi": "चंद्रमा सूर्य और पृथ्वी के बीच आता है, और उसकी छाया पृथ्वी पर पड़ती है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.revolution.orbit-one-lap"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-motions.eclipses.geometry.lunar-eclipse",
+              "name": {
+                "en": "Lunar eclipse at full moon",
+                "hi": "चंद्र ग्रहण: पूर्णिमा को"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "A lunar eclipse happens at full moon, when the Moon enters the Earth's shadow.",
+                "hi": "चंद्र ग्रहण पूर्णिमा को होता है, जब चंद्रमा पृथ्वी की छाया में प्रवेश करता है।"
+              },
+              "key_points": [
+                {
+                  "en": "A lunar eclipse happens at full moon.",
+                  "hi": "चंद्र ग्रहण पूर्णिमा (full moon) को होता है।"
+                },
+                {
+                  "en": "The Earth comes between the Sun and the Moon, and the Moon enters the Earth's shadow.",
+                  "hi": "पृथ्वी सूर्य और चंद्रमा के बीच आती है, और चंद्रमा पृथ्वी की छाया में प्रवेश करता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-motions.eclipses.geometry.eclipse-types",
+              "name": {
+                "en": "Kinds of solar and lunar eclipse",
+                "hi": "सूर्य और चंद्र ग्रहण के प्रकार"
+              },
+              "kind": "list",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Solar eclipses have 4 kinds. Lunar eclipses have 3 kinds.",
+                "hi": "सूर्य ग्रहण के 4 प्रकार हैं। चंद्र ग्रहण के 3 प्रकार हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Solar eclipses: 4 kinds: total, partial, annular, hybrid.",
+                  "hi": "सूर्य ग्रहण के 4 प्रकार: पूर्ण (total), आंशिक (partial), वलयाकार (annular), संकर (hybrid)।"
+                },
+                {
+                  "en": "Lunar eclipses: 3 kinds: total, partial, penumbral.",
+                  "hi": "चंद्र ग्रहण के 3 प्रकार: पूर्ण (total), आंशिक (partial), उपछाया (penumbral)।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.eclipses.geometry.solar-eclipse",
+                "geography.earth-universe.earth-motions.eclipses.geometry.lunar-eclipse"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.earth-motions.eclipses.timing",
+          "name": {
+            "en": "Eclipses: why not monthly",
+            "hi": "ग्रहण: हर महीने क्यों नहीं"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.earth-motions.eclipses.timing.inclined-orbit",
+              "name": {
+                "en": "Why not every month: 5 degree tilt",
+                "hi": "हर महीने ग्रहण क्यों नहीं: 5 डिग्री झुकाव"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The Moon's orbit is tilted just over 5 degrees, so most new and full moons give no eclipse.",
+                "hi": "चंद्रमा की कक्षा 5 डिग्री से थोड़ा अधिक झुकी है, इसलिए ज़्यादातर अमावस्या और पूर्णिमा पर ग्रहण नहीं होता।"
+              },
+              "key_points": [
+                {
+                  "en": "The Moon's orbit is tilted just over 5 degrees to the Earth's orbital plane.",
+                  "hi": "चंद्रमा की कक्षा पृथ्वी के कक्षा-तल से 5 डिग्री से थोड़ा अधिक झुकी है।"
+                },
+                {
+                  "en": "So the shadow usually passes above or below the Earth, and no eclipse happens.",
+                  "hi": "इसलिए छाया अक्सर पृथ्वी के ऊपर या नीचे से निकल जाती है, और ग्रहण नहीं होता।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.eclipses.geometry.solar-eclipse"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-motions.eclipses.timing.eclipse-seasons",
+              "name": {
+                "en": "Eclipse seasons, 173.3 days apart",
+                "hi": "ग्रहण ऋतुएँ, 173.3 दिन के अंतर पर"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Eclipses happen only in eclipse seasons, about 173.3 days apart. A year has 2 to 5 solar eclipses.",
+                "hi": "ग्रहण केवल ग्रहण ऋतुओं में होते हैं, जो लगभग 173.3 दिन के अंतर पर आती हैं। एक वर्ष में 2 से 5 सूर्य ग्रहण हो सकते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Eclipses happen only in eclipse seasons, about 173.3 days apart.",
+                  "hi": "ग्रहण केवल ग्रहण ऋतुओं (eclipse seasons) में होते हैं, जो लगभग 173.3 दिन के अंतर पर आती हैं।"
+                },
+                {
+                  "en": "A year has at least 2 and up to 5 solar eclipses.",
+                  "hi": "एक वर्ष में कम से कम 2 और अधिकतम 5 सूर्य ग्रहण हो सकते हैं।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.eclipses.timing.inclined-orbit"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.lat-long-time",
+      "name": {
+        "en": "Latitudes, Longitudes and Time Zones",
+        "hi": "अक्षांश, देशांतर और समय क्षेत्र"
+      },
+      "summary": {
+        "en": "Latitude is north or south of the equator. Longitude is east or west of Greenwich. 1 degree of longitude is 4 minutes of time, and India keeps one clock from 82°30′ east.",
+        "hi": "अक्षांश भूमध्य रेखा से उत्तर या दक्षिण है। देशांतर ग्रीनिच से पूर्व या पश्चिम है। देशांतर का 1 डिग्री समय के 4 मिनट के बराबर है, और भारत 82°30′ पूर्व से एक ही घड़ी रखता है।"
+      },
+      "subtopics": [
+        {
+          "id": "geography.earth-universe.lat-long-time.latitude",
+          "name": {
+            "en": "Latitude: parallels",
+            "hi": "अक्षांश: समानांतर रेखाएँ"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.lat-long-time.latitude.definition",
+              "name": {
+                "en": "Latitude: distance north or south of the equator",
+                "hi": "अक्षांश: भूमध्य रेखा से उत्तर या दक्षिण की दूरी"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Latitude is the angle north or south of the equator, from 0 at the equator to 90 at each pole. Its lines are called parallels.",
+                "hi": "अक्षांश भूमध्य रेखा से उत्तर या दक्षिण का कोण है। यह भूमध्य रेखा पर 0 और हर ध्रुव पर 90 है। इसकी रेखाओं को समानांतर (parallels) कहते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Latitude is measured in degrees north or south of the equator.",
+                  "hi": "अक्षांश भूमध्य रेखा से उत्तर या दक्षिण में डिग्री में मापा जाता है।"
+                },
+                {
+                  "en": "The equator is 0 degrees. Each pole is 90 degrees.",
+                  "hi": "भूमध्य रेखा 0 डिग्री है। हर ध्रुव 90 डिग्री है।"
+                },
+                {
+                  "en": "Lines of latitude are called parallels. They run east to west.",
+                  "hi": "अक्षांश की रेखाओं को समानांतर (parallels) कहते हैं। ये पूर्व से पश्चिम चलती हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.lat-long-time.latitude.special-lines",
+              "name": {
+                "en": "Tropics and polar circles",
+                "hi": "कर्क और मकर रेखा, ध्रुव वृत्त"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The Tropic of Cancer and the Tropic of Capricorn are near 23 degrees. The Arctic and Antarctic Circles are near 66 degrees.",
+                "hi": "कर्क रेखा और मकर रेखा लगभग 23 डिग्री पर हैं। आर्कटिक और अंटार्कटिक वृत्त लगभग 66 डिग्री पर हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Tropic of Cancer: about 23 degrees north.",
+                  "hi": "कर्क रेखा (Tropic of Cancer): लगभग 23 डिग्री उत्तर।"
+                },
+                {
+                  "en": "Tropic of Capricorn: about 23 degrees south.",
+                  "hi": "मकर रेखा (Tropic of Capricorn): लगभग 23 डिग्री दक्षिण।"
+                },
+                {
+                  "en": "Arctic Circle: about 66 degrees north. Antarctic Circle: about 66 degrees south.",
+                  "hi": "आर्कटिक वृत्त (Arctic Circle): लगभग 66 डिग्री उत्तर। अंटार्कटिक वृत्त (Antarctic Circle): लगभग 66 डिग्री दक्षिण।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.lat-long-time.latitude.definition"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.lat-long-time.longitude",
+          "name": {
+            "en": "Longitude: meridians",
+            "hi": "देशांतर: देशांतर रेखाएँ"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.lat-long-time.longitude.definition",
+              "name": {
+                "en": "Longitude: distance east or west of Greenwich",
+                "hi": "देशांतर: ग्रीनिच से पूर्व या पश्चिम की दूरी"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Longitude is the angle east or west of the prime meridian at Greenwich, which is 0 degrees. It runs to 180 east and 180 west.",
+                "hi": "देशांतर प्रधान मध्याह्न रेखा (prime meridian) से पूर्व या पश्चिम का कोण है। ग्रीनिच पर यह 0 डिग्री है। यह 180 पूर्व और 180 पश्चिम तक जाता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Longitude is measured in degrees east or west of the prime meridian.",
+                  "hi": "देशांतर प्रधान मध्याह्न रेखा (prime meridian) से पूर्व या पश्चिम में डिग्री में मापा जाता है।"
+                },
+                {
+                  "en": "The prime meridian passes through Greenwich, England, and is 0 degrees.",
+                  "hi": "प्रधान मध्याह्न रेखा ग्रीनिच, इंग्लैंड से होकर जाती है और यह 0 डिग्री है।"
+                },
+                {
+                  "en": "East runs to 180 degrees. West runs to 180 degrees.",
+                  "hi": "पूर्व की ओर 180 डिग्री तक। पश्चिम की ओर 180 डिग्री तक।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.lat-long-time.latitude.definition"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.lat-long-time.longitude.meridians-meet",
+              "name": {
+                "en": "Meridians meet at the poles",
+                "hi": "देशांतर रेखाएँ ध्रुवों पर मिलती हैं"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Meridians run from pole to pole and meet at the poles. Parallels never meet.",
+                "hi": "देशांतर रेखाएँ एक ध्रुव से दूसरे ध्रुव तक जाती हैं और ध्रुवों पर मिलती हैं। समानांतर रेखाएँ कभी नहीं मिलतीं।"
+              },
+              "key_points": [
+                {
+                  "en": "Meridians run north to south, pole to pole.",
+                  "hi": "देशांतर रेखाएँ उत्तर से दक्षिण, ध्रुव से ध्रुव तक जाती हैं।"
+                },
+                {
+                  "en": "Meridians are farthest apart at the equator and meet at the poles.",
+                  "hi": "देशांतर रेखाएँ भूमध्य रेखा पर सबसे दूर होती हैं और ध्रुवों पर मिलती हैं।"
+                },
+                {
+                  "en": "Parallels of latitude stay the same distance apart and never meet.",
+                  "hi": "अक्षांश की समानांतर रेखाएँ एक समान दूरी पर रहती हैं और कभी नहीं मिलतीं।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.lat-long-time.longitude.definition"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.lat-long-time.distance",
+          "name": {
+            "en": "How far is one degree",
+            "hi": "एक डिग्री कितनी दूर है"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.lat-long-time.distance.latitude-111",
+              "name": {
+                "en": "1 degree of latitude: about 111 km",
+                "hi": "अक्षांश का 1 डिग्री: लगभग 111 किमी"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "1 degree of latitude covers about 111 km on the surface, everywhere.",
+                "hi": "अक्षांश का 1 डिग्री सतह पर हर जगह लगभग 111 किमी है।"
+              },
+              "key_points": [
+                {
+                  "en": "1 degree of latitude is about 111 km, the same at every latitude.",
+                  "hi": "अक्षांश का 1 डिग्री लगभग 111 किमी है, हर अक्षांश पर एक समान।"
+                },
+                {
+                  "en": "1 minute of latitude is about 1.85 km (111 divided by 60).",
+                  "hi": "अक्षांश का 1 मिनट लगभग 1.85 किमी है (111 ÷ 60)।"
+                },
+                {
+                  "en": "Latitude lines stay the same distance apart everywhere.",
+                  "hi": "अक्षांश रेखाएँ हर जगह एक समान दूरी पर रहती हैं।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.lat-long-time.latitude.definition"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.lat-long-time.distance.longitude-shrinks",
+              "name": {
+                "en": "1 degree of longitude shrinks",
+                "hi": "देशांतर का 1 डिग्री घटता है"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "1 degree of longitude is about 111 km at the equator, 0 at the poles, and about 56 km at 60 degrees.",
+                "hi": "देशांतर का 1 डिग्री भूमध्य रेखा पर लगभग 111 किमी, ध्रुवों पर 0, और 60 डिग्री पर लगभग 56 किमी है।"
+              },
+              "key_points": [
+                {
+                  "en": "At the equator, 1 degree of longitude is about 111 km.",
+                  "hi": "भूमध्य रेखा पर देशांतर का 1 डिग्री लगभग 111 किमी है।"
+                },
+                {
+                  "en": "At 60 degrees north or south, it is about 56 km.",
+                  "hi": "60 डिग्री उत्तर या दक्षिण पर यह लगभग 56 किमी है।"
+                },
+                {
+                  "en": "At the poles, it is 0, because the meridians meet there.",
+                  "hi": "ध्रुवों पर यह 0 है, क्योंकि वहाँ देशांतर रेखाएँ मिलती हैं।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.lat-long-time.longitude.meridians-meet"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.lat-long-time.time",
+          "name": {
+            "en": "Longitude and time",
+            "hi": "देशांतर और समय"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.lat-long-time.time.fifteen-per-hour",
+              "name": {
+                "en": "15 degrees every hour",
+                "hi": "हर घंटे 15 डिग्री"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The Earth turns 360 degrees in 24 hours, which is 15 degrees per hour.",
+                "hi": "पृथ्वी 360 डिग्री 24 घंटे में घूमती है, यानी हर घंटे 15 डिग्री।"
+              },
+              "key_points": [
+                {
+                  "en": "360 degrees in 24 hours gives 15 degrees per hour.",
+                  "hi": "24 घंटे में 360 डिग्री से हर घंटे 15 डिग्री आता है।"
+                },
+                {
+                  "en": "So 15 degrees of longitude equal 1 hour of time.",
+                  "hi": "इसलिए देशांतर के 15 डिग्री समय के 1 घंटे के बराबर हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.lat-long-time.time.four-minute-rule",
+              "name": {
+                "en": "1 degree of longitude = 4 minutes",
+                "hi": "देशांतर का 1 डिग्री = 4 मिनट"
+              },
+              "kind": "formula",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "1 degree of longitude equals 4 minutes of time. Minutes = 4 × degrees of longitude.",
+                "hi": "देशांतर का 1 डिग्री समय के 4 मिनट के बराबर है। मिनट = 4 × देशांतर के डिग्री।"
+              },
+              "key_points": [
+                {
+                  "en": "Time difference in minutes = 4 × difference in degrees of longitude.",
+                  "hi": "समय का अंतर मिनट में = 4 × देशांतर के डिग्री का अंतर।"
+                },
+                {
+                  "en": "The rule uses longitude only, never latitude.",
+                  "hi": "यह नियम केवल देशांतर पर लगता है, अक्षांश पर नहीं।"
+                },
+                {
+                  "en": "It comes from 360 degrees over 24 hours: 24 × 60 = 1440 minutes, and 1440 ÷ 360 = 4.",
+                  "hi": "यह 360 डिग्री को 24 घंटे में बाँटने से आता है: 24 × 60 = 1440 मिनट, और 1440 ÷ 360 = 4।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.lat-long-time.time.fifteen-per-hour"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.lat-long-time.time.east-ahead",
+              "name": {
+                "en": "East is ahead, west is behind",
+                "hi": "पूर्व आगे, पश्चिम पीछे"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Places to the east see the Sun first and their local time is ahead. Places to the west are behind.",
+                "hi": "पूर्व के स्थान पहले सूर्य देखते हैं और उनका स्थानीय समय आगे होता है। पश्चिम के स्थान पीछे होते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "The Earth turns west to east, so the Sun rises in the east first.",
+                  "hi": "पृथ्वी पश्चिम से पूर्व घूमती है, इसलिए सूर्य पहले पूर्व में उगता है।"
+                },
+                {
+                  "en": "Places further east are ahead in local time.",
+                  "hi": "पूर्व के स्थान स्थानीय समय में आगे होते हैं।"
+                },
+                {
+                  "en": "Places to the west are behind. Never reverse the direction.",
+                  "hi": "पश्चिम के स्थान पीछे होते हैं। दिशा कभी उलटी न करें।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.lat-long-time.time.fifteen-per-hour"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.lat-long-time.time.standard-meridian",
+              "name": {
+                "en": "One standard meridian for a country",
+                "hi": "देश के लिए एक मानक देशांतर"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "A country adopts one standard meridian so that all places keep one clock.",
+                "hi": "कोई देश एक मानक देशांतर चुनता है, ताकि सभी स्थान एक ही घड़ी रखें।"
+              },
+              "key_points": [
+                {
+                  "en": "A wide country cannot keep a separate clock for every city.",
+                  "hi": "इतने बड़े देश में हर शहर अपनी अलग घड़ी नहीं रख सकता।"
+                },
+                {
+                  "en": "A standard meridian gives one clock for the whole country.",
+                  "hi": "मानक देशांतर पूरे देश के लिए एक घड़ी देता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.lat-long-time.time.east-ahead"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.lat-long-time.time.zone-width",
+              "name": {
+                "en": "Time zones follow borders; about 15 degrees wide",
+                "hi": "समय क्षेत्र सीमाओं के अनुसार; लगभग 15 डिग्री चौड़े"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Time zones follow political boundaries, not meridians alone. A nominal zone is 15 degrees wide, which is 1 hour.",
+                "hi": "समय क्षेत्र राजनीतिक सीमाओं के अनुसार चलते हैं, केवल देशांतर रेखाओं के अनुसार नहीं। मानक क्षेत्र 15 डिग्री चौड़ा है, यानी 1 घंटा।"
+              },
+              "key_points": [
+                {
+                  "en": "Zones follow political borders, not strict meridians.",
+                  "hi": "समय क्षेत्र राजनीतिक सीमाओं के अनुसार चलते हैं, सख़्त देशांतर रेखाओं के अनुसार नहीं।"
+                },
+                {
+                  "en": "The nominal width of a zone is 15 degrees, which equals 1 hour.",
+                  "hi": "समय क्षेत्र की मानक चौड़ाई 15 डिग्री है, जो 1 घंटे के बराबर है।"
+                },
+                {
+                  "en": "Countries change their offsets, so the number of zones changes. Do not quote a count.",
+                  "hi": "देश अपने समय-अंतर बदलते हैं, इसलिए समय क्षेत्रों की संख्या बदलती है। कोई संख्या न बताएँ।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.lat-long-time.time.standard-meridian",
+                "geography.earth-universe.lat-long-time.time.fifteen-per-hour"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.lat-long-time.india",
+          "name": {
+            "en": "India's standard time",
+            "hi": "भारत का मानक समय"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.lat-long-time.india.standard-meridian",
+              "name": {
+                "en": "India's standard meridian: 82°30′ E",
+                "hi": "भारत का मानक देशांतर: 82°30′ पूर्व"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "India's reference longitude is 82 degrees 30 minutes east. It passes near Vindhyachal in Mirzapur district, Uttar Pradesh.",
+                "hi": "भारत का संदर्भ देशांतर 82°30′ पूर्व है। यह उत्तर प्रदेश के मिर्ज़ापुर ज़िले में विंध्याचल के पास से गुज़रता है।"
+              },
+              "key_points": [
+                {
+                  "en": "The reference longitude of Indian Standard Time is 82°30′ E.",
+                  "hi": "भारतीय मानक समय का संदर्भ देशांतर 82°30′ पूर्व है।"
+                },
+                {
+                  "en": "The line passes near Vindhyachal in Mirzapur district, Uttar Pradesh.",
+                  "hi": "यह रेखा उत्तर प्रदेश के मिर्ज़ापुर ज़िले में विंध्याचल के पास से गुज़रती है।"
+                },
+                {
+                  "en": "82°30′ is 82.5 degrees, which is 5 hours 30 minutes from Greenwich.",
+                  "hi": "82°30′ यानी 82.5 डिग्री, जो ग्रीनिच से 5 घंटे 30 मिनट है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.lat-long-time.time.four-minute-rule"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.lat-long-time.india.ist-offset",
+              "name": {
+                "en": "Indian Standard Time: UTC+05:30",
+                "hi": "भारतीय मानक समय: UTC+05:30"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Indian Standard Time is UTC+05:30 and India does not use daylight saving time.",
+                "hi": "भारतीय मानक समय UTC+05:30 है और भारत में डेलाइट सेविंग टाइम (daylight saving time) लागू नहीं होता।"
+              },
+              "key_points": [
+                {
+                  "en": "Indian Standard Time (IST) is UTC+05:30.",
+                  "hi": "भारतीय मानक समय (IST) UTC+05:30 है।"
+                },
+                {
+                  "en": "India observes no daylight saving time.",
+                  "hi": "भारत में डेलाइट सेविंग टाइम (daylight saving time) लागू नहीं होता।"
+                },
+                {
+                  "en": "IST comes from the 82°30′ E reference longitude.",
+                  "hi": "IST 82°30′ पूर्व के संदर्भ देशांतर से तय होता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.lat-long-time.india.standard-meridian"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.earth-origin-structure",
+      "name": {
+        "en": "Origin and Interior of Earth",
+        "hi": "पृथ्वी की उत्पत्ति और आंतरिक संरचना"
+      },
+      "summary": {
+        "en": "How the Solar System formed, and how the Earth's interior splits into layers by composition and by mechanical behaviour.",
+        "hi": "सौरमंडल कैसे बना, और पृथ्वी का भीतरी भाग संघटन और यांत्रिक व्यवहार, दोनों से परतों में कैसे बँटा है।"
+      },
+      "subtopics": [
+        {
+          "id": "geography.earth-universe.earth-origin-structure.origin",
+          "name": {
+            "en": "Origin of the Solar System",
+            "hi": "सौरमंडल की उत्पत्ति"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.earth-origin-structure.origin.nebular-hypothesis",
+              "name": {
+                "en": "Nebular hypothesis: a rotating cloud",
+                "hi": "नेबुलर परिकल्पना: घूमता बादल"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The nebular hypothesis says the Solar System formed from a rotating cloud of gas and dust. It is the accepted model.",
+                "hi": "नेबुलर परिकल्पना के अनुसार सौरमंडल गैस और धूल के एक घूमते बादल से बना। यह स्वीकृत मॉडल है।"
+              },
+              "key_points": [
+                {
+                  "en": "Immanuel Kant published the idea in 1755. Pierre Laplace revised it in 1796.",
+                  "hi": "इम्मानुएल कांट (Immanuel Kant) ने यह विचार 1755 में प्रकाशित किया। पियरे लाप्लास (Pierre Laplace) ने इसे 1796 में संशोधित किया।"
+                },
+                {
+                  "en": "The Solar System formed from a rotating cloud of gas and dust.",
+                  "hi": "सौरमंडल गैस और धूल के एक घूमते बादल से बना।"
+                },
+                {
+                  "en": "It is the most widely accepted model today.",
+                  "hi": "आज यह सबसे व्यापक रूप से स्वीकृत मॉडल है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-origin-structure.origin.rival-theories",
+              "name": {
+                "en": "Rival theories: planetesimal and tidal",
+                "hi": "प्रतिद्वंद्वी सिद्धांत: ग्रहाणु और ज्वारीय"
+              },
+              "kind": "list",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Two rival origin theories were proposed: planetesimal (1901) and tidal (1917). Both are historical.",
+                "hi": "उत्पत्ति के दो प्रतिद्वंद्वी सिद्धांत प्रस्तावित हुए: ग्रहाणु (1901) और ज्वारीय (1917)। दोनों अब ऐतिहासिक हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Planetesimal hypothesis: Thomas Chamberlin and Forest Moulton, 1901.",
+                  "hi": "ग्रहाणु परिकल्पना (planetesimal hypothesis): थॉमस चेम्बरलिन (Thomas Chamberlin) और फ़ॉरेस्ट मल्टन (Forest Moulton), 1901।"
+                },
+                {
+                  "en": "Tidal hypothesis: James Jeans, 1917.",
+                  "hi": "ज्वारीय परिकल्पना (tidal hypothesis): जेम्स जीन्स (James Jeans), 1917।"
+                },
+                {
+                  "en": "Both were rivals to the nebular hypothesis. The nebular model is the current one.",
+                  "hi": "ये दोनों नेबुलर परिकल्पना के प्रतिद्वंद्वी थे। वर्तमान मॉडल नेबुलर है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-origin-structure.origin.nebular-hypothesis"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-origin-structure.origin.age-of-solar-system",
+              "name": {
+                "en": "Solar System began about 4.6 billion years ago",
+                "hi": "सौरमंडल लगभग 4.6 अरब वर्ष पहले बना"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "About 4.6 billion years ago, part of a molecular cloud collapsed and flattened into a protoplanetary disk.",
+                "hi": "लगभग 4.6 अरब वर्ष पहले एक आणविक बादल (molecular cloud) का हिस्सा सिकुड़कर चपटा हो गया और एक प्रोटोप्लेनेटरी डिस्क बना।"
+              },
+              "key_points": [
+                {
+                  "en": "The Solar System began about 4.6 billion years ago.",
+                  "hi": "सौरमंडल लगभग 4.6 अरब वर्ष पहले शुरू हुआ।"
+                },
+                {
+                  "en": "Gravity made part of a molecular cloud collapse and flatten into a protoplanetary disk.",
+                  "hi": "गुरुत्व ने एक आणविक बादल के हिस्से को सिकोड़कर चपटी प्रोटोप्लेनेटरी डिस्क में बदला।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.earth-origin-structure.composition",
+          "name": {
+            "en": "Layers by composition",
+            "hi": "संघटन के आधार पर परतें"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.earth-origin-structure.composition.three-layers",
+              "name": {
+                "en": "Three layers by composition",
+                "hi": "संघटन के आधार पर तीन परतें"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "By composition the Earth has 3 layers: the crust, the mantle and the core.",
+                "hi": "संघटन के आधार पर पृथ्वी की 3 परतें हैं: भूपर्पटी (crust), मैंटल (mantle) और क्रोड (core)।"
+              },
+              "key_points": [
+                {
+                  "en": "Crust: the thin outer layer.",
+                  "hi": "भूपर्पटी (crust): पतली बाहरी परत।"
+                },
+                {
+                  "en": "Mantle: the thick layer below the crust.",
+                  "hi": "मैंटल (mantle): भूपर्पटी के नीचे की मोटी परत।"
+                },
+                {
+                  "en": "Core: the innermost layer.",
+                  "hi": "क्रोड (core): सबसे भीतरी परत।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-origin-structure.composition.crust-thickness",
+              "name": {
+                "en": "Crust: 5 km under oceans, 25 to 60 km under continents",
+                "hi": "भूपर्पटी: महासागरों में 5 किमी, महाद्वीपों में 25 से 60 किमी"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The crust is about 5 km thick under the oceans and 25 to 60 km thick under the continents.",
+                "hi": "भूपर्पटी महासागरों के नीचे लगभग 5 किमी और महाद्वीपों के नीचे 25 से 60 किमी मोटी है।"
+              },
+              "key_points": [
+                {
+                  "en": "Under the oceans: about 5 km.",
+                  "hi": "महासागरों के नीचे: लगभग 5 किमी।"
+                },
+                {
+                  "en": "Under the continents: 25 to 60 km.",
+                  "hi": "महाद्वीपों के नीचे: 25 से 60 किमी।"
+                },
+                {
+                  "en": "No single figure fits everywhere. Give the range.",
+                  "hi": "कोई एक आँकड़ा हर जगह लागू नहीं होता। सीमा बताएँ।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-origin-structure.composition.three-layers"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-origin-structure.composition.moho",
+              "name": {
+                "en": "Moho: crust to mantle boundary",
+                "hi": "मोहो: भूपर्पटी और मैंटल की सीमा"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The Mohorovicic discontinuity, or Moho, is the boundary between the crust and the mantle. Seismic wave speed rises sharply there.",
+                "hi": "मोहोरोविसिक असंततता (Mohorovicic discontinuity), या मोहो (Moho), भूपर्पटी और मैंटल की सीमा है। वहाँ भूकंपीय तरंगों की गति अचानक बढ़ती है।"
+              },
+              "key_points": [
+                {
+                  "en": "Named after Andrija Mohorovicic.",
+                  "hi": "यह नाम आंद्रिया मोहोरोविचिक (Andrija Mohorovicic) के नाम पर है।"
+                },
+                {
+                  "en": "Detected by a sharp increase in seismic wave speed.",
+                  "hi": "भूकंपीय तरंगों की गति में अचानक वृद्धि से इसकी पहचान हुई।"
+                },
+                {
+                  "en": "The Moho is the crust-mantle boundary, not the core boundary.",
+                  "hi": "मोहो भूपर्पटी और मैंटल की सीमा है, क्रोड की सीमा नहीं।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-origin-structure.composition.crust-thickness"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-origin-structure.composition.mantle-to-core-boundary",
+              "name": {
+                "en": "Mantle reaches down to about 2890 km",
+                "hi": "मैंटल लगभग 2890 किमी तक"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The mantle runs from the Moho down to the core boundary, at about 2890 km depth.",
+                "hi": "मैंटल मोहो से नीचे क्रोड की सीमा तक जाता है, जो लगभग 2890 किमी गहराई पर है।"
+              },
+              "key_points": [
+                {
+                  "en": "The core boundary lies at about 2890 km depth.",
+                  "hi": "क्रोड की सीमा लगभग 2890 किमी गहराई पर है।"
+                },
+                {
+                  "en": "The mantle is about 84 percent of the Earth's volume.",
+                  "hi": "पृथ्वी के आयतन का लगभग 84 प्रतिशत भाग मैंटल है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-origin-structure.composition.moho"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-origin-structure.composition.outer-core-liquid",
+              "name": {
+                "en": "Outer core is liquid: 2890 to 5150 km",
+                "hi": "बाहरी क्रोड द्रव है: 2890 से 5150 किमी"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The outer core is liquid. It lies between about 2890 km and about 5150 km depth, and shear waves do not pass through it.",
+                "hi": "बाहरी क्रोड द्रव है। यह लगभग 2890 किमी से लगभग 5150 किमी गहराई के बीच है, और इससे शियर तरंगें नहीं गुज़रतीं।"
+              },
+              "key_points": [
+                {
+                  "en": "Depth range: about 2890 km to about 5150 km.",
+                  "hi": "गहराई की सीमा: लगभग 2890 किमी से लगभग 5150 किमी।"
+                },
+                {
+                  "en": "Shear waves do not pass through it, so it must be liquid.",
+                  "hi": "शियर तरंगें इससे नहीं गुज़रतीं, इसलिए यह द्रव है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-origin-structure.composition.mantle-to-core-boundary"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-origin-structure.composition.inner-core-solid",
+              "name": {
+                "en": "Inner core is solid, found by Inge Lehmann in 1936",
+                "hi": "भीतरी क्रोड ठोस है, इंगे लेहमन ने 1936 में खोजा"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The inner core is solid. Inge Lehmann discovered it in 1936, and it reaches the centre at about 6371 km.",
+                "hi": "भीतरी क्रोड ठोस है। इसकी खोज इंगे लेहमन (Inge Lehmann) ने 1936 में की, और यह लगभग 6371 किमी पर केंद्र तक पहुँचता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Discovered by Inge Lehmann in 1936.",
+                  "hi": "इसकी खोज इंगे लेहमन (Inge Lehmann) ने 1936 में की।"
+                },
+                {
+                  "en": "It is solid and reaches the centre of the Earth, about 6371 km down.",
+                  "hi": "यह ठोस है और लगभग 6371 किमी गहराई पर पृथ्वी के केंद्र तक पहुँचता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-origin-structure.composition.outer-core-liquid"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.earth-origin-structure.mechanical",
+          "name": {
+            "en": "Layers by mechanical behaviour",
+            "hi": "यांत्रिक व्यवहार के आधार पर परतें"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.earth-origin-structure.mechanical.five-layers",
+              "name": {
+                "en": "Five layers by mechanical behaviour",
+                "hi": "यांत्रिक व्यवहार के आधार पर पाँच परतें"
+              },
+              "kind": "list",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "By mechanical behaviour there are 5 layers: lithosphere, asthenosphere, mesosphere (lower mantle), outer core and inner core.",
+                "hi": "यांत्रिक व्यवहार के आधार पर 5 परतें हैं: स्थलमंडल (lithosphere), दुर्बलमंडल (asthenosphere), मध्यमंडल (mesosphere) या निचला मैंटल, बाहरी क्रोड और भीतरी क्रोड।"
+              },
+              "key_points": [
+                {
+                  "en": "Lithosphere: rigid, the crust plus the uppermost mantle.",
+                  "hi": "स्थलमंडल (lithosphere): कठोर, भूपर्पटी और ऊपरी मैंटल।"
+                },
+                {
+                  "en": "Asthenosphere: ductile.",
+                  "hi": "दुर्बलमंडल (asthenosphere): लचीला।"
+                },
+                {
+                  "en": "Mesosphere or lower mantle, outer core (liquid) and inner core (solid).",
+                  "hi": "मध्यमंडल (mesosphere) या निचला मैंटल, बाहरी क्रोड (द्रव) और भीतरी क्रोड (ठोस)।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-origin-structure.composition.three-layers"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-origin-structure.mechanical.lithosphere",
+              "name": {
+                "en": "Lithosphere: rigid crust plus uppermost mantle",
+                "hi": "स्थलमंडल: कठोर भूपर्पटी और ऊपरी मैंटल"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The lithosphere is rigid. It is the crust plus the uppermost mantle, and it breaks into plates.",
+                "hi": "स्थलमंडल कठोर है। इसमें भूपर्पटी और ऊपरी मैंटल शामिल हैं, और यह टुकड़ों (प्लेटों) में बँटता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Rigid layer: the crust plus the uppermost mantle.",
+                  "hi": "कठोर परत: भूपर्पटी और ऊपरी मैंटल।"
+                },
+                {
+                  "en": "It is the layer that breaks into tectonic plates.",
+                  "hi": "यही परत विवर्तनिक प्लेटों (tectonic plates) में टूटती है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-origin-structure.mechanical.five-layers"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-origin-structure.mechanical.asthenosphere",
+              "name": {
+                "en": "Asthenosphere: ductile layer below the lithosphere",
+                "hi": "दुर्बलमंडल: स्थलमंडल के नीचे लचीली परत"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The asthenosphere lies below the lithosphere. It is ductile, so it can deform under stress without breaking.",
+                "hi": "दुर्बलमंडल स्थलमंडल के नीचे है। यह लचीला (ductile) है, यानी बल लगने पर बिना टूटे मुड़ सकता है।"
+              },
+              "key_points": [
+                {
+                  "en": "It lies below the lithosphere.",
+                  "hi": "यह स्थलमंडल के नीचे है।"
+                },
+                {
+                  "en": "It is ductile: it deforms under stress without breaking.",
+                  "hi": "यह लचीला है: बल लगने पर बिना टूटे मुड़ता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-origin-structure.mechanical.lithosphere"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-origin-structure.mechanical.crust-vs-lithosphere",
+              "name": {
+                "en": "Crust is not the lithosphere",
+                "hi": "भूपर्पटी स्थलमंडल नहीं है"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The crust is a composition layer that ends at the Moho. The lithosphere is a mechanical layer: crust plus the top of the mantle.",
+                "hi": "भूपर्पटी संघटन की परत है जो मोहो पर खत्म होती है। स्थलमंडल यांत्रिक परत है: भूपर्पटी और मैंटल का ऊपरी भाग।"
+              },
+              "key_points": [
+                {
+                  "en": "Crust: a composition layer, ends at the Moho.",
+                  "hi": "भूपर्पटी: संघटन की परत, मोहो पर खत्म।"
+                },
+                {
+                  "en": "Lithosphere: a mechanical layer, crust plus the top of the mantle.",
+                  "hi": "स्थलमंडल: यांत्रिक परत, भूपर्पटी और मैंटल का ऊपरी भाग।"
+                },
+                {
+                  "en": "Do not use the two words as synonyms.",
+                  "hi": "दोनों शब्दों को समानार्थी न मानें।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-origin-structure.composition.moho",
+                "geography.earth-universe.earth-origin-structure.mechanical.lithosphere"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.earth-origin-structure.evidence",
+          "name": {
+            "en": "How we know the interior",
+            "hi": "भीतर की जानकारी कैसे मिलती है"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.earth-origin-structure.evidence.seismic-waves",
+              "name": {
+                "en": "Seismic waves are the main evidence",
+                "hi": "भूकंपीय तरंगें मुख्य प्रमाण हैं"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Most knowledge of the interior comes from seismic waves. Their speed changes at each boundary.",
+                "hi": "भीतर की ज़्यादातर जानकारी भूकंपीय तरंगों (seismic waves) से आती है। हर सीमा पर उनकी गति बदलती है।"
+              },
+              "key_points": [
+                {
+                  "en": "Seismic waves change speed at boundaries between layers.",
+                  "hi": "परतों की सीमाओं पर भूकंपीय तरंगों की गति बदलती है।"
+                },
+                {
+                  "en": "Shear waves do not pass through the liquid outer core.",
+                  "hi": "शियर तरंगें द्रव बाहरी क्रोड से नहीं गुज़रतीं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-origin-structure.evidence.kola-hole",
+              "name": {
+                "en": "Deepest hole: Kola, about 12 km",
+                "hi": "सबसे गहरा छिद्र: कोला, लगभग 12 किमी"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The deepest hole, on the Kola Peninsula, reaches about 12 km. Drilling cannot reach the core.",
+                "hi": "सबसे गहरा छिद्र कोला प्रायद्वीप (Kola Peninsula) में है और लगभग 12 किमी तक पहुँचता है। ड्रिलिंग से क्रोड तक नहीं पहुँचा जा सकता।"
+              },
+              "key_points": [
+                {
+                  "en": "The Kola hole reaches about 12 km.",
+                  "hi": "कोला छिद्र लगभग 12 किमी तक पहुँचता है।"
+                },
+                {
+                  "en": "This is a tiny part of the way to the centre, about 6371 km down.",
+                  "hi": "यह केंद्र तक की दूरी (लगभग 6371 किमी) का बहुत छोटा भाग है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-origin-structure.evidence.other-clues",
+              "name": {
+                "en": "Other clues: gravity, magnetism, meteorites, drilling",
+                "hi": "अन्य सुराग: गुरुत्व, चुंबकत्व, उल्काएँ, ड्रिलिंग"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Gravity, the magnetic field, meteorites and deep drilling also help build the picture of the interior.",
+                "hi": "गुरुत्व, चुंबकीय क्षेत्र, उल्काएँ और गहरी ड्रिलिंग भी भीतर की तस्वीर बनाने में मदद करते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Earth's gravity and magnetic field.",
+                  "hi": "पृथ्वी का गुरुत्व और चुंबकीय क्षेत्र।"
+                },
+                {
+                  "en": "Meteorites and deep drilling.",
+                  "hi": "उल्काएँ (meteorites) और गहरी ड्रिलिंग।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-origin-structure.evidence.seismic-waves"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.earth-origin-structure.evidence.density-rises",
+              "name": {
+                "en": "Density rises with depth",
+                "hi": "गहराई के साथ घनत्व बढ़ता है"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The Earth's mean density is 5513 kg per cubic metre, and its core radius is 3485 km. Density rises sharply with depth.",
+                "hi": "पृथ्वी का औसत घनत्व 5513 किलोग्राम प्रति घन मीटर है, और उसके क्रोड की त्रिज्या 3485 किमी है। गहराई के साथ घनत्व तेज़ी से बढ़ता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Mean density: 5513 kg per cubic metre.",
+                  "hi": "औसत घनत्व: 5513 किलोग्राम प्रति घन मीटर।"
+                },
+                {
+                  "en": "Core radius: 3485 km.",
+                  "hi": "क्रोड की त्रिज्या: 3485 किमी।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-origin-structure.evidence.other-clues"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates",
+      "name": {
+        "en": "Solstice and Equinox Dates",
+        "hi": "अयनांत और विषुव की तारीखें"
+      },
+      "subtopics": [
+        {
+          "id": "geography.earth-universe.solstice-equinox-dates.dates",
+          "name": {
+            "en": "Four dates",
+            "hi": "चार तारीखें"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.solstice-equinox-dates.dates.june-solstice",
+              "name": {
+                "en": "June solstice",
+                "hi": "जून अयनांत (June solstice)"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The June solstice falls around 21 June. The Sun is then overhead at the Tropic of Cancer.",
+                "hi": "जून अयनांत (June solstice) लगभग 21 जून को पड़ता है। तब सूर्य कर्क रेखा (Tropic of Cancer) के ठीक ऊपर होता है।"
+              },
+              "key_points": [
+                {
+                  "en": "The June solstice falls around 21 June.",
+                  "hi": "जून अयनांत लगभग 21 जून को पड़ता है।"
+                },
+                {
+                  "en": "On that day the Sun is overhead at the Tropic of Cancer, 23.5 degrees north.",
+                  "hi": "उस दिन सूर्य 23.5 डिग्री उत्तर पर, कर्क रेखा पर ठीक सिर के ऊपर होता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.seasons.tilt-fixed-direction"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.solstice-equinox-dates.dates.december-solstice",
+              "name": {
+                "en": "December solstice",
+                "hi": "दिसंबर अयनांत (December solstice)"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The December solstice falls around 22 December. The Sun is then overhead at the Tropic of Capricorn.",
+                "hi": "दिसंबर अयनांत (December solstice) लगभग 22 दिसंबर को पड़ता है। तब सूर्य मकर रेखा (Tropic of Capricorn) के ठीक ऊपर होता है।"
+              },
+              "key_points": [
+                {
+                  "en": "The December solstice falls around 22 December.",
+                  "hi": "दिसंबर अयनांत लगभग 22 दिसंबर को पड़ता है।"
+                },
+                {
+                  "en": "On that day the Sun is overhead at the Tropic of Capricorn, 23.5 degrees south.",
+                  "hi": "उस दिन सूर्य 23.5 डिग्री दक्षिण पर, मकर रेखा पर ठीक सिर के ऊपर होता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.seasons.tilt-fixed-direction"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.solstice-equinox-dates.dates.equinoxes",
+              "name": {
+                "en": "The two equinoxes",
+                "hi": "दोनों विषुव (equinox)"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The March equinox falls around 20 or 21 March and the September equinox around 22 or 23 September. On both the Sun is overhead at the equator.",
+                "hi": "मार्च विषुव (equinox) लगभग 20 या 21 मार्च को और सितंबर विषुव लगभग 22 या 23 सितंबर को पड़ता है। दोनों पर सूर्य भूमध्य रेखा (equator) के ठीक ऊपर होता है।"
+              },
+              "key_points": [
+                {
+                  "en": "The March equinox falls around 20 or 21 March.",
+                  "hi": "मार्च विषुव लगभग 20 या 21 मार्च को पड़ता है।"
+                },
+                {
+                  "en": "The September equinox falls around 22 or 23 September.",
+                  "hi": "सितंबर विषुव लगभग 22 या 23 सितंबर को पड़ता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.rotation.day-and-night"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.solstice-equinox-dates.dates.instant",
+              "name": {
+                "en": "Solstice and equinox are instants",
+                "hi": "अयनांत और विषुव एक क्षण हैं"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "A solstice or an equinox is an instant: the moment the Sun reaches a particular declination.",
+                "hi": "अयनांत या विषुव एक क्षण (instant) है: वह पल जब सूर्य एक खास नति (declination) पर पहुँचता है।"
+              },
+              "key_points": [
+                {
+                  "en": "A solstice or an equinox is an instant, not a whole day.",
+                  "hi": "अयनांत या विषुव एक क्षण है, पूरा दिन नहीं।"
+                },
+                {
+                  "en": "It is the moment the Sun reaches a particular declination.",
+                  "hi": "यह वह पल है जब सूर्य एक खास नति (declination) पर पहुँचता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.solstice-equinox-dates.dates.year-drift",
+              "name": {
+                "en": "The dates slide from year to year",
+                "hi": "तारीखें साल-दर-साल खिसकती हैं"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The dates move by a day from year to year, because the calendar year and the tropical year do not match exactly. This is why the leap year cycle exists.",
+                "hi": "तारीखें साल-दर-साल एक दिन खिसकती हैं, क्योंकि कैलेंडर वर्ष और सौर (tropical) वर्ष ठीक-ठीक मेल नहीं खाते। इसी कारण लीप वर्ष का चक्र होता है।"
+              },
+              "key_points": [
+                {
+                  "en": "The dates move by a day from year to year.",
+                  "hi": "तारीखें साल-दर-साल एक दिन खिसकती हैं।"
+                },
+                {
+                  "en": "The cause is that the calendar year and the tropical year do not match exactly.",
+                  "hi": "कारण यह है कि कैलेंडर वर्ष और सौर (tropical) वर्ष ठीक-ठीक मेल नहीं खाते।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.revolution.orbit-path-length"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.solstice-equinox-dates.overhead-sun",
+          "name": {
+            "en": "The overhead Sun",
+            "hi": "सिर के ठीक ऊपर का सूर्य"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.solstice-equinox-dates.overhead-sun.declination",
+              "name": {
+                "en": "Declination of the Sun",
+                "hi": "सूर्य की नति (declination)"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Declination is how far north or south of the equator the Sun stands. It is 23.5 degrees north at the June solstice, 0 at each equinox and 23.5 degrees south at the December solstice.",
+                "hi": "नति (declination) बताती है कि सूर्य भूमध्य रेखा से कितना उत्तर या दक्षिण है। जून अयनांत पर यह 23.5 डिग्री उत्तर, हर विषुव पर 0 और दिसंबर अयनांत पर 23.5 डिग्री दक्षिण होती है।"
+              },
+              "key_points": [
+                {
+                  "en": "The Sun's declination is 23.5 degrees north at the June solstice.",
+                  "hi": "जून अयनांत पर सूर्य की नति 23.5 डिग्री उत्तर होती है।"
+                },
+                {
+                  "en": "It is 0 at each equinox and 23.5 degrees south at the December solstice.",
+                  "hi": "हर विषुव पर यह 0 और दिसंबर अयनांत पर 23.5 डिग्री दक्षिण होती है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.solar-system.earth-numbers.axial-tilt"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.solstice-equinox-dates.overhead-sun.tropics",
+              "name": {
+                "en": "The overhead Sun swings between the tropics",
+                "hi": "सिर के ऊपर का सूर्य कर्क और मकर रेखा के बीच झूलता है"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The point under the overhead Sun moves between the Tropic of Cancer and the Tropic of Capricorn. It crosses every latitude between the two tropics twice a year.",
+                "hi": "जिस बिंदु पर सूर्य ठीक सिर के ऊपर होता है, वह कर्क और मकर रेखा के बीच चलता है। वह कर्क और मकर रेखा के बीच के हर अक्षांश को साल में दो बार पार करता है।"
+              },
+              "key_points": [
+                {
+                  "en": "On 22 December the Sun is overhead at the Tropic of Capricorn, 23.5 degrees south.",
+                  "hi": "22 दिसंबर को सूर्य मकर रेखा पर, 23.5 डिग्री दक्षिण में, ठीक सिर के ऊपर होता है।"
+                },
+                {
+                  "en": "On both equinoxes it is overhead at the equator.",
+                  "hi": "दोनों विषुव पर यह भूमध्य रेखा के ठीक ऊपर होता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.lat-long-time.latitude.special-lines"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.solstice-equinox-dates.day-length",
+          "name": {
+            "en": "Day length and the circles",
+            "hi": "दिन की लंबाई और वृत्त"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.solstice-equinox-dates.day-length.hemisphere-swap",
+              "name": {
+                "en": "Longest and shortest day swap",
+                "hi": "सबसे लंबा और सबसे छोटा दिन उलटता है"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "On the June solstice the Northern Hemisphere has its longest day and the Southern Hemisphere its shortest. At the December solstice the reverse happens.",
+                "hi": "जून अयनांत पर उत्तरी गोलार्ध (Northern Hemisphere) का दिन सबसे लंबा और दक्षिणी गोलार्ध (Southern Hemisphere) का सबसे छोटा होता है। दिसंबर अयनांत पर यह उलट जाता है।"
+              },
+              "key_points": [
+                {
+                  "en": "At the June solstice the Northern Hemisphere has its longest day.",
+                  "hi": "जून अयनांत पर उत्तरी गोलार्ध का दिन सबसे लंबा होता है।"
+                },
+                {
+                  "en": "At the December solstice the Southern Hemisphere has its longest day.",
+                  "hi": "दिसंबर अयनांत पर दक्षिणी गोलार्ध का दिन सबसे लंबा होता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.seasons.tilt-fixed-direction"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.solstice-equinox-dates.day-length.polar-circles",
+              "name": {
+                "en": "The Arctic and Antarctic Circles on the June solstice",
+                "hi": "जून अयनांत पर आर्कटिक और अंटार्कटिक वृत्त"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "On the June solstice the Sun does not set north of the Arctic Circle, at 66.5 degrees north. It does not rise south of the Antarctic Circle, at 66.5 degrees south.",
+                "hi": "जून अयनांत पर सूर्य 66.5 डिग्री उत्तर पर स्थित आर्कटिक वृत्त (Arctic Circle) के उत्तर में नहीं डूबता। वह 66.5 डिग्री दक्षिण पर स्थित अंटार्कटिक वृत्त (Antarctic Circle) के दक्षिण में नहीं उगता।"
+              },
+              "key_points": [
+                {
+                  "en": "North of the Arctic Circle the Sun is above the horizon for 24 hours on that day.",
+                  "hi": "उस दिन आर्कटिक वृत्त के उत्तर में सूर्य 24 घंटे क्षितिज के ऊपर रहता है।"
+                },
+                {
+                  "en": "South of the Antarctic Circle the Sun is not above the horizon at any time of the day.",
+                  "hi": "अंटार्कटिक वृत्त के दक्षिण में दिन के किसी भी समय सूर्य क्षितिज के ऊपर नहीं आता।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.lat-long-time.latitude.special-lines"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.solstice-equinox-dates.poles",
+          "name": {
+            "en": "The poles",
+            "hi": "ध्रुव"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.solstice-equinox-dates.poles.six-month-day-night",
+              "name": {
+                "en": "One day and one night a year at the poles",
+                "hi": "ध्रुवों पर साल में एक दिन और एक रात"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "At the two poles the year has one day of about six months and one night of about six months. The two equinoxes divide that six month pair.",
+                "hi": "दोनों ध्रुवों पर साल में लगभग छह महीने का एक दिन और लगभग छह महीने की एक रात होती है। दोनों विषुव इस छह-छह महीने के जोड़े को बाँटते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "The day lasts about six months.",
+                  "hi": "दिन लगभग छह महीने का होता है।"
+                },
+                {
+                  "en": "The night lasts about six months.",
+                  "hi": "रात लगभग छह महीने की होती है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.rotation.day-and-night"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.solstice-equinox-dates.equinox",
+          "name": {
+            "en": "Equal day and night",
+            "hi": "बराबर दिन और रात"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.solstice-equinox-dates.equinox.equal-day-night",
+              "name": {
+                "en": "Day and night are about equal at an equinox",
+                "hi": "विषुव पर दिन और रात लगभग बराबर"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "At an equinox day and night are about equal at every latitude. The Sun rises almost exactly in the east and sets almost exactly in the west.",
+                "hi": "विषुव पर हर अक्षांश पर दिन और रात लगभग बराबर होते हैं। सूर्य लगभग ठीक पूर्व में उगता है और लगभग ठीक पश्चिम में डूबता है।"
+              },
+              "key_points": [
+                {
+                  "en": "The Sun rises almost exactly in the east at an equinox.",
+                  "hi": "विषुव पर सूर्य लगभग ठीक पूर्व में उगता है।"
+                },
+                {
+                  "en": "It sets almost exactly in the west.",
+                  "hi": "वह लगभग ठीक पश्चिम में डूबता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.rotation.day-and-night"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.solstice-equinox-dates.equinox.twelve-hour-trap",
+              "name": {
+                "en": "The 12 hour trap",
+                "hi": "12 घंटे का जाल"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Day and night at an equinox are not exactly 12 hours each. The observed day is longer than the night, because of atmospheric refraction and the size of the Sun's disc.",
+                "hi": "विषुव पर दिन और रात ठीक 12 घंटे के नहीं होते। देखा गया दिन रात से लंबा होता है, क्योंकि वायुमंडलीय अपवर्तन (refraction) और सूर्य के बिंब (disc) का आकार इसमें जुड़ते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Say about equal, never exactly 12 hours.",
+                  "hi": "कहें लगभग बराबर, ठीक 12 घंटे नहीं।"
+                },
+                {
+                  "en": "An equinox is an instant, not a full day of 12 hours.",
+                  "hi": "विषुव एक क्षण है, 12 घंटे का पूरा दिन नहीं।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.solstice-equinox-dates.equinox.equal-day-night"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.date-line",
+      "name": {
+        "en": "International Date Line",
+        "hi": "अंतर्राष्ट्रीय तिथि रेखा"
+      },
+      "summary": {
+        "en": "The International Date Line is the boundary between one calendar day and the next. It roughly follows 180 degrees, zigzags around islands and territories, and has no legal status.",
+        "hi": "अंतर्राष्ट्रीय तिथि रेखा (International Date Line) दो क्रमागत कैलेंडर तारीखों के बीच की सीमा है। यह लगभग 180 डिग्री का अनुसरण करती है, द्वीपों और क्षेत्रों के आसपास मुड़ती है, और इसकी कोई कानूनी स्थिति नहीं है।"
+      },
+      "subtopics": [
+        {
+          "id": "geography.earth-universe.date-line.line",
+          "name": {
+            "en": "The line",
+            "hi": "रेखा"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.date-line.line.boundary",
+              "name": {
+                "en": "The date line as a boundary",
+                "hi": "तिथि रेखा एक सीमा के रूप में"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The International Date Line separates one calendar day from the next. At the same moment, the two sides of the line show different dates.",
+                "hi": "अंतर्राष्ट्रीय तिथि रेखा (International Date Line) एक कैलेंडर दिन को अगले से अलग करती है। एक ही क्षण पर रेखा के दोनों ओर की तारीखें अलग होती हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "The line separates two consecutive calendar dates.",
+                  "hi": "यह रेखा दो क्रमागत कैलेंडर तारीखों को अलग करती है।"
+                },
+                {
+                  "en": "At the same moment, the two sides of the line show different dates.",
+                  "hi": "एक ही क्षण पर रेखा के दोनों ओर की तारीखें अलग होती हैं।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.earth-motions.rotation.day-and-night"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.date-line.line.pole-to-pole",
+              "name": {
+                "en": "Pole to pole, through the Pacific",
+                "hi": "ध्रुव से ध्रुव तक, प्रशांत महासागर से होकर"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The line runs from the North Pole to the South Pole and passes through the Pacific Ocean.",
+                "hi": "यह रेखा उत्तरी ध्रुव से दक्षिणी ध्रुव तक जाती है और प्रशांत महासागर (Pacific Ocean) से होकर गुजरती है।"
+              },
+              "key_points": [
+                {
+                  "en": "It runs north to south, from pole to pole.",
+                  "hi": "यह उत्तर से दक्षिण, ध्रुव से ध्रुव तक जाती है।"
+                },
+                {
+                  "en": "It passes through the Pacific Ocean.",
+                  "hi": "यह प्रशांत महासागर से होकर गुजरती है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.date-line.line.antimeridian",
+              "name": {
+                "en": "The 180 degree basis",
+                "hi": "180 डिग्री का आधार"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The line roughly follows the 180 degree meridian. That meridian is halfway around the world from the prime meridian at Greenwich.",
+                "hi": "यह रेखा लगभग 180 डिग्री देशांतर रेखा का अनुसरण करती है। यह रेखा ग्रीनिच के मूल याम्योत्तर (prime meridian) से पृथ्वी के ठीक आधे रास्ते पर है।"
+              },
+              "key_points": [
+                {
+                  "en": "180 degrees is the antimeridian, on the opposite side of the Earth from Greenwich.",
+                  "hi": "180 डिग्री प्रति-याम्योत्तर (antimeridian) है, जो ग्रीनिच के ठीक उल्टी ओर पृथ्वी पर है।"
+                },
+                {
+                  "en": "The line is not drawn exactly on 180 degrees.",
+                  "hi": "यह रेखा ठीक 180 डिग्री पर नहीं खींची जाती।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.lat-long-time.longitude.definition"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.date-line.crossing",
+          "name": {
+            "en": "Crossing the line",
+            "hi": "रेखा पार करना"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.date-line.crossing.direction-rule",
+              "name": {
+                "en": "Direction rule: west adds, east subtracts",
+                "hi": "दिशा का नियम: पश्चिम में जोड़ें, पूर्व में घटाएँ"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Crossing the line westward adds 1 day. Crossing it eastward subtracts 1 day.",
+                "hi": "रेखा को पश्चिम की ओर पार करने पर 1 दिन जुड़ता है। पूर्व की ओर पार करने पर 1 दिन घटता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Westward crossing: add 1 day.",
+                  "hi": "पश्चिम की ओर पार करने पर: 1 दिन जोड़ें।"
+                },
+                {
+                  "en": "Eastward crossing: subtract 1 day.",
+                  "hi": "पूर्व की ओर पार करने पर: 1 दिन घटाएँ।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.date-line.line.boundary"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.date-line.crossing.exact-one-day",
+              "name": {
+                "en": "The change is exactly one day",
+                "hi": "बदलाव ठीक एक दिन का होता है"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The date changes by exactly 1 day, not by 1 hour.",
+                "hi": "तारीख ठीक 1 दिन बदलती है, 1 घंटा नहीं।"
+              },
+              "key_points": [
+                {
+                  "en": "A traveller gains or loses a date, not an hour.",
+                  "hi": "यात्री की तारीख बदलती है, घंटा नहीं।"
+                },
+                {
+                  "en": "The change is the same at every crossing: 1 day.",
+                  "hi": "हर बार पार करने पर बदलाव एक ही होता है: 1 दिन।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.date-line.crossing.direction-rule"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.date-line.crossing.west-is-ahead",
+              "name": {
+                "en": "West of the line is one day ahead",
+                "hi": "रेखा के पश्चिम में तारीख एक दिन आगे होती है"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "West of the line the date is 1 day ahead of the date east of the line. Eastern Russia lies on the west side, and the United States lies on the east side.",
+                "hi": "रेखा के पश्चिम में तारीख, पूर्व की तारीख से 1 दिन आगे होती है। पूर्वी रूस रेखा के पश्चिमी ओर है और संयुक्त राज्य अमेरिका पूर्वी ओर।"
+              },
+              "key_points": [
+                {
+                  "en": "The west side shows the later date.",
+                  "hi": "पश्चिमी ओर बाद की तारीख दिखाती है।"
+                },
+                {
+                  "en": "Crossing from east to west therefore moves the date forward by 1 day.",
+                  "hi": "इसलिए पूर्व से पश्चिम पार करने पर तारीख 1 दिन आगे बढ़ती है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.date-line.crossing.direction-rule"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.date-line.zigzag",
+          "name": {
+            "en": "The zigzag",
+            "hi": "मोड़"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.date-line.zigzag.keep-country-date",
+              "name": {
+                "en": "The zigzag keeps countries on one date",
+                "hi": "मोड़ से देश एक तारीख पर रहते हैं"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The line bends away from 180 degrees so that islands and territories keep the same date as the country they belong to.",
+                "hi": "यह रेखा 180 डिग्री से दूर मुड़ती है, ताकि द्वीप और क्षेत्र उसी देश की तारीख रखें जिसके वे हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "The zigzag keeps islands and territories on the date of the country they belong to.",
+                  "hi": "मोड़ से द्वीप और क्षेत्र अपने देश की तारीख पर रहते हैं।"
+                },
+                {
+                  "en": "Political borders shape the zigzag, for example around eastern Russia and the Aleutian Islands.",
+                  "hi": "पूर्वी रूस और अलेयूशियन द्वीपों (Aleutian Islands) के आसपास का मोड़ राजनीतिक सीमाओं के कारण है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.date-line.line.boundary"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.date-line.zigzag.kiribati",
+              "name": {
+                "en": "Kiribati: one date for all islands",
+                "hi": "किरिबाती: सभी द्वीपों की एक तारीख"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The biggest swing is around Kiribati. The line bends east, almost to 150 degrees west, so all Kiribati islands share one date.",
+                "hi": "सबसे बड़ा मोड़ किरिबाती (Kiribati) के आसपास है। रेखा पूर्व की ओर मुड़ती है, लगभग 150 डिग्री पश्चिम तक, ताकि किरिबाती के सभी द्वीपों की एक तारीख रहे।"
+              },
+              "key_points": [
+                {
+                  "en": "The line swings east around Kiribati, almost to 150 degrees west.",
+                  "hi": "रेखा किरिबाती के आसपास पूर्व की ओर, लगभग 150 डिग्री पश्चिम तक मुड़ती है।"
+                },
+                {
+                  "en": "All islands of Kiribati share one date.",
+                  "hi": "किरिबाती के सभी द्वीपों की एक तारीख होती है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.date-line.zigzag.keep-country-date"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.date-line.zigzag.samoa",
+              "name": {
+                "en": "Samoa and American Samoa",
+                "hi": "सामोआ और अमेरिकी सामोआ"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The line passes between Samoa and American Samoa, so the two groups keep different dates.",
+                "hi": "यह रेखा सामोआ (Samoa) और अमेरिकी सामोआ (American Samoa) के बीच से गुजरती है, इसलिए दोनों समूहों की तारीखें अलग होती हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Samoa is on the west side of the line.",
+                  "hi": "सामोआ रेखा के पश्चिमी ओर है।"
+                },
+                {
+                  "en": "American Samoa is on the east side, one day behind.",
+                  "hi": "अमेरिकी सामोआ पूर्वी ओर है, और एक दिन पीछे है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.date-line.zigzag.keep-country-date"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.date-line.zigzag.bering-strait",
+              "name": {
+                "en": "Between the Diomede Islands",
+                "hi": "डायोमेड द्वीपों के बीच"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Near the Bering Strait the line passes between the Diomede Islands, at about 168 degrees 58 minutes west.",
+                "hi": "बेरिंग जलडमरूमध्य (Bering Strait) के पास यह रेखा डायोमेड द्वीपों (Diomede Islands) के बीच से लगभग 168 डिग्री 58 मिनट पश्चिम पर गुजरती है।"
+              },
+              "key_points": [
+                {
+                  "en": "Russia lies on the west side and the United States on the east side.",
+                  "hi": "रूस रेखा के पश्चिमी ओर है और संयुक्त राज्य अमेरिका पूर्वी ओर।"
+                },
+                {
+                  "en": "At this point the line lies at about 168 degrees 58 minutes west.",
+                  "hi": "इस बिंदु पर रेखा लगभग 168 डिग्री 58 मिनट पश्चिम पर है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.date-line.zigzag.keep-country-date"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.earth-universe.date-line.status",
+          "name": {
+            "en": "Its status",
+            "hi": "इसकी स्थिति"
+          },
+          "concepts": [
+            {
+              "id": "geography.earth-universe.date-line.status.convention",
+              "name": {
+                "en": "A convention, not a law",
+                "hi": "एक परिपाटी, कानून नहीं"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The date line is a cartographic convention. No treaty or international law fixes its course, and each country chooses its own time zone and date.",
+                "hi": "अंतर्राष्ट्रीय तिथि रेखा एक मानचित्रण परिपाटी (cartographic convention) है। कोई संधि या अंतर्राष्ट्रीय कानून इसका मार्ग तय नहीं करता, और हर देश अपना समय क्षेत्र और तारीख खुद चुनता है।"
+              },
+              "key_points": [
+                {
+                  "en": "The line has no legal international status.",
+                  "hi": "इस रेखा की कोई कानूनी अंतर्राष्ट्रीय स्थिति नहीं है।"
+                },
+                {
+                  "en": "Most world maps do not draw the date line through Antarctica.",
+                  "hi": "दुनिया के अधिकांश मानचित्र अंटार्कटिका (Antarctica) से होकर तिथि रेखा नहीं खींचते।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.date-line.line.boundary"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.earth-universe.date-line.status.nautical-line",
+              "name": {
+                "en": "The nautical date line, agreed in 1917",
+                "hi": "1917 में तय नौचालन तिथि रेखा"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "A separate nautical date line, agreed in 1917 for ships at sea, follows 180 degrees except where territorial waters interrupt it.",
+                "hi": "1917 में समुद्र में चलने वाले जहाज़ों के लिए एक अलग नौचालन तिथि रेखा (nautical date line) तय हुई। यह 180 डिग्री का अनुसरण करती है, सिवाय उन जगहों के जहाँ क्षेत्रीय जल (territorial waters) इसे बाधित करते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "It is separate from the international date line.",
+                  "hi": "यह अंतर्राष्ट्रीय तिथि रेखा से अलग है।"
+                },
+                {
+                  "en": "It follows 180 degrees, except where territorial waters interrupt it.",
+                  "hi": "यह 180 डिग्री का अनुसरण करती है, सिवाय उन जगहों के जहाँ क्षेत्रीय जल इसे बाधित करते हैं।"
+                }
+              ],
+              "prerequisites": [
+                "geography.earth-universe.date-line.status.convention"
+              ],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

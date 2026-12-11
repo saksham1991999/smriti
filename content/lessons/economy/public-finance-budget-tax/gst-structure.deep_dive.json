@@ -1,0 +1,547 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "Constitution of India, as published by the Legislative Department (Articles cited in the topic) [facts.md S1 or S2]",
+      "url": "https://lddashboard.legislative.gov.in/constitution-of-india",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "TaxGuru: GST 2.0 complete guide, 56th GST Council decisions [facts.md S2]",
+      "url": "https://taxguru.in/goods-and-service-tax/gst-2-0-complete-guide-decisions-56th-gst-council-meeting.html",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S3]"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive built from the video script blocks (content.json) rewritten as card text. Facts F31701-F31725 of _shared/facts.md unchanged. The 22 September 2025 date is used for the cess removal, as the facts file's conflict note says.",
+  "id": "economy.public-finance-budget-tax.gst-structure:deep_dive",
+  "topic": "economy.public-finance-budget-tax.gst-structure",
+  "mode": "deep_dive",
+  "estimated_minutes": 36,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "economy.public-finance-budget-tax.gst-structure.gst-basics.what-gst-is",
+    "economy.public-finance-budget-tax.gst-structure.cgst-sgst-igst-and-utgst.three-parts-of-gst",
+    "economy.public-finance-budget-tax.gst-structure.gst-council-composition-and-voting.gst-council",
+    "economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation.gst-2-0-rates",
+    "economy.public-finance-budget-tax.gst-structure.items-outside-gst.outside-gst",
+    "economy.public-finance-budget-tax.gst-structure.compensation-cess.compensation-cess"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "What GST is",
+        "hi": "GST क्या है"
+      },
+      "subtopic": "economy.public-finance-budget-tax.gst-structure.gst-basics",
+      "card_ids": [
+        "economy.public-finance-budget-tax.gst-structure:dd:01",
+        "economy.public-finance-budget-tax.gst-structure:dd:02",
+        "economy.public-finance-budget-tax.gst-structure:dd:03",
+        "economy.public-finance-budget-tax.gst-structure:dd:04",
+        "economy.public-finance-budget-tax.gst-structure:dd:05",
+        "economy.public-finance-budget-tax.gst-structure:dd:06",
+        "economy.public-finance-budget-tax.gst-structure:dd:07",
+        "economy.public-finance-budget-tax.gst-structure:dd:08"
+      ],
+      "estimated_minutes": 10
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "CGST, SGST, IGST and UTGST",
+        "hi": "CGST, SGST, IGST और UTGST"
+      },
+      "subtopic": "economy.public-finance-budget-tax.gst-structure.cgst-sgst-igst-and-utgst",
+      "card_ids": [
+        "economy.public-finance-budget-tax.gst-structure:dd:09",
+        "economy.public-finance-budget-tax.gst-structure:dd:10",
+        "economy.public-finance-budget-tax.gst-structure:dd:11"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "GST Council composition and voting",
+        "hi": "GST परिषद की संरचना और मतदान"
+      },
+      "subtopic": "economy.public-finance-budget-tax.gst-structure.gst-council-composition-and-voting",
+      "card_ids": [
+        "economy.public-finance-budget-tax.gst-structure:dd:12",
+        "economy.public-finance-budget-tax.gst-structure:dd:13",
+        "economy.public-finance-budget-tax.gst-structure:dd:14",
+        "economy.public-finance-budget-tax.gst-structure:dd:15",
+        "economy.public-finance-budget-tax.gst-structure:dd:16"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Rate slabs and rationalisation",
+        "hi": "दर स्लैब और तर्कसंगतीकरण"
+      },
+      "subtopic": "economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation",
+      "card_ids": [
+        "economy.public-finance-budget-tax.gst-structure:dd:17",
+        "economy.public-finance-budget-tax.gst-structure:dd:18",
+        "economy.public-finance-budget-tax.gst-structure:dd:19",
+        "economy.public-finance-budget-tax.gst-structure:dd:20",
+        "economy.public-finance-budget-tax.gst-structure:dd:21",
+        "economy.public-finance-budget-tax.gst-structure:dd:22",
+        "economy.public-finance-budget-tax.gst-structure:dd:23"
+      ],
+      "estimated_minutes": 8
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "Items outside GST",
+        "hi": "GST से बाहर की वस्तुएँ"
+      },
+      "subtopic": "economy.public-finance-budget-tax.gst-structure.items-outside-gst",
+      "card_ids": [
+        "economy.public-finance-budget-tax.gst-structure:dd:24",
+        "economy.public-finance-budget-tax.gst-structure:dd:25"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-6",
+      "title": {
+        "en": "Compensation cess",
+        "hi": "मुआवज़ा उपकर"
+      },
+      "subtopic": "economy.public-finance-budget-tax.gst-structure.compensation-cess",
+      "card_ids": [
+        "economy.public-finance-budget-tax.gst-structure:dd:26",
+        "economy.public-finance-budget-tax.gst-structure:dd:27",
+        "economy.public-finance-budget-tax.gst-structure:dd:28",
+        "economy.public-finance-budget-tax.gst-structure:dd:29"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-7",
+      "title": {
+        "en": "Rate slabs and rationalisation",
+        "hi": "दर स्लैब और तर्कसंगतीकरण"
+      },
+      "subtopic": "economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation",
+      "card_ids": [
+        "economy.public-finance-budget-tax.gst-structure:dd:30"
+      ],
+      "estimated_minutes": 1
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:01",
+      "type": "explainer",
+      "title": {
+        "en": "What GST is",
+        "hi": "GST क्या है"
+      },
+      "body": {
+        "en": "GST began on 1 July 2017, through the Constitution (101st Amendment) Act, 2016.\n\nGST was first recommended by the Vijay Kelkar Task Force in 2004. The GST Network (GSTN) runs its IT system.\n\nGST is a destination-based, multi-stage tax on consumption. It replaced central excise, service tax, state VAT and several other taxes.",
+        "hi": "GST 1 जुलाई 2017 को, संविधान (101वाँ संशोधन) अधिनियम, 2016 के ज़रिए, शुरू हुआ।\n\nGST की सिफ़ारिश सबसे पहले 2004 में विजय केलकर कार्यदल ने की। GST नेटवर्क (GSTN) इसकी IT प्रणाली चलाता है।\n\nGST उपभोग पर गंतव्य-आधारित, बहु-चरणीय कर है। इसने केंद्रीय उत्पाद शुल्क, सेवा कर, राज्य VAT और कई दूसरे कर हटाए।"
+      },
+      "media": "img.public-finance-budget-tax.gst-structure-think",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.gst-basics.what-gst-is"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:02",
+      "type": "explainer",
+      "title": {
+        "en": "Destination and credit",
+        "hi": "गंतव्य और क्रेडिट"
+      },
+      "body": {
+        "en": "GST is destination-based: the tax goes to the state where the goods are consumed, not where they are made.\n\nInput tax credit lets a seller deduct the GST already paid on inputs, so tax is not charged on tax (no cascading).",
+        "hi": "GST गंतव्य-आधारित है: कर उस राज्य को जाता है जहाँ वस्तु का उपभोग होता है, न कि जहाँ बनती है।\n\nइनपुट टैक्स क्रेडिट से विक्रेता आगतों पर पहले चुका GST घटा सकता है, इसलिए कर पर कर नहीं लगता (कैस्केडिंग नहीं)।"
+      },
+      "media": "img.public-finance-budget-tax.gst-structure-cheer",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.gst-basics.what-gst-is"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:03",
+      "type": "explainer",
+      "title": {
+        "en": "Law, history and GST Day",
+        "hi": "कानून, इतिहास और GST दिवस"
+      },
+      "body": {
+        "en": "Article 246A gives both Parliament and state legislatures the power to make GST laws; Article 269A covers IGST on inter-state trade.\n\nAssam was the first state to ratify the GST constitutional amendment.\n\n1 July is observed as GST Day.",
+        "hi": "अनुच्छेद 246A संसद और राज्य विधानमंडलों, दोनों को GST कानून बनाने की शक्ति देता है; अनुच्छेद 269A अंतर-राज्यीय व्यापार पर IGST से जुड़ा है।\n\nअसम GST संविधान संशोधन का अनुसमर्थन करने वाला पहला राज्य था।\n\n1 जुलाई को GST दिवस के रूप में मनाया जाता है।"
+      },
+      "media": "img.public-finance-budget-tax.gst-structure-think",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.gst-basics.what-gst-is"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:04",
+      "type": "explainer",
+      "title": {
+        "en": "The e-way bill",
+        "hi": "ई-वे बिल"
+      },
+      "body": {
+        "en": "The e-way bill, an electronic permit for moving goods worth over Rs 50,000, started in 2018.",
+        "hi": "ई-वे बिल, यानी 50,000 रुपये से ज़्यादा की वस्तुएँ ले जाने का इलेक्ट्रॉनिक परमिट, 2018 में शुरू हुआ।"
+      },
+      "media": "img.public-finance-budget-tax.gst-structure-props",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.gst-basics.what-gst-is"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:05",
+      "type": "question",
+      "question": "q.economy.public-finance-budget-tax.gst-structure.0001",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.gst-basics.what-gst-is"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:06",
+      "type": "question",
+      "question": "q.economy.public-finance-budget-tax.gst-structure.0002",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.gst-basics.what-gst-is"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:07",
+      "type": "question",
+      "question": "q.economy.public-finance-budget-tax.gst-structure.0014",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.gst-basics.what-gst-is"
+      ],
+      "depth": 2
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:08",
+      "type": "question",
+      "question": "q.economy.public-finance-budget-tax.gst-structure.0015",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.gst-basics.what-gst-is"
+      ],
+      "depth": 2
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:09",
+      "type": "explainer",
+      "title": {
+        "en": "Three parts of GST",
+        "hi": "GST के तीन भाग"
+      },
+      "body": {
+        "en": "Three parts: CGST and SGST (or UTGST) on sales within a state, shared equally; IGST on sales between states and on imports, collected by the Centre.",
+        "hi": "तीन भाग: राज्य के अंदर बिक्री पर CGST और SGST (या UTGST), बराबर बाँटे जाते हैं; राज्यों के बीच बिक्री और आयात पर IGST, जिसे केंद्र वसूलता है।"
+      },
+      "media": "img.public-finance-budget-tax.gst-structure-scene",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.cgst-sgst-igst-and-utgst.three-parts-of-gst"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:10",
+      "type": "question",
+      "question": "q.economy.public-finance-budget-tax.gst-structure.0003",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.cgst-sgst-igst-and-utgst.three-parts-of-gst"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:11",
+      "type": "question",
+      "question": "q.economy.public-finance-budget-tax.gst-structure.0013",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.cgst-sgst-igst-and-utgst.three-parts-of-gst"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:12",
+      "type": "explainer",
+      "title": {
+        "en": "The GST Council",
+        "hi": "GST परिषद"
+      },
+      "body": {
+        "en": "The GST Council (Article 279A) is chaired by the Union Finance Minister; its members are the Union Minister of State for Finance and the finance ministers of the states.\n\nIn the Council the Centre's vote weighs one-third and the states together two-thirds. A decision needs three-fourths of the weighted votes.",
+        "hi": "GST परिषद (अनुच्छेद 279A) की अध्यक्षता केंद्रीय वित्त मंत्री करते हैं; इसके सदस्य केंद्रीय वित्त राज्य मंत्री और राज्यों के वित्त मंत्री हैं।\n\nपरिषद में केंद्र के वोट का भार एक-तिहाई और सभी राज्यों का मिलाकर दो-तिहाई है। निर्णय के लिए भारित वोटों का तीन-चौथाई चाहिए।"
+      },
+      "media": "img.public-finance-budget-tax.gst-structure-think",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.gst-council-composition-and-voting.gst-council"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:13",
+      "type": "explainer",
+      "title": {
+        "en": "Quorum, consensus and the tribunal",
+        "hi": "कोरम, सर्वसम्मति और न्यायाधिकरण"
+      },
+      "body": {
+        "en": "The quorum of the GST Council is half of its members.\n\nThe GST Council works by consensus in practice; most decisions have been unanimous.\n\nThe GST Appellate Tribunal (GSTAT) hears appeals against GST orders.",
+        "hi": "GST परिषद का कोरम उसके आधे सदस्यों का है।\n\nGST परिषद व्यवहार में सहमति से काम करती है; ज़्यादातर निर्णय सर्वसम्मत रहे हैं।\n\nGST अपीलीय न्यायाधिकरण (GSTAT) GST आदेशों के ख़िलाफ़ अपीलें सुनता है।"
+      },
+      "media": "img.public-finance-budget-tax.gst-structure-worry",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.gst-council-composition-and-voting.gst-council"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:14",
+      "type": "question",
+      "question": "q.economy.public-finance-budget-tax.gst-structure.0004",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.gst-council-composition-and-voting.gst-council"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:15",
+      "type": "question",
+      "question": "q.economy.public-finance-budget-tax.gst-structure.0005",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.gst-council-composition-and-voting.gst-council"
+      ],
+      "depth": 2
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:16",
+      "type": "question",
+      "question": "q.economy.public-finance-budget-tax.gst-structure.0012",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.gst-council-composition-and-voting.gst-council"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:17",
+      "type": "explainer",
+      "title": {
+        "en": "GST 2.0 slabs",
+        "hi": "GST 2.0 स्लैब"
+      },
+      "body": {
+        "en": "GST 2.0 (56th Council meeting, 3 September 2025; in force 22 September 2025): two main slabs, 5% and 18%, and 40% for luxury and sin goods. The 12% and 28% slabs were removed.\n\nSpecial rates outside the main slabs: 3% on gold and jewellery, and 0% on items such as UHT milk and paneer.",
+        "hi": "GST 2.0 (परिषद की 56वीं बैठक, 3 सितंबर 2025; 22 सितंबर 2025 से लागू): दो मुख्य स्लैब, 5% और 18%, और विलासिता व हानिकारक वस्तुओं के लिए 40%। 12% और 28% के स्लैब हटाए गए।\n\nमुख्य स्लैब से अलग विशेष दरें: सोने और आभूषणों पर 3%, और UHT दूध व पनीर जैसी वस्तुओं पर 0%।"
+      },
+      "media": "img.public-finance-budget-tax.gst-structure-cheer",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation.gst-2-0-rates"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:18",
+      "type": "explainer",
+      "title": {
+        "en": "Items in the slabs",
+        "hi": "स्लैब में वस्तुएँ"
+      },
+      "body": {
+        "en": "The 40% slab applies to items such as tobacco, pan masala, high-end cars and online gaming.\n\nUnder GST 2.0, individual life and health insurance became exempt from GST.\n\nUnder GST 2.0, air conditioners, larger TVs, small cars and motorcycles up to 350 cc moved from 28% to 18%.",
+        "hi": "40% का स्लैब तंबाकू, पान मसाला, महँगी कारें और ऑनलाइन गेमिंग जैसी चीज़ों पर है।\n\nGST 2.0 में व्यक्तिगत जीवन और स्वास्थ्य बीमा को GST से छूट मिली।\n\nGST 2.0 में एयर कंडीशनर, बड़े टीवी, छोटी कारें और 350 cc तक की मोटरसाइकिलें 28% से 18% पर आईं।"
+      },
+      "media": "img.public-finance-budget-tax.gst-structure-props",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation.gst-2-0-rates"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:19",
+      "type": "memory_hook",
+      "mnemonic": {
+        "en": "m.economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation.gst-2-0-rates.1",
+        "hi": "m.economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation.gst-2-0-rates.2"
+      },
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation.gst-2-0-rates"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:20",
+      "type": "worked_example",
+      "problem": {
+        "en": "Which rate applies to needs, to most goods, and to luxury and sin goods under GST 2.0?",
+        "hi": "GST 2.0 के तहत ज़रूरत की वस्तुओं, अधिकांश वस्तुओं, और लग्ज़री व पाप वस्तुओं पर कौन-सी दर लगती है?"
+      },
+      "solution_steps": [
+        {
+          "en": "Needs: 5%.",
+          "hi": "ज़रूरत की वस्तुएँ: 5%।"
+        },
+        {
+          "en": "Most goods: 18%.",
+          "hi": "अधिकांश वस्तुएँ: 18%।"
+        },
+        {
+          "en": "Luxury and sin goods: 40%.",
+          "hi": "लग्ज़री और पाप वस्तुएँ: 40%।"
+        }
+      ],
+      "answer": {
+        "en": "5%, 18% and 40%.",
+        "hi": "5%, 18% और 40%।"
+      },
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation.gst-2-0-rates"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:21",
+      "type": "question",
+      "question": "q.economy.public-finance-budget-tax.gst-structure.0006",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation.gst-2-0-rates"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:22",
+      "type": "question",
+      "question": "q.economy.public-finance-budget-tax.gst-structure.0007",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation.gst-2-0-rates"
+      ],
+      "depth": 2
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:23",
+      "type": "question",
+      "question": "q.economy.public-finance-budget-tax.gst-structure.0008",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation.gst-2-0-rates"
+      ],
+      "depth": 2
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:24",
+      "type": "explainer",
+      "title": {
+        "en": "Outside GST",
+        "hi": "GST से बाहर"
+      },
+      "body": {
+        "en": "Outside GST: alcohol for human consumption. Petrol, diesel, crude oil, natural gas and aviation fuel are in GST law but not yet taxed under it.",
+        "hi": "GST से बाहर: मानव उपभोग की शराब। पेट्रोल, डीज़ल, कच्चा तेल, प्राकृतिक गैस और विमान ईंधन GST कानून में हैं, पर अभी उन पर GST नहीं लगता।"
+      },
+      "media": "img.public-finance-budget-tax.gst-structure-cheer",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.items-outside-gst.outside-gst"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:25",
+      "type": "question",
+      "question": "q.economy.public-finance-budget-tax.gst-structure.0009",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.items-outside-gst.outside-gst"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:26",
+      "type": "explainer",
+      "title": {
+        "en": "Compensation to states",
+        "hi": "राज्यों को मुआवज़ा"
+      },
+      "body": {
+        "en": "Under the GST (Compensation to States) Act, 2017, states were promised compensation for five years (July 2017 to June 2022), assuming 14% yearly revenue growth.\n\nThe compensation was paid from a compensation cess levied on luxury and sin goods.",
+        "hi": "GST (राज्यों को क्षतिपूर्ति) अधिनियम, 2017 के तहत राज्यों को पाँच साल (जुलाई 2017 से जून 2022) क्षतिपूर्ति का वादा था, 14% सालाना राजस्व वृद्धि मानकर।\n\nक्षतिपूर्ति विलासिता और हानिकारक वस्तुओं पर लगे क्षतिपूर्ति उपकर से दी जाती थी।"
+      },
+      "media": "img.public-finance-budget-tax.gst-structure-worry",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.compensation-cess.compensation-cess"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:27",
+      "type": "explainer",
+      "title": {
+        "en": "Ending the cess",
+        "hi": "उपकर का अंत"
+      },
+      "body": {
+        "en": "From 22 September 2025 the compensation cess was removed from most goods; it stays on tobacco products until the compensation loans are repaid.",
+        "hi": "22 सितंबर 2025 से ज़्यादातर वस्तुओं से क्षतिपूर्ति उपकर हटाया गया; तंबाकू उत्पादों पर यह क्षतिपूर्ति ऋण चुकने तक रहेगा।"
+      },
+      "media": "img.public-finance-budget-tax.gst-structure-cheer",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.compensation-cess.compensation-cess"
+      ],
+      "depth": 1
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:28",
+      "type": "question",
+      "question": "q.economy.public-finance-budget-tax.gst-structure.0010",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.compensation-cess.compensation-cess"
+      ],
+      "depth": 2
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:29",
+      "type": "question",
+      "question": "q.economy.public-finance-budget-tax.gst-structure.0011",
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.compensation-cess.compensation-cess"
+      ],
+      "depth": 2
+    },
+    {
+      "id": "economy.public-finance-budget-tax.gst-structure:dd:30",
+      "type": "summary",
+      "points": [
+        {
+          "en": "GST 2.0: 5% and 18% main slabs, 40% for luxury and sin goods. The Centre has one-third of the Council vote.",
+          "hi": "GST 2.0: मुख्य स्लैब 5% और 18%, लग्ज़री व पाप वस्तुओं पर 40%। परिषद के मत में केंद्र के पास एक-तिहाई है।"
+        }
+      ],
+      "concepts": [
+        "economy.public-finance-budget-tax.gst-structure.rate-slabs-and-rationalisation.gst-2-0-rates"
+      ],
+      "depth": 1
+    }
+  ]
+}

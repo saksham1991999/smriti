@@ -1,0 +1,956 @@
+{
+  "schema": "mnemonics@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "Wildlife Institute of India, National Wildlife Database Cell: protected area network, updated 27 November 2023 (106 national parks, 573 wildlife sanctuaries, 115 conservation reserves, 220 community reserves, 1014 protected areas, about 5.32% of geographical area)",
+      "url": "https://v1.wii.gov.in/nwdc_aboutus",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "PIB press release, March 2025: India's protected area network (106 national parks, 573 wildlife sanctuaries)",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2107821",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "Wild Life (Protection) Act, 1972, Chapter IV: sections 18 (sanctuary), 35 (national park), 36A (conservation reserve), 36C (community reserve) — India Code",
+      "url": "https://www.indiacode.nic.in",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: List of national parks of India (first park 1936 Corbett, five parks in 1970, Madhya Pradesh 11 parks, state-wise list)",
+      "url": "https://en.wikipedia.org/wiki/List_of_national_parks_of_India",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Corbett National Park (established 1936 as Hailey National Park)",
+      "url": "https://www.britannica.com/place/Corbett-National-Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Jim Corbett National Park (Hailey 1936, Ramganga, Corbett 1956, Project Tiger 1973)",
+      "url": "https://en.wikipedia.org/wiki/Jim_Corbett_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre: Keoladeo National Park (inscribed 1985), list no. 340",
+      "url": "https://whc.unesco.org/en/list/340",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre: Sundarbans National Park (inscribed 1987), list no. 798",
+      "url": "https://whc.unesco.org/en/list/798",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre: Manas Wildlife Sanctuary (inscribed 1985), list no. 338",
+      "url": "https://whc.unesco.org/en/list/338",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre: Khangchendzonga National Park (inscribed 2016, mixed site), list no. 1513",
+      "url": "https://whc.unesco.org/en/list/1513",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre: Great Himalayan National Park Conservation Area (inscribed 2014), list no. 1406",
+      "url": "https://whc.unesco.org/en/list/1406",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre: Nanda Devi and Valley of Flowers National Parks (Nanda Devi 1988, Valley of Flowers extension 2005), list no. 134",
+      "url": "https://whc.unesco.org/en/list/134",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Kaziranga National Park (national park 1974, UNESCO 1985, great Indian one-horned rhinoceros)",
+      "url": "https://en.wikipedia.org/wiki/Kaziranga_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Manas National Park (sanctuary 1928, UNESCO 1985, national park 1990, golden langur)",
+      "url": "https://en.wikipedia.org/wiki/Manas_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Gir National Park (Gir wildlife sanctuary 18 September 1965, national park 1975, only wild home of the Asiatic lion)",
+      "url": "https://en.wikipedia.org/wiki/Gir_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Kanha National Park (national park 1 June 1955, tiger reserve 1973, barasingha recovery)",
+      "url": "https://en.wikipedia.org/wiki/Kanha_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Hemis National Park (Ladakh, notified 1981, largest national park of India, snow leopard)",
+      "url": "https://en.wikipedia.org/wiki/Hemis_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: South Button Island National Park (Andaman and Nicobar Islands, about 5 sq km, smallest national park of India)",
+      "url": "https://en.wikipedia.org/wiki/South_Button_Island_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Sundarbans National Park (national park 4 May 1984, largest mangrove forest, Royal Bengal tiger)",
+      "url": "https://en.wikipedia.org/wiki/Sundarbans_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Bhitarkanika National Park (Odisha, national park 1998, saltwater crocodile, second largest mangrove forest)",
+      "url": "https://en.wikipedia.org/wiki/Bhitarkanika_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Ranthambore National Park (Rajasthan, tiger reserve 1973, national park 1 November 1980)",
+      "url": "https://en.wikipedia.org/wiki/Ranthambore_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Desert National Park (Jaisalmer–Barmer, Rajasthan, 1992, Great Indian bustard, blackbuck)",
+      "url": "https://en.wikipedia.org/wiki/Desert_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Silent Valley National Park (Kerala, national park 1980, lion-tailed macaque, Save Silent Valley movement)",
+      "url": "https://en.wikipedia.org/wiki/Silent_Valley_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre tentative list: Wild Ass Sanctuary, Little Rann of Kutch, Gujarat (about 4954 sq km)",
+      "url": "https://whc.unesco.org/en/tentativelists/2105",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Indian Wild Ass Sanctuary (Little Rann of Kutch, largest wildlife sanctuary of India, Indian wild ass ghudkhar)",
+      "url": "https://en.wikipedia.org/wiki/Indian_Wild_Ass_Sanctuary",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Vedanthangal Bird Sanctuary (Tamil Nadu, village protection for over 250 years, protected area 1936, Ramsar site 2022)",
+      "url": "https://en.wikipedia.org/wiki/Vedanthangal_Bird_Sanctuary",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Periyar National Park (Kerala, Nellikkampatty game reserve 1934, Periyar wildlife sanctuary 1950, tiger reserve 1978, elephants and tigers)",
+      "url": "https://en.wikipedia.org/wiki/Periyar_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Pobitora Wildlife Sanctuary (Assam, Morigaon district, highest density of the one-horned rhinoceros)",
+      "url": "https://en.wikipedia.org/wiki/Pobitora_Wildlife_Sanctuary",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Jaldapara National Park (West Bengal, wildlife sanctuary upgraded to national park in 2016, second largest one-horned rhino population)",
+      "url": "https://en.wikipedia.org/wiki/Jaldapara_National_Park",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Bhimashankar Wildlife Sanctuary (Maharashtra, habitat of the Indian giant squirrel shekru, state animal of Maharashtra)",
+      "url": "https://en.wikipedia.org/wiki/Bhimashankar_Wildlife_Sanctuary",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Salim Ali Bird Sanctuary (Goa, Chorao Island on the Mandovi river, mangrove habitat, only bird sanctuary of Goa)",
+      "url": "https://en.wikipedia.org/wiki/Salim_Ali_Bird_Sanctuary",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Chilika Lake (Odisha; Nalabana bird sanctuary island inside the lagoon, wintering migratory birds)",
+      "url": "https://en.wikipedia.org/wiki/Chilika_Lake",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "National Tiger Conservation Authority FAQs: Project Tiger launched 1973 in nine tiger reserves (Assam, Bihar, Karnataka, Madhya Pradesh, Maharashtra, Odisha, Rajasthan, Uttar Pradesh, West Bengal), over 18,000 sq km; 58 tiger reserves in 18 tiger States; 2018 estimate 2967; 2014 2226; 2010 1706; 2006 1411; about 70% of tigers among 13 range countries",
+      "url": "https://ntca.gov.in/faqs/",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Tiger reserves of India (Project Tiger 1973; 58 reserves; 2018 census 2,967)",
+      "url": "https://en.wikipedia.org/wiki/Tiger_reserves_of_India",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Nagarjunsagar-Srisailam Tiger Reserve (largest tiger reserve in India, 3,728 sq km, Andhra Pradesh and Telangana)",
+      "url": "https://en.wikipedia.org/wiki/Nagarjunsagar-Srisailam_Tiger_Reserve",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Testbook: Largest Tiger Reserve in India (largest by area Nagarjunsagar-Srisailam; table gives 3728 sq km; text gives 3,296 sq km, conflict noted)",
+      "url": "https://testbook.com/static-gk/largest-tiger-reserve-in-india",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Project Elephant (initiated 1992 as a Centrally Sponsored Scheme by the Ministry of Environment, Forest and Climate Change)",
+      "url": "https://en.wikipedia.org/wiki/Project_Elephant",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "MoEFCC / Project Elephant Division: Trumpet special edition, 30 Years of Project Elephant",
+      "url": "https://moef.gov.in/uploads/2020/11/Trumpet-Special-Edition-30-Years-of-Project-Elephant.pdf",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "PIB press release: 33 Elephant Reserves established in 14 major elephant States",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1986211",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Vajiram and Ravi: Wild elephant numbers decline by 18% (first DNA-based census 2025: 22,446; 2017: 29,964)",
+      "url": "https://vajiramandravi.com/current-affairs/wild-elephant-numbers-decline/",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "official",
+      "ref": "UNESCO World Heritage Centre: India state party page (45 properties: 37 cultural, 7 natural, 1 mixed; ratified 14 November 1977; inscription years listed)",
+      "url": "https://whc.unesco.org/en/statesparties/in/",
+      "retrieved": "2026-11-07"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: List of World Heritage Sites in India (inscription years, 1983 first sites)",
+      "url": "https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_India",
+      "retrieved": "2026-11-07"
+    }
+  ],
+  "authored_by": "skill:mnemonic-maker",
+  "reviewed_by": null,
+  "updated": "2026-11-07",
+  "hi_source": "translation",
+  "notes": "One mnemonic per locale for every list and date concept of the chapter.",
+  "chapter": "gk.parks-sanctuaries",
+  "items": [
+    {
+      "id": "m.gk.parks-sanctuaries.national-parks.extremes.np-oldest.1",
+      "concept": "gk.parks-sanctuaries.national-parks.extremes.np-oldest",
+      "technique": "rhyme",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Hailey opened the door in thirty-six, Corbett took the name in fifty-six, and Project Tiger roared in seventy-three.",
+      "decodes_to": [
+        "India's first national park opened in 1936, as Hailey National Park",
+        "Renamed Jim Corbett National Park in 1956",
+        "Project Tiger launched in 1973 with Corbett among its first reserves"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.national-parks.extremes.np-oldest.2",
+      "concept": "gk.parks-sanctuaries.national-parks.extremes.np-oldest",
+      "technique": "rhyme",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "छत्तीस में हेली ने ढोल बजाया, छप्पन में कॉर्बेट का नाम बनाया, तिहत्तर में टाइगर प्रोजेक्ट छाया।",
+      "decodes_to": [
+        "भारत का पहला राष्ट्रीय उद्यान 1936 में खुला, हेली राष्ट्रीय उद्यान के रूप में",
+        "1956 में जिम कॉर्बेट राष्ट्रीय उद्यान नाम बदला गया",
+        "प्रोजेक्ट टाइगर 1973 में शुरू हुआ, कॉर्बेट पहले रिज़र्व में"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.national-parks.flagship-parks.np-himalaya.1",
+      "concept": "gk.parks-sanctuaries.national-parks.flagship-parks.np-himalaya",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Nature's Very Great Kingdom: Nanda Devi, Valley of Flowers, Great Himalayan, Khangchendzonga.",
+      "decodes_to": [
+        "Nanda Devi National Park, Uttarakhand (UNESCO 1988)",
+        "Valley of Flowers National Park, Uttarakhand (joined the site in 2005)",
+        "Great Himalayan National Park, Himachal Pradesh (UNESCO 2014)",
+        "Khangchendzonga National Park, Sikkim (UNESCO 2016, first mixed site)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.national-parks.flagship-parks.np-himalaya.2",
+      "concept": "gk.parks-sanctuaries.national-parks.flagship-parks.np-himalaya",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "नंदा की घाटी में महान पर्वत खड़ा है, और वहीं कंचन का राज्य बसता है।",
+      "decodes_to": [
+        "नंदादेवी राष्ट्रीय उद्यान, उत्तराखंड (यूनेस्को 1988)",
+        "वैली ऑफ फ्लावर्स राष्ट्रीय उद्यान, उत्तराखंड (2005 में उसी स्थल से जुड़ा)",
+        "ग्रेट हिमालयन राष्ट्रीय उद्यान, हिमाचल प्रदेश (यूनेस्को 2014)",
+        "कंचनजंगा राष्ट्रीय उद्यान, सिक्किम (यूनेस्को 2016, पहला मिश्रित स्थल)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.national-parks.flagship-parks.np-brahmaputra.1",
+      "concept": "gk.parks-sanctuaries.national-parks.flagship-parks.np-brahmaputra",
+      "technique": "acronym",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Kind Monkeys Swim By: Kaziranga, Manas, Sundarbans, Bhitarkanika.",
+      "decodes_to": [
+        "Kaziranga National Park, Assam (1974, rhino, UNESCO 1985)",
+        "Manas National Park, Assam (1990, golden langur, UNESCO 1985)",
+        "Sundarbans National Park, West Bengal (1984, tiger, UNESCO 1987)",
+        "Bhitarkanika National Park, Odisha (1998, saltwater crocodile)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.national-parks.flagship-parks.np-brahmaputra.2",
+      "concept": "gk.parks-sanctuaries.national-parks.flagship-parks.np-brahmaputra",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "'कम-सुं-भी' याद रखें: का (काज़ीरंगा), म (मानस), सुं (सुंदरबन), भी (भितरकनिका)।",
+      "decodes_to": [
+        "काज़ीरंगा राष्ट्रीय उद्यान, असम (1974, गैंडा, यूनेस्को 1985)",
+        "मानस राष्ट्रीय उद्यान, असम (1990, सुनहरी लंगूर, यूनेस्को 1985)",
+        "सुंदरबन राष्ट्रीय उद्यान, पश्चिम बंगाल (1984, बाघ, यूनेस्को 1987)",
+        "भितरकनिका राष्ट्रीय उद्यान, ओडिशा (1998, खारे पानी का मगरमच्छ)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.national-parks.flagship-parks.np-heartland.1",
+      "concept": "gk.parks-sanctuaries.national-parks.flagship-parks.np-heartland",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Kanha's Gir fell into a Desert ride at Ranthambore and went Silent.",
+      "decodes_to": [
+        "Kanha National Park, Madhya Pradesh (1955, barasingha)",
+        "Gir National Park, Gujarat (1975, Asiatic lion)",
+        "Ranthambore National Park, Rajasthan (1980, tigers)",
+        "Desert National Park, Jaisalmer (1992, Great Indian bustard)",
+        "Silent Valley National Park, Kerala (1980, lion-tailed macaque)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.national-parks.flagship-parks.np-heartland.2",
+      "concept": "gk.parks-sanctuaries.national-parks.flagship-parks.np-heartland",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "कान्हा गिर गया रण में, देखते ही देखते डेज़र्ट में सन्नाटा छा गया।",
+      "decodes_to": [
+        "कान्हा राष्ट्रीय उद्यान, मध्य प्रदेश (1955, बारहसिंगा)",
+        "गिर राष्ट्रीय उद्यान, गुजरात (1975, एशियाई सिंह)",
+        "रणथंबोर राष्ट्रीय उद्यान, राजस्थान (1980, बाघ)",
+        "डेजर्ट नेशनल पार्क, जैसलमेर (1992, ग्रेट इंडियन बस्टर्ड)",
+        "साइलेंट वैली राष्ट्रीय उद्यान, केरल (1980, शेरपूँछा लंगूर)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.national-parks.flagship-parks.np-unesco-list.1",
+      "concept": "gk.parks-sanctuaries.national-parks.flagship-parks.np-unesco-list",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Three joined in 1985 (Kaziranga, Keoladeo, Manas), then Sundarbans 1987, Nanda Devi 1988 (Valley of Flowers 2005), Great Himalayan 2014, Khangchendzonga 2016.",
+      "decodes_to": [
+        "Kaziranga National Park, UNESCO 1985",
+        "Keoladeo National Park, UNESCO 1985",
+        "Manas National Park, UNESCO 1985",
+        "Sundarbans National Park, UNESCO 1987",
+        "Nanda Devi National Park, UNESCO 1988 (Valley of Flowers added 2005)",
+        "Great Himalayan National Park, UNESCO 2014",
+        "Khangchendzonga National Park, UNESCO 2016"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.national-parks.flagship-parks.np-unesco-list.2",
+      "concept": "gk.parks-sanctuaries.national-parks.flagship-parks.np-unesco-list",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "1985 में तीन (काज़ीरंगा, केवलादेव, मानस), फिर सुंदरबन 1987, नंदादेवी 1988 (वैली ऑफ फ्लावर्स 2005), ग्रेट हिमालयन 2014, कंचनजंगा 2016।",
+      "decodes_to": [
+        "काज़ीरंगा राष्ट्रीय उद्यान, यूनेस्को 1985",
+        "केवलादेव राष्ट्रीय उद्यान, यूनेस्को 1985",
+        "मानस राष्ट्रीय उद्यान, यूनेस्को 1985",
+        "सुंदरबन राष्ट्रीय उद्यान, यूनेस्को 1987",
+        "नंदादेवी राष्ट्रीय उद्यान, यूनेस्को 1988 (वैली ऑफ फ्लावर्स 2005 में जुड़ा)",
+        "ग्रेट हिमालयन राष्ट्रीय उद्यान, यूनेस्को 2014",
+        "कंचनजंगा राष्ट्रीय उद्यान, यूनेस्को 2016"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-bird-sanctuaries.1",
+      "concept": "gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-bird-sanctuaries",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Very Brave Sparrows Nest: Vedanthangal, Bharatpur, Salim Ali, Nalabana.",
+      "decodes_to": [
+        "Vedanthangal Bird Sanctuary, Tamil Nadu (oldest tradition, Ramsar 2022)",
+        "Bharatpur Bird Sanctuary, Rajasthan (now Keoladeo National Park)",
+        "Dr Salim Ali Bird Sanctuary, Chorao Island, Goa",
+        "Nalabana Bird Sanctuary, Chilika Lake, Odisha"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-bird-sanctuaries.2",
+      "concept": "gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-bird-sanctuaries",
+      "technique": "acrostic",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "वीर बहादुर सारस नाचा: वेदांतथंगल, भरतपुर, सलीम अली, नालाबना।",
+      "decodes_to": [
+        "वेदांतथंगल पक्षी अभयारण्य, तमिलनाडु (सबसे पुरानी परंपरा, रामसर 2022)",
+        "भरतपुर पक्षी अभयारण्य, राजस्थान (अब केवलादेव राष्ट्रीय उद्यान)",
+        "डॉ. सलीम अली पक्षी अभयारण्य, चोराव द्वीप, गोवा",
+        "नालाबना पक्षी अभयारण्य, चिल्का झील, ओडिशा"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-flagship.1",
+      "concept": "gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-flagship",
+      "technique": "acronym",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "G-P-S of sanctuaries: Gir the lion, Periyar the elephant, Shekru the squirrel.",
+      "decodes_to": [
+        "Gir Wildlife Sanctuary, Gujarat (Asiatic lion, notified 1965)",
+        "Periyar Wildlife Sanctuary, Kerala (elephants and tigers, sanctuary 1950, tiger reserve 1978)",
+        "Bhimashankar Wildlife Sanctuary, Maharashtra (Indian giant squirrel, shekru)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-flagship.2",
+      "concept": "gk.parks-sanctuaries.wildlife-sanctuaries.notable-sanctuaries.wls-flagship",
+      "technique": "acronym",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "अभयारण्यों का जी-पी-श: गिर में सिंह, पेरियार में हाथी, शेकरू की गिलहरी।",
+      "decodes_to": [
+        "गिर वन्यजीव अभयारण्य, गुजरात (एशियाई सिंह, 1965 में अधिसूचित)",
+        "पेरियार वन्यजीव अभयारण्य, केरल (हाथी और बाघ, अभयारण्य 1950, बाघ रिज़र्व 1978)",
+        "भीमाशंकर वन्यजीव अभयारण्य, महाराष्ट्र (भारतीय विशाल गिलहरी, शेकरू)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.tiger-elephant-reserves.tiger-reserves.tiger-project.1",
+      "concept": "gk.parks-sanctuaries.tiger-elephant-reserves.tiger-reserves.tiger-project",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Project Tiger, 1973: nine reserves, nine States, over 18,000 sq km. Nine, nine, eighteen.",
+      "decodes_to": [
+        "9 reserves at the 1973 launch",
+        "9 States",
+        "over 18,000 sq km"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.tiger-elephant-reserves.tiger-reserves.tiger-project.2",
+      "concept": "gk.parks-sanctuaries.tiger-elephant-reserves.tiger-reserves.tiger-project",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "प्रोजेक्ट टाइगर, 1973: नौ रिज़र्व, नौ राज्य, 18,000 वर्ग किमी से अधिक। नौ, नौ, अठारह।",
+      "decodes_to": [
+        "1973 में 9 रिज़र्व",
+        "9 राज्य",
+        "18,000 वर्ग किमी से अधिक"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.tiger-elephant-reserves.tiger-reserves.tiger-count.1",
+      "concept": "gk.parks-sanctuaries.tiger-elephant-reserves.tiger-reserves.tiger-count",
+      "technique": "rhyme",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "58 reserves, 18 States: a home for every tiger.",
+      "decodes_to": [
+        "58 tiger reserves",
+        "18 tiger States"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.tiger-elephant-reserves.tiger-reserves.tiger-count.2",
+      "concept": "gk.parks-sanctuaries.tiger-elephant-reserves.tiger-reserves.tiger-count",
+      "technique": "rhyme",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "58 रिज़र्व, 18 राज्य: हर बाघ का एक घर।",
+      "decodes_to": [
+        "58 बाघ रिज़र्व",
+        "18 बाघ राज्य"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.tiger-elephant-reserves.elephant-reserves.elephant-census.1",
+      "concept": "gk.parks-sanctuaries.tiger-elephant-reserves.elephant-reserves.elephant-census",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "In 2017 the count was 29,964. In 2025 the first DNA count found 22,446. The herd got smaller.",
+      "decodes_to": [
+        "29,964 (2017 estimate)",
+        "22,446 (2025 DNA-based estimate)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.tiger-elephant-reserves.elephant-reserves.elephant-census.2",
+      "concept": "gk.parks-sanctuaries.tiger-elephant-reserves.elephant-reserves.elephant-census",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "2017 में गिनती 29,964 थी। 2025 की पहली DNA गिनती में 22,446 मिले। झुंड छोटा हुआ।",
+      "decodes_to": [
+        "29,964 (2017 का आकलन)",
+        "22,446 (2025 DNA-आधारित आकलन)"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.unesco-sites.count-and-first.unesco-count.1",
+      "concept": "gk.parks-sanctuaries.unesco-sites.count-and-first.unesco-count",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "45 sites: 37 cultural, 7 natural, 1 mixed. 37 + 7 + 1 = 45.",
+      "decodes_to": [
+        "37 cultural",
+        "7 natural",
+        "1 mixed"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.unesco-sites.count-and-first.unesco-count.2",
+      "concept": "gk.parks-sanctuaries.unesco-sites.count-and-first.unesco-count",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "45 स्थल: 37 सांस्कृतिक, 7 प्राकृतिक, 1 मिश्रित। 37 + 7 + 1 = 45।",
+      "decodes_to": [
+        "37 सांस्कृतिक",
+        "7 प्राकृतिक",
+        "1 मिश्रित"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.unesco-sites.count-and-first.unesco-first-four.1",
+      "concept": "gk.parks-sanctuaries.unesco-sites.count-and-first.unesco-first-four",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "4 firsts in 1983: 2 caves, 1 fort, 1 tomb. Ajanta, Ellora, Agra Fort, Taj.",
+      "decodes_to": [
+        "Ajanta and Ellora: caves",
+        "Agra Fort: fort",
+        "Taj Mahal: tomb"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.unesco-sites.count-and-first.unesco-first-four.2",
+      "concept": "gk.parks-sanctuaries.unesco-sites.count-and-first.unesco-first-four",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "1983 के पहले 4: 2 गुफाएँ, 1 किला, 1 मकबरा। अजंता, एलोरा, आगरा का किला, ताज।",
+      "decodes_to": [
+        "अजंता और एलोरा: गुफाएँ",
+        "आगरा का किला: किला",
+        "ताजमहल: मकबरा"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.unesco-sites.cultural-sites.unesco-recent.1",
+      "concept": "gk.parks-sanctuaries.unesco-sites.cultural-sites.unesco-recent",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Recent names 2014 to 2026: Rani-ki-Vav, Nalanda, Dholavira, Hoysala, Moidams, Maratha, Sarnath.",
+      "decodes_to": [
+        "2014 Rani-ki-Vav",
+        "2016 Nalanda",
+        "2021 Dholavira",
+        "2023 Hoysala",
+        "2024 Moidams",
+        "2025 Maratha",
+        "2026 Sarnath"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.unesco-sites.cultural-sites.unesco-recent.2",
+      "concept": "gk.parks-sanctuaries.unesco-sites.cultural-sites.unesco-recent",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "2014 से 2026 के हाल के नाम: रानी की वाव, नालंदा, धोलावीरा, होयसल, मोइदाम, मराठा, सारनाथ।",
+      "decodes_to": [
+        "2014 रानी की वाव",
+        "2016 नालंदा",
+        "2021 धोलावीरा",
+        "2023 होयसल",
+        "2024 मोइदाम",
+        "2025 मराठा",
+        "2026 सारनाथ"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.biosphere-reserves-list.count-and-network.br-count-18.1",
+      "concept": "gk.parks-sanctuaries.biosphere-reserves-list.count-and-network.br-count-18",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "18 = 13 + 5. Thirteen join the UNESCO network. Five more stay notified only in India.",
+      "decodes_to": [
+        "13 WNBR sites",
+        "5 notified only in India",
+        "18 notified in total"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.biosphere-reserves-list.count-and-network.br-count-18.2",
+      "concept": "gk.parks-sanctuaries.biosphere-reserves-list.count-and-network.br-count-18",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "18 = 13 + 5। तेरह यूनेस्को नेटवर्क में जुड़ते हैं। पाँच केवल भारत में अधिसूचित रहते हैं।",
+      "decodes_to": [
+        "13 WNBR स्थल",
+        "5 केवल भारत में अधिसूचित",
+        "कुल 18 अधिसूचित"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.biosphere-reserves-list.wnbr-sites.br-wnbr-names.1",
+      "concept": "gk.parks-sanctuaries.biosphere-reserves-list.wnbr-sites.br-wnbr-names",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "Four groups of the 13. Coast and islands: Gulf of Mannar, Sundarbans, Great Nicobar. Western hills: Nilgiri, Agasthyamalai. North-east and Himalaya: Nokrek, Nanda Devi, Khangchendzonga, Cold Desert. Centre and east: Pachmarhi, Simlipal, Achanakmar-Amarkantak, Panna.",
+      "decodes_to": [
+        "Gulf of Mannar",
+        "Sundarbans",
+        "Great Nicobar",
+        "Nilgiri",
+        "Agasthyamalai",
+        "Nokrek",
+        "Nanda Devi",
+        "Khangchendzonga",
+        "Cold Desert",
+        "Pachmarhi",
+        "Simlipal",
+        "Achanakmar-Amarkantak",
+        "Panna"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.biosphere-reserves-list.wnbr-sites.br-wnbr-names.2",
+      "concept": "gk.parks-sanctuaries.biosphere-reserves-list.wnbr-sites.br-wnbr-names",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "13 को चार समूहों में रखें। तट और द्वीप: मन्नार की खाड़ी, सुंदरबन, ग्रेट निकोबार। पश्चिमी पहाड़ियाँ: नीलगिरि, अगस्त्यमलाई। उत्तर-पूर्व और हिमालय: नोकरेक, नंदा देवी, खंगचेंदज़ोंगा, कोल्ड डेज़र्ट। मध्य और पूर्व: पचमढ़ी, सिमलीपाल, अचानकमार-अमरकंटक, पन्ना।",
+      "decodes_to": [
+        "मन्नार की खाड़ी",
+        "सुंदरबन",
+        "ग्रेट निकोबार",
+        "नीलगिरि",
+        "अगस्त्यमलाई",
+        "नोकरेक",
+        "नंदा देवी",
+        "खंगचेंदज़ोंगा",
+        "कोल्ड डेज़र्ट",
+        "पचमढ़ी",
+        "सिमलीपाल",
+        "अचानकमार-अमरकंटक",
+        "पन्ना"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.biosphere-reserves-list.count-and-network.br-cold-desert-2025.1",
+      "concept": "gk.parks-sanctuaries.biosphere-reserves-list.count-and-network.br-cold-desert-2025",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "The cold newcomer: Cold Desert arrived in 2025, in Himachal Pradesh, as the newest of the 13.",
+      "decodes_to": [
+        "Cold Desert",
+        "Himachal Pradesh",
+        "2025, newest of the 13"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.biosphere-reserves-list.count-and-network.br-cold-desert-2025.2",
+      "concept": "gk.parks-sanctuaries.biosphere-reserves-list.count-and-network.br-cold-desert-2025",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "ठंडा नया साथी: कोल्ड डेज़र्ट 2025 में हिमाचल प्रदेश से 13 में सबसे नया जुड़ा।",
+      "decodes_to": [
+        "कोल्ड डेज़र्ट",
+        "हिमाचल प्रदेश",
+        "2025, 13 में सबसे नया"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.ramsar-sites-count.count-and-growth.r-count-103.1",
+      "concept": "gk.parks-sanctuaries.ramsar-sites-count.count-and-growth.r-count-103",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "103 = 20 + 14 + 69. Tamil Nadu has 20, Uttar Pradesh 14, and the other 26 States and UTs share 69.",
+      "decodes_to": [
+        "Tamil Nadu 20",
+        "Uttar Pradesh 14",
+        "69 across the other 26 States and UTs"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.ramsar-sites-count.count-and-growth.r-count-103.2",
+      "concept": "gk.parks-sanctuaries.ramsar-sites-count.count-and-growth.r-count-103",
+      "technique": "chunking",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "103 = 20 + 14 + 69। तमिलनाडु में 20, उत्तर प्रदेश में 14, और बाकी 26 राज्यों व केंद्र शासित प्रदेशों में 69।",
+      "decodes_to": [
+        "तमिलनाडु 20",
+        "उत्तर प्रदेश 14",
+        "बाकी 26 राज्यों और केंद्र शासित प्रदेशों में 69"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.ramsar-sites-count.history-of-convention.r-convention-1971.1",
+      "concept": "gk.parks-sanctuaries.ramsar-sites-count.history-of-convention.r-convention-1971",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "en",
+      "text": "A wetland is a water home. On 2 February 1971, in Ramsar, Iran, countries signed the water-home treaty.",
+      "decodes_to": [
+        "Ramsar, Iran",
+        "2 February 1971",
+        "wetland treaty"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    },
+    {
+      "id": "m.gk.parks-sanctuaries.ramsar-sites-count.history-of-convention.r-convention-1971.2",
+      "concept": "gk.parks-sanctuaries.ramsar-sites-count.history-of-convention.r-convention-1971",
+      "technique": "story",
+      "origin": "system",
+      "taught_in": null,
+      "locale": "hi",
+      "text": "आर्द्रभूमि एक जल-घर है। 2 फ़रवरी 1971 को ईरान के रामसर में देशों ने जल-घर की संधि पर हस्ताक्षर किए।",
+      "decodes_to": [
+        "रामसर, ईरान",
+        "2 फ़रवरी 1971",
+        "आर्द्रभूमि संधि"
+      ],
+      "exam_style": "ssc-cgl",
+      "media": null,
+      "audio": null,
+      "notes": ""
+    }
+  ]
+}

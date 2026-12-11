@@ -1,0 +1,147 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "MoSPI, Household Consumption Expenditure Survey 2023-24, press note of 27 December 2024 [facts.md S1]",
+      "url": "https://www.mospi.gov.in/sites/default/files/press_release/HCES_Press_Note_2023-24_27122024_rev.pdf",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "World Bank, Poverty and Equity Brief: India (Spring 2025), consumption Gini 25.5 for 2022-23 [facts.md S2]",
+      "url": "https://www.worldbank.org/en/country/india",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Bharti, Chancel, Piketty and Somanchi, Income and Wealth Inequality in India, 1922-2023, World Inequality Lab, March 2024 [facts.md S3]",
+      "url": "https://wid.world",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: SSC CGL and UPSC CSE General Awareness and Economy question stems (not public); fact rows checked by the video pipeline [facts.md S4]",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Quick Revision: cheat sheet reference, rapid questions from the bank, summary and common traps.",
+  "id": "economy.poverty-unemployment-hdi.inequality-gini:quick_revision",
+  "topic": "economy.poverty-unemployment-hdi.inequality-gini",
+  "mode": "quick_revision",
+  "estimated_minutes": 6,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.poverty-unemployment-hdi.inequality-gini.india-data.hces-consumption-gini",
+    "economy.poverty-unemployment-hdi.inequality-gini.india-data.income-wealth-inequality",
+    "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient",
+    "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve",
+    "economy.poverty-unemployment-hdi.inequality-gini.other-measures.kuznets-and-palma"
+  ],
+  "cards": [
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:qr:01",
+      "type": "cheat_sheet_ref",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.india-data.hces-consumption-gini",
+        "economy.poverty-unemployment-hdi.inequality-gini.india-data.income-wealth-inequality",
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient"
+      ],
+      "depth": 1,
+      "sheet": "cs.economy.poverty-unemployment-hdi.inequality-gini"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:qr:02",
+      "type": "question",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve"
+      ],
+      "depth": 2,
+      "question": "q.economy.poverty-unemployment-hdi.inequality-gini.0003"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:qr:03",
+      "type": "question",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve"
+      ],
+      "depth": 2,
+      "question": "q.economy.poverty-unemployment-hdi.inequality-gini.0004"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:qr:04",
+      "type": "question",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient"
+      ],
+      "depth": 2,
+      "question": "q.economy.poverty-unemployment-hdi.inequality-gini.0005"
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:qr:05",
+      "type": "summary",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.india-data.hces-consumption-gini",
+        "economy.poverty-unemployment-hdi.inequality-gini.india-data.income-wealth-inequality",
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient",
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve",
+        "economy.poverty-unemployment-hdi.inequality-gini.other-measures.kuznets-and-palma"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Lorenz 1905; line of equality is the diagonal; Gini 1912 by Corrado Gini.",
+          "hi": "लॉरेंज़ 1905; समानता रेखा विकर्ण है; जिनी 1912 में कोराडो जिनी द्वारा।"
+        },
+        {
+          "en": "Consumption Gini 2023-24: rural 0.237, urban 0.284. Income top 1%: 22.6%. Palma: top 10% over bottom 40%.",
+          "hi": "उपभोग गिनी 2023-24: ग्रामीण 0.237, शहरी 0.284। आय में शीर्ष 1%: 22.6%। पामा: शीर्ष 10% ÷ निचला 40%।"
+        }
+      ]
+    },
+    {
+      "id": "economy.poverty-unemployment-hdi.inequality-gini:qr:06",
+      "type": "common_traps",
+      "concepts": [
+        "economy.poverty-unemployment-hdi.inequality-gini.india-data.hces-consumption-gini",
+        "economy.poverty-unemployment-hdi.inequality-gini.india-data.income-wealth-inequality",
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.gini-coefficient",
+        "economy.poverty-unemployment-hdi.inequality-gini.lorenz.lorenz-curve",
+        "economy.poverty-unemployment-hdi.inequality-gini.other-measures.kuznets-and-palma"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Common traps",
+        "hi": "आम जाल"
+      },
+      "traps": [
+        {
+          "mistake": {
+            "en": "Gini 25.5 is a different number from Gini 0.255.",
+            "hi": "गिनी 25.5 और गिनी 0.255 अलग संख्याएँ हैं।"
+          },
+          "correct": {
+            "en": "They are the same value on two scales.",
+            "hi": "ये दो पैमानों पर एक ही मान हैं।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "Consumption and income Ginis can be compared directly.",
+            "hi": "उपभोग और आय की गिनी की सीधी तुलना की जा सकती है।"
+          },
+          "correct": {
+            "en": "They measure different things. Do not mix them in one comparison.",
+            "hi": "ये अलग चीज़ें मापते हैं। एक तुलना में इन्हें न मिलाएँ।"
+          }
+        }
+      ]
+    }
+  ]
+}

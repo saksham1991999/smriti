@@ -1,0 +1,557 @@
+{
+  "schema": "lesson@1",
+  "id": "geography.oceanography.ocean-currents-map:deep_dive",
+  "topic": "geography.oceanography.ocean-currents-map",
+  "mode": "deep_dive",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Britannica: Ocean current [facts.md S1]",
+      "url": "https://www.britannica.com/science/ocean-current",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "NOAA: Ocean currents facts [facts.md S2]",
+      "url": "https://oceanservice.noaa.gov/facts/current.html",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Ocean current [facts.md S3]",
+      "url": "https://en.wikipedia.org/wiki/Ocean_current",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Labrador Current [facts.md S4]",
+      "url": "https://en.wikipedia.org/wiki/Labrador_Current",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Oyashio Current [facts.md S5]",
+      "url": "https://en.wikipedia.org/wiki/Oyashio_Current",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Agulhas Current [facts.md S6]",
+      "url": "https://en.wikipedia.org/wiki/Agulhas_Current",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Antarctic Circumpolar Current [facts.md S7]",
+      "url": "https://en.wikipedia.org/wiki/Antarctic_Circumpolar_Current",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "status": "review",
+  "notes": "Run A for 05-ocean-currents-map, written from facts.md rows F60201 to F60212 (no content.json exists). Named currents only: no speeds, no Sverdrups, no gyre counts, no climate-change trend (scope.md do-not-narrate line). F60203 (Brazil, Falkland), F60201 (Canary), F60204 (California), F60206 (East Australian, Peru), F60207 (West Australian) are single-source (S1 or S3) and are listed as unverified in the Run A report. Run A has no question, mnemonic, cheat_sheet_ref or revision-sheet cards (Run B). No video card: no upload row for this topic. Images: four new Agnes images plus two reused (gyre-hemispheres, boundary-currents). None approved.",
+  "estimated_minutes": 16,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.oceanography.ocean-currents-map.named-currents.north-atlantic-gyre",
+    "geography.oceanography.ocean-currents-map.named-currents.north-atlantic-labrador-meeting",
+    "geography.oceanography.ocean-currents-map.named-currents.south-atlantic-gyre",
+    "geography.oceanography.ocean-currents-map.named-currents.north-pacific-gyre",
+    "geography.oceanography.ocean-currents-map.named-currents.kuroshio-oyashio-meeting",
+    "geography.oceanography.ocean-currents-map.named-currents.south-pacific-gyre",
+    "geography.oceanography.ocean-currents-map.named-currents.indian-ocean-monsoon-reversal",
+    "geography.oceanography.ocean-currents-map.named-currents.south-indian-boundary-currents",
+    "geography.oceanography.ocean-currents-map.named-currents.circumpolar-current",
+    "geography.oceanography.ocean-currents-map.map-reading.boundary-current-rule",
+    "geography.oceanography.ocean-currents-map.map-reading.coastal-temperature-effect",
+    "geography.oceanography.ocean-currents-map.map-reading.equatorial-countercurrents"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Atlantic and Pacific loops",
+        "hi": "अटलांटिक और प्रशांत के चक्र"
+      },
+      "subtopic": "geography.oceanography.ocean-currents-map.named-currents",
+      "card_ids": [
+        "geography.oceanography.ocean-currents-map:dd:01",
+        "geography.oceanography.ocean-currents-map:dd:02",
+        "geography.oceanography.ocean-currents-map:dd:03",
+        "geography.oceanography.ocean-currents-map:dd:04",
+        "geography.oceanography.ocean-currents-map:dd:05",
+        "geography.oceanography.ocean-currents-map:dd:06",
+        "geography.oceanography.ocean-currents-map:dd:07"
+      ],
+      "estimated_minutes": 7
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Southern and Indian Ocean",
+        "hi": "दक्षिणी और हिंद महासागर"
+      },
+      "subtopic": "geography.oceanography.ocean-currents-map.named-currents",
+      "card_ids": [
+        "geography.oceanography.ocean-currents-map:dd:08",
+        "geography.oceanography.ocean-currents-map:dd:09",
+        "geography.oceanography.ocean-currents-map:dd:10",
+        "geography.oceanography.ocean-currents-map:dd:11",
+        "geography.oceanography.ocean-currents-map:dd:12"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Reading the map",
+        "hi": "मानचित्र पढ़ना"
+      },
+      "subtopic": "geography.oceanography.ocean-currents-map.map-reading",
+      "card_ids": [
+        "geography.oceanography.ocean-currents-map:dd:13",
+        "geography.oceanography.ocean-currents-map:dd:14",
+        "geography.oceanography.ocean-currents-map:dd:15",
+        "geography.oceanography.ocean-currents-map:dd:16",
+        "geography.oceanography.ocean-currents-map:dd:17"
+      ],
+      "estimated_minutes": 5
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.north-atlantic-labrador-meeting"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Fog and fish off Nova Scotia",
+        "hi": "नोवा स्कोशिया के पास कोहरा और मछलियाँ"
+      },
+      "body": {
+        "en": "Off Nova Scotia, in eastern Canada, a cold current and a warm current meet.\n\nThe cold Labrador Current comes south from the Arctic. The warm Gulf Stream reaches the same water from the south.\n\nThe mix makes heavy fog, and the same zone is one of the world's richest fishing grounds.",
+        "hi": "नोवा स्कोशिया (Nova Scotia), पूर्वी कनाडा के पास, एक ठंडी और एक गर्म धारा मिलती हैं।\n\nठंडी लैब्राडोर धारा आर्कटिक से दक्षिण की ओर आती है। गर्म गल्फ़ स्ट्रीम दक्षिण से उसी जल तक पहुँचती है।\n\nइस मिश्रण से घना कोहरा बनता है, और यही क्षेत्र विश्व के सबसे समृद्ध मत्स्य क्षेत्रों में से एक है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Wikipedia: Labrador Current [facts.md S4]",
+        "url": "https://en.wikipedia.org/wiki/Labrador_Current",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.north-atlantic-gyre"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The Atlantic's clockwise loop",
+        "hi": "अटलांटिक का घड़ी की दिशा में चक्र"
+      },
+      "body": {
+        "en": "The North Atlantic runs a clockwise gyre.\n\nThe North Equatorial Current flows warm and west. The Gulf Stream flows warm and north along the North American coast. The North Atlantic Drift carries warm water north-east toward Europe. The Canary Current flows cold and south along north-west Africa.",
+        "hi": "उत्तरी अटलांटिक में घड़ी की दिशा वाला गायर चलता है।\n\nउत्तरी विषुवतीय धारा गर्म और पश्चिम की ओर बहती है। गल्फ़ स्ट्रीम गर्म और उत्तर की ओर उत्तर अमेरिकी तट के साथ बहती है। नॉर्थ अटलांटिक ड्रिफ़्ट गर्म जल को उत्तर-पूर्व में यूरोप की ओर ले जाती है। कैनरी धारा ठंडी और दक्षिण की ओर उत्तर-पश्चिम अफ़्रीका के साथ बहती है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.gyre-hemispheres"
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.north-atlantic-labrador-meeting"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Labrador meets the Gulf Stream",
+        "hi": "लैब्राडोर धारा और गल्फ़ स्ट्रीम का मिलन"
+      },
+      "body": {
+        "en": "The Labrador Current flows cold and south from the Arctic along the Canadian coast. On the far side of the Atlantic, the East Greenland Current also flows cold and south.\n\nThe Gulf Stream meets the Labrador Current near Nova Scotia. This meeting makes heavy fog and one of the world's richest fishing grounds.",
+        "hi": "ठंडी लैब्राडोर धारा आर्कटिक से कनाडा के तट के साथ दक्षिण की ओर बहती है। अटलांटिक के दूसरी ओर पूर्वी ग्रीनलैंड धारा भी ठंडी है और दक्षिण की ओर बहती है।\n\nगल्फ़ स्ट्रीम नोवा स्कोशिया के पास लैब्राडोर धारा से मिलती है। इस मिलन से घना कोहरा बनता है और यह विश्व के सबसे समृद्ध मत्स्य क्षेत्रों में से एक है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Wikipedia: Labrador Current [facts.md S4]",
+        "url": "https://en.wikipedia.org/wiki/Labrador_Current",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.oceanography.labrador-gulf"
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.south-atlantic-gyre"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The South Atlantic loop",
+        "hi": "दक्षिणी अटलांटिक का चक्र"
+      },
+      "body": {
+        "en": "The South Atlantic runs an anticlockwise gyre, the mirror of the north.\n\nThe South Equatorial Current flows warm and west. The Brazil Current flows warm and south along Brazil. The Benguela Current flows cold and north along south-west Africa. The Falkland Current flows cold and north along Argentina.",
+        "hi": "दक्षिणी अटलांटिक में उत्तरी भाग का दर्पण रूप चलता है, यानी घड़ी की विपरीत दिशा वाला गायर।\n\nदक्षिणी विषुवतीय धारा गर्म और पश्चिम की ओर बहती है। ब्राज़ील धारा गर्म और ब्राज़ील के साथ दक्षिण की ओर बहती है। बेंगुएला धारा ठंडी और दक्षिण-पश्चिम अफ़्रीका के साथ उत्तर की ओर बहती है। फ़ॉकलैंड धारा ठंडी और अर्जेंटीना के साथ उत्तर की ओर बहती है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.gyre-hemispheres"
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.north-pacific-gyre"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The North Pacific loop",
+        "hi": "उत्तरी प्रशांत का चक्र"
+      },
+      "body": {
+        "en": "The North Pacific runs a clockwise gyre.\n\nThe North Equatorial Current flows warm and west. The Kuroshio flows warm and north past Japan. The North Pacific Current flows warm and east. The California Current flows cold and south along North America.",
+        "hi": "उत्तरी प्रशांत में घड़ी की दिशा वाला गायर चलता है।\n\nउत्तरी विषुवतीय धारा गर्म और पश्चिम की ओर बहती है। कुरोशियो गर्म और जापान के पास उत्तर की ओर बहती है। उत्तरी प्रशांत धारा गर्म और पूर्व की ओर बहती है। कैलिफ़ोर्निया धारा ठंडी और उत्तर अमेरिका के साथ दक्षिण की ओर बहती है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Wikipedia: Ocean current [facts.md S3]",
+        "url": "https://en.wikipedia.org/wiki/Ocean_current",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.boundary-currents"
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.kuroshio-oyashio-meeting"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The Kuroshio meets the Oyashio",
+        "hi": "कुरोशियो और ओयाशियो का मिलन"
+      },
+      "body": {
+        "en": "Off the east coast of Japan, the warm Kuroshio meets the cold Oyashio. The Oyashio flows south from the north.\n\nThe meeting of a warm and a cold current makes one of the world's great fishing grounds.",
+        "hi": "जापान के पूर्वी तट के पास गर्म कुरोशियो धारा ठंडी ओयाशियो धारा से मिलती है। ओयाशियो उत्तर से दक्षिण की ओर बहती है।\n\nएक गर्म और एक ठंडी धारा का मिलन विश्व के बड़े मत्स्य क्षेत्रों में से एक बनाता है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Wikipedia: Oyashio Current [facts.md S5]",
+        "url": "https://en.wikipedia.org/wiki/Oyashio_Current",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.oceanography.japan-kuroshio"
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:07",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.north-atlantic-gyre",
+        "geography.oceanography.ocean-currents-map.named-currents.north-pacific-gyre",
+        "geography.oceanography.ocean-currents-map.named-currents.north-atlantic-labrador-meeting",
+        "geography.oceanography.ocean-currents-map.named-currents.kuroshio-oyashio-meeting"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "North Atlantic: clockwise. Gulf Stream warm north; Canary cold south.",
+          "hi": "उत्तरी अटलांटिक: घड़ी की दिशा। गल्फ़ स्ट्रीम गर्म, उत्तर; कैनरी ठंडी, दक्षिण।"
+        },
+        {
+          "en": "North Pacific: clockwise. Kuroshio warm north; California cold south.",
+          "hi": "उत्तरी प्रशांत: घड़ी की दिशा। कुरोशियो गर्म, उत्तर; कैलिफ़ोर्निया ठंडी, दक्षिण।"
+        },
+        {
+          "en": "Meeting points: Gulf Stream with Labrador near Nova Scotia; Kuroshio with Oyashio off Japan.",
+          "hi": "मिलन बिंदु: गल्फ़ स्ट्रीम और लैब्राडोर नोवा स्कोशिया के पास; कुरोशियो और ओयाशियो जापान के पास।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.south-pacific-gyre"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The South Pacific loop",
+        "hi": "दक्षिणी प्रशांत का चक्र"
+      },
+      "body": {
+        "en": "The South Pacific runs an anticlockwise gyre.\n\nThe South Equatorial Current flows warm and west. The East Australian Current flows warm and south along Australia. The Peru or Humboldt Current flows cold and north along South America.",
+        "hi": "दक्षिणी प्रशांत में घड़ी की विपरीत दिशा वाला गायर चलता है।\n\nदक्षिणी विषुवतीय धारा गर्म और पश्चिम की ओर बहती है। पूर्वी ऑस्ट्रेलियाई धारा गर्म और ऑस्ट्रेलिया के साथ दक्षिण की ओर बहती है। पेरू या हम्बोल्ट धारा ठंडी और दक्षिण अमेरिका के साथ उत्तर की ओर बहती है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Wikipedia: Ocean current [facts.md S3]",
+        "url": "https://en.wikipedia.org/wiki/Ocean_current",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.gyre-hemispheres"
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.indian-ocean-monsoon-reversal"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The Indian Ocean reverses with the monsoon",
+        "hi": "मानसून से उलटती हिंद महासागर की धाराएँ"
+      },
+      "body": {
+        "en": "The northern Indian Ocean does not run one fixed gyre. Its circulation reverses with the monsoon.\n\nThe Somali and monsoon currents change direction between the south-west and the north-east monsoon.",
+        "hi": "उत्तरी हिंद महासागर में एक स्थिर गायर नहीं चलता। इसका परिसंचरण मानसून के साथ उलट जाता है।\n\nसोमाली और मानसून धाराएँ दक्षिण-पश्चिम और उत्तर-पूर्व मानसून के बीच अपनी दिशा बदलती हैं।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.monsoon-reversal"
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.south-indian-boundary-currents"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Agulhas and the West Australian Current",
+        "hi": "अगुलहास और पश्चिमी ऑस्ट्रेलियाई धारा"
+      },
+      "body": {
+        "en": "The Agulhas Current is warm and flows south along the east coast of Africa, from about 27 to 40 degrees south.\n\nThe West Australian Current is cold and flows north along Western Australia.",
+        "hi": "अगुलहास धारा गर्म है और अफ़्रीका के पूर्वी तट के साथ लगभग 27 से 40 डिग्री दक्षिण तक दक्षिण की ओर बहती है।\n\nपश्चिमी ऑस्ट्रेलियाई धारा ठंडी है और पश्चिमी ऑस्ट्रेलिया के साथ उत्तर की ओर बहती है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Wikipedia: Agulhas Current [facts.md S6]",
+        "url": "https://en.wikipedia.org/wiki/Agulhas_Current",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.oceanography.boundary-currents"
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.circumpolar-current"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The current that circles Antarctica",
+        "hi": "अंटार्कटिका के चारों ओर बहती धारा"
+      },
+      "body": {
+        "en": "The Antarctic Circumpolar Current, also called the West Wind Drift, flows cold and east right round the Southern Ocean.\n\nIt is deep and relatively slow.",
+        "hi": "अंटार्कटिक सर्कम्पोलर धारा, जिसे वेस्ट विंड ड्रिफ़्ट भी कहते हैं, दक्षिणी महासागर के चारों ओर ठंडी होकर पूर्व की ओर बहती है।\n\nयह गहरी और अपेक्षाकृत धीमी है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Wikipedia: Antarctic Circumpolar Current [facts.md S7]",
+        "url": "https://en.wikipedia.org/wiki/Antarctic_Circumpolar_Current",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.oceanography.circumpolar"
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:12",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.south-pacific-gyre",
+        "geography.oceanography.ocean-currents-map.named-currents.indian-ocean-monsoon-reversal",
+        "geography.oceanography.ocean-currents-map.named-currents.south-indian-boundary-currents",
+        "geography.oceanography.ocean-currents-map.named-currents.circumpolar-current"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "South Pacific: anticlockwise. East Australian warm south; Peru or Humboldt cold north.",
+          "hi": "दक्षिणी प्रशांत: घड़ी की विपरीत। पूर्वी ऑस्ट्रेलियाई गर्म, दक्षिण; पेरू या हम्बोल्ट ठंडी, उत्तर।"
+        },
+        {
+          "en": "Indian Ocean: the monsoon reverses the north. Agulhas warm south; West Australian cold north.",
+          "hi": "हिंद महासागर: उत्तर में मानसून से दिशा उलटती है। अगुलहास गर्म, दक्षिण; पश्चिमी ऑस्ट्रेलियाई ठंडी, उत्तर।"
+        },
+        {
+          "en": "Antarctic Circumpolar: cold, east, all round Antarctica.",
+          "hi": "अंटार्कटिक सर्कम्पोलर: ठंडी, पूर्व की ओर, अंटार्कटिका के चारों ओर।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.map-reading.boundary-current-rule"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The boundary-current rule",
+        "hi": "सीमा-धारा का नियम"
+      },
+      "body": {
+        "en": "In a subtropical gyre, the western boundary current is warm and flows toward the pole. The eastern boundary current is cold and flows toward the equator.\n\nThe Gulf Stream and the Kuroshio are western examples. The Peru or Humboldt, Benguela and California currents are eastern examples.",
+        "hi": "उपोष्ण गायर में पश्चिमी सीमा धारा गर्म होती है और ध्रुव की ओर बहती है। पूर्वी सीमा धारा ठंडी होती है और विषुवत की ओर बहती है।\n\nगल्फ़ स्ट्रीम और कुरोशियो पश्चिमी उदाहरण हैं। पेरू या हम्बोल्ट, बेंगुएला और कैलिफ़ोर्निया धाराएँ पूर्वी उदाहरण हैं।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.boundary-currents"
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.map-reading.coastal-temperature-effect"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Warm currents warm the coast",
+        "hi": "गर्म धाराएँ तट को गर्म करती हैं"
+      },
+      "body": {
+        "en": "Warm currents raise the temperature of the air over the coasts they reach.\n\nThe North Atlantic Drift keeps north-west Europe milder than other areas at the same latitude. The cold Peru Current cools the coast of Peru and adds to its dryness.",
+        "hi": "गर्म धाराएँ उन तटों के ऊपर की हवा का तापमान बढ़ाती हैं जहाँ वे पहुँचती हैं।\n\nनॉर्थ अटलांटिक ड्रिफ़्ट उत्तर-पश्चिमी यूरोप को उसी अक्षांश के अन्य क्षेत्रों से अधिक सौम्य रखती है। ठंडी पेरू धारा पेरू के तट को ठंडा करती है और उसकी शुष्कता बढ़ाती है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "NOAA: Ocean currents facts [facts.md S2]",
+        "url": "https://oceanservice.noaa.gov/facts/current.html",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.boundary-currents"
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.map-reading.equatorial-countercurrents"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Countercurrents between the westward currents",
+        "hi": "पश्चिमी धाराओं के बीच प्रतिधाराएँ"
+      },
+      "body": {
+        "en": "Narrow eastward countercurrents run between the great westward equatorial currents.\n\nThey flow east while the main equatorial currents flow west.",
+        "hi": "संकरी पूर्वगामी प्रतिधाराएँ बड़ी पश्चिमगामी विषुवतीय धाराओं के बीच बहती हैं।\n\nवे पूर्व की ओर बहती हैं, जबकि मुख्य विषुवतीय धाराएँ पश्चिम की ओर बहती हैं।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.gyre-hemispheres"
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:16",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.map-reading.boundary-current-rule",
+        "geography.oceanography.ocean-currents-map.map-reading.coastal-temperature-effect",
+        "geography.oceanography.ocean-currents-map.named-currents.north-atlantic-labrador-meeting",
+        "geography.oceanography.ocean-currents-map.named-currents.indian-ocean-monsoon-reversal",
+        "geography.oceanography.ocean-currents-map.named-currents.circumpolar-current"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Not: The Gulf Stream and the Kuroshio cool their coasts. Correct: They are warm western boundary currents, and they warm the coasts they reach.",
+          "hi": "गलत: गल्फ़ स्ट्रीम और कुरोशियो अपने तटों को ठंडा करती हैं। सही: ये गर्म पश्चिमी सीमा धाराएँ हैं और ये अपने तटों को गर्म करती हैं।"
+        },
+        {
+          "en": "Not: The Labrador Current meets the Gulf Stream near Japan. Correct: That meeting is near Nova Scotia. Near Japan, the Kuroshio meets the Oyashio.",
+          "hi": "गलत: लैब्राडोर धारा जापान के पास गल्फ़ स्ट्रीम से मिलती है। सही: वह मिलन नोवा स्कोशिया के पास है। जापान के पास कुरोशियो ओयाशियो से मिलती है।"
+        },
+        {
+          "en": "Not: The northern Indian Ocean current flows one way all year. Correct: Its circulation reverses with the monsoon.",
+          "hi": "गलत: उत्तरी हिंद महासागर की धारा पूरे वर्ष एक ही दिशा में बहती है। सही: इसका परिसंचरण मानसून के साथ उलट जाता है।"
+        },
+        {
+          "en": "Not: The Peru Current warms the coast of Peru. Correct: It is cold. It cools the coast and adds to the dryness.",
+          "hi": "गलत: पेरू धारा पेरू के तट को गर्म करती है। सही: यह ठंडी धारा है। यह तट को ठंडा करती है और शुष्कता बढ़ाती है।"
+        },
+        {
+          "en": "Not: The Antarctic Circumpolar Current flows west. Correct: It flows east, all round the Southern Ocean.",
+          "hi": "गलत: अंटार्कटिक सर्कम्पोलर धारा पश्चिम की ओर बहती है। सही: यह दक्षिणी महासागर के चारों ओर पूर्व की ओर बहती है।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.ocean-currents-map:dd:17",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.map-reading.boundary-current-rule",
+        "geography.oceanography.ocean-currents-map.map-reading.equatorial-countercurrents",
+        "geography.oceanography.ocean-currents-map.map-reading.coastal-temperature-effect"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Gyre: a loop of currents. North Atlantic and North Pacific clockwise; South Atlantic and South Pacific anticlockwise.",
+          "hi": "गायर: धाराओं का चक्र। उत्तरी अटलांटिक और उत्तरी प्रशांत घड़ी की दिशा में; दक्षिणी अटलांटिक और दक्षिणी प्रशांत उसके विपरीत।"
+        },
+        {
+          "en": "Boundary rule: western current warm and toward the pole; eastern current cold and toward the equator.",
+          "hi": "सीमा नियम: पश्चिमी धारा गर्म और ध्रुव की ओर; पूर्वी धारा ठंडी और विषुवत की ओर।"
+        },
+        {
+          "en": "Countercurrents: narrow, eastward, between the westward equatorial currents.",
+          "hi": "प्रतिधाराएँ: संकरी, पूर्व की ओर, पश्चिमगामी विषुवतीय धाराओं के बीच।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      }
+    }
+  ]
+}

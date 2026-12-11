@@ -1,0 +1,149 @@
+{
+  "schema": "revision_sheet@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 2 National Income Accounting [facts.md S1]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S2]",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI, National Accounts Statistics: concepts and definitions; new GDP series with base year 2022-23, 27 Feb 2026 [facts.md S3]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Chapter revision sheet. Points are summaries of the six topic sheets.",
+  "id": "rs.economy.national-income-indicators",
+  "scope": "chapter",
+  "chapter": "economy.national-income-indicators",
+  "title": {
+    "en": "National Income and Indicators: revision",
+    "hi": "राष्ट्रीय आय और संकेतक: पुनरावृत्ति"
+  },
+  "concepts": [
+    "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition",
+    "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia",
+    "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp",
+    "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income",
+    "economy.national-income-indicators.nominal-vs-real.values.nominal-vs-real",
+    "economy.national-income-indicators.nominal-vs-real.base-year.base-year-reference",
+    "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule",
+    "economy.national-income-indicators.nominal-vs-real.india-series.india-2022-23-series",
+    "economy.national-income-indicators.measurement-methods.overview.three-methods",
+    "economy.national-income-indicators.measurement-methods.product.value-added-method",
+    "economy.national-income-indicators.measurement-methods.income.income-method",
+    "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method",
+    "economy.national-income-indicators.growth-per-capita.growth.growth-rate",
+    "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income",
+    "economy.national-income-indicators.growth-per-capita.population-link.population-trap",
+    "economy.national-income-indicators.growth-per-capita.development.growth-vs-development",
+    "economy.national-income-indicators.base-year-revisions.history.base-year-list",
+    "economy.national-income-indicators.base-year-revisions.revision.why-revise",
+    "economy.national-income-indicators.base-year-revisions.series.series-2022-23",
+    "economy.national-income-indicators.base-year-revisions.effects.revision-effects",
+    "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula",
+    "economy.national-income-indicators.gdp-deflator.cpi-compare.deflator-vs-cpi",
+    "economy.national-income-indicators.gdp-deflator.inflation.deflator-inflation",
+    "economy.national-income-indicators.gdp-deflator.india.implicit-deflator"
+  ],
+  "points": [
+    {
+      "en": "GDP is final goods inside the domestic territory in one period. Residence decides GNP; place decides GDP.",
+      "hi": "GDP घरेलू सीमा में एक अवधि की अंतिम वस्तुएँ हैं। निवास GNP तय करता है; स्थान GDP तय करता है।"
+    },
+    {
+      "en": "Ladder: add NFIA, drop depreciation, remove net indirect taxes.",
+      "hi": "सीढ़ी: NFIA जोड़ें, मूल्यह्रास घटाएँ, शुद्ध अप्रत्यक्ष कर हटाएँ।"
+    },
+    {
+      "en": "Nominal = current prices. Real = base-year prices. Nominal rises with prices; real rises only with output.",
+      "hi": "नॉमिनल = वर्तमान कीमतें। वास्तविक = आधार वर्ष की कीमतें। नॉमिनल कीमतों से बढ़ता है; वास्तविक केवल उत्पादन से।"
+    },
+    {
+      "en": "Three methods: value added (product), income and expenditure. In principle all three give the same total.",
+      "hi": "तीन विधियाँ: मूल्य वर्धन (उत्पाद), आय और व्यय। सिद्धांततः तीनों एक ही कुल देती हैं।"
+    },
+    {
+      "en": "Growth = change ÷ last year × 100 on real GDP. Per capita = national income ÷ population.",
+      "hi": "वृद्धि = बदलाव ÷ पिछला वर्ष × 100, वास्तविक GDP पर। प्रति व्यक्ति = राष्ट्रीय आय ÷ जनसंख्या।"
+    },
+    {
+      "en": "Nine base years, current base 2022-23 from 27 February 2026. A revision changes past levels and growth rates.",
+      "hi": "नौ आधार वर्ष, वर्तमान आधार 2022-23, 27 फ़रवरी 2026 से। संशोधन पिछले स्तर और वृद्धि दरें बदलता है।"
+    },
+    {
+      "en": "Deflator = nominal over real, times 100, equal to 100 in the base year. CPI is a fixed basket with imports; the deflator is not.",
+      "hi": "अवमूल्यक = नॉमिनल ÷ वास्तविक × 100, आधार वर्ष में 100। CPI में तय टोकरी है, आयात सहित; अवमूल्यक में नहीं।"
+    }
+  ],
+  "formulas": [
+    {
+      "name": {
+        "en": "GNP",
+        "hi": "GNP"
+      },
+      "latex": "GNP = GDP + NFIA",
+      "concept": "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia"
+    },
+    {
+      "name": {
+        "en": "NDP and NNP",
+        "hi": "NDP और NNP"
+      },
+      "latex": "NDP = GDP - D; NNP = GNP - D",
+      "concept": "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp"
+    },
+    {
+      "name": {
+        "en": "Real growth",
+        "hi": "वास्तविक वृद्धि"
+      },
+      "latex": "g_real ≈ g_nominal - inflation",
+      "concept": "economy.national-income-indicators.nominal-vs-real.real-growth.real-growth-rule"
+    },
+    {
+      "name": {
+        "en": "Expenditure method",
+        "hi": "व्यय विधि"
+      },
+      "latex": "GDP_{mp} = C + I + G + (X - M)",
+      "concept": "economy.national-income-indicators.measurement-methods.expenditure.expenditure-method"
+    },
+    {
+      "name": {
+        "en": "Per capita growth",
+        "hi": "प्रति व्यक्ति वृद्धि"
+      },
+      "latex": "g_pc ≈ g_NI - g_pop",
+      "concept": "economy.national-income-indicators.growth-per-capita.population-link.population-trap"
+    },
+    {
+      "name": {
+        "en": "GVA at basic prices",
+        "hi": "बेसिक कीमतों पर GVA"
+      },
+      "latex": "GVA_bp = GVA_fc + PT - PS",
+      "concept": "economy.national-income-indicators.base-year-revisions.series.series-2022-23"
+    },
+    {
+      "name": {
+        "en": "GDP deflator",
+        "hi": "GDP अवमूल्यक"
+      },
+      "latex": "Deflator = Nominal GDP / Real GDP × 100",
+      "concept": "economy.national-income-indicators.gdp-deflator.deflator.deflator-formula"
+    }
+  ]
+}

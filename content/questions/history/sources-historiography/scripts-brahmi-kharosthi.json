@@ -1,0 +1,1607 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/formulas/ga-static-core.md, concepts/ga/tricks.md, not public); fact rows checked by the video pipeline [facts.md S1]",
+      "retrieved": "2026-10-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti repo facts: subjects/05-history/05-ancient-india/02-mauryas, 07-indo-greeks, 01-mahajanapadas-magadha facts.md [facts.md S2-S4]",
+      "retrieved": "2026-10-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Brahmi script [facts.md S5]",
+      "url": "https://en.wikipedia.org/wiki/Brahmi_script",
+      "retrieved": "2026-10-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Kharosthi [facts.md S6]",
+      "url": "https://en.wikipedia.org/wiki/Kharosthi",
+      "retrieved": "2026-10-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Early Indian epigraphy [facts.md S7]",
+      "url": "https://en.wikipedia.org/wiki/Early_Indian_epigraphy",
+      "retrieved": "2026-10-08"
+    },
+    {
+      "kind": "pyq",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/questions/by-subject/ga.jsonl, not public); fact rows checked by the video pipeline [facts.md S8]",
+      "retrieved": "2026-10-08"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-05",
+  "hi_source": "translation",
+  "notes": "SSC CGL style single-answer MCQs. Every fact comes from the topic's facts.md; Hindi written for this file.",
+  "topic": "history.sources-historiography.scripts-brahmi-kharosthi",
+  "questions": [
+    {
+      "id": "q.history.sources-historiography.scripts-brahmi-kharosthi.0001",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.scripts-brahmi-kharosthi.basics.script-and-language",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which statement about script and language is correct?",
+        "hi": "लिपि और भाषा के बारे में कौन-सा कथन सही है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "A language can be written in only one script",
+            "hi": "एक भाषा केवल एक लिपि में लिखी जा सकती है"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Script and language mean the same",
+            "hi": "लिपि और भाषा का अर्थ एक ही है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Scripts are spoken",
+            "hi": "लिपियाँ बोली जाती हैं"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "One script can write many languages",
+            "hi": "एक लिपि कई भाषाएँ लिख सकती है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Prakrit and Brahmi are not the same thing.",
+          "hi": "प्राकृत और ब्राह्मी एक चीज़ नहीं हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A script is the written signs; a language is what is spoken. Brahmi, for example, wrote Prakrit, and its descendants write many languages.",
+          "hi": "लिपि लिखित चिह्न है; भाषा वह है जो बोली जाती है। उदाहरण के लिए, ब्राह्मी ने प्राकृत लिखी, और उसकी संतान लिपियाँ कई भाषाएँ लिखती हैं।"
+        },
+        "steps": [
+          {
+            "en": "Script = written signs; language = speech.",
+            "hi": "लिपि = लिखित चिह्न; भाषा = बोली।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "One language can use more than one script.",
+              "hi": "एक भाषा एक से अधिक लिपियों में लिखी जा सकती है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "They are different things.",
+              "hi": "ये अलग चीज़ें हैं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Languages are spoken; scripts are written.",
+              "hi": "भाषाएँ बोली जाती हैं; लिपियाँ लिखी जाती हैं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.scripts-brahmi-kharosthi.0002",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.scripts-brahmi-kharosthi.basics.script-and-language",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Brahmi is called an abugida because:",
+        "hi": "ब्राह्मी को आबुगिडा क्यों कहा जाता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It has no vowels",
+            "hi": "इसमें स्वर नहीं हैं"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It is written right to left",
+            "hi": "यह दाएँ से बाएँ लिखी जाती है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Each consonant carries an inherent 'a', and other vowels are added as marks",
+            "hi": "हर व्यंजन में अंतर्निहित 'अ' होता है, और अन्य स्वर मात्राओं से जुड़ते हैं"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It uses pictures for words",
+            "hi": "यह शब्दों के लिए चित्र प्रयोग करती है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Think of how क becomes कि.",
+          "hi": "सोचिए क से कि कैसे बनता है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "In an abugida a consonant sign already says 'ka', and marks (matras) change the vowel. Devanagari, a descendant, works the same way.",
+          "hi": "आबुगिडा में व्यंजन चिह्न पहले से 'क' बोलता है, और मात्राएँ स्वर बदलती हैं। इसकी संतान देवनागरी भी ऐसे ही काम करती है।"
+        },
+        "steps": [
+          {
+            "en": "Abugida = consonant + inherent 'a' + matras.",
+            "hi": "आबुगिडा = व्यंजन + अंतर्निहित 'अ' + मात्राएँ।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "It has vowels, written as signs and matras.",
+              "hi": "इसमें स्वर हैं, चिह्नों और मात्राओं के रूप में।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Brahmi runs left to right.",
+              "hi": "ब्राह्मी बाएँ से दाएँ चलती है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Picture signs describe the Indus script, not Brahmi.",
+              "hi": "चित्र-चिह्न सिंधु लिपि के हैं, ब्राह्मी के नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.scripts-brahmi-kharosthi.0003",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.scripts-brahmi-kharosthi.basics.script-and-language",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The Buddhist text Lalitavistara lists how many scripts, with Brahmi first?",
+        "hi": "बौद्ध ग्रंथ ललितविस्तर ब्राह्मी को पहले रखते हुए कितनी लिपियाँ गिनाता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "18",
+            "hi": "18"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "64",
+            "hi": "64"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "108",
+            "hi": "108"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "198",
+            "hi": "198"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The same number as squares on a chessboard.",
+          "hi": "शतरंज के खानों जितनी संख्या।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The Lalitavistara names 64 scripts, Brahmi first. Jain texts list 18, with Brahmi first and Kharosthi fourth.",
+          "hi": "ललितविस्तर 64 लिपियाँ गिनाता है, ब्राह्मी पहली। जैन ग्रंथ 18 गिनाते हैं, ब्राह्मी पहली और खरोष्ठी चौथी।"
+        },
+        "steps": [
+          {
+            "en": "Lalitavistara: 64 scripts.",
+            "hi": "ललितविस्तर: 64 लिपियाँ।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "18 is the Jain list.",
+              "hi": "18 जैन सूची है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "108 is the count of Upanishads.",
+              "hi": "108 उपनिषदों की संख्या है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "198 is one survey's count of Brahmi descendants.",
+              "hi": "198 एक सर्वेक्षण में ब्राह्मी की संतान लिपियों की गिनती है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.scripts-brahmi-kharosthi.0004",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.scripts-brahmi-kharosthi.brahmi.brahmi",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In which direction is Brahmi written?",
+        "hi": "ब्राह्मी किस दिशा में लिखी जाती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Left to right",
+            "hi": "बाएँ से दाएँ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Right to left",
+            "hi": "दाएँ से बाएँ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Top to bottom",
+            "hi": "ऊपर से नीचे"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Alternating each line",
+            "hi": "हर पंक्ति में बदलकर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Same way you read this Hindi.",
+          "hi": "जैसे आप यह हिंदी पढ़ते हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Brahmi runs left to right, like Devanagari today. Kharosthi is the one that runs right to left.",
+          "hi": "ब्राह्मी बाएँ से दाएँ चलती है, आज की देवनागरी की तरह। दाएँ से बाएँ खरोष्ठी चलती है।"
+        },
+        "steps": [
+          {
+            "en": "Brahmi: left to right.",
+            "hi": "ब्राह्मी: बाएँ से दाएँ।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Right to left is Kharosthi: the classic swap.",
+              "hi": "दाएँ से बाएँ खरोष्ठी है: यही आम उलझन है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Not top to bottom.",
+              "hi": "ऊपर से नीचे नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The sources give one direction only.",
+              "hi": "स्रोत केवल एक दिशा बताते हैं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.scripts-brahmi-kharosthi.0005",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.scripts-brahmi-kharosthi.brahmi.brahmi",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "The earliest undisputed, securely dated examples of Brahmi are:",
+        "hi": "ब्राह्मी के सबसे पुराने निर्विवाद, निश्चित-तिथि वाले उदाहरण कौन-से हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Harappan seals",
+            "hi": "हड़प्पा की मुहरें"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Gupta gold coins",
+            "hi": "गुप्त स्वर्ण सिक्के"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Gandharan birch-bark manuscripts",
+            "hi": "गांधार की भोजपत्र पांडुलिपियाँ"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "The edicts of Ashoka",
+            "hi": "अशोक के अभिलेख"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "3rd century BCE, a Mauryan emperor.",
+          "hi": "3री सदी ई.पू., एक मौर्य सम्राट।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Brahmi appears fully developed by the 3rd century BCE, and Ashoka's edicts, about 250-232 BCE, are its earliest securely dated examples.",
+          "hi": "ब्राह्मी 3री सदी ई.पू. तक पूर्ण विकसित दिखती है, और लगभग 250-232 ई.पू. के अशोक के अभिलेख इसके सबसे पुराने निश्चित-तिथि उदाहरण हैं।"
+        },
+        "steps": [
+          {
+            "en": "Earliest securely dated Brahmi = Ashoka's edicts.",
+            "hi": "सबसे पुरानी निश्चित-तिथि ब्राह्मी = अशोक के अभिलेख।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Harappan seals use the undeciphered Indus script.",
+              "hi": "हड़प्पा की मुहरें अपठित सिंधु लिपि में हैं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Gupta coins are centuries later.",
+              "hi": "गुप्त सिक्के सदियों बाद के हैं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "These are in Kharosthi, from about the 1st century CE.",
+              "hi": "ये खरोष्ठी में हैं, लगभग 1ली सदी ई. की।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.scripts-brahmi-kharosthi.0006",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.scripts-brahmi-kharosthi.brahmi.brahmi",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which statement about the origin of Brahmi is correct?",
+        "hi": "ब्राह्मी के उद्गम के बारे में कौन-सा कथन सही है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "It is proved to come from the Indus script",
+            "hi": "यह सिद्ध है कि यह सिंधु लिपि से निकली"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "It was invented by James Prinsep",
+            "hi": "इसका आविष्कार जेम्स प्रिंसेप ने किया"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "It is debated; most scholars accept a Semitic (Aramaic) model, others argue an indigenous origin",
+            "hi": "यह विवादित है; अधिकतर विद्वान सेमिटिक (अरामाई) मॉडल मानते हैं, कुछ देशी उद्गम मानते हैं"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "It comes from Kharosthi",
+            "hi": "यह खरोष्ठी से निकली"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Watch for the word 'proved'.",
+          "hi": "'सिद्ध' शब्द पर ध्यान दीजिए।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "No theory is proved. The majority view is a Semitic, usually Aramaic, model or influence; others argue an indigenous origin or an Indus link.",
+          "hi": "कोई सिद्धांत सिद्ध नहीं है। अधिकतर विद्वान सेमिटिक, प्रायः अरामाई, मॉडल या प्रभाव मानते हैं; कुछ देशी उद्गम या सिंधु संबंध मानते हैं।"
+        },
+        "steps": [
+          {
+            "en": "Origin of Brahmi: debated; majority Semitic model.",
+            "hi": "ब्राह्मी का उद्गम: विवादित; अधिकतर सेमिटिक मॉडल।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "The Indus link is one view, not proved.",
+              "hi": "सिंधु संबंध एक मत है, सिद्ध नहीं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Prinsep deciphered it in the 1830s; it is far older.",
+              "hi": "प्रिंसेप ने 1830 के दशक में इसे पढ़ा; यह बहुत पुरानी है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Brahmi and Kharosthi differ too much for a parent-child link.",
+              "hi": "ब्राह्मी और खरोष्ठी में अंतर इतना है कि माता-संतान संबंध संभव नहीं लगता।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.scripts-brahmi-kharosthi.0007",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.scripts-brahmi-kharosthi.kharosthi.kharosthi",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Kharosthi was written:",
+        "hi": "खरोष्ठी कैसे लिखी जाती थी?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Left to right",
+            "hi": "बाएँ से दाएँ"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Right to left",
+            "hi": "दाएँ से बाएँ"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Bottom to top",
+            "hi": "नीचे से ऊपर"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "In circles",
+            "hi": "गोल घेरे में"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Opposite of Brahmi.",
+          "hi": "ब्राह्मी का उलटा।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Kharosthi came from the Aramaic alphabet and runs right to left.",
+          "hi": "खरोष्ठी अरामाई वर्णमाला से निकली और दाएँ से बाएँ चलती है।"
+        },
+        "steps": [
+          {
+            "en": "Kharosthi: right to left.",
+            "hi": "खरोष्ठी: दाएँ से बाएँ।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Left to right is Brahmi.",
+              "hi": "बाएँ से दाएँ ब्राह्मी है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Not bottom to top.",
+              "hi": "नीचे से ऊपर नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Not in circles.",
+              "hi": "गोल घेरे में नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.scripts-brahmi-kharosthi.0008",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.scripts-brahmi-kharosthi.kharosthi.kharosthi",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Kharosthi was used mainly in which region?",
+        "hi": "खरोष्ठी मुख्यतः किस क्षेत्र में प्रयोग होती थी?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Gandhara in the north-west",
+            "hi": "उत्तर-पश्चिम में गांधार"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "The Deccan",
+            "hi": "दक्कन"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Tamil Nadu",
+            "hi": "तमिलनाडु"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Magadha",
+            "hi": "मगध"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Where Persian rule touched India.",
+          "hi": "जहाँ फ़ारसी शासन भारत से मिला।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Kharosthi was developed in Gandhara, today's north Pakistan and eastern Afghanistan. Elsewhere, the script was Brahmi.",
+          "hi": "खरोष्ठी गांधार में विकसित हुई, जो आज का उत्तरी पाकिस्तान और पूर्वी अफ़ग़ानिस्तान है। अन्य जगह लिपि ब्राह्मी थी।"
+        },
+        "steps": [
+          {
+            "en": "Kharosthi = Gandhara, north-west only.",
+            "hi": "खरोष्ठी = गांधार, केवल उत्तर-पश्चिम।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The Deccan used Brahmi.",
+              "hi": "दक्कन में ब्राह्मी थी।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The south used Tamil-Brahmi.",
+              "hi": "दक्षिण में तमिल-ब्राह्मी थी।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Magadha, the Mauryan heartland, used Brahmi.",
+              "hi": "मौर्य केंद्र मगध में ब्राह्मी थी।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.scripts-brahmi-kharosthi.0009",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.scripts-brahmi-kharosthi.kharosthi.kharosthi",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Kharosthi is derived from which alphabet?",
+        "hi": "खरोष्ठी किस वर्णमाला से निकली?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Greek",
+            "hi": "यूनानी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Brahmi",
+            "hi": "ब्राह्मी"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Latin",
+            "hi": "लैटिन"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Aramaic",
+            "hi": "अरामाई"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "It came with the Persian empire.",
+          "hi": "यह फ़ारसी साम्राज्य के साथ आई।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Aramaic reached the north-west with the Achaemenid (Persian) empire, and Kharosthi grew from it with heavy changes.",
+          "hi": "अरामाई हख़ामनी (फ़ारसी) साम्राज्य के साथ उत्तर-पश्चिम पहुँची, और खरोष्ठी बहुत बदलावों के साथ उसी से बनी।"
+        },
+        "steps": [
+          {
+            "en": "Kharosthi from Aramaic.",
+            "hi": "खरोष्ठी अरामाई से।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Greek appears beside Kharosthi on coins, but is not its parent.",
+              "hi": "यूनानी सिक्कों पर खरोष्ठी के साथ है, पर उसकी जननी नहीं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Brahmi and Kharosthi are sister scripts, not parent and child.",
+              "hi": "ब्राह्मी और खरोष्ठी बहन लिपियाँ हैं, माता-संतान नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Latin has no link in the sources.",
+              "hi": "स्रोतों में लैटिन का कोई संबंध नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.scripts-brahmi-kharosthi.0010",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.scripts-brahmi-kharosthi.decipherment.decipherment",
+          "weight": 1
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Who deciphered Brahmi in the 1830s?",
+        "hi": "1830 के दशक में ब्राह्मी किसने पढ़ी?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "William Jones",
+            "hi": "विलियम जोन्स"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Alexander Cunningham",
+            "hi": "अलेक्ज़ैंडर कनिंघम"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "James Prinsep",
+            "hi": "जेम्स प्रिंसेप"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Max Muller",
+            "hi": "मैक्स मूलर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Prinsep in 1837.",
+          "hi": "1837 में प्रिंसेप।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "James Prinsep, secretary of the Asiatic Society of Bengal, deciphered Brahmi; the usual date is 1837.",
+          "hi": "एशियाटिक सोसाइटी ऑफ़ बंगाल के सचिव जेम्स प्रिंसेप ने ब्राह्मी पढ़ी; प्रायः तिथि 1837 है।"
+        },
+        "steps": [
+          {
+            "en": "Brahmi deciphered: James Prinsep, 1837.",
+            "hi": "ब्राह्मी का पाठ: जेम्स प्रिंसेप, 1837।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Jones founded the Asiatic Society in 1784.",
+              "hi": "जोन्स ने 1784 में एशियाटिक सोसाइटी स्थापित की।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Cunningham headed the ASI from 1861.",
+              "hi": "कनिंघम 1861 से ASI के प्रमुख थे।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Max Muller edited the Sacred Books of the East.",
+              "hi": "मैक्स मूलर ने सेक्रेड बुक्स ऑफ़ द ईस्ट का संपादन किया।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.scripts-brahmi-kharosthi.0011",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.scripts-brahmi-kharosthi.decipherment.decipherment",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "What helped scholars read Kharosthi in the 1830s?",
+        "hi": "1830 के दशक में खरोष्ठी पढ़ने में विद्वानों को किससे मदद मिली?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Harappan seals",
+            "hi": "हड़प्पा की मुहरें"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Bilingual Indo-Greek coins",
+            "hi": "द्विभाषी हिंद-यूनानी सिक्के"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Gupta inscriptions",
+            "hi": "गुप्त अभिलेख"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Tamil-Brahmi caves",
+            "hi": "तमिल-ब्राह्मी गुफाएँ"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "A key with two languages.",
+          "hi": "दो भाषाओं वाली चाबी।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Indo-Greek coins carry Greek on one side and Kharosthi on the other, so the known Greek side was the key to the unknown script.",
+          "hi": "हिंद-यूनानी सिक्कों पर एक ओर यूनानी और दूसरी ओर खरोष्ठी है, इसलिए ज्ञात यूनानी पक्ष अनजानी लिपि की चाबी बना।"
+        },
+        "steps": [
+          {
+            "en": "Kharosthi read from bilingual Indo-Greek coins.",
+            "hi": "खरोष्ठी द्विभाषी हिंद-यूनानी सिक्कों से पढ़ी गई।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Harappan seals are still unread.",
+              "hi": "हड़प्पा की मुहरें अब भी अपठित हैं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Gupta inscriptions are in Brahmi, not Kharosthi.",
+              "hi": "गुप्त अभिलेख ब्राह्मी में हैं, खरोष्ठी में नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Tamil-Brahmi is in the south, not Kharosthi.",
+              "hi": "तमिल-ब्राह्मी दक्षिण की है, खरोष्ठी नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.scripts-brahmi-kharosthi.0012",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.scripts-brahmi-kharosthi.decipherment.decipherment",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "At which site did Ashoka use the Kharosthi script?",
+        "hi": "अशोक ने किस स्थल पर खरोष्ठी लिपि का प्रयोग किया?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Shahbazgarhi",
+            "hi": "शाहबाज़गढ़ी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Maski",
+            "hi": "मास्की"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Kandahar",
+            "hi": "कंधार"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Lumbini",
+            "hi": "लुम्बिनी"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "A north-western site.",
+          "hi": "उत्तर-पश्चिम का स्थल।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Ashoka used Kharosthi at Shahbazgarhi and Mansehra in the north-west. Kandahar has Greek and Aramaic; most other sites have Brahmi.",
+          "hi": "अशोक ने उत्तर-पश्चिम में शाहबाज़गढ़ी और मानसेहरा पर खरोष्ठी का प्रयोग किया। कंधार में यूनानी और अरामाई है; अधिकतर अन्य स्थलों पर ब्राह्मी।"
+        },
+        "steps": [
+          {
+            "en": "Kharosthi edicts: Shahbazgarhi, Mansehra.",
+            "hi": "खरोष्ठी अभिलेख: शाहबाज़गढ़ी, मानसेहरा।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Maski, in Karnataka, is in Brahmi.",
+              "hi": "कर्नाटक का मास्की ब्राह्मी में है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Kandahar has Greek and Aramaic.",
+              "hi": "कंधार में यूनानी और अरामाई है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The sources do not list Lumbini as a Kharosthi site.",
+              "hi": "स्रोत लुम्बिनी को खरोष्ठी स्थल नहीं बताते।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.scripts-brahmi-kharosthi.0013",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.scripts-brahmi-kharosthi.descendants.brahmi-descendants",
+          "weight": 1
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Devanagari descends from which script?",
+        "hi": "देवनागरी किस लिपि से निकली है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Kharosthi",
+            "hi": "खरोष्ठी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Aramaic",
+            "hi": "अरामाई"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Perso-Arabic",
+            "hi": "फ़ारसी-अरबी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Brahmi",
+            "hi": "ब्राह्मी"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The script that lived on.",
+          "hi": "जो लिपि जीवित रही।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Brahmi led to the Gupta script, then Siddham and Nagari, and so to Devanagari.",
+          "hi": "ब्राह्मी से गुप्त लिपि बनी, फिर सिद्धम और नागरी, और इस तरह देवनागरी।"
+        },
+        "steps": [
+          {
+            "en": "Brahmi, Gupta, Siddham, Nagari, Devanagari.",
+            "hi": "ब्राह्मी, गुप्त, सिद्धम, नागरी, देवनागरी।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Kharosthi died out and left no Indian descendants.",
+              "hi": "खरोष्ठी लुप्त हो गई और उसकी कोई भारतीय संतान नहीं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Aramaic is the parent of Kharosthi.",
+              "hi": "अरामाई खरोष्ठी की जननी है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Perso-Arabic is Urdu's script.",
+              "hi": "फ़ारसी-अरबी उर्दू की लिपि है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.scripts-brahmi-kharosthi.0014",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.scripts-brahmi-kharosthi.descendants.brahmi-descendants",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which modern Indian language does NOT use a Brahmi-derived script?",
+        "hi": "कौन-सी आधुनिक भारतीय भाषा ब्राह्मी से निकली लिपि का प्रयोग नहीं करती?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Bengali",
+            "hi": "बांग्ला"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Tamil",
+            "hi": "तमिल"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Urdu",
+            "hi": "उर्दू"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Gujarati",
+            "hi": "गुजराती"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "One language uses a script from West Asia.",
+          "hi": "एक भाषा पश्चिम एशिया की लिपि प्रयोग करती है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Bengali, Tamil and Gujarati scripts all come from Brahmi. Urdu uses the Perso-Arabic script.",
+          "hi": "बांग्ला, तमिल और गुजराती लिपियाँ ब्राह्मी से निकली हैं। उर्दू फ़ारसी-अरबी लिपि में है।"
+        },
+        "steps": [
+          {
+            "en": "Urdu = Perso-Arabic, not from Brahmi.",
+            "hi": "उर्दू = फ़ारसी-अरबी, ब्राह्मी से नहीं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Bengali script descends from Brahmi.",
+              "hi": "बांग्ला लिपि ब्राह्मी से है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Tamil descends through Tamil-Brahmi.",
+              "hi": "तमिल तमिल-ब्राह्मी के रास्ते ब्राह्मी से है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Gujarati script descends from Brahmi.",
+              "hi": "गुजराती लिपि ब्राह्मी से है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 36,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.history.sources-historiography.scripts-brahmi-kharosthi.0015",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "history.sources-historiography.scripts-brahmi-kharosthi.descendants.brahmi-descendants",
+          "weight": 1
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Tamil-Brahmi, used for Old Tamil from about the 3rd century BCE, is found at:",
+        "hi": "लगभग 3री सदी ई.पू. से पुरानी तमिल के लिए प्रयुक्त तमिल-ब्राह्मी कहाँ मिलती है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Taxila",
+            "hi": "तक्षशिला"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Mangulam, Tamil Nadu",
+            "hi": "मांगुलम, तमिलनाडु"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Shahbazgarhi",
+            "hi": "शाहबाज़गढ़ी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Junagadh",
+            "hi": "जूनागढ़"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "It is in the far south.",
+          "hi": "यह सुदूर दक्षिण में है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Mangulam in Tamil Nadu has Tamil-Brahmi records of stone beds made for Jain ascetics.",
+          "hi": "तमिलनाडु के मांगुलम में जैन तपस्वियों के लिए बनाए पत्थर के बिस्तरों के तमिल-ब्राह्मी अभिलेख हैं।"
+        },
+        "steps": [
+          {
+            "en": "Tamil-Brahmi: Mangulam.",
+            "hi": "तमिल-ब्राह्मी: मांगुलम।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Taxila is in the north-west, where an Aramaic inscription was found.",
+              "hi": "तक्षशिला उत्तर-पश्चिम में है, जहाँ अरामाई अभिलेख मिला।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Shahbazgarhi has Ashoka's Kharosthi edict.",
+              "hi": "शाहबाज़गढ़ी में अशोक का खरोष्ठी अभिलेख है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Junagadh has Rudradaman's Sanskrit inscription.",
+              "hi": "जूनागढ़ में रुद्रदामन का संस्कृत अभिलेख है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    }
+  ]
+}

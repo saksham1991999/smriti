@@ -1,0 +1,503 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "RBI, Handbook of Statistics and monthly Bulletin: NEER and REER indices (6- and 40-currency baskets) [facts.md S1]",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "Business Today, 'Rupee nears record low at 96.84, but RBI Governor says currency may be undervalued', 7 Oct 2026 [facts.md S2]",
+      "url": "https://www.businesstoday.in/latest/economy/story/rupee-nears-record-low-at-96-84-but-rbi-governor-says-currency-may-be-undervalued-560170-2026-10-07",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "Vantage Markets, USD/INR market analysis, 21 Oct 2026 [facts.md S3]",
+      "url": "https://www.vantagemarkets.com/market-analysis/why-usd-to-inr-fell-rbi-oil-dollars-october-21-2026/",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "textbook",
+      "ref": "NCERT Class XII Macroeconomics ch 6; Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (NEER, REER stems) [facts.md S4]",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive rewritten from the video script into card text. Facts F34801-F34825 in _shared/facts.md are unchanged. The May 2026 record low is given as about 96.96 (sources differ slightly). Rupee rates change daily; all figures are dated. Hindi written for this file.",
+  "id": "economy.foreign-trade-bop.exchange-rate:deep_dive",
+  "topic": "economy.foreign-trade-bop.exchange-rate",
+  "mode": "deep_dive",
+  "estimated_minutes": 19,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.foreign-trade-bop.exchange-rate.basics.terms",
+    "economy.foreign-trade-bop.exchange-rate.regimes.regimes",
+    "economy.foreign-trade-bop.exchange-rate.indices.neer-reer",
+    "economy.foreign-trade-bop.exchange-rate.rupee-moves.drivers",
+    "economy.foreign-trade-bop.exchange-rate.rupee-moves.rbi-2026"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "What an exchange rate is",
+        "hi": "विनिमय दर क्या है"
+      },
+      "subtopic": "economy.foreign-trade-bop.exchange-rate.basics",
+      "card_ids": [
+        "economy.foreign-trade-bop.exchange-rate:dd:01",
+        "economy.foreign-trade-bop.exchange-rate:dd:02",
+        "economy.foreign-trade-bop.exchange-rate:dd:03",
+        "economy.foreign-trade-bop.exchange-rate:dd:04",
+        "economy.foreign-trade-bop.exchange-rate:dd:05"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Floats, pegs and history",
+        "hi": "फ़्लोट, पेग और इतिहास"
+      },
+      "subtopic": "economy.foreign-trade-bop.exchange-rate.regimes",
+      "card_ids": [
+        "economy.foreign-trade-bop.exchange-rate:dd:06",
+        "economy.foreign-trade-bop.exchange-rate:dd:07",
+        "economy.foreign-trade-bop.exchange-rate:dd:08",
+        "economy.foreign-trade-bop.exchange-rate:dd:09"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "NEER and REER",
+        "hi": "NEER और REER"
+      },
+      "subtopic": "economy.foreign-trade-bop.exchange-rate.indices",
+      "card_ids": [
+        "economy.foreign-trade-bop.exchange-rate:dd:10",
+        "economy.foreign-trade-bop.exchange-rate:dd:11",
+        "economy.foreign-trade-bop.exchange-rate:dd:12",
+        "economy.foreign-trade-bop.exchange-rate:dd:13",
+        "economy.foreign-trade-bop.exchange-rate:dd:14",
+        "economy.foreign-trade-bop.exchange-rate:dd:15"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Why the rupee moves, and 2026",
+        "hi": "रुपया क्यों बदलता है, और 2026"
+      },
+      "subtopic": "economy.foreign-trade-bop.exchange-rate.rupee-moves",
+      "card_ids": [
+        "economy.foreign-trade-bop.exchange-rate:dd:16",
+        "economy.foreign-trade-bop.exchange-rate:dd:17",
+        "economy.foreign-trade-bop.exchange-rate:dd:18",
+        "economy.foreign-trade-bop.exchange-rate:dd:19",
+        "economy.foreign-trade-bop.exchange-rate:dd:20",
+        "economy.foreign-trade-bop.exchange-rate:dd:21",
+        "economy.foreign-trade-bop.exchange-rate:dd:22",
+        "economy.foreign-trade-bop.exchange-rate:dd:23",
+        "economy.foreign-trade-bop.exchange-rate:dd:24"
+      ],
+      "estimated_minutes": 7
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:01",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.basics.terms"
+      ],
+      "depth": 1,
+      "type": "story",
+      "title": {
+        "en": "A rupee that gets dearer or cheaper",
+        "hi": "सस्ता या महँगा होता रुपया"
+      },
+      "body": {
+        "en": "One dollar cost Rs 90 at one time and Rs 95 later. Did the rupee get stronger or weaker? The answer needs one idea: the exchange rate.",
+        "hi": "एक समय पर एक डॉलर Rs 90 का था और बाद में Rs 95 का। रुपया मज़बूत हुआ या कमज़ोर? उत्तर के लिए एक विचार चाहिए: विनिमय दर।"
+      },
+      "media": "img.foreign-trade-bop.fx-think"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:02",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.basics.terms"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "Exchange rate and its moves",
+        "hi": "विनिमय दर और उसके बदलाव"
+      },
+      "body": {
+        "en": "An exchange rate is the price of one currency in terms of another, such as rupees per US dollar. Depreciation is a fall in value set by the market. Devaluation is a cut made by the government in a fixed system.",
+        "hi": "विनिमय दर एक मुद्रा का दूसरी मुद्रा के रूप में मूल्य है, जैसे प्रति अमेरिकी डॉलर रुपये। मूल्यह्रास बाज़ार द्वारा तय मूल्य में गिरावट है। अवमूल्यन स्थिर प्रणाली में सरकार की कटौती है।"
+      },
+      "media": "img.foreign-trade-bop.fx-coins"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:03",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.basics.terms"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "Appreciation and revaluation",
+        "hi": "मूल्यवृद्धि और पुनर्मूल्यांकन"
+      },
+      "body": {
+        "en": "Appreciation is a market-driven rise in a currency's value. Revaluation is a rise made by the government. A fall in the rupee from 90 to 95 per dollar is a depreciation, even though the number went up.",
+        "hi": "मूल्यवृद्धि बाज़ार से प्रेरित मुद्रा-मूल्य में वृद्धि है। पुनर्मूल्यांकन सरकार द्वारा की गई वृद्धि है। प्रति डॉलर 90 से 95 तक रुपये का गिरना मूल्यह्रास है, भले ही संख्या ऊपर गई।"
+      },
+      "media": "img.foreign-trade-bop.fx-cheer"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:04",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.basics.terms"
+      ],
+      "depth": 1,
+      "type": "question",
+      "question": "q.economy.foreign-trade-bop.exchange-rate.0001"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:05",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.basics.terms"
+      ],
+      "depth": 1,
+      "type": "summary",
+      "points": [
+        {
+          "en": "An exchange rate is the price of one currency in terms of another.",
+          "hi": "विनिमय दर एक मुद्रा का दूसरी मुद्रा के रूप में मूल्य है।"
+        },
+        {
+          "en": "Depreciation and appreciation are market moves; devaluation and revaluation are government actions.",
+          "hi": "मूल्यह्रास और मूल्यवृद्धि बाज़ार की चाल हैं; अवमूल्यन और पुनर्मूल्यांकन सरकारी कदम हैं।"
+        },
+        {
+          "en": "A rise in the rupees-per-dollar number means a weaker rupee.",
+          "hi": "प्रति डॉलर रुपये की संख्या बढ़ना कमज़ोर रुपया है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:06",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.regimes.regimes"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "A managed float",
+        "hi": "प्रबंधित फ़्लोट"
+      },
+      "body": {
+        "en": "India follows a managed float. The market sets the rupee's value, and the RBI steps in to curb sharp swings. The rupee moved to a market-determined rate in March 1993, after the dual-rate LERMS of 1992.",
+        "hi": "भारत प्रबंधित फ़्लोट अपनाता है। बाज़ार रुपये का मूल्य तय करता है, और RBI तेज़ उतार-चढ़ाव रोकने के लिए हस्तक्षेप करता है। रुपया मार्च 1993 में, 1992 की दोहरी-दर LERMS के बाद, बाज़ार-निर्धारित दर पर आया।"
+      },
+      "media": "img.foreign-trade-bop.fx-worry"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:07",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.regimes.regimes"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Before 1971 and the devaluations",
+        "hi": "1971 से पहले और अवमूल्यन"
+      },
+      "body": {
+        "en": "Before 1971, under the Bretton Woods system, most currencies were pegged to the US dollar. India devalued the rupee in 1966 by 36.5% and in July 1991 by about 18 to 19%. Purchasing power parity says exchange rates should move to equalise prices of the same goods across countries.",
+        "hi": "1971 से पहले, ब्रेटन वुड्स प्रणाली के तहत, अधिकतर मुद्राएँ अमेरिकी डॉलर से जुड़ी थीं। भारत ने 1966 में रुपये का 36.5% और जुलाई 1991 में लगभग 18 से 19% अवमूल्यन किया। क्रय शक्ति समता कहती है कि विनिमय दर देशों में एक ही वस्तु के दाम बराबर करने की ओर बढ़नी चाहिए।"
+      },
+      "media": "img.foreign-trade-bop.fx-coins"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:08",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.regimes.regimes"
+      ],
+      "depth": 1,
+      "type": "question",
+      "question": "q.economy.foreign-trade-bop.exchange-rate.0004"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:09",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.regimes.regimes"
+      ],
+      "depth": 2,
+      "type": "summary",
+      "points": [
+        {
+          "en": "India has a managed float since March 1993.",
+          "hi": "मार्च 1993 से भारत के पास प्रबंधित फ़्लोट है।"
+        },
+        {
+          "en": "India devalued in 1966 by 36.5% and in July 1991 by about 18 to 19%.",
+          "hi": "भारत ने 1966 में 36.5% और जुलाई 1991 में लगभग 18 से 19% अवमूल्यन किया।"
+        },
+        {
+          "en": "Purchasing power parity explains price equality across countries.",
+          "hi": "क्रय शक्ति समता देशों के बीच दाम समानता समझाती है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:10",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.indices.neer-reer"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "NEER: the rupee against a basket",
+        "hi": "NEER: बास्केट के सापेक्ष रुपया"
+      },
+      "body": {
+        "en": "NEER (Nominal Effective Exchange Rate) is a weighted average of the rupee's value against a basket of trading partners' currencies. The weights come from each partner's share in India's trade.",
+        "hi": "NEER (नाममात्र प्रभावी विनिमय दर) रुपये के मूल्य का व्यापारिक साझेदारों की मुद्राओं की बास्केट के सापेक्ष भारित औसत है। भार हर साझेदार के भारत के व्यापार में हिस्से से आते हैं।"
+      },
+      "media": "img.foreign-trade-bop.fx-think"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:11",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.indices.neer-reer"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "REER: adjusting for prices",
+        "hi": "REER: मूल्यों के लिए समायोजन"
+      },
+      "body": {
+        "en": "REER (Real Effective Exchange Rate) is NEER adjusted for the difference between India's inflation and its partners' inflation. A REER above 100 means the rupee is overvalued against the base year, which hurts export competitiveness. Below 100 means undervalued.",
+        "hi": "REER (वास्तविक प्रभावी विनिमय दर) NEER है, जो भारत और उसके साझेदारों की मुद्रास्फीति के अंतर से समायोजित है। 100 से ऊपर REER का अर्थ है आधार वर्ष के सापेक्ष रुपये का अधिमूल्यन, जो निर्यात प्रतिस्पर्धा को चोट पहुँचाता है। 100 से नीचे का अर्थ कम मूल्यांकन है।"
+      },
+      "media": "img.foreign-trade-bop.fx-pic"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:12",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.indices.neer-reer"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Two baskets and inflation",
+        "hi": "दो बास्केट और मुद्रास्फीति"
+      },
+      "body": {
+        "en": "The RBI publishes NEER and REER indices for a 6-currency and a 40-currency basket. The 40-currency basket covers almost all of India's trade. The 6-currency basket uses major currencies such as the dollar, euro and yuan. If India's inflation is higher, REER can rise even when NEER stays flat.",
+        "hi": "RBI NEER और REER सूचकांक 6-मुद्रा और 40-मुद्रा बास्केट के लिए प्रकाशित करता है। 40-मुद्रा बास्केट भारत के लगभग सारे व्यापार को कवर करती है। 6-मुद्रा बास्केट में डॉलर, यूरो और युआन जैसी प्रमुख मुद्राएँ हैं। यदि भारत की मुद्रास्फीति ऊँची है, तो NEER स्थिर रहने पर भी REER बढ़ सकता है।"
+      },
+      "media": "img.foreign-trade-bop.fx-worry"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:13",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.indices.neer-reer"
+      ],
+      "depth": 2,
+      "type": "memory_hook",
+      "mnemonic": {
+        "en": "m.economy.foreign-trade-bop.exchange-rate.indices.neer-reer.1",
+        "hi": "m.economy.foreign-trade-bop.exchange-rate.indices.neer-reer.2"
+      }
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:14",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.indices.neer-reer"
+      ],
+      "depth": 1,
+      "type": "question",
+      "question": "q.economy.foreign-trade-bop.exchange-rate.0007"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:15",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.indices.neer-reer"
+      ],
+      "depth": 2,
+      "type": "summary",
+      "points": [
+        {
+          "en": "NEER counts currencies; REER counts currencies and prices.",
+          "hi": "NEER मुद्राएँ गिनता है; REER मुद्राएँ और कीमतें गिनता है।"
+        },
+        {
+          "en": "REER above 100 means overvalued against the base year.",
+          "hi": "100 से ऊपर REER का अर्थ आधार वर्ष के सापेक्ष अधिमूल्यन है।"
+        },
+        {
+          "en": "RBI publishes 6-currency and 40-currency baskets.",
+          "hi": "RBI 6-मुद्रा और 40-मुद्रा बास्केट प्रकाशित करता है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:16",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.rupee-moves.drivers"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "What moves the rupee",
+        "hi": "रुपये को कौन बदलता है"
+      },
+      "body": {
+        "en": "A weaker rupee makes exports cheaper abroad and imports costlier at home. Higher oil prices raise dollar demand from importers, which pushes the rupee down. FPI outflows also weaken the rupee, because investors sell rupees to take dollars out.",
+        "hi": "कमज़ोर रुपया विदेश में निर्यात सस्ता और देश में आयात महँगा करता है। ऊँचे तेल दाम आयातकों की डॉलर माँग बढ़ाते हैं, जो रुपये को नीचे धकेलता है। FPI निकासी भी रुपये को कमज़ोर करती है, क्योंकि निवेशक डॉलर निकालने के लिए रुपये बेचते हैं।"
+      },
+      "media": "img.foreign-trade-bop.fx-cheer"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:17",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.rupee-moves.drivers"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "How the RBI supports the rupee",
+        "hi": "RBI रुपये को कैसे सहारा देता है"
+      },
+      "body": {
+        "en": "The RBI supports the rupee by selling dollars from its reserves when the rupee is weak. It buys dollars when the rupee is strong.",
+        "hi": "कमज़ोर रुपये के समय RBI भंडार से डॉलर बेचकर रुपये को सहारा देता है। मज़बूत रुपये के समय वह डॉलर खरीदता है।"
+      },
+      "media": "img.foreign-trade-bop.fx-cheer"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:18",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.rupee-moves.drivers"
+      ],
+      "depth": 1,
+      "type": "question",
+      "question": "q.economy.foreign-trade-bop.exchange-rate.0010"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:19",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.rupee-moves.drivers"
+      ],
+      "depth": 2,
+      "type": "summary",
+      "points": [
+        {
+          "en": "Higher oil prices and FPI outflows push the rupee down.",
+          "hi": "ऊँचे तेल दाम और FPI निकासी रुपये को नीचे धकेलते हैं।"
+        },
+        {
+          "en": "The RBI sells dollars when the rupee is weak.",
+          "hi": "कमज़ोर रुपये पर RBI डॉलर बेचता है।"
+        }
+      ]
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:20",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.rupee-moves.rbi-2026"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "The 2026 record low",
+        "hi": "2026 का रिकॉर्ड निचला स्तर"
+      },
+      "body": {
+        "en": "The rupee hit a record low of about 96.96 per US dollar in May 2026 (as of October 2026). RBI Governor Sanjay Malhotra said in October 2026 that, by measures including the REER, the rupee is not overvalued and may be undervalued (as of October 2026).",
+        "hi": "रुपया मई 2026 में प्रति अमेरिकी डॉलर लगभग 96.96 के रिकॉर्ड निचले स्तर पर पहुँचा (अक्तूबर 2026 तक)। RBI गवर्नर संजय मल्होत्रा ने अक्तूबर 2026 में कहा कि REER सहित उपायों से रुपया अधिमूल्यित नहीं है और कम मूल्यांकित हो सकता है (अक्तूबर 2026 तक)।"
+      },
+      "media": "img.foreign-trade-bop.fx-worry"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:21",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.rupee-moves.rbi-2026"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "RBI support on 10 October 2026",
+        "hi": "10 अक्तूबर 2026 को RBI का सहारा"
+      },
+      "body": {
+        "en": "On 10 October 2026, the RBI set up a special dollar window for state-run oil companies and tightened forex derivative rules. After these steps, the rupee recovered to about 94.91 per dollar by 19 October 2026 (as of October 2026).",
+        "hi": "10 अक्तूबर 2026 को RBI ने सरकारी तेल कंपनियों के लिए विशेष डॉलर विंडो बनाई और विदेशी मुद्रा डेरिवेटिव नियम सख़्त किए। इन कदमों के बाद 19 अक्तूबर 2026 तक रुपया लगभग 94.91 प्रति डॉलर पर सुधरा (अक्तूबर 2026 तक)।"
+      },
+      "media": "img.foreign-trade-bop.fx-cheer"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:22",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.rupee-moves.rbi-2026"
+      ],
+      "depth": 3,
+      "type": "explainer",
+      "title": {
+        "en": "Going further: the May 2026 figure",
+        "hi": "आगे: मई 2026 का आँकड़ा"
+      },
+      "body": {
+        "en": "The May 2026 record low is reported as 96.96 or 96.965 per dollar. This unit says about 96.96. Rupee rates change daily, so treat every figure as dated.",
+        "hi": "मई 2026 के रिकॉर्ड निचले स्तर को प्रति डॉलर 96.96 या 96.965 बताया गया है। इस इकाई में लगभग 96.96 लिया गया है। रुपये की दरें रोज़ बदलती हैं, इसलिए हर आँकड़े को तिथि के साथ पढ़िए।"
+      },
+      "media": "img.foreign-trade-bop.fx-coins"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:23",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.rupee-moves.rbi-2026"
+      ],
+      "depth": 1,
+      "type": "question",
+      "question": "q.economy.foreign-trade-bop.exchange-rate.0013"
+    },
+    {
+      "id": "economy.foreign-trade-bop.exchange-rate:dd:24",
+      "concepts": [
+        "economy.foreign-trade-bop.exchange-rate.rupee-moves.rbi-2026"
+      ],
+      "depth": 2,
+      "type": "summary",
+      "points": [
+        {
+          "en": "Record low about 96.96 per dollar in May 2026.",
+          "hi": "मई 2026 में प्रति डॉलर लगभग 96.96 का रिकॉर्ड निचला स्तर।"
+        },
+        {
+          "en": "RBI steps on 10 October 2026; rupee about 94.91 by 19 October 2026.",
+          "hi": "10 अक्तूबर 2026 को RBI के कदम; 19 अक्तूबर 2026 तक रुपया लगभग 94.91।"
+        },
+        {
+          "en": "RBI Governor said the rupee may be undervalued (October 2026).",
+          "hi": "RBI गवर्नर ने कहा कि रुपया कम मूल्यांकित हो सकता है (अक्तूबर 2026)।"
+        }
+      ]
+    }
+  ]
+}

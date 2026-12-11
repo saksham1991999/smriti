@@ -1,0 +1,1404 @@
+{
+ "schema": "questions@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:question-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "15 single-answer MCQs. Answers rotate across a to d. Each net figure is checked by hand (facts rows F021 to F026).",
+ "topic": "quant.percentage.successive-percentage",
+ "questions": [
+  {
+   "id": "q.quant.percentage.successive-percentage.0001",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-change.successive-change",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A quantity rises by 8%, then by 5%. What is the net percent change?",
+    "hi": "कोई मात्रा पहले 8% और फिर 5% बढ़ती है। शुद्ध प्रतिशत परिवर्तन क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "13.4%",
+      "hi": "13.4%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "13%",
+      "hi": "13%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "14%",
+      "hi": "14%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "12.6%",
+      "hi": "12.6%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use a + b + ab/100.",
+     "hi": "a + b + ab/100 लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "The two changes add to 13, and the product term adds 8 × 5 / 100 = 0.4.",
+     "hi": "दोनों परिवर्तन 13 जोड़ते हैं, और गुणनफल पद 8 × 5 / 100 = 0.4 जोड़ता है।"
+    },
+    "steps": [
+     {
+      "en": "8 + 5 + 0.4 = 13.4.",
+      "hi": "8 + 5 + 0.4 = 13.4।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "13% leaves out the product term.",
+       "hi": "13% में गुणनफल पद छूट गया है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.successive-percentage.0002",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-change.successive-change",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A price rises 20%, then rises 20% again. What is the total rise?",
+    "hi": "कीमत 20% बढ़ती है, फिर 20% और बढ़ती है। कुल वृद्धि क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "40%",
+      "hi": "40%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "44%",
+      "hi": "44%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "36%",
+      "hi": "36%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "48%",
+      "hi": "48%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Do not add 20 and 20.",
+     "hi": "20 और 20 को न जोड़ें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "100 → 120 → 144, so the net is 44%.",
+     "hi": "100 → 120 → 144, अतः शुद्ध 44% है।"
+    },
+    "steps": [
+     {
+      "en": "20 + 20 + 400/100 = 44.",
+      "hi": "20 + 20 + 400/100 = 44।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "40% adds the two changes and ignores the product term.",
+       "hi": "40% दोनों परिवर्तनों को जोड़ता है और गुणनफल पद को छोड़ता है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "36% is 0.6 × 60, which is not the rule.",
+       "hi": "36% = 0.6 × 60, जो नियम से नहीं आता।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.successive-percentage.0003",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-change.successive-change",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A price falls 10%, then falls 10% again. What is the net percent fall?",
+    "hi": "कीमत 10% घटती है, फिर 10% और घटती है। शुद्ध प्रतिशत कमी क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "20%",
+      "hi": "20%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "18%",
+      "hi": "18%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "19%",
+      "hi": "19%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "21%",
+      "hi": "21%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "The product term is positive: (-10)(-10)/100 = +1.",
+     "hi": "गुणनफल पद धनात्मक है: (-10)(-10)/100 = +1।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Net = -10 - 10 + 1 = -19%, so a fall of 19%.",
+     "hi": "शुद्ध = -10 - 10 + 1 = -19%, अतः 19% कमी।"
+    },
+    "steps": [
+     {
+      "en": "-10 - 10 + (100/100) = -19.",
+      "hi": "-10 - 10 + (100/100) = -19।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "20% leaves out the product term.",
+       "hi": "20% में गुणनफल पद छूट गया है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.successive-percentage.0004",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-discounts.successive-discounts",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Successive discounts of 15% and 5% are equal to one discount of what percent?",
+    "hi": "15% और 5% की क्रमिक छूट एक छूट के बराबर कितने प्रतिशत है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "20%",
+      "hi": "20%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "19%",
+      "hi": "19%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "18.5%",
+      "hi": "18.5%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "19.25%",
+      "hi": "19.25%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Subtract xy/100 from x + y.",
+     "hi": "x + y में से xy/100 घटाएँ।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "15 + 5 - 15 × 5 / 100 = 19.25.",
+     "hi": "15 + 5 - 15 × 5 / 100 = 19.25।"
+    },
+    "steps": [
+     {
+      "en": "15 + 5 = 20, then subtract 0.75.",
+      "hi": "15 + 5 = 20, फिर 0.75 घटाएँ।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "20% adds the discounts and skips the product term.",
+       "hi": "20% छूटों को जोड़ता है और गुणनफल पद छोड़ता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.successive-percentage.0005",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-discounts.successive-discounts",
+     "weight": 1
+    }
+   ],
+   "depth": 3,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Option A is a single 30% discount. Option B is 25% then 5%. On 3,840, by how many rupees does A beat B?",
+    "hi": "विकल्प A एक बार 30% छूट है। विकल्प B 25% फिर 5% है। 3,840 पर A, B से कितने रुपये अधिक बचाता है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "24",
+      "hi": "24"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "48",
+      "hi": "48"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "96",
+      "hi": "96"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "30",
+      "hi": "30"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Find B's single discount first.",
+     "hi": "पहले B की एक बार वाली छूट निकालें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "B is 28.75%. The gap is 1.25% of 3,840, which is 48.",
+     "hi": "B, 28.75% है। अंतर 1.25% है, जो 3,840 का 48 है।"
+    },
+    "steps": [
+     {
+      "en": "25 + 5 - 1.25 = 28.75.",
+      "hi": "25 + 5 - 1.25 = 28.75।"
+     },
+     {
+      "en": "1.25% of 3,840 = 48.",
+      "hi": "3,840 का 1.25% = 48।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "24 is half the gap, which is wrong.",
+       "hi": "24 अंतर का आधा है, जो गलत है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 120,
+   "difficulty_estimate": "hard",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.successive-percentage.0006",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-change.successive-change",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Length rises 10% and breadth falls 10%. What is the change in area?",
+    "hi": "लंबाई 10% बढ़ती है और चौड़ाई 10% घटती है। क्षेत्रफल में परिवर्तन क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "0%",
+      "hi": "0%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "+1%",
+      "hi": "+1%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "-1%",
+      "hi": "-1%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "-2%",
+      "hi": "-2%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Area factor = 1.1 × 0.9 = 0.99.",
+     "hi": "क्षेत्रफल गुणक = 1.1 × 0.9 = 0.99।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "Net = 10 - 10 - (10 × 10)/100 = -1%.",
+     "hi": "शुद्ध = 10 - 10 - (10 × 10)/100 = -1%।"
+    },
+    "steps": [
+     {
+      "en": "10 - 10 = 0, then subtract 1 for the product.",
+      "hi": "10 - 10 = 0, फिर गुणनफल के लिए 1 घटाएँ।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "0% assumes the changes cancel.",
+       "hi": "0% मानता है कि परिवर्तन रद्द हो जाते हैं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.successive-percentage.0007",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-change.successive-change",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A quantity rises 10% three times in a row. What is the net percent rise?",
+    "hi": "कोई मात्रा तीन बार लगातार 10% बढ़ती है। शुद्ध प्रतिशत वृद्धि क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "30%",
+      "hi": "30%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "31%",
+      "hi": "31%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "36%",
+      "hi": "36%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "33.1%",
+      "hi": "33.1%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Cube the factor 1.1.",
+     "hi": "गुणक 1.1 का घन लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "1.1³ = 1.331, so the net rise is 33.1%.",
+     "hi": "1.1³ = 1.331, अतः शुद्ध वृद्धि 33.1% है।"
+    },
+    "steps": [
+     {
+      "en": "1.1 × 1.1 = 1.21, × 1.1 = 1.331.",
+      "hi": "1.1 × 1.1 = 1.21, × 1.1 = 1.331।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "30% adds the three changes.",
+       "hi": "30% तीनों परिवर्तनों को जोड़ता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.successive-percentage.0008",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-change.successive-change",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A profit of 20% is followed by a loss of 20%. What is the net result?",
+    "hi": "20% लाभ के बाद 20% हानि होती है। शुद्ध परिणाम क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "-4%",
+      "hi": "-4%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "0%",
+      "hi": "0%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "-2%",
+      "hi": "-2%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "-1%",
+      "hi": "-1%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use the x²/100 rule for an equal rise and fall.",
+     "hi": "बराबर वृद्धि और कमी के लिए x²/100 नियम लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "1.2 × 0.8 = 0.96. So the net is a 4% loss.",
+     "hi": "1.2 × 0.8 = 0.96। अतः शुद्ध 4% हानि है।"
+    },
+    "steps": [
+     {
+      "en": "20 - 20 - 400/100 = -4.",
+      "hi": "20 - 20 - 400/100 = -4।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "0% assumes the two changes cancel.",
+       "hi": "0% मानता है कि दोनों परिवर्तन रद्द हो जाते हैं।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.successive-percentage.0009",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-discounts.successive-discounts",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A discount of 20% is followed by a further discount of 10%. What single discount is equal to both?",
+    "hi": "20% छूट के बाद 10% और छूट है। कौन-सी एक छूट दोनों के बराबर है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "30%",
+      "hi": "30%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "27%",
+      "hi": "27%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "28%",
+      "hi": "28%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "29%",
+      "hi": "29%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply the remaining fractions.",
+     "hi": "शेष भिन्नों का गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "20 + 10 - 200/100 = 28%.",
+     "hi": "20 + 10 - 200/100 = 28%।"
+    },
+    "steps": [
+     {
+      "en": "0.8 × 0.9 = 0.72, so the discount is 28%.",
+      "hi": "0.8 × 0.9 = 0.72, अतः छूट 28% है।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "30% adds the discounts.",
+       "hi": "30% छूटों को जोड़ता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.successive-percentage.0010",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-discounts.successive-discounts",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "An item priced at 500 gets successive discounts of 10% and then 20%. What is the final price?",
+    "hi": "500 रुपये के सामान पर 10% और फिर 20% की क्रमिक छूट है। अंतिम मूल्य क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "350",
+      "hi": "350"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "400",
+      "hi": "400"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "380",
+      "hi": "380"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "360",
+      "hi": "360"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply by each factor in turn.",
+     "hi": "हर गुणक से क्रम से गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "500 × 0.9 = 450. Then 450 × 0.8 = 360.",
+     "hi": "500 × 0.9 = 450। फिर 450 × 0.8 = 360।"
+    },
+    "steps": [
+     {
+      "en": "500 × 0.9 × 0.8 = 360.",
+      "hi": "500 × 0.9 × 0.8 = 360।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "350 takes 30% off, which adds the discounts.",
+       "hi": "350 में 30% छूट है, जो छूटों को जोड़ता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.successive-percentage.0011",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-change.successive-change",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A quantity rises 25%, then falls 20%. What is the net change?",
+    "hi": "कोई मात्रा 25% बढ़ती है, फिर 20% घटती है। शुद्ध परिवर्तन क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "0%",
+      "hi": "0%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "5%",
+      "hi": "5%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "-5%",
+      "hi": "-5%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "2.5%",
+      "hi": "2.5%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply the factors.",
+     "hi": "गुणक गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "1.25 × 0.8 = 1. The net change is zero.",
+     "hi": "1.25 × 0.8 = 1। शुद्ध परिवर्तन शून्य है।"
+    },
+    "steps": [
+     {
+      "en": "25 - 20 - 500/100 = 0.",
+      "hi": "25 - 20 - 500/100 = 0।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "5% adds 25 and -20 and skips the product.",
+       "hi": "5% 25 और -20 को जोड़ता है और गुणनफल छोड़ता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 90,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.successive-percentage.0012",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-change.successive-change",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "An income of 2,000 rises 5% and then 5% again. What is the final income?",
+    "hi": "2,000 की आय 5% बढ़ती है और फिर 5% और बढ़ती है। अंतिम आय क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "2,200",
+      "hi": "2,200"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "2,205",
+      "hi": "2,205"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "2,210",
+      "hi": "2,210"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "2,100",
+      "hi": "2,100"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "b"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Multiply by 1.05 twice.",
+     "hi": "1.05 से दो बार गुणा करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "2,000 × 1.05 = 2,100, then 2,100 × 1.05 = 2,205.",
+     "hi": "2,000 × 1.05 = 2,100, फिर 2,100 × 1.05 = 2,205।"
+    },
+    "steps": [
+     {
+      "en": "2,000 × 1.05² = 2,205.",
+      "hi": "2,000 × 1.05² = 2,205।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "2,200 adds 5% twice to the original.",
+       "hi": "2,200 मूल पर 5% दो बार जोड़ता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.successive-percentage.0013",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-discounts.successive-discounts",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "Three successive discounts of 10%, 10% and 10% apply to a price of 1,000. What is the final price?",
+    "hi": "1,000 मूल्य पर 10%-10%-10% की तीन क्रमिक छूट हैं। अंतिम मूल्य क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "700",
+      "hi": "700"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "720",
+      "hi": "720"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "750",
+      "hi": "750"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "729",
+      "hi": "729"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "d"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Cube 0.9.",
+     "hi": "0.9 का घन लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "1,000 × 0.9 × 0.9 × 0.9 = 729.",
+     "hi": "1,000 × 0.9 × 0.9 × 0.9 = 729।"
+    },
+    "steps": [
+     {
+      "en": "0.9³ = 0.729.",
+      "hi": "0.9³ = 0.729।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "700 takes 30% off the price, which adds the discounts.",
+       "hi": "700 में मूल्य से 30% घटाया गया है, जो छूटों को जोड़ता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 75,
+   "difficulty_estimate": "medium",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.successive-percentage.0014",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-discounts.successive-discounts",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A 20% discount followed by a second discount x% is equal to one discount of 36%. What is x?",
+    "hi": "20% छूट और फिर x% छूट एक 36% छूट के बराबर है। x क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "20%",
+      "hi": "20%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "16%",
+      "hi": "16%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "25%",
+      "hi": "25%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "18%",
+      "hi": "18%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "a"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Use the single-discount formula and solve for x.",
+     "hi": "एक छूट वाला सूत्र लें और x हल करें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "20 + x - 20x/100 = 36, so 0.8x = 16 and x = 20.",
+     "hi": "20 + x - 20x/100 = 36, अतः 0.8x = 16 और x = 20।"
+    },
+    "steps": [
+     {
+      "en": "20 + x - 0.2x = 36.",
+      "hi": "20 + x - 0.2x = 36।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "b",
+      "why": {
+       "en": "16 is 36 - 20, with no product term.",
+       "hi": "16, 36 - 20 है, इसमें गुणनफल पद नहीं है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 120,
+   "difficulty_estimate": "hard",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  },
+  {
+   "id": "q.quant.percentage.successive-percentage.0015",
+   "type": "mcq_single",
+   "concepts": [
+    {
+     "id": "quant.percentage.successive-percentage.successive-change.successive-change",
+     "weight": 1
+    }
+   ],
+   "depth": 2,
+   "exam_styles": [
+    "ssc-cgl"
+   ],
+   "stem": {
+    "en": "A quantity rises 5%, then rises 5%. What is the net percent rise?",
+    "hi": "कोई मात्रा 5% बढ़ती है, फिर 5% बढ़ती है। शुद्ध प्रतिशत वृद्धि क्या है?"
+   },
+   "options": [
+    {
+     "id": "a",
+     "text": {
+      "en": "10%",
+      "hi": "10%"
+     }
+    },
+    {
+     "id": "b",
+     "text": {
+      "en": "9.75%",
+      "hi": "9.75%"
+     }
+    },
+    {
+     "id": "c",
+     "text": {
+      "en": "10.25%",
+      "hi": "10.25%"
+     }
+    },
+    {
+     "id": "d",
+     "text": {
+      "en": "10.5%",
+      "hi": "10.5%"
+     }
+    }
+   ],
+   "answer": {
+    "option_ids": [
+     "c"
+    ]
+   },
+   "hints": [
+    {
+     "en": "Square 1.05.",
+     "hi": "1.05 का वर्ग लें।"
+    }
+   ],
+   "solution": {
+    "feynman": {
+     "en": "5 + 5 + 25/100 = 10.25%.",
+     "hi": "5 + 5 + 25/100 = 10.25%।"
+    },
+    "steps": [
+     {
+      "en": "1.05 × 1.05 = 1.1025, so 10.25%.",
+      "hi": "1.05 × 1.05 = 1.1025, अतः 10.25%।"
+     }
+    ],
+    "shortcut": null,
+    "shortcut_fails_when": null,
+    "common_traps": [
+     {
+      "option_id": "a",
+      "why": {
+       "en": "10% leaves out 0.25.",
+       "hi": "10% में 0.25 छूट गया है।"
+      }
+     },
+     {
+      "option_id": "d",
+      "why": {
+       "en": "10.5% overstates the product term.",
+       "hi": "10.5% गुणनफल पद को अधिक आँकता है।"
+      }
+     }
+    ]
+   },
+   "ideal_time_s": 60,
+   "difficulty_estimate": "easy",
+   "media": null,
+   "use": [
+    "practice",
+    "lesson"
+   ],
+   "source": "original"
+  }
+ ]
+}

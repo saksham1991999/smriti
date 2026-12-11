@@ -1,0 +1,1079 @@
+{
+  "schema": "chapter@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT, India: Physical Environment, Class 11, Ch 4 'Climate' (Reprint 2026-27), pp. 30 to 37 [monsoon-mechanism]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy104.pdf",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "IMD, 'Onset & Advance of Monsoon' (onset criteria, Northern Limit of Monsoon, 15 July coverage date)",
+      "url": "https://mausam.imd.gov.in/imd_latest/contents/onset.php",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "IMD, 'Withdrawal of SW Monsoon' (1 September and 1 October criteria)",
+      "url": "https://mausam.imd.gov.in/imd_latest/contents/withdrawal.php",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "IMD Climate Research & Services, Pune, 'Frequently Asked Questions on Monsoon' (heat low, monsoon trough, Tibetan High, Mascarene High, Somali jet, tropical easterly jet, ENSO and IOD)",
+      "url": "https://www.imdpune.gov.in/faq_monsoon.php",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Krishnamurti, T.N., 'monsoon', Encyclopaedia Britannica (heat sources and sinks; land and sea warming; El Nino effect)",
+      "url": "https://www.britannica.com/science/monsoon",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Journal of the Atmospheric Sciences, 80(3), 2023, 'Explaining Dynamics and Rapid Onset of the Somali Jet' (read from the search result abstract; full page not fetched)",
+      "url": "https://journals.ametsoc.org/view/journals/atsc/80/3/JAS-D-22-0160.1.xml",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "dataset",
+      "ref": "WMO Global Weather & Climate Extremes Archive, 'Greatest Average Annual Rainfall' (Mawsynram, 11,872 mm, 1941-1979)",
+      "url": "https://wmo.int/asu-map?map=Rain_041",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "dataset",
+      "ref": "WMO Global Weather & Climate Extremes Archive, 'Greatest 48-Hour Rainfall' (Cherrapunji, 2,493 mm, 15-16 June 1995)",
+      "url": "https://wmo.int/asu-map?map=Rain_042",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "IMD Chennai, 'Report on Northeast Monsoon - 2021' (SWM gives about 75% of India's annual rainfall; Tamil Nadu: SWM 36%, NEM 48%, easterlies set in 14 October)",
+      "url": "https://mausam.imd.gov.in/chennai/mcdata/ne_monsoon_2021.pdf",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Encyclopaedia Britannica, 'Cherrapunji' (officially Sohra; heavy rain from monsoon air rising on the plateau's southern edge)",
+      "url": "https://www.britannica.com/place/Cherrapunji",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:syllabus-mapper",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "id": "geography.india-climate-monsoon",
+  "subject": "geography",
+  "unit": "geography.core",
+  "name": {
+    "en": "India's Climate and Monsoon",
+    "hi": "भारत की जलवायु और मानसून"
+  },
+  "ncert_ref": "NCERT, India: Physical Environment, Class 11, Ch 4 Climate (Reprint 2026-27)",
+  "notes": "Run A topics: monsoon-mechanism and rainfall-distribution (geography.india-climate-monsoon). Other topics of this chapter are added by later runs. Source gaps and date conflicts are listed in the build report, not on the cards.",
+  "topics": [
+    {
+      "id": "geography.india-climate-monsoon.monsoon-mechanism",
+      "name": {
+        "en": "Monsoon Mechanism (SW and NE)",
+        "hi": "मानसून की कार्यविधि (दक्षिण-पश्चिमी और उत्तर-पूर्वी)"
+      },
+      "summary": {
+        "en": "How the south-west monsoon forms and advances, how the Tibetan heat, the jet streams, ENSO and the Indian Ocean Dipole shape it, how it withdraws, and how the north-east monsoon follows.",
+        "hi": "दक्षिण-पश्चिमी मानसून कैसे बनता और आगे बढ़ता है, तिब्बती ताप, जेट धाराएँ, ENSO और भारतीय महासागर द्विध्रुव (IOD) उसे कैसे प्रभावित करते हैं, वह कैसे लौटता है, और उत्तर-पूर्वी मानसून उसके बाद कैसे आता है।"
+      },
+      "subtopics": [
+        {
+          "id": "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts",
+          "name": {
+            "en": "Thermal and dynamic concepts",
+            "hi": "तापीय और गतिक संकल्पनाएँ"
+          },
+          "concepts": [
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.land-sea-heating",
+              "name": {
+                "en": "Land heats faster than the sea",
+                "hi": "भूमि समुद्र से तेज़ी से गरम होती है"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Land heats and cools faster than the sea. Temperature changes a lot over land through the year, and very little over the ocean. This difference starts the monsoon winds.",
+                "hi": "भूमि समुद्र की तुलना में तेज़ी से गरम और ठंडी होती है। भूमि का तापमान साल भर में बहुत बदलता है, जबकि महासागर का तापमान बहुत कम बदलता है। यही अंतर मानसूनी हवाओं को शुरू करता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Seasonal temperature change is large over land and small over ocean waters.",
+                  "hi": "मौसमी तापमान परिवर्तन भूमि पर अधिक और महासागरीय जल में कम होता है।"
+                },
+                {
+                  "en": "Monsoon winds blow from a cold, high-pressure area to a warm, low-pressure area.",
+                  "hi": "मानसूनी हवाएँ ठंडे, उच्च-दाब क्षेत्र से गरम, निम्न-दाब क्षेत्र की ओर चलती हैं।"
+                },
+                {
+                  "en": "NCERT notes that differential heating of land and sea was long held as the main cause, but no single theory explains the monsoon fully.",
+                  "hi": "NCERT के अनुसार भूमि और समुद्र के अलग-अलग तापन को लंबे समय तक मुख्य कारण माना गया, पर कोई एक सिद्धांत मानसून को पूरी तरह नहीं समझाता।"
+                }
+              ],
+              "prerequisites": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.heat-low-northwest-india",
+              "name": {
+                "en": "Heat low over north-west India",
+                "hi": "उत्तर-पश्चिम भारत पर ताप-निम्न (heat low)"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "In May the north-west plains heat rapidly, and the low pressure there deepens. By early June it is strong enough to pull moist winds in from the south.",
+                "hi": "मई में उत्तर-पश्चिमी मैदान तेज़ी से गरम होते हैं और वहाँ का निम्न दाब गहरा होता है। जून के आरंभ तक यह इतना प्रबल हो जाता है कि दक्षिण से नम हवाएँ खींच सके।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: low pressure over the north-west plains intensifies in May as temperature rises rapidly.",
+                  "hi": "NCERT: मई में तापमान तेज़ी से बढ़ने पर उत्तर-पश्चिमी मैदानों का निम्न दाब और प्रबल हो जाता है।"
+                },
+                {
+                  "en": "IMD: the heat low is shallow, reaching about 850 hPa (about 1.5 km), and is a semi-permanent feature of the monsoon.",
+                  "hi": "IMD: ताप-निम्न उथला होता है, लगभग 850 hPa (लगभग 1.5 km) तक, और मानसून की अर्ध-स्थायी विशेषता है।"
+                },
+                {
+                  "en": "IMD: an intense heat low, with below-normal pressure, draws moist air along the monsoon trough. A weak heat low is linked to deficient rain.",
+                  "hi": "IMD: तीव्र ताप-निम्न, जिसका दाब सामान्य से कम हो, मानसून द्रोणिका के साथ नम हवा खींचता है। कमज़ोर ताप-निम्न कम वर्षा से जुड़ा है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.land-sea-heating"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.cross-equator-trades",
+              "name": {
+                "en": "Cross-equator trade winds",
+                "hi": "विषुवत रेखा पार करती व्यापारिक हवाएँ"
+              },
+              "kind": "process",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The low pressure over the land draws the south-east trade winds across the equator. The Mascarene High, a high-pressure area over the south Indian Ocean, supports this cross-equator flow.",
+                "hi": "भूमि पर का निम्न दाब दक्षिण-पूर्वी व्यापारिक हवाओं को विषुवत रेखा के पार खींचता है। दक्षिण हिंद महासागर का उच्च-दाब क्षेत्र, मैस्करीन उच्च (Mascarene High), इस पार-विषुवत प्रवाह को सहारा देता है।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: the south-east trades cross the equator, mostly between 40°E and 60°E.",
+                  "hi": "NCERT: दक्षिण-पूर्वी व्यापारिक हवाएँ विषुवत रेखा पार करती हैं, मुख्यतः 40° पूर्व और 60° पूर्व देशांतर के बीच।"
+                },
+                {
+                  "en": "IMD: the Mascarene High, over the islands of the south Indian Ocean, drives cross-equatorial flow through the south Arabian Sea.",
+                  "hi": "IMD: दक्षिण हिंद महासागर के द्वीपों के ऊपर का मैस्करीन उच्च विषुवत रेखा पार प्रवाह को दक्षिण अरब सागर से होकर चलाता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.heat-low-northwest-india"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.coriolis-sw-monsoon",
+              "name": {
+                "en": "Coriolis force turns the trades into the south-west monsoon",
+                "hi": "कोरिऑलिस बल व्यापारिक हवाओं को दक्षिण-पश्चिमी मानसून बनाता है"
+              },
+              "kind": "process",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "After crossing the equator, the trade winds are bent by the Coriolis force. They then blow from the south-west and become the south-west monsoon.",
+                "hi": "विषुवत रेखा पार करने के बाद व्यापारिक हवाएँ कोरिऑलिस बल से मुड़ जाती हैं। तब वे दक्षिण-पश्चिम से बहती हैं और दक्षिण-पश्चिमी मानसून बन जाती हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: the south-west monsoon may be seen as a continuation of the south-east trades, deflected after they cross the equator.",
+                  "hi": "NCERT: दक्षिण-पश्चिमी मानसून को दक्षिण-पूर्वी व्यापारिक हवाओं का विस्तार माना जा सकता है, जो विषुवत रेखा पार करने के बाद मुड़ जाती हैं।"
+                },
+                {
+                  "en": "NCERT: after crossing the equator, the winds pick up moisture over the warm equatorial currents and follow a south-westerly direction.",
+                  "hi": "NCERT: विषुवत रेखा पार करने के बाद हवाएँ गरम भूमध्यरेखीय धाराओं से नमी लेती हैं और दक्षिण-पश्चिमी दिशा में चलती हैं।"
+                },
+                {
+                  "en": "Britannica: summer monsoons have a dominant westerly component and produce rain as moist air rises and condenses.",
+                  "hi": "Britannica: ग्रीष्म मानसून में पश्चिमी घटक प्रबल होता है, और नम हवा ऊपर उठकर संघनित होने से वर्षा देती है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.cross-equator-trades"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.india-climate-monsoon.monsoon-mechanism.itcz-shift-and-tibetan-heating",
+          "name": {
+            "en": "ITCZ shift and Tibetan heating",
+            "hi": "ITCZ का खिसकना और तिब्बती ताप"
+          },
+          "concepts": [
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.itcz-shift-and-tibetan-heating.itcz-monsoon-trough",
+              "name": {
+                "en": "ITCZ moves north as the monsoon trough",
+                "hi": "ITCZ उत्तर खिसककर मानसून द्रोणिका बनता है"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "In July the ITCZ lies over the Gangetic plain, near 20°N to 25°N. This shifted zone is called the monsoon trough.",
+                "hi": "जुलाई में ITCZ गंगा के मैदान के ऊपर, लगभग 20° उत्तर से 25° उत्तर अक्षांश पर होता है। इस खिसके हुए क्षेत्र को मानसून द्रोणिका कहते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: in July the ITCZ is near 20°N to 25°N over the Gangetic plain, sometimes called the monsoon trough.",
+                  "hi": "NCERT: जुलाई में ITCZ लगभग 20° उत्तर से 25° उत्तर अक्षांश पर गंगा के मैदान के ऊपर होता है, जिसे कभी मानसून द्रोणिका कहते हैं।"
+                },
+                {
+                  "en": "IMD: the monsoon trough is an elongated low running from the heat low over Pakistan to the head of the Bay of Bengal.",
+                  "hi": "IMD: मानसून द्रोणिका पाकिस्तान के ऊपर के ताप-निम्न से बंगाल की खाड़ी के शीर्ष तक फैला लंबा निम्न-दाब क्षेत्र है।"
+                },
+                {
+                  "en": "IMD: when the trough moves south, the monsoon is active over most of India. When it moves north, break conditions follow.",
+                  "hi": "IMD: जब द्रोणिका दक्षिण खिसकती है, तो भारत के अधिकांश भाग में मानसून सक्रिय रहता है। उत्तर खिसकने पर विराम (break) की स्थिति बनती है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.heat-low-northwest-india"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.itcz-shift-and-tibetan-heating.tibetan-heat-source",
+              "name": {
+                "en": "Tibetan Plateau as a heat source",
+                "hi": "तिब्बती पठार ऊष्मा स्रोत के रूप में"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "In summer the Tibetan Plateau heats strongly. The heated air forms a warm anticyclone above it in the upper air, the Tibetan High.",
+                "hi": "गर्मियों में तिब्बती पठार बहुत गरम होता है। गरम हवा उसके ऊपर ऊपरी वायुमंडल में एक गर्म प्रतिचक्रवात बनाती है, जिसे तिब्बती उच्च (Tibetan High) कहते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Britannica: the heat source of the Indian summer monsoon lies over the Plateau of Tibet and the eastern Himalayan foothills.",
+                  "hi": "Britannica: भारतीय ग्रीष्म मानसून का ऊष्मा स्रोत तिब्बती पठार और पूर्वी हिमालय की तलहटी पर है।"
+                },
+                {
+                  "en": "IMD: the Tibetan High is a warm anticyclone over the plateau in the middle and upper troposphere during the monsoon period.",
+                  "hi": "IMD: तिब्बती उच्च मानसून काल में पठार के ऊपर मध्य और ऊपरी क्षोभमंडल में एक गर्म प्रतिचक्रवात है।"
+                },
+                {
+                  "en": "IMD: the easterly outflow from the Tibetan High concentrates into the tropical easterly jet.",
+                  "hi": "IMD: तिब्बती उच्च से निकलने वाला पूर्वी बहिर्वाह ऊष्णकटिबंधीय पूर्वी जेट में केंद्रित हो जाता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.land-sea-heating"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.india-climate-monsoon.monsoon-mechanism.jet-stream-and-somali-jet",
+          "name": {
+            "en": "Jet stream and Somali jet",
+            "hi": "जेट धारा और सोमाली जेट"
+          },
+          "concepts": [
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.jet-stream-and-somali-jet.westerly-jet-withdrawal-tej",
+              "name": {
+                "en": "Westerly jet withdraws; tropical easterly jet forms",
+                "hi": "पछुआ जेट की वापसी; ऊष्णकटिबंधीय पूर्वी जेट का बनना"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The westerly jet leaves the north Indian plain. The tropical easterly jet then sets in near 15°N, and NCERT links it to the burst of the monsoon.",
+                "hi": "पछुआ जेट उत्तरी भारतीय मैदान से हट जाता है। इसके बाद लगभग 15° उत्तर पर ऊष्णकटिबंधीय पूर्वी जेट शुरू होता है, और NCERT इसे मानसून के फूट पड़ने से जोड़ता है।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: the easterly jet sets in along 15°N only after the westerly jet has withdrawn from the region.",
+                  "hi": "NCERT: पूर्वी जेट 15° उत्तर के साथ तभी शुरू होता है जब पछुआ जेट इस क्षेत्र से हट चुका हो।"
+                },
+                {
+                  "en": "NCERT: the easterly jet is held responsible for the burst of the monsoon in India.",
+                  "hi": "NCERT: भारत में मानसून के फूट पड़ने के लिए पूर्वी जेट को ज़िम्मेदार माना जाता है।"
+                },
+                {
+                  "en": "IMD: in July the tropical easterly jet is centred near Chennai's latitude at 150 hPa. It runs from the east coast of Vietnam to the west coast of Africa.",
+                  "hi": "IMD: जुलाई में ऊष्णकटिबंधीय पूर्वी जेट 150 hPa पर चेन्नई के अक्षांश के आसपास केंद्रित रहता है। यह वियतनाम के पूर्वी तट से अफ़्रीका के पश्चिमी तट तक चलता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.monsoon-mechanism.itcz-shift-and-tibetan-heating.tibetan-heat-source"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.jet-stream-and-somali-jet.somali-jet-moisture",
+              "name": {
+                "en": "Somali jet carries moisture to India",
+                "hi": "सोमाली जेट भारत तक नमी लाता है"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The Somali jet is a low-level flow of air that crosses the equator and reaches India's west coast in June. It brings moisture to the monsoon.",
+                "hi": "सोमाली जेट निचले स्तर पर चलने वाली हवा की एक धारा है, जो विषुवत रेखा पार करती है और जून में भारत के पश्चिमी तट तक पहुँचती है। यह मानसून के लिए नमी लाती है।"
+              },
+              "key_points": [
+                {
+                  "en": "IMD: the Somali jet is a low-level flow, about 1 to 1.5 km above sea level, and it reaches the west coast of India in June.",
+                  "hi": "IMD: सोमाली जेट समुद्र तल से लगभग 1 से 1.5 km ऊपर का निम्न-स्तरीय प्रवाह है, और यह जून में भारत के पश्चिमी तट पर पहुँचता है।"
+                },
+                {
+                  "en": "IMD: the jet is strongest in July. Its strengthening gives rise to a strong monsoon over peninsular India.",
+                  "hi": "IMD: यह जेट जुलाई में सबसे प्रबल होता है। इसके प्रबल होने से प्रायद्वीपीय भारत में मज़बूत मानसून बनता है।"
+                },
+                {
+                  "en": "A 2023 study in the Journal of the Atmospheric Sciences calls the low-level Somali jet the primary mechanism of moisture transport for the South Asian monsoon.",
+                  "hi": "वायुमंडलीय विज्ञान जर्नल के 2023 के एक अध्ययन में निम्न-स्तरीय सोमाली जेट को दक्षिण एशियाई मानसून के लिए नमी परिवहन की प्रमुख व्यवस्था बताया गया है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.monsoon-mechanism.thermal-and-dynamic-concepts.cross-equator-trades"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.india-climate-monsoon.monsoon-mechanism.el-nino-iod-and-monsoon",
+          "name": {
+            "en": "El Nino, IOD and monsoon",
+            "hi": "एल नीनो, IOD और मानसून"
+          },
+          "concepts": [
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.el-nino-iod-and-monsoon.el-nino-weak-monsoon",
+              "name": {
+                "en": "El Nino and a weaker monsoon",
+                "hi": "एल नीनो और कमज़ोर मानसून"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "El Nino tends to make the monsoon erratic and to reduce summer rainfall. ENSO is one of the main drivers of year-to-year change in the monsoon.",
+                "hi": "एल नीनो मानसून को अनियमित बनाता है और ग्रीष्म वर्षा घटाने की प्रवृत्ति रखता है। ENSO मानसून में वर्ष-दर-वर्ष बदलाव के मुख्य कारकों में से एक है।"
+              },
+              "key_points": [
+                {
+                  "en": "Britannica: El Nino can make monsoons erratic and decrease summer rainfall.",
+                  "hi": "Britannica: एल नीनो मानसून को अनियमित बना सकता है और ग्रीष्म वर्षा घटा सकता है।"
+                },
+                {
+                  "en": "IMD: ENSO and the Indian Ocean Dipole are the major factors that govern the year-to-year variation of the south-west monsoon.",
+                  "hi": "IMD: ENSO और भारतीय महासागर द्विध्रुव (IOD) दक्षिण-पश्चिमी मानसून की वर्ष-दर-वर्ष भिन्नता के मुख्य नियामक हैं।"
+                },
+                {
+                  "en": "NCERT: the southern oscillation is measured by the pressure difference between Tahiti and Port Darwin.",
+                  "hi": "NCERT: दक्षिणी दोलन को ताहिती और पोर्ट डार्विन के बीच दाब के अंतर से मापा जाता है।"
+                }
+              ],
+              "prerequisites": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.el-nino-iod-and-monsoon.indian-ocean-dipole",
+              "name": {
+                "en": "Indian Ocean Dipole (IOD)",
+                "hi": "भारतीय महासागर द्विध्रुव (IOD)"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The Indian Ocean Dipole is an ocean temperature pattern across the Indian Ocean. IMD names it, with ENSO, as a main factor in the year-to-year variation of the monsoon.",
+                "hi": "भारतीय महासागर द्विध्रुव हिंद महासागर में महासागरीय तापमान का एक पैटर्न है। IMD इसे ENSO के साथ मानसून की वर्ष-दर-वर्ष भिन्नता के मुख्य कारकों में गिनता है।"
+              },
+              "key_points": [
+                {
+                  "en": "IMD: the Indian Ocean Dipole, together with ENSO, is a major factor in the year-to-year variation of the south-west monsoon.",
+                  "hi": "IMD: भारतीय महासागर द्विध्रुव, ENSO के साथ, दक्षिण-पश्चिमी मानसून की वर्ष-दर-वर्ष भिन्नता का एक प्रमुख कारक है।"
+                },
+                {
+                  "en": "IMD: other contributing factors are the North Atlantic Oscillation and the Pacific Decadal Oscillation.",
+                  "hi": "IMD: अन्य सहायक कारकों में उत्तर अटलांटिक दोलन और प्रशांत दशकीय दोलन शामिल हैं।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.monsoon-mechanism.el-nino-iod-and-monsoon.el-nino-weak-monsoon"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal",
+          "name": {
+            "en": "Onset, advance and withdrawal",
+            "hi": "आरंभ, प्रसार और निवर्तन"
+          },
+          "concepts": [
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.kerala-onset-criteria",
+              "name": {
+                "en": "Onset over Kerala, around 1 June",
+                "hi": "केरल पर आरंभ, लगभग 1 जून"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The south-west monsoon sets in over Kerala around 1 June. IMD declares onset only when the rainfall, wind and OLR tests agree.",
+                "hi": "दक्षिण-पश्चिमी मानसून लगभग 1 जून को केरल पर आरंभ होता है। IMD आरंभ की घोषणा तभी करता है जब वर्षा, पवन और OLR, तीनों परीक्षण सहमत हों।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: the south-west monsoon sets in over the Kerala coast by 1 June.",
+                  "hi": "NCERT: दक्षिण-पश्चिमी मानसून 1 जून तक केरल तट पर आ जाता है।"
+                },
+                {
+                  "en": "IMD rainfall test: if after 10 May, 60% of 14 stations report 2.5 mm or more for two consecutive days, onset is declared on the second day.",
+                  "hi": "IMD वर्षा परीक्षण: 10 मई के बाद यदि 14 में से 60% केंद्र लगातार दो दिन 2.5 mm या अधिक वर्षा दर्ज करें, तो आरंभ की घोषणा दूसरे दिन होती है।"
+                },
+                {
+                  "en": "IMD wind and OLR tests: westerlies must reach up to 600 hPa, and OLR must be below 200 W/m2 over 5°N to 10°N and 70°E to 75°E.",
+                  "hi": "IMD पवन और OLR परीक्षण: पछुआ हवाएँ 600 hPa तक होनी चाहिए, और 5° उत्तर से 10° उत्तर तथा 70° पूर्व से 75° पूर्व पर OLR 200 W/m2 से कम होना चाहिए।"
+                }
+              ],
+              "prerequisites": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.advance-northern-limit",
+              "name": {
+                "en": "Advance in surges to the whole country",
+                "hi": "झटकों में आगे बढ़कर पूरे देश तक प्रसार"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "After onset, the monsoon moves north in surges. The northern limit of monsoon (NLM) marks how far it has reached on a given day. It covers the whole country around mid-July.",
+                "hi": "आरंभ के बाद मानसून झटकों में उत्तर की ओर बढ़ता है। मानसून की उत्तरी सीमा (NLM) बताती है कि किसी दिन वह कहाँ तक पहुँचा है। यह लगभग जुलाई के मध्य तक पूरे देश को घेर लेता है।"
+              },
+              "key_points": [
+                {
+                  "en": "IMD: the monsoon advances north, usually in surges. The NLM is the northernmost point it has reached on a given day.",
+                  "hi": "IMD: मानसून आम तौर पर झटकों में उत्तर की ओर बढ़ता है। NLM वह उत्तरतम बिंदु है जहाँ वह किसी दिन तक पहुँचा है।"
+                },
+                {
+                  "en": "NCERT: the monsoon reaches Mumbai and Kolkata between 10 June and 13 June, and engulfs the whole subcontinent by mid-July.",
+                  "hi": "NCERT: मानसून 10 जून से 13 जून के बीच मुंबई और कोलकाता पहुँचता है, और जुलाई के मध्य तक पूरे उपमहाद्वीप को घेर लेता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.kerala-onset-criteria"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.two-branches",
+              "name": {
+                "en": "Arabian Sea and Bay of Bengal branches",
+                "hi": "अरब सागर और बंगाल की खाड़ी की शाखाएँ"
+              },
+              "kind": "process",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The monsoon reaches India in two branches. The Arabian Sea branch meets the Western Ghats and the west coast. The Bay of Bengal branch enters from the south and south-east, after the Arakan Hills deflect it.",
+                "hi": "मानसून दो शाखाओं में भारत पहुँचता है। अरब सागर की शाखा पश्चिमी घाट और पश्चिमी तट से टकराती है। बंगाल की खाड़ी की शाखा अराकान पहाड़ियों से मुड़कर दक्षिण और दक्षिण-पूर्व से प्रवेश करती है।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: the Arabian Sea branch splits into three: one is blocked by the Western Ghats, one moves along the Narmada and Tapi valleys, and one strikes Saurashtra and Kachchh.",
+                  "hi": "NCERT: अरब सागर की शाखा तीन भागों में बँटती है: एक पश्चिमी घाट से रुकती है, एक नर्मदा और ताप्ती घाटियों के साथ बढ़ती है, और एक सौराष्ट्र तथा कच्छ से टकराती है।"
+                },
+                {
+                  "en": "NCERT: the Arakan Hills deflect a large part of the Bay branch towards India, so the monsoon enters West Bengal from the south and south-east.",
+                  "hi": "NCERT: अराकान पहाड़ियाँ बंगाल की शाखा के बड़े भाग को भारत की ओर मोड़ देती हैं, इसलिए मानसून दक्षिण और दक्षिण-पूर्व से पश्चिम बंगाल में प्रवेश करता है।"
+                },
+                {
+                  "en": "NCERT: the Bay branch then splits again. One part moves west along the Ganga plain, and another moves up the Brahmaputra valley.",
+                  "hi": "NCERT: बंगाल की शाखा फिर बँटती है। एक भाग गंगा के मैदान के साथ पश्चिम की ओर जाता है, और दूसरा ब्रह्मपुत्र घाटी में ऊपर की ओर।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.advance-northern-limit"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.withdrawal-north-west",
+              "name": {
+                "en": "Withdrawal starts in north-west India after 1 September",
+                "hi": "उत्तर-पश्चिम भारत से निवर्तन 1 सितंबर के बाद"
+              },
+              "kind": "process",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "IMD does not start withdrawal from the extreme north-west before 1 September. Withdrawal is declared after 5 days without rain, an anticyclone at 850 hPa, and falling moisture.",
+                "hi": "IMD अत्यंत उत्तर-पश्चिमी भागों से निवर्तन 1 सितंबर से पहले शुरू नहीं करता। निवर्तन तब घोषित होता है जब 5 दिन तक वर्षा न हो, 850 hPa पर प्रतिचक्रवात बने और नमी घटे।"
+              },
+              "key_points": [
+                {
+                  "en": "IMD: after 1 September, withdrawal from the western parts of north-west India needs 5 days of no rain, an anticyclone at 850 hPa or below, and less moisture.",
+                  "hi": "IMD: 1 सितंबर के बाद उत्तर-पश्चिम भारत के पश्चिमी भागों से निवर्तन के लिए 5 दिन वर्षा न होना, 850 hPa या उससे नीचे प्रतिचक्रवात, और नमी में कमी ज़रूरी है।"
+                },
+                {
+                  "en": "NCERT: the monsoon retreats from western Rajasthan by the first week of September.",
+                  "hi": "NCERT: मानसून सितंबर के पहले सप्ताह तक पश्चिमी राजस्थान से लौट जाता है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.advance-northern-limit"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.withdrawal-country",
+              "name": {
+                "en": "Full withdrawal from the peninsula",
+                "hi": "प्रायद्वीप से पूर्ण निवर्तन"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The monsoon leaves the southern peninsula last. Only after 1 October does the wind pattern change from the south-west, and the monsoon leaves the whole country.",
+                "hi": "मानसून दक्षिणी प्रायद्वीप से सबसे बाद में लौटता है। 1 अक्तूबर के बाद ही हवा का रूप दक्षिण-पश्चिमी से बदलता है और मानसून पूरे देश से लौट जाता है।"
+              },
+              "key_points": [
+                {
+                  "en": "IMD: withdrawal from the southern peninsula, and so from the whole country, comes only after 1 October, when the circulation changes from the south-westerly regime.",
+                  "hi": "IMD: दक्षिणी प्रायद्वीप से, और इसलिए पूरे देश से, निवर्तन केवल 1 अक्तूबर के बाद होता है, जब परिसंचरण दक्षिण-पश्चिमी हवा के तंत्र से बदलता है।"
+                },
+                {
+                  "en": "NCERT: the low-pressure trough reaches Karnataka and Tamil Nadu by early November, and is removed from the Peninsula by mid-December.",
+                  "hi": "NCERT: निम्न-दाब द्रोणी नवंबर के आरंभ तक कर्नाटक और तमिलनाडु पहुँचती है, और दिसंबर के मध्य तक प्रायद्वीप से पूरी तरह हट जाती है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.withdrawal-north-west"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.northeast-monsoon-winter",
+              "name": {
+                "en": "North-east monsoon in winter",
+                "hi": "शीत ऋतु में उत्तर-पूर्वी मानसून"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "In winter the ITCZ moves south and the winds reverse, blowing from the north-east. The retreating monsoon in October and November brings rain to the eastern peninsula.",
+                "hi": "शीत ऋतु में ITCZ दक्षिण खिसकता है और हवाएँ उलट जाती हैं, वे उत्तर-पूर्व से बहती हैं। अक्तूबर और नवंबर में लौटता मानसून पूर्वी प्रायद्वीप में वर्षा लाता है।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: in winter the ITCZ moves south, so the winds reverse. These are called north-east monsoons.",
+                  "hi": "NCERT: शीत ऋतु में ITCZ दक्षिण खिसकता है, इसलिए हवाएँ उलटती हैं। इन्हें उत्तर-पूर्वी मानसून कहते हैं।"
+                },
+                {
+                  "en": "NCERT: October and November are the rainiest months of the eastern peninsula, from cyclonic depressions that form over the Andaman Sea.",
+                  "hi": "NCERT: अंडमान सागर पर बनने वाले चक्रवाती अवदाबों से प्रायद्वीप के पूर्वी भाग में अक्तूबर और नवंबर सबसे अधिक वर्षा वाले महीने होते हैं।"
+                },
+                {
+                  "en": "NCERT: the Tamil Nadu coast stays dry in the south-west monsoon season. It runs parallel to the Bay branch and lies in the rain shadow of the Arabian Sea branch.",
+                  "hi": "NCERT: दक्षिण-पश्चिमी मानसून काल में तमिलनाडु तट सूखा रहता है। यह बंगाल की शाखा के समानांतर है और अरब सागर की शाखा की वृष्टि-छाया में है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.withdrawal-country"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "geography.india-climate-monsoon.rainfall-distribution",
+      "name": {
+        "en": "Rainfall Distribution and Variability",
+        "hi": "वर्षा का वितरण और भिन्नता"
+      },
+      "summary": {
+        "en": "Where India's rain falls and when: the annual rainfall belts from over 200 cm on the west coast to under 50 cm in western Rajasthan, the wettest places at Mawsynram and Cherrapunji, the rain shadow east of the Western Ghats, and the seasonal regimes that peak in June-September for most of India but October-December for Tamil Nadu.",
+        "hi": "भारत की वर्षा कहाँ और कब गिरती है: पश्चिमी तट के 200 सेमी से अधिक से पश्चिमी राजस्थान के 50 सेमी से कम तक वार्षिक वर्षा की पट्टियाँ, मावसिनराम और चेरापूंजी के सबसे गीले स्थान, पश्चिमी घाट के पूर्व की वृष्टि-छाया, और मौसमी प्रारूप जो भारत के अधिकांश भाग के लिए जून-सितंबर में चरम पर होते हैं पर तमिलनाडु के लिए अक्तूबर-दिसंबर में।"
+      },
+      "subtopics": [
+        {
+          "id": "geography.india-climate-monsoon.rainfall-distribution.spatial-belts",
+          "name": {
+            "en": "Annual rainfall belts",
+            "hi": "वार्षिक वर्षा की पट्टियाँ"
+          },
+          "concepts": [
+            {
+              "id": "geography.india-climate-monsoon.rainfall-distribution.spatial-belts.annual-average-125cm",
+              "name": {
+                "en": "India's average annual rainfall is about 125 cm",
+                "hi": "भारत की औसत वार्षिक वर्षा लगभग 125 सेमी है"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "India's average annual rainfall is about 125 cm, but the spread is enormous: under 10 cm in the north-west Himalayas and the western deserts, over 400 cm in Meghalaya. Uneven and unreliable rain brings droughts or floods to some part of the country almost every year.",
+                "hi": "भारत की औसत वार्षिक वर्षा लगभग 125 सेमी है, पर फैलाव बहुत बड़ा है: उत्तर-पश्चिम हिमालय और पश्चिमी रेगिस्तान में 10 सेमी से कम, मेघालय में 400 सेमी से अधिक। असमान और अनिश्चित वर्षा लगभग हर वर्ष देश के किसी भाग में सूखा या बाढ़ लाती है।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: the average annual rainfall in India is about 125 cm, but it has great spatial variations.",
+                  "hi": "NCERT: भारत में औसत वार्षिक वर्षा लगभग 125 सेमी है, पर इसमें स्थानीय भिन्नता बहुत है।"
+                },
+                {
+                  "en": "NCERT: annual precipitation is less than 10 cm in the north-west Himalayas and the western deserts, and exceeds 400 cm in Meghalaya.",
+                  "hi": "NCERT: वार्षिक वर्षा उत्तर-पश्चिम हिमालय और पश्चिमी रेगिस्तान में 10 सेमी से कम है, और मेघालय में 400 सेमी से अधिक है।"
+                },
+                {
+                  "en": "NCERT: variability of rainfall brings droughts or floods every year in some parts of the country.",
+                  "hi": "NCERT: वर्षा की भिन्नता लगभग हर वर्ष देश के कुछ भागों में सूखा या बाढ़ लाती है।"
+                }
+              ],
+              "prerequisites": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.rainfall-distribution.spatial-belts.high-rainfall-regions",
+              "name": {
+                "en": "Where rainfall exceeds 200 cm",
+                "hi": "जहाँ वर्षा 200 सेमी से अधिक होती है"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The wettest belt, over 200 cm, runs along the west coast, the windward Western Ghats, the sub-Himalayan north-east and the hills of Meghalaya. In parts of the Khasi and Jaintia hills the yearly total crosses 1,000 cm.",
+                "hi": "सबसे गीली पट्टी, 200 सेमी से अधिक, पश्चिमी तट, पवन-मुख पश्चिमी घाट, सब-हिमालयी उत्तर-पूर्व और मेघालय की पहाड़ियों के साथ चलती है। खासी और जैंतिया पहाड़ियों के कुछ भागों में वार्षिक कुल 1,000 सेमी पार कर जाता है।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: rainfall exceeds 200 cm along the west coast, on the Western Ghats, in the sub-Himalayan areas of the north-east and in the hills of Meghalaya.",
+                  "hi": "NCERT: पश्चिमी तट, पश्चिमी घाट, उत्तर-पूर्व के सब-हिमालयी क्षेत्र और मेघालय की पहाड़ियों पर वर्षा 200 सेमी से अधिक होती है।"
+                },
+                {
+                  "en": "NCERT: in parts of the Khasi and Jaintia hills rainfall exceeds 1,000 cm; the Brahmaputra valley and the adjoining hills receive less than 200 cm.",
+                  "hi": "NCERT: खासी और जैंतिया पहाड़ियों के कुछ भागों में वर्षा 1,000 सेमी से अधिक होती है; ब्रह्मपुत्र घाटी और आस-पास की पहाड़ियों को 200 सेमी से कम वर्षा मिलती है।"
+                },
+                {
+                  "en": "NCERT: the 100-200 cm belt covers southern Gujarat, east Tamil Nadu, the Odisha-Jharkhand-Bihar region, eastern Madhya Pradesh, the northern Ganga plain, the Cachar valley and Manipur.",
+                  "hi": "NCERT: 100 से 200 सेमी की पट्टी दक्षिणी गुजरात, पूर्वी तमिलनाडु, उड़ीसा-झारखंड-बिहार क्षेत्र, पूर्वी मध्य प्रदेश, उत्तरी गंगा मैदान, काछार घाटी और मणिपुर को आच्छादित करती है।"
+                }
+              ],
+              "prerequisites": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.rainfall-distribution.spatial-belts.low-rainfall-regions",
+              "name": {
+                "en": "Where rainfall falls short: 50 cm and below",
+                "hi": "जहाँ वर्षा कम पड़ती है: 50 सेमी और उससे कम"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The driest belt, under 50 cm, covers Ladakh, most of western Rajasthan and parts of the interior Peninsula. Jaisalmer, in the Thar, rarely gets more than 9 cm in a year.",
+                "hi": "सबसे सूखी पट्टी, 50 सेमी से कम, लद्दाख, पश्चिमी राजस्थान के अधिकांश और अंतर्देशीय प्रायद्वीप के भागों को आच्छादित करती है। थार में जैसलमेर को एक वर्ष में 9 सेमी से अधिक वर्षा शायद ही कभी मिलती है।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: 50-100 cm of rainfall falls over western Uttar Pradesh, Delhi, Haryana, Punjab, Jammu and Kashmir, eastern Rajasthan, Gujarat and the Deccan Plateau.",
+                  "hi": "NCERT: पश्चिमी उत्तर प्रदेश, दिल्ली, हरियाणा, पंजाब, जम्मू और कश्मीर, पूर्वी राजस्थान, गुजरात और दक्कन पठार पर 50 से 100 सेमी वर्षा होती है।"
+                },
+                {
+                  "en": "NCERT: below 50 cm falls over parts of Andhra Pradesh, Karnataka and Maharashtra in the Peninsula, Ladakh, and most of western Rajasthan.",
+                  "hi": "NCERT: प्रायद्वीप में आंध्र प्रदेश, कर्नाटक और महाराष्ट्र के भागों, लद्दाख और पश्चिमी राजस्थान के अधिकांश पर 50 सेमी से कम वर्षा होती है।"
+                },
+                {
+                  "en": "NCERT: Jaisalmer in western Rajasthan rarely gets more than 9 cm of rainfall in a year.",
+                  "hi": "NCERT: पश्चिमी राजस्थान के जैसलमेर को एक वर्ष में 9 सेमी से अधिक वर्षा शायद ही कभी मिलती है।"
+                }
+              ],
+              "prerequisites": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.india-climate-monsoon.rainfall-distribution.extremes",
+          "name": {
+            "en": "Rainfall extremes",
+            "hi": "वर्षा के चरम क्षेत्र"
+          },
+          "concepts": [
+            {
+              "id": "geography.india-climate-monsoon.rainfall-distribution.extremes.mawsynram-cherrapunji",
+              "name": {
+                "en": "Mawsynram and Cherrapunji: the wettest places",
+                "hi": "मावसिनराम और चेरापूंजी: सबसे गीले स्थान"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Mawsynram, on the crest of the Khasi Hills in Meghalaya, receives the highest average annual rainfall in the world; the WMO archive lists 11,872 mm as the greatest mean annual rainfall. Cherrapunji (officially Sohra) holds the short-period records, including the world's greatest 48-hour fall.",
+                "hi": "मेघालय की खासी पहाड़ियों की चोटी पर बसा मावसिनराम विश्व की सबसे अधिक औसत वार्षिक वर्षा पाता है; WMO का अभिलेखागार सबसे बड़ी औसत वार्षिक वर्षा के रूप में 11,872 मिमी दर्ज करता है। चेरापूंजी (आधिकारिक नाम सोहरा) छोटी-अवधि के रिकॉर्ड रखती है, जिनमें विश्व की सबसे बड़ी 48-घंटे की वर्षा शामिल है।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: Mawsynram, located on the crest of the Khasi hills, receives the highest average annual rainfall in the world.",
+                  "hi": "NCERT: खासी पहाड़ियों की चोटी पर स्थित मावसिनराम विश्व की सबसे अधिक औसत वार्षिक वर्षा पाता है।"
+                },
+                {
+                  "en": "WMO: the greatest average annual rainfall recorded is 11,872 mm at Mawsynram, gauge period 1941-1979.",
+                  "hi": "WMO: दर्ज सबसे बड़ी औसत वार्षिक वर्षा मावसिनराम में 11,872 मिमी है, मापन अवधि 1941-1979।"
+                },
+                {
+                  "en": "NCERT: Cherrapunji and Mawsynram in the Khasi Hills receive over 1,080 cm of rain in a year.",
+                  "hi": "NCERT: खासी पहाड़ियों की चेरापूंजी और मावसिनराम को एक वर्ष में 1,080 सेमी से अधिक वर्षा मिलती है।"
+                },
+                {
+                  "en": "WMO: the world's greatest 48-hour rainfall, 2,493 mm, fell at Cherrapunji on 15-16 June 1995. Which place is 'the wettest' depends on the measure: Mawsynram leads the average, Cherrapunji holds the short-period records.",
+                  "hi": "WMO: विश्व की सबसे बड़ी 48-घंटे की वर्षा, 2,493 मिमी, 15-16 जून 1995 को चेरापूंजी में गिरी। कौन-सा स्थान 'सबसे गीला' है, यह माप पर निर्भर करता है: औसत में मावसिनराम आगे है, छोटी-अवधि के रिकॉर्ड चेरापूंजी के पास हैं।"
+                },
+                {
+                  "en": "Britannica: Cherrapunji is officially known by its older name, Sohra; its heavy rain comes from monsoon air rising up the plateau's southern edge.",
+                  "hi": "Britannica: चेरापूंजी आधिकारिक रूप से अपने पुराने नाम सोहरा से जानी जाती है; यहाँ की भारी वर्षा पठार के दक्षिणी किनारे से ऊपर उठती मानसूनी हवा से आती है।"
+                }
+              ],
+              "prerequisites": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.rainfall-distribution.extremes.driest-contrast",
+              "name": {
+                "en": "9 cm against 1,080 cm: the dry extreme",
+                "hi": "9 सेमी बनाम 1,080 सेमी: सूखा चरम"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Within one monsoon system, Jaisalmer in western Rajasthan rarely gets 9 cm in a year while Cherrapunji and Mawsynram get over 1,080 cm. Tura in the Garo Hills may receive in a single day what Jaisalmer gets in 10 years.",
+                "hi": "एक ही मानसून तंत्र में पश्चिमी राजस्थान के जैसलमेर को एक वर्ष में 9 सेमी वर्षा शायद ही मिलती है, जबकि चेरापूंजी और मावसिनराम को 1,080 सेमी से अधिक मिलती है। गारो पहाड़ियों का तुरा एक ही दिन में उतनी वर्षा पा सकता है जितनी जैसलमेर 10 वर्षों में पाता है।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: while Cherrapunji and Mawsynram receive over 1,080 cm in a year, Jaisalmer rarely gets more than 9 cm.",
+                  "hi": "NCERT: चेरापूंजी और मावसिनराम को एक वर्ष में 1,080 सेमी से अधिक वर्षा मिलती है, जबकि जैसलमेर को 9 सेमी से अधिक शायद ही कभी मिलती है।"
+                },
+                {
+                  "en": "NCERT: Tura in the Garo Hills of Meghalaya may receive in a single day an amount of rainfall equal to 10 years of rainfall at Jaisalmer.",
+                  "hi": "NCERT: मेघालय की गारो पहाड़ियों का तुरा एक ही दिन में जैसलमेर की 10 वर्षों की वर्षा के बराबर वर्षा पा सकता है।"
+                },
+                {
+                  "en": "The gap comes from terrain and distance from the moist winds inside one monsoon system, not from two different climates.",
+                  "hi": "यह अंतर एक ही मानसून तंत्र के भीतर स्थलाकृति और नम हवाओं से दूरी से आता है, दो अलग जलवायुओं से नहीं।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.rainfall-distribution.extremes.mawsynram-cherrapunji"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.india-climate-monsoon.rainfall-distribution.terrain-and-rain-shadow",
+          "name": {
+            "en": "Terrain and the rain shadow",
+            "hi": "स्थलाकृति और वृष्टि-छाया"
+          },
+          "concepts": [
+            {
+              "id": "geography.india-climate-monsoon.rainfall-distribution.terrain-and-rain-shadow.western-ghats-rain-shadow",
+              "name": {
+                "en": "Western Ghats: windward rain, rain-shadow Deccan",
+                "hi": "पश्चिमी घाट: पवन-मुख वर्षा, वृष्टि-छाया दक्कन"
+              },
+              "kind": "process",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The Arabian Sea branch climbs the Western Ghats and rains heavily on the windward coast, 250-400 cm. Beyond the crest the air descends and dries, leaving a low-rainfall rain-shadow belt over the interior Deccan.",
+                "hi": "अरब सागर की शाखा पश्चिमी घाट पर चढ़ती है और पवन-मुख तट पर 250 से 400 सेमी भारी वर्षा करती है। चोटी के पार हवा उतरती और सूखती है, जिससे अंतर्देशीय दक्कन पर कम वर्षा वाली वृष्टि-छाया पट्टी रह जाती है।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: one branch of the Arabian Sea monsoon is obstructed by the Western Ghats and climbs slopes of 900-1,200 m.",
+                  "hi": "NCERT: अरब सागर मानसून की एक शाखा पश्चिमी घाट से रुकती है और 900 से 1,200 मीटर की ढलानों पर चढ़ती है।"
+                },
+                {
+                  "en": "NCERT: the windward side of the Sahyadris and the western coastal plain receive very heavy rainfall of 250-400 cm.",
+                  "hi": "NCERT: सह्याद्रि का पवन-मुख और पश्चिमी तटीय मैदान 250 से 400 सेमी की बहुत भारी वर्षा पाते हैं।"
+                },
+                {
+                  "en": "NCERT: after crossing the Ghats the winds descend and get heated, their humidity falls, and they cause little rainfall east of the Ghats. This region of low rainfall is the rain-shadow area.",
+                  "hi": "NCERT: घाट पार करने के बाद हवाएँ उतरती और गरम होती हैं, उनकी नमी गिर जाती है, और वे घाट के पूर्व में बहुत कम वर्षा करती हैं। कम वर्षा का यह क्षेत्र ही वृष्टि-छाया क्षेत्र है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.two-branches"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.rainfall-distribution.terrain-and-rain-shadow.meghalaya-funnel",
+              "name": {
+                "en": "Why Meghalaya's hills catch the sky",
+                "hi": "मेघालय की पहाड़ियाँ आकाश कैसे पकड़ती हैं"
+              },
+              "kind": "process",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "A sub-branch of the Bay of Bengal monsoon strikes the Garo and Khasi hills. Moist air pushed up the plateau crest cools fast and rains heavily, giving Mawsynram the world's highest average annual rainfall and Meghalaya over 400 cm.",
+                "hi": "बंगाल की खाड़ी मानसून की एक उप-शाखा गारो और खासी पहाड़ियों से टकराती है। पठार की चोटी पर चढ़ाई गई नम हवा जल्दी ठंडी होकर भारी वर्षा करती है, जिससे मावसिनराम को विश्व की सबसे अधिक औसत वार्षिक वर्षा और मेघालय को 400 सेमी से अधिक वर्षा मिलती है।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: one sub-branch of the Bay of Bengal branch strikes the Garo and Khasi hills of Meghalaya.",
+                  "hi": "NCERT: बंगाल की खाड़ी शाखा की एक उप-शाखा मेघालय की गारो और खासी पहाड़ियों से टकराती है।"
+                },
+                {
+                  "en": "NCERT: Mawsynram, on the crest of the Khasi hills, receives the highest average annual rainfall in the world.",
+                  "hi": "NCERT: खासी पहाड़ियों की चोटी पर मावसिनराम विश्व की सबसे अधिक औसत वार्षिक वर्षा पाता है।"
+                },
+                {
+                  "en": "Britannica: the heavy rain comes from saturated monsoon air rising up the plateau's southern edge and cooling rapidly.",
+                  "hi": "Britannica: भारी वर्षा पठार के दक्षिणी किनारे से ऊपर उठने और तेज़ी से ठंडा होने वाली संतृप्त मानसूनी हवा से आती है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.monsoon-mechanism.onset-advance-and-withdrawal.two-branches"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.rainfall-distribution.terrain-and-rain-shadow.tamil-nadu-dry-swm",
+              "name": {
+                "en": "Why Tamil Nadu stays dry in the SW monsoon",
+                "hi": "दक्षिण-पश्चिम मानसून में तमिलनाडु सूखा क्यों रहता है"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "During June to September the Tamil Nadu coast stays largely dry: it runs parallel to the Bay of Bengal branch, so the winds slide along the shore, and it lies in the rain shadow of the Arabian Sea branch. IMD puts Tamil Nadu's normal SW monsoon total at about 36% of its annual rainfall.",
+                "hi": "जून से सितंबर तक तमिलनाडु तट बड़े पैमाने पर सूखा रहता है: यह बंगाल की खाड़ी शाखा के समानांतर चलता है, इसलिए हवाएँ किनारे के साथ सरकती हैं, और यह अरब सागर शाखा की वृष्टि-छाया में है। IMD तमिलनाडु की सामान्य दक्षिण-पश्चिम मानसून वर्षा उसकी वार्षिक वर्षा का लगभग 36% बताता है।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: the Tamil Nadu coast is situated parallel to the Bay of Bengal branch of the south-west monsoon.",
+                  "hi": "NCERT: तमिलनाडु तट दक्षिण-पश्चिम मानसून की बंगाल की खाड़ी शाखा के समानांतर स्थित है।"
+                },
+                {
+                  "en": "NCERT: it lies in the rain-shadow area of the Arabian Sea branch of the south-west monsoon.",
+                  "hi": "NCERT: यह दक्षिण-पश्चिम मानसून की अरब सागर शाखा के वृष्टि-छाया क्षेत्र में है।"
+                },
+                {
+                  "en": "IMD: Tamil Nadu's normal south-west monsoon seasonal rainfall is only about 36% (336.1 mm) of its annual rainfall (939.3 mm).",
+                  "hi": "IMD: तमिलनाडु की सामान्य दक्षिण-पश्चिम मानसून मौसमी वर्षा उसकी वार्षिक वर्षा (939.3 मिमी) का केवल लगभग 36% (336.1 मिमी) है।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.rainfall-distribution.terrain-and-rain-shadow.western-ghats-rain-shadow"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "geography.india-climate-monsoon.rainfall-distribution.regimes-and-variability",
+          "name": {
+            "en": "Rain regimes and variability",
+            "hi": "वर्षा-प्रारूप और भिन्नता"
+          },
+          "concepts": [
+            {
+              "id": "geography.india-climate-monsoon.rainfall-distribution.regimes-and-variability.sw-monsoon-share",
+              "name": {
+                "en": "June-September: about 75% of the year's rain",
+                "hi": "जून-सितंबर: वर्ष की वर्षा का लगभग 75%"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "About 75% of India's annual rainfall is realised in the south-west monsoon season of June to September. The totals swing from year to year, and this variability brings droughts or floods to some part of the country almost every year.",
+                "hi": "भारत की वार्षिक वर्षा का लगभग 75% जून से सितंबर के दक्षिण-पश्चिम मानसून मौसम में आता है। कुल वर्षा वर्ष-दर-वर्ष बदलती है, और यह भिन्नता लगभग हर वर्ष देश के किसी भाग में सूखा या बाढ़ लाती है।"
+              },
+              "key_points": [
+                {
+                  "en": "IMD: about 75% of the country's annual rainfall is realised during the June-September south-west monsoon season.",
+                  "hi": "IMD: देश की वार्षिक वर्षा का लगभग 75% जून-सितंबर के दक्षिण-पश्चिम मानसून मौसम में आता है।"
+                },
+                {
+                  "en": "NCERT: most parts of the country get rainfall during June-September.",
+                  "hi": "NCERT: देश के अधिकांश भागों को जून-सितंबर के दौरान वर्षा मिलती है।"
+                },
+                {
+                  "en": "NCERT: variability of rainfall brings droughts or floods every year in some parts of the country.",
+                  "hi": "NCERT: वर्षा की भिन्नता लगभग हर वर्ष देश के कुछ भागों में सूखा या बाढ़ लाती है।"
+                }
+              ],
+              "prerequisites": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.rainfall-distribution.regimes-and-variability.tamil-nadu-northeast-monsoon",
+              "name": {
+                "en": "Tamil Nadu's chief rainy season: October-December",
+                "hi": "तमिलनाडु की प्रमुख वर्षा ऋतु: अक्तूबर-दिसंबर"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "When the monsoon retreats, the winds reverse to north-easterly, cross the Bay of Bengal and rain on the eastern coast. The October-December north-east monsoon is Tamil Nadu's chief rainy season, giving 48% of its annual rainfall, with the easterlies normally setting in around 14 October.",
+                "hi": "जब मानसून लौटता है, हवाएँ उलटकर उत्तर-पूर्वी हो जाती हैं, बंगाल की खाड़ी पार करके पूर्वी तट पर वर्षा करती हैं। अक्तूबर-दिसंबर का उत्तर-पूर्वी मानसून तमिलनाडु की प्रमुख वर्षा ऋतु है, जो उसकी वार्षिक वर्षा का 48% देता है, और पूर्वी हवाएँ सामान्यतः लगभग 14 अक्तूबर को शुरू होती हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: on the coastal areas of Tamil Nadu it rains at the beginning of the winter season, not in June-September.",
+                  "hi": "NCERT: तमिलनाडु के तटीय क्षेत्रों में जून-सितंबर में नहीं, बर्फ़ीले मौसम की शुरुआत में वर्षा होती है।"
+                },
+                {
+                  "en": "IMD: the October-December north-east monsoon season is the chief rainy season for Tamil Nadu with 48% (449.7 mm) of its annual rainfall (939.3 mm).",
+                  "hi": "IMD: अक्तूबर-दिसंबर का उत्तर-पूर्वी मानसून मौसम तमिलनाडु की प्रमुख वर्षा ऋतु है, जो उसकी वार्षिक वर्षा (939.3 मिमी) का 48% (449.7 मिमी) देता है।"
+                },
+                {
+                  "en": "IMD: the normal date of setting in of easterlies over the south-eastern peninsula is 14 October, and cyclonic disturbances contribute significantly to the season's rainfall.",
+                  "hi": "IMD: दक्षिण-पूर्वी प्रायद्वीप पर पूर्वी हवाओं के शुरू होने की सामान्य तिथि 14 अक्तूबर है, और चक्रवाती विक्षोभ मौसम की वर्षा में महत्वपूर्ण योगदान करते हैं।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.rainfall-distribution.terrain-and-rain-shadow.tamil-nadu-dry-swm"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "geography.india-climate-monsoon.rainfall-distribution.regimes-and-variability.regional-regimes",
+              "name": {
+                "en": "One country, several rain calendars",
+                "hi": "एक देश, कई वर्षा-कैलेंडर"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Different regions peak in different months: the west coast and most of India in June-September, the Ganga delta and the Odisha coast storm after storm in July-August while the Coromandel coast stays largely dry, and Tamil Nadu in October-December.",
+                "hi": "अलग-अलग क्षेत्र अलग-अलग महीनों में चरम पर होते हैं: पश्चिमी तट और भारत का अधिकांश भाग जून-सितंबर में, गंगा डेल्टा और उड़ीसा तट जुलाई-अगस्त में एक के बाद एक तूफ़ानों से, जबकि कोरोमंडल तट बड़े पैमाने पर सूखा रहता है, और तमिलनाडु अक्तूबर-दिसंबर में।"
+              },
+              "key_points": [
+                {
+                  "en": "NCERT: in July and August the Ganga delta and the coastal plains of Odisha are hit by strong rain-bearing storms almost every third or fifth day, while the Coromandel coast a thousand km to the south goes generally dry.",
+                  "hi": "NCERT: जुलाई और अगस्त में गंगा डेल्टा और उड़ीसा के तटीय मैदान लगभग हर तीसरे या पाँचवें दिन वर्षा लाने वाले तेज़ तूफ़ानों से टकराते हैं, जबकि हज़ार किमी दक्षिण का कोरोमंडल तट आम तौर पर सूखा रहता है।"
+                },
+                {
+                  "en": "IMD: about 75% of the country's annual rainfall falls in the south-west monsoon season, while the north-east monsoon is confined to parts of southern peninsular India.",
+                  "hi": "IMD: देश की वार्षिक वर्षा का लगभग 75% दक्षिण-पश्चिम मानसून मौसम में गिरता है, जबकि उत्तर-पूर्वी मानसून दक्षिणी प्रायद्वीपीय भारत के भागों तक सीमित है।"
+                },
+                {
+                  "en": "NCERT: in the retreating monsoon season, October and November are the rainiest months of the year in the eastern part of the Peninsula.",
+                  "hi": "NCERT: लौटते मानसून के मौसम में अक्तूबर और नवंबर प्रायद्वीप के पूर्वी भाग में वर्ष के सबसे अधिक वर्षा वाले महीने होते हैं।"
+                }
+              ],
+              "prerequisites": [
+                "geography.india-climate-monsoon.rainfall-distribution.regimes-and-variability.tamil-nadu-northeast-monsoon",
+                "geography.india-climate-monsoon.rainfall-distribution.regimes-and-variability.sw-monsoon-share"
+              ],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

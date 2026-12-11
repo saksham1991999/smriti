@@ -1,0 +1,288 @@
+{
+  "id": "friction-incline",
+  "version": "1.0.1",
+  "protocolVersion": "1.0.0",
+  "title": {
+    "en": "Friction on a tilted plank",
+    "hi": "झुके तख़्ते पर घर्षण"
+  },
+  "subject": "phy",
+  "concepts": [
+    "phy.laws-of-motion.friction.core.static-kinetic-friction"
+  ],
+  "origin": "own",
+  "licence": "owned",
+  "attribution": null,
+  "aspect": "4:3",
+  "preferredOrientation": "any",
+  "entry": "index.html",
+  "capabilities": [
+    "tasks",
+    "record",
+    "pause",
+    "set_params",
+    "snapshot",
+    "resize"
+  ],
+  "params": {
+    "mass": {
+      "type": "number",
+      "default": 2,
+      "min": 0.5,
+      "max": 10,
+      "step": 0.1,
+      "unit": "kg"
+    },
+    "mu_s": {
+      "type": "number",
+      "default": 0.5,
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    "mu_k": {
+      "type": "number",
+      "default": 0.4,
+      "min": 0,
+      "max": 1,
+      "step": 0.01
+    },
+    "angle": {
+      "type": "number",
+      "default": 0,
+      "min": 0,
+      "max": 60,
+      "step": 0.1,
+      "unit": "°"
+    },
+    "g": {
+      "type": "number",
+      "default": 9.8,
+      "min": 1,
+      "max": 25,
+      "step": 0.1,
+      "unit": "m/s²"
+    }
+  },
+  "readings": [
+    {
+      "name": "angle",
+      "unit": "°",
+      "label": {
+        "en": "Plank angle θ",
+        "hi": "तख़्ते का कोण θ"
+      }
+    },
+    {
+      "name": "normal_force",
+      "unit": "N",
+      "label": {
+        "en": "Normal force N",
+        "hi": "अभिलंब बल N"
+      }
+    },
+    {
+      "name": "friction",
+      "unit": "N",
+      "label": {
+        "en": "Friction f",
+        "hi": "घर्षण बल f"
+      }
+    },
+    {
+      "name": "limiting_friction",
+      "unit": "N",
+      "label": {
+        "en": "Limiting friction μs N",
+        "hi": "सीमांत घर्षण μs N"
+      }
+    },
+    {
+      "name": "acceleration",
+      "unit": "m/s²",
+      "label": {
+        "en": "Acceleration a",
+        "hi": "त्वरण a"
+      }
+    },
+    {
+      "name": "mass",
+      "unit": "kg",
+      "label": {
+        "en": "Mass m",
+        "hi": "द्रव्यमान m"
+      }
+    },
+    {
+      "name": "mu_s",
+      "unit": "",
+      "label": {
+        "en": "Coefficient of static friction μs",
+        "hi": "स्थैतिक घर्षण गुणांक μs"
+      }
+    },
+    {
+      "name": "gravity",
+      "unit": "m/s²",
+      "label": {
+        "en": "Gravity g",
+        "hi": "गुरुत्वीय त्वरण g"
+      }
+    },
+    {
+      "name": "slipping",
+      "unit": "",
+      "label": {
+        "en": "Block slips (1 yes, 0 no)",
+        "hi": "गुटका खिसकता है (1 हाँ, 0 नहीं)"
+      }
+    }
+  ],
+  "conditions": [],
+  "tasks": [
+    {
+      "id": "friction-15",
+      "prompt": {
+        "en": "Raise the plank to 15°. The block stays put. Read the friction force.",
+        "hi": "तख़्ते को 15° तक उठाइए। गुटका स्थिर रहता है। घर्षण बल पढ़िए।"
+      },
+      "hint": {
+        "en": "Keep the mass at 2 kg and μs at 0.5. Set the plank angle to 15.0°.",
+        "hi": "द्रव्यमान 2 kg और μs 0.5 ही रखिए। तख़्ते का कोण 15.0° कीजिए।"
+      },
+      "check": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "target",
+            "quantity": "mass",
+            "value": 2,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "mu_s",
+            "value": 0.5,
+            "tolerance": 0.005
+          },
+          {
+            "kind": "target",
+            "quantity": "gravity",
+            "value": 9.8,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "angle",
+            "value": 15,
+            "tolerance": 0.25
+          },
+          {
+            "kind": "target",
+            "quantity": "friction",
+            "value": 5.07,
+            "tolerance": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "friction-20",
+      "prompt": {
+        "en": "Raise it to 20° and read the friction again.",
+        "hi": "इसे 20° तक उठाकर घर्षण फिर पढ़िए।"
+      },
+      "hint": {
+        "en": "Change only the plank angle, to 20.0°.",
+        "hi": "केवल तख़्ते का कोण बदलकर 20.0° कीजिए।"
+      },
+      "check": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "target",
+            "quantity": "mass",
+            "value": 2,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "mu_s",
+            "value": 0.5,
+            "tolerance": 0.005
+          },
+          {
+            "kind": "target",
+            "quantity": "gravity",
+            "value": 9.8,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "angle",
+            "value": 20,
+            "tolerance": 0.25
+          },
+          {
+            "kind": "target",
+            "quantity": "friction",
+            "value": 6.7,
+            "tolerance": 0.1
+          }
+        ]
+      }
+    },
+    {
+      "id": "slip-angle",
+      "prompt": {
+        "en": "Keep raising it slowly. Read the angle at which the block starts to slide.",
+        "hi": "इसे धीरे-धीरे उठाते रहिए। वह कोण पढ़िए जिस पर गुटका खिसकना शुरू करता है।"
+      },
+      "hint": {
+        "en": "Use the + button next to the plank angle. Stop at the first angle where the block slides.",
+        "hi": "तख़्ते के कोण के पास वाला + बटन दबाइए। उस पहले कोण पर रुकिए जिस पर गुटका खिसकता है।"
+      },
+      "check": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "target",
+            "quantity": "mu_s",
+            "value": 0.5,
+            "tolerance": 0.005
+          },
+          {
+            "kind": "target",
+            "quantity": "angle",
+            "value": 26.6,
+            "tolerance": 0.5
+          },
+          {
+            "kind": "target",
+            "quantity": "slipping",
+            "value": 1,
+            "tolerance": 0
+          }
+        ]
+      }
+    }
+  ],
+  "third_party": [
+    {
+      "name": "Plus Jakarta Sans",
+      "licence": "OFL-1.1",
+      "source": "@fontsource/plus-jakarta-sans 5.3.0"
+    },
+    {
+      "name": "Noto Sans Devanagari",
+      "licence": "OFL-1.1",
+      "source": "@fontsource/noto-sans-devanagari 5.3.0"
+    },
+    {
+      "name": "Phosphor Icons",
+      "licence": "MIT",
+      "source": "@phosphor-icons/core 2.1.1"
+    }
+  ],
+  "size_bytes": 366749
+}

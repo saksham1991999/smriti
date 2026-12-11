@@ -1,0 +1,465 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Fundamentals of Physical Geography (Class 11), ch 3 Interior of the Earth [facts.md S1]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy103.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Seismic wave [facts.md S2]",
+      "url": "https://en.wikipedia.org/wiki/Seismic_wave",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Shadow zone [facts.md S3]",
+      "url": "https://en.wikipedia.org/wiki/Shadow_zone",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Richter scale [facts.md S4]",
+      "url": "https://en.wikipedia.org/wiki/Richter_scale",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Moment magnitude scale [facts.md S5]",
+      "url": "https://en.wikipedia.org/wiki/Moment_magnitude_scale",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "National Center for Seismology, Ministry of Earth Sciences [facts.md S6]",
+      "url": "https://seismo.gov.in/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "IRIS: Earthquake trilateration tool [facts.md S7]",
+      "url": "https://www.iris.edu/hq/inclass/software-web-app/earthquake_triangulation",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Michigan Technological University: How can I locate the earthquake epicenter? [facts.md S8]",
+      "url": "https://www.mtu.edu/geo/community/seismology/learn/earthquake-epicenter/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "NCS: About National Center for Seismology [facts.md S9]",
+      "url": "https://seismo.gov.in/about-national-center-seismology",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A for earthquake-waves, written from facts.md F59001 to F59012 (F59012 is left out of the cards: context, national monitoring, outside this topic). F59011 (body waves and Mohorovicic) also left out: it belongs to 01-earth-universe. 8 images: 7 new Agnes images (flat cut-paper), accepted and ingested, see media requests. img.geomorphology.earthquake-focus-epicentre is NOT filled: 3 Agnes rounds all showed the surface dot floating above the ground; escalated to a person. dd:02 media is pending that decision. No video card: youtube-upload-state.json has no row for this folder. No question, memory_hook or cheat sheet yet (Run B). Not narrated, per scope.md: named or real quakes, casualties, damage figures, real magnitudes, predictions, early warning, comparisons of monitoring systems. Shadow angles written as 'about 104 and 140'. Richter 'about 32 times' per F59008; Mw named as the modern basis for large events. Hindi: digits match English; English terms in brackets on first use.",
+  "id": "geography.geomorphology.earthquake-waves:deep_dive",
+  "topic": "geography.geomorphology.earthquake-waves",
+  "mode": "deep_dive",
+  "estimated_minutes": 8,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.geomorphology.earthquake-waves.focus-and-epicentre.focus-and-epicentre",
+    "geography.geomorphology.earthquake-waves.wave-types.p-waves",
+    "geography.geomorphology.earthquake-waves.wave-types.s-waves",
+    "geography.geomorphology.earthquake-waves.wave-types.surface-waves",
+    "geography.geomorphology.earthquake-waves.locating-the-event.triangulation",
+    "geography.geomorphology.earthquake-waves.shadow-zones.p-shadow-zone",
+    "geography.geomorphology.earthquake-waves.shadow-zones.s-shadow-zone",
+    "geography.geomorphology.earthquake-waves.measuring-size.richter-scale",
+    "geography.geomorphology.earthquake-waves.measuring-size.moment-magnitude",
+    "geography.geomorphology.earthquake-waves.measuring-size.intensity",
+    "geography.geomorphology.earthquake-waves.measuring-size.magnitude-vs-intensity"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Where the quake starts",
+        "hi": "भूकंप कहाँ से शुरू होता है"
+      },
+      "subtopic": "geography.geomorphology.earthquake-waves.focus-and-epicentre",
+      "card_ids": [
+        "geography.geomorphology.earthquake-waves:dd:01",
+        "geography.geomorphology.earthquake-waves:dd:02",
+        "geography.geomorphology.earthquake-waves:dd:03"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Three waves, three jobs",
+        "hi": "तीन तरंगें, तीन काम"
+      },
+      "subtopic": "geography.geomorphology.earthquake-waves.wave-types",
+      "card_ids": [
+        "geography.geomorphology.earthquake-waves:dd:04",
+        "geography.geomorphology.earthquake-waves:dd:05",
+        "geography.geomorphology.earthquake-waves:dd:06",
+        "geography.geomorphology.earthquake-waves:dd:07",
+        "geography.geomorphology.earthquake-waves:dd:08"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Finding the place",
+        "hi": "स्थान ढूँढना"
+      },
+      "subtopic": "geography.geomorphology.earthquake-waves.locating-the-event",
+      "card_ids": [
+        "geography.geomorphology.earthquake-waves:dd:09",
+        "geography.geomorphology.earthquake-waves:dd:10"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Holes in the record",
+        "hi": "रिकॉर्ड के अंतराल"
+      },
+      "subtopic": "geography.geomorphology.earthquake-waves.shadow-zones",
+      "card_ids": [
+        "geography.geomorphology.earthquake-waves:dd:11",
+        "geography.geomorphology.earthquake-waves:dd:12",
+        "geography.geomorphology.earthquake-waves:dd:13"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "Size and shaking",
+        "hi": "आकार और कंपन"
+      },
+      "subtopic": "geography.geomorphology.earthquake-waves.measuring-size",
+      "card_ids": [
+        "geography.geomorphology.earthquake-waves:dd:14",
+        "geography.geomorphology.earthquake-waves:dd:15",
+        "geography.geomorphology.earthquake-waves:dd:16"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.focus-and-epicentre.focus-and-epicentre"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Where did the shaking start?",
+        "hi": "झटका कहाँ से शुरू हुआ?"
+      },
+      "body": {
+        "en": "A tremor is felt in a town. People ask: where did it start? The answer is not one point on the map. It is a point inside the ground, and another point on the surface directly above it.",
+        "hi": "एक कस्बे में झटका महसूस होता है। लोग पूछते हैं: यह कहाँ से शुरू हुआ? उत्तर मानचित्र पर एक बिंदु नहीं है। यह ज़मीन के भीतर एक बिंदु है, और सतह पर ठीक उसके ऊपर दूसरा बिंदु।"
+      }
+    },
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.focus-and-epicentre.focus-and-epicentre"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The focus is underground; the epicentre is above it",
+        "hi": "केंद्र भूमिगत है; अधिकेंद्र उसके ऊपर"
+      },
+      "body": {
+        "en": "The focus, or hypocentre, is the point inside the earth where the rock first ruptures and the waves start. The epicentre is the point on the surface directly above it. The focal depth is measured straight down from the epicentre to the focus.\n\nSome earthquakes start very deep. Their focus lies in the Benioff zone, a cold slab of rock that sinks under an island arc or trench, which is why deep events line up along a dipping plane.",
+        "hi": "केंद्र (focus), जिसे उद्गम भी कहते हैं, पृथ्वी के भीतर वह बिंदु है जहाँ चट्टान पहली बार टूटती है और तरंगें शुरू होती हैं। अधिकेंद्र (epicentre) सतह पर ठीक उसके ऊपर का बिंदु है। केंद्र की गहराई अधिकेंद्र से सीधे नीचे केंद्र तक मापी जाती है।\n\nकुछ भूकंप बहुत गहराई पर शुरू होते हैं। उनका केंद्र बेनिऑफ़ क्षेत्र (Benioff zone) में होता है, यानी वह ठंडी चट्टानी पट्टी जो किसी द्वीप-चाप या गर्त के नीचे धँसती है। इसी कारण गहरे भूकंप एक झुके तल पर कतार में मिलते हैं।"
+      },
+      "media": "img.geomorphology.earthquake-focus-epicentre"
+    },
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:03",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.focus-and-epicentre.focus-and-epicentre"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Focus: where the rock breaks, underground.",
+          "hi": "केंद्र (focus): जहाँ चट्टान टूटती है, भूमिगत।"
+        },
+        {
+          "en": "Epicentre: directly above the focus, on the surface.",
+          "hi": "अधिकेंद्र (epicentre): केंद्र के ठीक ऊपर, सतह पर।"
+        },
+        {
+          "en": "Focal depth: straight down from the epicentre to the focus.",
+          "hi": "केंद्र की गहराई: अधिकेंद्र से सीधे नीचे केंद्र तक।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:04",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.wave-types.p-waves",
+        "geography.geomorphology.earthquake-waves.wave-types.s-waves",
+        "geography.geomorphology.earthquake-waves.wave-types.surface-waves"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Why does the ground shake twice?",
+        "hi": "ज़मीन दो बार क्यों हिलती है?"
+      },
+      "body": {
+        "en": "Many people feel two movements: a quick jolt first, then a longer roll. They are different waves, and they arrive at different times.",
+        "hi": "कई लोग दो हरकतें महसूस करते हैं: पहले एक तेज़ झटका, फिर एक लंबा झूला। ये अलग-अलग तरंगें हैं और अलग-अलग समय पर पहुँचती हैं."
+      }
+    },
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.wave-types.p-waves"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "P waves push and pull",
+        "hi": "P तरंगें धकेलती और खींचती हैं"
+      },
+      "body": {
+        "en": "P waves are the primary waves. They are longitudinal: the rock moves back and forth along the direction the wave travels, like a slinky pushed and pulled. They are the fastest, at roughly 6 to 8 km per second in the crust.\n\nP waves pass through solids, liquids and gases. A seismograph records them first.",
+        "hi": "P तरंगें प्राथमिक तरंगें हैं। ये अनुदैर्ध्य (longitudinal) हैं: चट्टान तरंग की दिशा में आगे-पीछे चलती है, जैसे स्लिंकी को धकेला और खींचा जाए। ये सबसे तेज़ हैं, भूपर्पटी में लगभग 6 से 8 किमी प्रति सेकंड।\n\nP तरंगें ठोस, द्रव और गैस तीनों से गुज़रती हैं। भूकंपलेखी (seismograph) इन्हें सबसे पहले दर्ज करता है।"
+      },
+      "media": "img.geomorphology.earthquake-p-wave-motion"
+    },
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.wave-types.s-waves"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "S waves shake sideways",
+        "hi": "S तरंगें बगल में हिलाती हैं"
+      },
+      "body": {
+        "en": "S waves are secondary waves. They are transverse: the ground moves at right angles to the direction the wave travels. They are slower, at roughly 4 km per second in the crust.\n\nS waves cannot pass through a liquid. That one fact is the key to the core, as the shadow zone cards show.",
+        "hi": "S तरंगें द्वितीयक तरंगें हैं। ये अनुप्रस्थ (transverse) हैं: ज़मीन उस दिशा के समकोण पर हिलती है जिधर तरंग चलती है। ये धीमी हैं, भूपर्पटी में लगभग 4 किमी प्रति सेकंड।\n\nS तरंगें द्रव से नहीं गुज़र सकतीं। यही एक तथ्य क्रोड की पहचान की कुंजी है, जैसा आगे छाया क्षेत्र में दिखेगा।"
+      },
+      "media": "img.geomorphology.earthquake-s-wave-motion"
+    },
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.wave-types.surface-waves"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Surface waves roll along the ground",
+        "hi": "पृष्ठ तरंगें भूसतह के साथ लुढ़कती हैं"
+      },
+      "body": {
+        "en": "Surface waves travel along the ground and not through the body of the earth. They are the slowest of the three and carry the largest amplitude, so they cause most of the shaking damage. Love and Rayleigh waves are both surface waves, and both are called L waves.",
+        "hi": "पृष्ठ तरंगें भूसतह के साथ चलती हैं, पृथ्वी के भीतर से नहीं। ये तीनों में सबसे धीमी हैं, पर इनका आयाम सबसे बड़ा होता है, इसलिए अधिकांश कंपन-क्षति इन्हीं से होती है। लव (Love) और रेले (Rayleigh) दोनों पृष्ठ तरंगें हैं और दोनों को L तरंगें कहते हैं।"
+      },
+      "media": "img.geomorphology.earthquake-surface-waves"
+    },
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:08",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.wave-types.p-waves",
+        "geography.geomorphology.earthquake-waves.wave-types.s-waves",
+        "geography.geomorphology.earthquake-waves.wave-types.surface-waves"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "P: fastest, longitudinal, passes through solids, liquids and gases.",
+          "hi": "P: सबसे तेज़, अनुदैर्ध्य, ठोस, द्रव और गैस से गुज़रती है।"
+        },
+        {
+          "en": "S: transverse, slower, solids only.",
+          "hi": "S: अनुप्रस्थ, धीमी, केवल ठोस से।"
+        },
+        {
+          "en": "Surface: slowest, largest amplitude, along the ground.",
+          "hi": "पृष्ठ: सबसे धीमी, सबसे बड़ा आयाम, भूसतह के साथ।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.locating-the-event.triangulation"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Three stations fix the epicentre",
+        "hi": "तीन स्टेशन अधिकेंद्र तय करते हैं"
+      },
+      "body": {
+        "en": "At each station, the gap between the P arrival and the S arrival gives the distance to the focus. One station gives a distance, not a place: the focus could lie anywhere on a circle around it.\n\nWith three stations, three circles are drawn. They meet at one point, the epicentre. This method is called triangulation.",
+        "hi": "हर स्टेशन पर P और S के आगमन के बीच का अंतर केंद्र तक की दूरी देता है। एक स्टेशन दूरी देता है, स्थान नहीं: केंद्र उसके चारों ओर के किसी भी वृत्त पर हो सकता है।\n\nतीन स्टेशनों से तीन वृत्त बनते हैं। वे एक बिंदु पर मिलते हैं, जो अधिकेंद्र है। इस विधि को त्रिभुजन (triangulation) कहते हैं।"
+      },
+      "media": "img.geomorphology.earthquake-seismograph-triangulation"
+    },
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:10",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.locating-the-event.triangulation"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "P-S arrival gap = distance to the focus.",
+          "hi": "P-S आगमन अंतर = केंद्र तक की दूरी।"
+        },
+        {
+          "en": "Three stations, three circles, one meeting point: the epicentre.",
+          "hi": "तीन स्टेशन, तीन वृत्त, एक मिलन बिंदु: अधिकेंद्र।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:11",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.shadow-zones.p-shadow-zone",
+        "geography.geomorphology.earthquake-waves.shadow-zones.s-shadow-zone"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "A missing wave tells a story",
+        "hi": "एक अनुपस्थित तरंग एक कहानी कहती है"
+      },
+      "body": {
+        "en": "Some stations on the far side of the earth record no S wave at all. The record has a gap. Scientists asked why. The gap is not an error. It is evidence.",
+        "hi": "पृथ्वी के दूर के कुछ स्टेशन बिल्कुल कोई S तरंग दर्ज नहीं करते। रिकॉर्ड में एक अंतराल है। वैज्ञानिकों ने पूछा: क्यों? यह अंतराल त्रुटि नहीं है। यह प्रमाण है।"
+      }
+    },
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.shadow-zones.p-shadow-zone",
+        "geography.geomorphology.earthquake-waves.shadow-zones.s-shadow-zone"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Shadow zones reveal the liquid core",
+        "hi": "छाया क्षेत्र द्रव क्रोड को प्रकट करते हैं"
+      },
+      "body": {
+        "en": "A P shadow zone lies between about 104 and 140 degrees from the epicentre. No direct P wave arrives there, because the wave bends away as it enters the core.\n\nAn S shadow zone covers everything beyond about 104 degrees on both sides. No S wave arrives, because S waves cannot cross the liquid outer core.\n\nTogether the two shadow zones show that the outer core is liquid. The angles are approximate, so say about.",
+        "hi": "P छाया क्षेत्र अधिकेंद्र से लगभग 104 से 140 डिग्री के बीच है। वहाँ कोई सीधी P तरंग नहीं पहुँचती, क्योंकि क्रोड में प्रवेश करते समय तरंग मुड़ जाती है।\n\nS छाया क्षेत्र दोनों ओर लगभग 104 डिग्री से आगे के सारे क्षेत्र को घेरता है। वहाँ कोई S तरंग नहीं पहुँचती, क्योंकि S तरंगें द्रव बाह्य क्रोड से नहीं गुज़र सकतीं।\n\nदोनों छाया क्षेत्र मिलकर बताते हैं कि बाह्य क्रोड द्रव है। कोण लगभग हैं, इसलिए 'लगभग' कहें।"
+      },
+      "media": "img.geomorphology.earthquake-shadow-zones"
+    },
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:13",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.shadow-zones.p-shadow-zone",
+        "geography.geomorphology.earthquake-waves.shadow-zones.s-shadow-zone"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "P shadow: about 104 to 140 degrees, bent by the core.",
+          "hi": "P छाया: लगभग 104 से 140 डिग्री, क्रोड से मुड़ी।"
+        },
+        {
+          "en": "S shadow: beyond about 104 degrees, blocked by the liquid.",
+          "hi": "S छाया: लगभग 104 डिग्री से आगे, द्रव से रुकी।"
+        },
+        {
+          "en": "Both shadows together: the outer core is liquid.",
+          "hi": "दोनों छाया मिलकर: बाह्य क्रोड द्रव है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.measuring-size.richter-scale",
+        "geography.geomorphology.earthquake-waves.measuring-size.moment-magnitude"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Magnitude measures energy at the focus",
+        "hi": "परिमाण केंद्र पर ऊर्जा मापता है"
+      },
+      "body": {
+        "en": "Magnitude gives the size of the event. The Richter scale is logarithmic, so each whole-number step means about 32 times more energy released. It is based on the largest wave on a Wood-Anderson seismograph 100 km from the epicentre.\n\nThe moment magnitude, Mw, uses rock rigidity times fault area times slip. It has replaced the Richter scale for large earthquakes. The press still says Richter, but seismologists now report Mw.",
+        "hi": "परिमाण (magnitude) भूकंप के आकार को बताता है। रिक्टर पैमाना लघुगणकीय है, इसलिए पूर्ण संख्या का हर चरण लगभग 32 गुना अधिक ऊर्जा निकालता है। यह अधिकेंद्र से 100 किमी दूर वुड-एंडरसन भूकंपलेखी पर दर्ज सबसे बड़ी तरंग पर आधारित है।\n\nआघूर्ण परिमाण (Mw) चट्टान की दृढ़ता x भ्रंश-क्षेत्र x विस्थापन से मापा जाता है। बड़े भूकंपों के लिए इसने रिक्टर पैमाने की जगह ले ली है। समाचार अब भी 'रिक्टर' कहते हैं, पर भूकंप विज्ञानी अब Mw बताते हैं।"
+      },
+      "media": "img.geomorphology.earthquake-seismogram-amplitude"
+    },
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.measuring-size.intensity",
+        "geography.geomorphology.earthquake-waves.measuring-size.magnitude-vs-intensity"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Intensity is felt at each place",
+        "hi": "तीव्रता हर स्थान पर महसूस होती है"
+      },
+      "body": {
+        "en": "Intensity is measured on the Modified Mercalli scale. It describes the shaking and effects at one place, so it changes from place to place and falls off with distance.\n\nOne earthquake has one magnitude and many intensities. Do not say an earthquake was 8 on the Mercalli scale. Magnitude is a property of the event, and intensity is a property of a place.",
+        "hi": "तीव्रता संशोधित मर्केली पैमाने पर मापी जाती है। यह किसी एक स्थान पर कंपन और प्रभाव बताती है, इसलिए यह जगह-जगह बदलती है और दूरी के साथ घटती है।\n\nएक भूकंप का एक परिमाण होता है और कई तीव्रताएँ। यह न कहें कि भूकंप मर्केली पैमाने पर 8 था। परिमाण घटना का गुण है, और तीव्रता स्थान का गुण।"
+      },
+      "media": "img.geomorphology.earthquake-intensity-rings"
+    },
+    {
+      "id": "geography.geomorphology.earthquake-waves:dd:16",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.earthquake-waves.measuring-size.richter-scale",
+        "geography.geomorphology.earthquake-waves.measuring-size.moment-magnitude",
+        "geography.geomorphology.earthquake-waves.measuring-size.intensity",
+        "geography.geomorphology.earthquake-waves.measuring-size.magnitude-vs-intensity"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Richter: logarithmic; each whole step is about 32 times the energy.",
+          "hi": "रिक्टर: लघुगणकीय; हर पूर्ण चरण लगभग 32 गुना ऊर्जा।"
+        },
+        {
+          "en": "Mw: rigidity x fault area x slip; the standard for large quakes.",
+          "hi": "Mw: दृढ़ता x भ्रंश-क्षेत्र x विस्थापन; बड़े भूकंपों का मानक।"
+        },
+        {
+          "en": "Intensity: at one place, falls with distance.",
+          "hi": "तीव्रता: एक स्थान पर, दूरी के साथ घटती है।"
+        },
+        {
+          "en": "One quake, one magnitude, many intensities.",
+          "hi": "एक भूकंप, एक परिमाण, कई तीव्रताएँ।"
+        }
+      ]
+    }
+  ]
+}

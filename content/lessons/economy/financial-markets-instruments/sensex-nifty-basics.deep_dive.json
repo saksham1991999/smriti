@@ -1,0 +1,369 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "BSE: S&P BSE Sensex methodology [facts.md S1]",
+      "url": "https://www.bseindia.com",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "NSE Indices: Nifty 50 methodology [facts.md S1]",
+      "url": "https://www.niftyindices.com",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "Business Standard: stock market close, 23 October 2026 (Sensex 73,123.83; Nifty 22,600) [facts.md S2]",
+      "url": "https://www.business-standard.com/markets/news/stock-market-live-october-23-nse-bse-sensex-today-nifty50-gift-nifty-crude-oil-prices-jio-ipo-q2-results-today-126102300078_1.html",
+      "retrieved": "2026-11-06"
+    },
+    {
+      "kind": "other",
+      "ref": "News On AIR: Sensex, Nifty close, 27 October 2025 (Sensex 84,779; Nifty 25,966) [facts.md S3]",
+      "url": "https://www.newsonair.gov.in/sensex-nifty-close-over-0-6-higher-on-broad-based-gains",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "authored_by": "skill:lesson-author",
+  "notes": "Deep Dive rewritten from the video script into card text; facts of facts.md sensex-nifty-basics block unchanged. Hindi written for this file.",
+  "id": "economy.financial-markets-instruments.sensex-nifty-basics:deep_dive",
+  "topic": "economy.financial-markets-instruments.sensex-nifty-basics",
+  "mode": "deep_dive",
+  "estimated_minutes": 15,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.financial-markets-instruments.sensex-nifty-basics.indices.index-basics",
+    "economy.financial-markets-instruments.sensex-nifty-basics.indices.sensex-bse",
+    "economy.financial-markets-instruments.sensex-nifty-basics.indices.nifty-nse",
+    "economy.financial-markets-instruments.sensex-nifty-basics.method.free-float-and-cap",
+    "economy.financial-markets-instruments.sensex-nifty-basics.terms.bull-bear-vix",
+    "economy.financial-markets-instruments.sensex-nifty-basics.data.levels-oct-2026"
+  ],
+  "cards": [
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:01",
+      "type": "story",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.indices.index-basics"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The market in one number",
+        "hi": "एक संख्या में बाज़ार"
+      },
+      "body": {
+        "en": "On the news, you hear that the market rose 200 points. Which market? How much is 200 points of what?\n\nThe answer is an index. It is one number that tracks the combined price movement of a chosen group of shares.",
+        "hi": "समाचार में सुनाई देता है कि बाज़ार 200 अंक चढ़ा। कौन-सा बाज़ार? किस चीज़ के 200 अंक?\n\nउत्तर है सूचकांक (index)। यह एक संख्या है जो चुने हुए शेयरों के समूह की संयुक्त कीमत चाल दिखाती है।"
+      },
+      "media": "img.financial-markets-instruments.sn-hook"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.indices.index-basics"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "What the number means",
+        "hi": "इस संख्या का अर्थ"
+      },
+      "body": {
+        "en": "An index has no unit. If it rises 1%, the value of the whole basket of shares rose 1%. Index companies are reviewed and changed from time to time.\n\nIndex funds and ETFs copy an index, so an investor can buy the whole index.",
+        "hi": "सूचकांक की कोई इकाई नहीं होती। यदि यह 1% चढ़े, तो पूरे शेयर-समूह का मूल्य 1% बढ़ा।\n\nसूचकांक की कंपनियों की समय-समय पर समीक्षा और बदलाव होते हैं। इंडेक्स फंड और ETF किसी सूचकांक की नकल करते हैं, इसलिए निवेशक पूरा सूचकांक खरीद सकता है।"
+      },
+      "media": "img.financial-markets-instruments.sn-scene"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.indices.sensex-bse"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Sensitive Index: the Sensex",
+        "hi": "Sensitive Index: सेंसेक्स"
+      },
+      "body": {
+        "en": "The Sensex is the index of the Bombay Stock Exchange (BSE). It tracks 30 large companies. Its base year is 1978-79, with base value 100. It was first published on 1 January 1986.",
+        "hi": "सेंसेक्स बॉम्बे स्टॉक एक्सचेंज (BSE) का सूचकांक है। यह 30 बड़ी कंपनियों को दर्शाता है। इसका आधार वर्ष 1978-79 है, आधार मान 100। यह पहली बार 1 जनवरी 1986 को प्रकाशित हुआ।"
+      },
+      "media": "img.financial-markets-instruments.sn-scene"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:04",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.indices.sensex-bse"
+      ],
+      "depth": 1,
+      "question": "q.economy.financial-markets-instruments.sensex-nifty-basics.0002"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.indices.nifty-nse"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "National Fifty: the Nifty 50",
+        "hi": "National Fifty: निफ़्टी 50"
+      },
+      "body": {
+        "en": "The Nifty 50 is the index of the National Stock Exchange (NSE). It tracks 50 large companies. Its base date is 3 November 1995, with base value 1,000. NSE Indices Limited manages it.",
+        "hi": "निफ़्टी 50 नेशनल स्टॉक एक्सचेंज (NSE) का सूचकांक है। यह 50 बड़ी कंपनियों को दर्शाता है। इसकी आधार तिथि 3 नवंबर 1995 है, आधार मान 1,000। इसका प्रबंधन NSE Indices Limited करती है।"
+      },
+      "media": "img.financial-markets-instruments.sn-tip"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:06",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.indices.nifty-nse"
+      ],
+      "depth": 2,
+      "question": "q.economy.financial-markets-instruments.sensex-nifty-basics.0005"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:07",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.indices.index-basics"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.financial-markets-instruments.sensex-nifty-basics.indices.index-basics.1",
+        "hi": "m.economy.financial-markets-instruments.sensex-nifty-basics.indices.index-basics.2"
+      }
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.method.free-float-and-cap"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Free float: who counts",
+        "hi": "फ़्री फ़्लोट: कौन गिना जाता है"
+      },
+      "body": {
+        "en": "Both indices use free-float market capitalisation. Only the shares that are available for public trading are counted.",
+        "hi": "दोनों सूचकांक फ़्री-फ़्लोट बाज़ार पूंजीकरण से बनते हैं। केवल वे शेयर गिने जाते हैं जो जनता के व्यापार के लिए उपलब्ध हैं।"
+      },
+      "media": "img.financial-markets-instruments.sn-trap"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.method.free-float-and-cap"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Market cap in one line",
+        "hi": "बाज़ार पूंजीकरण एक पंक्ति में"
+      },
+      "body": {
+        "en": "Market capitalisation is a company's share price times the number of its shares. A company with a high price and many shares is large in the market.",
+        "hi": "बाज़ार पूंजीकरण = कंपनी की शेयर कीमत × उसके शेयरों की संख्या। ऊँची कीमत और अधिक शेयरों वाली कंपनी बाज़ार में बड़ी होती है।"
+      },
+      "media": "img.financial-markets-instruments.sn-tip"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:10",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.method.free-float-and-cap"
+      ],
+      "depth": 2,
+      "question": "q.economy.financial-markets-instruments.sensex-nifty-basics.0006"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.terms.bull-bear-vix"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Bull and bear",
+        "hi": "बुल और बियर"
+      },
+      "body": {
+        "en": "A bull market is a long rise in prices. A bear market is a fall of 20% or more from a recent peak. The bull is a symbol of rising markets; the bear, of falling ones.",
+        "hi": "बुल मार्केट कीमतों की लंबी वृद्धि है। बियर मार्केट किसी हालिया शिखर से 20% या अधिक गिरावट है। बुल बढ़ते बाज़ार का और बियर गिरते बाज़ार का प्रतीक है।"
+      },
+      "media": "img.financial-markets-instruments.sn-tip"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:12",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.terms.bull-bear-vix"
+      ],
+      "depth": 2,
+      "question": "q.economy.financial-markets-instruments.sensex-nifty-basics.0009"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.terms.bull-bear-vix"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Correction is not a crash",
+        "hi": "करेक्शन क्रैश नहीं है"
+      },
+      "body": {
+        "en": "A correction is a fall of about 10% from a recent peak. The 20% bear threshold and the 10% correction are market conventions, not legal definitions.",
+        "hi": "करेक्शन हालिया शिखर से लगभग 10% गिरावट है। 20% बियर सीमा और 10% करेक्शन बाज़ार की परिपाटियाँ हैं, कानूनी परिभाषाएँ नहीं।"
+      },
+      "media": "img.financial-markets-instruments.sn-trap"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:14",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.terms.bull-bear-vix"
+      ],
+      "depth": 2,
+      "question": "q.economy.financial-markets-instruments.sensex-nifty-basics.0010"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.terms.bull-bear-vix"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "India VIX: the nervousness gauge",
+        "hi": "India VIX: घबराहट का पैमाना"
+      },
+      "body": {
+        "en": "India VIX measures expected market volatility over the next 30 days. It rises when investors are nervous and falls when they are calm.",
+        "hi": "India VIX अगले 30 दिनों की अपेक्षित बाज़ार अस्थिरता मापता है। निवेशक घबराएँ तो यह बढ़ता है और शांत हों तो घटता है।"
+      },
+      "media": "img.financial-markets-instruments.sn-tip"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:16",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.terms.bull-bear-vix"
+      ],
+      "depth": 2,
+      "question": "q.economy.financial-markets-instruments.sensex-nifty-basics.0011"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.indices.index-basics"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Why the two move together",
+        "hi": "दोनों एक साथ क्यों चलते हैं"
+      },
+      "body": {
+        "en": "The Sensex and the Nifty move closely together, because many large companies are in both. Index levels change every day, so always check the latest close.",
+        "hi": "सेंसेक्स और निफ़्टी निकट चलते हैं, क्योंकि कई बड़ी कंपनियाँ दोनों में हैं। सूचकांक स्तर हर दिन बदलते हैं, इसलिए हमेशा ताज़ा बंद भाव देखिए।"
+      },
+      "media": "img.financial-markets-instruments.sn-scene"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:18",
+      "type": "explainer",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.data.levels-oct-2026"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The close of 23 October 2026",
+        "hi": "23 अक्टूबर 2026 का बंद भाव"
+      },
+      "body": {
+        "en": "On 23 October 2026, the Sensex closed at 73,123.83 and the Nifty 50 at 22,600. Rising crude oil prices, above USD 114 a barrel, weighed on markets. The Nifty Midcap 100 fell 2.21% and the Nifty Smallcap 100 fell 2.94%.",
+        "hi": "23 अक्टूबर 2026 को सेंसेक्स 73,123.83 और निफ़्टी 50 22,600 पर बंद हुआ। बढ़ते कच्चे तेल के दाम, जो प्रति बैरल USD 114 से ऊपर थे, बाज़ार पर भारी पड़े। निफ़्टी मिडकैप 100 2.21% और निफ़्टी स्मॉलकैप 100 2.94% गिरे।"
+      },
+      "media": "img.financial-markets-instruments.sn-scene"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:19",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.data.levels-oct-2026"
+      ],
+      "depth": 2,
+      "question": "q.economy.financial-markets-instruments.sensex-nifty-basics.0012"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:20",
+      "type": "story",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.indices.index-basics",
+        "economy.financial-markets-instruments.sensex-nifty-basics.terms.bull-bear-vix"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Recap: reading the board",
+        "hi": "सार: बोर्ड पढ़ना"
+      },
+      "body": {
+        "en": "A board shows the Sensex and the Nifty. Each is one number built from a fixed group of large shares. A fall of 10% is a correction, and 20% from a peak is a bear market.",
+        "hi": "बोर्ड सेंसेक्स और निफ़्टी दिखाता है। हर एक संख्या है, जो बड़े शेयरों के तय समूह से बनती है। शिखर से 10% गिरावट करेक्शन है, और 20% बियर मार्केट।"
+      },
+      "media": "img.financial-markets-instruments.sn-recap"
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:21",
+      "type": "summary",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.indices.index-basics",
+        "economy.financial-markets-instruments.sensex-nifty-basics.indices.sensex-bse",
+        "economy.financial-markets-instruments.sensex-nifty-basics.indices.nifty-nse",
+        "economy.financial-markets-instruments.sensex-nifty-basics.method.free-float-and-cap"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Index: combined price movement of a chosen group. No unit.",
+          "hi": "सूचकांक: चुने हुए समूह की संयुक्त कीमत चाल। कोई इकाई नहीं।"
+        },
+        {
+          "en": "Sensex: BSE, 30 companies, base 1978-79 = 100, first published 1 January 1986.",
+          "hi": "सेंसेक्स: BSE, 30 कंपनियाँ, आधार 1978-79 = 100, पहली बार 1 जनवरी 1986।"
+        },
+        {
+          "en": "Nifty 50: NSE, 50 companies, base 3 November 1995 = 1,000.",
+          "hi": "निफ़्टी 50: NSE, 50 कंपनियाँ, आधार 3 नवंबर 1995 = 1,000।"
+        },
+        {
+          "en": "Free float; bull = long rise; bear = 20% or more fall; correction about 10%; VIX = 30-day volatility.",
+          "hi": "फ़्री फ़्लोट; बुल = लंबी वृद्धि; बियर = 20% या अधिक गिरावट; करेक्शन लगभग 10%; VIX = 30 दिन की अस्थिरता।"
+        }
+      ]
+    },
+    {
+      "id": "economy.financial-markets-instruments.sensex-nifty-basics:dd:22",
+      "type": "question",
+      "concepts": [
+        "economy.financial-markets-instruments.sensex-nifty-basics.indices.sensex-bse"
+      ],
+      "depth": 2,
+      "question": "q.economy.financial-markets-instruments.sensex-nifty-basics.0014"
+    }
+  ]
+}

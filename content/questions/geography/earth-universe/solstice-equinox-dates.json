@@ -1,0 +1,452 @@
+{
+  "schema": "questions@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Equinox (equinox as the Sun above the equator; around 20 March, 22 or 23 September; day and night about equal at an equinox; observed day longer than night from refraction and disc size)",
+      "url": "https://en.wikipedia.org/wiki/Equinox",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Solstice (around 20 to 22 June and 20 to 22 December; Tropic of Cancer and Capricorn; Arctic and Antarctic Circles at 66.56 degrees)",
+      "url": "https://en.wikipedia.org/wiki/Solstice",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Earth Fact Sheet (NSSDC): obliquity to orbit 23.44 degrees",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run B. 15 single-answer MCQs for the Solstice and Equinox Dates topic, from facts.md F58301 to F58312. Answer letters: a 4, b 4, c 4, d 3. Coverage: each of the 12 concepts has at least one question (tropics and equal-day-night and polar-circles have two). The 2026 Universal Time instants and the observed-day length figure are not used (the USNO page could not be checked; no figure in facts.md). Obliquity is not asked; the cards use 23.5 degrees as facts.md does.",
+  "topic": "geography.earth-universe.solstice-equinox-dates",
+  "questions": [
+    {
+      "id": "q.geography.earth-universe.solstice-equinox-dates.0001",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solstice-equinox-dates.dates.june-solstice", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "The June solstice falls around which date?", "hi": "जून अयनांत लगभग किस तारीख को पड़ता है?" },
+      "options": [
+        { "id": "a", "text": { "en": "21 June", "hi": "21 जून" } },
+        { "id": "b", "text": { "en": "22 December", "hi": "22 दिसंबर" } },
+        { "id": "c", "text": { "en": "20 March", "hi": "20 मार्च" } },
+        { "id": "d", "text": { "en": "23 September", "hi": "23 सितंबर" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [{ "en": "It is the start of summer in the Northern Hemisphere.", "hi": "यह उत्तरी गोलार्ध में गर्मी की शुरुआत है।" }],
+      "solution": {
+        "feynman": { "en": "The June solstice is around 21 June, when the Sun is overhead at the Tropic of Cancer.", "hi": "जून अयनांत लगभग 21 जून को होता है, जब सूर्य कर्क रेखा के ठीक ऊपर होता है।" },
+        "steps": [{ "en": "June solstice: around 21 June.", "hi": "जून अयनांत: लगभग 21 जून।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solstice-equinox-dates.0002",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solstice-equinox-dates.dates.december-solstice", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "The December solstice falls around which date?", "hi": "दिसंबर अयनांत लगभग किस तारीख को पड़ता है?" },
+      "options": [
+        { "id": "a", "text": { "en": "22 September", "hi": "22 सितंबर" } },
+        { "id": "b", "text": { "en": "22 December", "hi": "22 दिसंबर" } },
+        { "id": "c", "text": { "en": "21 June", "hi": "21 जून" } },
+        { "id": "d", "text": { "en": "20 March", "hi": "20 मार्च" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [{ "en": "It comes about six months after the June solstice.", "hi": "यह जून अयनांत के लगभग छह महीने बाद आता है।" }],
+      "solution": {
+        "feynman": { "en": "The December solstice is around 22 December, when the Sun is overhead at the Tropic of Capricorn.", "hi": "दिसंबर अयनांत लगभग 22 दिसंबर को होता है, जब सूर्य मकर रेखा के ठीक ऊपर होता है।" },
+        "steps": [{ "en": "December solstice: around 22 December.", "hi": "दिसंबर अयनांत: लगभग 22 दिसंबर।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solstice-equinox-dates.0003",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solstice-equinox-dates.dates.equinoxes", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Around which dates do the two equinoxes fall?", "hi": "दोनों विषुव लगभग किन तारीखों के आसपास पड़ते हैं?" },
+      "options": [
+        { "id": "a", "text": { "en": "21 June and 22 December", "hi": "21 जून और 22 दिसंबर" } },
+        { "id": "b", "text": { "en": "21 March and 21 June", "hi": "21 मार्च और 21 जून" } },
+        { "id": "c", "text": { "en": "20 or 21 March, and 22 or 23 September", "hi": "20 या 21 मार्च, और 22 या 23 सितंबर" } },
+        { "id": "d", "text": { "en": "22 December and 20 March", "hi": "22 दिसंबर और 20 मार्च" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [{ "en": "Equinoxes are in March and September, not June and December.", "hi": "विषुव मार्च और सितंबर में होते हैं, जून और दिसंबर में नहीं।" }],
+      "solution": {
+        "feynman": { "en": "The equinoxes are around 20 or 21 March and around 22 or 23 September.", "hi": "विषुव लगभग 20 या 21 मार्च और लगभग 22 या 23 सितंबर को होते हैं।" },
+        "steps": [{ "en": "March equinox: 20 or 21 March. September equinox: 22 or 23 September.", "hi": "मार्च विषुव: 20 या 21 मार्च। सितंबर विषुव: 22 या 23 सितंबर।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solstice-equinox-dates.0004",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solstice-equinox-dates.dates.instant", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "A solstice or an equinox is best described as:", "hi": "अयनांत या विषुव को सबसे सही कैसे बताया जाता है?" },
+      "options": [
+        { "id": "a", "text": { "en": "A whole day of 24 hours", "hi": "24 घंटे का पूरा दिन" } },
+        { "id": "b", "text": { "en": "A season of three months", "hi": "तीन महीने का मौसम" } },
+        { "id": "c", "text": { "en": "A full week of daylight", "hi": "प्रकाश का पूरा सप्ताह" } },
+        { "id": "d", "text": { "en": "An instant, the moment the Sun reaches a particular declination", "hi": "एक क्षण, वह पल जब सूर्य एक खास नति पर पहुँचता है" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [{ "en": "Look for the word that means a single moment in time.", "hi": "वह शब्द ढूँढो जो समय के एक पल को बताए।" }],
+      "solution": {
+        "feynman": { "en": "A solstice or an equinox is a moment, not a day or a season.", "hi": "अयनांत या विषुव एक पल है, दिन या मौसम नहीं।" },
+        "steps": [{ "en": "The Sun reaches a set declination at one moment. That moment is the solstice or equinox.", "hi": "सूर्य एक पल में एक तय नति पर पहुँचता है। वही पल अयनांत या विषुव है।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solstice-equinox-dates.0005",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solstice-equinox-dates.dates.year-drift", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Why do the solstice and equinox dates move by about a day from year to year?", "hi": "अयनांत और विषुव की तारीखें साल-दर-साल लगभग एक दिन क्यों खिसकती हैं?" },
+      "options": [
+        { "id": "a", "text": { "en": "The calendar year and the tropical year do not match exactly", "hi": "कैलेंडर वर्ष और सौर वर्ष ठीक-ठीक मेल नहीं खाते" } },
+        { "id": "b", "text": { "en": "The Earth stops rotating for one day", "hi": "पृथ्वी एक दिन के लिए घूमना बंद कर देती है" } },
+        { "id": "c", "text": { "en": "The Sun changes its colour each year", "hi": "सूर्य हर साल अपना रंग बदलता है" } },
+        { "id": "d", "text": { "en": "The Earth's axis takes a new tilt each year", "hi": "पृथ्वी की धुरी हर साल नया झुकाव ले लेती है" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [{ "en": "The leap year cycle exists for this reason.", "hi": "लीप वर्ष का चक्र इसी कारण है।" }],
+      "solution": {
+        "feynman": { "en": "The calendar and the Sun's year do not line up exactly, so the dates slide a little each year.", "hi": "कैलेंडर और सूर्य का वर्ष ठीक-ठीक नहीं मिलते, इसलिए तारीखें हर साल थोड़ी खिसकती हैं।" },
+        "steps": [{ "en": "Calendar year and tropical year differ slightly. The leap year cycle corrects for it.", "hi": "कैलेंडर वर्ष और सौर वर्ष थोड़े अलग हैं। लीप वर्ष का चक्र इसे ठीक करता है।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solstice-equinox-dates.0006",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solstice-equinox-dates.overhead-sun.declination", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "What is the Sun's declination at the June solstice?", "hi": "जून अयनांत पर सूर्य की नति कितनी होती है?" },
+      "options": [
+        { "id": "a", "text": { "en": "0 degrees", "hi": "0 डिग्री" } },
+        { "id": "b", "text": { "en": "23.5 degrees north", "hi": "23.5 डिग्री उत्तर" } },
+        { "id": "c", "text": { "en": "23.5 degrees south", "hi": "23.5 डिग्री दक्षिण" } },
+        { "id": "d", "text": { "en": "66.5 degrees north", "hi": "66.5 डिग्री उत्तर" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [{ "en": "At the June solstice the Sun is over the Tropic of Cancer, in the north.", "hi": "जून अयनांत पर सूर्य कर्क रेखा पर, उत्तर में होता है।" }],
+      "solution": {
+        "feynman": { "en": "Declination is the Sun's north-south position. In June it is 23.5 degrees north.", "hi": "नति सूर्य की उत्तर-दक्षिण स्थिति है। जून में यह 23.5 डिग्री उत्तर है।" },
+        "steps": [{ "en": "June solstice: 23.5 degrees north. Each equinox: 0. December solstice: 23.5 degrees south.", "hi": "जून अयनांत: 23.5 डिग्री उत्तर। हर विषुव: 0। दिसंबर अयनांत: 23.5 डिग्री दक्षिण।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solstice-equinox-dates.0007",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solstice-equinox-dates.overhead-sun.tropics", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "On 22 December the Sun is overhead at which line?", "hi": "22 दिसंबर को सूर्य किस रेखा के ठीक ऊपर होता है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Tropic of Cancer", "hi": "कर्क रेखा" } },
+        { "id": "b", "text": { "en": "Equator", "hi": "भूमध्य रेखा" } },
+        { "id": "c", "text": { "en": "Tropic of Capricorn", "hi": "मकर रेखा" } },
+        { "id": "d", "text": { "en": "Arctic Circle", "hi": "आर्कटिक वृत्त" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [{ "en": "December is the Southern Hemisphere's summer; the Sun is at the southern tropic.", "hi": "दिसंबर में दक्षिणी गोलार्ध में गर्मी होती है; सूर्य दक्षिणी ओर की रेखा पर होता है।" }],
+      "solution": {
+        "feynman": { "en": "On the December solstice the overhead Sun is at 23.5 degrees south, the Tropic of Capricorn.", "hi": "दिसंबर अयनांत पर सिर के ऊपर सूर्य 23.5 डिग्री दक्षिण, यानी मकर रेखा पर होता है।" },
+        "steps": [{ "en": "December solstice: Tropic of Capricorn, 23.5 degrees south.", "hi": "दिसंबर अयनांत: मकर रेखा, 23.5 डिग्री दक्षिण।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solstice-equinox-dates.0008",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solstice-equinox-dates.day-length.hemisphere-swap", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "On the June solstice, which hemisphere has its longest day?", "hi": "जून अयनांत पर किस गोलार्ध में सबसे लंबा दिन होता है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Southern Hemisphere", "hi": "दक्षिणी गोलार्ध" } },
+        { "id": "b", "text": { "en": "Both hemispheres at once", "hi": "दोनों गोलार्ध एक साथ" } },
+        { "id": "c", "text": { "en": "Neither hemisphere", "hi": "कोई भी गोलार्ध नहीं" } },
+        { "id": "d", "text": { "en": "Northern Hemisphere", "hi": "उत्तरी गोलार्ध" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [{ "en": "The Sun is tilted towards the north in June.", "hi": "जून में सूर्य उत्तर की ओर झुका होता है।" }],
+      "solution": {
+        "feynman": { "en": "In June the north is tilted towards the Sun, so the north has the longest day.", "hi": "जून में उत्तर सूर्य की ओर झुका होता है, इसलिए उत्तर में सबसे लंबा दिन होता है।" },
+        "steps": [{ "en": "June solstice: Northern Hemisphere longest day, Southern Hemisphere shortest day.", "hi": "जून अयनांत: उत्तरी गोलार्ध में सबसे लंबा दिन, दक्षिणी गोलार्ध में सबसे छोटा दिन।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solstice-equinox-dates.0009",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solstice-equinox-dates.day-length.polar-circles", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "On the June solstice, what happens north of the Arctic Circle?", "hi": "जून अयनांत पर आर्कटिक वृत्त के उत्तर में क्या होता है?" },
+      "options": [
+        { "id": "a", "text": { "en": "The Sun does not set", "hi": "सूर्य नहीं डूबता" } },
+        { "id": "b", "text": { "en": "The Sun does not rise", "hi": "सूर्य नहीं उगता" } },
+        { "id": "c", "text": { "en": "The Sun rises in the west", "hi": "सूर्य पश्चिम में उगता है" } },
+        { "id": "d", "text": { "en": "The Sun is always overhead", "hi": "सूर्य हमेशा सिर के ऊपर रहता है" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [{ "en": "The Arctic Circle is at 66.5 degrees north.", "hi": "आर्कटिक वृत्त 66.5 डिग्री उत्तर पर है।" }],
+      "solution": {
+        "feynman": { "en": "On the June solstice the Sun stays up north of the Arctic Circle, so it does not set.", "hi": "जून अयनांत पर आर्कटिक वृत्त के उत्तर में सूर्य ऊपर रहता है, इसलिए वह नहीं डूबता।" },
+        "steps": [{ "en": "North of 66.5 degrees north on 21 June: no sunset.", "hi": "21 जून को 66.5 डिग्री उत्तर के उत्तर में: सूर्यास्त नहीं।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solstice-equinox-dates.0010",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solstice-equinox-dates.poles.six-month-day-night", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "At the North Pole, how is the year divided between day and night?", "hi": "उत्तरी ध्रुव पर साल दिन और रात में कैसे बँटा होता है?" },
+      "options": [
+        { "id": "a", "text": { "en": "12 days of day and 12 days of night", "hi": "12 दिन दिन और 12 दिन रात" } },
+        { "id": "b", "text": { "en": "One day of about six months and one night of about six months", "hi": "लगभग छह महीने का एक दिन और लगभग छह महीने की एक रात" } },
+        { "id": "c", "text": { "en": "Every day is 12 hours", "hi": "हर दिन 12 घंटे का होता है" } },
+        { "id": "d", "text": { "en": "One day and one night of 24 hours each", "hi": "एक दिन और एक रात, हर एक 24 घंटे का" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [{ "en": "The two equinoxes divide the year at the poles.", "hi": "दोनों विषुव ध्रुवों पर साल को बाँटते हैं।" }],
+      "solution": {
+        "feynman": { "en": "At the poles the year has one long day and one long night, each about six months.", "hi": "ध्रुवों पर साल में एक लंबा दिन और एक लंबी रात होती है, हर एक लगभग छह महीने की।" },
+        "steps": [{ "en": "Poles: about six months of day, about six months of night, divided by the equinoxes.", "hi": "ध्रुव: लगभग छह महीने का दिन, लगभग छह महीने की रात, विषुव से बँटे।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 35,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solstice-equinox-dates.0011",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solstice-equinox-dates.equinox.equal-day-night", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "At an equinox, day and night are:", "hi": "विषुव पर दिन और रात कैसे होते हैं?" },
+      "options": [
+        { "id": "a", "text": { "en": "Exactly 12 hours each, everywhere", "hi": "हर जगह दिन और रात, दोनों ठीक 12 घंटे" } },
+        { "id": "b", "text": { "en": "Equal only at the equator", "hi": "केवल भूमध्य रेखा पर बराबर" } },
+        { "id": "c", "text": { "en": "About equal at every latitude", "hi": "हर अक्षांश पर लगभग बराबर" } },
+        { "id": "d", "text": { "en": "Much longer days at the poles", "hi": "ध्रुवों पर बहुत लंबे दिन" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [{ "en": "The word that matters is about.", "hi": "जो शब्द मायने रखता है वह है लगभग।" }],
+      "solution": {
+        "feynman": { "en": "At an equinox day and night are about equal at every latitude, not exactly 12 hours each.", "hi": "विषुव पर हर अक्षांश पर दिन और रात लगभग बराबर होते हैं, ठीक 12 घंटे नहीं।" },
+        "steps": [{ "en": "About equal at every latitude. Never exactly 12 hours.", "hi": "हर अक्षांश पर लगभग बराबर। कभी ठीक 12 घंटे नहीं।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solstice-equinox-dates.0012",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solstice-equinox-dates.equinox.twelve-hour-trap", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "Which statement about an equinox is correct?", "hi": "विषुव के बारे में कौन सा कथन सही है?" },
+      "options": [
+        { "id": "a", "text": { "en": "The observed day is exactly 12 hours", "hi": "देखा गया दिन ठीक 12 घंटे का है" } },
+        { "id": "b", "text": { "en": "The equinox lasts a whole day", "hi": "विषुव पूरे दिन तक रहता है" } },
+        { "id": "c", "text": { "en": "The observed day is shorter than the night", "hi": "देखा गया दिन रात से छोटा होता है" } },
+        { "id": "d", "text": { "en": "The observed day is longer than the night, because of refraction and the size of the Sun's disc", "hi": "देखा गया दिन रात से लंबा होता है, वायुमंडलीय अपवर्तन और सूर्य के बिंब के आकार के कारण" } }
+      ],
+      "answer": { "option_ids": ["d"] },
+      "hints": [{ "en": "Refraction bends sunlight over the horizon.", "hi": "अपवर्तन क्षितिज के ऊपर सूर्य के प्रकाश को मोड़ता है।" }],
+      "solution": {
+        "feynman": { "en": "The equinox is an instant. The observed day runs a little longer than the night, because of refraction and the disc size.", "hi": "विषुव एक क्षण है। देखा गया दिन अपवर्तन और बिंब के आकार के कारण रात से थोड़ा लंबा चलता है।" },
+        "steps": [{ "en": "Observed day longer than night: refraction and disc size. Say about equal, not 12 hours.", "hi": "देखा गया दिन रात से लंबा: अपवर्तन और बिंब का आकार। कहें लगभग बराबर, 12 घंटे नहीं।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solstice-equinox-dates.0013",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solstice-equinox-dates.equinox.equal-day-night", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "At an equinox, where does the Sun rise?", "hi": "विषुव पर सूर्य कहाँ से उगता है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Almost exactly in the east", "hi": "लगभग ठीक पूर्व में" } },
+        { "id": "b", "text": { "en": "Almost exactly in the north", "hi": "लगभग ठीक उत्तर में" } },
+        { "id": "c", "text": { "en": "Almost exactly in the west", "hi": "लगभग ठीक पश्चिम में" } },
+        { "id": "d", "text": { "en": "Almost exactly in the south", "hi": "लगभग ठीक दक्षिण में" } }
+      ],
+      "answer": { "option_ids": ["a"] },
+      "hints": [{ "en": "Sunrise is in the east on every ordinary day too.", "hi": "सामान्य दिनों में भी सूर्योदय पूर्व में होता है।" }],
+      "solution": {
+        "feynman": { "en": "At an equinox the Sun rises almost exactly in the east and sets almost exactly in the west.", "hi": "विषुव पर सूर्य लगभग ठीक पूर्व में उगता है और लगभग ठीक पश्चिम में डूबता है।" },
+        "steps": [{ "en": "Equinox: sunrise almost due east, sunset almost due west.", "hi": "विषुव: सूर्योदय लगभग ठीक पूर्व, सूर्यास्त लगभग ठीक पश्चिम।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solstice-equinox-dates.0014",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solstice-equinox-dates.overhead-sun.tropics", "weight": 1 }],
+      "depth": 1,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "On the March equinox, where is the Sun overhead?", "hi": "मार्च विषुव पर सूर्य किस रेखा के ठीक ऊपर होता है?" },
+      "options": [
+        { "id": "a", "text": { "en": "Tropic of Cancer", "hi": "कर्क रेखा" } },
+        { "id": "b", "text": { "en": "Equator", "hi": "भूमध्य रेखा" } },
+        { "id": "c", "text": { "en": "Tropic of Capricorn", "hi": "मकर रेखा" } },
+        { "id": "d", "text": { "en": "Arctic Circle", "hi": "आर्कटिक वृत्त" } }
+      ],
+      "answer": { "option_ids": ["b"] },
+      "hints": [{ "en": "At both equinoxes the Sun is over the equator.", "hi": "दोनों विषुव पर सूर्य भूमध्य रेखा के ऊपर होता है।" }],
+      "solution": {
+        "feynman": { "en": "At each equinox the Sun is overhead at the equator, and its declination is 0.", "hi": "हर विषुव पर सूर्य भूमध्य रेखा के ऊपर होता है, और उसकी नति 0 है।" },
+        "steps": [{ "en": "Equinox: overhead at the equator, declination 0.", "hi": "विषुव: भूमध्य रेखा के ऊपर, नति 0।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 30,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    },
+    {
+      "id": "q.geography.earth-universe.solstice-equinox-dates.0015",
+      "type": "mcq_single",
+      "concepts": [{ "id": "geography.earth-universe.solstice-equinox-dates.day-length.polar-circles", "weight": 1 }],
+      "depth": 2,
+      "exam_styles": ["ssc-cgl"],
+      "stem": { "en": "On 22 December, what happens south of the Antarctic Circle?", "hi": "22 दिसंबर को अंटार्कटिक वृत्त के दक्षिण में क्या होता है?" },
+      "options": [
+        { "id": "a", "text": { "en": "The Sun does not rise at all", "hi": "सूर्य बिल्कुल नहीं उगता" } },
+        { "id": "b", "text": { "en": "The Sun rises in the north", "hi": "सूर्य उत्तर में उगता है" } },
+        { "id": "c", "text": { "en": "The Sun does not set", "hi": "सूर्य नहीं डूबता" } },
+        { "id": "d", "text": { "en": "The Sun is overhead at the equator", "hi": "सूर्य भूमध्य रेखा के ठीक ऊपर होता है" } }
+      ],
+      "answer": { "option_ids": ["c"] },
+      "hints": [{ "en": "The December solstice reverses the June pattern.", "hi": "दिसंबर अयनांत जून वाले क्रम को उलट देता है।" }],
+      "solution": {
+        "feynman": { "en": "On the December solstice the south polar region is in its summer day, so the Sun does not set there.", "hi": "दिसंबर अयनांत पर दक्षिण ध्रुवीय क्षेत्र में ग्रीष्म का दिन होता है, इसलिए वहाँ सूर्य नहीं डूबता।" },
+        "steps": [{ "en": "June: no sunset north of the Arctic Circle. December: no sunset south of the Antarctic Circle.", "hi": "जून: आर्कटिक वृत्त के उत्तर में सूर्यास्त नहीं। दिसंबर: अंटार्कटिक वृत्त के दक्षिण में सूर्यास्त नहीं।" }],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": []
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": ["practice"],
+      "source": "original"
+    }
+  ]
+}

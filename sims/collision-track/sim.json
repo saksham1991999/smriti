@@ -1,0 +1,132 @@
+{
+  "schema": "sim@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "sims/collision-track/manifest.json (the bundle's own manifest, version 1.0.0)",
+      "url": null
+    }
+  ],
+  "authored_by": "skill:sim-builder",
+  "reviewed_by": null,
+  "updated": "2026-11-01",
+  "notes": "New own sim for media request sim.work-energy-power.collision-track (PhET's Collision Lab is CC BY-NC 4.0, so nothing of it is used). Model: one-dimensional collision with cart 2 at rest; elastic v1f = (m1 - m2) v1 / (m1 + m2), v2f = 2 m1 v1 / (m1 + m2); sticking v = m1 v1 / (m1 + m2), kinetic energy lost m1 m2 v1^2 / (2 (m1 + m2)). The elastic param is 1 for elastic and 0 for sticking. Awaiting review.",
+  "id": "collision-track",
+  "version": "1.0.1",
+  "title": {
+    "en": "Collision track",
+    "hi": "संघट्ट पथ"
+  },
+  "origin": "own",
+  "licence": "owned",
+  "attribution": null,
+  "entry": "index.html",
+  "bridge_version": 1,
+  "locales": [
+    "en",
+    "hi"
+  ],
+  "params_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "m1": {
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 5,
+        "default": 1
+      },
+      "m2": {
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 5,
+        "default": 3
+      },
+      "v1": {
+        "type": "number",
+        "minimum": 0.5,
+        "maximum": 8,
+        "default": 4
+      },
+      "elastic": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "default": 1
+      }
+    }
+  },
+  "measurements": [
+    {
+      "name": "v1_final",
+      "unit": "m/s",
+      "label": {
+        "en": "Cart 1 final velocity v1f",
+        "hi": "गाड़ी 1 का अंतिम वेग v1f"
+      }
+    },
+    {
+      "name": "v2_final",
+      "unit": "m/s",
+      "label": {
+        "en": "Cart 2 final velocity v2f",
+        "hi": "गाड़ी 2 का अंतिम वेग v2f"
+      }
+    },
+    {
+      "name": "ke_lost",
+      "unit": "J",
+      "label": {
+        "en": "Kinetic energy lost",
+        "hi": "गतिज ऊर्जा की क्षति"
+      }
+    },
+    {
+      "name": "momentum",
+      "unit": "kg m/s",
+      "label": {
+        "en": "Total momentum p",
+        "hi": "कुल संवेग p"
+      }
+    },
+    {
+      "name": "kinetic_energy",
+      "unit": "J",
+      "label": {
+        "en": "Total kinetic energy K",
+        "hi": "कुल गतिज ऊर्जा K"
+      }
+    },
+    {
+      "name": "mass1",
+      "unit": "kg",
+      "label": {
+        "en": "Mass of cart 1 m1",
+        "hi": "गाड़ी 1 का द्रव्यमान m1"
+      }
+    },
+    {
+      "name": "mass2",
+      "unit": "kg",
+      "label": {
+        "en": "Mass of cart 2 m2",
+        "hi": "गाड़ी 2 का द्रव्यमान m2"
+      }
+    },
+    {
+      "name": "v1_initial",
+      "unit": "m/s",
+      "label": {
+        "en": "Starting velocity of cart 1 v1",
+        "hi": "गाड़ी 1 का प्रारंभिक वेग v1"
+      }
+    }
+  ],
+  "aspect": "4:3",
+  "size_bytes": 370125,
+  "supports_low_power": true,
+  "concepts": [
+    "phy.work-energy-power.collisions.core.elastic-inelastic-collisions"
+  ]
+}

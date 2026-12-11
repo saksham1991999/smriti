@@ -1,0 +1,1148 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Fundamentals of Physical Geography (Class 11), ch 3 Interior of the Earth [facts.md S1]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy103.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT Fundamentals of Physical Geography (Class 11), ch 4 Distribution of Oceans and Continents [facts.md S2]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy104.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Plate tectonics [facts.md S3]",
+      "url": "https://en.wikipedia.org/wiki/Plate_tectonics",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Ring of Fire [facts.md S4]",
+      "url": "https://en.wikipedia.org/wiki/Ring_of_Fire",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Barren Island [facts.md S5]",
+      "url": "https://en.wikipedia.org/wiki/Barren_Island",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "official",
+      "ref": "Geological Survey of India [facts.md S6]",
+      "url": "https://gsi.gov.in/",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Deep Dive for 01-plate-tectonics, written from facts.md rows F58501 to F58512 (no content.json exists for this topic). Run A: no question cards, no mnemonic card and no cheat_sheet_ref (Run B adds them). No video card: youtube-upload-state.json has no row for this topic folder. The NCERT links in facts.md were not reachable on 2026-10-26; recheck before publish. Images are reused video stills (Agnes, cut-paper style), see the media request file. Run B: added memory_hook cards dd:35 and dd:38 (lists), question cards dd:36, dd:37, dd:39, dd:40, dd:41 (lesson check), listed in bites.",
+  "id": "geography.geomorphology.plate-tectonics:deep_dive",
+  "topic": "geography.geomorphology.plate-tectonics",
+  "mode": "deep_dive",
+  "estimated_minutes": 22,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.wegener-drift",
+    "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.drift-evidence",
+    "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.drift-rejected",
+    "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.sea-floor-spreading",
+    "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.magnetic-stripes",
+    "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.ocean-floor-age",
+    "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.plate-driving-forces",
+    "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.major-plates",
+    "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.divergent-boundary",
+    "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.convergent-boundary",
+    "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.ocean-ocean-convergence",
+    "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.ocean-continent-convergence",
+    "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.transform-boundary",
+    "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.shield-volcano",
+    "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.composite-volcano",
+    "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.caldera",
+    "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.flood-basalt",
+    "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.ring-of-fire",
+    "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.alpine-himalayan-belt",
+    "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.barren-island",
+    "geography.geomorphology.plate-tectonics.himalayan-orogeny.continent-continent-collision"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Two slabs, one peak",
+        "hi": "दो पट्टियाँ, एक चोटी"
+      },
+      "subtopic": "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading",
+      "card_ids": [
+        "geography.geomorphology.plate-tectonics:dd:01",
+        "geography.geomorphology.plate-tectonics:dd:02",
+        "geography.geomorphology.plate-tectonics:dd:03",
+        "geography.geomorphology.plate-tectonics:dd:04",
+        "geography.geomorphology.plate-tectonics:dd:05"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Ridges and stripes",
+        "hi": "रिज और पट्टियाँ"
+      },
+      "subtopic": "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading",
+      "card_ids": [
+        "geography.geomorphology.plate-tectonics:dd:06",
+        "geography.geomorphology.plate-tectonics:dd:07",
+        "geography.geomorphology.plate-tectonics:dd:08",
+        "geography.geomorphology.plate-tectonics:dd:09",
+        "geography.geomorphology.plate-tectonics:dd:10",
+        "geography.geomorphology.plate-tectonics:dd:11"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Plates and their edges",
+        "hi": "प्लेटें और उनकी सीमाएँ"
+      },
+      "subtopic": "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent",
+      "card_ids": [
+        "geography.geomorphology.plate-tectonics:dd:12",
+        "geography.geomorphology.plate-tectonics:dd:13",
+        "geography.geomorphology.plate-tectonics:dd:14",
+        "geography.geomorphology.plate-tectonics:dd:15",
+        "geography.geomorphology.plate-tectonics:dd:16",
+        "geography.geomorphology.plate-tectonics:dd:17",
+        "geography.geomorphology.plate-tectonics:dd:18",
+        "geography.geomorphology.plate-tectonics:dd:19",
+        "geography.geomorphology.plate-tectonics:dd:20",
+        "geography.geomorphology.plate-tectonics:dd:21"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Why the Himalaya rose",
+        "hi": "हिमालय क्यों उठा"
+      },
+      "subtopic": "geography.geomorphology.plate-tectonics.himalayan-orogeny",
+      "card_ids": [
+        "geography.geomorphology.plate-tectonics:dd:22",
+        "geography.geomorphology.plate-tectonics:dd:23",
+        "geography.geomorphology.plate-tectonics:dd:24"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "Volcanoes and belts",
+        "hi": "ज्वालामुखी और पेटियाँ"
+      },
+      "subtopic": "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts",
+      "card_ids": [
+        "geography.geomorphology.plate-tectonics:dd:25",
+        "geography.geomorphology.plate-tectonics:dd:26",
+        "geography.geomorphology.plate-tectonics:dd:27",
+        "geography.geomorphology.plate-tectonics:dd:28",
+        "geography.geomorphology.plate-tectonics:dd:29",
+        "geography.geomorphology.plate-tectonics:dd:30",
+        "geography.geomorphology.plate-tectonics:dd:31",
+        "geography.geomorphology.plate-tectonics:dd:32",
+        "geography.geomorphology.plate-tectonics:dd:33",
+        "geography.geomorphology.plate-tectonics:dd:34",
+        "geography.geomorphology.plate-tectonics:dd:35",
+        "geography.geomorphology.plate-tectonics:dd:36",
+        "geography.geomorphology.plate-tectonics:dd:37",
+        "geography.geomorphology.plate-tectonics:dd:38",
+        "geography.geomorphology.plate-tectonics:dd:39",
+        "geography.geomorphology.plate-tectonics:dd:40",
+        "geography.geomorphology.plate-tectonics:dd:41"
+      ],
+      "estimated_minutes": 6
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.wegener-drift"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Two slabs, one peak",
+        "hi": "दो पट्टियाँ, एक चोटी"
+      },
+      "body": {
+        "en": "Two thick paper slabs meet along one joint. A small peak rises on the join.\n\nReal plates behave in a similar way. Where two plates meet, mountains, trenches and faults form. Why does the crust move at all? It took decades to find the answer.",
+        "hi": "दो मोटी कागज़ी पट्टियाँ एक जोड़ पर मिलती हैं। जोड़ पर एक छोटी चोटी उठती है।\n\nवास्तविक प्लेटें भी इसी तरह व्यवहार करती हैं। जहाँ दो प्लेटें मिलती हैं, वहाँ पर्वत, गर्त और भ्रंश बनते हैं। भूपटल आखिर खिसकता क्यों है? इसका उत्तर खोजने में दशकों लगे।"
+      },
+      "media": "img.geomorphology.slabs-meet"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.wegener-drift"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Continental drift, 1912",
+        "hi": "महाद्वीपीय विस्थापन, 1912"
+      },
+      "body": {
+        "en": "In 1912, Alfred Wegener proposed continental drift. He said that one supercontinent, Pangaea, broke up, and its pieces drifted apart.\n\nPangaea was surrounded by one great ocean, Panthalassa.",
+        "hi": "1912 में अल्फ्रेड वेगेनर ने महाद्वीपीय विस्थापन का प्रस्ताव रखा। उन्होंने कहा कि एक महाद्वीप, पैंजिया, टूटा और उसके टुकड़े दूर खिसक गए।\n\nपैंजिया को एक विशाल महासागर, पैंथालासा, घेरे हुए था।"
+      },
+      "media": "img.geomorphology.jigsaw-fit",
+      "highlights": [
+        {
+          "term": {
+            "en": "Pangaea",
+            "hi": "पैंजिया"
+          },
+          "definition": {
+            "en": "One supercontinent that broke up",
+            "hi": "एक महाद्वीप जो टूट गया"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.drift-evidence"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Four kinds of evidence",
+        "hi": "चार प्रकार के प्रमाण"
+      },
+      "body": {
+        "en": "Wegener matched the land across oceans.\n\nThe Atlantic coasts fit like a jigsaw. Glossopteris fossils match on the southern continents. Glacial tillite beds and placer mineral deposits match across oceans.",
+        "hi": "वेगेनर ने महासागरों के पार भूमि का मिलान किया।\n\nअटलांटिक के तट जिग्सा की तरह मिलते हैं। दक्षिणी महाद्वीपों पर ग्लोसोप्टेरिस जीवाश्म मिलते हैं। हिमानी टिलाइट परतें और प्लेसर खनिज निक्षेप महासागरों के पार मेल खाते हैं।"
+      },
+      "media": "img.geomorphology.torn-edges-fit"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.drift-rejected"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Why most scientists said no",
+        "hi": "अधिकतर वैज्ञानिकों ने इनकार क्यों किया"
+      },
+      "body": {
+        "en": "Wegener had the evidence but no force. Nobody could say what would move a continent across an ocean.\n\nSo drift was set aside for decades, until sea-floor spreading supplied a mechanism.",
+        "hi": "वेगेनर के पास प्रमाण थे, पर बल की व्याख्या नहीं थी। कोई यह नहीं बता पाया कि महाद्वीप को महासागर के पार कौन खिसकाएगा।\n\nइसलिए विस्थापन दशकों तक किनारे रहा, जब तक समुद्री तल प्रसरण ने तंत्र नहीं दिया।"
+      },
+      "media": "img.geomorphology.jigsaw-drift"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:05",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.wegener-drift",
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.drift-evidence",
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.drift-rejected"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "1912: Wegener proposed drift. Pangaea broke up.",
+          "hi": "1912: वेगेनर ने विस्थापन का प्रस्ताव रखा। पैंजिया टूटा।"
+        },
+        {
+          "en": "Four evidences: jigsaw fit, Glossopteris, tillite, placer.",
+          "hi": "चार प्रमाण: जिग्सा-जैसा मेल, ग्लोसोप्टेरिस, टिलाइट, प्लेसर।"
+        },
+        {
+          "en": "Drift had no force, so most scientists rejected it.",
+          "hi": "विस्थापन के पास बल नहीं था, इसलिए अधिकतर वैज्ञानिकों ने उसे खारिज किया।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.sea-floor-spreading"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "New crust at a ridge",
+        "hi": "रिज पर नया भूपटल"
+      },
+      "body": {
+        "en": "In the 1960s, scientists proposed sea-floor spreading. New ocean crust forms at a mid-ocean ridge, and the crust then moves away from the ridge.\n\nThis gave drift the mechanism it had lacked.",
+        "hi": "1960 के दशक में वैज्ञानिकों ने समुद्री तल प्रसरण का प्रस्ताव रखा। मध्य-महासागरीय रिज पर नया समुद्री भूपटल बनता है, और फिर भूपटल रिज से दूर खिसकता है।\n\nइसने विस्थापन को वह तंत्र दिया जो उसके पास नहीं था।"
+      },
+      "media": "img.geomorphology.ridge-stripes"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.magnetic-stripes"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Stripes that mirror each other",
+        "hi": "एक-दूसरे का दर्पण बनती पट्टियाँ"
+      },
+      "body": {
+        "en": "In 1963, magnetic stripes on the ocean floor were found to be symmetric about the mid-ocean ridges. Matching stripes sit on both sides of a ridge.\n\nThis showed that new crust forms at the ridge and moves away from it.",
+        "hi": "1963 में समुद्री तल की चुंबकीय पट्टियाँ मध्य-महासागरीय रिजों के दोनों ओर सममित पाई गईं। रिज के दोनों ओर मिलती-जुलती पट्टियाँ होती हैं।\n\nइससे दिखा कि नया भूपटल रिज पर बनता है और उससे दूर खिसकता है।"
+      },
+      "media": "img.geomorphology.ridge-stripes"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.ocean-floor-age"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Young ocean, old land",
+        "hi": "युवा महासागर, प्राचीन भूमि"
+      },
+      "body": {
+        "en": "No ocean floor is older than about 200 million years. Continental rock reaches billions of years.\n\nCrust is made at ridges and destroyed at trenches, so the ocean floor is always being renewed.",
+        "hi": "कोई भी समुद्री तल लगभग 200 मिलियन वर्ष से पुराना नहीं है। महाद्वीपीय चट्टान अरबों वर्ष पुरानी हो सकती है।\n\nभूपटल रिजों पर बनता और गर्तों पर नष्ट होता है, इसलिए समुद्री तल लगातार नया होता रहता है।"
+      },
+      "media": "img.geomorphology.slabs-of-sizes"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.plate-driving-forces"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "What moves the plates",
+        "hi": "प्लेटों को कौन चलाता है"
+      },
+      "body": {
+        "en": "Mantle convection moves the plates. The two largest forces are slab pull, where a sinking plate pulls the rest, and ridge push, where a raised ridge pushes plates away.\n\nNo percentage share is given to either force. Their ranking is still being computed and revised.",
+        "hi": "प्लेटों को मेंटल संवहन चलाता है। दो सबसे बड़े बल हैं: स्लैब पुल, जिसमें धँसती प्लेट बाकी प्लेट को खींचती है; और रिज पुश, जिसमें ऊँचा रिज प्लेटों को दूर धकेलता है।\n\nकिसी बल का प्रतिशत नहीं दिया गया। दोनों का क्रम अब भी गणना और संशोधन में है।"
+      },
+      "media": "img.geomorphology.convection-ribbons"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:10",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.sea-floor-spreading",
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.magnetic-stripes",
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.ocean-floor-age",
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.plate-driving-forces"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Sea-floor spreading: crust forms at a ridge and moves away.",
+          "hi": "समुद्री तल प्रसरण: भूपटल रिज पर बनता और दूर खिसकता है।"
+        },
+        {
+          "en": "Magnetic stripes (1963) mirror each other across ridges.",
+          "hi": "चुंबकीय पट्टियाँ (1963) रिजों के दोनों ओर एक-दूसरे का दर्पण हैं।"
+        },
+        {
+          "en": "Ocean floor is at most about 200 million years old.",
+          "hi": "समुद्री तल अधिकतम लगभग 200 मिलियन वर्ष पुराना है।"
+        },
+        {
+          "en": "Mantle convection drives the plates. No force share is given.",
+          "hi": "मेंटल संवहन प्लेटों को चलाता है। बलों का प्रतिशत नहीं दिया गया।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:11",
+      "type": "common_traps",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.drift-rejected",
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.ocean-floor-age"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Common traps",
+        "hi": "आम गलतियाँ"
+      },
+      "traps": [
+        {
+          "mistake": {
+            "en": "Wegener had a mechanism for drift.",
+            "hi": "वेगेनर के पास विस्थापन का तंत्र था।"
+          },
+          "correct": {
+            "en": "He had evidence but no force. Sea-floor spreading gave the mechanism.",
+            "hi": "उनके पास प्रमाण थे, पर बल नहीं। समुद्री तल प्रसरण ने तंत्र दिया।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "Ocean floor is as old as the continents.",
+            "hi": "समुद्री तल महाद्वीपों जितना ही पुराना है।"
+          },
+          "correct": {
+            "en": "Ocean floor is at most about 200 million years old. Continents are far older.",
+            "hi": "समुद्री तल अधिकतम लगभग 200 मिलियन वर्ष पुराना है। महाद्वीप कहीं अधिक पुराने हैं।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.major-plates"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Seven major plates",
+        "hi": "सात प्रमुख प्लेटें"
+      },
+      "body": {
+        "en": "The lithosphere is broken into seven major plates: Pacific, North American, South American, Eurasian, African, Indo-Australian and Antarctic.\n\nSmaller plates lie between them, such as Nazca, Cocos, Philippine, Arabian and Juan de Fuca. The Pacific is the largest.",
+        "hi": "स्थलमंडल सात प्रमुख प्लेटों में बँटा है: प्रशांत, उत्तरी अमेरिकी, दक्षिणी अमेरिकी, यूरेशियाई, अफ्रीकी, भारत-ऑस्ट्रेलियाई और अंटार्कटिक।\n\nउनके बीच नाज़्का, कोकोस, फिलीपीन, अरब और जुआन डे फूका जैसी छोटी प्लेटें हैं। प्रशांत सबसे बड़ी है।"
+      },
+      "media": "img.geomorphology.plates-cracked",
+      "highlights": [
+        {
+          "term": {
+            "en": "Lithosphere",
+            "hi": "स्थलमंडल"
+          },
+          "definition": {
+            "en": "The rigid outer shell of the Earth, broken into plates",
+            "hi": "पृथ्वी की कठोर बाहरी परत, जो प्लेटों में बँटी है"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:13",
+      "type": "interactive",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.divergent-boundary",
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.ocean-ocean-convergence",
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.ocean-continent-convergence",
+        "geography.geomorphology.plate-tectonics.himalayan-orogeny.continent-continent-collision"
+      ],
+      "depth": 2,
+      "prompt": {
+        "en": "Drag each landform to the boundary that makes it.",
+        "hi": "हर भू-आकृति को उस सीमा पर खींचिए जो उसे बनाती है।"
+      },
+      "widget": "drag_sort",
+      "config": {
+        "items": [
+          {
+            "id": "ridge",
+            "text": {
+              "en": "Mid-ocean ridge",
+              "hi": "मध्य-महासागरीय रिज"
+            }
+          },
+          {
+            "id": "island-arc",
+            "text": {
+              "en": "Trench with an island arc",
+              "hi": "द्वीप-चाप वाला गर्त"
+            }
+          },
+          {
+            "id": "volcanic-chain",
+            "text": {
+              "en": "Trench with a volcanic mountain chain on land",
+              "hi": "भूमि पर ज्वालामुखी पर्वत-श्रेणी वाला गर्त"
+            }
+          },
+          {
+            "id": "fold-range",
+            "text": {
+              "en": "Fold mountain range such as the Himalaya",
+              "hi": "हिमालय जैसी वलित पर्वत-श्रेणी"
+            }
+          }
+        ],
+        "bins": [
+          {
+            "id": "divergent",
+            "label": {
+              "en": "Divergent",
+              "hi": "अपसारी"
+            }
+          },
+          {
+            "id": "ocean-ocean",
+            "label": {
+              "en": "Ocean against ocean",
+              "hi": "महासागर बनाम महासागर"
+            }
+          },
+          {
+            "id": "ocean-continent",
+            "label": {
+              "en": "Ocean against continent",
+              "hi": "महासागर बनाम महाद्वीप"
+            }
+          },
+          {
+            "id": "continent-continent",
+            "label": {
+              "en": "Continent against continent",
+              "hi": "महाद्वीप बनाम महाद्वीप"
+            }
+          }
+        ],
+        "answer": [
+          {
+            "item": "ridge",
+            "bin": "divergent"
+          },
+          {
+            "item": "island-arc",
+            "bin": "ocean-ocean"
+          },
+          {
+            "item": "volcanic-chain",
+            "bin": "ocean-continent"
+          },
+          {
+            "item": "fold-range",
+            "bin": "continent-continent"
+          }
+        ]
+      },
+      "feedback": {
+        "correct": {
+          "en": "Yes. The landform follows from which two plates meet.",
+          "hi": "सही। भू-आकृति इस पर निर्भर है कि कौन-सी दो प्लेटें मिलती हैं।"
+        },
+        "wrong": {
+          "en": "Check which two plates meet, then find the boundary.",
+          "hi": "देखिए कि कौन-सी दो प्लेटें मिलती हैं, फिर सीमा पहचानिए।"
+        }
+      }
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.divergent-boundary"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Divergent: two plates pull apart",
+        "hi": "अपसारी: दो प्लेटें अलग होती हैं"
+      },
+      "body": {
+        "en": "At a divergent boundary, two plates move apart. Magma rises into the gap and cools into new crust.\n\nUnder the sea, this makes a mid-ocean ridge, such as the Mid-Atlantic Ridge.",
+        "hi": "अपसारी सीमा पर दो प्लेटें एक-दूसरे से दूर हटती हैं। अंतराल में मैग्मा ऊपर उठता है और ठंडा होकर नया भूपटल बनता है।\n\nसमुद्र के नीचे यह मध्य-महासागरीय रिज बनाता है, जैसे मध्य-अटलांटिक रिज।"
+      },
+      "media": "img.geomorphology.divergent-gap"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.divergent-boundary"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "On land: the rift valley",
+        "hi": "भूमि पर: रिफ्ट घाटी"
+      },
+      "body": {
+        "en": "On land, the same pull opens a rift valley. The East African Rift is the standard example.",
+        "hi": "भूमि पर वही खिंचाव एक रिफ्ट घाटी खोलता है। पूर्वी अफ्रीकी रिफ्ट इसका सामान्य उदाहरण है।"
+      },
+      "media": "img.geomorphology.rift-wedge"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.transform-boundary"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Transform: sliding past",
+        "hi": "रूपांतर: एक-दूसरे के सहारे खिसकना"
+      },
+      "body": {
+        "en": "At a transform boundary, two plates slide past each other.\n\nNo crust is made here and none is destroyed. The line of contact is a fault, and earthquakes happen along it. The San Andreas Fault is the example.",
+        "hi": "रूपांतर सीमा पर दो प्लेटें एक-दूसरे के सहारे खिसकती हैं।\n\nयहाँ न भूपटल बनता है, न नष्ट होता है। संपर्क की रेखा एक भ्रंश है और उसके सहारे भूकंप होते हैं। सैन एंड्रियास भ्रंश इसका उदाहरण है।"
+      },
+      "media": "img.geomorphology.transform-slide"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.convergent-boundary"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Convergent: the pair decides the landform",
+        "hi": "अभिसारी: जोड़ी तय करती है भू-आकृति"
+      },
+      "body": {
+        "en": "At a convergent boundary, two plates move toward each other. One plate may sink under the other.\n\nThe word convergent does not give the landform. The two plates that meet do: ocean against ocean, ocean against continent, or continent against continent.",
+        "hi": "अभिसारी सीमा पर दो प्लेटें एक-दूसरे की ओर बढ़ती हैं। एक प्लेट दूसरी के नीचे धँस सकती है।\n\n'अभिसारी' शब्द भू-आकृति नहीं बताता। मिलने वाली दो प्लेटें बताती हैं: महासागर बनाम महासागर, महासागर बनाम महाद्वीप, या महाद्वीप बनाम महाद्वीप।"
+      },
+      "media": "img.geomorphology.two-dark-slabs"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:18",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.ocean-ocean-convergence"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Ocean against ocean: island arc",
+        "hi": "महासागर बनाम महासागर: द्वीप-चाप"
+      },
+      "body": {
+        "en": "The older plate sinks. It makes a deep trench. On the other plate, volcanoes form an island arc.\n\nJapan, the Philippines and the Aleutians stand on arcs.",
+        "hi": "पुरानी प्लेट नीचे धँसती है। इससे गहरा गर्त बनता है। दूसरी प्लेट पर ज्वालामुखी द्वीप-चाप बनाते हैं।\n\nजापान, फिलीपींस और अलेउशियन द्वीप-चाप पर स्थित हैं।"
+      },
+      "media": "img.geomorphology.island-arc"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:19",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.ocean-continent-convergence"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Ocean against continent: trench and chain",
+        "hi": "महासागर बनाम महाद्वीप: गर्त और पर्वत-श्रेणी"
+      },
+      "body": {
+        "en": "The denser oceanic plate sinks under the continent. A trench forms in front, and a volcanic mountain chain stands behind it.\n\nThe Andes stand behind the Peru-Chile Trench.",
+        "hi": "घनी महासागरीय प्लेट महाद्वीप के नीचे धँसती है। सामने गर्त बनता है और उसके पीछे ज्वालामुखी पर्वत-श्रेणी खड़ी होती है।\n\nएंडीज़ पेरू-चिली गर्त के पीछे स्थित है।"
+      },
+      "media": "img.geomorphology.slab-under"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:20",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.major-plates",
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.divergent-boundary",
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.convergent-boundary",
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.ocean-ocean-convergence",
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.ocean-continent-convergence",
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.transform-boundary"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Seven major plates, with smaller plates between them.",
+          "hi": "सात प्रमुख प्लेटें, उनके बीच छोटी प्लेटें।"
+        },
+        {
+          "en": "Divergent: a ridge under the sea, a rift valley on land.",
+          "hi": "अपसारी: समुद्र में रिज, भूमि पर रिफ्ट घाटी।"
+        },
+        {
+          "en": "Convergent: the pair of plates decides the landform.",
+          "hi": "अभिसारी: प्लेटों की जोड़ी तय करती है कि भू-आकृति क्या बनेगी।"
+        },
+        {
+          "en": "Ocean-ocean: trench and island arc. Ocean-continent: trench and volcanic chain.",
+          "hi": "महासागर-महासागर: गर्त और द्वीप-चाप। महासागर-महाद्वीप: गर्त और ज्वालामुखी पर्वत-श्रेणी।"
+        },
+        {
+          "en": "Transform: a fault. No crust is made or destroyed.",
+          "hi": "रूपांतर: भ्रंश। न भूपटल बनता है, न नष्ट होता है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:21",
+      "type": "common_traps",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.convergent-boundary",
+        "geography.geomorphology.plate-tectonics.himalayan-orogeny.continent-continent-collision",
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.transform-boundary"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Common traps",
+        "hi": "आम गलतियाँ"
+      },
+      "traps": [
+        {
+          "mistake": {
+            "en": "Every convergent boundary makes a big mountain range.",
+            "hi": "हर अभिसारी सीमा एक बड़ी पर्वत-श्रेणी बनाती है।"
+          },
+          "correct": {
+            "en": "Only continent against continent gives the big fold range, such as the Himalaya.",
+            "hi": "केवल महाद्वीप बनाम महाद्वीप एक बड़ी वलित पर्वत-श्रेणी देता है, जैसे हिमालय।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "Ocean against ocean makes the Himalaya.",
+            "hi": "महासागर बनाम महासागर से हिमालय बनता है।"
+          },
+          "correct": {
+            "en": "It makes a trench and an island arc, as at Japan.",
+            "hi": "इससे गर्त और द्वीप-चाप बनते हैं, जैसे जापान में।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "A transform boundary makes mountains.",
+            "hi": "रूपांतर सीमा पर पर्वत बनते हैं।"
+          },
+          "correct": {
+            "en": "It makes a fault. No crust is made or destroyed.",
+            "hi": "इससे भ्रंश बनता है। न भूपटल बनता है, न नष्ट होता है।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:22",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.himalayan-orogeny.continent-continent-collision"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Why the Himalaya is different",
+        "hi": "हिमालय अलग क्यों है"
+      },
+      "body": {
+        "en": "Two thick paper slabs press hard together, and the paper between them buckles upward.\n\nWhen two continents collide, neither plate sinks far. The crust thickens instead, and rises as a mountain range.",
+        "hi": "दो मोटी कागज़ी पट्टियाँ कसकर दबती हैं, और उनके बीच का कागज़ ऊपर की ओर मुड़ जाता है।\n\nजब दो महाद्वीप टकराते हैं, तो कोई प्लेट बहुत नीचे नहीं धँसती। इसके बजाय भूपटल मोटा होता है और पर्वत-श्रेणी बनकर ऊपर उठता है।"
+      },
+      "media": "img.geomorphology.continent-collision"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:23",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.himalayan-orogeny.continent-continent-collision"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Fold mountains from thick crust",
+        "hi": "मोटे भूपटल से वलित पर्वत"
+      },
+      "body": {
+        "en": "At a continent-against-continent boundary, the crust folds and thickens into a fold mountain range. The Himalaya is the example in this chapter.\n\nThat is why the Himalaya does not follow the trench-and-arc pattern of ocean boundaries.",
+        "hi": "महाद्वीप बनाम महाद्वीप सीमा पर भूपटल वलित और मोटा होकर वलित पर्वत-श्रेणी बनाता है। इस अध्याय में हिमालय इसका उदाहरण है।\n\nइसीलिए हिमालय महासागरीय सीमाओं के गर्त-और-द्वीप-चाप वाले ढंग का अनुसरण नहीं करता।"
+      },
+      "media": "img.geomorphology.thick-crumpled"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:24",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.himalayan-orogeny.continent-continent-collision"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Continent against continent: neither plate sinks far.",
+          "hi": "महाद्वीप बनाम महाद्वीप: कोई प्लेट बहुत नीचे नहीं धँसती।"
+        },
+        {
+          "en": "The thick crust rises into a fold mountain range, the Himalaya.",
+          "hi": "मोटा भूपटल वलित पर्वत-श्रेणी बनाकर ऊपर उठता है, जैसे हिमालय।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:25",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.shield-volcano"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Shield volcano: runny lava",
+        "hi": "ढाल ज्वालामुखी: तरल लावा"
+      },
+      "body": {
+        "en": "Fluid basaltic lava flows far before it cools. It builds a broad cone with gentle slopes. Mauna Loa is the standard example.",
+        "hi": "तरल बेसाल्टिक लावा ठंडा होने से पहले दूर तक बहता है। यह चौड़ा, मंद ढलान वाला शंकु बनाता है। मौना लोआ सामान्य उदाहरण है।"
+      },
+      "media": "img.geomorphology.shield-dome"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:26",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.composite-volcano"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Composite volcano: thick and explosive",
+        "hi": "मिश्रित ज्वालामुखी: गाढ़ा और विस्फोटक"
+      },
+      "body": {
+        "en": "Viscous, silica-rich magma does not flow far. It builds layers of lava and ash, so the cone is steep and can erupt explosively. Mount Fuji is the standard example.",
+        "hi": "चिपचिपा, सिलिका-समृद्ध मैग्मा दूर तक नहीं बहता। यह लावा और राख की परतें जोड़ता है, इसलिए शंकु खड़ा होता है और विस्फोट से फट सकता है। माउंट फ़ूजी सामान्य उदाहरण है।"
+      },
+      "media": "img.geomorphology.composite-cone"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:27",
+      "type": "interactive",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.shield-volcano",
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.composite-volcano",
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.caldera",
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.flood-basalt"
+      ],
+      "depth": 2,
+      "prompt": {
+        "en": "Drag each volcanic landform to its type.",
+        "hi": "हर ज्वालामुखी भू-आकृति को उसके प्रकार पर खींचिए।"
+      },
+      "widget": "drag_sort",
+      "config": {
+        "items": [
+          {
+            "id": "mauna-loa",
+            "text": {
+              "en": "Mauna Loa",
+              "hi": "मौना लोआ"
+            }
+          },
+          {
+            "id": "fuji",
+            "text": {
+              "en": "Mount Fuji",
+              "hi": "माउंट फ़ूजी"
+            }
+          },
+          {
+            "id": "krakatau",
+            "text": {
+              "en": "Krakatau, after its summit collapsed",
+              "hi": "क्राकाटोआ, जिसका शिखर धँस गया"
+            }
+          },
+          {
+            "id": "deccan",
+            "text": {
+              "en": "The Deccan",
+              "hi": "दक्कन"
+            }
+          }
+        ],
+        "bins": [
+          {
+            "id": "shield",
+            "label": {
+              "en": "Shield volcano",
+              "hi": "ढाल ज्वालामुखी"
+            }
+          },
+          {
+            "id": "composite",
+            "label": {
+              "en": "Composite volcano",
+              "hi": "मिश्रित ज्वालामुखी"
+            }
+          },
+          {
+            "id": "caldera",
+            "label": {
+              "en": "Caldera",
+              "hi": "कैल्डेरा"
+            }
+          },
+          {
+            "id": "flood-basalt",
+            "label": {
+              "en": "Flood basalt plateau",
+              "hi": "बाढ़ बेसाल्ट पठार"
+            }
+          }
+        ],
+        "answer": [
+          {
+            "item": "mauna-loa",
+            "bin": "shield"
+          },
+          {
+            "item": "fuji",
+            "bin": "composite"
+          },
+          {
+            "item": "krakatau",
+            "bin": "caldera"
+          },
+          {
+            "item": "deccan",
+            "bin": "flood-basalt"
+          }
+        ]
+      },
+      "feedback": {
+        "correct": {
+          "en": "Yes. Shape and magma type decide the type.",
+          "hi": "सही। आकार और मैग्मा का प्रकार प्रकार तय करते हैं।"
+        },
+        "wrong": {
+          "en": "Check the shape and the magma, then try again.",
+          "hi": "आकार और मैग्मा देखिए, फिर प्रयास कीजिए।"
+        }
+      }
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:28",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.caldera"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Caldera: a collapsed summit",
+        "hi": "कैल्डेरा: धँसा हुआ शिखर"
+      },
+      "body": {
+        "en": "After an eruption, the summit of a volcano can collapse. It leaves a large basin called a caldera. Krakatau is the standard example.",
+        "hi": "विस्फोट के बाद ज्वालामुखी का शिखर धँस सकता है। इससे कैल्डेरा नाम का बड़ा कटोरा बनता है। क्राकाटोआ सामान्य उदाहरण है।"
+      },
+      "media": "img.geomorphology.caldera-cone"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:29",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.flood-basalt"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Flood basalt: lava from long cracks",
+        "hi": "बाढ़ बेसाल्ट: लंबी दरारों से लावा"
+      },
+      "body": {
+        "en": "Basaltic lava flows out of long fissures, not from one central vent. It spreads into a wide plateau. The Deccan plateau is the Indian example.",
+        "hi": "बेसाल्टिक लावा एक केंद्रीय छिद्र से नहीं, लंबी दरारों से बहता है। यह फैलकर चौड़ा पठार बनाता है। भारत का उदाहरण दक्कन का पठार है।"
+      },
+      "media": "img.geomorphology.flood-steps"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:30",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.ring-of-fire"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The Ring of Fire",
+        "hi": "अग्नि-वलय"
+      },
+      "body": {
+        "en": "The Circum-Pacific belt, the Ring of Fire, carries most of the world's active volcanoes and earthquakes.\n\nIts boundaries are the ocean-ocean and ocean-continent kinds you have just met.",
+        "hi": "परिप्रशांत पेटी, अग्नि-वलय, विश्व के अधिकांश सक्रिय ज्वालामुखियों और भूकंपों को समेटे है।\n\nइसकी सीमाएँ वही महासागर-महासागर और महासागर-महाद्वीप प्रकार की हैं जो आपने अभी देखीं।"
+      },
+      "media": "img.geomorphology.ring-belt"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:31",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.alpine-himalayan-belt"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The Alpine-Himalayan belt",
+        "hi": "आल्प्स-हिमालय पेटी"
+      },
+      "body": {
+        "en": "A second belt runs from the Mediterranean through Iran and the Himalaya into Indonesia. It follows a collision zone between continents.\n\nIt runs alongside the Ring of Fire.",
+        "hi": "एक दूसरी पेटी भूमध्य सागर से ईरान और हिमालय होते हुए इंडोनेशिया तक जाती है। यह महाद्वीपों के बीच टक्कर-क्षेत्र के साथ चलती है।\n\nयह अग्नि-वलय के साथ-साथ चलती है।"
+      },
+      "media": "img.geomorphology.alpine-belt"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:32",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.barren-island"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "India's volcanoes",
+        "hi": "भारत के ज्वालामुखी"
+      },
+      "body": {
+        "en": "India has one active volcano, Barren Island, in the Andaman Sea. It also has one dormant volcano, Narcondam.",
+        "hi": "भारत में एक सक्रिय ज्वालामुखी है: अंडमान सागर का बैरन द्वीप। एक सुप्त ज्वालामुखी नारकोंडम है।"
+      },
+      "media": "img.geomorphology.island-volcano"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:33",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.shield-volcano",
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.composite-volcano",
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.caldera",
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.flood-basalt",
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.ring-of-fire",
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.alpine-himalayan-belt",
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.barren-island"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Shield: fluid lava, gentle cone. Composite: viscous magma, steep cone.",
+          "hi": "ढाल: तरल लावा, मंद शंकु। मिश्रित: गाढ़ा मैग्मा, खड़ा शंकु।"
+        },
+        {
+          "en": "Caldera: a collapsed summit. Flood basalt: lava from long fissures.",
+          "hi": "कैल्डेरा: धँसा शिखर। बाढ़ बेसाल्ट: लंबी दरारों से लावा।"
+        },
+        {
+          "en": "The Ring of Fire holds most active volcanoes and earthquakes.",
+          "hi": "अग्नि-वलय में अधिकांश सक्रिय ज्वालामुखी और भूकंप हैं।"
+        },
+        {
+          "en": "The Alpine-Himalayan belt runs alongside the Ring of Fire.",
+          "hi": "आल्प्स-हिमालय पेटी अग्नि-वलय के साथ-साथ चलती है।"
+        },
+        {
+          "en": "India: Barren Island is active; Narcondam is dormant.",
+          "hi": "भारत: बैरन द्वीप सक्रिय है; नारकोंडम सुप्त है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:34",
+      "type": "common_traps",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.shield-volcano",
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.composite-volcano",
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.barren-island"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Common traps",
+        "hi": "आम गलतियाँ"
+      },
+      "traps": [
+        {
+          "mistake": {
+            "en": "A steep cone means a shield volcano.",
+            "hi": "खड़ा शंकु ढाल ज्वालामुखी होता है।"
+          },
+          "correct": {
+            "en": "Steep and explosive is composite. Gentle and broad is shield.",
+            "hi": "खड़ा और विस्फोटक मिश्रित होता है। मंद और चौड़ा ढाल होता है।"
+          }
+        },
+        {
+          "mistake": {
+            "en": "Narcondam is the active volcano.",
+            "hi": "नारकोंडम सक्रिय ज्वालामुखी है।"
+          },
+          "correct": {
+            "en": "Barren Island is active. Narcondam is dormant.",
+            "hi": "बैरन द्वीप सक्रिय है। नारकोंडम सुप्त है।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:35",
+      "type": "memory_hook",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.drift-evidence"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.drift-evidence.1",
+        "hi": "m.geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.drift-evidence.2"
+      }
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:36",
+      "type": "question",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.wegener-drift"
+      ],
+      "depth": 1,
+      "question": "q.geography.geomorphology.plate-tectonics.0003"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:37",
+      "type": "question",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.continental-drift-and-sea-floor-spreading.magnetic-stripes"
+      ],
+      "depth": 3,
+      "question": "q.geography.geomorphology.plate-tectonics.0014"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:38",
+      "type": "memory_hook",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.major-plates"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.major-plates.1",
+        "hi": "m.geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.major-plates.2"
+      }
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:39",
+      "type": "question",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.plate-boundaries-divergent-convergent.convergent-boundary"
+      ],
+      "depth": 2,
+      "question": "q.geography.geomorphology.plate-tectonics.0029"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:40",
+      "type": "question",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.himalayan-orogeny.continent-continent-collision"
+      ],
+      "depth": 2,
+      "question": "q.geography.geomorphology.plate-tectonics.0063"
+    },
+    {
+      "id": "geography.geomorphology.plate-tectonics:dd:41",
+      "type": "question",
+      "concepts": [
+        "geography.geomorphology.plate-tectonics.earthquake-and-volcanic-belts.shield-volcano"
+      ],
+      "depth": 2,
+      "question": "q.geography.geomorphology.plate-tectonics.0041"
+    }
+  ]
+}

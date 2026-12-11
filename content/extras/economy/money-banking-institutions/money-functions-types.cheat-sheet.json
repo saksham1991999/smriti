@@ -1,0 +1,122 @@
+{
+  "schema": "cheat_sheet@1",
+  "id": "cs.economy.money-banking-institutions.money-functions-types",
+  "scope": "topic",
+  "topic": "economy.money-banking-institutions.money-functions-types",
+  "title": {
+    "en": "Money: Functions and Types, cheat sheet",
+    "hi": "मुद्रा: कार्य और प्रकार, चीट शीट"
+  },
+  "concepts": [
+    "economy.money-banking-institutions.money-functions-types.functions.barter-problem",
+    "economy.money-banking-institutions.money-functions-types.functions.four-functions",
+    "economy.money-banking-institutions.money-functions-types.types.money-types",
+    "economy.money-banking-institutions.money-functions-types.types.legal-tender",
+    "economy.money-banking-institutions.money-functions-types.types.near-money-and-digital",
+    "economy.money-banking-institutions.money-functions-types.issue.currency-issue",
+    "economy.money-banking-institutions.money-functions-types.issue.demonetisation-2000-notes",
+    "economy.money-banking-institutions.money-functions-types.supply.money-measures",
+    "economy.money-banking-institutions.money-functions-types.supply.reserve-money",
+    "economy.money-banking-institutions.money-functions-types.supply.gresham-law"
+  ],
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 3 Money and Banking",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "RBI, Handbook of Statistics on Indian Economy (money stock measures); RBI currency management pages",
+      "url": "https://www.rbi.org.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (money, legal tender, M3 stems)",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "key_ideas": [
+    {
+      "en": "Money: medium of exchange and measure of value (primary); store of value and deferred payment (secondary).",
+      "hi": "मुद्रा: विनिमय का माध्यम और मूल्य का माप (मुख्य); मूल्य का संचय और स्थगित भुगतान (गौण)।"
+    },
+    {
+      "en": "Fiat money gets value from legal tender status. A cheque is fiduciary money, not legal tender.",
+      "hi": "फ़िएट मुद्रा का मूल्य वैध मुद्रा के दर्जे से आता है। चेक विश्वास मुद्रा है, वैध मुद्रा नहीं।"
+    },
+    {
+      "en": "M1 narrow, M3 broad (most used), M4 widest. Reserve money M0 = base.",
+      "hi": "M1 संकीर्ण, M3 व्यापक (सबसे अधिक प्रयुक्त), M4 सबसे व्यापक। आरक्षित मुद्रा M0 आधार है।"
+    }
+  ],
+  "formulas": [
+    {
+      "name": {
+        "en": "Money-supply measures",
+        "hi": "मुद्रा आपूर्ति माप"
+      },
+      "latex": "M_3 = M_1 + \text{time deposits with banks}",
+      "concept": "economy.money-banking-institutions.money-functions-types.supply.money-measures"
+    },
+    {
+      "name": {
+        "en": "Money multiplier",
+        "hi": "मुद्रा गुणक"
+      },
+      "latex": "\\text{Multiplier} = \\frac{M_3}{M_0}",
+      "concept": "economy.money-banking-institutions.money-functions-types.supply.reserve-money"
+    }
+  ],
+  "mnemonics": [
+    {
+      "en": "m.economy.money-banking-institutions.money-functions-types.functions.four-functions.1",
+      "hi": "m.economy.money-banking-institutions.money-functions-types.functions.four-functions.2"
+    },
+    {
+      "en": "m.economy.money-banking-institutions.money-functions-types.types.money-types.1",
+      "hi": "m.economy.money-banking-institutions.money-functions-types.types.money-types.2"
+    },
+    {
+      "en": "m.economy.money-banking-institutions.money-functions-types.issue.demonetisation-2000-notes.1",
+      "hi": "m.economy.money-banking-institutions.money-functions-types.issue.demonetisation-2000-notes.2"
+    }
+  ],
+  "traps": [
+    {
+      "mistake": {
+        "en": "A cheque is legal tender.",
+        "hi": "चेक वैध मुद्रा है।"
+      },
+      "correct": {
+        "en": "A cheque is fiduciary money.",
+        "hi": "चेक विश्वास मुद्रा है।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "M3 is narrow money.",
+        "hi": "M3 संकीर्ण मुद्रा है।"
+      },
+      "correct": {
+        "en": "M1 is narrow. M3 is broad.",
+        "hi": "M1 संकीर्ण है। M3 व्यापक है।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "The RBI issues the one-rupee note.",
+        "hi": "एक रुपये का नोट RBI जारी करता है।"
+      },
+      "correct": {
+        "en": "The Government of India issues it.",
+        "hi": "इसे भारत सरकार जारी करती है।"
+      }
+    }
+  ]
+}

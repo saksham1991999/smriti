@@ -1,0 +1,1574 @@
+{
+  "schema": "media-requests@1",
+  "status": "review",
+  "sources": [],
+  "authored_by": "skill:visual-director",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "notes": "Media for the first batch (famous-monuments, temple-architecture-styles). All images are newly generated with Agnes; the topic folders hold no reusable content-img or work/images stills. The exact Agnes prompt is recorded in each brief at generation time.",
+  "requests": [
+    {
+      "id": "img.monuments-heritage.taj-scene",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D toy-like miniature diorama of the Taj Mahal of Agra, a white domed mausoleum with four free-standing minarets behind a long narrow reflecting pool lined with small rounded cypress trees and a Mughal garden, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with cream and jade accents, soft gradient background in a warm sunrise tint, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding, stylised miniature model, not photorealistic; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs. (Second generation round: the first candidate was too photorealistic and was replaced by this candidate.)",
+      "must_show": [
+        "white domed mausoleum",
+        "four minarets",
+        "reflecting pool with cypress trees"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "The Taj Mahal reflected in a long pool lined with cypress trees at sunrise.",
+        "hi": "सूर्योदय में देवदार के पेड़ों की कतार से घिरे लंबे तालाब में ताजमहल का प्रतिबिंब।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.famous-monuments:dd:01",
+        "gk.monuments-heritage.famous-monuments:dd:02",
+        "gk.monuments-heritage.famous-monuments:dd:12",
+        "gk.monuments-heritage.famous-monuments:qr:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "3dedc263f28d4badef8a08e396e074d7e8b5bd0faf1a5629129aef4e0478074a",
+        "mime": "image/webp",
+        "bytes": 70440,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.qutb-minar",
+      "kind": "image",
+      "preset": "sunny-object",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of the Qutb Minar as a single object: a tall tapering fluted sandstone minaret in red and buff sandstone with five tiers separated by projecting balconies, seen in three-quarter view. Full prompt: Soft 3D illustration of the Qutb Minar of Delhi, a single tall tapering fluted minaret of red and buff sandstone with five tiers separated by projecting balcony rings, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with sandstone red and cream accents, transparent background, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "tall tapering minaret",
+        "five tiers with balcony rings",
+        "red and buff sandstone fluting"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A tall five-tiered fluted sandstone minaret.",
+        "hi": "पाँच मंज़िलों वाली ऊँची निशानदार बलुआ पत्थर की मीनार।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.famous-monuments:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7c392059e3120ca8a8730333b74b1ed043d60c2d89bdeeab642bcf2254bbfab0",
+        "mime": "image/webp",
+        "bytes": 91842,
+        "width": 1280,
+        "height": 1280,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.charminar",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of the Charminar of Hyderabad: a grand square archway building with four tall minarets rising from its corners, on an old-city street with bazaar awnings kept small and simple. Full prompt: Soft 3D illustration of the Charminar of Hyderabad, a grand square archway building with four tall minarets rising from its four corners, a small mosque dome on top, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with sandstone gold and teal accents, soft gradient background in a warm old-city tint, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "four minarets on the corners",
+        "grand central arch",
+        "square building"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A grand archway building with four minarets rising from its corners.",
+        "hi": "एक भव्य तोरण इमारत जिसके चारों कोनों से मीनारें उठी हैं।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.famous-monuments:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "3a34eb0277adbf8170f3f96c725b86077513420e230cccafa134dbfd44bf8efe",
+        "mime": "image/webp",
+        "bytes": 97368,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.hawa-mahal",
+      "kind": "image",
+      "preset": "sunny-object",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of the Hawa Mahal facade as a single object: a five-tiered screen wall of pink sandstone with many small domed jharokha windows stacked in honeycomb rows. Full prompt: Soft 3D illustration of the Hawa Mahal of Jaipur, a single five-tiered pyramidal screen facade of pink sandstone covered in rows of small domed jharokha balconies, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with rose pink and cream accents, transparent background, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "five tiers",
+        "many small domed windows",
+        "pink sandstone"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A five-tiered pink sandstone facade covered in small domed windows.",
+        "hi": "गुलाबी बलुआ पत्थर का पाँच मंज़िलों वाला अग्रभाग, छोटी गुंबददार खिड़कियों से ढका।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.famous-monuments:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "4f866cca90e01784ca77790ae267527497982affa980ddf3f8ed0a435c8a2ce3",
+        "mime": "image/webp",
+        "bytes": 314690,
+        "width": 1280,
+        "height": 1280,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.india-gate",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of India Gate: a tall sandstone triumphal arch on a green lawn avenue, with a small eternal-flame pedestal kept as a simple golden lamp, clear sky. Full prompt: Soft 3D illustration of India Gate of New Delhi, a tall sandstone triumphal arch standing on a green lawn avenue with trimmed trees, a simple golden memorial lamp on a low pedestal before it, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with sandstone cream and green accents, soft gradient background in a clear morning tint, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "tall sandstone arch",
+        "green lawn avenue",
+        "small memorial lamp"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A tall sandstone memorial arch on a green lawn, with a small golden lamp before it.",
+        "hi": "हरे लॉन पर खड़ा ऊँचा बलुआ पत्थर का स्मारक तोरण, सामने छोटा सुनहरा दीपक।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.famous-monuments:dd:07",
+        "gk.monuments-heritage.famous-monuments:qr:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "6f513c0d3d5adff8ba84d1661306f89a817057ad776a6f4b771b6d0e2578071d",
+        "mime": "image/webp",
+        "bytes": 79892,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.unesco-plaques",
+      "kind": "image",
+      "preset": "memory-hook",
+      "subject_family": "polity",
+      "brief": "A vivid, funny, memorable scene: four blank golden shield-shaped plaques hovering like a staircase over a row of four miniature monuments (a cave entrance, a domed mausoleum, a fort gate and a stepped-pyramid temple), each plaque tilted at a different angle as if about to land and stamp its site, exaggerated scale. Full prompt: Soft 3D illustration of a vivid funny memorable scene, four blank golden shield-shaped plaques hovering like a staircase over a row of four miniature monuments, a cave mouth, a white domed mausoleum, a red sandstone fort gateway and a stepped-pyramid temple, each plaque tilted as if about to stamp its site, exaggerated scale and action, one clear focal point, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with gold and teal accents, soft tint gradient background, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "four golden blank plaques",
+        "four miniature monuments below",
+        "tilted landing action"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "Four blank golden plaques hover over four miniature monuments, as if stamping each one.",
+        "hi": "चार खाली सुनहरी पट्टिकाएँ चार लघु स्मारकों के ऊपर झुकी हैं, जैसे हर एक पर मुहर लगाने वाली हों।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.famous-monuments:dd:09",
+        "gk.monuments-heritage.famous-monuments:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "76eda49bc938490fc478cdf5e8d265a1dc55a8aff8dc8807440705df5cf2b905",
+        "mime": "image/webp",
+        "bytes": 56062,
+        "width": 1280,
+        "height": 1280,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.nagara-temple",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of a Nagara temple of North India: the whole temple on a stepped stone platform, no compound wall, a curvilinear beehive-shaped tower over the sanctum topped by a ribbed disc and a small pot finial, a pillared hall in front. Full prompt: Soft 3D illustration of a Nagara temple of North India, the whole temple standing on a stepped stone platform without any compound wall, a curvilinear beehive-shaped tower over the sanctum topped by a ribbed disc and a small pot finial, a pillared hall in front, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with sandstone terracotta and deep teal accents, soft gradient background in a warm tint, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "stepped stone platform",
+        "curvilinear beehive tower",
+        "ribbed disc and pot finial on top",
+        "pillared hall in front"
+      ],
+      "must_not_show": [
+        "compound wall or gateway",
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A North Indian temple on a stepped platform, with a curving beehive tower topped by a ribbed disc and pot.",
+        "hi": "सीढ़ीदार चबूतरे पर खड़ा उत्तर भारतीय मंदिर, ऊपर निशानदार चक्र और कलश वाला वक्रीला छत्ते जैसा टावर।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.temple-architecture-styles:dd:01",
+        "gk.monuments-heritage.temple-architecture-styles:dd:02",
+        "gk.monuments-heritage.temple-architecture-styles:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5059fdc683f395398485b9352f6ba97e7f588ed7b9d73324afee7bef4ab3d2b5",
+        "mime": "image/webp",
+        "bytes": 33874,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.dravida-gopuram",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of a Dravida temple of South India: inside a rectangular compound wall, a tall gateway tower at the entrance, the main sanctum tower rising as a stepped pyramid, fierce guardian figures flanking the gate, and a stepped square water tank inside. Full prompt: Soft 3D illustration of a Dravida temple of South India inside a rectangular compound wall, a tall rectangular entrance gateway tower, the main sanctum tower rising as a stepped pyramid, two small fierce guardian statues flanking the gateway, and a stepped square water tank inside the walls, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with granite grey and marigold accents, soft gradient background in a warm tint, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "compound wall",
+        "tall gateway tower",
+        "stepped pyramid sanctum tower",
+        "water tank inside"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A South Indian temple inside a compound wall, with a tall gateway tower, a stepped-pyramid sanctum tower and a water tank.",
+        "hi": "प्राचीर के भीतर दक्षिण भारतीय मंदिर, ऊँचा द्वार-टावर, सोपानित पिरामिड गर्भ-टावर और जलाशय।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.temple-architecture-styles:dd:03",
+        "gk.monuments-heritage.temple-architecture-styles:qr:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "22fd4a598eb74b093c365bc5010188c074c579025f67641d58ced639a7283d12",
+        "mime": "image/webp",
+        "bytes": 46060,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.temple-parts",
+      "kind": "diagram",
+      "preset": "sunny-diagram",
+      "subject_family": "polity",
+      "brief": "A clear educational diagram of a single Nagara temple shown in side elevation on a plain light background, accurate proportions, parts separated in space: the pot-shaped kalash at the very top, the ribbed amalaka disc below it, the curvilinear beehive shikhara over the sanctum, the pillared mandapa hall in front, and the small square garbhagriha at the base. Empty space is reserved at four label anchors: above the kalash, left of the shikhara, right of the mandapa and below-right of the garbhagriha. Full prompt: Soft 3D illustration of a clear educational diagram of a single North Indian temple in side elevation on a plain light background, accurate proportions, the pot-shaped kalash at the very top, a ribbed disc below it, a curvilinear beehive tower over the sanctum, a pillared hall in front, and the small square sanctum room at the base, every part clearly separated, empty space reserved around the kalash, the tower, the pillared hall and the sanctum, no labels, no arrows with text, rounded friendly shapes, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with sandstone terracotta and deep teal accents, white or very light tint background, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "kalash at the very top",
+        "ribbed amalaka disc",
+        "curvilinear shikhara",
+        "pillared mandapa",
+        "square garbhagriha at the base"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "arrows with text",
+        "logos"
+      ],
+      "label_anchors": [
+        {
+          "id": "kalash",
+          "x": 0.5,
+          "y": 0.08
+        },
+        {
+          "id": "shikhara",
+          "x": 0.32,
+          "y": 0.3
+        },
+        {
+          "id": "mandapa",
+          "x": 0.75,
+          "y": 0.58
+        },
+        {
+          "id": "garbhagriha",
+          "x": 0.5,
+          "y": 0.82
+        }
+      ],
+      "alt": {
+        "en": "A North Indian temple in side view with its parts separated: kalash, ribbed disc, curving tower, pillared hall and sanctum.",
+        "hi": "पक्षीय दृश्य में उत्तर भारतीय मंदिर, अंग अलग करके: कलश, निशानदार चक्र, वक्रीला टावर, स्तंभ शाला और गर्भगृह।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.temple-architecture-styles:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "6fe644da96ea40a6b1fb6303bdbb1d0d2fedcf3836f1b27c63ce1d44b59eafc2",
+        "mime": "image/webp",
+        "bytes": 33824,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.konark-wheel",
+      "kind": "image",
+      "preset": "sunny-object",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of the Konark Sun Temple's giant carved stone chariot wheel as a single object: a round stone wheel with eight thick spokes and decorated rims, small carved human and animal figures between the spokes, standing upright on a stone block. Full prompt: Soft 3D illustration of the giant carved stone chariot wheel of the Konark Sun Temple, a single round stone wheel with eight thick spokes and decorated rims, small carved human and animal figures between the spokes, standing upright on a stone block, three-quarter view, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with khondalite amber and deep teal accents, transparent background, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "giant round stone wheel",
+        "eight thick spokes",
+        "small carved figures between spokes"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A giant carved stone chariot wheel with eight thick spokes and small carved figures.",
+        "hi": "आठ मोटी तीलियों और छोटी उत्कीर्ण आकृतियों वाला विशाल उत्कीर्ण पत्थर का रथ-पहिया।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.temple-architecture-styles:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0f9718129a62d10e3678bdddaac1a16e46c64ef84941c0fdfed59f1df901f9b0",
+        "mime": "image/webp",
+        "bytes": 213520,
+        "width": 1280,
+        "height": 1280,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.thanjavur-vimana",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of the Brihadisvara temple of Thanjavur: a massive granite stepped-pyramid tower over the sanctum rising straight and tall, crowned by a small octagonal cap, on a broad stone courtyard with a small Nandi bull shrine kept tiny at the side. Full prompt: Soft 3D illustration of the Brihadisvara temple of Thanjavur, a massive granite stepped-pyramid sanctum tower rising straight and tall crowned by a small octagonal cap, on a broad stone courtyard, a tiny stone Nandi bull pavilion at the side, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with granite grey and marigold accents, soft gradient background in a warm tint, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "massive stepped-pyramid granite tower",
+        "octagonal cap on top",
+        "broad stone courtyard"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A massive granite stepped-pyramid temple tower on a broad stone courtyard.",
+        "hi": "चौड़े पत्थर के आंगन पर विशाल ग्रैनाइट सोपानित पिरामिड मंदिर टावर।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.temple-architecture-styles:dd:08",
+        "gk.monuments-heritage.temple-architecture-styles:qr:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "9cfaa3ea6c88e02ce4e54c40e9b8acb6e75d68839764e2fdbf4e873d7617839d",
+        "mime": "image/webp",
+        "bytes": 66700,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.hoysala-star",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of a Hoysala temple: a star-shaped (stellate) temple plan with a multi-pointed star outline rising in tiers, built of grey-green soapstone, covered in fine horizontal frieze bands, standing on its matching star-shaped platform. Full prompt: Soft 3D illustration of a Hoysala temple of Karnataka, a star-shaped temple with a multi-pointed stellate outline rising in tiers, built of grey-green soapstone, covered in fine horizontal frieze bands, standing on a matching star-shaped platform, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with soapstone grey-green and gold accents, soft gradient background in a warm tint, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "star-shaped stellate outline",
+        "fine horizontal frieze bands",
+        "star-shaped platform"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A star-shaped soapstone temple rising in tiers on a matching star platform.",
+        "hi": "मेल खाते तारा-चबूतरे पर सोपानों में उठता ताराकार साबुन-पत्थर का मंदिर।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.temple-architecture-styles:dd:04",
+        "gk.monuments-heritage.temple-architecture-styles:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "4a8867b673c3e5a45c2ad18129ae115e2efc9f77957c1cb1a593c1cdb969d6ab",
+        "mime": "image/webp",
+        "bytes": 54714,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.museum-rotunda",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of a grand domed museum hall in an Indian city, a large central dome on a round drum with arched windows, two low wings with arched colonnades, a green lawn and palm trees in front, seen from the front, no people, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with cream and jade accents, a simple scene showing a grand domed museum hall in an Indian city, a large central dome on a round drum with arched windows, two low wings with arched colonnades, a green lawn and palm trees in front, seen from the front, no people, soft gradient background in pale teal #E3F4F8, rounded simplified scenery, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, script, writing, labels, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs",
+      "must_show": [
+        "domed museum hall",
+        "arched colonnades",
+        "green lawn"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A domed museum hall with arched colonnades and a green lawn, with small figures walking in front.",
+        "hi": "गुंबदवाला संग्रहालय भवन, मेहराबदार बरामदे और हरे लॉन के सामने घूमते छोटे लोग।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.museums-libraries:dd:03",
+        "gk.monuments-heritage.museums-libraries:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a6a7dd8b30b04cc5a66c0122a945614d74492ce45938deee918a2caf9754aa56",
+        "mime": "image/webp",
+        "bytes": 51694,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.gallery-sculpture",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of an airy museum gallery with a row of carved red sandstone sculptures of a standing figure and a seated figure on low plinths, glass display cases holding small bronze figures, a polished wooden floor and a skylight, no people, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with cream and jade accents, a simple scene showing an airy museum gallery with a row of carved red sandstone sculptures of a standing figure and a seated figure on low plinths, glass display cases holding small bronze figures, a polished wooden floor and a skylight, no people, soft gradient background in pale teal #E3F4F8, rounded simplified scenery, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, script, writing, labels, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs",
+      "must_show": [
+        "carved stone sculptures on plinths",
+        "glass display cases",
+        "bronze figures"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A museum gallery with carved stone sculptures on plinths and glass cases holding small bronze figures.",
+        "hi": "संग्रहालय दीर्घा, जिसमें चबूतरों पर पत्थर की तराशी मूर्तियाँ और कांच की आलमारियों में छोटी काँस्य मूर्तियाँ रखी हैं।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.museums-libraries:dd:02",
+        "gk.monuments-heritage.museums-libraries:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "24d1c70a05106e0996d27eeb734fa8242b5cd43f020ee9616e1bf5ae30d1e70f",
+        "mime": "image/webp",
+        "bytes": 59968,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.manuscript-pages",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of an open illuminated manuscript book on a wooden stand, its pages painted with small miniature paintings of a royal garden with a fountain and a court scene, gold-edged floral borders, decorative borders only, no writing or script on the pages, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with cream and jade accents, a simple scene showing an open illuminated manuscript book on a wooden stand, its pages painted with small miniature paintings of a royal garden with a fountain and a court scene, gold-edged floral borders, decorative borders only, no writing or script on the pages, soft gradient background in pale teal #E3F4F8, rounded simplified scenery, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, script, writing, labels, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs",
+      "must_show": [
+        "open illuminated manuscript",
+        "miniature paintings of a garden",
+        "gold-edged borders"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "An open illuminated manuscript on a wooden stand, with miniature paintings of a royal garden and gold-edged borders.",
+        "hi": "लकड़ी के स्टैंड पर खुली सचित्र पांडुलिपि, जिसके पन्नों पर शाही उद्यान के लघुचित्र और सुनहरी किनारियाँ हैं।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.museums-libraries:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "6a46f62304f53b965ec649882b16a740833fd07b4407fb3012006287b75f60b8",
+        "mime": "image/webp",
+        "bytes": 83474,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.library-reading-room",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of a warm reading room with tall arched wooden bookshelves filled with old leather-bound books that have plain blank spines, a wooden reading table with a brass lamp, a tall window letting in soft light, no people, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated polity palette with cream and jade accents, a simple scene showing a warm reading room with tall arched wooden bookshelves filled with old leather-bound books that have plain blank spines, a wooden reading table with a brass lamp, a tall window letting in soft light, no people, soft gradient background in pale teal #E3F4F8, rounded simplified scenery, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, script, writing, labels, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs",
+      "must_show": [
+        "tall arched wooden bookshelves",
+        "reading table",
+        "brass lamp"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A reading room with tall arched wooden bookshelves, a reading table, a brass lamp and a window.",
+        "hi": "पढ़ने का कक्ष: ऊँची मेहराबदार लकड़ी की किताबों की अलमारियाँ, पढ़ने की मेज़, पीतल का दीपक और एक खिड़की।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.museums-libraries:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "09fa8be38f3a0882cdec08e50e06a6a1b512c2761d14f0a5a2bed61df3f0638a",
+        "mime": "image/webp",
+        "bytes": 53440,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.ajanta-chaitya",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Miniature diorama of the Ajanta caves in Maharashtra: a horseshoe-shaped Buddhist chaitya hall cut into a curved rock cliff, a large arched window above the entrance, a row of carved columns along the hall, a small stupa at the far end, a green river valley below. Soft 3D toy-like miniature diorama, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated monuments palette with warm sandstone and basalt tones and jade accents, soft gradient background in a warm sunrise tint, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding, stylised miniature model, not photorealistic; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs",
+      "must_show": [
+        "horseshoe-shaped chaitya hall",
+        "arched window",
+        "stupa",
+        "cliff"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A horseshoe-shaped rock-cut Buddhist prayer hall with a stupa, cut into a cliff above a river valley.",
+        "hi": "नदी घाटी के ऊपर चट्टान में तराशा गया घोड़े की नाल के आकार का बौद्ध प्रार्थना हॉल, जिसमें एक स्तूप है।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.rock-cut-caves-list:dd:02",
+        "gk.monuments-heritage.rock-cut-caves-list:dd:07",
+        "gk.monuments-heritage.rock-cut-caves-list:qr:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "6734840ec69ec75024f19e35a1e0d1f9b21eff45777d5582efe55a93997e72cb",
+        "mime": "image/webp",
+        "bytes": 107640,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.ellora-kailasa",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Miniature diorama of the Kailasa temple at Ellora: a two-storey rock-cut temple carved downward from a single basalt cliff, a tall curved shikhara tower, a carved gateway, a stone plinth with elephant and lion sculptures, a deep courtyard cut out of the rock, green hills behind. Soft 3D toy-like miniature diorama, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated monuments palette with warm sandstone and basalt tones and jade accents, soft gradient background in a warm sunrise tint, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding, stylised miniature model, not photorealistic; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs",
+      "must_show": [
+        "two-storey rock-cut temple",
+        "shikhara tower",
+        "elephant sculptures"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "The Kailasa temple at Ellora, carved downward from a basalt cliff, with a tall tower and elephant carvings.",
+        "hi": "एलोरा का कैलासा मंदिर, जो बेसाल्ट चट्टान से ऊपर से नीचे की ओर तराशा गया है, जिसमें ऊँचा शिखर और हाथियों की नक्काशी है।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.rock-cut-caves-list:dd:01",
+        "gk.monuments-heritage.rock-cut-caves-list:qr:01",
+        "gk.monuments-heritage.rock-cut-caves-list:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "cbf6b60c95b011d5b8aa0489b10dc56ff187640b012dda9438e89c1903f72979",
+        "mime": "image/webp",
+        "bytes": 96740,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.elephanta-trimurti",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Miniature diorama of the Elephanta caves near Mumbai: a dark rock-cut cave hall with rows of stone pillars, a large carved three-faced stone bust of Shiva on the back wall, a small island with trees and calm sea water in front of the entrance. Soft 3D toy-like miniature diorama, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated monuments palette with warm sandstone and basalt tones and jade accents, soft gradient background in a warm sunrise tint, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding, stylised miniature model, not photorealistic; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs",
+      "must_show": [
+        "three-faced stone bust of Shiva",
+        "stone pillars",
+        "island with sea water"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A dark rock-cut cave with a three-faced stone bust of Shiva, on an island surrounded by sea water.",
+        "hi": "समुद्र से घिरे द्वीप पर एक अंधेरी शैलकृत गुफ़ा, जिसमें शिव की तीन मुखों वाली पत्थर की प्रतिमा है।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.rock-cut-caves-list:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "66a20a242671dc2503b6fc28e33f084fa901e01d76427988abc710cc030b7f31",
+        "mime": "image/webp",
+        "bytes": 87020,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.barabar-polished-cave",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Miniature diorama of the Barabar Hills caves in Bihar: a small smooth mirror-polished granite chamber cut into a bare grey hill, a round arched entrance, a polished inner wall shining softly, a few boulders and dry grass, Mauryan era, plain sky. Soft 3D toy-like miniature diorama, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated monuments palette with warm sandstone and basalt tones and jade accents, soft gradient background in a warm sunrise tint, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding, stylised miniature model, not photorealistic; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs",
+      "must_show": [
+        "small arched granite chamber",
+        "polished inner wall",
+        "bare grey hill"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A small arched cave in a bare grey hill, with a smooth polished inner wall.",
+        "hi": "एक नंगी धूसर पहाड़ी में छोटी मेहराबदार गुफ़ा, जिसकी भीतरी दीवार चिकनी और चमकदार है।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.rock-cut-caves-list:dd:03",
+        "gk.monuments-heritage.rock-cut-caves-list:qr:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0388efe43b249c14275de91f11fb69a6d8f60941633e4f9a74a9fe153e9eefb2",
+        "mime": "image/webp",
+        "bytes": 75240,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.karla-chaitya",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Miniature diorama of the Karla caves near Lonavala: a large horseshoe-shaped Buddhist chaitya hall cut deep into a basalt hillside, a tall arched window over the entrance, a row of carved pillars at the front, a small stupa in the nave, green Western Ghats hills behind. Soft 3D toy-like miniature diorama, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated monuments palette with warm sandstone and basalt tones and jade accents, soft gradient background in a warm sunrise tint, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding, stylised miniature model, not photorealistic; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs",
+      "must_show": [
+        "large chaitya hall",
+        "pillars",
+        "stupa",
+        "arched window"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A large rock-cut Buddhist chaitya hall with a row of pillars, a stupa in the nave and a bright arched window at the far end.",
+        "hi": "एक विशाल शैलकृत बौद्ध चैत्यगृह, जिसके सामने स्तंभों की पंक्ति है, भीतर स्तूप है और दूर के सिरे पर चमकदार मेहराब वाली खिड़की है।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.rock-cut-caves-list:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "081711661dc2cde39a4a002744bdc328b39bf3360406de1e4022cff9e734c350",
+        "mime": "image/webp",
+        "bytes": 108644,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.badami-cave-temples",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Miniature diorama of the Badami cave temples in Karnataka: a red sandstone cliff with several cave shrines cut into it, carved pillars and a small temple porch at the front, a stone staircase, a still lake below the cliff, Chalukya era. Soft 3D toy-like miniature diorama, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated monuments palette with warm sandstone and basalt tones and jade accents, soft gradient background in a warm sunrise tint, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding, stylised miniature model, not photorealistic; negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs",
+      "must_show": [
+        "cave shrine in red sandstone",
+        "pillars",
+        "temple porch",
+        "still lake"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A red sandstone cliff with a carved cave shrine, pillars and a small temple porch above a still lake.",
+        "hi": "लाल बलुआ पत्थर की चट्टान में तराशा गया गुफ़ा-मंदिर, जिसमें स्तंभ और छोटा मंदिर-मंडप है, नीचे शांत झील है।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.rock-cut-caves-list:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "de037562cd724fd3f9ce7613f89f22bc009408168b4f70782f41606927911470",
+        "mime": "image/webp",
+        "bytes": 86164,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.colonial-cst",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of a Victorian Gothic railway station, Chhatrapati Shivaji Terminus in Mumbai, with a central stone dome, pointed arches, turrets and carved stone detail, a rail track in front, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm sandstone and monument palette with terracotta, sandstone and jade accents, soft gradient background in warm sandstone tint, simple rounded city skyline, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding. A simple scene showing the station building in Victorian Gothic style with a central dome and turrets, one clear focal point, no clutter; must show: pointed arches, dome, turrets, rail track, soft gradient background in warm sunrise tint, rounded simplified scenery. Negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "cst station",
+        "dome",
+        "turrets",
+        "pointed arches",
+        "rail track"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "Chhatrapati Shivaji Terminus, Mumbai: Victorian Gothic station with a central dome, turrets and pointed arches.",
+        "hi": "छत्रपति शिवाजी टर्मिनस, मुंबई: केंद्रीय गुंबद, बुर्ज और नुकीले मेहराब वाला विक्टोरियन गॉथिक स्टेशन, सामने रेल पटरी।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.colonial-buildings:dd:01",
+        "gk.monuments-heritage.colonial-buildings:dd:02",
+        "gk.monuments-heritage.colonial-buildings:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "f82b80e01b00b155ca1f26ca920065e6770ce30660bbbbacf1bff3e4bc4f19cf",
+        "mime": "image/webp",
+        "bytes": 73762,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.colonial-rashtrapati",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of a large cream-coloured colonial palace, Rashtrapati Bhavan in New Delhi, with a central dome, a long colonnade, and classical columns with bell-shaped capitals, set in a formal garden with a long avenue, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm sandstone and monument palette with cream, sandstone and green accents, soft gradient background in warm sandstone tint, simple rounded garden trees, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding. A simple scene showing the palace with its central dome and colonnade, one clear focal point; must show: central dome, colonnade, columns, formal garden, soft gradient background in warm sunrise tint, rounded simplified scenery. Negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "central dome",
+        "colonnade",
+        "columns",
+        "formal garden"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "Rashtrapati Bhavan, New Delhi: central dome and colonnade in a formal garden.",
+        "hi": "राष्ट्रपति भवन, नई दिल्ली: क्रीम रंग का महल, केंद्रीय गुंबद और लंबी स्तंभ-पंक्ति, औपचारिक बग़ीचे में।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.colonial-buildings:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c251997e93fd28e7cfaa7d3e4c94c1b649c6f7d449df342307410084002db11f",
+        "mime": "image/webp",
+        "bytes": 38110,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.colonial-fort-st-george",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of a whitewashed stone fort with bastion walls and a flagstaff, Fort St George in Chennai, with a small old church with a white tower beside the fort walls, next to a calm sea, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm sandstone and monument palette with whitewashed stone, sand and sea-blue accents, soft gradient background in warm sand and sea-blue tint, simple rounded palm trees, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding. A simple scene showing fort walls with bastions and a flagstaff, one clear focal point, small whitewashed church tower; must show: fort walls, bastions, church tower, sea, soft gradient background in warm sunrise tint, rounded simplified scenery. Negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "fort walls",
+        "bastions",
+        "church tower",
+        "sea"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "Fort St. George, Chennai: whitewashed fort walls with bastions, a flagstaff and a small church tower.",
+        "hi": "फ़ोर्ट सेंट जॉर्ज, चेन्नई: सफ़ेद पुती किले की दीवारें, गोल बुर्ज, झंडा-स्तंभ और चर्च का मीनार, समुद्र के किनारे।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.colonial-buildings:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "b2f1507606852c63f9b9e91924d8ad5b80d8d75f39f4eaf51d5999777fff2005",
+        "mime": "image/webp",
+        "bytes": 46594,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.colonial-writers-building",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of a tall multi-storey colonial office block, the Writers' Building in Kolkata, with rows of arched windows, a colonnaded facade and a clock-free rooftop, on a broad street with old trams, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm sandstone and monument palette with ochre, cream and teal accents, soft gradient background in warm ochre tint, simple rounded city trees, Indian context where people or places appear, no text, no letters, no numbers, no logos, high detail, centred, generous padding. A simple scene showing a multi-storey colonial office building with arched windows and colonnades, one clear focal point; must show: arched windows, colonnades, multi-storey facade, street, soft gradient background in warm sunrise tint, rounded simplified scenery. Negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "multi-storey facade",
+        "arched windows",
+        "colonnade",
+        "street"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "Writers' Building, Kolkata: multi-storey colonial office block with arched windows and a colonnaded entrance.",
+        "hi": "राइटर्स बिल्डिंग, कोलकाता: मेहराबी खिड़कियों की पंक्तियों और स्तंभों वाले प्रवेश द्वार वाली बहुमंज़िला औपनिवेशिक इमारत, सड़क पर।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.colonial-buildings:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a385341bb2966331684fda50c07908d5eb2b9a948ef98c7d9773c56d4a51d434",
+        "mime": "image/webp",
+        "bytes": 73354,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.forts-hill-fort-group",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of a hilltop Rajput fort on a rugged Aravalli ridge, with thick sandstone ramparts, a gateway tower and a small temple dome inside the walls. Full prompt: A hilltop Rajput fort on a rugged Aravalli ridge: thick sandstone ramparts zigzagging along the top of the hill, a tall gateway tower at the near end, a small temple dome visible inside the walls, dry green scrub hills around. soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, soft gradient background in a warm sunrise tint, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding, stylised miniature model, not photorealistic, saturated monuments palette with warm sandstone and jade accents. negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "hilltop fort",
+        "ramparts",
+        "gateway tower",
+        "dome",
+        "rocky hill"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "Hill fort of Rajasthan: sandstone walls and a gateway tower on a rocky hill. Stylised illustration.",
+        "hi": "राजस्थान का पहाड़ी किला: पथरीली पहाड़ी पर बलुआ पत्थर की दीवारें और द्वार-मीनार। सांकेतिक चित्र।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.forts-and-palaces:dd:01",
+        "gk.monuments-heritage.forts-and-palaces:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "641951851874dab6eb7e79a6abaa669739cc6c9528ac03048ff4f81b5234f871",
+        "mime": "image/webp",
+        "bytes": 83246,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.forts-jaisalmer-desert-fort",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of a golden yellow fort rising from a sand desert, with round bastions and a small town of pale houses inside the walls, and two camels in the sand. Full prompt: A golden yellow sandstone fort rising from a sand desert, honeycomb-like walls with round bastions, a small town of pale houses packed inside the walls, two small camels in the sand in the foreground. soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, soft gradient background in a warm sunrise tint, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding, stylised miniature model, not photorealistic, saturated monuments palette with golden sandstone and deep teal accents. negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "yellow fort walls",
+        "round bastions",
+        "sand desert",
+        "town inside walls",
+        "camels"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "Jaisalmer Fort: yellow walls with round bastions in the desert. Stylised illustration.",
+        "hi": "जैसलमेर किला: रेगिस्तान में गोल बुर्जों वाली पीली दीवारें। सांकेतिक चित्र।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.forts-and-palaces:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c8059dd31baadddef94365d9ec113ac41914b6264a97d1f17bbc488a5543cd3c",
+        "mime": "image/webp",
+        "bytes": 46888,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.forts-golconda-fort",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of a granite boulder hill crowned by a fortified citadel, with a domed gateway at the base and a small pavilion on the summit. Full prompt: A huge rounded granite boulder hill crowned by a fortified citadel with grey granite bastions, a tall domed gateway at the base with rows of iron spikes on its door, a small pavilion on the summit. soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, soft gradient background in a warm sunrise tint, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding, stylised miniature model, not photorealistic, saturated monuments palette with granite grey and warm sandstone accents. negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "granite boulder hill",
+        "citadel",
+        "domed gateway",
+        "pavilion"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "Golconda Fort: citadel on a granite boulder hill with a domed gateway. Stylised illustration.",
+        "hi": "गोलकोंडा किला: ग्रेनाइट की शिलाओं वाली पहाड़ी पर गढ़ और गुंबदनुमा द्वार। सांकेतिक चित्र।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.forts-and-palaces:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "de86ef44529242c07aa10e26333b0fff2da5e68044b35bfcbe190670e48e4c43",
+        "mime": "image/webp",
+        "bytes": 51426,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.forts-mysore-palace",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Soft 3D illustration of a grey granite Indo-Saracenic palace with pink domes, a five-storey tower capped by a gilded dome, arched colonnades and a fountain garden in front. Full prompt: A grey granite Indo-Saracenic palace with pink-tinted domes, a five-storey tower capped with a gilded dome, arched colonnades and a garden with a fountain in front, lit by warm evening light. soft 3D illustration, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, soft gradient background in a warm sunrise tint, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding, stylised miniature model, not photorealistic, saturated monuments palette with granite grey, rose pink and gold accents. negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "grey granite palace",
+        "five-storey tower",
+        "gilded dome",
+        "pink domes",
+        "arched colonnades",
+        "fountain"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "Mysore Palace: grey palace with pink domes and a gilded dome on the central tower. Stylised illustration.",
+        "hi": "मैसूर महल: ग्रे महल, गुलाबी गुंबद और केंद्रीय मीनार पर सुनहरा गुंबद। सांकेतिक चित्र।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.forts-and-palaces:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "cc441c51d419537e67a0d53f1ff3f51f2c931b46727838da76d069a8d1b681be",
+        "mime": "image/webp",
+        "bytes": 74936,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned",
+        "attribution": null,
+        "asset_id": null
+      }
+    },
+    {
+      "id": "img.monuments-heritage.stupa-hook",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A white dome-shaped Buddhist stupa on a low green hill at sunrise, a low stone railing around its base, a few tiny distant pilgrims in simple Indian clothing walking a stone path toward it, two palm trees, faces not visible, figures small. Soft 3D toy-like miniature diorama, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated history palette with cream, ochre and jade accents, soft gradient warm background, no text, no letters, no numbers, no logos, stylised miniature model, not photorealistic. negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, distorted hands, extra limbs.",
+      "must_show": [
+        "dome-shaped stupa",
+        "stone railing",
+        "stone path with small pilgrims"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people",
+        "image of a standing Buddha"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A white dome-shaped stupa on a green hill at sunrise, with a railing and a path that small pilgrims walk along.",
+        "hi": "सूर्योदय में हरी पहाड़ी पर एक सफ़ेद गुंबद वाला स्तूप, जिसके चारों ओर रेलिंग है और जिस तक छोटे-छोटे तीर्थयात्री रास्ते पर चल रहे हैं।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.stupas-buddhist-sites:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "05a41f41b3108639466a359d9e7ade9181ab1cb16b93be77c59d5fc0f0e1bcc2",
+        "mime": "image/webp",
+        "bytes": 45134,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned"
+      }
+    },
+    {
+      "id": "img.monuments-heritage.stupa-anatomy",
+      "kind": "diagram",
+      "preset": "sunny-diagram",
+      "subject_family": "polity",
+      "brief": "Clean 3D explanatory cutaway diagram of a Buddhist stupa: a solid hemispherical dome on a round raised platform, a walking path around the dome, a small square box on top of the dome, a tall stone umbrella-shaped parasol on a central pole above it, a low stone railing around the platform, and one carved stone gateway at the front entrance. Each part is clearly separated with empty space around it so that labels can be added by the app later. Pale cream background, no arrows. Soft 3D toy-like miniature diorama, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated history palette with cream, ochre and jade accents, soft gradient warm background, no text, no letters, no numbers, no logos, stylised miniature model, not photorealistic. negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, distorted hands, extra limbs.",
+      "must_show": [
+        "hemispherical dome",
+        "square box on top of dome",
+        "umbrella-shaped parasol on a pole",
+        "railing",
+        "gateway",
+        "walking path around the dome"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "arrows",
+        "labels",
+        "logos"
+      ],
+      "label_anchors": [
+        {
+          "id": "dome",
+          "x": 0.5,
+          "y": 0.5
+        },
+        {
+          "id": "harmika",
+          "x": 0.5,
+          "y": 0.28
+        },
+        {
+          "id": "parasol",
+          "x": 0.5,
+          "y": 0.1
+        },
+        {
+          "id": "path",
+          "x": 0.5,
+          "y": 0.85
+        },
+        {
+          "id": "railing",
+          "x": 0.15,
+          "y": 0.7
+        },
+        {
+          "id": "gateway",
+          "x": 0.85,
+          "y": 0.7
+        }
+      ],
+      "alt": {
+        "en": "Cutaway diagram of a stupa: a round dome, a square box on top, a stone parasol on a pole, a walking path, a railing and a gateway.",
+        "hi": "स्तूप का कटा हुआ चित्र: गोल गुंबद, ऊपर चौकोर संदूक, खंभे पर पत्थर की छतरी, परिक्रमा पथ, रेलिंग और द्वार।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.stupas-buddhist-sites:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "856f1bf71ece577296b42cf14ab66b3449c7597a80fc5e1a96d22d986ca42ccc",
+        "mime": "image/webp",
+        "bytes": 27332,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned"
+      }
+    },
+    {
+      "id": "img.monuments-heritage.stupa-sanchi-gateway",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A hilltop Buddhist stupa complex: a cream dome-shaped stupa with a stone railing and one tall carved stone gateway with two pillars and three horizontal beams, the carvings showing lotus flowers, elephants, lions and small figures in relief, a carved wheel symbol on the top beam; no human image of the Buddha; a green plain below and distant hills. Soft 3D toy-like miniature diorama, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated history palette with cream, ochre and jade accents, soft gradient warm background, no text, no letters, no numbers, no logos, stylised miniature model, not photorealistic. negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, distorted hands, extra limbs.",
+      "must_show": [
+        "carved stone gateway with two pillars and three beams",
+        "dome-shaped stupa",
+        "stone railing",
+        "carved wheel symbol"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people",
+        "human image of the Buddha"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A hilltop stupa with a tall carved stone gateway, its beams decorated with lotuses, elephants and a wheel symbol.",
+        "hi": "पहाड़ी पर स्तूप, जिसका ऊँचा नक्काशीदार पत्थर का द्वार है; उसकी कड़ियों पर कमल, हाथी और चक्र का चिह्न उकेरा गया है।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.stupas-buddhist-sites:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d3f4157798e05b33dfaadeff4096bf7ffab8ed4191ee9d3b842bc470d93ce733",
+        "mime": "image/webp",
+        "bytes": 71714,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned"
+      }
+    },
+    {
+      "id": "img.monuments-heritage.stupa-bharhut-railing",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A small ancient Buddhist stupa in its early form: a solid hemispherical brick dome (anda) on a low square base, with a flat top and a small square box, no tiered tower and no spire. It is enclosed by a low red sandstone railing with carved panels of lotus, elephants, deer and a horse in flat relief, tall square pillars at the corners, shaded trees and a dry brown hill behind; red-ochre sandstone colour. Soft 3D toy-like miniature diorama, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated history palette with cream, ochre and jade accents, soft gradient warm background, no text, no letters, no numbers, no logos, stylised miniature model, not photorealistic. negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, distorted hands, extra limbs, tiered pagoda tower, spire, lions.",
+      "must_show": [
+        "low red sandstone railing with carved panels",
+        "animals in flat relief (elephant, deer, horse)",
+        "square pillars",
+        "small stupa inside the railing"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people",
+        "lions"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A small stupa inside a red sandstone railing carved with lotuses, elephants, deer and a horse.",
+        "hi": "लाल बलुआ पत्थर की रेलिंग से घिरा एक छोटा स्तूप, जिस पर कमल, हाथी, हिरण और घोड़े उकेरे गए हैं।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.stupas-buddhist-sites:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "351aadea92c6f8d3b91c0e347cbca4e1e97fa08781e0fdc15d2220542e84b2d6",
+        "mime": "image/webp",
+        "bytes": 57672,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned"
+      }
+    },
+    {
+      "id": "img.monuments-heritage.stupa-amaravati-river",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A large ancient Buddhist stupa on a raised circular platform on the bank of a wide river at dusk, the dome pale white stone, its base wrapped in carved stone slabs with lotus and figure reliefs, palm trees, a calm river reflecting warm light, pilgrims as tiny distant silhouettes. Soft 3D toy-like miniature diorama, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated history palette with cream, ochre and jade accents, soft gradient warm background, no text, no letters, no numbers, no logos, stylised miniature model, not photorealistic. negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, distorted hands, extra limbs.",
+      "must_show": [
+        "large dome on raised circular platform",
+        "carved stone slabs at the base",
+        "wide river with reflection",
+        "palm trees"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A large pale stupa on a raised platform beside a wide river at dusk, its base covered with carved slabs.",
+        "hi": "शाम के समय चौड़ी नदी के किनारे ऊँचे चबूतरे पर एक विशाल हल्के रंग का स्तूप, जिसका आधार नक्काशीदार पत्थरों से ढका है।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.stupas-buddhist-sites:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "73221452746589d20cab8dc83245f8afdb99ccb805e7b7b3e68a8db1c607c66c",
+        "mime": "image/webp",
+        "bytes": 77062,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned"
+      }
+    },
+    {
+      "id": "img.monuments-heritage.stupa-dhamek-deer-park",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A massive solid cylindrical stupa drum of plain brick and stone, almost as wide as it is tall, straight sides with no taper, no roof, no cap, no spire, with one band of carved stone geometric patterns (lotus and simple rosettes) near its base, in the same warm sandstone colour as the rest, no glazed tiles, no turquoise, no coloured glaze, standing in a green park where a small herd of spotted deer graze on the grass, a few trees, a calm sky with soft sunlight. Soft 3D toy-like miniature diorama, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm sandstone and green palette, soft gradient background, no text, no letters, no numbers, no logos, stylised miniature model, not photorealistic. negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, distorted hands, extra limbs, lighthouse, tower, tapering column, pagoda roof, tiles, mosaic, Islamic patterns.",
+      "must_show": [
+        "tall cylindrical stupa",
+        "carved bands near the base",
+        "grazing deer in a park"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "A tall round stupa with carved bands at its base, standing in a green park where deer graze.",
+        "hi": "हरे पार्क में खड़ा एक ऊँचा गोल स्तूप, जिसके आधार पर नक्काशीदार पट्टियाँ हैं और पास में हिरण चर रहे हैं।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.stupas-buddhist-sites:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "189e74955cc74ca3afd834913a2b1cd9061f55d342f8f2864b3f2ffb91d69fdc",
+        "mime": "image/webp",
+        "bytes": 96488,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned"
+      }
+    },
+    {
+      "id": "img.monuments-heritage.stupa-nalanda-ruins",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "An ancient monastery-university ruin in red brick: a central stupa and a square courtyard surrounded by rows of small brick cells with arched doorways, low brick walls, a green lawn and trees under a clear sky. Soft 3D toy-like miniature diorama, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated history palette with cream, ochre and jade accents, soft gradient warm background, no text, no letters, no numbers, no logos, stylised miniature model, not photorealistic. negative: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, distorted hands, extra limbs.",
+      "must_show": [
+        "red brick cells with arched doorways in rows",
+        "central stupa",
+        "square courtyard",
+        "low brick walls"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "photorealistic people"
+      ],
+      "label_anchors": [],
+      "alt": {
+        "en": "Red brick ruins of a monastery: a stupa in a courtyard, with rows of small cells and arched doorways.",
+        "hi": "एक मठ के लाल ईंट के खंडहर: आँगन में स्तूप, और मेहराबी द्वारों वाली छोटी कोठरियों की पंक्तियाँ।"
+      },
+      "used_by": [
+        "gk.monuments-heritage.stupas-buddhist-sites:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "19040b41dc1c911e8b57797f826a6f00d03f7f1746f4684939c9cd494c167a31",
+        "mime": "image/webp",
+        "bytes": 100594,
+        "width": 1280,
+        "height": 853,
+        "reused": false,
+        "licence": "owned"
+      }
+    }
+  ]
+}

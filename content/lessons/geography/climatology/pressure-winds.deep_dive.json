@@ -1,0 +1,596 @@
+{
+  "schema": "lesson@1",
+  "id": "geography.climatology.pressure-winds:deep_dive",
+  "topic": "geography.climatology.pressure-winds",
+  "mode": "deep_dive",
+  "estimated_minutes": 18,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.climatology.pressure-winds.doldrums-horse-latitudes.pressure-isobars",
+    "geography.climatology.pressure-winds.doldrums-horse-latitudes.four-belts",
+    "geography.climatology.pressure-winds.doldrums-horse-latitudes.doldrums",
+    "geography.climatology.pressure-winds.doldrums-horse-latitudes.horse-latitudes",
+    "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.pressure-gradient-wind",
+    "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.trade-winds",
+    "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.westerlies",
+    "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.polar-easterlies",
+    "geography.climatology.pressure-winds.local-winds.named-local-winds",
+    "geography.climatology.pressure-winds.local-winds.loo",
+    "geography.climatology.pressure-winds.local-winds.foehn-chinook",
+    "geography.climatology.pressure-winds.local-winds.cold-local-winds",
+    "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.coriolis-force",
+    "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.coriolis-direction",
+    "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.coriolis-strength",
+    "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.ferrel-law"
+  ],
+  "bites": [
+    {
+      "id": "belts",
+      "title": {
+        "en": "Where air rises and where it sinks",
+        "hi": "हवा कहाँ ऊपर उठती है और कहाँ नीचे उतरती है"
+      },
+      "subtopic": "geography.climatology.pressure-winds.doldrums-horse-latitudes",
+      "card_ids": [
+        "geography.climatology.pressure-winds:dd:01",
+        "geography.climatology.pressure-winds:dd:02",
+        "geography.climatology.pressure-winds:dd:03",
+        "geography.climatology.pressure-winds:dd:04",
+        "geography.climatology.pressure-winds:dd:05",
+        "geography.climatology.pressure-winds:dd:06"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "push-and-turn",
+      "title": {
+        "en": "What pushes the wind and turns it",
+        "hi": "पवन को क्या धकेलता और मोड़ता है"
+      },
+      "subtopic": "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies",
+      "card_ids": [
+        "geography.climatology.pressure-winds:dd:07",
+        "geography.climatology.pressure-winds:dd:08"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "three-winds",
+      "title": {
+        "en": "The three planetary winds",
+        "hi": "तीन ग्रहीय पवनें"
+      },
+      "subtopic": "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies",
+      "card_ids": [
+        "geography.climatology.pressure-winds:dd:09",
+        "geography.climatology.pressure-winds:dd:10",
+        "geography.climatology.pressure-winds:dd:11",
+        "geography.climatology.pressure-winds:dd:12"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "local-winds",
+      "title": {
+        "en": "Local winds",
+        "hi": "स्थानीय पवनें"
+      },
+      "subtopic": "geography.climatology.pressure-winds.local-winds",
+      "card_ids": [
+        "geography.climatology.pressure-winds:dd:13",
+        "geography.climatology.pressure-winds:dd:14",
+        "geography.climatology.pressure-winds:dd:15",
+        "geography.climatology.pressure-winds:dd:16"
+      ],
+      "estimated_minutes": 4
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.climatology.pressure-winds:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.climatology.pressure-winds.doldrums-horse-latitudes.four-belts"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Rain at the equator, a clear sky at 30 degrees",
+        "hi": "भूमध्य रेखा पर वर्षा, 30 डिग्री पर साफ़ आकाश"
+      },
+      "body": {
+        "en": "Near the equator, rain is heavy. At about 30 degrees north and south, the skies are clear and the air is dry. Both places sit on the same earth, yet their weather differs. Why? In one place the air rises, and in the other it sinks. Keep this clue. This topic explains how the earth's air moves.",
+        "hi": "भूमध्य रेखा के पास वर्षा भारी होती है। लगभग 30 डिग्री उत्तर और दक्षिण में आकाश साफ़ रहता है और हवा शुष्क होती है। दोनों स्थान एक ही पृथ्वी पर हैं, फिर भी उनका मौसम अलग है। क्यों? एक जगह हवा ऊपर उठती है, और दूसरी जगह नीचे उतरती है। यह सुराग याद रखें। यह विषय समझाता है कि पृथ्वी की हवा कैसे चलती है।"
+      },
+      "media": "img.climatology.rising-air-equator"
+    },
+    {
+      "id": "geography.climatology.pressure-winds:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.pressure-winds.doldrums-horse-latitudes.pressure-isobars"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Pressure: the weight of air",
+        "hi": "दाब: हवा का भार"
+      },
+      "body": {
+        "en": "Air has weight. Air pressure is the weight of a column of air over a unit area. Average pressure at sea level is about 1,013 mb. Near the surface, pressure falls about 1 mb for every 10 m of height. Isobars are lines of equal pressure on a map.",
+        "hi": "हवा का भी भार होता है। वायुदाब किसी इकाई क्षेत्रफल पर हवा के स्तंभ का भार है। समुद्र तल पर औसत दाब लगभग 1,013 mb है। भूतल के पास दाब लगभग 1 mb घटता है, हर 10 m ऊँचाई पर। समदाब रेखाएँ (isobars) मानचित्र पर समान दाब की रेखाएँ हैं।"
+      },
+      "media": "img.climatology.pressure-belts-globe",
+      "highlights": [
+        {
+          "term": {
+            "en": "Isobar",
+            "hi": "समदाब रेखा (isobar)"
+          },
+          "definition": {
+            "en": "A line that joins places of equal pressure.",
+            "hi": "वह रेखा जो समान दाब वाले स्थानों को जोड़ती है।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.pressure-winds:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.pressure-winds.doldrums-horse-latitudes.four-belts"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Four pressure belts",
+        "hi": "चार दाब पेटियाँ"
+      },
+      "body": {
+        "en": "From the equator to a pole you cross four belts. The equatorial low sits near 0°. Subtropical highs lie near 30° north and south. Subpolar lows lie near 60° north and south. Polar highs cover the poles. The whole set moves with the apparent movement of the sun.",
+        "hi": "भूमध्य रेखा से ध्रुव की ओर जाने पर चार पेटियाँ पार होती हैं। भूमध्यरेखीय निम्न दाब लगभग 0° पर है। उपोष्ण उच्च दाब लगभग 30° उत्तर और दक्षिण में हैं। उपध्रुवीय निम्न दाब लगभग 60° उत्तर और दक्षिण में हैं। ध्रुवीय उच्च दाब ध्रुवों पर हैं। पूरा समूह सूर्य की आभासी गति के साथ खिसकता है।"
+      },
+      "media": "img.climatology.pressure-belts-globe"
+    },
+    {
+      "id": "geography.climatology.pressure-winds:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.pressure-winds.doldrums-horse-latitudes.doldrums"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Doldrums: where the trade winds meet",
+        "hi": "डोलड्रम्स: जहाँ व्यापारिक पवनें मिलती हैं"
+      },
+      "body": {
+        "en": "The doldrums are the equatorial low-pressure belt. The trade winds of both hemispheres meet here, and the air rises. So the winds are light and variable, and the rain is heavy and convectional.",
+        "hi": "डोलड्रम्स भूमध्यरेखीय निम्न दाब पेटी है। दोनों गोलार्धों की व्यापारिक पवनें यहाँ मिलती हैं और हवा ऊपर उठती है। इसलिए पवनें हल्की और बदलती रहती हैं, और वर्षा भारी और संवहनी होती है।"
+      },
+      "media": "img.climatology.rising-air-equator"
+    },
+    {
+      "id": "geography.climatology.pressure-winds:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.pressure-winds.doldrums-horse-latitudes.horse-latitudes"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Horse latitudes: the dry, still belt",
+        "hi": "अश्व अक्षांश: शुष्क, शांत पेटी"
+      },
+      "body": {
+        "en": "Near 30° to 35° north and south lie the horse latitudes, which are subtropical high-pressure belts. Here the air sinks. Sinking air gives clear skies and dry conditions, and the winds are weak.",
+        "hi": "लगभग 30° से 35° उत्तर और दक्षिण में अश्व अक्षांश हैं, जो उपोष्ण उच्च दाब पेटियाँ हैं। यहाँ हवा नीचे उतरती है। नीचे उतरती हवा से आकाश साफ़ और मौसम शुष्क रहता है, और हवाएँ कमज़ोर होती हैं।"
+      },
+      "media": "img.climatology.sinking-dry-air"
+    },
+    {
+      "id": "geography.climatology.pressure-winds:dd:06",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.pressure-winds.doldrums-horse-latitudes.four-belts",
+        "geography.climatology.pressure-winds.doldrums-horse-latitudes.doldrums",
+        "geography.climatology.pressure-winds.doldrums-horse-latitudes.horse-latitudes"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Equatorial low (doldrums) near 0°: air rises, winds are light, rain is heavy.",
+          "hi": "भूमध्यरेखीय निम्न दाब (डोलड्रम्स) लगभग 0° पर: हवा ऊपर उठती है, पवनें हल्की, वर्षा भारी।"
+        },
+        {
+          "en": "Subtropical highs (horse latitudes) near 30° to 35°: air sinks, skies are clear, winds are weak.",
+          "hi": "उपोष्ण उच्च दाब (अश्व अक्षांश) लगभग 30° से 35° पर: हवा नीचे उतरती है, आकाश साफ़, पवनें कमज़ोर।"
+        },
+        {
+          "en": "Four belts: equatorial low near 0°, subtropical highs near 30°, subpolar lows near 60°, polar highs over the poles.",
+          "hi": "चार पेटियाँ: भूमध्यरेखीय निम्न 0° पर, उपोष्ण उच्च 30° पर, उपध्रुवीय निम्न 60° पर, ध्रुवीय उच्च ध्रुवों पर।"
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.pressure-winds:dd:07",
+      "type": "interactive",
+      "concepts": [
+        "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.pressure-gradient-wind"
+      ],
+      "depth": 1,
+      "prompt": {
+        "en": "Put these steps in the order that makes a wind.",
+        "hi": "ये चरण उस क्रम में लगाएँ जिससे पवन बनती है।"
+      },
+      "widget": "order_steps",
+      "config": {
+        "steps": [
+          {
+            "id": "s1",
+            "text": {
+              "en": "Pressure is higher in one place and lower in the next.",
+              "hi": "एक स्थान पर दाब अधिक और अगले स्थान पर कम होता है।"
+            }
+          },
+          {
+            "id": "s2",
+            "text": {
+              "en": "Air moves from high pressure towards low pressure.",
+              "hi": "हवा उच्च दाब से निम्न दाब की ओर चलती है।"
+            }
+          },
+          {
+            "id": "s3",
+            "text": {
+              "en": "The earth's rotation turns the moving air (Coriolis force).",
+              "hi": "पृथ्वी का घूर्णन चलती हवा को मोड़ता है (कोरिऑलिस बल)।"
+            }
+          },
+          {
+            "id": "s4",
+            "text": {
+              "en": "Near the ground, friction slows the wind, so it crosses the isobars towards the low.",
+              "hi": "भूमि के पास घर्षण पवन को धीमा करता है, इसलिए वह समदाब रेखाओं को पार करके निम्न दाब की ओर जाती है।"
+            }
+          }
+        ]
+      },
+      "feedback": {
+        "correct": {
+          "en": "Yes. The pressure difference starts the air moving. Rotation and friction shape its path.",
+          "hi": "सही। दाब अंतर हवा को चलाता है। घूर्णन और घर्षण उसका रास्ता बनाते हैं।"
+        },
+        "wrong": {
+          "en": "Not yet. The pressure difference starts the wind. Rotation and friction come after that.",
+          "hi": "अभी नहीं। दाब अंतर पवन शुरू करता है। घूर्णन और घर्षण उसके बाद आते हैं।"
+        }
+      }
+    },
+    {
+      "id": "geography.climatology.pressure-winds:dd:08",
+      "type": "interactive",
+      "concepts": [
+        "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.coriolis-force",
+        "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.coriolis-direction",
+        "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.coriolis-strength",
+        "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.ferrel-law"
+      ],
+      "depth": 2,
+      "prompt": {
+        "en": "Tap each part of the Coriolis force.",
+        "hi": "कोरिऑलिस बल का हर भाग पढ़ने के लिए टैप करें।"
+      },
+      "widget": "tap_reveal",
+      "config": {
+        "tiles": [
+          {
+            "id": "what",
+            "label": {
+              "en": "What it is",
+              "hi": "यह क्या है"
+            },
+            "text": {
+              "en": "An apparent deflection of moving air, caused by the earth's rotation. It acts at right angles to the motion.",
+              "hi": "पृथ्वी के घूर्णन से चलती हवा का आभासी विक्षेपण। यह गति के समकोण पर काम करता है।"
+            }
+          },
+          {
+            "id": "direction",
+            "label": {
+              "en": "Which way",
+              "hi": "किस ओर"
+            },
+            "text": {
+              "en": "Right in the northern hemisphere, left in the southern hemisphere.",
+              "hi": "उत्तरी गोलार्ध में दाईं ओर, दक्षिणी गोलार्ध में बाईं ओर।"
+            }
+          },
+          {
+            "id": "strength",
+            "label": {
+              "en": "How strong",
+              "hi": "कितना प्रबल"
+            },
+            "text": {
+              "en": "Zero at the equator, greatest at the poles, and it grows with wind speed.",
+              "hi": "भूमध्य रेखा पर शून्य, ध्रुवों पर सबसे अधिक, और पवन की गति के साथ बढ़ता है।"
+            }
+          },
+          {
+            "id": "spiral",
+            "label": {
+              "en": "Why winds spiral",
+              "hi": "पवनें घूमती क्यों हैं"
+            },
+            "text": {
+              "en": "The force acts at right angles to the motion, so air spirals around a low-pressure centre instead of flowing straight into it.",
+              "hi": "बल गति के समकोण पर काम करता है, इसलिए हवा निम्न दाब केंद्र में सीधी जाने के बजाय उसके चारों ओर घूमती है।"
+            }
+          },
+          {
+            "id": "ferrel",
+            "label": {
+              "en": "Ferrel's law",
+              "hi": "फेरेल का नियम"
+            },
+            "text": {
+              "en": "The name of the rule that moving air is deflected to the right in the north and to the left in the south.",
+              "hi": "उस नियम का नाम जिसके अनुसार चलती हवा उत्तर में दाईं ओर और दक्षिण में बाईं ओर मुड़ती है।"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "geography.climatology.pressure-winds:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.trade-winds"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Trade winds: named for where they come from",
+        "hi": "व्यापारिक पवनें: उद्गम से नाम"
+      },
+      "body": {
+        "en": "Trade winds blow from the subtropical highs towards the equatorial low, between about 0° and 30°. In the northern hemisphere they blow from the north-east. In the southern hemisphere they blow from the south-east. They steer tropical cyclones westward.",
+        "hi": "व्यापारिक पवनें उपोष्ण उच्च दाब से भूमध्यरेखीय निम्न दाब की ओर, लगभग 0° और 30° के बीच बहती हैं। उत्तरी गोलार्ध में ये उत्तर-पूर्व से बहती हैं। दक्षिणी गोलार्ध में ये दक्षिण-पूर्व से बहती हैं। ये उष्णकटिबंधीय चक्रवातों को पश्चिम की ओर चलाती हैं।"
+      },
+      "media": "img.climatology.pressure-belts-globe",
+      "highlights": [
+        {
+          "term": {
+            "en": "Trade wind",
+            "hi": "व्यापारिक पवन (trade wind)"
+          },
+          "definition": {
+            "en": "A wind named for the direction it blows from, not the direction it goes.",
+            "hi": "वह पवन जिसका नाम उस दिशा पर है जिधर से वह बहती है, जिधर वह जाती है उस पर नहीं।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.pressure-winds:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.westerlies"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Westerlies and the Roaring Forties",
+        "hi": "पछुआ पवनें और रोअरिंग फ़ॉर्टीज़"
+      },
+      "body": {
+        "en": "Westerlies blow from the subtropical highs towards the subpolar lows, between about 30° and 60°. In the northern hemisphere they blow from the south-west. In the southern hemisphere they blow from the north-west. The strongest are the Roaring Forties, between 40° and 50° south.",
+        "hi": "पछुआ पवनें उपोष्ण उच्च दाब से उपध्रुवीय निम्न दाब की ओर, लगभग 30° और 60° के बीच बहती हैं। उत्तरी गोलार्ध में ये दक्षिण-पश्चिम से बहती हैं। दक्षिणी गोलार्ध में ये उत्तर-पश्चिम से बहती हैं। सबसे प्रबल रोअरिंग फ़ॉर्टीज़ हैं, जो 40° से 50° दक्षिण के बीच हैं।"
+      },
+      "media": "img.climatology.pressure-belts-globe"
+    },
+    {
+      "id": "geography.climatology.pressure-winds:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.polar-easterlies"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Polar easterlies: out of the polar highs",
+        "hi": "ध्रुवीय पूर्वी पवनें: ध्रुवीय उच्च दाब से बाहर"
+      },
+      "body": {
+        "en": "Polar easterlies blow out of the polar highs towards the subpolar lows, between about 60° and 90°. In the northern hemisphere they blow from the north-east. In the southern hemisphere they blow from the south-east.",
+        "hi": "ध्रुवीय पूर्वी पवनें ध्रुवीय उच्च दाब से उपध्रुवीय निम्न दाब की ओर, लगभग 60° और 90° के बीच बहती हैं। उत्तरी गोलार्ध में ये उत्तर-पूर्व से बहती हैं। दक्षिणी गोलार्ध में ये दक्षिण-पूर्व से बहती हैं।"
+      },
+      "media": "img.climatology.pressure-belts-globe"
+    },
+    {
+      "id": "geography.climatology.pressure-winds:dd:12",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.trade-winds",
+        "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.westerlies",
+        "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.polar-easterlies"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Trade winds: 0° to 30°; from the north-east in the north, from the south-east in the south.",
+          "hi": "व्यापारिक पवनें: 0° से 30°; उत्तरी गोलार्ध में उत्तर-पूर्व से, दक्षिणी में दक्षिण-पूर्व से।"
+        },
+        {
+          "en": "Westerlies: 30° to 60°; from the south-west in the north, from the north-west in the south.",
+          "hi": "पछुआ पवनें: 30° से 60°; उत्तरी गोलार्ध में दक्षिण-पश्चिम से, दक्षिणी में उत्तर-पश्चिम से।"
+        },
+        {
+          "en": "Polar easterlies: 60° to 90°; from the north-east in the north, from the south-east in the south.",
+          "hi": "ध्रुवीय पूर्वी पवनें: 60° से 90°; उत्तरी गोलार्ध में उत्तर-पूर्व से, दक्षिणी में दक्षिण-पूर्व से।"
+        },
+        {
+          "en": "A wind is named for the direction it blows from.",
+          "hi": "पवन का नाम उस दिशा से होता है जिधर से वह बहती है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.climatology.pressure-winds:dd:13",
+      "type": "story",
+      "concepts": [
+        "geography.climatology.pressure-winds.local-winds.loo"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The loo: a summer wind of the plains",
+        "hi": "लू: मैदानों की एक ग्रीष्म-पवन"
+      },
+      "body": {
+        "en": "In the north Indian plains, summer can bring a hot, dry wind called the loo. It is a local wind of this region. Remember: the loo is hot and dry, never cold.",
+        "hi": "उत्तर भारत के मैदानों में गर्मियों में एक गर्म, शुष्क हवा चल सकती है, जिसे लू कहते हैं। यह इस क्षेत्र की एक स्थानीय पवन है। याद रखें: लू गर्म और शुष्क है, कभी ठंडी नहीं।"
+      },
+      "media": "img.climatology.loo-plain"
+    },
+    {
+      "id": "geography.climatology.pressure-winds:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "geography.climatology.pressure-winds.local-winds.foehn-chinook"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Foehn and chinook: warm, dry winds on the lee side",
+        "hi": "फ़ॉन और चिनूक: ओट वाले ढलान पर गर्म, शुष्क पवनें"
+      },
+      "body": {
+        "en": "Mountains give two warm, dry local winds. The foehn blows on the lee side of the Alps. The chinook blows on the lee side of the Rocky Mountains. The lee side is the sheltered side, away from the wind.",
+        "hi": "पर्वत दो गर्म, शुष्क स्थानीय पवनें देते हैं। फ़ॉन आल्प्स के ओट वाले ढलान (lee side) पर बहती है। चिनूक रॉकी पर्वत के ओट वाले ढलान पर बहती है। ओट वाला ढलान वह है जो हवा की दिशा से दूर और सुरक्षित रहता है।"
+      },
+      "media": "img.climatology.mountain-warm-wind"
+    },
+    {
+      "id": "geography.climatology.pressure-winds:dd:15",
+      "type": "interactive",
+      "concepts": [
+        "geography.climatology.pressure-winds.local-winds.named-local-winds",
+        "geography.climatology.pressure-winds.local-winds.cold-local-winds"
+      ],
+      "depth": 2,
+      "prompt": {
+        "en": "Tap a wind to read where it blows.",
+        "hi": "पवन पर टैप करके पढ़ें कि वह कहाँ बहती है।"
+      },
+      "widget": "tap_reveal",
+      "config": {
+        "tiles": [
+          {
+            "id": "sirocco",
+            "label": {
+              "en": "Sirocco",
+              "hi": "सिरोको"
+            },
+            "text": {
+              "en": "A hot wind from the Sahara that reaches the Mediterranean.",
+              "hi": "सहारा से आने वाली गर्म पवन, जो भूमध्य सागर तक पहुँचती है।"
+            }
+          },
+          {
+            "id": "harmattan",
+            "label": {
+              "en": "Harmattan",
+              "hi": "हरमटन"
+            },
+            "text": {
+              "en": "A dry, dust-laden wind of West Africa.",
+              "hi": "पश्चिम अफ़्रीका की शुष्क, धूल भरी पवन।"
+            }
+          },
+          {
+            "id": "mistral",
+            "label": {
+              "en": "Mistral",
+              "hi": "मिस्ट्रल"
+            },
+            "text": {
+              "en": "A cold wind of southern France.",
+              "hi": "दक्षिणी फ़्रांस की ठंडी पवन।"
+            }
+          },
+          {
+            "id": "bora",
+            "label": {
+              "en": "Bora",
+              "hi": "बोरा"
+            },
+            "text": {
+              "en": "A cold north-easterly wind of the Adriatic.",
+              "hi": "एड्रियाटिक का ठंडा उत्तर-पूर्वी पवन।"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "geography.climatology.pressure-winds:dd:16",
+      "type": "summary",
+      "concepts": [
+        "geography.climatology.pressure-winds.local-winds.named-local-winds",
+        "geography.climatology.pressure-winds.local-winds.loo",
+        "geography.climatology.pressure-winds.local-winds.foehn-chinook",
+        "geography.climatology.pressure-winds.local-winds.cold-local-winds"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Loo: a hot, dry summer wind of the north Indian plains.",
+          "hi": "लू: उत्तर भारत के मैदानों की गर्म, शुष्क ग्रीष्म-पवन।"
+        },
+        {
+          "en": "Foehn (Alps) and chinook (Rocky Mountains): warm, dry, on the lee side of mountains.",
+          "hi": "फ़ॉन (आल्प्स) और चिनूक (रॉकी पर्वत): पर्वत के ओट वाले ढलान पर गर्म, शुष्क।"
+        },
+        {
+          "en": "Sirocco (Sahara to the Mediterranean) and harmattan (West Africa, dusty and dry).",
+          "hi": "सिरोको (सहारा से भूमध्य सागर) और हरमटन (पश्चिम अफ़्रीका, धूल भरी और शुष्क)।"
+        },
+        {
+          "en": "Mistral (southern France) and bora (Adriatic): cold winds.",
+          "hi": "मिस्ट्रल (दक्षिणी फ़्रांस) और बोरा (एड्रियाटिक): ठंडी पवनें।"
+        }
+      ]
+    }
+  ],
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Fundamentals of Physical Geography, Class 11, Ch 9 'Atmospheric Circulation and Weather Systems' (2026-27 reprint) [facts.md S1]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy209.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "BharatNotes: NCERT Ch 9 text reproduction, read through for pressure belts, planetary winds, Coriolis deflection and local winds [facts.md S1]",
+      "url": "https://bharatnotes.com/ncert/class-11/fundamentals-of-physical-geography/atmospheric-circulation-weather/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "official",
+      "ref": "India Meteorological Department, RSMC New Delhi, 'Terminology on Cyclonic disturbances over the North Indian Ocean' (Coriolis force, ITCZ) [facts.md S2]",
+      "url": "https://rsmcnewdelhi.imd.gov.in/images/pdf/terminology.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia, 'Prevailing winds' (trade winds, westerlies, Roaring Forties, polar easterlies) [facts.md S3]",
+      "url": "https://en.wikipedia.org/wiki/Prevailing_winds",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia, 'List of local winds' (mistral, bora, harmattan, sirocco, loo, chinook, foehn) [facts.md S4]",
+      "url": "https://en.wikipedia.org/wiki/List_of_local_winds",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Deep Dive written from facts F59201 to F59212 (facts.md). Run A: no question, memory_hook or video cards (Run B adds questions and mnemonics; no video row exists for this topic). Coriolis and wind-system cards are interactive (tap_reveal, order_steps) because no approved image shows the direction correctly. Five approved Agnes images used across 16 cards. The loo-advection sentence and any claim not in facts.md are left out."
+}

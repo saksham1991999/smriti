@@ -1,0 +1,610 @@
+{
+  "schema": "lesson@1",
+  "id": "geography.oceanography.currents-tides:deep_dive",
+  "topic": "geography.oceanography.currents-tides",
+  "mode": "deep_dive",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Britannica: Ocean current [facts.md S1]",
+      "url": "https://www.britannica.com/science/ocean-current",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "NOAA: Ocean currents facts [facts.md S2]",
+      "url": "https://oceanservice.noaa.gov/facts/current.html",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "NOAA: Tidal variations [facts.md S3]",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "NOAA: Types of tidal cycles [facts.md S4]",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "NOAA: Tides [facts.md S5]",
+      "url": "https://oceanservice.noaa.gov/facts/tides.html",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Tidal bore [facts.md S6]",
+      "url": "https://en.wikipedia.org/wiki/Tidal_bore",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Qiantang River [facts.md S7]",
+      "url": "https://en.wikipedia.org/wiki/Qiantang_River",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A for 02-currents-tides, written from facts.md rows F59901 to F59912 (no content.json exists). The perigean spring-tide combination in F59912 is left out. Run A has no question, mnemonic or cheat_sheet_ref cards (Run B adds them). No video card: youtube-upload-state.json has no row for this topic folder. Images: seven Agnes images in the media request file, none approved. Source checks: S1, S3, S6 on 2026-11-08; S2, S4, S5, S7 are the facts.md citations, not re-fetched.",
+  "estimated_minutes": 17,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.oceanography.currents-tides.ocean-currents.definition-and-drivers",
+    "geography.oceanography.currents-tides.ocean-currents.coriolis-deflection",
+    "geography.oceanography.currents-tides.ocean-currents.gyres",
+    "geography.oceanography.currents-tides.ocean-currents.boundary-currents",
+    "geography.oceanography.currents-tides.ocean-currents.warm-and-cold-currents",
+    "geography.oceanography.currents-tides.ocean-currents.thermohaline-circulation",
+    "geography.oceanography.currents-tides.tides.tidal-forces",
+    "geography.oceanography.currents-tides.tides.spring-tide",
+    "geography.oceanography.currents-tides.tides.neap-tide",
+    "geography.oceanography.currents-tides.tides.tidal-patterns",
+    "geography.oceanography.currents-tides.tides.perigee-apogee",
+    "geography.oceanography.currents-tides.tides.tidal-bore"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Wind and spin",
+        "hi": "पवन और घूर्णन"
+      },
+      "subtopic": "geography.oceanography.currents-tides.ocean-currents",
+      "card_ids": [
+        "geography.oceanography.currents-tides:dd:01",
+        "geography.oceanography.currents-tides:dd:02",
+        "geography.oceanography.currents-tides:dd:03",
+        "geography.oceanography.currents-tides:dd:04",
+        "geography.oceanography.currents-tides:dd:05",
+        "geography.oceanography.currents-tides:dd:06",
+        "geography.oceanography.currents-tides:dd:07",
+        "geography.oceanography.currents-tides:dd:08"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Moon and Sun",
+        "hi": "चंद्रमा और सूर्य"
+      },
+      "subtopic": "geography.oceanography.currents-tides.tides",
+      "card_ids": [
+        "geography.oceanography.currents-tides:dd:09",
+        "geography.oceanography.currents-tides:dd:10",
+        "geography.oceanography.currents-tides:dd:11",
+        "geography.oceanography.currents-tides:dd:12",
+        "geography.oceanography.currents-tides:dd:13",
+        "geography.oceanography.currents-tides:dd:14",
+        "geography.oceanography.currents-tides:dd:15"
+      ],
+      "estimated_minutes": 6
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Patterns and bores",
+        "hi": "प्रकार और बोर"
+      },
+      "subtopic": "geography.oceanography.currents-tides.tides",
+      "card_ids": [
+        "geography.oceanography.currents-tides:dd:16",
+        "geography.oceanography.currents-tides:dd:17",
+        "geography.oceanography.currents-tides:dd:18",
+        "geography.oceanography.currents-tides:dd:19",
+        "geography.oceanography.currents-tides:dd:20"
+      ],
+      "estimated_minutes": 5
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.oceanography.currents-tides:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.oceanography.currents-tides.ocean-currents.definition-and-drivers"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A current that warms Norway",
+        "hi": "नॉर्वे को गर्म करने वाली धारा"
+      },
+      "body": {
+        "en": "Bergen, in Norway, has milder winters than New York, although Bergen lies much further north.\n\nThe Gulf Stream carries warm water north towards the Norway Current. Wind, density and the Earth's spin all act on this water together.",
+        "hi": "नॉर्वे के बर्गन में सर्दियाँ न्यूयॉर्क से हल्की होती हैं, जबकि बर्गन न्यूयॉर्क से कहीं अधिक उत्तर में है।\n\nगल्फ़ स्ट्रीम गर्म जल उत्तर की ओर ले जाती है और नॉर्वे धारा (Norway Current) तक पहुँचती है। इस जल पर पवन, घनत्व और पृथ्वी का घूर्णन एक साथ काम करते हैं।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "NOAA: Ocean currents facts [facts.md S2]",
+        "url": "https://oceanservice.noaa.gov/facts/current.html",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.currents-tides.ocean-currents.definition-and-drivers"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "What pushes the water",
+        "hi": "पानी को कौन धकेलता है"
+      },
+      "body": {
+        "en": "An ocean current is a continuous, directed movement of seawater. Wind pushes the surface. Tides and differences in density also set water moving.\n\nSurface currents are moved mainly by wind stress.",
+        "hi": "सागरीय धारा समुद्री जल की निरंतर, दिशायुक्त गति है। पवन सतह को धकेलती है। ज्वार और घनत्व-अंतर भी जल को गति देते हैं।\n\nसतही धाराएँ मुख्यतः पवन-प्रतिबल से चलती हैं।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.gyre-hemispheres"
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.currents-tides.ocean-currents.coriolis-deflection"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Earth's spin bends the path",
+        "hi": "पृथ्वी का घूर्णन रास्ता मोड़ता है"
+      },
+      "body": {
+        "en": "Earth spins, and this bends moving water. The Coriolis effect turns it to the right in the Northern Hemisphere and to the left in the Southern Hemisphere.\n\nAt the equator there is no deflection.",
+        "hi": "पृथ्वी घूमती है, और इससे चलता जल मुड़ता है। कोरिओलिस प्रभाव (Coriolis effect) जल को उत्तरी गोलार्ध में दाईं ओर और दक्षिणी गोलार्ध में बाईं ओर मोड़ता है।\n\nभूमध्य रेखा पर कोई विचलन नहीं होता।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.gyre-hemispheres"
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.currents-tides.ocean-currents.gyres"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Gyres: slow spinning rings",
+        "hi": "गायर: धीमे घूमते घेरे"
+      },
+      "body": {
+        "en": "A gyre is a large cell of surface water that spirals about a central point. Subtropical gyres turn clockwise in the north and anticlockwise in the south.\n\nThe spin direction depends on the hemisphere.",
+        "hi": "गायर सतही जल का एक बड़ा घेरा है, जो एक केंद्र के चारों ओर घूमता है। उपोष्ण गायर उत्तर में घड़ी की सुई की दिशा में और दक्षिण में उसके विपरीत घूमते हैं।\n\nघूमने की दिशा गोलार्ध पर निर्भर करती है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.gyre-hemispheres"
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.currents-tides.ocean-currents.boundary-currents"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The strong edge and the slow edge",
+        "hi": "तेज़ किनारा और धीमा किनारा"
+      },
+      "body": {
+        "en": "Gyre centres are pushed west of the middle. So the western edge of each gyre carries a strong, narrow, warm current, such as the Gulf Stream or the Kuroshio.\n\nThe eastern edge carries a broad, slow, cold current, such as the Peru or Benguela current.",
+        "hi": "गायर के केंद्र मध्य से पश्चिम की ओर खिसके होते हैं। इसलिए हर गायर के पश्चिमी किनारे पर एक तेज़, सँकरी, गर्म धारा होती है, जैसे गल्फ़ स्ट्रीम या कुरोशियो।\n\nपूर्वी किनारे पर एक चौड़ी, धीमी, ठंडी धारा होती है, जैसे पेरू या बेंगुएला धारा।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.boundary-currents"
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.currents-tides.ocean-currents.warm-and-cold-currents"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Warm or cold: compared to what?",
+        "hi": "गर्म या ठंडी: किसकी तुलना में?"
+      },
+      "body": {
+        "en": "A warm current carries water from lower latitudes to higher ones. A cold current carries water from higher latitudes to lower ones.\n\nThe label is relative to the sea the current enters. It does not describe the current's own absolute temperature.",
+        "hi": "गर्म धारा जल को निम्न अक्षांशों से उच्च अक्षांशों की ओर ले जाती है। ठंडी धारा उच्च से निम्न अक्षांशों की ओर।\n\nयह नाम उस सागर के सापेक्ष है जिसमें धारा प्रवेश करती है। यह धारा के अपने निरपेक्ष तापमान का वर्णन नहीं करता।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.boundary-currents"
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.currents-tides.ocean-currents.thermohaline-circulation"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The slow deep loop",
+        "hi": "धीमा गहरा चक्र"
+      },
+      "body": {
+        "en": "Thermohaline circulation is driven by density. Denser water sinks, and the deep water moves slowly across the globe.\n\nThe wind-driven surface layer reaches about 100 m, the Ekman layer. The deep overturn is far slower.",
+        "hi": "तापीय-लवणीय परिसंचरण घनत्व से चलता है। घना जल नीचे बैठता है, और गहरा जल पूरे विश्व में धीरे-धीरे चलता है।\n\nपवन-चालित सतही परत लगभग 100 मीटर तक जाती है, जिसे एकमान परत (Ekman layer) कहते हैं। गहरा उलट-फेर इससे कहीं धीमा है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.thermohaline"
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:08",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.currents-tides.ocean-currents.definition-and-drivers",
+        "geography.oceanography.currents-tides.ocean-currents.coriolis-deflection",
+        "geography.oceanography.currents-tides.ocean-currents.gyres",
+        "geography.oceanography.currents-tides.ocean-currents.boundary-currents"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Wind, tides and density start water moving; Earth's spin bends it.",
+          "hi": "पवन, ज्वार और घनत्व जल को गति देते हैं; पृथ्वी का घूर्णन उसे मोड़ता है।"
+        },
+        {
+          "en": "Gyres spin clockwise in the north and anticlockwise in the south.",
+          "hi": "गायर उत्तर में घड़ी की दिशा में और दक्षिण में उसके विपरीत घूमते हैं।"
+        },
+        {
+          "en": "The strong edge is on the west of a gyre; the slow edge is on the east.",
+          "hi": "गायर का तेज़ किनारा पश्चिम में और धीमा किनारा पूर्व में होता है।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:09",
+      "type": "story",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.tidal-forces"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "One Moon, two effects",
+        "hi": "एक चंद्रमा, दो प्रभाव"
+      },
+      "body": {
+        "en": "The Moon that pulls the Pacific also pulls a wall of water up the Hooghly River in India. That wall is a tidal bore.\n\nTides are long-period waves raised by the Moon and the Sun. Let us start with how they rise and fall.",
+        "hi": "जो चंद्रमा प्रशांत महासागर के जल को खींचता है, वही भारत की हुगली नदी (Hooghly) में ज्वारीय बोर के रूप में जल की दीवार भी ऊपर उठाता है।\n\nज्वार चंद्रमा और सूर्य के गुरुत्वीय खिंचाव से उठने वाली दीर्घ-आवर्ती तरंगें हैं। आइए देखें वे कैसे चढ़ते और उतरते हैं।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Wikipedia: Tidal bore [facts.md S6]",
+        "url": "https://en.wikipedia.org/wiki/Tidal_bore",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.tidal-forces"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Moon first, Sun second",
+        "hi": "पहले चंद्रमा, फिर सूर्य"
+      },
+      "body": {
+        "en": "Tides are caused by the gravitational pull of the Moon and the Sun. The solar tide is about half the lunar one.\n\nThe tidal range is the difference between high water and low water.",
+        "hi": "ज्वार चंद्रमा और सूर्य के गुरुत्वीय खिंचाव से बनते हैं। सौर ज्वार चंद्र ज्वार का लगभग आधा होता है।\n\nज्वारीय परिसर (tidal range) उच्च जल और निम्न जल के बीच का अंतर है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "NOAA: Tidal variations [facts.md S3]",
+        "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.oceanography.tide-beach"
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.spring-tide"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Spring tides: when the line-up adds up",
+        "hi": "स्प्रिंग टाइड: जब सीध मिलती है"
+      },
+      "body": {
+        "en": "At new Moon and full Moon the Sun, Moon and Earth are in line. The solar tide adds to the lunar tide.\n\nThe result is extra-high high tides and very low low tides. Spring tides can come in any season.",
+        "hi": "अमावस्या और पूर्णिमा पर सूर्य, चंद्रमा और पृथ्वी एक रेखा में होते हैं। सौर ज्वार चंद्र ज्वार में जुड़ जाता है।\n\nनतीजा होता है बहुत ऊँचे उच्च ज्वार और बहुत नीचे निम्न ज्वार। स्प्रिंग टाइड किसी भी ऋतु में आ सकता है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "NOAA: Tidal variations [facts.md S3]",
+        "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.oceanography.spring-tide"
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.neap-tide"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Neap tides: when they cancel",
+        "hi": "नीप टाइड: जब वे एक-दूसरे को घटाते हैं"
+      },
+      "body": {
+        "en": "About one week later the Sun and Moon are at right angles. The solar tide partly cancels the lunar tide.\n\nThe tides are moderate. Each lunar month has two spring tides and two neap tides.",
+        "hi": "लगभग एक सप्ताह बाद सूर्य और चंद्रमा समकोण पर होते हैं। सौर ज्वार चंद्र ज्वार को आंशिक रूप से घटाता है।\n\nज्वार मध्यम रहते हैं। प्रत्येक चंद्र मास में दो स्प्रिंग टाइड और दो नीप टाइड होते हैं।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "NOAA: Tidal variations [facts.md S3]",
+        "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.oceanography.neap-tide"
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:13",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.spring-tide",
+        "geography.oceanography.currents-tides.tides.neap-tide"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Spring: new and full Moon, extra high and extra low tides.",
+          "hi": "स्प्रिंग: अमावस्या और पूर्णिमा, अत्यधिक ऊँचा और नीचा ज्वार।"
+        },
+        {
+          "en": "Neap: about a week later, moderate range.",
+          "hi": "नीप: लगभग एक सप्ताह बाद, मध्यम परिसर।"
+        },
+        {
+          "en": "Each lunar month: two of each.",
+          "hi": "हर चंद्र मास में दो-दो।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "NOAA: Tidal variations [facts.md S3]",
+        "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.perigee-apogee"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Distance changes the range",
+        "hi": "दूरी परिसर बदलती है"
+      },
+      "body": {
+        "en": "The Moon's orbit is not a circle. At perigee, when the Moon is closest, the tidal range runs above average. At apogee, when it is farthest, the range runs below average.",
+        "hi": "चंद्रमा की कक्षा पूर्ण वृत्त नहीं है। perigee (निकटतम बिंदु) पर, जब चंद्रमा सबसे पास होता है, ज्वारीय परिसर औसत से ऊपर होता है। apogee (दूरतम बिंदु) पर, जब वह सबसे दूर होता है, परिसर औसत से नीचे होता है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "NOAA: Tidal variations [facts.md S3]",
+        "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.oceanography.tide-beach"
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:15",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.tidal-forces",
+        "geography.oceanography.currents-tides.tides.perigee-apogee"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Tides: long-period waves; range = high minus low.",
+          "hi": "ज्वार: दीर्घ-आवर्ती तरंगें; परिसर = उच्च − निम्न।"
+        },
+        {
+          "en": "Perigee: range above average. Apogee: range below average.",
+          "hi": "perigee पर परिसर औसत से ऊपर, apogee पर औसत से नीचे।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "NOAA: Tides [facts.md S5]",
+        "url": "https://oceanservice.noaa.gov/facts/tides.html",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.tidal-patterns"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Three patterns of tides",
+        "hi": "ज्वार के तीन प्रकार"
+      },
+      "body": {
+        "en": "Tides come in three frequency patterns.\n\n1. Semidiurnal: two highs and two lows of about equal height each lunar day.\n2. Mixed semidiurnal: two highs and two lows of unequal height.\n3. Diurnal: one high and one low, as in much of the Gulf of Mexico.\n\nThese are a separate scheme from spring and neap tides.",
+        "hi": "ज्वार तीन आवृत्ति-प्रकारों में आते हैं।\n\n1. अर्ध-दैनिक (semidiurnal): प्रति चंद्र दिवस लगभग समान ऊँचाई के दो उच्च और दो निम्न ज्वार।\n2. मिश्रित अर्ध-दैनिक (mixed semidiurnal): असमान ऊँचाई के दो उच्च और दो निम्न ज्वार।\n3. दैनिक (diurnal): एक उच्च और एक निम्न, जैसा मैक्सिको की खाड़ी के बड़े हिस्से में।\n\nये स्प्रिंग और नीप से अलग वर्गीकरण हैं।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "NOAA: Types of tidal cycles [facts.md S4]",
+        "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.tide-beach"
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.tidal-bore"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Tidal bore: the tide that runs upriver",
+        "hi": "ज्वारीय बोर: नदी में ऊपर चढ़ता ज्वार"
+      },
+      "body": {
+        "en": "A tidal bore is a wall of water that runs upstream in a funnel-shaped estuary. It forms when the rising tide meets the river flow.\n\nThe Hooghly in India has a bore.",
+        "hi": "ज्वारीय बोर एक जल-दीवार है, जो फ़नल-आकार के मुहाने में ऊपर की ओर बढ़ती है। यह तब बनता है जब चढ़ता ज्वार नदी के बहाव से मिलता है।\n\nभारत की हुगली नदी (Hooghly) में बोर आता है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Wikipedia: Tidal bore [facts.md S6]",
+        "url": "https://en.wikipedia.org/wiki/Tidal_bore",
+        "retrieved": "2026-11-08"
+      },
+      "media": "img.oceanography.tidal-bore"
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:18",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.tidal-bore"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The largest bore",
+        "hi": "सबसे बड़ा बोर"
+      },
+      "body": {
+        "en": "The Qiantang River in China has the largest tidal bore in the world. Its funnel-shaped estuary sends the tide up a narrow channel.",
+        "hi": "चीन की चियानतांग नदी (Qiantang) में विश्व का सबसे बड़ा ज्वारीय बोर आता है। इसका फ़नल-आकार मुहाना ज्वार को सँकरे मार्ग में भेजता है।"
+      },
+      "source": {
+        "kind": "other",
+        "ref": "Wikipedia: Qiantang River [facts.md S7]",
+        "url": "https://en.wikipedia.org/wiki/Qiantang_River",
+        "retrieved": "2026-10-26"
+      },
+      "media": "img.oceanography.tidal-bore"
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:19",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.tidal-patterns",
+        "geography.oceanography.currents-tides.tides.tidal-bore"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Patterns: semidiurnal, mixed semidiurnal, diurnal.",
+          "hi": "प्रकार: अर्ध-दैनिक, मिश्रित अर्ध-दैनिक, दैनिक।"
+        },
+        {
+          "en": "Bore: a wall of water upstream in a funnel estuary. Largest: Qiantang, China.",
+          "hi": "बोर: फ़नल मुहाने में ऊपर बढ़ती जल-दीवार। सबसे बड़ा: चियानतांग, चीन।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "Wikipedia: Tidal bore [facts.md S6]",
+        "url": "https://en.wikipedia.org/wiki/Tidal_bore",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.currents-tides:dd:20",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.currents-tides.ocean-currents.warm-and-cold-currents",
+        "geography.oceanography.currents-tides.ocean-currents.coriolis-deflection",
+        "geography.oceanography.currents-tides.tides.spring-tide",
+        "geography.oceanography.currents-tides.tides.neap-tide"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Not: A warm current means water that is hot. Correct: Warm or cold depends on the sea the current enters.",
+          "hi": "गलत: गर्म धारा का मतलब गर्म जल है। सही: गर्म या ठंडी होना उस सागर पर निर्भर है जिसमें धारा प्रवेश करती है।"
+        },
+        {
+          "en": "Not: Spring tides happen in spring. Correct: They come at new and full Moon, in any season.",
+          "hi": "गलत: स्प्रिंग टाइड वसंत में आते हैं। सही: वे अमावस्या और पूर्णिमा पर, किसी भी ऋतु में आते हैं।"
+        }
+      ],
+      "source": {
+        "kind": "other",
+        "ref": "Britannica: Ocean current [facts.md S1]",
+        "url": "https://www.britannica.com/science/ocean-current",
+        "retrieved": "2026-10-26"
+      }
+    }
+  ]
+}

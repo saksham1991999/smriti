@@ -1,0 +1,1596 @@
+{
+  "schema": "questions@1",
+  "topic": "economy.national-income-indicators.growth-per-capita",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 2 National Income Accounting [facts.md S1]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S2]",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI press note, Provisional Estimates of GDP for 2025-26, 5 Jun 2026 [facts.md S3]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "dataset",
+      "ref": "World Bank country income classifications, FY2026 [facts.md S4]",
+      "url": "https://datahelpdesk.worldbank.org",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:question-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "SSC CGL style single-answer MCQs. Every fact comes from the chapter facts.md block for this topic. Answers rotate across a to d. Hindi written for this file.",
+  "questions": [
+    {
+      "id": "q.economy.national-income-indicators.growth-per-capita.0001",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.growth.growth-rate",
+          "weight": 1.0
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Real GDP was Rs 200 lakh crore last year and Rs 214 lakh crore this year. What is the growth rate?",
+        "hi": "वास्तविक GDP पिछले वर्ष Rs 200 लाख करोड़ और इस वर्ष Rs 214 लाख करोड़ था। वृद्धि दर क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "6%",
+            "hi": "6%"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "7%",
+            "hi": "7%"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "14%",
+            "hi": "14%"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "200%",
+            "hi": "200%"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Divide by last year, not this year.",
+          "hi": "पिछले वर्ष से भाग दें, इस वर्ष से नहीं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Growth is the change over the old value, times 100.",
+          "hi": "वृद्धि = पुराने मान पर बदलाव, गुणा 100।"
+        },
+        "steps": [
+          {
+            "en": "Growth = (214 - 200) ÷ 200 × 100 = 7%.",
+            "hi": "वृद्धि = (214 - 200) ÷ 200 × 100 = 7%।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "This divides by this year's value. 14 ÷ 214 is about 6.5%, which is the wrong base.",
+              "hi": "यह इस वर्ष के मान से भाग देता है। 14 ÷ 214 लगभग 6.5% है, जो गलत आधार है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "14 is the change. The change must be divided by last year's value.",
+              "hi": "14 बदलाव है। बदलाव को पिछले वर्ष के मान से भाग देना होगा।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "200 is last year's value, not the change.",
+              "hi": "200 पिछले वर्ष का मान है, बदलाव नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.national-income-indicators.growth-per-capita.0002",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.growth.growth-rate",
+          "weight": 1.0
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which measure is used to measure economic growth?",
+        "hi": "आर्थिक वृद्धि मापने के लिए किस माप का प्रयोग होता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Growth of nominal GDP",
+            "hi": "नॉमिनल GDP की वृद्धि"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Per capita income",
+            "hi": "प्रति व्यक्ति आय"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Population growth",
+            "hi": "जनसंख्या वृद्धि"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Growth rate of real GDP",
+            "hi": "वास्तविक GDP की वृद्धि दर"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Which GDP removes price changes?",
+          "hi": "किस GDP से कीमत-बदलाव हटते हैं?"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Real GDP leaves out price rises, so its growth shows more output.",
+          "hi": "वास्तविक GDP कीमत-वृद्धि हटाता है, इसलिए उसकी वृद्धि अधिक उत्पादन दिखाती है।"
+        },
+        "steps": [
+          {
+            "en": "Growth = growth rate of real GDP, so price rises are not counted.",
+            "hi": "वृद्धि = वास्तविक GDP की वृद्धि दर, इसलिए कीमत-वृद्धि नहीं गिनी जाती।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Nominal growth includes price rises, so it overstates growth.",
+              "hi": "नॉमिनल वृद्धि में कीमत-वृद्धि शामिल है, इसलिए वह वृद्धि को बढ़ा-चढ़ाकर दिखाती है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Per capita income is an average. It is not the measure of growth.",
+              "hi": "प्रति व्यक्ति आय एक औसत है। वह वृद्धि का माप नहीं है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Population growth is a separate measure, not the growth of output.",
+              "hi": "जनसंख्या वृद्धि एक अलग माप है, उत्पादन की वृद्धि नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.national-income-indicators.growth-per-capita.0003",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.growth.growth-rate",
+          "weight": 1.0
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Real GDP was 2,000 in one year and 2,150 in the next. What is the growth rate?",
+        "hi": "एक वर्ष में वास्तविक GDP 2,000 था और अगले वर्ष 2,150। वृद्धि दर क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "7.5%",
+            "hi": "7.5%"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "15%",
+            "hi": "15%"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "107.5%",
+            "hi": "107.5%"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "0.75%",
+            "hi": "0.75%"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "The base is last year's value.",
+          "hi": "आधार पिछले वर्ष का मान है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Growth is how much bigger this year is than last year, as a share of last year.",
+          "hi": "वृद्धि बताती है कि इस वर्ष पिछले वर्ष से कितना बड़ा है, पिछले वर्ष के हिस्से के रूप में।"
+        },
+        "steps": [
+          {
+            "en": "(2,150 - 2,000) ÷ 2,000 × 100 = 150 ÷ 2,000 × 100 = 7.5%.",
+            "hi": "(2,150 - 2,000) ÷ 2,000 × 100 = 150 ÷ 2,000 × 100 = 7.5%।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "150 was divided by 1,000, which is the wrong base.",
+              "hi": "150 को 1,000 से भाग दिया गया, जो गलत आधार है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "This is the ratio of the two years, not the growth.",
+              "hi": "यह दोनों वर्षों का अनुपात है, वृद्धि नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "A decimal slip: 0.075 was read as 0.75.",
+              "hi": "दशमलव की गलती: 0.075 को 0.75 पढ़ा गया।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.national-income-indicators.growth-per-capita.0004",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.growth.growth-rate",
+          "weight": 1.0
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Under the rule of 70, at 7% growth a year, about how many years does income take to double?",
+        "hi": "रूल ऑफ़ 70 के अनुसार, 7% सालाना वृद्धि पर आय को दोगुना होने में लगभग कितने वर्ष लगते हैं?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "7 years",
+            "hi": "7 वर्ष"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "35 years",
+            "hi": "35 वर्ष"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "10 years",
+            "hi": "10 वर्ष"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "70 years",
+            "hi": "70 वर्ष"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Divide 70 by the rate in per cent.",
+          "hi": "70 को प्रतिशत दर से भाग दें।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Divide 70 by the growth rate in per cent, and you get the doubling time in years.",
+          "hi": "70 को प्रतिशत वृद्धि दर से भाग दें, तो वर्षों में दोगुना होने का समय मिलता है।"
+        },
+        "steps": [
+          {
+            "en": "Years to double ≈ 70 ÷ 7 = 10.",
+            "hi": "दोगुना होने के वर्ष ≈ 70 ÷ 7 = 10।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "7 is the growth rate. The rule divides 70 by it, not the rate itself.",
+              "hi": "7 वृद्धि दर है। नियम 70 को इससे भाग देता है, दर को सीधे नहीं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "35 is 70 divided by 2. That step is not part of the rule.",
+              "hi": "35, 70 को 2 से भाग देने से आता है। यह चरण नियम का हिस्सा नहीं है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "70 is the number divided. The answer is 70 divided by the growth rate.",
+              "hi": "70 वह संख्या है जिसे भाग दिया जाता है। उत्तर 70 को वृद्धि दर से भाग देने पर मिलता है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.national-income-indicators.growth-per-capita.0005",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income",
+          "weight": 1.0
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Per capita income is:",
+        "hi": "प्रति व्यक्ति आय क्या है:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "National income plus population",
+            "hi": "राष्ट्रीय आय जोड़कर जनसंख्या"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "National income minus population",
+            "hi": "राष्ट्रीय आय घटाकर जनसंख्या"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Population divided by national income",
+            "hi": "जनसंख्या को राष्ट्रीय आय से भाग"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "National income divided by population",
+            "hi": "राष्ट्रीय आय को जनसंख्या से भाग"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Per means for each person.",
+          "hi": "प्रति का अर्थ है हर व्यक्ति के लिए।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Per capita is the average share for each person.",
+          "hi": "प्रति व्यक्ति औसत हिस्सा है, हर व्यक्ति के लिए।"
+        },
+        "steps": [
+          {
+            "en": "Per capita income = national income ÷ population.",
+            "hi": "प्रति व्यक्ति आय = राष्ट्रीय आय ÷ जनसंख्या।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Population is divided, not added.",
+              "hi": "जनसंख्या से भाग दिया जाता है, जोड़ा नहीं जाता।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Population is divided, not subtracted.",
+              "hi": "जनसंख्या से भाग दिया जाता है, घटाया नहीं जाता।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The division is inverted. Population divided by income has no meaning here.",
+              "hi": "भाग उलटा है। यहाँ जनसंख्या को आय से भाग देने का कोई अर्थ नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.national-income-indicators.growth-per-capita.0006",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income",
+          "weight": 1.0
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Why can average per capita income rise while most people stay poor?",
+        "hi": "औसत प्रति व्यक्ति आय बढ़ सकती है, फिर भी अधिकतर लोग गरीब रह सकते हैं। क्यों?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Per capita income is an average and says nothing about how income is shared",
+            "hi": "प्रति व्यक्ति आय एक औसत है और यह नहीं बताती कि आय कैसे बँटी है"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Per capita income counts only the rich",
+            "hi": "प्रति व्यक्ति आय केवल अमीरों को गिनती है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Per capita income excludes all earnings",
+            "hi": "प्रति व्यक्ति आय सारी कमाई बाहर रखती है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Population always falls when income rises",
+            "hi": "आय बढ़ने पर जनसंख्या हमेशा घटती है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "An average is not the same as sharing.",
+          "hi": "औसत और बँटवारा एक नहीं हैं।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "A few very rich people can lift the average, while most people stay poor.",
+          "hi": "कुछ बहुत अमीर लोग औसत बढ़ा सकते हैं, जबकि अधिकतर लोग गरीब रहते हैं।"
+        },
+        "steps": [
+          {
+            "en": "An average hides the spread of income.",
+            "hi": "औसत आय के बँटवारे को छिपा देता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Per capita income counts all people. It is a plain average.",
+              "hi": "प्रति व्यक्ति आय सभी लोगों को गिनती है। यह सादा औसत है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Per capita income includes earnings. It does not exclude them.",
+              "hi": "प्रति व्यक्ति आय में कमाई शामिल है। वह उसे बाहर नहीं रखती।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Population may rise or fall. It does not always fall with income.",
+              "hi": "जनसंख्या बढ़ या घट सकती है। वह हमेशा आय के साथ नहीं घटती।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.national-income-indicators.growth-per-capita.0007",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income",
+          "weight": 1.0
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "National income grew 9% and population grew 2%. About what is the growth of per capita income?",
+        "hi": "राष्ट्रीय आय 9% बढ़ी और जनसंख्या 2%। प्रति व्यक्ति आय की वृद्धि लगभग क्या है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "11%",
+            "hi": "11%"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "18%",
+            "hi": "18%"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "7%",
+            "hi": "7%"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "9%",
+            "hi": "9%"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Take the population growth out.",
+          "hi": "जनसंख्या वृद्धि घटाएँ।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Income per head rises by income growth minus the growth of heads.",
+          "hi": "प्रति व्यक्ति आय उतनी बढ़ती है जितनी आय वृद्धि घटाकर लोगों की वृद्धि।"
+        },
+        "steps": [
+          {
+            "en": "Per capita growth ≈ 9 - 2 = 7%.",
+            "hi": "प्रति व्यक्ति वृद्धि ≈ 9 - 2 = 7%।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Population growth was added, not subtracted.",
+              "hi": "जनसंख्या वृद्धि घटाने के बजाय जोड़ दी गई।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The two rates were multiplied, 9 × 2 = 18. That has no basis.",
+              "hi": "दोनों दरें गुणा की गईं, 9 × 2 = 18। इसका कोई आधार नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "This is national income growth. Population growth was not taken out.",
+              "hi": "यह राष्ट्रीय आय की वृद्धि है। जनसंख्या वृद्धि नहीं घटाई गई।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.national-income-indicators.growth-per-capita.0008",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income",
+          "weight": 1.0
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Per the June 2026 provisional estimates, India's per capita NNI for 2025-26 at current prices was:",
+        "hi": "जून 2026 के अनंतिम अनुमानों के अनुसार 2025-26 के लिए वर्तमान कीमतों पर भारत की प्रति व्यक्ति NNI थी:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Rs 1,92,774",
+            "hi": "Rs 1,92,774"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Rs 2,08,090",
+            "hi": "Rs 2,08,090"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Rs 1,93,480",
+            "hi": "Rs 1,93,480"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Rs 2,40,769",
+            "hi": "Rs 2,40,769"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Current prices, net national income.",
+          "hi": "वर्तमान कीमतें, शुद्ध राष्ट्रीय आय।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The current-price figure is the nominal number. The real figure removes price rises.",
+          "hi": "वर्तमान कीमतों का आँकड़ा नॉमिनल संख्या है। वास्तविक आँकड़ा कीमत-वृद्धि हटाता है।"
+        },
+        "steps": [
+          {
+            "en": "Per capita NNI at current prices, 2025-26 = Rs 2,08,090.",
+            "hi": "वर्तमान कीमतों पर प्रति व्यक्ति NNI, 2025-26 = Rs 2,08,090।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "This is the 2024-25 figure at current prices.",
+              "hi": "यह वर्तमान कीमतों पर 2024-25 का आँकड़ा है।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "This is per capita NNI at 2022-23 prices, not at current prices.",
+              "hi": "यह 2022-23 की कीमतों पर प्रति व्यक्ति NNI है, वर्तमान कीमतों पर नहीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "This is per capita GNI, not per capita NNI.",
+              "hi": "यह प्रति व्यक्ति GNI है, प्रति व्यक्ति NNI नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 50,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.national-income-indicators.growth-per-capita.0009",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.per-capita.per-capita-income",
+          "weight": 1.0
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Real per capita NNI grew 6.8% in 2025-26, while real GDP grew 7.7%. Why is per capita growth lower?",
+        "hi": "वास्तविक प्रति व्यक्ति NNI 2025-26 में 6.8% बढ़ी, जबकि वास्तविक GDP 7.7%। प्रति व्यक्ति वृद्धि कम क्यों है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Population fell",
+            "hi": "जनसंख्या घटी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Prices rose more than output",
+            "hi": "कीमतें उत्पादन से अधिक बढ़ीं"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Output fell",
+            "hi": "उत्पादन घटा"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Population grew by about 0.9%",
+            "hi": "जनसंख्या लगभग 0.9% बढ़ी"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Take the population growth out of the GDP growth.",
+          "hi": "GDP वृद्धि में से जनसंख्या वृद्धि घटाएँ।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Output grew 7.7%. Spread across more people, each person gets 6.8%.",
+          "hi": "उत्पादन 7.7% बढ़ा। अधिक लोगों में बँटने पर हर व्यक्ति को 6.8% मिला।"
+        },
+        "steps": [
+          {
+            "en": "Real per capita growth ≈ real GDP growth - population growth = 7.7 - 0.9 ≈ 6.8.",
+            "hi": "वास्तविक प्रति व्यक्ति वृद्धि ≈ वास्तविक GDP वृद्धि - जनसंख्या वृद्धि = 7.7 - 0.9 ≈ 6.8।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Population grew. It did not fall.",
+              "hi": "जनसंख्या बढ़ी। वह नहीं घटी।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Real figures remove price changes, so prices do not lower real growth.",
+              "hi": "वास्तविक आँकड़े कीमत-बदलाव हटाते हैं, इसलिए कीमतें वास्तविक वृद्धि नहीं घटातीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Real GDP grew 7.7%, so output did not fall.",
+              "hi": "वास्तविक GDP 7.7% बढ़ा, इसलिए उत्पादन नहीं घटा।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 80,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.national-income-indicators.growth-per-capita.0010",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.population-link.population-trap",
+          "weight": 1.0
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "National income rose 5%, but per capita income fell. What must be true?",
+        "hi": "राष्ट्रीय आय 5% बढ़ी, पर प्रति व्यक्ति आय घटी। क्या सही होना चाहिए?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Population fell faster than income",
+            "hi": "जनसंख्या आय से तेज़ घटी"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Prices fell",
+            "hi": "कीमतें घटीं"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Population grew faster than national income",
+            "hi": "जनसंख्या राष्ट्रीय आय से तेज़ बढ़ी"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Income tax rose",
+            "hi": "आयकर बढ़ा"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Divide by heads.",
+          "hi": "लोगों से भाग दें।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Per capita income is income divided by heads. More heads, less for each.",
+          "hi": "प्रति व्यक्ति आय = आय ÷ लोग। लोग अधिक, हर एक का हिस्सा कम।"
+        },
+        "steps": [
+          {
+            "en": "Per capita falls when population grows faster than income.",
+            "hi": "जब जनसंख्या आय से तेज़ बढ़ती है, तो प्रति व्यक्ति आय घटती है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "A falling population would raise per capita income, not lower it.",
+              "hi": "घटती जनसंख्या प्रति व्यक्ति आय बढ़ाती, घटाती नहीं।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Falling prices do not explain a fall in per capita income by themselves.",
+              "hi": "गिरती कीमतें अकेले प्रति व्यक्ति आय में गिरावट नहीं समझातीं।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Income tax does not enter the per capita formula.",
+              "hi": "आयकर प्रति व्यक्ति आय के सूत्र में नहीं आता।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 50,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.national-income-indicators.growth-per-capita.0011",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.population-link.population-trap",
+          "weight": 1.0
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Per capita growth is approximately:",
+        "hi": "प्रति व्यक्ति वृद्धि लगभग है:"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "National income growth minus population growth",
+            "hi": "राष्ट्रीय आय वृद्धि घटाकर जनसंख्या वृद्धि"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "National income growth plus population growth",
+            "hi": "राष्ट्रीय आय वृद्धि और जनसंख्या वृद्धि का योग"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "National income growth divided by population growth",
+            "hi": "राष्ट्रीय आय वृद्धि को जनसंख्या वृद्धि से भाग"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Population growth minus national income growth",
+            "hi": "जनसंख्या वृद्धि घटाकर राष्ट्रीय आय वृद्धि"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Income is shared by more people.",
+          "hi": "आय अधिक लोगों में बँटती है।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Income grows, but more people share it. Take out the growth of people.",
+          "hi": "आय बढ़ती है, पर अधिक लोग उसे बाँटते हैं। लोगों की वृद्धि घटाएँ।"
+        },
+        "steps": [
+          {
+            "en": "Per capita growth ≈ national income growth - population growth.",
+            "hi": "प्रति व्यक्ति वृद्धि ≈ राष्ट्रीय आय वृद्धि - जनसंख्या वृद्धि।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Adding population growth would overstate per capita growth.",
+              "hi": "जनसंख्या वृद्धि जोड़ने से प्रति व्यक्ति वृद्धि अधिक दिखेगी।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Dividing the rates has no basis. The rule subtracts.",
+              "hi": "दरों का भाग कोई आधार नहीं रखता। नियम घटाता है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "This reverses the sign. Population growth is taken out of income growth.",
+              "hi": "यह चिह्न उलट देता है। जनसंख्या वृद्धि आय वृद्धि में से घटाई जाती है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 45,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.national-income-indicators.growth-per-capita.0012",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.population-link.population-trap",
+          "weight": 1.0
+        }
+      ],
+      "depth": 3,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Real GDP growth is 7.7% and real per capita growth is 6.8%. Which statement is true?",
+        "hi": "वास्तविक GDP वृद्धि 7.7% है और वास्तविक प्रति व्यक्ति वृद्धि 6.8%। कौन-सा कथन सही है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Population growth is zero",
+            "hi": "जनसंख्या वृद्धि शून्य है"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Population grew by about 0.9%, so per capita growth is lower",
+            "hi": "जनसंख्या लगभग 0.9% बढ़ी, इसलिए प्रति व्यक्ति वृद्धि कम है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Real per capita growth is higher than real GDP growth",
+            "hi": "वास्तविक प्रति व्यक्ति वृद्धि वास्तविक GDP वृद्धि से अधिक है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Prices fell",
+            "hi": "कीमतें गिरीं"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "b"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Find the gap between the two rates.",
+          "hi": "दोनों दरों के बीच का अंतर निकालें।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The gap between the two numbers is the population growth.",
+          "hi": "दोनों संख्याओं का अंतर जनसंख्या वृद्धि है।"
+        },
+        "steps": [
+          {
+            "en": "7.7 - 6.8 = 0.9, which is the population growth.",
+            "hi": "7.7 - 6.8 = 0.9, जो जनसंख्या वृद्धि है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Zero population growth would make the two growth rates equal.",
+              "hi": "शून्य जनसंख्या वृद्धि से दोनों वृद्धि दरें बराबर होतीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Per capita growth is lower, because population also grew.",
+              "hi": "प्रति व्यक्ति वृद्धि कम है, क्योंकि जनसंख्या भी बढ़ी।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "Real figures remove price changes. Prices do not explain this gap.",
+              "hi": "वास्तविक आँकड़े कीमत-बदलाव हटाते हैं। कीमतें इस अंतर को नहीं समझातीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 60,
+      "difficulty_estimate": "hard",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.national-income-indicators.growth-per-capita.0013",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.development.growth-vs-development",
+          "weight": 1.0
+        }
+      ],
+      "depth": 1,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which statement best separates growth from development?",
+        "hi": "कौन-सा कथन वृद्धि और विकास को सबसे अच्छी तरह अलग करता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Growth and development are the same",
+            "hi": "वृद्धि और विकास एक ही हैं"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Growth is measured by health only",
+            "hi": "वृद्धि केवल स्वास्थ्य से मापी जाती है"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Development is a fall in output",
+            "hi": "विकास उत्पादन में गिरावट है"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Growth is a rise in output; development is a wider rise in living standards",
+            "hi": "वृद्धि उत्पादन में वृद्धि है; विकास जीवन स्तर में व्यापक वृद्धि है"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "d"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Output versus living standards.",
+          "hi": "उत्पादन बनाम जीवन स्तर।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "Output going up is growth. People living better is development.",
+          "hi": "उत्पादन बढ़ना वृद्धि है। लोगों का बेहतर जीना विकास है।"
+        },
+        "steps": [
+          {
+            "en": "Growth is a quantity. Development includes health, education and choices.",
+            "hi": "वृद्धि एक मात्रा है। विकास में स्वास्थ्य, शिक्षा और विकल्प शामिल हैं।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "They differ. Growth is output, and development is living standards.",
+              "hi": "दोनों अलग हैं। वृद्धि उत्पादन है, विकास जीवन स्तर है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Health is part of development, not of growth alone.",
+              "hi": "स्वास्थ्य विकास का हिस्सा है, केवल वृद्धि का नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "Development is not a fall in output. It is a wider rise in living standards.",
+              "hi": "विकास उत्पादन में गिरावट नहीं है। वह जीवन स्तर में व्यापक वृद्धि है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "easy",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.national-income-indicators.growth-per-capita.0014",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.development.growth-vs-development",
+          "weight": 1.0
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "Which index measures development beyond income?",
+        "hi": "आय से आगे विकास मापने वाला सूचकांक कौन-सा है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Human Development Index (HDI)",
+            "hi": "मानव विकास सूचकांक (HDI)"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Consumer Price Index",
+            "hi": "उपभोक्ता मूल्य सूचकांक"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Wholesale Price Index",
+            "hi": "थोक मूल्य सूचकांक"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "Index of Industrial Production",
+            "hi": "औद्योगिक उत्पादन सूचकांक"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "a"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Health, education and choices.",
+          "hi": "स्वास्थ्य, शिक्षा और विकल्प।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The HDI looks at health, education and income together.",
+          "hi": "HDI स्वास्थ्य, शिक्षा और आय तीनों को एक साथ देखता है।"
+        },
+        "steps": [
+          {
+            "en": "Development is measured by indices such as the HDI.",
+            "hi": "विकास HDI जैसे सूचकांकों से मापा जाता है।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "b",
+            "why": {
+              "en": "The CPI measures consumer prices, not living standards.",
+              "hi": "CPI उपभोक्ता कीमतें मापता है, जीवन स्तर नहीं।"
+            }
+          },
+          {
+            "option_id": "c",
+            "why": {
+              "en": "The WPI measures wholesale prices.",
+              "hi": "WPI थोक कीमतें मापता है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "The IIP measures industrial output.",
+              "hi": "IIP औद्योगिक उत्पादन मापता है।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    },
+    {
+      "id": "q.economy.national-income-indicators.growth-per-capita.0015",
+      "type": "mcq_single",
+      "concepts": [
+        {
+          "id": "economy.national-income-indicators.growth-per-capita.development.growth-vs-development",
+          "weight": 1.0
+        }
+      ],
+      "depth": 2,
+      "exam_styles": [
+        "ssc-cgl"
+      ],
+      "stem": {
+        "en": "In the FY2026 classification, the World Bank puts India in which income group?",
+        "hi": "FY2026 वर्गीकरण में विश्व बैंक भारत को किस आय समूह में रखता है?"
+      },
+      "options": [
+        {
+          "id": "a",
+          "text": {
+            "en": "Low income",
+            "hi": "निम्न आय"
+          }
+        },
+        {
+          "id": "b",
+          "text": {
+            "en": "Upper-middle income",
+            "hi": "उच्च-मध्य आय"
+          }
+        },
+        {
+          "id": "c",
+          "text": {
+            "en": "Lower-middle income",
+            "hi": "निम्न-मध्य आय"
+          }
+        },
+        {
+          "id": "d",
+          "text": {
+            "en": "High income",
+            "hi": "उच्च आय"
+          }
+        }
+      ],
+      "answer": {
+        "option_ids": [
+          "c"
+        ]
+      },
+      "hints": [
+        {
+          "en": "Low, lower-middle, upper-middle, high.",
+          "hi": "निम्न, निम्न-मध्य, उच्च-मध्य, उच्च।"
+        }
+      ],
+      "solution": {
+        "feynman": {
+          "en": "The groups depend on GNI per capita: low, lower-middle, upper-middle and high.",
+          "hi": "समूह प्रति व्यक्ति GNI पर निर्भर हैं: निम्न, निम्न-मध्य, उच्च-मध्य और उच्च।"
+        },
+        "steps": [
+          {
+            "en": "India is in the lower-middle income group, FY2026 classification.",
+            "hi": "भारत निम्न-मध्य आय समूह में है, FY2026 वर्गीकरण।"
+          }
+        ],
+        "shortcut": null,
+        "shortcut_fails_when": null,
+        "common_traps": [
+          {
+            "option_id": "a",
+            "why": {
+              "en": "Low income is below India's group.",
+              "hi": "निम्न आय भारत के समूह से नीचे है।"
+            }
+          },
+          {
+            "option_id": "b",
+            "why": {
+              "en": "Upper-middle income is one step above India's group.",
+              "hi": "उच्च-मध्य आय भारत के समूह से एक स्तर ऊपर है।"
+            }
+          },
+          {
+            "option_id": "d",
+            "why": {
+              "en": "High income is a higher group, not India's.",
+              "hi": "उच्च आय ऊँचा समूह है, भारत का नहीं।"
+            }
+          }
+        ]
+      },
+      "ideal_time_s": 40,
+      "difficulty_estimate": "medium",
+      "media": null,
+      "use": [
+        "practice",
+        "lesson"
+      ],
+      "source": "original"
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "Constitution of India, Legislative Department: article text of 32, 226 and 359 [facts.md S1]",
+      "url": "https://legislative.gov.in/constitution-of-india/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "official",
+      "ref": "Supreme Court of India: judgment records and case years [facts.md S3]",
+      "url": "https://www.sci.gov.in/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Indian Kanoon: full text of L. Chandra Kumar (1997) and A. D. M. Jabalpur (1976) [facts.md S4]",
+      "url": "https://indiankanoon.org/",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Fundamental rights in India (cross-check on Article 32 and 226 scope) [facts.md S5]",
+      "url": "https://en.wikipedia.org/wiki/Fundamental_rights_in_India",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Deep Dive for subjects/07-polity/04-fundamental-rights/05-writs-32-226. Facts follow the topic facts.md rows F47601 to F47612. Three lesson checks (cards 07, 16 and 17) point to the question bank; the rest are teaching cards.",
+  "id": "polity.fundamental-rights.writs-32-226:deep_dive",
+  "topic": "polity.fundamental-rights.writs-32-226",
+  "mode": "deep_dive",
+  "estimated_minutes": 18,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "polity.fundamental-rights.writs-32-226.article-32-226.article-32-right-to-remedy",
+    "polity.fundamental-rights.writs-32-226.article-32-226.article-32-suspension-359",
+    "polity.fundamental-rights.writs-32-226.article-32-226.sc-hc-writ-reach",
+    "polity.fundamental-rights.writs-32-226.article-32-226.article-226-high-court-power",
+    "polity.fundamental-rights.writs-32-226.article-32-226.judicial-review-basic-structure",
+    "polity.fundamental-rights.writs-32-226.five-writs.five-writs-list",
+    "polity.fundamental-rights.writs-32-226.five-writs.habeas-corpus",
+    "polity.fundamental-rights.writs-32-226.five-writs.mandamus",
+    "polity.fundamental-rights.writs-32-226.five-writs.prohibition",
+    "polity.fundamental-rights.writs-32-226.five-writs.certiorari",
+    "polity.fundamental-rights.writs-32-226.five-writs.quo-warranto"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Article 32: the right to a remedy",
+        "hi": "अनुच्छेद 32: उपचार का अधिकार"
+      },
+      "subtopic": "polity.fundamental-rights.writs-32-226.article-32-226",
+      "card_ids": [
+        "polity.fundamental-rights.writs-32-226:dd:01",
+        "polity.fundamental-rights.writs-32-226:dd:02",
+        "polity.fundamental-rights.writs-32-226:dd:03",
+        "polity.fundamental-rights.writs-32-226:dd:04"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Article 226 and the wider reach",
+        "hi": "अनुच्छेद 226 और व्यापक पहुँच"
+      },
+      "subtopic": "polity.fundamental-rights.writs-32-226.article-32-226",
+      "card_ids": [
+        "polity.fundamental-rights.writs-32-226:dd:05",
+        "polity.fundamental-rights.writs-32-226:dd:06",
+        "polity.fundamental-rights.writs-32-226:dd:07",
+        "polity.fundamental-rights.writs-32-226:dd:08"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "The five writs",
+        "hi": "पाँच रिट"
+      },
+      "subtopic": "polity.fundamental-rights.writs-32-226.five-writs",
+      "card_ids": [
+        "polity.fundamental-rights.writs-32-226:dd:09",
+        "polity.fundamental-rights.writs-32-226:dd:10",
+        "polity.fundamental-rights.writs-32-226:dd:11",
+        "polity.fundamental-rights.writs-32-226:dd:12",
+        "polity.fundamental-rights.writs-32-226:dd:13",
+        "polity.fundamental-rights.writs-32-226:dd:14",
+        "polity.fundamental-rights.writs-32-226:dd:15",
+        "polity.fundamental-rights.writs-32-226:dd:16",
+        "polity.fundamental-rights.writs-32-226:dd:17",
+        "polity.fundamental-rights.writs-32-226:dd:18"
+      ],
+      "estimated_minutes": 7
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Traps and the Emergency case",
+        "hi": "भ्रम-बिंदु और आपातकाल का मामला"
+      },
+      "subtopic": "polity.fundamental-rights.writs-32-226.five-writs",
+      "card_ids": [
+        "polity.fundamental-rights.writs-32-226:dd:20",
+        "polity.fundamental-rights.writs-32-226:dd:21"
+      ],
+      "estimated_minutes": 3
+    }
+  ],
+  "cards": [
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:01",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.five-writs.five-writs-list"
+      ],
+      "depth": 1,
+      "type": "story",
+      "title": {
+        "en": "Which writ reaches a private person?",
+        "hi": "कौन-सी रिट किसी निजी व्यक्ति तक पहुँचती है?"
+      },
+      "body": {
+        "en": "Five writs hang on one board. Each is a court order that tells a person or an authority what to do or what to stop.\n\nOne of the five reaches a private person: habeas corpus. The other four need a public authority, a court, or a public office.",
+        "hi": "पाँच रिट एक ही बोर्ड पर टँगी हैं। हर एक न्यायालय का आदेश है, जो किसी व्यक्ति या प्राधिकारी को कुछ करने या रोकने को कहता है।\n\nइनमें से एक निजी व्यक्ति तक पहुँचती है: बंदी प्रत्यक्षीकरण (habeas corpus)। बाक़ी चार किसी लोक प्राधिकारी, न्यायालय या लोक पद से जुड़ी हैं।"
+      },
+      "media": "img.fundamental-rights.writs-five-tags"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:02",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.article-32-226.article-32-right-to-remedy"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "Article 32: the right to move the Supreme Court",
+        "hi": "अनुच्छेद 32: सर्वोच्च न्यायालय में जाने का अधिकार"
+      },
+      "body": {
+        "en": "Article 32(1) gives every person the right to move the Supreme Court for enforcement of the rights in Part III.\n\nArticle 32(2) lets the Court issue directions, orders or writs, including the five writs, whichever is appropriate. The Constitution calls this the right to a remedy.",
+        "hi": "अनुच्छेद 32(1) हर व्यक्ति को भाग III के अधिकारों के प्रवर्तन के लिए सर्वोच्च न्यायालय में जाने का अधिकार देता है।\n\nअनुच्छेद 32(2) न्यायालय को निर्देश, आदेश या रिट जारी करने देता है, जिनमें पाँचों रिट शामिल हैं, जो भी उचित हो। संविधान इसे उपचार का अधिकार (right to a remedy) कहता है।"
+      },
+      "media": "img.fundamental-rights.writs-five-cards"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:03",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.article-32-226.article-32-right-to-remedy"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Article 32 is itself a fundamental right",
+        "hi": "अनुच्छेद 32 स्वयं एक मौलिक अधिकार है"
+      },
+      "body": {
+        "en": "Article 32 sits in Part III, so it is a fundamental right. A law that takes it away can be struck down.\n\nArticle 226 is different. It is a power given to a High Court by the Constitution. It is not a fundamental right.",
+        "hi": "अनुच्छेद 32 भाग III में है, इसलिए यह मौलिक अधिकार है। कोई विधि जो इसे छीने, अमान्य घोषित हो सकती है।\n\nअनुच्छेद 226 अलग है। यह संविधान द्वारा उच्च न्यायालय को दी गई शक्ति है। यह मौलिक अधिकार नहीं है।"
+      },
+      "media": "img.fundamental-rights.writs-five-cards"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:04",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.article-32-226.article-32-suspension-359"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Article 32(4): the right cannot be suspended",
+        "hi": "अनुच्छेद 32(4): यह अधिकार निलंबित नहीं होता"
+      },
+      "body": {
+        "en": "Article 32(4) says the right under Article 32 shall not be suspended, except as the Constitution otherwise provides.\n\nArticle 359 is that provision. The 44th Amendment (1978) kept Articles 20 and 21 out of its reach.",
+        "hi": "अनुच्छेद 32(4) कहता है कि अनुच्छेद 32 का अधिकार निलंबित नहीं होगा, सिवाय उन मामलों के जो संविधान में अन्यथा दिए गए हैं।\n\nअनुच्छेद 359 वही अपवाद है। 44वें संशोधन (1978) ने अनुच्छेद 20 और 21 को इसकी पहुँच से बाहर रखा।"
+      },
+      "media": "img.fundamental-rights.writs-locked-door"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:05",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.article-32-226.article-226-high-court-power"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "Article 226: the High Court's power",
+        "hi": "अनुच्छेद 226: उच्च न्यायालय की शक्ति"
+      },
+      "body": {
+        "en": "Article 226(1) lets a High Court issue directions, orders or writs to any person or authority, including a government.\n\nThe purpose can be the enforcement of fundamental rights or any other purpose. Those three words, \"any other purpose\", are the key.",
+        "hi": "अनुच्छेद 226(1) उच्च न्यायालय को किसी भी व्यक्ति या प्राधिकारी, जिसमें सरकार भी शामिल है, को निर्देश, आदेश या रिट जारी करने देता है।\n\nउद्देश्य मौलिक अधिकारों का प्रवर्तन भी हो सकता है और \"किसी अन्य प्रयोजन\" के लिए भी। यही \"किसी अन्य प्रयोजन\" वाले शब्द इसकी कुंजी हैं।"
+      },
+      "media": "img.fundamental-rights.writs-two-columns"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:06",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.article-32-226.article-226-high-court-power",
+        "polity.fundamental-rights.writs-32-226.article-32-226.sc-hc-writ-reach"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Article 226(2): where the cause arises",
+        "hi": "अनुच्छेद 226(2): कारण कहाँ उत्पन्न हुआ"
+      },
+      "body": {
+        "en": "Article 226(2) lets a High Court act when the cause of action arises within its territorial jurisdiction.\n\nThe Supreme Court has no such territorial limit under Article 32. It reaches the whole country.",
+        "hi": "अनुच्छेद 226(2) उच्च न्यायालय को तब कार्य करने देता है जब वाद-हेतु (cause of action) उसके क्षेत्रीय अधिकार-क्षेत्र में उत्पन्न हो।\n\nअनुच्छेद 32 के अंतर्गत सर्वोच्च न्यायालय पर ऐसी क्षेत्रीय सीमा नहीं है। उसकी पहुँच पूरे देश तक है।"
+      },
+      "media": "img.fundamental-rights.writs-two-columns"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:07",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.article-32-226.sc-hc-writ-reach"
+      ],
+      "depth": 2,
+      "type": "question",
+      "question": "q.polity.fundamental-rights.writs-32-226.0001"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:08",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.article-32-226.sc-hc-writ-reach",
+        "polity.fundamental-rights.writs-32-226.article-32-226.article-226-high-court-power",
+        "polity.fundamental-rights.writs-32-226.article-32-226.article-32-right-to-remedy"
+      ],
+      "depth": 2,
+      "type": "summary",
+      "points": [
+        {
+          "en": "Article 32: Supreme Court; only for enforcement of a fundamental right; it is itself a fundamental right.",
+          "hi": "अनुच्छेद 32: सर्वोच्च न्यायालय; केवल मौलिक अधिकार के प्रवर्तन के लिए; यह स्वयं मौलिक अधिकार है।"
+        },
+        {
+          "en": "Article 226: High Court; fundamental rights or any other purpose; a constitutional power, not a fundamental right.",
+          "hi": "अनुच्छेद 226: उच्च न्यायालय; मौलिक अधिकार या किसी अन्य प्रयोजन के लिए; संवैधानिक शक्ति, मौलिक अधिकार नहीं।"
+        },
+        {
+          "en": "So the High Court's writ jurisdiction is wider.",
+          "hi": "इसलिए उच्च न्यायालय का रिट-अधिकार-क्षेत्र व्यापक है।"
+        }
+      ]
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:09",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.article-32-226.judicial-review-basic-structure"
+      ],
+      "depth": 3,
+      "type": "explainer",
+      "title": {
+        "en": "Judicial review is part of the basic structure",
+        "hi": "न्यायिक पुनरावलोकन मूल संरचना का भाग है"
+      },
+      "body": {
+        "en": "In L. Chandra Kumar v Union of India (1997), the Supreme Court held that judicial review by the High Courts under Article 226 and by the Supreme Court under Article 32 is part of the basic structure.\n\nSo a tribunal cannot take that power away.",
+        "hi": "L. Chandra Kumar v Union of India (1997) में सर्वोच्च न्यायालय ने कहा कि अनुच्छेद 226 के अंतर्गत उच्च न्यायालयों और अनुच्छेद 32 के अंतर्गत सर्वोच्च न्यायालय का न्यायिक पुनरावलोकन (judicial review) मूल संरचना का भाग है।\n\nइसलिए कोई अधिकरण (tribunal) यह शक्ति छीन नहीं सकता।"
+      },
+      "media": "img.fundamental-rights.writs-five-cards"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:10",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.five-writs.five-writs-list"
+      ],
+      "depth": 2,
+      "type": "memory_hook",
+      "mnemonic": {
+        "en": "m.polity.fundamental-rights.writs-32-226.five-writs.five-writs-list.1",
+        "hi": "m.polity.fundamental-rights.writs-32-226.five-writs.five-writs-list.2"
+      },
+      "media": "img.fundamental-rights.writs-five-tags"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:11",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.five-writs.habeas-corpus"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "Habeas corpus: \"you shall have the body\"",
+        "hi": "बंदी प्रत्यक्षीकरण: \"शरीर को हाज़िर करो\""
+      },
+      "body": {
+        "en": "Habeas corpus is issued against a person who detains another unlawfully. The court asks for the detained person to be produced.\n\nIt runs against the State and also against a private person. Any person may move the court on the detained person's behalf.",
+        "hi": "बंदी प्रत्यक्षीकरण (habeas corpus) उस व्यक्ति के विरुद्ध जारी होती है जो किसी को अवैध रूप से बंदी बनाए। न्यायालय बंदी को हाज़िर करने को कहता है।\n\nयह राज्य के विरुद्ध भी चलती है और किसी निजी व्यक्ति के विरुद्ध भी। बंदी की ओर से कोई भी व्यक्ति न्यायालय जा सकता है।"
+      },
+      "media": "img.fundamental-rights.writs-cell-door"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:12",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.five-writs.mandamus"
+      ],
+      "depth": 1,
+      "type": "explainer",
+      "title": {
+        "en": "Mandamus: \"we command\"",
+        "hi": "परमादेश: \"हम आदेश देते हैं\""
+      },
+      "body": {
+        "en": "Mandamus orders a public authority to perform a public duty.\n\nIt does not lie against a private individual, against the President or a Governor, or to compel a duty that is purely discretionary.",
+        "hi": "परमादेश (mandamus) किसी लोक प्राधिकारी को लोक कर्तव्य निभाने का आदेश देता है।\n\nयह किसी निजी व्यक्ति के विरुद्ध नहीं चलता, न राष्ट्रपति या राज्यपाल के विरुद्ध, और न ऐसे कर्तव्य के लिए जो पूरी तरह विवेकाधीन हो।"
+      },
+      "media": "img.fundamental-rights.writs-duty-notice"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:13",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.five-writs.prohibition"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Prohibition: \"to forbid\"",
+        "hi": "प्रतिषेध: \"मना करना\""
+      },
+      "body": {
+        "en": "A higher court issues prohibition to a lower court or tribunal. It stops the lower body from exceeding or abusing its jurisdiction.\n\nIt is preventive. It comes before the order is made.",
+        "hi": "उच्च न्यायालय प्रतिषेध (prohibition) निम्न न्यायालय या अधिकरण को जारी करता है। यह उसे अपने अधिकार-क्षेत्र से बाहर जाने या उसका दुरुपयोग करने से रोकता है।\n\nयह निवारक है। यह आदेश बनने से पहले आता है।"
+      },
+      "media": "img.fundamental-rights.writs-locked-door"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:14",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.five-writs.certiorari"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Certiorari: \"to be certified\"",
+        "hi": "उत्प्रेषण: \"प्रमाणित होना\""
+      },
+      "body": {
+        "en": "Certiorari quashes an order already passed by a lower court, tribunal or authority.\n\nThe grounds are want of jurisdiction, an error of law apparent on the face of the record, or a breach of natural justice. It is curative: it comes after the order.",
+        "hi": "उत्प्रेषण (certiorari) किसी निम्न न्यायालय, अधिकरण या प्राधिकारी द्वारा पारित आदेश को रद्द करता है।\n\nआधार हैं: अधिकार-क्षेत्र का अभाव, अभिलेख पर स्पष्ट विधिक त्रुटि, या प्राकृतिक न्याय का उल्लंघन। यह उपचारात्मक है: यह आदेश के बाद आता है।"
+      },
+      "media": "img.fundamental-rights.writs-torn-order"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:15",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.five-writs.quo-warranto"
+      ],
+      "depth": 2,
+      "type": "explainer",
+      "title": {
+        "en": "Quo warranto: \"by what authority\"",
+        "hi": "अधिकार-पृच्छा: \"किस अधिकार से\""
+      },
+      "body": {
+        "en": "Quo warranto asks a person who holds a public office of a substantive character to show the authority under which he holds it.\n\nAny member of the public may seek it.",
+        "hi": "अधिकार-पृच्छा (quo warranto) किसी ऐसे व्यक्ति से पूछती है, जो स्थायी प्रकृति का लोक पद धारण करता है, कि वह किस अधिकार से यह पद रखता है।\n\nजनता का कोई भी सदस्य इसे माँग सकता है।"
+      },
+      "media": "img.fundamental-rights.writs-empty-nameplate"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:16",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.five-writs.habeas-corpus",
+        "polity.fundamental-rights.writs-32-226.five-writs.mandamus"
+      ],
+      "depth": 2,
+      "type": "question",
+      "question": "q.polity.fundamental-rights.writs-32-226.0002"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:17",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.five-writs.prohibition",
+        "polity.fundamental-rights.writs-32-226.five-writs.certiorari"
+      ],
+      "depth": 2,
+      "type": "question",
+      "question": "q.polity.fundamental-rights.writs-32-226.0003"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:18",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.five-writs.five-writs-list",
+        "polity.fundamental-rights.writs-32-226.five-writs.habeas-corpus",
+        "polity.fundamental-rights.writs-32-226.five-writs.mandamus",
+        "polity.fundamental-rights.writs-32-226.five-writs.prohibition",
+        "polity.fundamental-rights.writs-32-226.five-writs.certiorari",
+        "polity.fundamental-rights.writs-32-226.five-writs.quo-warranto"
+      ],
+      "depth": 2,
+      "type": "summary",
+      "points": [
+        {
+          "en": "Habeas corpus: produce the detained person; runs against a private person too.",
+          "hi": "बंदी प्रत्यक्षीकरण: बंदी को हाज़िर करो; निजी व्यक्ति के विरुद्ध भी।"
+        },
+        {
+          "en": "Mandamus: command a public authority to do its public duty; not against a private person, the President or a Governor.",
+          "hi": "परमादेश: लोक प्राधिकारी को लोक कर्तव्य निभाने का आदेश; निजी व्यक्ति, राष्ट्रपति या राज्यपाल के विरुद्ध नहीं।"
+        },
+        {
+          "en": "Prohibition: stop a lower body before it acts beyond jurisdiction. Certiorari: quash an order already passed.",
+          "hi": "प्रतिषेध: निम्न निकाय को अधिकार-क्षेत्र से बाहर जाने से पहले रोकना। उत्प्रेषण: पारित आदेश रद्द करना।"
+        },
+        {
+          "en": "Quo warranto: show by what authority a public office is held.",
+          "hi": "अधिकार-पृच्छा: लोक पद किस अधिकार से धारण है, यह दिखाना।"
+        }
+      ]
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:20",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.article-32-226.judicial-review-basic-structure",
+        "polity.fundamental-rights.writs-32-226.five-writs.habeas-corpus"
+      ],
+      "depth": 3,
+      "type": "explainer",
+      "title": {
+        "en": "The Emergency case, and how it was overruled",
+        "hi": "आपातकाल का मामला, और उसे कैसे पलटा गया"
+      },
+      "body": {
+        "en": "In A. D. M. Jabalpur v Shivakant Shukla (1976), a five judge bench held that a detenu could not ask for habeas corpus during the Emergency.\n\nIn K. S. Puttaswamy v Union of India (2017), a nine judge bench overruled that view. Read it as a lesson in how a wrong judgment can be corrected.",
+        "hi": "A. D. M. Jabalpur v Shivakant Shukla (1976) में पाँच न्यायाधीशों की पीठ ने कहा कि आपातकाल में कोई बंदी बंदी प्रत्यक्षीकरण नहीं माँग सकता।\n\nK. S. Puttaswamy v Union of India (2017) में नौ न्यायाधीशों की पीठ ने इस दृष्टिकोण को पलट दिया। इसे इस बात के उदाहरण के रूप में पढ़ें कि ग़लत निर्णय कैसे सुधरा जा सकता है।"
+      },
+      "media": "img.fundamental-rights.writs-cell-door"
+    },
+    {
+      "id": "polity.fundamental-rights.writs-32-226:dd:21",
+      "concepts": [
+        "polity.fundamental-rights.writs-32-226.five-writs.prohibition",
+        "polity.fundamental-rights.writs-32-226.five-writs.certiorari"
+      ],
+      "depth": 2,
+      "type": "memory_hook",
+      "mnemonic": {
+        "en": "m.polity.fundamental-rights.writs-32-226.five-writs.prohibition.1",
+        "hi": "m.polity.fundamental-rights.writs-32-226.five-writs.prohibition.2"
+      },
+      "media": "img.fundamental-rights.writs-locked-door"
+    }
+  ]
+}

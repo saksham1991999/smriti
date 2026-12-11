@@ -1,0 +1,619 @@
+{
+ "schema": "lesson@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25): percentages, increase and decrease per cent, population growth",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum, percent change, sequential changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/formulas/quant-cheatcode.md section 1.2, not public); fact rows checked by the video pipeline [facts.md S1]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/concepts/quant/tricks.md, not public); fact rows checked by the video pipeline [facts.md S2]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/concepts/quant/index.md section 1.8, not public); fact rows checked by the video pipeline [facts.md S3]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "pyq",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/questions/by-subject/quant.jsonl, past papers 2022 to 2025, not public) [facts.md S4]",
+   "retrieved": "2026-10-06"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand [facts.md S5]",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:lesson-author",
+ "reviewed_by": null,
+ "updated": "2026-11-05",
+ "hi_source": "translation",
+ "notes": "Deep Dive rewritten from the video script (content.json) into card text where a video exists; facts of _shared/facts.md unchanged. Topics 5 to 7 have no video yet and were written from the facts.md rows. Images: video illustrations reused where text-free, the rest generated with Agnes in the same cut-paper style. Hindi written for this file.",
+ "id": "quant.percentage.percentage-basics:deep_dive",
+ "topic": "quant.percentage.percentage-basics",
+ "mode": "deep_dive",
+ "estimated_minutes": 17,
+ "min_depth": 1,
+ "max_depth": 3,
+ "concepts": [
+  "quant.percentage.percentage-basics.meaning.percent-fraction",
+  "quant.percentage.percentage-basics.calculation.percent-of-number",
+  "quant.percentage.percentage-basics.equivalents.fraction-equivalents"
+ ],
+ "bites": [
+  {
+   "id": "bite-1",
+   "title": {
+    "en": "Per hundred",
+    "hi": "प्रति सौ"
+   },
+   "subtopic": "quant.percentage.percentage-basics.meaning",
+   "card_ids": [
+    "quant.percentage.percentage-basics:dd:01",
+    "quant.percentage.percentage-basics:dd:02",
+    "quant.percentage.percentage-basics:dd:03",
+    "quant.percentage.percentage-basics:dd:04",
+    "quant.percentage.percentage-basics:dd:05",
+    "quant.percentage.percentage-basics:dd:06"
+   ],
+   "estimated_minutes": 3
+  },
+  {
+   "id": "bite-2",
+   "title": {
+    "en": "Finding a percent",
+    "hi": "प्रतिशत निकालना"
+   },
+   "subtopic": "quant.percentage.percentage-basics.calculation",
+   "card_ids": [
+    "quant.percentage.percentage-basics:dd:07",
+    "quant.percentage.percentage-basics:dd:08",
+    "quant.percentage.percentage-basics:dd:09",
+    "quant.percentage.percentage-basics:dd:10",
+    "quant.percentage.percentage-basics:dd:11",
+    "quant.percentage.percentage-basics:dd:12",
+    "quant.percentage.percentage-basics:dd:13",
+    "quant.percentage.percentage-basics:dd:14"
+   ],
+   "estimated_minutes": 5
+  },
+  {
+   "id": "bite-3",
+   "title": {
+    "en": "Fractions to know by heart",
+    "hi": "याद रखने योग्य भिन्न"
+   },
+   "subtopic": "quant.percentage.percentage-basics.equivalents",
+   "card_ids": [
+    "quant.percentage.percentage-basics:dd:15",
+    "quant.percentage.percentage-basics:dd:16",
+    "quant.percentage.percentage-basics:dd:17",
+    "quant.percentage.percentage-basics:dd:18",
+    "quant.percentage.percentage-basics:dd:19",
+    "quant.percentage.percentage-basics:dd:20"
+   ],
+   "estimated_minutes": 4
+  },
+  {
+   "id": "bite-4",
+   "title": {
+    "en": "Watch the explainer",
+    "hi": "वीडियो देखिए"
+   },
+   "subtopic": "quant.percentage.percentage-basics.meaning",
+   "card_ids": [
+    "quant.percentage.percentage-basics:dd:21"
+   ],
+   "estimated_minutes": 5
+  }
+ ],
+ "cards": [
+  {
+   "id": "quant.percentage.percentage-basics:dd:01",
+   "type": "story",
+   "concepts": [
+    "quant.percentage.percentage-basics.meaning.percent-fraction"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "A tag with a percent on it",
+    "hi": "प्रतिशत वाली पर्ची"
+   },
+   "body": {
+    "en": "Yaadu sees a price tag with a discount in percent. To read it, he needs one idea: percent means 'out of 100'.\n\nBy the end of this lesson you can find 25% of 40% of 600 in your head.",
+    "hi": "यादु एक मूल्य-पर्ची पर प्रतिशत में छूट देखता है। उसे पढ़ने के लिए एक ही विचार चाहिए: प्रतिशत का अर्थ है '100 में से'।\n\nइस पाठ के अंत तक आप 600 के 40% का 25% मन में निकाल लेंगे।"
+   },
+   "media": "img.percentage.hook-price-tag"
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:02",
+   "type": "explainer",
+   "concepts": [
+    "quant.percentage.percentage-basics.meaning.percent-fraction"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "What percent means",
+    "hi": "प्रतिशत का अर्थ"
+   },
+   "body": {
+    "en": "Percent comes from the Latin per centum, 'by the hundred'. So x% means x out of every 100, that is $\\frac{x}{100}$.\n\nPercent to fraction: divide by 100 and simplify, so $40\\% = \\frac{2}{5}$. Fraction to percent: multiply by 100, so $\\frac{3}{4} \\times 100 = 75\\%$.",
+    "hi": "प्रतिशत (percent) लैटिन per centum से बना है, यानी 'सौ पर'। इसलिए x% का अर्थ है हर 100 में x, अर्थात् $\\frac{x}{100}$।\n\nप्रतिशत से भिन्न (fraction): 100 से भाग देकर सरल करें, इसलिए $40\\% = \\frac{2}{5}$। भिन्न से प्रतिशत: 100 से गुणा करें, इसलिए $\\frac{3}{4} \\times 100 = 75\\%$।"
+   },
+   "media": "img.percentage.celebrate",
+   "highlights": [
+    {
+     "term": {
+      "en": "Percent",
+      "hi": "प्रतिशत"
+     },
+     "definition": {
+      "en": "$x\\% = \\frac{x}{100}$",
+      "hi": "$x\\% = \\frac{x}{100}$"
+     }
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:03",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.percentage-basics.meaning.percent-fraction"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Percent as a fraction",
+    "hi": "भिन्न के रूप में प्रतिशत"
+   },
+   "latex": "x\\% = \\frac{x}{100}",
+   "symbols": [
+    {
+     "symbol": "x",
+     "meaning": {
+      "en": "the percent number",
+      "hi": "प्रतिशत की संख्या"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "x can be any number, including more than 100: $150\\% = 1.5$.",
+    "hi": "x कोई भी संख्या हो सकती है, 100 से अधिक भी: $150\\% = 1.5$।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:04",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-basics.meaning.percent-fraction"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "Find 150% of 40.",
+    "hi": "40 का 150% ज्ञात कीजिए।"
+   },
+   "solution_steps": [
+    {
+     "en": "$150\\% = \\frac{150}{100} = 1.5$.",
+     "hi": "$150\\% = \\frac{150}{100} = 1.5$।"
+    },
+    {
+     "en": "$1.5 \\times 40 = 60$. It is one and a half times the number.",
+     "hi": "$1.5 \\times 40 = 60$। यह संख्या का डेढ़ गुना है।"
+    }
+   ],
+   "answer": {
+    "en": "60",
+    "hi": "60"
+   },
+   "common_trap": {
+    "en": "Thinking a percent can never be above 100.",
+    "hi": "यह सोचना कि प्रतिशत 100 से अधिक नहीं हो सकता।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:05",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.percentage-basics.meaning.percent-fraction"
+   ],
+   "depth": 1,
+   "question": "q.quant.percentage.percentage-basics.0001"
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:06",
+   "type": "summary",
+   "concepts": [
+    "quant.percentage.percentage-basics.meaning.percent-fraction"
+   ],
+   "depth": 1,
+   "points": [
+    {
+     "en": "$x\\% = \\frac{x}{100}$: percent means per hundred.",
+     "hi": "$x\\% = \\frac{x}{100}$: प्रतिशत यानी प्रति सौ।"
+    },
+    {
+     "en": "Percent to fraction: divide by 100. Fraction to percent: multiply by 100.",
+     "hi": "प्रतिशत से भिन्न: 100 से भाग। भिन्न से प्रतिशत: 100 से गुणा।"
+    },
+    {
+     "en": "A percent can exceed 100: 150% of 40 is 60.",
+     "hi": "प्रतिशत 100 से अधिक हो सकता है: 40 का 150% यानी 60।"
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:07",
+   "type": "explainer",
+   "concepts": [
+    "quant.percentage.percentage-basics.calculation.percent-of-number"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Percent of what?",
+    "hi": "किसका प्रतिशत?"
+   },
+   "body": {
+    "en": "Every percent sits on a base. x% of y is $\\frac{x}{100} \\times y$, and a is $\\frac{a}{b} \\times 100$ percent of b.\n\nBefore you calculate, ask: percent of what? Answer options often include the value that a wrong base gives.",
+    "hi": "हर प्रतिशत किसी आधार (base) पर टिका होता है। y का x% यानी $\\frac{x}{100} \\times y$, और a, b का $\\frac{a}{b} \\times 100$ प्रतिशत है।\n\nगणना से पहले पूछें: किसका प्रतिशत? प्रश्नों के विकल्पों में अक्सर गलत आधार से निकला मान होता है।"
+   },
+   "media": "img.percentage.trap-base"
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:08",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.percentage-basics.calculation.percent-of-number"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Percent of a number",
+    "hi": "किसी संख्या का प्रतिशत"
+   },
+   "latex": "x\\% \\text{ of } y = \\frac{x}{100} \\times y, \\qquad \\frac{a}{b} \\times 100 = \\text{percent that } a \\text{ is of } b",
+   "symbols": [
+    {
+     "symbol": "x",
+     "meaning": {
+      "en": "the percent",
+      "hi": "प्रतिशत"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "y",
+     "meaning": {
+      "en": "the base (the whole)",
+      "hi": "आधार (पूरा)"
+     },
+     "unit": null
+    },
+    {
+     "symbol": "a, b",
+     "meaning": {
+      "en": "the part and the base",
+      "hi": "भाग और आधार"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "Swap rule: x% of y and y% of x are equal. Shortcuts: 10% moves the decimal one place left, 5% is half of 10%, 1% is $\\frac{y}{100}$.",
+    "hi": "अदला-बदली: y का x% और x का y% बराबर हैं। आसान तरीके: 10% में दशमलव एक स्थान बाएँ, 5% यानी 10% का आधा, 1% यानी $\\frac{y}{100}$।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:09",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-basics.calculation.percent-of-number"
+   ],
+   "depth": 1,
+   "problem": {
+    "en": "Find 25% of 80, then find what percent 20 is of 80.",
+    "hi": "80 का 25% ज्ञात कीजिए, फिर बताइए 20, 80 का कितना प्रतिशत है।"
+   },
+   "solution_steps": [
+    {
+     "en": "$\\frac{25}{100} \\times 80 = 20$.",
+     "hi": "$\\frac{25}{100} \\times 80 = 20$।"
+    },
+    {
+     "en": "$\\frac{20}{80} \\times 100 = 25\\%$. The two questions undo each other.",
+     "hi": "$\\frac{20}{80} \\times 100 = 25\\%$। दोनों प्रश्न एक-दूसरे को उलटते हैं।"
+    }
+   ],
+   "answer": {
+    "en": "20; 25%",
+    "hi": "20; 25%"
+   },
+   "shortcut": {
+    "en": "10% of 80 is 8, so $25\\% = 8 + 8 + 4 = 20$.",
+    "hi": "80 का 10% यानी 8, इसलिए $25\\% = 8 + 8 + 4 = 20$।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:10",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-basics.calculation.percent-of-number"
+   ],
+   "depth": 2,
+   "problem": {
+    "en": "Find 8% of 50 and 4.5% of 600.",
+    "hi": "50 का 8% और 600 का 4.5% ज्ञात कीजिए।"
+   },
+   "solution_steps": [
+    {
+     "en": "Swap: 8% of 50 is 50% of 8, which is 4.",
+     "hi": "अदला-बदली: 50 का 8% और 8 का 50% बराबर हैं, यानी 4।"
+    },
+    {
+     "en": "$\\frac{4.5}{100} \\times 600 = 4.5 \\times 6 = 27$.",
+     "hi": "$\\frac{4.5}{100} \\times 600 = 4.5 \\times 6 = 27$।"
+    }
+   ],
+   "answer": {
+    "en": "4; 27",
+    "hi": "4; 27"
+   },
+   "shortcut": {
+    "en": "Use the swap whenever one number is a friendly percent like 50 or 25.",
+    "hi": "जब कोई संख्या 50 या 25 जैसा आसान प्रतिशत हो, अदला-बदली करें।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:11",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-basics.calculation.percent-of-number"
+   ],
+   "depth": 3,
+   "problem": {
+    "en": "Find 25% of 40% of 600.",
+    "hi": "600 के 40% का 25% ज्ञात कीजिए।"
+   },
+   "solution_steps": [
+    {
+     "en": "Write each percent as a fraction: $25\\% = \\frac{1}{4}$, $40\\% = \\frac{2}{5}$.",
+     "hi": "हर प्रतिशत को भिन्न लिखें: $25\\% = \\frac{1}{4}$, $40\\% = \\frac{2}{5}$।"
+    },
+    {
+     "en": "$\\frac{1}{4} \\times \\frac{2}{5} \\times 600 = 60$.",
+     "hi": "$\\frac{1}{4} \\times \\frac{2}{5} \\times 600 = 60$।"
+    }
+   ],
+   "answer": {
+    "en": "60",
+    "hi": "60"
+   },
+   "common_trap": {
+    "en": "Adding the percents to 65% of 600. A percent of a percent multiplies.",
+    "hi": "प्रतिशतों को जोड़कर 600 का 65% लेना। प्रतिशत का प्रतिशत गुणा होता है।"
+   },
+   "source": {
+    "kind": "textbook",
+    "ref": "Standard arithmetic: percent of a percent multiplies the fractions; checked by hand [facts.md F008]"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:12",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-basics.calculation.percent-of-number"
+   ],
+   "depth": 3,
+   "problem": {
+    "en": "In a class of 40, 25% are girls and 40% of the girls like maths. What percent of the class likes maths?",
+    "hi": "40 की कक्षा में 25% लड़कियाँ हैं और लड़कियों में से 40% को गणित पसंद है। पूरी कक्षा का कितना प्रतिशत गणित पसंद करता है?"
+   },
+   "solution_steps": [
+    {
+     "en": "Girls $= \\frac{25}{100} \\times 40 = 10$.",
+     "hi": "लड़कियाँ $= \\frac{25}{100} \\times 40 = 10$।"
+    },
+    {
+     "en": "Girls who like maths $= \\frac{40}{100} \\times 10 = 4$.",
+     "hi": "गणित पसंद करने वाली लड़कियाँ $= \\frac{40}{100} \\times 10 = 4$।"
+    },
+    {
+     "en": "$\\frac{4}{40} \\times 100 = 10\\%$ of the class.",
+     "hi": "$\\frac{4}{40} \\times 100 = 10\\%$ कक्षा।"
+    }
+   ],
+   "answer": {
+    "en": "10%",
+    "hi": "10%"
+   },
+   "common_trap": {
+    "en": "Answering 40%: that 40% is of the girls, not of the class.",
+    "hi": "40% उत्तर देना: वह 40% लड़कियों का है, कक्षा का नहीं।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:13",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.percentage-basics.calculation.percent-of-number"
+   ],
+   "depth": 2,
+   "question": "q.quant.percentage.percentage-basics.0006"
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:14",
+   "type": "summary",
+   "concepts": [
+    "quant.percentage.percentage-basics.calculation.percent-of-number"
+   ],
+   "depth": 2,
+   "points": [
+    {
+     "en": "x% of y is $\\frac{x}{100} \\times y$; a is $\\frac{a}{b} \\times 100$ percent of b.",
+     "hi": "y का x% यानी $\\frac{x}{100} \\times y$; a, b का $\\frac{a}{b} \\times 100$ प्रतिशत है।"
+    },
+    {
+     "en": "Swap rule: 8% of 50 and 50% of 8 are both 4.",
+     "hi": "अदला-बदली: 50 का 8% और 8 का 50%, दोनों 4।"
+    },
+    {
+     "en": "Percent of a percent: multiply the fractions.",
+     "hi": "प्रतिशत का प्रतिशत: भिन्नों का गुणा।"
+    },
+    {
+     "en": "Always ask: percent of what?",
+     "hi": "हमेशा पूछें: किसका प्रतिशत?"
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:15",
+   "type": "explainer",
+   "concepts": [
+    "quant.percentage.percentage-basics.equivalents.fraction-equivalents"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "The fraction ladder",
+    "hi": "भिन्नों की सीढ़ी"
+   },
+   "body": {
+    "en": "$\\frac{1}{n}$ as a percent is $\\frac{100}{n}$. So $\\frac{1}{2} = 50\\%$, $\\frac{1}{3} = 33\\frac{1}{3}\\%$, $\\frac{1}{4} = 25\\%$, $\\frac{1}{5} = 20\\%$, $\\frac{1}{6} = 16\\frac{2}{3}\\%$.\n\nThe harder ones: $\\frac{1}{7} = 14\\frac{2}{7}\\%$, $\\frac{1}{8} = 12.5\\%$, $\\frac{1}{9} = 11\\frac{1}{9}\\%$, $\\frac{1}{11} = 9\\frac{1}{11}\\%$, $\\frac{1}{12} = 8\\frac{1}{3}\\%$.",
+    "hi": "$\\frac{1}{n}$ का प्रतिशत $\\frac{100}{n}$ है। इसलिए $\\frac{1}{2} = 50\\%$, $\\frac{1}{3} = 33\\frac{1}{3}\\%$, $\\frac{1}{4} = 25\\%$, $\\frac{1}{5} = 20\\%$, $\\frac{1}{6} = 16\\frac{2}{3}\\%$।\n\nकठिन वाले: $\\frac{1}{7} = 14\\frac{2}{7}\\%$, $\\frac{1}{8} = 12.5\\%$, $\\frac{1}{9} = 11\\frac{1}{9}\\%$, $\\frac{1}{11} = 9\\frac{1}{11}\\%$, $\\frac{1}{12} = 8\\frac{1}{3}\\%$।"
+   },
+   "media": "img.percentage.memory-tower"
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:16",
+   "type": "formula",
+   "concepts": [
+    "quant.percentage.percentage-basics.equivalents.fraction-equivalents"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Unit fraction to percent",
+    "hi": "इकाई भिन्न से प्रतिशत"
+   },
+   "latex": "\\frac{1}{n} = \\frac{100}{n}\\%",
+   "symbols": [
+    {
+     "symbol": "n",
+     "meaning": {
+      "en": "the bottom number of the fraction",
+      "hi": "भिन्न का हर"
+     },
+     "unit": null
+    }
+   ],
+   "conditions": {
+    "en": "Multiples follow: $\\frac{2}{3} = 66\\frac{2}{3}\\%$, $\\frac{3}{4} = 75\\%$.",
+    "hi": "गुणज भी: $\\frac{2}{3} = 66\\frac{2}{3}\\%$, $\\frac{3}{4} = 75\\%$।"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:17",
+   "type": "worked_example",
+   "concepts": [
+    "quant.percentage.percentage-basics.equivalents.fraction-equivalents"
+   ],
+   "depth": 2,
+   "problem": {
+    "en": "Find $66\\frac{2}{3}\\%$ of 120 without long multiplication.",
+    "hi": "बिना लंबे गुणा के 120 का $66\\frac{2}{3}\\%$ ज्ञात कीजिए।"
+   },
+   "solution_steps": [
+    {
+     "en": "$66\\frac{2}{3}\\% = \\frac{2}{3}$.",
+     "hi": "$66\\frac{2}{3}\\% = \\frac{2}{3}$।"
+    },
+    {
+     "en": "$\\frac{2}{3} \\times 120 = 80$.",
+     "hi": "$\\frac{2}{3} \\times 120 = 80$।"
+    }
+   ],
+   "answer": {
+    "en": "80",
+    "hi": "80"
+   }
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:18",
+   "type": "memory_hook",
+   "concepts": [
+    "quant.percentage.percentage-basics.equivalents.fraction-equivalents"
+   ],
+   "depth": 1,
+   "mnemonic": {
+    "en": "m.quant.percentage.percentage-basics.equivalents.fraction-equivalents.1",
+    "hi": "m.quant.percentage.percentage-basics.equivalents.fraction-equivalents.2"
+   },
+   "media": "img.percentage.memory-tower"
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:19",
+   "type": "question",
+   "concepts": [
+    "quant.percentage.percentage-basics.equivalents.fraction-equivalents"
+   ],
+   "depth": 1,
+   "question": "q.quant.percentage.percentage-basics.0011"
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:20",
+   "type": "summary",
+   "concepts": [
+    "quant.percentage.percentage-basics.equivalents.fraction-equivalents"
+   ],
+   "depth": 1,
+   "points": [
+    {
+     "en": "$\\frac{1}{n} = \\frac{100}{n}\\%$.",
+     "hi": "$\\frac{1}{n} = \\frac{100}{n}\\%$।"
+    },
+    {
+     "en": "Double the bottom, halve the percent: $\\frac{1}{3}, \\frac{1}{6}, \\frac{1}{12}$ give $33\\frac{1}{3}\\%, 16\\frac{2}{3}\\%, 8\\frac{1}{3}\\%$.",
+     "hi": "नीचे दोगुना, प्रतिशत आधा: $\\frac{1}{3}, \\frac{1}{6}, \\frac{1}{12}$ से $33\\frac{1}{3}\\%, 16\\frac{2}{3}\\%, 8\\frac{1}{3}\\%$।"
+    },
+    {
+     "en": "$\\frac{1}{7} = 14\\frac{2}{7}\\%$, $\\frac{1}{9} = 11\\frac{1}{9}\\%$, $\\frac{1}{11} = 9\\frac{1}{11}\\%$.",
+     "hi": "$\\frac{1}{7} = 14\\frac{2}{7}\\%$, $\\frac{1}{9} = 11\\frac{1}{9}\\%$, $\\frac{1}{11} = 9\\frac{1}{11}\\%$।"
+    }
+   ]
+  },
+  {
+   "id": "quant.percentage.percentage-basics:dd:21",
+   "type": "video",
+   "concepts": [
+    "quant.percentage.percentage-basics.meaning.percent-fraction",
+    "quant.percentage.percentage-basics.calculation.percent-of-number",
+    "quant.percentage.percentage-basics.equivalents.fraction-equivalents"
+   ],
+   "depth": 1,
+   "title": {
+    "en": "Percentage Basics",
+    "hi": "प्रतिशत के मूल सिद्धांत"
+   },
+   "youtube_id": {
+    "en": "3M4M9uv2vfQ",
+    "hi": "gfsklCW6-LM"
+   },
+   "start_s": 0,
+   "end_s": 306
+  }
+ ]
+}

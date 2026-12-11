@@ -1,0 +1,395 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A: deep dive for census-vs-statutory-towns, written as card text. No facts.md or content.json existed for this topic, so every fact was researched from scratch with two sources per concept (PIB release 145405, IES Arthapedia, Article 243Q and Cantonments Act via Indian Kanoon, DGDE, Pradhan EPW 2013). The 2011 census-town count differs by source (3,784 per PIB; 3,894 in final census data), so cards carry the range. Hindi written for this file.",
+  "id": "gk.miscellaneous-gk.census-vs-statutory-towns:deep_dive",
+  "topic": "gk.miscellaneous-gk.census-vs-statutory-towns",
+  "mode": "deep_dive",
+  "estimated_minutes": 18,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "gk.miscellaneous-gk.census-vs-statutory-towns.town-types.statutory-towns",
+    "gk.miscellaneous-gk.census-vs-statutory-towns.town-types.census-towns",
+    "gk.miscellaneous-gk.census-vs-statutory-towns.town-types.town-contrast",
+    "gk.miscellaneous-gk.census-vs-statutory-towns.municipal-bodies.article-243q",
+    "gk.miscellaneous-gk.census-vs-statutory-towns.municipal-bodies.municipal-corporation",
+    "gk.miscellaneous-gk.census-vs-statutory-towns.municipal-bodies.municipal-council",
+    "gk.miscellaneous-gk.census-vs-statutory-towns.municipal-bodies.nagar-panchayat",
+    "gk.miscellaneous-gk.census-vs-statutory-towns.municipal-bodies.cantonment-board",
+    "gk.miscellaneous-gk.census-vs-statutory-towns.outgrowths.outgrowth",
+    "gk.miscellaneous-gk.census-vs-statutory-towns.2011-surge.census-town-surge",
+    "gk.miscellaneous-gk.census-vs-statutory-towns.2011-surge.label-vagueness"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Two kinds of towns",
+        "hi": "कस्बों के दो प्रकार"
+      },
+      "subtopic": "gk.miscellaneous-gk.census-vs-statutory-towns.town-types",
+      "card_ids": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns:dd:01",
+        "gk.miscellaneous-gk.census-vs-statutory-towns:dd:02",
+        "gk.miscellaneous-gk.census-vs-statutory-towns:dd:03",
+        "gk.miscellaneous-gk.census-vs-statutory-towns:dd:04"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Who runs a statutory town",
+        "hi": "सांविधिक कस्बा कौन चलाता है"
+      },
+      "subtopic": "gk.miscellaneous-gk.census-vs-statutory-towns.municipal-bodies",
+      "card_ids": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns:dd:05",
+        "gk.miscellaneous-gk.census-vs-statutory-towns:dd:06",
+        "gk.miscellaneous-gk.census-vs-statutory-towns:dd:07"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Outgrowths and urban agglomerations",
+        "hi": "विकास क्षेत्र और शहरी समुच्चय"
+      },
+      "subtopic": "gk.miscellaneous-gk.census-vs-statutory-towns.outgrowths",
+      "card_ids": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns:dd:08",
+        "gk.miscellaneous-gk.census-vs-statutory-towns:dd:09"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "The 2011 surge and the vague label",
+        "hi": "2011 का उछाल और अस्पष्ट लेबल"
+      },
+      "subtopic": "gk.miscellaneous-gk.census-vs-statutory-towns.2011-surge",
+      "card_ids": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns:dd:10",
+        "gk.miscellaneous-gk.census-vs-statutory-towns:dd:11",
+        "gk.miscellaneous-gk.census-vs-statutory-towns:dd:12",
+        "gk.miscellaneous-gk.census-vs-statutory-towns:dd:13",
+        "gk.miscellaneous-gk.census-vs-statutory-towns:dd:14"
+      ],
+      "estimated_minutes": 6
+    }
+  ],
+  "cards": [
+    {
+      "id": "gk.miscellaneous-gk.census-vs-statutory-towns:dd:01",
+      "type": "story",
+      "concepts": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns.town-types.census-towns",
+        "gk.miscellaneous-gk.census-vs-statutory-towns.town-types.statutory-towns"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A town that is still a village",
+        "hi": "कस्बा जो आज भी गाँव है"
+      },
+      "body": {
+        "en": "Picture a settlement near a big city: packed houses, shops, workshops, hardly anyone farming. The census calls it a town. Yet the gram panchayat still runs it, exactly like a village. In India, whether a place is a 'town' depends on two different tests: a legal test and a statistical test. This topic is about the gap between the two.",
+        "hi": "एक बड़े शहर के पास बसी एक बसावट सोचिए: टकटकी बाँधते मकान, दुकानें, कारख़ाने-भांति कारख़ाने, खेती करने वाले लगभग कोई नहीं। जनगणना इसे कस्बा कहती है। पर उसे आज भी ग्राम पंचायत चलाती है, बिलकुल गाँव की तरह। भारत में कोई स्थान 'कस्बा' है या नहीं, यह दो अलग परीक्षा पर टिका है: एक क़ानूनी, एक सांख्यिकीय। यह विषय इन्हीं दोनों के बीच के अंतर के बारे में है।"
+      }
+    },
+    {
+      "id": "gk.miscellaneous-gk.census-vs-statutory-towns:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns.town-types.statutory-towns"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Statutory towns: civic status by law",
+        "hi": "सांविधिक कस्बे: क़ानून से मिला नागरिक दर्जा"
+      },
+      "body": {
+        "en": "A statutory town is any place with a municipality, municipal corporation, cantonment board or notified town area committee, declared under a state law. The label comes from civic status, not from population. Census 2011 counted 4,041 statutory towns, up from 3,799 in 2001.",
+        "hi": "सांविधिक कस्बा (Statutory town) वह स्थान है जिसमें नगरपालिका, नगर निगम, कैंटनमेंट बोर्ड या अधिसूचित नगर क्षेत्र समिति हो, और जिसे राज्य के क़ानून से घोषित किया गया हो। यह पहचान आबादी से नहीं, नागरिक दर्जे से आती है। जनगणना 2011 में 4,041 सांविधिक कस्बे गिने गए, जो 2001 के 3,799 से अधिक थे।"
+      },
+      "media": "img.miscellaneous-gk.towns-municipal-hall"
+    },
+    {
+      "id": "gk.miscellaneous-gk.census-vs-statutory-towns:dd:03",
+      "type": "story",
+      "concepts": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns.town-types.census-towns"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The three numbers that make a census town",
+        "hi": "तीन आँकड़े जो जनगणना कस्बा बनाते हैं"
+      },
+      "body": {
+        "en": "Watch one settlement qualify. Its population crosses 5,000. Of the men who work as main workers, at least 75 per cent now earn from non-agricultural pursuits: shops, transport, services. Its density crosses 400 persons per square kilometre. All three hold together, so the census marks it a census town. Its gram panchayat, though, still runs it like a village.",
+        "hi": "एक बसावट को मापदंड पार करते देखिए। उसकी आबादी 5,000 पार करती है। मुख्य कार्यकर्ता पुरुषों में से कम से कम 75 प्रतिशत अब गैर-कृषि कार्यों से कमाते हैं: दुकानें, परिवहन, सेवाएँ। उसका घनत्व 400 प्रति वर्ग किलोमीटर पार करता है। तीनों शर्तें एक साथ पूरी होती हैं, इसलिए जनगणना उसे जनगणना कस्बा (census town) चिह्नित करती है। पर उसकी ग्राम पंचायत फिर भी उसे गाँव की तरह चलाती है।"
+      }
+    },
+    {
+      "id": "gk.miscellaneous-gk.census-vs-statutory-towns:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns.town-types.town-contrast"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Same urban life, two different labels",
+        "hi": "एक जैसा शहरी जीवन, दो अलग लेबल"
+      },
+      "body": {
+        "en": "Both places look urban on the ground. The difference is the basis of the label. A statutory town gets its status from a state law and has a municipal body to run it. A census town gets its label from three statistical criteria and stays under rural governance. Exam questions test exactly this: which test produced the town's status, law or numbers.",
+        "hi": "ज़मीन पर दोनों जगहें शहरी दिखती हैं। अंतर पहचान के आधार का है। सांविधिक कस्बे को दर्जा राज्य के क़ानून से मिलता है और उसका नगरीय निकाय उसे चलाता है। जनगणना कस्बे को पहचान तीन सांख्यिकीय मापदंडों से मिलती है और वह ग्रामीण प्रशासन में ही रहता है। परीक्षा के प्रश्न ठीक यही पूछते हैं: कस्बे का दर्जा क़ानून से आया या आँकड़ों से।"
+      },
+      "media": "img.miscellaneous-gk.towns-dense-lane"
+    },
+    {
+      "id": "gk.miscellaneous-gk.census-vs-statutory-towns:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns.municipal-bodies.article-243q"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Article 243Q: three types of municipalities",
+        "hi": "अनुच्छेद 243Q: नगरपालिकाओं के तीन प्रकार"
+      },
+      "body": {
+        "en": "The 74th Constitutional Amendment (1992) inserted Article 243Q. Every state must constitute a Nagar Panchayat for a transitional area, a Municipal Council for a smaller urban area and a Municipal Corporation for a larger urban area. The Governor fixes which area is which, by public notification, considering population, density, revenue, the share of non-agricultural employment and economic importance.",
+        "hi": "74वें संविधान संशोधन (1992) ने अनुच्छेद 243Q जोड़ा। हर राज्य में संक्रमणकालीन क्षेत्र के लिए नगर पंचायत, छोटे शहरी क्षेत्र के लिए नगरपालिका (Municipal Council) और बड़े शहरी क्षेत्र के लिए नगर निगम (Municipal Corporation) गठित होनी चाहिए। कौन सा क्षेत्र कौन सा है, यह राज्यपाल सार्वजनिक अधिसूचना से तय करते हैं, जिसमें आबादी, घनत्व, राजस्व, गैर-कृषि रोज़गार का हिस्सा और आर्थिक महत्त्व देखा जाता है।"
+      },
+      "media": "img.miscellaneous-gk.towns-civic-trio"
+    },
+    {
+      "id": "gk.miscellaneous-gk.census-vs-statutory-towns:dd:06",
+      "type": "story",
+      "concepts": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns.municipal-bodies.municipal-corporation",
+        "gk.miscellaneous-gk.census-vs-statutory-towns.municipal-bodies.municipal-council",
+        "gk.miscellaneous-gk.census-vs-statutory-towns.municipal-bodies.nagar-panchayat"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "City, town, and the area in between",
+        "hi": "शहर, कस्बा और बीच का क्षेत्र"
+      },
+      "body": {
+        "en": "Three settlements, three bodies. The big city gets a Municipal Corporation, the municipality for a larger urban area; census examples include Vadodara (M Corp.) and Shimla (M Corp.). The town beside it gets a Municipal Council for a smaller urban area, which many states call Nagar Palika Parishad. And at the city's rural edge, an area leaving village life gets a Nagar Panchayat, the municipality for a transitional area.",
+        "hi": "तीन बसावटें, तीन निकाय। बड़े शहर को नगर निगम (Municipal Corporation) मिलता है, जो बड़े शहरी क्षेत्र की नगरपालिका है; जनगणना की मिसालों में वडोदरा (M Corp.) और शिमला (M Corp.) हैं। उसके पास के कस्बे को छोटे शहरी क्षेत्र के लिए नगरपालिका (Municipal Council) मिलती है, जिसे कई राज्य नगर पालिका परिषद् कहते हैं। और शहर के ग्रामीण किनारे पर, गाँव की ज़िंदगी छोड़ रहे क्षेत्र को नगर पंचायत (Nagar Panchayat) मिलती है, जो संक्रमणकालीन क्षेत्र की नगरपालिका है।"
+      }
+    },
+    {
+      "id": "gk.miscellaneous-gk.census-vs-statutory-towns:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns.municipal-bodies.cantonment-board"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Cantonment boards: the civic body under Defence",
+        "hi": "कैंटनमेंट बोर्ड: रक्षा मंत्रालय के अंतर्गत नगरीय निकाय"
+      },
+      "body": {
+        "en": "A cantonment houses both military and civilian residents, and its civic body is the Cantonment Board, set up under the Cantonments Act, 1924. Urban self-governance of cantonments is a Union subject, Entry 3 of the Union List, run through the Directorate General Defence Estates under the Ministry of Defence, not a state government. The census counts cantonment board areas as statutory towns.",
+        "hi": "कैंटनमेंट में सैनिक और आम नागरिक दोनों रहते हैं, और उसका नगरीय निकाय कैंटनमेंट बोर्ड (Cantonment Board) है, जो कैंटनमेंट्स एक्ट, 1924 के तहत बनता है। कैंटनमेंटों का शहरी स्वशासन संघीय विषय है, संघ सूची की प्रविष्टि 3, जो रक्षा मंत्रालय के अंतर्गत Directorate General Defence Estates के माध्यम से चलता है, राज्य सरकार के अंतर्गत नहीं। जनगणना कैंटनमेंट बोर्ड क्षेत्रों को सांविधिक कस्बे गिनती है।"
+      },
+      "media": "img.miscellaneous-gk.towns-cantonment-quarters"
+    },
+    {
+      "id": "gk.miscellaneous-gk.census-vs-statutory-towns:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns.outgrowths.outgrowth"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Outgrowths: the town spilling over its wall",
+        "hi": "विकास क्षेत्र: सीमा से बाहर बहता कस्बा"
+      },
+      "body": {
+        "en": "Growth does not stop at a town's legal boundary. An outgrowth is a continuous urban spread that has come up near a statutory town, outside its statutory limits but within the revenue limits of a village or villages contiguous to the town. The town's municipal body does not run these areas.",
+        "hi": "वृद्धि किसी कस्बे की क़ानूनी सीमा पर नहीं रुकती। आसपास का विकास क्षेत्र (Outgrowth) वह लगातार शहरी फैलाव है जो किसी सांविधिक कस्बे के पास उसकी सांविधिक सीमा के बाहर, पर उससे सटे गाँव या गाँवों की राजस्व सीमा के भीतर बस गया हो। इन क्षेत्रों को कस्बे का नगरीय निकाय नहीं चलाता।"
+      },
+      "media": "img.miscellaneous-gk.towns-outgrowth-colony"
+    },
+    {
+      "id": "gk.miscellaneous-gk.census-vs-statutory-towns:dd:09",
+      "type": "story",
+      "concepts": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns.outgrowths.outgrowth"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "One Urban Agglomeration, counted together",
+        "hi": "एक शहरी समुच्चय, एक साथ गिना गया"
+      },
+      "body": {
+        "en": "The census joins a statutory town with its adjoining outgrowths into one Urban Agglomeration. The point is honest counting: the whole continuous urban spread is measured as one unit, even though the town and its outgrowths sit under different administrations.",
+        "hi": "जनगणना सांविधिक कस्बे और उसके आसपास के विकास क्षेत्रों को मिलाकर एक शहरी समुच्चय (Urban Agglomeration) बनाती है। इसका मक़सद ईमानदार गिनती है: पूरा लगातार शहरी फैलाव एक इकाई के रूप में मापा जाए, भले ही कस्बा और उसके विकास क्षेत्र अलग-अलग प्रशासन में हों।"
+      }
+    },
+    {
+      "id": "gk.miscellaneous-gk.census-vs-statutory-towns:dd:10",
+      "type": "story",
+      "concepts": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns.2011-surge.census-town-surge"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "2011: the census-town jump",
+        "hi": "2011: जनगणना कस्बों की छलाँग"
+      },
+      "body": {
+        "en": "Census 2011 recorded a jump in census towns. They rose from 1,362 in 2001 to about 3,800: PIB gives 3,784 and the final census data 3,894, a rise of more than 2,400. Statutory towns grew far more slowly, from 3,799 to 4,041. Almost all the new urban places that decade were census towns.",
+        "hi": "जनगणना 2011 में जनगणना कस्बों की संख्या बड़ी बढ़ी। वे 2001 के 1,362 से बढ़कर लगभग 3,800 हो गए: PIB के अनुसार 3,784 और अंतिम जनगणना आँकड़ों में 3,894, यानी 2,400 से अधिक की वृद्धि। सांविधिक कस्बे बहुत धीरे बढ़े, 3,799 से 4,041। उस दशक के नए शहरी स्थान लगभग सभी जनगणना कस्बे ही थे।"
+      }
+    },
+    {
+      "id": "gk.miscellaneous-gk.census-vs-statutory-towns:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns.2011-surge.census-town-surge"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Where the surge happened",
+        "hi": "उछाल कहाँ हुआ"
+      },
+      "body": {
+        "en": "The surge was uneven. In 2011 the largest numbers of census towns were in West Bengal (780), Kerala (461), Tamil Nadu (376), Maharashtra (279) and Uttar Pradesh (267). Pradhan (2013) found the new census towns account for about 30 per cent of the decade's urban growth, and in Kerala they drove almost the entire rise in urbanisation. Many new census towns had already met the criteria in 2001, so this was in-situ urbanisation, not a sudden wave of migration.",
+        "hi": "उछाल असमान रहा। 2011 में जनगणना कस्बों की सबसे बड़ी संख्या पश्चिम बंगाल (780), केरल (461), तमिलनाडु (376), महाराष्ट्र (279) और उत्तर प्रदेश (267) में थी। प्रधान (2013) के अनुसार नए जनगणना कस्बे दशक की शहरी वृद्धि में से लगभग 30 प्रतिशत हैं, और केरल में शहरीकरण की लगभग पूरी वृद्धि इन्हीं से हुई। बहुत से नए जनगणना कस्बे 2001 में ही मापदंड पूरे कर चुके थे, इसलिए यह स्थानीय स्तर पर हुआ शहरीकरण (in-situ urbanisation) था, अचानक की प्रवास लहर नहीं।"
+      },
+      "media": "img.miscellaneous-gk.towns-surge-dusk"
+    },
+    {
+      "id": "gk.miscellaneous-gk.census-vs-statutory-towns:dd:12",
+      "type": "story",
+      "concepts": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns.2011-surge.label-vagueness"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "An urban life under a rural body",
+        "hi": "ग्रामीण निकाय के अंतर्गत शहरी ज़िंदगी"
+      },
+      "body": {
+        "en": "The census-town label changes nothing on the ground. The settlement keeps its gram panchayat, so drainage, street lighting and building plans stay outside urban rules. Thousands of people live an urban life without a municipal body to plan it. That is why researchers call the label vague: it marks urban life in the data but leaves governance rural.",
+        "hi": "जनगणना-कस्बा लेबल ज़मीन पर कुछ नहीं बदलता। बसावट की ग्राम पंचायत बनी रहती है, इसलिए जल निकासी, स्ट्रीट लाइट और भवन नियोजन शहरी नियमों से बाहर रहते हैं। हज़ारों लोग ऐसी शहरी ज़िंदगी बिताते हैं जिसकी योजना बनाने वाला कोई नगरीय निकाय नहीं है। इसीलिए शोधकर्ता इस लेबल को अस्पष्ट कहते हैं: यह आँकड़ों में शहरी ज़िंदगी दिखाता है, पर प्रशासन ग्रामीण छोड़ देता है।"
+      }
+    },
+    {
+      "id": "gk.miscellaneous-gk.census-vs-statutory-towns:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns.2011-surge.label-vagueness"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "The 2016 push to convert census towns",
+        "hi": "जनगणना कस्बों को बदलने की 2016 की पहल"
+      },
+      "body": {
+        "en": "In May 2016 the Ministry of Urban Development asked 28 states to convert 3,784 census towns into statutory urban local bodies. The argument: planned development needs a statutory body, and states gain too, because more statutory towns means more central assistance under the 14th Finance Commission guidelines, and 50 per cent of AMRUT fund allocation weightage depends on the number of statutory towns a state has.",
+        "hi": "मई 2016 में शहरी विकास मंत्रालय ने 28 राज्यों से 3,784 जनगणना कस्बों को सांविधिक नगरीय निकायों में बदलने को कहा। तर्क यह था: नियोजित विकास के लिए सांविधिक निकाय चाहिए, और राज्यों को भी फ़ायदा है, क्योंकि सांविधिक कस्बे बढ़ने पर 14वें वित्त आयोग के दिशा-निर्देशों के अनुसार केंद्रीय सहायता बढ़ती है, और AMRUT निधि के बँटवारे में 50 प्रतिशत वज़न राज्य के सांविधिक कस्बों की संख्या पर टिका है।"
+      },
+      "media": "img.miscellaneous-gk.towns-panchayat-services"
+    },
+    {
+      "id": "gk.miscellaneous-gk.census-vs-statutory-towns:dd:14",
+      "type": "summary",
+      "concepts": [
+        "gk.miscellaneous-gk.census-vs-statutory-towns.town-types.statutory-towns",
+        "gk.miscellaneous-gk.census-vs-statutory-towns.town-types.census-towns",
+        "gk.miscellaneous-gk.census-vs-statutory-towns.town-types.town-contrast",
+        "gk.miscellaneous-gk.census-vs-statutory-towns.municipal-bodies.article-243q",
+        "gk.miscellaneous-gk.census-vs-statutory-towns.municipal-bodies.cantonment-board",
+        "gk.miscellaneous-gk.census-vs-statutory-towns.outgrowths.outgrowth",
+        "gk.miscellaneous-gk.census-vs-statutory-towns.2011-surge.census-town-surge",
+        "gk.miscellaneous-gk.census-vs-statutory-towns.2011-surge.label-vagueness"
+      ],
+      "depth": 3,
+      "points": [
+        {
+          "en": "Statutory town: civic status by state law (municipality, corporation, cantonment board, notified town area committee). 4,041 in 2011, up from 3,799.",
+          "hi": "सांविधिक कस्बा: राज्य क़ानून से मिला नागरिक दर्जा (नगरपालिका, निगम, कैंटनमेंट बोर्ड, अधिसूचित नगर क्षेत्र समिति)। 2011 में 4,041, जो 3,799 से अधिक थे।"
+        },
+        {
+          "en": "Census town: three statistical criteria together — 5,000+ population, 75%+ male main workers in non-agricultural pursuits, 400+ persons per sq km. No urban local body.",
+          "hi": "जनगणना कस्बा: तीन सांख्यिकीय मापदंड एक साथ — 5,000+ आबादी, पुरुष मुख्य कार्यकर्ताओं में 75%+ गैर-कृषि, 400+ प्रति वर्ग किलोमीटर। कोई नगरीय निकाय नहीं।"
+        },
+        {
+          "en": "Article 243Q (74th Amendment, 1992): Nagar Panchayat for transitional areas, Municipal Council for smaller urban areas, Municipal Corporation for larger urban areas.",
+          "hi": "अनुच्छेद 243Q (74वाँ संशोधन, 1992): संक्रमणकालीन क्षेत्र के लिए नगर पंचायत, छोटे शहरी क्षेत्र के लिए नगरपालिका, बड़े शहरी क्षेत्र के लिए नगर निगम।"
+        },
+        {
+          "en": "2011 surge: census towns rose from 1,362 (2001) to about 3,800 (3,784 per PIB; 3,894 final data); most in West Bengal, Kerala, Tamil Nadu and Maharashtra; about 30% of the decade's urban growth.",
+          "hi": "2011 का उछाल: जनगणना कस्बे 1,362 (2001) से बढ़कर लगभग 3,800 (PIB के अनुसार 3,784; अंतिम आँकड़ों में 3,894); सबसे अधिक पश्चिम बंगाल, केरल, तमिलनाडु और महाराष्ट्र में; दशक की शहरी वृद्धि का लगभग 30%।"
+        },
+        {
+          "en": "Outgrowths join a statutory town into one Urban Agglomeration. In 2016 states were asked to convert 3,784 census towns into statutory bodies.",
+          "hi": "विकास क्षेत्र मिलकर सांविधिक कस्बे को एक शहरी समुच्चय बनाते हैं। 2016 में राज्यों से 3,784 जनगणना कस्बों को सांविधिक निकाय बनाने को कहा गया।"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "PIB: States asked to convert 3,784 urban areas into statutory Urban Local Bodies (Ministry of Urban Development, 17 May 2016)",
+      "url": "https://pib.gov.in/newsite/PrintRelease.aspx?relid=145405",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "IES Arthapedia (Government of India): Cities and Towns (statutory and census town definitions, three criteria, outgrowths)",
+      "url": "https://ies.gov.in/arthapedia/concept/cities-and-towns",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "IES Arthapedia: Urban (definition of urban area since 1961, statutory and census town categories)",
+      "url": "https://ies.gov.in/arthapedia/concept/urban",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "Constitution of India, Article 243Q: Constitution of Municipalities (via Indian Kanoon)",
+      "url": "https://indiankanoon.org/doc/15169/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "Directorate General Defence Estates, Ministry of Defence: Cantonments (Union subject, Entry 3, Union List)",
+      "url": "https://dgde.gov.in/en/cantonments/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "Cantonments Act, 1924 (via Indian Kanoon)",
+      "url": "https://indiankanoon.org/doc/1991903/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "paper",
+      "ref": "Pradhan, Kanhu Charan (2013): Unacknowledged Urbanisation: The New Census Towns of India, Economic and Political Weekly 48(36), pp. 43-51 (MPRA 41035)",
+      "url": "https://mpra.ub.uni-muenchen.de/41035/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Census town (three criteria; census towns 1,362 in 2001 to 3,894 in 2011, citing Census of India 2011 Provisional Population Totals)",
+      "url": "https://en.wikipedia.org/wiki/Census_town",
+      "retrieved": "2026-11-08"
+    }
+  ]
+}

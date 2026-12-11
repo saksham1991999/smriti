@@ -1,0 +1,516 @@
+{
+  "schema": "lesson@1",
+  "id": "geography.oceanography.eez-law-sea:deep_dive",
+  "topic": "geography.oceanography.eez-law-sea",
+  "mode": "deep_dive",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "UN OLA: UNCLOS overview [facts.md S1]",
+      "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "Territorial Waters, Continental Shelf, EEZ and Other Maritime Zones Act, 1976 [facts.md S2]",
+      "url": "https://www.un.org/depts/los/LEGISLATIONANDTREATIES/PDFFILES/IND_1976_Act.pdf",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NOAA: Exclusive economic zone [facts.md S3]",
+      "url": "https://oceanservice.noaa.gov/facts/eez.html",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Constitution of India: Article 297 [facts.md S4]",
+      "url": "https://www.constitutionofindia.net/articles/article-297-things-of-value-within-territorial-waters-or-continental-shelf-and-resources-of-the-exclusive-economic-zone-to-vest-in-the-union/",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A for 06-eez-law-sea, written from facts.md rows F60301 to F60312 (no content.json exists). Run A has no question, mnemonic or cheat_sheet_ref cards (Run B adds them). No video card: youtube-upload-state.json has no row for this topic folder. Images: five new Agnes requests generated for this topic (zone-section, rock-island, high-seas-ship, law-book, courthouse-sea) and three reused (shelf-fishing, relief-cross-section, nodule-field); none approved. Section numbers 3, 5, 6 and 7 of the 1976 Act come from facts.md S2; section 6 is corroborated by a search snippet, the full Act text was not re-fetched. Rocks rule and dispute forums checked against the UN overview page. Article 297 text and its 1976 amendment checked against constitutionofindia.net.",
+  "estimated_minutes": 22,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.oceanography.eez-law-sea.law-and-zones.convention",
+    "geography.oceanography.eez-law-sea.law-and-zones.territorial-sea",
+    "geography.oceanography.eez-law-sea.law-and-zones.contiguous-zone",
+    "geography.oceanography.eez-law-sea.law-and-zones.eez",
+    "geography.oceanography.eez-law-sea.law-and-zones.eez-freedoms",
+    "geography.oceanography.eez-law-sea.law-and-zones.legal-continental-shelf",
+    "geography.oceanography.eez-law-sea.law-and-zones.shelf-beyond-200",
+    "geography.oceanography.eez-law-sea.law-and-zones.rocks-and-islands",
+    "geography.oceanography.eez-law-sea.india-law.india-1976-act",
+    "geography.oceanography.eez-law-sea.india-law.article-297",
+    "geography.oceanography.eez-law-sea.high-seas-disputes.high-seas",
+    "geography.oceanography.eez-law-sea.high-seas-disputes.dispute-forums"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Four lines from the coast",
+        "hi": "तट से चार रेखाएँ"
+      },
+      "subtopic": "geography.oceanography.eez-law-sea.law-and-zones",
+      "card_ids": [
+        "geography.oceanography.eez-law-sea:dd:01",
+        "geography.oceanography.eez-law-sea:dd:02",
+        "geography.oceanography.eez-law-sea:dd:03",
+        "geography.oceanography.eez-law-sea:dd:04",
+        "geography.oceanography.eez-law-sea:dd:05"
+      ],
+      "estimated_minutes": 7
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Rights inside the 200 miles",
+        "hi": "200 मील के भीतर के अधिकार"
+      },
+      "subtopic": "geography.oceanography.eez-law-sea.law-and-zones",
+      "card_ids": [
+        "geography.oceanography.eez-law-sea:dd:06",
+        "geography.oceanography.eez-law-sea:dd:07",
+        "geography.oceanography.eez-law-sea:dd:08",
+        "geography.oceanography.eez-law-sea:dd:09",
+        "geography.oceanography.eez-law-sea:dd:10",
+        "geography.oceanography.eez-law-sea:dd:11"
+      ],
+      "estimated_minutes": 8
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "India's law and the open sea",
+        "hi": "भारत का कानून और खुला समुद्र"
+      },
+      "subtopic": "geography.oceanography.eez-law-sea.india-law",
+      "card_ids": [
+        "geography.oceanography.eez-law-sea:dd:12",
+        "geography.oceanography.eez-law-sea:dd:13",
+        "geography.oceanography.eez-law-sea:dd:14",
+        "geography.oceanography.eez-law-sea:dd:15",
+        "geography.oceanography.eez-law-sea:dd:16"
+      ],
+      "estimated_minutes": 7
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.convention",
+        "geography.oceanography.eez-law-sea.law-and-zones.territorial-sea",
+        "geography.oceanography.eez-law-sea.law-and-zones.contiguous-zone",
+        "geography.oceanography.eez-law-sea.law-and-zones.eez"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Four lines run out from the coast",
+        "hi": "तट से चार रेखाएँ बाहर की ओर जाती हैं"
+      },
+      "body": {
+        "en": "Every coast has lines drawn out to sea. The first is 12 nautical miles, the second is 24, and the third is 200. Each line gives the coastal state a different set of rights. Past 200 nautical miles, the water is high seas, open to all states. This topic walks outward, line by line.",
+        "hi": "हर तट से समुद्र की ओर रेखाएँ खिंची होती हैं। पहली 12 नॉटिकल मील पर है, दूसरी 24 पर, और तीसरी 200 पर। हर रेखा तटीय राज्य को अलग अधिकार देती है। 200 नॉटिकल मील से परे का पानी खुला सागर है, जो सभी राज्यों के लिए खुला है। यह अध्याय एक-एक रेखा करके बाहर की ओर चलता है।"
+      },
+      "media": "img.oceanography.eez-zone-section",
+      "source": {
+        "kind": "official",
+        "ref": "UN OLA: UNCLOS overview [facts.md S1]",
+        "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.convention"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "One treaty, 320 articles",
+        "hi": "एक संधि, 320 अनुच्छेद"
+      },
+      "body": {
+        "en": "The United Nations Convention on the Law of the Sea (UNCLOS) was opened for signature on 10 December 1982 at Montego Bay. It entered into force on 16 November 1994. It has 320 articles and nine annexes. It covers delimitation (boundaries), environmental control, marine scientific research, economic activity and the settlement of disputes.",
+        "hi": "समुद्री विधि पर संयुक्त राष्ट्र अभिसमय (United Nations Convention on the Law of the Sea, UNCLOS) को 10 दिसंबर 1982 को मॉन्टेगो बे में हस्ताक्षर के लिए खोला गया था। यह 16 नवंबर 1994 को लागू हुआ। इसमें 320 अनुच्छेद और नौ अनुबंध (annexes) हैं। यह सीमांकन, पर्यावरण नियंत्रण, समुद्री वैज्ञानिक अनुसंधान, आर्थिक गतिविधि और विवादों के निपटारे को कवर करता है।"
+      },
+      "media": "img.oceanography.law-book",
+      "source": {
+        "kind": "official",
+        "ref": "UN OLA: UNCLOS overview [facts.md S1]",
+        "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.territorial-sea"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "12 nautical miles: the territorial sea",
+        "hi": "12 नॉटिकल मील: प्रादेशिक सागर"
+      },
+      "body": {
+        "en": "The territorial sea reaches up to 12 nautical miles from the baseline. The coastal state has sovereignty over this water. Foreign ships keep the right of innocent passage through it.",
+        "hi": "प्रादेशिक सागर आधार रेखा (baseline) से 12 नॉटिकल मील तक जा सकता है। इस पानी पर तटीय राज्य की संप्रभुता होती है। विदेशी जहाज़ों को इसमें से निर्दोष मार्ग (innocent passage) का अधिकार रहता है।"
+      },
+      "media": "img.oceanography.eez-zone-section",
+      "source": {
+        "kind": "official",
+        "ref": "UN OLA: UNCLOS overview [facts.md S1]",
+        "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.contiguous-zone"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "24 nautical miles: enforce, do not own",
+        "hi": "24 नॉटिकल मील: लागू करें, स्वामित्व नहीं"
+      },
+      "body": {
+        "en": "The contiguous zone runs to 24 nautical miles from the baseline, just beyond the territorial sea. In it, the coastal state may act on security, immigration, sanitation and customs. It does not own the water there.",
+        "hi": "संलग्न क्षेत्र (contiguous zone) आधार रेखा से 24 नॉटिकल मील तक फैला है, प्रादेशिक सागर से ठीक आगे। इसमें तटीय राज्य सुरक्षा, आप्रवासन (immigration), स्वच्छता और सीमा शुल्क (customs) पर कार्रवाई कर सकता है। वहाँ के पानी का स्वामित्व उसके पास नहीं है।"
+      },
+      "media": "img.oceanography.eez-zone-section",
+      "source": {
+        "kind": "official",
+        "ref": "Territorial Waters, Continental Shelf, EEZ and Other Maritime Zones Act, 1976 [facts.md S2]",
+        "url": "https://www.un.org/depts/los/LEGISLATIONANDTREATIES/PDFFILES/IND_1976_Act.pdf",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:05",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.convention",
+        "geography.oceanography.eez-law-sea.law-and-zones.territorial-sea",
+        "geography.oceanography.eez-law-sea.law-and-zones.contiguous-zone",
+        "geography.oceanography.eez-law-sea.law-and-zones.eez"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "12 nautical miles: territorial sea. Sovereignty. Innocent passage for foreign ships.",
+          "hi": "12 नॉटिकल मील: प्रादेशिक सागर। संप्रभुता। विदेशी जहाज़ों के लिए निर्दोष मार्ग।"
+        },
+        {
+          "en": "24 nautical miles: contiguous zone. Security, immigration, sanitation and customs. No ownership of water.",
+          "hi": "24 नॉटिकल मील: संलग्न क्षेत्र। सुरक्षा, आप्रवासन, स्वच्छता और सीमा शुल्क। पानी पर स्वामित्व नहीं।"
+        },
+        {
+          "en": "200 nautical miles: EEZ. Sovereign rights over resources, not over the water.",
+          "hi": "200 नॉटिकल मील: EEZ। संसाधनों पर संप्रभु अधिकार, पानी पर नहीं।"
+        },
+        {
+          "en": "UNCLOS: 320 articles and nine annexes, in force from 16 November 1994.",
+          "hi": "UNCLOS: 320 अनुच्छेद और नौ अनुबंध, 16 नवंबर 1994 से लागू।"
+        }
+      ],
+      "source": {
+        "kind": "official",
+        "ref": "UN OLA: UNCLOS overview [facts.md S1]",
+        "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:06",
+      "type": "story",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.eez",
+        "geography.oceanography.eez-law-sea.law-and-zones.eez-freedoms"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Resources yes, the sea stays open",
+        "hi": "संसाधन हाँ, सागर खुला रहता है"
+      },
+      "body": {
+        "en": "Inside the 200 nautical mile zone, the coastal state has sovereign rights to explore, exploit, conserve and manage living and non-living resources of the water, the seabed and the subsoil. But the zone is not India's territory, and other ships still sail through it.",
+        "hi": "200 नॉटिकल मील के क्षेत्र के भीतर तटीय राज्य को पानी, समुद्र तल और उसकी उप-सतह (subsoil) के जीवित और निर्जीव संसाधनों की खोज, दोहन, संरक्षण और प्रबंधन के संप्रभु अधिकार हैं। पर यह क्षेत्र भारत का भूभाग नहीं है, और अन्य जहाज़ अब भी इसमें से गुज़रते हैं।"
+      },
+      "media": "img.oceanography.shelf-fishing",
+      "source": {
+        "kind": "official",
+        "ref": "NOAA: Exclusive economic zone [facts.md S3]",
+        "url": "https://oceanservice.noaa.gov/facts/eez.html",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.eez"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "200 nautical miles: what the coast controls",
+        "hi": "200 नॉटिकल मील: तट क्या नियंत्रित करता है"
+      },
+      "body": {
+        "en": "The EEZ reaches 200 nautical miles from the baseline, beyond and next to the territorial sea. The coastal state has sovereign rights over living and non-living resources. It also has jurisdiction over artificial islands, marine scientific research and the protection of the marine environment.",
+        "hi": "EEZ आधार रेखा से 200 नॉटिकल मील तक है, प्रादेशिक सागर से परे और उससे सटा हुआ। तटीय राज्य के पास जीवित और निर्जीव संसाधनों पर संप्रभु अधिकार हैं। उसका कृत्रिम द्वीपों, समुद्री वैज्ञानिक अनुसंधान और समुद्री पर्यावरण की सुरक्षा पर अधिकार क्षेत्र (jurisdiction) भी है।"
+      },
+      "media": "img.oceanography.eez-zone-section",
+      "source": {
+        "kind": "official",
+        "ref": "NOAA: Exclusive economic zone [facts.md S3]",
+        "url": "https://oceanservice.noaa.gov/facts/eez.html",
+        "retrieved": "2026-10-26"
+      }
+    },
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.eez-freedoms"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Freedoms that stay in the zone",
+        "hi": "क्षेत्र में बनी रहने वाली स्वतंत्रताएँ"
+      },
+      "body": {
+        "en": "Other states keep freedom of navigation and overflight in the EEZ. They may also lay submarine cables and pipelines there. So the EEZ is resource rights and jurisdiction, not sovereignty over the water. Students often think it is Indian territory. It is not.",
+        "hi": "EEZ में अन्य राज्यों को नौवहन (navigation) और ऊपर से उड़ान (overflight) की स्वतंत्रता बनी रहती है। वे वहाँ समुद्री केबल और पाइपलाइन भी बिछा सकते हैं। इसलिए EEZ संसाधन-अधिकार और अधिकार क्षेत्र है, पानी पर संप्रभुता नहीं। छात्र अक्सर इसे भारतीय भूभाग मान लेते हैं। वह नहीं है।"
+      },
+      "media": "img.oceanography.high-seas-ship",
+      "source": {
+        "kind": "official",
+        "ref": "UN OLA: UNCLOS overview [facts.md S1]",
+        "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.legal-continental-shelf"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The legal shelf reaches further",
+        "hi": "विधिक मग्न तट और आगे तक जाता है"
+      },
+      "body": {
+        "en": "In law, the continental shelf is the seabed and subsoil that extends naturally from the land. It reaches at least 200 nautical miles from the shore, and further under specified circumstances. This is a legal line. It is not the shallow shelf that ends near 200 metres deep, which is covered in the relief, temperature and salinity topic.",
+        "hi": "विधि में महाद्वीपीय मग्न तट (continental shelf) वह समुद्र तल और उसकी उप-सतह है जो भूमि से स्वाभाविक रूप से आगे फैली है। यह तट से कम से कम 200 नॉटिकल मील तक पहुँचता है, और निश्चित परिस्थितियों में इससे आगे भी। यह एक विधिक सीमा है। यह वह उथला मग्न तट नहीं है जो लगभग 200 मीटर गहराई पर समाप्त होता है; उसकी चर्चा उच्चावच, तापमान और लवणता वाले विषय में है।"
+      },
+      "media": "img.oceanography.relief-cross-section",
+      "source": {
+        "kind": "official",
+        "ref": "UN OLA: UNCLOS overview [facts.md S1]",
+        "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.shelf-beyond-200"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Beyond 200 miles: outer limit and shared revenue",
+        "hi": "200 मील से परे: बाहरी सीमा और साझा राजस्व"
+      },
+      "body": {
+        "en": "Where the shelf runs beyond 200 nautical miles, the Commission on the Limits of the Continental Shelf recommends the outer limit. The coastal state then shares part of the revenue from that outer part of the shelf with the international community.",
+        "hi": "जहाँ मग्न तट 200 नॉटिकल मील से आगे जाता है, वहाँ महाद्वीपीय मग्न तट की सीमा आयोग (Commission on the Limits of the Continental Shelf) बाहरी सीमा की सिफ़ारिश करता है। फिर तटीय राज्य मग्न तट के उस बाहरी भाग के संसाधनों से मिलने वाले राजस्व का हिस्सा अंतरराष्ट्रीय समुदाय के साथ बाँटता है।"
+      },
+      "media": "img.oceanography.relief-cross-section",
+      "source": {
+        "kind": "official",
+        "ref": "UN OLA: UNCLOS overview [facts.md S1]",
+        "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.rocks-and-islands"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Islands get zones, rocks may not",
+        "hi": "द्वीपों को क्षेत्र मिलते हैं, चट्टानों को शायद नहीं"
+      },
+      "body": {
+        "en": "An island gets a territorial sea, an EEZ and a continental shelf, under the same rules as land territory. A rock that cannot sustain human habitation or economic life of its own gets no EEZ and no continental shelf. Test it: can it support people or an economy on its own?",
+        "hi": "द्वीप को भूभाग वाले नियमों के अनुसार प्रादेशिक सागर, EEZ और महाद्वीपीय मग्न तट मिलते हैं। जो चट्टान अपने बल पर मानव-आवास या आर्थिक जीवन नहीं चला सकती, उसे न EEZ मिलता है न महाद्वीपीय मग्न तट। परीक्षण करें: क्या वह अपने बल पर लोगों या अर्थव्यवस्था को सँभाल सकती है?"
+      },
+      "media": "img.oceanography.rock-island",
+      "source": {
+        "kind": "official",
+        "ref": "UN OLA: UNCLOS overview [facts.md S1]",
+        "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.india-law.india-1976-act"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "India's 1976 Act sets the lines",
+        "hi": "भारत का 1976 का अधिनियम रेखाएँ तय करता है"
+      },
+      "body": {
+        "en": "The Territorial Waters, Continental Shelf, Exclusive Economic Zone and Other Maritime Zones Act, 1976 (Act 80 of 1976) sets India's zones. Section 3 fixes the territorial waters at 12 nautical miles. Section 5 fixes the contiguous zone at 24 nautical miles. Section 7 fixes the EEZ at 200 nautical miles. Section 4 gives foreign ships innocent passage. Section 6 defines the continental shelf.",
+        "hi": "प्रादेशिक जल, महाद्वीपीय मग्न तट, अनन्य आर्थिक क्षेत्र और अन्य सामुद्रिक क्षेत्र अधिनियम, 1976 (अधिनियम संख्या 80, 1976) भारत के क्षेत्र तय करता है। धारा 3 प्रादेशिक जल को 12 नॉटिकल मील पर रखती है। धारा 5 संलग्न क्षेत्र को 24 नॉटिकल मील पर रखती है। धारा 7 EEZ को 200 नॉटिकल मील पर रखती है। धारा 4 विदेशी जहाज़ों को निर्दोष मार्ग देती है। धारा 6 महाद्वीपीय मग्न तट को परिभाषित करती है।"
+      },
+      "media": "img.oceanography.law-book",
+      "source": {
+        "kind": "official",
+        "ref": "Territorial Waters, Continental Shelf, EEZ and Other Maritime Zones Act, 1976 [facts.md S2]",
+        "url": "https://www.un.org/depts/los/LEGISLATIONANDTREATIES/PDFFILES/IND_1976_Act.pdf",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.india-law.article-297"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Article 297: what lies under the sea",
+        "hi": "अनुच्छेद 297: सागर के नीचे क्या है"
+      },
+      "body": {
+        "en": "Article 297 of the Constitution of India vests in the Union all lands, minerals and other things of value under the ocean. This covers India's territorial waters, continental shelf and EEZ. Parliament makes the law that sets the limits of those zones. The shelf and the EEZ were added in 1976.",
+        "hi": "भारत के संविधान का अनुच्छेद 297 भारत के प्रादेशिक जल, महाद्वीपीय मग्न तट और EEZ में सागर के नीचे की सभी भूमि, खनिजों और अन्य मूल्यवान वस्तुओं को संघ (Union) में निहित करता है। इन क्षेत्रों की सीमाएँ संसद के बनाए कानून से तय होती हैं। मग्न तट और EEZ 1976 में जोड़े गए।"
+      },
+      "media": "img.oceanography.nodule-field",
+      "source": {
+        "kind": "other",
+        "ref": "Constitution of India: Article 297 [facts.md S4]",
+        "url": "https://www.constitutionofindia.net/articles/article-297-things-of-value-within-territorial-waters-or-continental-shelf-and-resources-of-the-exclusive-economic-zone-to-vest-in-the-union/",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:14",
+      "type": "story",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.high-seas-disputes.high-seas"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Beyond the lines, the sea is shared",
+        "hi": "रेखाओं से परे, सागर साझा है"
+      },
+      "body": {
+        "en": "The high seas lie beyond the national zones. All states are free to use them for navigation, overflight, scientific research and fishing. No single state owns them.",
+        "hi": "खुला समुद्र राष्ट्रीय क्षेत्रों से परे है। सभी राज्य इसका उपयोग नौवहन, उड़ान, वैज्ञानिक अनुसंधान और मत्स्य-पालन के लिए स्वतंत्र रूप से कर सकते हैं। कोई एक राज्य इसका स्वामी नहीं है।"
+      },
+      "media": "img.oceanography.high-seas-ship",
+      "source": {
+        "kind": "official",
+        "ref": "UN OLA: UNCLOS overview [facts.md S1]",
+        "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.high-seas-disputes.dispute-forums"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Where disputes go",
+        "hi": "विवाद कहाँ जाते हैं"
+      },
+      "body": {
+        "en": "Disputes under the Convention go to one of three forums: the International Tribunal for the Law of the Sea, the International Court of Justice, or arbitration. States must settle their disputes by peaceful means.",
+        "hi": "अभिसमय के अंतर्गत विवाद तीन में से किसी एक मंच पर जाते हैं: अंतरराष्ट्रीय समुद्री विधि अधिकरण (International Tribunal for the Law of the Sea, ITLOS), अंतरराष्ट्रीय न्यायालय (International Court of Justice, ICJ), या मध्यस्थता (arbitration)। राज्यों को अपने विवाद शांतिपूर्ण साधनों से सुलझाने होते हैं।"
+      },
+      "media": "img.oceanography.courthouse-sea",
+      "source": {
+        "kind": "official",
+        "ref": "UN OLA: UNCLOS overview [facts.md S1]",
+        "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
+        "retrieved": "2026-11-08"
+      }
+    },
+    {
+      "id": "geography.oceanography.eez-law-sea:dd:16",
+      "type": "summary",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.convention",
+        "geography.oceanography.eez-law-sea.law-and-zones.territorial-sea",
+        "geography.oceanography.eez-law-sea.law-and-zones.contiguous-zone",
+        "geography.oceanography.eez-law-sea.law-and-zones.eez",
+        "geography.oceanography.eez-law-sea.law-and-zones.eez-freedoms",
+        "geography.oceanography.eez-law-sea.law-and-zones.legal-continental-shelf",
+        "geography.oceanography.eez-law-sea.law-and-zones.shelf-beyond-200",
+        "geography.oceanography.eez-law-sea.law-and-zones.rocks-and-islands",
+        "geography.oceanography.eez-law-sea.india-law.india-1976-act",
+        "geography.oceanography.eez-law-sea.india-law.article-297",
+        "geography.oceanography.eez-law-sea.high-seas-disputes.high-seas",
+        "geography.oceanography.eez-law-sea.high-seas-disputes.dispute-forums"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "12, 24 and 200 nautical miles: territorial sea, contiguous zone and EEZ, all from the baseline.",
+          "hi": "12, 24 और 200 नॉटिकल मील: प्रादेशिक सागर, संलग्न क्षेत्र और EEZ, सभी आधार रेखा से।"
+        },
+        {
+          "en": "The EEZ is resource rights and jurisdiction. Other states keep navigation and overflight.",
+          "hi": "EEZ संसाधन-अधिकार और अधिकार क्षेत्र है। अन्य राज्य नौवहन और उड़ान जारी रखते हैं।"
+        },
+        {
+          "en": "The legal shelf is at least 200 nautical miles. Beyond 200, revenue is shared.",
+          "hi": "विधिक मग्न तट कम से कम 200 नॉटिकल मील है। 200 से परे राजस्व साझा होता है।"
+        },
+        {
+          "en": "India: 1976 Act sections 3, 5 and 7. Article 297 vests seabed resources in the Union.",
+          "hi": "भारत: 1976 के अधिनियम की धारा 3, 5 और 7। अनुच्छेद 297 सागर तल के संसाधन संघ में निहित करता है।"
+        },
+        {
+          "en": "Beyond the zones: the high seas. Disputes go to ITLOS, ICJ or arbitration.",
+          "hi": "क्षेत्रों से परे: खुला समुद्र। विवाद ITLOS, ICJ या मध्यस्थता के पास जाते हैं।"
+        }
+      ],
+      "source": {
+        "kind": "official",
+        "ref": "UN OLA: UNCLOS overview [facts.md S1]",
+        "url": "https://www.un.org/depts/los/convention_agreements/convention_overview_convention.htm",
+        "retrieved": "2026-11-08"
+      }
+    }
+  ]
+}

@@ -1,0 +1,933 @@
+{
+  "schema": "media-requests@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Agnes AI (agnes-image-2.1-flash), generated for this topic on 2026-11-08; prompts are in each request brief"
+    }
+  ],
+  "authored_by": "skill:visual-director",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "requests": [
+    {
+      "id": "img.soils-biogeography.five-factors",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Teaches that rock, climate (rain and sun), the slope and plants all act on a soil. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a simple scene of a hillside slope: bare grey rock at the base, a cloud raining on the left, a bright sun at the top right, a small shrub and a tree rooted in a thin brown layer of soil on the slope; one clear focal point, at most five objects, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "bare rock at the base",
+        "rain from a cloud",
+        "sun",
+        "shrub and tree on a thin soil layer",
+        "slope"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A hillside with bare rock at the base, rain from a cloud, a sun above, and a shrub and a tree growing in a thin layer of soil.",
+        "hi": "पहाड़ी ढलान: नीचे नंगी चट्टान, बाईं ओर बादल से बारिश, ऊपर सूरज, और पतली मिट्टी की परत में उगते झाड़ और पेड़।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.soil-types-world:dd:01",
+        "geography.soils-biogeography.soil-types-world:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "05c94ef8ffa1ac6533ef5e8b9ba28d9c62bcb48e9c4c74661eb70c27d76f23ff",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 32450,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.soils-biogeography.profile-stack",
+      "kind": "diagram",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "Shows the soil profile in order from the surface: litter, topsoil, leached layer, clay and iron layer, weathered rock, bedrock. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a clear educational diagram of a soil pit cut-away: horizontal layers from top to bottom: a thin layer of dry leaves, a dark crumbly topsoil layer, a pale grey-white leached layer, a reddish-brown layer where clay and iron collect, a layer of weathered broken rock, and solid bedrock at the base; accurate order, every layer clearly separated, empty space reserved on the left side of each layer for labels; schematic, not to scale, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "layers in order from top to bottom",
+        "leaves on top",
+        "dark topsoil",
+        "pale layer",
+        "reddish layer",
+        "broken rock",
+        "bedrock"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "arrows with text"
+      ],
+      "alt": {
+        "en": "A soil pit cut away, with layers from top to bottom: leaves, dark topsoil, a pale layer, a reddish clay layer, broken rock and bedrock.",
+        "hi": "मिट्टी के गड्ढे का कटा हुआ दृश्य, ऊपर से नीचे परतें: पत्तियाँ, गहरी ऊपरी मिट्टी, पीली परत, लाल-भूरी मृत्तिका परत, टूटी चट्टान और ठोस आधारशैल।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.soil-types-world:dd:04",
+        "geography.soils-biogeography.soil-types-world:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7a514772091393ea1d86231d789b6529d61326c7d071c62cab3f7c0d1ace9a9d",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 81886,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      },
+      "label_anchors": [
+        {
+          "id": "horizon-o",
+          "x": 0.08,
+          "y": 0.12
+        },
+        {
+          "id": "horizon-a",
+          "x": 0.08,
+          "y": 0.27
+        },
+        {
+          "id": "horizon-e",
+          "x": 0.08,
+          "y": 0.42
+        },
+        {
+          "id": "horizon-b",
+          "x": 0.08,
+          "y": 0.57
+        },
+        {
+          "id": "horizon-c",
+          "x": 0.08,
+          "y": 0.71
+        },
+        {
+          "id": "horizon-r",
+          "x": 0.08,
+          "y": 0.87
+        }
+      ]
+    },
+    {
+      "id": "img.soils-biogeography.particle-jars",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows that sand, silt and clay are different sizes, with coarse sand the largest grains. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of three clear glass jars side by side on a wooden table: the first full of large coarse sand grains, the second with medium fine silt, the third with very fine clay powder; grains drawn at clearly different sizes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "three glass jars",
+        "coarse sand grains",
+        "finer silt",
+        "very fine clay powder"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "Three glass jars of soil: coarse sand grains, finer silt, and very fine clay powder.",
+        "hi": "मिट्टी की तीन काँच की बरनियाँ: मोटे बालू के दाने, बारीक गाद, और बहुत बारीक मृत्तिका का चूर्ण।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.soil-types-world:dd:07",
+        "geography.soils-biogeography.soil-types-world:dd:08",
+        "geography.soils-biogeography.soil-types-world:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7a2dffd0cbf8e532bec6f55c40fa8ca050abdcb4bf785f9776309bb546f7cd89",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 88516,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.soils-biogeography.alluvial-plain",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows the northern river plain of alluvial soil, with rice and wheat fields and a farmer with a bullock cart. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a green Indian river plain: a wide river at the front, a narrow strip of fresh soft soil on the bank that is flooded each year, and an older raised terrace further back with rice paddies and wheat fields, a farmer in a cotton kurta beside a bullock cart, a few small village houses, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "river",
+        "rice and wheat fields",
+        "farmer with bullock cart",
+        "village houses"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos"
+      ],
+      "alt": {
+        "en": "A green river plain with rice and wheat fields, a farmer with a bullock cart, and village houses beside a river.",
+        "hi": "हरा नदी का मैदान, धान और गेहूँ के खेत, बैलगाड़ी के साथ किसान, और नदी किनारे गाँव के घर।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.soil-types-world:dd:13",
+        "geography.soils-biogeography.soil-types-world:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "abc628dfd2f9a71998551668740639e490455fc64088288d657a006de766dfef",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 100582,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.soils-biogeography.black-soil-cotton",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows black soil with wide cracks when dry, and cotton plants on it. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a rolling dark black soil plateau with a cotton field in the foreground bearing white cotton bolls, the dry soil split into wide polygon-shaped cracks, a few trees on the horizon, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "dark black soil",
+        "wide cracks in the soil",
+        "cotton plants with white bolls"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos"
+      ],
+      "alt": {
+        "en": "Dark black soil cracked into wide patches, with cotton plants bearing white bolls.",
+        "hi": "गहरी काली मिट्टी, जिसमें चौड़ी दरारें हैं, और सफ़ेद कपास के फल वाले पौधे।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.soil-types-world:dd:16"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "bb1a341a8fe6483e1f441763b4172501a7bf562d967574b1d4fed89d531b2e54",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 72580,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.soils-biogeography.laterite-brick",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows red laterite soil that is cut into building bricks, with tea bushes and rain clouds. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a red laterite hillside after rain: a stack of red building blocks cut from the earth in the foreground, a row of green tea bushes on a slope behind, heavy grey rain clouds at the top, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "red laterite soil",
+        "stack of red building blocks",
+        "tea bushes",
+        "rain clouds"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos"
+      ],
+      "alt": {
+        "en": "Red laterite soil with a stack of red building blocks, tea bushes behind, and rain clouds.",
+        "hi": "लाल लेटराइट मिट्टी पर लाल ईंटों का ढेर, पीछे चाय की झाड़ियाँ और बारिश के बादल।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.soil-types-world:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "56893fc69087992a6a5090cd60fcc58bf5f369a474b666d8eba8faf453c052d7",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 104870,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.soils-biogeography.arid-salt",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows a dry arid plain with a white salt crust, sand dunes and dry shrubs, with a canal in the background. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a dry flat arid plain with pale white salt crust in patches on the ground, sandy dunes in the distance, a few dry shrubs, and a narrow canal with water in the background, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "white salt crust patches",
+        "sand dunes",
+        "dry shrubs",
+        "canal"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos"
+      ],
+      "alt": {
+        "en": "A dry arid plain with white salt crust patches, sand dunes, dry shrubs and a narrow canal.",
+        "hi": "सूखा शुष्क मैदान, जिसमें सफ़ेद नमक की परत के धब्बे, रेत के टीले, सूखी झाड़ियाँ और एक पतली नहर।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.soil-types-world:dd:20",
+        "geography.soils-biogeography.soil-types-world:dd:21"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "bac4a3026f332020ad1da11abf9db2a3bfc791a29e4133ee86445a2bff6bb2d3",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 139368,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.soils-biogeography.eight-samples",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows eight distinct soil heaps on a tray, one per soil type, so students can see the variety of the eight types. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a wide wooden tray holding EXACTLY EIGHT separate small heaps of soil spaced apart, one pair of heaps per row of four: heap 1 pale sandy, heap 2 dark grey-black cracked, heap 3 red, heap 4 yellow-ochre, heap 5 reddish brown crumbly, heap 6 whitish crusted salty, heap 7 very dark spongy peaty, heap 8 rich brown leafy humus; all eight heaps fully visible and clearly separated, count is eight, at most eight heaps, no labels, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated blue and gold palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "eight separate heaps of soil",
+        "different colours and textures"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos"
+      ],
+      "alt": {
+        "en": "Eight heaps of soil on a tray, each a different colour and texture.",
+        "hi": "एक थाली में मिट्टी के आठ ढेर, हर एक का रंग और बनावट अलग।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.soil-types-world:dd:11",
+        "geography.soils-biogeography.soil-types-world:dd:12",
+        "geography.soils-biogeography.soil-types-world:dd:17",
+        "geography.soils-biogeography.soil-types-world:dd:22"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d58ee556cb3aa0cf857b3bd06beaf7905da44f31046fb182f43d52d36316d384",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 76378,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.biomes.biome-overview",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows the four land biome types side by side (forest, grassland, desert, cold plain) so the student sees that each biome is named for its vegetation. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of one wide landscape divided into four zones side by side: dense green broadleaf forest on the left, tall golden grassland with a few scattered trees in the second zone, sandy desert with rolling dunes and one small shrub in the third zone, and a snowy cold plain with low shrubs and grey rocks on the far right. One clear focal point, the four zones read at a glance, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated green, gold, sand and white palette, centred, generous padding. No text, no letters, no numbers, no logos, no people. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "four zones",
+        "dense forest",
+        "grassland with trees",
+        "sand dunes",
+        "snowy plain with shrubs"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "Four landscapes side by side: a dense forest, a golden grassland with a few trees, a sand desert with dunes, and a cold snowy plain with low shrubs.",
+        "hi": "चार भूदृश्य साथ-साथ: घना वन, कुछ पेड़ों वाली सुनहरी घास-भूमि, टीलों वाला रेगिस्तान, और झाड़ियों वाला ठंडा बर्फ़ीला मैदान।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.biomes:dd:01",
+        "geography.soils-biogeography.biomes:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "86e000033bf00b23cac86039c6bbd212a48a18aef1f6ba014a200178c4bc7e1d",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 106474,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.biomes.pond-ecosystem",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows a small pond as an ecosystem: living things and their surroundings in one small unit. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a small round pond in a forest clearing: green reeds at the edge, a frog sitting on a lily pad, a small fish under the water surface, a few smooth stones, and a fallen leaf. One clear focal point, at most five objects, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, fresh green and blue palette with warm orange accents, Indian forest context, centred, generous padding. No text, no letters, no numbers, no logos, no people. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "pond",
+        "reeds",
+        "frog",
+        "fish",
+        "leaf"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A small pond in a forest clearing with reeds, a frog on a lily pad, a fish and a leaf in the water.",
+        "hi": "वन के खुले स्थान में एक छोटा तालाब: सरकंडे, कमल-पत्ते पर मेंढक, पानी में मछली और एक पत्ता।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.biomes:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5a13cafd458985790b4e9358dcf38978243ec69ae3141335082083249e9cce02",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 53446,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.biomes.grassland",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows grassland held open by grazing and fire, with scattered trees and a rain cloud. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of an open grassland plain: tall golden and green grass moving in the wind, a few widely spaced flat-topped trees, a small herd of four grazing deer, one patch of blackened ground from a recent fire at the front edge, and a distant rain cloud on the horizon. One clear focal point, at most six objects, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, gold, green and warm brown palette, Indian savanna context, centred, generous padding. No text, no letters, no numbers, no logos, no people. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "tall grass",
+        "scattered trees",
+        "grazing animals",
+        "burnt patch",
+        "cloud"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "Open grassland with tall grass, a few widely spaced trees, grazing deer-like animals, a burnt patch at the front and a distant cloud.",
+        "hi": "ऊँची घास वाला खुला मैदान, कुछ दूर-दूर पेड़, चरते हुए हिरण जैसे जानवर, सामने जली हुई ज़मीन का टुकड़ा और दूर एक बादल।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.biomes:dd:06",
+        "geography.soils-biogeography.biomes:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "af9b1c7307935fb7e24acc80af20fbd430b51df67d51fcbcc34b70b467e4c5f1",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 130260,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.biomes.desert-steppe",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows a hot desert edge: dunes, dry cracked ground and one thorny shrub. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a hot desert edge: rolling sand dunes in the background, a dry cracked riverbed of pale clay in the foreground, one thorny shrub growing in the sand, and a few small dry grass tufts. A pale sky with a thin band of low cloud far away. One clear focal point, at most five objects, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, sand, ochre and warm orange palette, Thar desert context in Rajasthan, centred, generous padding. No text, no letters, no numbers, no logos, no people. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "sand dunes",
+        "dry cracked ground",
+        "thorny shrub"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A desert edge with sand dunes, a dry cracked clay riverbed, and one thorny shrub.",
+        "hi": "रेगिस्तान का किनारा: रेत के टीले, सूखी दरार वाली मिट्टी की नदी-तली, और एक काँटेदार झाड़ी।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.biomes:dd:08",
+        "geography.soils-biogeography.biomes:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "013b2f294ec2883cf0c9aec953829dc52e09ab3a424027ab8be77e4dafda29bb",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 82018,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.biomes.tundra",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows tundra with no trees: dwarf shrubs, moss, lichen and frozen ground under a low sun. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a cold tundra plain in the far north: low dwarf shrubs, sedge tufts, green and red moss mats, grey lichen on boulders, cracked frozen ground in the foreground, and a low pale sun near the horizon. No trees at all. One clear focal point, at most five objects, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, cool blue, grey and muted green palette with a warm sun accent, centred, generous padding. No text, no letters, no numbers, no logos, no people. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "no trees",
+        "dwarf shrubs",
+        "moss",
+        "lichen",
+        "frozen ground"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A cold tundra with low shrubs, moss, lichen on grey rocks and frozen ground. No trees.",
+        "hi": "ठंडा टुंड्रा: छोटी झाड़ियाँ, काई, धूसर चट्टानों पर लाइकेन और जमी हुई ज़मीन। कोई पेड़ नहीं।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.biomes:dd:09",
+        "geography.soils-biogeography.biomes:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "1703e298ee0a737a126e7f053d10db2f4c51e48722c5df4f4cbb9ca1e0fe2f8b",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 99390,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.biomes.india-rain-bands",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows four Indian forest zones in a rainfall sequence: evergreen under a rain cloud, moist deciduous, dry deciduous with teak, thorn scrub on dry ground. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of one hillside in India showing four forest zones in a row from left to right: a dense evergreen rainforest with tall trees and a rain cloud above it, a moist deciduous forest with green leaves, a dry deciduous forest with teak trees and some brown leaves, and a thorny scrub zone with sparse bushes on dry ground under a clear sky. One clear focal point, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated green, ochre and blue palette, Indian context, centred, generous padding. No text, no letters, no numbers, no logos, no people. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "evergreen forest under rain cloud",
+        "moist deciduous",
+        "dry deciduous with teak",
+        "thorn scrub"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A hillside with four forest zones from left to right: evergreen forest under a rain cloud, moist deciduous, dry deciduous with teak, and thorny scrub on dry ground.",
+        "hi": "पहाड़ी ढलान पर बाएँ से दाएँ चार वन क्षेत्र: बादल तले सदाबहार वन, नम पर्णपाती वन, सागौन वाला शुष्क पर्णपाती वन, और सूखी ज़मीन पर काँटेदार झाड़ी।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.biomes:dd:11",
+        "geography.soils-biogeography.biomes:dd:12",
+        "geography.soils-biogeography.biomes:dd:13",
+        "geography.soils-biogeography.biomes:dd:15"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5c12d9b9090e08a778f137f70e1cc9e38d64fcf710f8d2b291d8f83e19cb2b4b",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 116752,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.biomes.himalaya-altitude",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Shows altitude bands on one Himalayan slope: conifers at the base, birch and rhododendron above, alpine meadow, snow peaks. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a Himalayan mountain slope with four bands from bottom to top: a dark conifer forest of pine and spruce at the base, a band of birch and rhododendron trees with pink flowers in the middle, an alpine grass meadow above, and snow-capped peaks at the top. One clear focal point, at most six objects, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, deep green, blue-white and rose palette, Indian Himalaya context, centred, generous padding. No text, no letters, no numbers, no logos, no people. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "conifer forest at base",
+        "birch and rhododendron",
+        "alpine meadow",
+        "snow peaks"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels"
+      ],
+      "alt": {
+        "en": "A Himalayan slope with conifer forest at the base, birch and pink rhododendron above, an alpine meadow higher, and snowy peaks at the top.",
+        "hi": "हिमालयी ढलान: नीचे शंकुधारी वन, ऊपर भोजपत्र (birch) और गुलाबी बुरांश (rhododendron), उससे ऊपर अल्पाइन घास का मैदान, और सबसे ऊपर बर्फ़ीली चोटियाँ।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.biomes:dd:16",
+        "geography.soils-biogeography.biomes:dd:18",
+        "geography.soils-biogeography.biomes:dd:19"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "bb2170bd9f91ede1e7bf103cb08b5068436471af7bee3f57fe37f532fe0b14e8",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 75928,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.biodiversity-hotspots-world.forest-cleared",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of one wide forest landscape split into two halves: on the left a dense intact green forest with tall layered trees and a clear stream, on the right the same forest cut away to bare pale stumps, fallen logs and a dry ploughed field with one standing dead tree. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of one wide forest landscape split into two halves: on the left a dense intact green forest with tall layered trees and a clear stream, on the right the same forest cut away to bare pale stumps, fallen logs and a dry ploughed field with one standing dead tree. clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, deep green on the left and dry ochre on the right palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, no people, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "intact forest on the left",
+        "clear stream",
+        "stumps on the right",
+        "fallen logs",
+        "one dead standing tree",
+        "dry bare ground"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos"
+      ],
+      "alt": {
+        "en": "The same forest twice: an intact green forest with tall trees and a stream on the left, and on the right the stumps, fallen logs and bare dry ground left after it was cleared.",
+        "hi": "एक ही वन दो रूपों में: बाईं ओर ऊँचे पेड़ों और धारा वाला घना हरा वन, और दाईं ओर कटाई के बाद बचे ठूँठ, गिरे तने और सूखी नंगी ज़मीन।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.biodiversity-hotspots-world:dd:02",
+        "geography.soils-biogeography.biodiversity-hotspots-world:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "107ad2e60d4a12540afdfe19ca1553fb06df3977154552491cfda1b763be86cc",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 131116,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.biodiversity-hotspots-world.endemic-plants",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a close group of four unusual flowering plants on a damp mossy forest floor: a blue bell-shaped flower on a tall spike, a white star-shaped flower, a red tubular flower on a woody shrub, and a large fern, with one fallen mossy log behind them. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a close group of four unusual flowering plants on a damp mossy forest floor: a blue bell-shaped flower on a tall spike, a white star-shaped flower, a red tubular flower on a woody shrub, and a large fern, with one fallen mossy log behind them. clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, fresh green and mossy brown palette with blue, white and red flower accents, Indian context, no text, no letters, no numbers, no logos, no people, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "four different flowering plants",
+        "blue bell flower on a spike",
+        "white star flower",
+        "red tubular flower",
+        "large fern",
+        "mossy log"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos"
+      ],
+      "alt": {
+        "en": "Four different flowering plants growing together on a mossy forest floor: a blue bell-shaped flower, a white star-shaped flower, a red tubular flower and a large fern, beside a mossy log.",
+        "hi": "काई वाली वन-भूमि पर साथ उगते चार अलग फूलों वाले पौधे: नीला घंटी-आकार का फूल, सफ़ेद तारा-आकार का फूल, लाल नलीदार फूल और एक बड़ा फ़र्न, पास में काई लगा तना।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.biodiversity-hotspots-world:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d34d951a951d8f8160ae8df7f0db47976d25928824458a2f0cd0f9fba12ea0fa",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 88224,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.biodiversity-hotspots-world.india-four-hotspots",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of one wide landscape divided into four zones side by side: snow-capped Himalayan peaks above a conifer forest with pink rhododendron, north-eastern bamboo-covered hills with broadleaf trees and mist, the Western Ghats escarpment with dense evergreen forest under a monsoon cloud, and a low island where rainforest meets a turquoise lagoon and a coral reef. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of one wide landscape divided into four zones side by side: snow-capped Himalayan peaks above a conifer forest with pink rhododendron, north-eastern bamboo-covered hills with broadleaf trees and mist, the Western Ghats escarpment with dense evergreen forest under a monsoon cloud, and a low island where rainforest meets a turquoise lagoon and a coral reef. clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, deep green, blue-white and turquoise palette with rose accents, Indian context, no text, no letters, no numbers, no logos, no people, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "four zones",
+        "snow peaks with conifers and rhododendron",
+        "bamboo hills in mist",
+        "Western Ghats escarpment under cloud",
+        "island with lagoon and coral reef"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos"
+      ],
+      "alt": {
+        "en": "Four zones side by side: snowy Himalayan peaks above conifers and pink rhododendron, misty bamboo-covered north-eastern hills, the forested Western Ghats escarpment under a monsoon cloud, and a low island where rainforest meets a turquoise lagoon and a coral reef.",
+        "hi": "चार क्षेत्र साथ-साथ: बर्फ़ीली हिमालयी चोटियाँ, नीचे शंकुधारी वन और गुलाबी बुरांश; धुंध में बाँस वाली उत्तर-पूर्वी पहाड़ियाँ; मानसूनी बादल तले वन से ढका पश्चिमी घाट; और नीचा द्वीप जहाँ वर्षा-वन फ़िरोज़ी लैगून और प्रवाल भित्ति से मिलता है।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.biodiversity-hotspots-world:dd:07",
+        "geography.soils-biogeography.biodiversity-hotspots-world:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "b8a4f6dfb2ff18ad28d13117dffa72485774cee5947d629e7c98e97a47aef513",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 119344,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.biodiversity-hotspots-world.in-situ-park",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a quiet Indian national park: tall sal trees, a small herd of spotted deer in the foreground, a tiger partly hidden in tall grass further back, a clear stream and a fallen log, with no road and no fence. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a quiet Indian national park: tall sal trees, a small herd of spotted deer in the foreground, a tiger partly hidden in tall grass further back, a clear stream and a fallen log, with no road and no fence. clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, deep green and warm brown palette with gold accents, Indian context, no text, no letters, no numbers, no logos, no people, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "tall sal trees",
+        "spotted deer herd",
+        "tiger in tall grass",
+        "clear stream",
+        "fallen log",
+        "no fence"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos"
+      ],
+      "alt": {
+        "en": "A quiet Indian national park: tall sal trees, a small herd of spotted deer beside a stream and a fallen log, and a tiger partly hidden in the tall grass behind them.",
+        "hi": "शांत भारतीय राष्ट्रीय उद्यान: ऊँचे साल के पेड़, धारा और गिरे तने के पास चीतलों का छोटा झुंड, और उनके पीछे ऊँची घास में आधा छिपा बाघ।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.biodiversity-hotspots-world:dd:11",
+        "geography.soils-biogeography.biodiversity-hotspots-world:dd:15",
+        "geography.soils-biogeography.biodiversity-hotspots-world:dd:16"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "6c5ac6a25ccfcc0bcbeff6951894a63bc1099e8fae171f55458fb8164b461f5f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 137308,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.biodiversity-hotspots-world.ex-situ-seed-bank",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a seed bank room: metal shelves holding rows of clear glass jars filled with seeds of different colours and sizes, a wooden work table in front with a small pile of seeds and a cloth bag, and a large window showing a botanical garden greenhouse with potted plants. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a seed bank room: metal shelves holding rows of clear glass jars filled with seeds of different colours and sizes, a wooden work table in front with a small pile of seeds and a cloth bag, and a large window showing a botanical garden greenhouse with potted plants. clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, cool grey, glass and pale green palette with warm wood accents, Indian context, no text, no letters, no numbers, no logos, no people, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "shelves of glass jars of seed",
+        "seeds of different colours",
+        "wooden work table",
+        "cloth bag",
+        "greenhouse with potted plants behind the window"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos"
+      ],
+      "alt": {
+        "en": "A seed bank room: shelves of clear glass jars filled with seeds of many colours, a wooden table with a pile of seeds and a cloth bag, and a greenhouse of potted plants visible through the window.",
+        "hi": "बीज बैंक का कमरा: काँच की बरनियों में भरे कई रंगों के बीज, लकड़ी की मेज़ पर बीजों का ढेर और कपड़े की थैली, और खिड़की से दिखता गमलों वाला ग्रीनहाउस।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.biodiversity-hotspots-world:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "8e79883e33a0ffae4e8ea7fde7e43646bbc097675e221668d6d67700cb009182",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 117156,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.biodiversity-hotspots-world.reserve-corridor",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of two separate forest patches joined by one narrow strip of trees that crosses open farmland, a small village with a few houses and small fields on one side, and two spotted deer walking along the strip of trees. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of two separate forest patches joined by one narrow strip of trees that crosses open farmland, a small village with a few houses and small fields on one side, and two spotted deer walking along the strip of trees. clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, green corridor and golden farmland palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, no people, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "two forest patches",
+        "narrow tree corridor across open land",
+        "small village",
+        "small fields",
+        "two deer on the corridor"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos"
+      ],
+      "alt": {
+        "en": "Two separate patches of forest joined by one narrow strip of trees crossing open farmland, with a small village and its fields on one side and two deer walking along the strip.",
+        "hi": "खुले खेतों के बीच पेड़ों की एक पतली पट्टी से जुड़े जंगल के दो अलग टुकड़े, एक ओर छोटा गाँव और उसके खेत, और पट्टी पर चलते दो हिरण।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.biodiversity-hotspots-world:dd:17"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "91b86f02d71f675161576574314a1a59936c0c2931e30258578b12adceebecae",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 55810,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.biodiversity-hotspots-world.biosphere-hill-village",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a forested hill seen from the side: a dense protected forest on the crown, a ring of small farm fields and a small village with a few houses lower down, a small research hut with a solar panel near the fields, and a stream running through the valley. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration of a forested hill seen from the side: a dense protected forest on the crown, a ring of small farm fields and a small village with a few houses lower down, a small research hut with a solar panel near the fields, and a stream running through the valley. clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, deep forest green, terracotta and blue palette with warm orange accents, Indian context, no text, no letters, no numbers, no logos, no people, high detail, centred, generous padding. Avoid: text, watermark, logo, signature, letters, numbers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "dense forest on the crown",
+        "ring of farm fields",
+        "small village",
+        "research hut with a solar panel",
+        "stream in the valley"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "labels",
+        "logos"
+      ],
+      "alt": {
+        "en": "A forested hill: dense protected forest on the crown, a ring of small farm fields and a small village below it, a small research hut with a solar panel, and a stream in the valley.",
+        "hi": "वन से ढकी पहाड़ी: शिखर पर घना संरक्षित वन, उसके नीचे छोटे खेतों की पट्टी और छोटा गाँव, सोलर पैनल वाली एक छोटी शोध-कुटी, और घाटी में बहती धारा।"
+      },
+      "used_by": [
+        "geography.soils-biogeography.biodiversity-hotspots-world:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c7f6b470baef7413af04577eb45e4c9e42e414e0abce2278600437be54c337dd",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 63270,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    }
+  ]
+}

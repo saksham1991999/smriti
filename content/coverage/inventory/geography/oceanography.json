@@ -1,0 +1,856 @@
+{
+  "schema": "inventory@1",
+  "chapter": "geography.oceanography",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Britannica: Continental shelf [facts.md S1]",
+      "url": "https://www.britannica.com/science/continental-shelf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Abyssal plain [facts.md S2]",
+      "url": "https://www.britannica.com/science/abyssal-plain",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Mariana Trench [facts.md S3]",
+      "url": "https://www.britannica.com/place/Mariana-Trench",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Seawater [facts.md S4]",
+      "url": "https://www.britannica.com/science/seawater",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Seawater, temperature distribution [facts.md S5]",
+      "url": "https://www.britannica.com/science/seawater/Temperature-distribution",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "HELCOM: Salinity in the Baltic [facts.md S6]",
+      "url": "https://archive.iwlearn.net/helcom.fi/environment2/nature/en_GB/salinity/index.html",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Britannica: Ocean current [facts.md S1]",
+      "url": "https://www.britannica.com/science/ocean-current",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "NOAA: Ocean currents facts [facts.md S2]",
+      "url": "https://oceanservice.noaa.gov/facts/current.html",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "NOAA: Tidal variations [facts.md S3]",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides06_variations.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "NOAA: Types of tidal cycles [facts.md S4]",
+      "url": "https://oceanservice.noaa.gov/education/tutorial_tides/tides07_cycles.html",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "NOAA: Tides [facts.md S5]",
+      "url": "https://oceanservice.noaa.gov/facts/tides.html",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Tidal bore [facts.md S6]",
+      "url": "https://en.wikipedia.org/wiki/Tidal_bore",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Qiantang River [facts.md S7]",
+      "url": "https://en.wikipedia.org/wiki/Qiantang_River",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:syllabus-mapper",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "One item per fact row of the topic facts.md: 01-ocean-relief-salinity (F59801 to F59812), 02-currents-tides (F59901 to F59912, Run B) and 03-coral-reefs (F60001 to F60012, Run B). F59905 is kept as an item but marked unverified, and it is not used in new cards.",
+  "items": [
+    {
+      "id": "ocean-relief-salinity-f59801",
+      "kind": "list",
+      "title": "Four relief divisions of the ocean floor: shelf, slope, deep floor (rise and abyssal plain), trenches and deeps.",
+      "source_ref": "subjects/06-geography/04-oceanography/01-ocean-relief-salinity/facts.md F59801",
+      "concepts": [
+        "geography.oceanography.ocean-relief-salinity.ocean-floor-relief.four-divisions"
+      ]
+    },
+    {
+      "id": "ocean-relief-salinity-f59802",
+      "kind": "fact",
+      "title": "Continental shelves cover about 8 per cent of the ocean area; average width about 65 km; widest off Siberia, about 1,500 km.",
+      "source_ref": "subjects/06-geography/04-oceanography/01-ocean-relief-salinity/facts.md F59802",
+      "concepts": [
+        "geography.oceanography.ocean-relief-salinity.ocean-floor-relief.shelf-area"
+      ]
+    },
+    {
+      "id": "ocean-relief-salinity-f59803",
+      "kind": "fact",
+      "title": "Why the shelf matters: light, nutrients and fisheries; petroleum, natural gas, sulfur, sand, gravel, shell carbonate.",
+      "source_ref": "subjects/06-geography/04-oceanography/01-ocean-relief-salinity/facts.md F59803",
+      "concepts": [
+        "geography.oceanography.ocean-relief-salinity.ocean-floor-relief.shelf-economics"
+      ]
+    },
+    {
+      "id": "ocean-relief-salinity-f59804",
+      "kind": "fact",
+      "title": "Continental slope falls steeply from the shelf break and merges into the continental rise at about 4,000 to 5,000 m.",
+      "source_ref": "subjects/06-geography/04-oceanography/01-ocean-relief-salinity/facts.md F59804",
+      "concepts": [
+        "geography.oceanography.ocean-relief-salinity.ocean-floor-relief.slope-and-rise"
+      ]
+    },
+    {
+      "id": "ocean-relief-salinity-f59805",
+      "kind": "definition",
+      "title": "Abyssal plain: flat deep seafloor at 3,000 to 6,000 m; largest in the Atlantic, rarest in the Pacific.",
+      "source_ref": "subjects/06-geography/04-oceanography/01-ocean-relief-salinity/facts.md F59805",
+      "concepts": [
+        "geography.oceanography.ocean-relief-salinity.ocean-floor-relief.abyssal-plain"
+      ]
+    },
+    {
+      "id": "ocean-relief-salinity-f59806",
+      "kind": "fact",
+      "title": "Trenches form by subduction; Mariana Trench holds Challenger Deep, sounded at 10,935 m.",
+      "source_ref": "subjects/06-geography/04-oceanography/01-ocean-relief-salinity/facts.md F59806",
+      "concepts": [
+        "geography.oceanography.ocean-relief-salinity.ocean-floor-relief.trenches"
+      ]
+    },
+    {
+      "id": "ocean-relief-salinity-f59807",
+      "kind": "definition",
+      "title": "Salinity: mass of dissolved salt in 1 kg of seawater, in parts per thousand; open ocean 34 to 37, working average 35.",
+      "source_ref": "subjects/06-geography/04-oceanography/01-ocean-relief-salinity/facts.md F59807",
+      "concepts": [
+        "geography.oceanography.ocean-relief-salinity.salinity.definition"
+      ]
+    },
+    {
+      "id": "ocean-relief-salinity-f59808",
+      "kind": "fact",
+      "title": "Salinity changes with added or removed water: evaporation raises it; precipitation, river inflow and melting ice lower it.",
+      "source_ref": "subjects/06-geography/04-oceanography/01-ocean-relief-salinity/facts.md F59808",
+      "concepts": [
+        "geography.oceanography.ocean-relief-salinity.salinity.gain-and-loss"
+      ]
+    },
+    {
+      "id": "ocean-relief-salinity-f59809",
+      "kind": "fact",
+      "title": "Open ocean salinity highest at 20 to 30 degrees latitude; lower at the equator and poles.",
+      "source_ref": "subjects/06-geography/04-oceanography/01-ocean-relief-salinity/facts.md F59809",
+      "concepts": [
+        "geography.oceanography.ocean-relief-salinity.salinity.latitude-pattern"
+      ]
+    },
+    {
+      "id": "ocean-relief-salinity-f59810",
+      "kind": "fact",
+      "title": "Baltic lowest salinity (about 1 to 2 ppt in the north); Red Sea about 40 ppt, highest of the open seas.",
+      "source_ref": "subjects/06-geography/04-oceanography/01-ocean-relief-salinity/facts.md F59810",
+      "concepts": [
+        "geography.oceanography.ocean-relief-salinity.salinity.sea-extremes"
+      ]
+    },
+    {
+      "id": "ocean-relief-salinity-f59811",
+      "kind": "fact",
+      "title": "Surface temperature follows latitude: about 30 C in the tropics; seasonal range 1 to 2 C tropics, about 8 C midlatitudes.",
+      "source_ref": "subjects/06-geography/04-oceanography/01-ocean-relief-salinity/facts.md F59811",
+      "concepts": [
+        "geography.oceanography.ocean-relief-salinity.temperature.latitude-pattern"
+      ]
+    },
+    {
+      "id": "ocean-relief-salinity-f59812",
+      "kind": "fact",
+      "title": "Temperature falls with depth, sharpest in the thermocline; polar surface near -1.9 C, the freezing point of seawater.",
+      "source_ref": "subjects/06-geography/04-oceanography/01-ocean-relief-salinity/facts.md F59812",
+      "concepts": [
+        "geography.oceanography.ocean-relief-salinity.temperature.depth-and-thermocline"
+      ]
+    },
+    {
+      "id": "currents-tides-f59901",
+      "kind": "definition",
+      "title": "An ocean current is a continuous, directed movement of seawater; surface currents are moved mainly by wind stress, and tides and density differences also set water moving.",
+      "source_ref": "subjects/06-geography/04-oceanography/02-currents-tides/facts.md F59901",
+      "concepts": [
+        "geography.oceanography.currents-tides.ocean-currents.definition-and-drivers"
+      ]
+    },
+    {
+      "id": "currents-tides-f59902",
+      "kind": "fact",
+      "title": "The Coriolis effect deflects moving water to the right in the Northern Hemisphere and to the left in the Southern, with no deflection at the equator.",
+      "source_ref": "subjects/06-geography/04-oceanography/02-currents-tides/facts.md F59902",
+      "concepts": [
+        "geography.oceanography.currents-tides.ocean-currents.coriolis-deflection"
+      ]
+    },
+    {
+      "id": "currents-tides-f59903",
+      "kind": "definition",
+      "title": "Subtropical gyres turn clockwise in the Northern Hemisphere and anticlockwise in the Southern; a gyre is a large anticyclonic cell of surface water.",
+      "source_ref": "subjects/06-geography/04-oceanography/02-currents-tides/facts.md F59903",
+      "concepts": [
+        "geography.oceanography.currents-tides.ocean-currents.gyres"
+      ]
+    },
+    {
+      "id": "currents-tides-f59904",
+      "kind": "fact",
+      "title": "Wind-driven gyres push centres westward: the western boundary carries a strong, narrow, warm poleward current; the eastern boundary a broad, slow, cold equatorward current.",
+      "source_ref": "subjects/06-geography/04-oceanography/02-currents-tides/facts.md F59904",
+      "concepts": [
+        "geography.oceanography.currents-tides.ocean-currents.boundary-currents"
+      ]
+    },
+    {
+      "id": "currents-tides-f59905",
+      "kind": "definition",
+      "title": "Warm and cold currents, defined relative to the sea the current enters (UNVERIFIED: no second source found in Run B; not used in new cards).",
+      "source_ref": "subjects/06-geography/04-oceanography/02-currents-tides/facts.md F59905",
+      "concepts": [
+        "geography.oceanography.currents-tides.ocean-currents.warm-and-cold-currents"
+      ]
+    },
+    {
+      "id": "currents-tides-f59906",
+      "kind": "definition",
+      "title": "Thermohaline circulation is the slow, deep, global overturning driven by density from temperature and salinity; the wind-driven layer reaches about 100 m (Ekman layer).",
+      "source_ref": "subjects/06-geography/04-oceanography/02-currents-tides/facts.md F59906",
+      "concepts": [
+        "geography.oceanography.currents-tides.ocean-currents.thermohaline-circulation"
+      ]
+    },
+    {
+      "id": "currents-tides-f59907",
+      "kind": "definition",
+      "title": "Tides are long-period waves raised by the gravity of the moon and the sun; the solar tide is about half the lunar one; the tidal range is high water minus low water.",
+      "source_ref": "subjects/06-geography/04-oceanography/02-currents-tides/facts.md F59907",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.tidal-forces"
+      ]
+    },
+    {
+      "id": "currents-tides-f59908",
+      "kind": "fact",
+      "title": "Spring tides occur at new and full moon, when the sun, moon and Earth are in line and the solar tide adds to the lunar tide.",
+      "source_ref": "subjects/06-geography/04-oceanography/02-currents-tides/facts.md F59908",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.spring-tide"
+      ]
+    },
+    {
+      "id": "currents-tides-f59909",
+      "kind": "fact",
+      "title": "Neap tides occur about one week after a spring tide, when the sun and moon are at right angles; each lunar month has two springs and two neaps.",
+      "source_ref": "subjects/06-geography/04-oceanography/02-currents-tides/facts.md F59909",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.neap-tide"
+      ]
+    },
+    {
+      "id": "currents-tides-f59910",
+      "kind": "list",
+      "title": "Three tidal patterns: semidiurnal (two about equal highs and lows), mixed semidiurnal (unequal), and diurnal (one high and one low, as in much of the Gulf of Mexico).",
+      "source_ref": "subjects/06-geography/04-oceanography/02-currents-tides/facts.md F59910",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.tidal-patterns"
+      ]
+    },
+    {
+      "id": "currents-tides-f59911",
+      "kind": "definition",
+      "title": "A tidal bore is a wall of water running upstream in a funnel-shaped estuary when the rising tide meets the river flow; the Qiantang (China) has the largest, the Hooghly (India) is the standard Indian example.",
+      "source_ref": "subjects/06-geography/04-oceanography/02-currents-tides/facts.md F59911",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.tidal-bore"
+      ]
+    },
+    {
+      "id": "currents-tides-f59912",
+      "kind": "fact",
+      "title": "Tidal range varies with distance: above average at perigee, below average at apogee (context row; the perigean spring-tide combination is left out of all cards).",
+      "source_ref": "subjects/06-geography/04-oceanography/02-currents-tides/facts.md F59912",
+      "concepts": [
+        "geography.oceanography.currents-tides.tides.perigee-apogee"
+      ]
+    },
+    {
+      "id": "coral-reefs-f60001",
+      "kind": "definition",
+      "title": {
+        "en": "A coral reef is a ridge of calcium carbonate built in shallow tropical water by stony corals of the order Scleractinia; the colonial polyps lay down a rigid skeleton and coralline algae bind the rubble.",
+        "hi": "प्रवाल भित्ति एक चूना-पत्थर की कटक है, जिसे पाषाण प्रवाल (Scleractinia) की कॉलोनियाँ उथले उष्ण जल में बनाती हैं; कोरलीन शैवाल मलबा जोड़ते हैं।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/03-coral-reefs/facts.md F60001",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-building.reef-structure"
+      ]
+    },
+    {
+      "id": "coral-reefs-f60002",
+      "kind": "fact",
+      "title": {
+        "en": "Reef corals grow best from the low water mark to about 11 m, can still build reefs to about 40 m, and need light for their symbiotic algae.",
+        "hi": "प्रवाल निम्न-जल चिह्न से लगभग 11 मीटर तक सबसे अच्छे बढ़ते हैं, लगभग 40 मीटर तक भित्ति बना सकते हैं, और उन्हें प्रकाश चाहिए।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/03-coral-reefs/facts.md F60002",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-building.light-and-depth"
+      ]
+    },
+    {
+      "id": "coral-reefs-f60003",
+      "kind": "fact",
+      "title": {
+        "en": "Reef corals need normal salinity and warm water: preferred annual maximum 22 C to 28 C, and reef building continues where the winter minimum does not fall below 15 C.",
+        "hi": "प्रवालों को सामान्य लवणता और गर्म जल चाहिए: पसंदीदा वार्षिक अधिकतम 22 से 28 °C; शीत का न्यूनतम 15 °C से नीचे नहीं।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/03-coral-reefs/facts.md F60003",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-building.temperature-and-salinity"
+      ]
+    },
+    {
+      "id": "coral-reefs-f60004",
+      "kind": "list",
+      "title": {
+        "en": "The three reef types by formation stage: fringing reef (on the shore), barrier reef (offshore, lagoon or channel between reef and land) and atoll (a ring of reef with a lagoon and no central landmass).",
+        "hi": "तीन भित्ति प्रकार: तटीय भित्ति (तट पर), अवरोधक भित्ति (दूर, बीच में लैगून) और एटॉल (वलय, कोई केंद्रीय भू-भाग नहीं)।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/03-coral-reefs/facts.md F60004",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-types.fringing-reef",
+        "geography.oceanography.coral-reefs.reef-types.barrier-reef",
+        "geography.oceanography.coral-reefs.reef-types.atoll"
+      ]
+    },
+    {
+      "id": "coral-reefs-f60005",
+      "kind": "fact",
+      "title": {
+        "en": "Darwin concluded in 1842 that the three types are one sequence: fringing reef, subsidence with upward and outward growth, lagoon opening to make a barrier reef, complete subsidence leaving an atoll.",
+        "hi": "डार्विन ने 1842 में निष्कर्ष निकाला कि तीनों प्रकार एक क्रम हैं: तटीय, द्वीप के धँसने पर अवरोधक, और पूरे धँसने पर एटॉल।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/03-coral-reefs/facts.md F60005",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-types.darwin-sequence"
+      ]
+    },
+    {
+      "id": "coral-reefs-f60006",
+      "kind": "definition",
+      "title": {
+        "en": "The fourth form, the platform or patch reef, is an irregular tablelike or pinnacle growth inside a lagoon or standing apart from the other three types.",
+        "hi": "चौथा प्रकार, प्लेटफ़ॉर्म या पैच भित्ति, लैगून के भीतर या अलग खड़ी अनियमित, मेज़ या शिखर जैसी वृद्धि है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/03-coral-reefs/facts.md F60006",
+      "concepts": [
+        "geography.oceanography.coral-reefs.reef-types.patch-reef"
+      ]
+    },
+    {
+      "id": "coral-reefs-f60007",
+      "kind": "definition",
+      "title": {
+        "en": "Bleaching is the loss of the symbiotic zooxanthellae from coral tissue under stress, chiefly from water that is too warm; the coral turns white because the algae gave it its colour.",
+        "hi": "विरंजन: तनाव में ज़ूज़ैंथेली का निकल जाना, मुख्यतः गर्म जल से; रंग चला जाता है और प्रवाल सफ़ेद दिखता है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/03-coral-reefs/facts.md F60007",
+      "concepts": [
+        "geography.oceanography.coral-reefs.bleaching.bleaching-process"
+      ]
+    },
+    {
+      "id": "coral-reefs-f60008",
+      "kind": "fact",
+      "title": {
+        "en": "A bleached coral is not dead: it stays alive and recovers if the stress passes, but loses its main food source and dies if the algae loss continues.",
+        "hi": "विरंजित प्रवाल मृत नहीं है: वह जीवित रहता है और तनाव खत्म होने पर ठीक हो सकता है, पर लंबी हानि से वह मर जाता है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/03-coral-reefs/facts.md F60008",
+      "concepts": [
+        "geography.oceanography.coral-reefs.bleaching.bleached-not-dead"
+      ]
+    },
+    {
+      "id": "coral-reefs-f60009",
+      "kind": "fact",
+      "title": {
+        "en": "Bleaching is a stress response, not a disease, and cold water, sediment and pollutants carried in runoff also trigger it.",
+        "hi": "विरंजन तनाव की प्रतिक्रिया है, रोग नहीं; ठंडा जल, तलछट और अपवाह के प्रदूषक भी इसे शुरू कर सकते हैं।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/03-coral-reefs/facts.md F60009",
+      "concepts": [
+        "geography.oceanography.coral-reefs.bleaching.bleaching-triggers"
+      ]
+    },
+    {
+      "id": "coral-reefs-f60010",
+      "kind": "list",
+      "title": {
+        "en": "India has reefs in the Gulf of Kutch, the Gulf of Mannar, the Andaman and Nicobar Islands, Lakshadweep and Malvan; INCOIS maps them, issues reef health bulletins and gives an early warning on coral bleaching.",
+        "hi": "भारत की भित्तियाँ कच्छ, मन्नार, अंडमान-निकोबार, लक्षद्वीप और मालवण में हैं; INCOIS स्वास्थ्य बुलेटिन और विरंजन चेतावनी देता है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/03-coral-reefs/facts.md F60010",
+      "concepts": [
+        "geography.oceanography.coral-reefs.india.india-reef-areas",
+        "geography.oceanography.coral-reefs.india.incois-monitoring"
+      ]
+    },
+    {
+      "id": "coral-reefs-f60011",
+      "kind": "fact",
+      "title": {
+        "en": "Reefs are the marine counterpart of the tropical rainforest in species diversity and biological productivity, so a bleached reef is an economic loss as well as a biological one.",
+        "hi": "भित्तियाँ जाति-विविधता और जैविक उत्पादकता में उष्णकटिबंधीय वर्षावन के समुद्री समकक्ष हैं; इसलिए विरंजित भित्ति आर्थिक हानि भी है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/03-coral-reefs/facts.md F60011",
+      "concepts": [
+        "geography.oceanography.coral-reefs.india.reef-diversity"
+      ]
+    },
+    {
+      "id": "coral-reefs-f60012",
+      "kind": "fact",
+      "title": {
+        "en": "Corals lay down annual bands that preserve a long record of past sea temperature and seasonal variability.",
+        "hi": "प्रवाल की वार्षिक परतें अतीत के समुद्री तापमान और मौसमी परिवर्तनशीलता का लंबा रिकॉर्ड सुरक्षित रखती हैं।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/03-coral-reefs/facts.md F60012",
+      "concepts": [
+        "geography.oceanography.coral-reefs.india.reef-diversity"
+      ]
+    },
+    {
+      "id": "marine-resources-f60101",
+      "kind": "list",
+      "title": {
+        "en": "Ocean deposits are classified by origin into terrigenous, biogenic, volcanic, chemical and cosmic families.",
+        "hi": "सागरीय निक्षेप उत्पत्ति के आधार पर स्थलज, जीवज, ज्वालामुखीज, रासायनिक और अंतहिक्षीय कुलों में बाँटे जाते हैं।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/04-marine-resources/facts.md F60101",
+      "concepts": [
+        "geography.oceanography.marine-resources.deposits.deposits-by-origin"
+      ]
+    },
+    {
+      "id": "marine-resources-f60102",
+      "kind": "fact",
+      "title": {
+        "en": "Terrigenous material reaches the deep floor mainly through submarine canyons, as a turbidity current that spreads over the rise and plain.",
+        "hi": "स्थलज पदार्थ मुख्यतः जलयती संकरों से आविल धारा के रूप में गहरे तल तक पहुँचता है और उभार तथा मैदान पर फैलता है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/04-marine-resources/facts.md F60102",
+      "concepts": [
+        "geography.oceanography.marine-resources.deposits.turbidity-currents"
+      ]
+    },
+    {
+      "id": "marine-resources-f60103",
+      "kind": "definition",
+      "title": {
+        "en": "A turbidite is the graded deposit of one turbidity current: coarsest at the base, finest at the top.",
+        "hi": "टर्बिडाइट एक आविल धारा का श्रेणीकृत निक्षेप है: तल पर सबसे मोटा, ऊपर सबसे महीन।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/04-marine-resources/facts.md F60103",
+      "concepts": [
+        "geography.oceanography.marine-resources.deposits.turbidity-currents"
+      ]
+    },
+    {
+      "id": "marine-resources-f60104",
+      "kind": "fact",
+      "title": {
+        "en": "Near-continent sediment covers about 25 per cent of the seafloor but about 90 per cent of the volume; pelagic sediment covers about 75 per cent of the deep floor.",
+        "hi": "महाद्वीपों के पास की तलछट लगभग 25 प्रतिशत तल को ढकती है पर लगभग 90 प्रतिशत आयतन रखती है; गहरे जल का निक्षेप गहरे तल के लगभग 75 प्रतिशत को ढकता है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/04-marine-resources/facts.md F60104",
+      "concepts": [
+        "geography.oceanography.marine-resources.deposits.deposit-coverage-shares"
+      ]
+    },
+    {
+      "id": "marine-resources-f60105",
+      "kind": "definition",
+      "title": {
+        "en": "A deep sea deposit is an ooze when biogenic remains exceed 30 per cent by volume, named for the dominant organism.",
+        "hi": "गहरा सागरीय निक्षेप आयतन के 30 प्रतिशत से अधिक जीवज अवशेष होने पर ऊज़ कहलाता है, जिसका नाम प्रधान जीव पर होता है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/04-marine-resources/facts.md F60105",
+      "concepts": [
+        "geography.oceanography.marine-resources.deposits.ooze-and-red-clay"
+      ]
+    },
+    {
+      "id": "marine-resources-f60106",
+      "kind": "definition",
+      "title": {
+        "en": "Below 30 per cent biogenic by volume the deposit is deep sea clay, also called red clay.",
+        "hi": "आयतन के 30 प्रतिशत से कम जीवज होने पर निक्षेप गहरा सागरीय मृत्तिका है, जिसे लाल मृत्तिका भी कहते हैं।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/04-marine-resources/facts.md F60106",
+      "concepts": [
+        "geography.oceanography.marine-resources.deposits.ooze-and-red-clay"
+      ]
+    },
+    {
+      "id": "marine-resources-f60107",
+      "kind": "list",
+      "title": {
+        "en": "Marine resources fall into four working categories: living, mineral, chemical, and energy and fresh water.",
+        "hi": "सागरीय संसाधन चार कार्यशील श्रेणियों में बँटते हैं: जीवित, खनिज, रासायनिक, और ऊर्जा तथा ताज़ा जल।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/04-marine-resources/facts.md F60107",
+      "concepts": [
+        "geography.oceanography.marine-resources.resources.resource-categories",
+        "geography.oceanography.marine-resources.resources.living-resources",
+        "geography.oceanography.marine-resources.resources.chemical-resources",
+        "geography.oceanography.marine-resources.energy-india.tidal-and-wave-energy"
+      ]
+    },
+    {
+      "id": "marine-resources-f60108",
+      "kind": "fact",
+      "title": {
+        "en": "The continental shelf supplies petroleum, natural gas, sulfur and shell carbonate, and its shallow nutrient-fed water carries the richest fishing grounds.",
+        "hi": "महाद्वीपीय मग्न तट पेट्रोलियम, प्राकृतिक गैस, गंधक और शंख-खोल कार्बोनेट देता है, और उसका उथला, पोषक-भरा जल सबसे समृद्ध मत्स्य क्षेत्र रखता है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/04-marine-resources/facts.md F60108",
+      "concepts": [
+        "geography.oceanography.marine-resources.resources.shelf-resources"
+      ]
+    },
+    {
+      "id": "marine-resources-f60109",
+      "kind": "fact",
+      "title": {
+        "en": "Polymetallic or manganese nodules are the deep sea mineral target; India's Deep Ocean Mission aims at 300 million tonnes of metal across 75,000 square km of Indian Ocean seabed.",
+        "hi": "बहातु या मैंगनीज़ गांठें गहरे सागर का खनिज लक्ष्य हैं; भारत का डीप ओशन मिशन हिंद महासागर के तल के 75,000 वर्ग किलोमीटर में 300 मिलियन टन धातु का लक्ष्य रखता है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/04-marine-resources/facts.md F60109",
+      "concepts": [
+        "geography.oceanography.marine-resources.resources.polymetallic-nodules",
+        "geography.oceanography.marine-resources.energy-india.deep-ocean-mission"
+      ]
+    },
+    {
+      "id": "marine-resources-f60110",
+      "kind": "fact",
+      "title": {
+        "en": "Multi-metal hydrothermal sulphides form at mid-ocean ridges where hot mineral-rich water vents from the crust; the Deep Ocean Mission surveys the Indian Ocean ridges for them.",
+        "hi": "बहातु जलतापीय सल्फाइड मध्य-महासागर कटकों पर बनते हैं जहाँ भू-पर्पटी से गर्म, खनिज-भरा जल निकलता है; डीप ओशन मिशन हिंद महासागर के कटकों का इनके लिए सर्वेक्षण करता है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/04-marine-resources/facts.md F60110",
+      "concepts": [
+        "geography.oceanography.marine-resources.resources.hydrothermal-sulphides"
+      ]
+    },
+    {
+      "id": "marine-resources-f60111",
+      "kind": "fact",
+      "title": {
+        "en": "Ocean Thermal Energy Conversion uses the temperature difference between warm surface water and cold deep water to generate power, and the same plant can drive desalination.",
+        "hi": "OTEC सतही गर्म जल और गहरे ठंडे जल के बीच तापमान अंतर से ऊर्जा बनाता है, और यही संयंत्र विलवणीकरण भी चला सकता है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/04-marine-resources/facts.md F60111",
+      "concepts": [
+        "geography.oceanography.marine-resources.energy-india.otec"
+      ]
+    },
+    {
+      "id": "marine-resources-f60112",
+      "kind": "fact",
+      "title": {
+        "en": "The Deep Ocean Mission runs from 2021 to 2028 at 4,077 crore under the Ministry of Earth Sciences, with a manned submersible rated to 6,000 m.",
+        "hi": "डीप ओशन मिशन पृथ्वी विज्ञान मंत्रालय के अधीन 2021 से 2028 तक 4,077 करोड़ की लागत से चलता है, जिसमें 6,000 मीटर तक की मानवयुक्त पनडुब्बी है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/04-marine-resources/facts.md F60112",
+      "concepts": [
+        "geography.oceanography.marine-resources.energy-india.deep-ocean-mission"
+      ]
+    },
+    {
+      "id": "ocean-currents-map-f60201",
+      "kind": "fact",
+      "title": {
+        "en": "The North Atlantic gyre runs clockwise. The Gulf Stream flows warm north along North America, and the North Atlantic Drift flows warm north-east toward Europe.",
+        "hi": "उत्तरी अटलांटिक गायर घड़ी की दिशा में घूमता है। गल्फ़ स्ट्रीम उत्तर अमेरिका के साथ गर्म होकर उत्तर की ओर, और उत्तर अटलांटिक ड्रिफ़्ट गर्म होकर उत्तर-पूर्व की ओर यूरोप तक बहती है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/05-ocean-currents-map/facts.md F60201",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.north-atlantic-gyre"
+      ]
+    },
+    {
+      "id": "ocean-currents-map-f60202",
+      "kind": "fact",
+      "title": {
+        "en": "The Labrador Current flows cold and south from the Arctic along Canada, and meets the Gulf Stream near Nova Scotia, where heavy fog and rich fishing result.",
+        "hi": "लैब्राडोर धारा आर्कटिक से कनाडा के साथ ठंडी होकर दक्षिण की ओर बहती है, और नोवा स्कोशिया के पास गल्फ़ स्ट्रीम से मिलती है, जहाँ घना कोहरा और समृद्ध मत्स्य क्षेत्र बनते हैं।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/05-ocean-currents-map/facts.md F60202",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.north-atlantic-labrador-meeting"
+      ]
+    },
+    {
+      "id": "ocean-currents-map-f60203",
+      "kind": "fact",
+      "title": {
+        "en": "The South Atlantic gyre runs anticlockwise. The Benguela Current and the Falkland Current flow cold and north, along south-west Africa and Argentina.",
+        "hi": "दक्षिणी अटलांटिक गायर घड़ी की विपरीत दिशा में घूमता है। बेंगुएला धारा और फ़ॉकलैंड धारा दक्षिण-पश्चिम अफ़्रीका और अर्जेंटीना के साथ ठंडी होकर उत्तर की ओर बहती हैं।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/05-ocean-currents-map/facts.md F60203",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.south-atlantic-gyre"
+      ]
+    },
+    {
+      "id": "ocean-currents-map-f60205",
+      "kind": "fact",
+      "title": {
+        "en": "The cold Oyashio meets the Kuroshio off the coast of Japan, and the meeting zone is one of the world's great fishing grounds.",
+        "hi": "ठंडी ओयाशियो जापान के तट के पास कुरोशियो से मिलती है, और यह मिलन क्षेत्र विश्व के बड़े मत्स्य क्षेत्रों में से एक है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/05-ocean-currents-map/facts.md F60205",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.kuroshio-oyashio-meeting"
+      ]
+    },
+    {
+      "id": "ocean-currents-map-f60207",
+      "kind": "fact",
+      "title": {
+        "en": "The warm Agulhas Current flows south along the east coast of Africa.",
+        "hi": "गर्म अगुलहास धारा अफ़्रीका के पूर्वी तट के साथ दक्षिण की ओर बहती है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/05-ocean-currents-map/facts.md F60207",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.south-indian-boundary-currents"
+      ]
+    },
+    {
+      "id": "ocean-currents-map-f60208",
+      "kind": "fact",
+      "title": {
+        "en": "The northern Indian Ocean does not run one fixed gyre. Its circulation reverses with the monsoon, so the Somali and monsoon currents change direction between the two monsoons.",
+        "hi": "उत्तरी हिंद महासागर में एक स्थिर गायर नहीं चलता। इसका परिसंचरण मानसून के साथ उलटता है, इसलिए सोमाली और मानसून धाराएँ दोनों मानसूनों के बीच दिशा बदलती हैं।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/05-ocean-currents-map/facts.md F60208",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.indian-ocean-monsoon-reversal"
+      ]
+    },
+    {
+      "id": "ocean-currents-map-f60209",
+      "kind": "fact",
+      "title": {
+        "en": "The Antarctic Circumpolar Current, also called the West Wind Drift, flows cold and east right round Antarctica, and is deep and relatively slow.",
+        "hi": "अंटार्कटिक परिध्रुवीय धारा, जिसे पछुआ पवन अपवाह (West Wind Drift) भी कहते हैं, अंटार्कटिका के चारों ओर ठंडी होकर पूर्व की ओर बहती है, गहरी है और अपेक्षाकृत धीमी है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/05-ocean-currents-map/facts.md F60209",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.named-currents.circumpolar-current"
+      ]
+    },
+    {
+      "id": "ocean-currents-map-f60211",
+      "kind": "fact",
+      "title": {
+        "en": "Narrow eastward equatorial countercurrents run between the great westward equatorial currents.",
+        "hi": "सँकरी पूर्वी भूमध्यरेखीय प्रतिधाराएँ बड़ी पश्चिमी भूमध्यरेखीय धाराओं के बीच चलती हैं।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/05-ocean-currents-map/facts.md F60211",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.map-reading.equatorial-countercurrents"
+      ]
+    },
+    {
+      "id": "ocean-currents-map-f60212",
+      "kind": "fact",
+      "title": {
+        "en": "Warm currents raise the temperature of the air over the coasts they reach, so the Gulf Stream keeps Bergen, Norway, milder than New York.",
+        "hi": "गर्म धाराएँ अपने तक पहुँचने वाले तटों के ऊपर की हवा का तापमान बढ़ाती हैं, इसलिए गल्फ़ स्ट्रीम नॉर्वे के बर्गेन को न्यूयॉर्क से हल्का रखती है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/05-ocean-currents-map/facts.md F60212",
+      "concepts": [
+        "geography.oceanography.ocean-currents-map.map-reading.coastal-temperature-effect"
+      ]
+    },
+    {
+      "id": "eez-law-sea-f60301",
+      "kind": "date",
+      "title": {
+        "en": "UNCLOS: opened for signature 10 December 1982 at Montego Bay; in force 16 November 1994.",
+        "hi": "UNCLOS: 10 दिसंबर 1982 को मॉन्टेगो बे में हस्ताक्षर के लिए खुला; 16 नवंबर 1994 को लागू।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/06-eez-law-sea/facts.md F60301",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.convention"
+      ]
+    },
+    {
+      "id": "eez-law-sea-f60302",
+      "kind": "fact",
+      "title": {
+        "en": "UNCLOS has 320 articles and nine annexes, covering delimitation, environment, research, economic activity and disputes.",
+        "hi": "UNCLOS में 320 अनुच्छेद और नौ अनुबंध हैं; इसमें सीमांकन, पर्यावरण, अनुसंधान, आर्थिक गतिविधि और विवाद शामिल हैं।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/06-eez-law-sea/facts.md F60302",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.convention"
+      ]
+    },
+    {
+      "id": "eez-law-sea-f60303",
+      "kind": "definition",
+      "title": {
+        "en": "Territorial sea: up to 12 nautical miles from the baseline; sovereignty; innocent passage for foreign ships.",
+        "hi": "प्रादेशिक सागर: आधार रेखा से 12 नॉटिकल मील तक; संप्रभुता; विदेशी जहाज़ों के लिए निर्दोष मार्ग।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/06-eez-law-sea/facts.md F60303",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.territorial-sea"
+      ]
+    },
+    {
+      "id": "eez-law-sea-f60304",
+      "kind": "definition",
+      "title": {
+        "en": "Contiguous zone: up to 24 nautical miles from the baseline; security, immigration, sanitation and customs; no ownership of water.",
+        "hi": "संलग्न क्षेत्र: आधार रेखा से 24 नॉटिकल मील तक; सुरक्षा, आप्रवासन, स्वच्छता और सीमा शुल्क; पानी पर स्वामित्व नहीं।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/06-eez-law-sea/facts.md F60304",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.contiguous-zone"
+      ]
+    },
+    {
+      "id": "eez-law-sea-f60305",
+      "kind": "definition",
+      "title": {
+        "en": "EEZ: up to 200 nautical miles from the baseline; sovereign rights over living and non-living resources; jurisdiction over artificial islands, research and the environment.",
+        "hi": "EEZ: आधार रेखा से 200 नॉटिकल मील तक; जीवित और निर्जीव संसाधनों पर संप्रभु अधिकार; कृत्रिम द्वीपों, अनुसंधान और पर्यावरण पर अधिकार-क्षेत्र।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/06-eez-law-sea/facts.md F60305",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.eez"
+      ]
+    },
+    {
+      "id": "eez-law-sea-f60306",
+      "kind": "fact",
+      "title": {
+        "en": "Other states keep navigation and overflight in the EEZ and may lay cables and pipelines; the EEZ is not sovereignty over the water.",
+        "hi": "EEZ में अन्य राज्यों को नौवहन और ऊपर से उड़ान की स्वतंत्रता रहती है, और वे केबल व पाइपलाइन बिछा सकते हैं; EEZ पानी पर संप्रभुता नहीं है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/06-eez-law-sea/facts.md F60306",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.eez-freedoms"
+      ]
+    },
+    {
+      "id": "eez-law-sea-f60307",
+      "kind": "definition",
+      "title": {
+        "en": "Legal continental shelf: seabed and subsoil of the natural prolongation of land to the margin's outer edge or 200 nautical miles, beyond in specified cases.",
+        "hi": "विधिक महाद्वीपीय मग्न तट: भूमि के प्राकृतिक विस्तार का समुद्र तल और उप-सतह, जो सीमांत के बाहरी किनारे या 200 नॉटिकल मील तक, और विशिष्ट मामलों में उससे आगे।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/06-eez-law-sea/facts.md F60307",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.legal-continental-shelf"
+      ]
+    },
+    {
+      "id": "eez-law-sea-f60308",
+      "kind": "fact",
+      "title": {
+        "en": "Shelf beyond 200 nautical miles: the Commission on the Limits of the Continental Shelf recommends the outer limit; revenue from the outer part is shared.",
+        "hi": "200 नॉटिकल मील से आगे का मग्न तट: महाद्वीपीय मग्न तट की सीमा आयोग बाहरी सीमा की सिफ़ारिश करता है; बाहरी भाग के राजस्व का बँटवारा होता है।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/06-eez-law-sea/facts.md F60308",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.shelf-beyond-200"
+      ]
+    },
+    {
+      "id": "eez-law-sea-f60309",
+      "kind": "law",
+      "title": {
+        "en": "India's zones come from the Territorial Waters, Continental Shelf, EEZ and Other Maritime Zones Act, 1976 (Act 80 of 1976): 12, 24 and 200 nautical miles.",
+        "hi": "भारत के क्षेत्र प्रादेशिक जल, महाद्वीपीय मग्न तट, EEZ और अन्य समुद्री क्षेत्र अधिनियम, 1976 (अधिनियम 80, 1976) से आते हैं: 12, 24 और 200 नॉटिकल मील।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/06-eez-law-sea/facts.md F60309",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.india-law.india-1976-act"
+      ]
+    },
+    {
+      "id": "eez-law-sea-f60310",
+      "kind": "law",
+      "title": {
+        "en": "Article 297 vests in the Union all lands, minerals and other things of value under the ocean in India's zones; Parliament's law sets the zone limits.",
+        "hi": "अनुच्छेद 297 भारत के क्षेत्रों में समुद्र के नीचे की सभी भूमि, खनिज और अन्य मूल्यवान वस्तुएँ संघ में निहित करता है; क्षेत्र-सीमाएँ संसद के कानून से तय होती हैं।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/06-eez-law-sea/facts.md F60310",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.india-law.article-297"
+      ]
+    },
+    {
+      "id": "eez-law-sea-f60311",
+      "kind": "list",
+      "title": {
+        "en": "High seas (open to all for navigation, overflight, research and fishing) and dispute forums (ITLOS, ICJ, arbitration).",
+        "hi": "खुला समुद्र (नौवहन, उड़ान, अनुसंधान और मत्स्य-पालन के लिए सबके लिए खुला) और विवाद मंच (ITLOS, ICJ, मध्यस्थता)।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/06-eez-law-sea/facts.md F60311",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.high-seas-disputes.high-seas",
+        "geography.oceanography.eez-law-sea.high-seas-disputes.dispute-forums"
+      ]
+    },
+    {
+      "id": "eez-law-sea-f60312",
+      "kind": "fact",
+      "title": {
+        "en": "A rock that cannot sustain human habitation or economic life of its own gets no EEZ and no continental shelf; islands get both.",
+        "hi": "जो चट्टान अपने बल पर मानव-आवास या आर्थिक जीवन नहीं चला सकती, उसे EEZ और महाद्वीपीय मग्न तट नहीं मिलते; द्वीपों को दोनों मिलते हैं।"
+      },
+      "source_ref": "subjects/06-geography/04-oceanography/06-eez-law-sea/facts.md F60312",
+      "concepts": [
+        "geography.oceanography.eez-law-sea.law-and-zones.rocks-and-islands"
+      ]
+    }
+  ]
+}

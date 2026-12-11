@@ -1,0 +1,634 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Class XII Introductory Macroeconomics, ch 2 National Income Accounting [facts.md S1]",
+      "url": "https://ncert.nic.in",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus, exams/ssc-cgl/study/questions/by-subject/ga.jsonl (not public) [facts.md S2]",
+      "retrieved": "2026-10-23"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI, National Accounts Statistics: concepts and definitions; new GDP series with base year 2022-23, 27 Feb 2026 [facts.md S3]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-23"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive rewritten from the video script into card text; facts F29701-F29725 of the chapter facts.md unchanged. Images reused from this topic video pipeline (flat cut-paper style). Hindi written for this file.",
+  "id": "economy.national-income-indicators.gdp-gnp-nnp:deep_dive",
+  "topic": "economy.national-income-indicators.gdp-gnp-nnp",
+  "mode": "deep_dive",
+  "estimated_minutes": 19,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition",
+    "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia",
+    "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp",
+    "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "What counts as output",
+        "hi": "कौन-सा उत्पादन गिना जाता है"
+      },
+      "subtopic": "economy.national-income-indicators.gdp-gnp-nnp.gdp",
+      "card_ids": [
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:01",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:02",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:03",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:04",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:05"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "From domestic to national",
+        "hi": "घरेलू से राष्ट्रीय"
+      },
+      "subtopic": "economy.national-income-indicators.gdp-gnp-nnp.national",
+      "card_ids": [
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:06",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:07",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:08",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:09",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:10",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:11"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Gross to net: depreciation",
+        "hi": "सकल से शुद्ध: मूल्यह्रास"
+      },
+      "subtopic": "economy.national-income-indicators.gdp-gnp-nnp.net",
+      "card_ids": [
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:12",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:13",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:14",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:15",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:16",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:17"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Market price to factor cost",
+        "hi": "बाज़ार मूल्य से कारक लागत"
+      },
+      "subtopic": "economy.national-income-indicators.gdp-gnp-nnp.factor-cost",
+      "card_ids": [
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:18",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:19",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:20",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:21",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:22",
+        "economy.national-income-indicators.gdp-gnp-nnp:dd:23"
+      ],
+      "estimated_minutes": 5
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:01",
+      "type": "story",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The street sale problem",
+        "hi": "गली में बिक्री का सवाल"
+      },
+      "body": {
+        "en": "A tea stall, a tailor and a small factory share one street. Each one makes and sells. If every sale is added up, the total counts the same goods twice.\n\nSo which output should the nation count? Only the final goods, the ones that reach the final user.",
+        "hi": "एक गली में चाय की दुकान, एक दर्ज़ी और एक छोटा कारख़ाना हैं। हर एक बनाता और बेचता है। हर बिक्री जोड़ दी जाए तो कुल में एक ही वस्तु दो बार गिनी जाएगी।\n\nतो राष्ट्र कौन-सा उत्पादन गिने? केवल अंतिम वस्तुएँ, जो अंतिम उपभोक्ता तक पहुँचती हैं।"
+      },
+      "media": "img.national-income-indicators.gdp-gnp-nnp-street"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "GDP in one line",
+        "hi": "GDP एक पंक्ति में"
+      },
+      "body": {
+        "en": "GDP is the market value of all final goods and services produced inside the domestic territory of a country in one period, usually a financial year.",
+        "hi": "GDP किसी देश की घरेलू सीमा के भीतर एक अवधि, आमतौर पर एक वित्त वर्ष, में बनी सभी अंतिम वस्तुओं और सेवाओं का बाज़ार मूल्य है।"
+      },
+      "media": "img.national-income-indicators.gdp-gnp-nnp-street",
+      "highlights": [
+        {
+          "term": {
+            "en": "Final goods",
+            "hi": "अंतिम वस्तुएँ"
+          },
+          "definition": {
+            "en": "Goods sold to the final user, not resold or used up to make another good.",
+            "hi": "वे वस्तुएँ जो अंतिम उपभोक्ता को बिकती हैं, दोबारा नहीं बेची जातीं या किसी दूसरी वस्तु में नहीं लगतीं।"
+          }
+        },
+        {
+          "term": {
+            "en": "Domestic territory",
+            "hi": "घरेलू सीमा"
+          },
+          "definition": {
+            "en": "Land, territorial waters, ships and aircraft run by residents, and the country's embassies abroad.",
+            "hi": "भूमि, समुद्री सीमा, निवासियों के चलाए जहाज़ और विमान, और विदेश स्थित देश के दूतावास।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Resale and the broker",
+        "hi": "दोबारा बिक्री और दलाल"
+      },
+      "body": {
+        "en": "A second-hand car sold again is not in GDP, because it was counted when it was new. The broker's fee for that sale is in GDP, because it pays for a new service.",
+        "hi": "पुरानी कार की दोबारा बिक्री GDP में नहीं आती, क्योंकि वह नई थी तब गिनी जा चुकी है। उस बिक्री पर दलाल की फ़ीस GDP में आती है, क्योंकि वह एक नई सेवा का भुगतान है।"
+      },
+      "media": "img.national-income-indicators.gdp-gnp-nnp-street"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:04",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition"
+      ],
+      "depth": 1,
+      "question": "q.economy.national-income-indicators.gdp-gnp-nnp.0001"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:05",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.gdp.gdp-definition"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "GDP = market value of final goods and services produced inside the domestic territory.",
+          "hi": "GDP = घरेलू सीमा में बनी अंतिम वस्तुओं और सेवाओं का बाज़ार मूल्य।"
+        },
+        {
+          "en": "Intermediate goods are not counted, to avoid double counting.",
+          "hi": "दोहरी गणना से बचने के लिए मध्यवर्ती वस्तुएँ नहीं गिनी जातीं।"
+        },
+        {
+          "en": "Transfer payments and second-hand resale are left out.",
+          "hi": "हस्तांतरण भुगतान और पुरानी वस्तुओं की दोबारा बिक्री शामिल नहीं होते।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Where the income goes",
+        "hi": "आय कहाँ जाती है"
+      },
+      "body": {
+        "en": "An Indian engineer working in Dubai adds to the GDP of the UAE, where she works. Her pay still belongs to India's national income, because she is an Indian resident.\n\nGNP counts the income of residents, wherever it is earned.",
+        "hi": "दुबई में काम करने वाली भारतीय इंजीनियर UAE के GDP में जुड़ती है, जहाँ वह काम करती है। फिर भी उसकी कमाई भारत की राष्ट्रीय आय में गिनी जाती है, क्योंकि वह भारत की निवासी है।\n\nGNP निवासियों की आय गिनता है, चाहे वह कहीं भी कमाई गई हो।"
+      },
+      "media": "img.national-income-indicators.gdp-gnp-nnp-engineer"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:07",
+      "type": "formula",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "GNP from GDP",
+        "hi": "GDP से GNP"
+      },
+      "latex": "GNP = GDP + NFIA",
+      "symbols": [
+        {
+          "symbol": "GNP",
+          "meaning": {
+            "en": "Gross national product",
+            "hi": "सकल राष्ट्रीय उत्पाद"
+          },
+          "unit": "Rs crore"
+        },
+        {
+          "symbol": "GDP",
+          "meaning": {
+            "en": "Gross domestic product",
+            "hi": "सकल घरेलू उत्पाद"
+          },
+          "unit": "Rs crore"
+        },
+        {
+          "symbol": "NFIA",
+          "meaning": {
+            "en": "Net factor income from abroad",
+            "hi": "विदेश से शुद्ध कारक आय"
+          },
+          "unit": "Rs crore"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:08",
+      "type": "worked_example",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "GDP is Rs 1,000 crore and NFIA is plus Rs 50 crore. Find GNP.",
+        "hi": "GDP Rs 1,000 करोड़ है और NFIA धन Rs 50 करोड़ है। GNP ज्ञात कीजिए।"
+      },
+      "solution_steps": [
+        {
+          "en": "GNP = GDP + NFIA = 1,000 + 50.",
+          "hi": "GNP = GDP + NFIA = 1,000 + 50।"
+        },
+        {
+          "en": "= 1,050.",
+          "hi": "= 1,050।"
+        }
+      ],
+      "answer": {
+        "en": "Rs 1,050 crore",
+        "hi": "Rs 1,050 करोड़"
+      },
+      "answer_value": {
+        "value": 1050,
+        "unit": "Rs crore",
+        "tolerance": {
+          "abs": 0
+        }
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:09",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.gdp-gnp-nnp.0005"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "A foreign plant in India",
+        "hi": "भारत में विदेशी संयंत्र"
+      },
+      "body": {
+        "en": "A Japanese car plant in Gujarat adds to India's GDP. The profit it sends to Japan is not India's GNP, because it belongs to a non-resident. It counts in Japan's GNP.",
+        "hi": "गुजरात में जापानी कार संयंत्र भारत के GDP में जुड़ता है। जापान भेजा गया उसका लाभ भारत के GNP में नहीं है, क्योंकि वह एक अनिवासी का है। वह जापान के GNP में गिना जाता है।"
+      },
+      "media": "img.national-income-indicators.gdp-gnp-nnp-street"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:11",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "NFIA = income earned abroad by residents minus income paid to non-residents.",
+          "hi": "NFIA = निवासियों की विदेश में अर्जित आय घटाकर अनिवासियों को दी गई आय।"
+        },
+        {
+          "en": "GNP = GDP + NFIA. GNP is also called GNI.",
+          "hi": "GNP = GDP + NFIA। GNP को GNI भी कहते हैं।"
+        },
+        {
+          "en": "In a closed economy NFIA is zero, so GDP equals GNP.",
+          "hi": "बंद अर्थव्यवस्था में NFIA शून्य होता है, इसलिए GDP और GNP बराबर होते हैं।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Wear and tear",
+        "hi": "टूट-फूट"
+      },
+      "body": {
+        "en": "Depreciation, also called consumption of fixed capital, is the wear and tear of machines and buildings during the year. The machines still work, but they are worth less at year end.\n\nGross means depreciation is still inside the total. Net means it has been taken out.",
+        "hi": "मूल्यह्रास, जिसे स्थिर पूँजी का उपभोग भी कहते हैं, एक वर्ष में मशीनों और इमारतों की टूट-फूट है। मशीनें अब भी चलती हैं, पर वर्ष के अंत में उनका मूल्य कम हो जाता है।\n\nसकल का अर्थ है कि मूल्यह्रास कुल में शामिल है। शुद्ध का अर्थ है कि उसे घटा दिया गया है।"
+      },
+      "media": "img.national-income-indicators.gdp-gnp-nnp-gears"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:13",
+      "type": "formula",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "NDP and NNP",
+        "hi": "NDP और NNP"
+      },
+      "latex": "NDP = GDP - D;  NNP = GNP - D = NDP + NFIA",
+      "symbols": [
+        {
+          "symbol": "D",
+          "meaning": {
+            "en": "Depreciation (consumption of fixed capital)",
+            "hi": "मूल्यह्रास (स्थिर पूँजी का उपभोग)"
+          },
+          "unit": "Rs crore"
+        },
+        {
+          "symbol": "NDP",
+          "meaning": {
+            "en": "Net domestic product",
+            "hi": "शुद्ध घरेलू उत्पाद"
+          },
+          "unit": "Rs crore"
+        },
+        {
+          "symbol": "NNP",
+          "meaning": {
+            "en": "Net national product",
+            "hi": "शुद्ध राष्ट्रीय उत्पाद"
+          },
+          "unit": "Rs crore"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:14",
+      "type": "worked_example",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "GNP is Rs 1,400 crore and depreciation is Rs 200 crore. Find NNP.",
+        "hi": "GNP Rs 1,400 करोड़ है और मूल्यह्रास Rs 200 करोड़ है। NNP ज्ञात कीजिए।"
+      },
+      "solution_steps": [
+        {
+          "en": "NNP = GNP - depreciation = 1,400 - 200.",
+          "hi": "NNP = GNP - मूल्यह्रास = 1,400 - 200।"
+        },
+        {
+          "en": "= 1,200.",
+          "hi": "= 1,200।"
+        }
+      ],
+      "answer": {
+        "en": "Rs 1,200 crore",
+        "hi": "Rs 1,200 करोड़"
+      },
+      "answer_value": {
+        "value": 1200,
+        "unit": "Rs crore",
+        "tolerance": {
+          "abs": 0
+        }
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:15",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.gdp-gnp-nnp.0009"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:16",
+      "type": "memory_hook",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp",
+        "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income"
+      ],
+      "depth": 2,
+      "mnemonic": {
+        "en": "m.economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income.1",
+        "hi": "m.economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income.2"
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:17",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.net.ndp-nnp"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Gross keeps depreciation in; net takes it out.",
+          "hi": "सकल में मूल्यह्रास शामिल रहता है; शुद्ध में उसे घटाया जाता है।"
+        },
+        {
+          "en": "NDP = GDP minus depreciation.",
+          "hi": "NDP = GDP घटाकर मूल्यह्रास।"
+        },
+        {
+          "en": "NNP = GNP minus depreciation.",
+          "hi": "NNP = GNP घटाकर मूल्यह्रास।"
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:18",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Taxes and subsidies",
+        "hi": "कर और सब्सिडी"
+      },
+      "body": {
+        "en": "Market price includes indirect taxes such as GST. Factor cost is what the factors of production earn: rent, wages, interest and profit.\n\nSo national income removes net indirect taxes (taxes minus subsidies). Subsidies lower the price, so they are added back.",
+        "hi": "बाज़ार मूल्य में GST जैसे अप्रत्यक्ष कर शामिल होते हैं। कारक लागत वह है जो उत्पादन के कारक कमाते हैं: किराया, मज़दूरी, ब्याज और लाभ।\n\nइसलिए राष्ट्रीय आय में शुद्ध अप्रत्यक्ष कर (करों में से सब्सिडी घटाकर) घटाए जाते हैं। सब्सिडी कीमत घटाती है, इसलिए उसे वापस जोड़ा जाता है।"
+      },
+      "media": "img.national-income-indicators.gdp-gnp-nnp-think"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:19",
+      "type": "derivation",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "From market price to national income",
+        "hi": "बाज़ार मूल्य से राष्ट्रीय आय तक"
+      },
+      "steps": [
+        {
+          "latex": "NI = NNP_{mp} - NIT",
+          "say": {
+            "en": "Start from NNP at market price.",
+            "hi": "बाज़ार मूल्य पर NNP से शुरू करें।"
+          },
+          "why": {
+            "en": "NIT removes the taxes that raised the price.",
+            "hi": "NIT वे कर हटाता है जिन्होंने कीमत बढ़ाई।"
+          }
+        },
+        {
+          "latex": "NIT = IT - S",
+          "say": {
+            "en": "NIT is indirect taxes minus subsidies.",
+            "hi": "NIT = अप्रत्यक्ष कर घटाकर सब्सिडी।"
+          },
+          "why": {
+            "en": "A subsidy lowers the price, so it is added back.",
+            "hi": "सब्सिडी कीमत घटाती है, इसलिए उसे वापस जोड़ा जाता है।"
+          }
+        },
+        {
+          "latex": "NI = NNP_{mp} - IT + S",
+          "say": {
+            "en": "Put the two steps together.",
+            "hi": "दोनों चरण मिलाएँ।"
+          }
+        }
+      ]
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:20",
+      "type": "worked_example",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income"
+      ],
+      "depth": 2,
+      "problem": {
+        "en": "GDP at market price is 1,000 crore rupees. Depreciation is 100, net factor income from abroad is minus 20 and net indirect taxes are 80. Find national income.",
+        "hi": "बाज़ार मूल्य पर GDP 1,000 करोड़ रुपये है। मूल्यह्रास 100 है, विदेश से शुद्ध कारक आय ऋण 20 है और शुद्ध अप्रत्यक्ष कर 80 है। राष्ट्रीय आय ज्ञात कीजिए।"
+      },
+      "solution_steps": [
+        {
+          "en": "GNP at market price = GDP + NFIA = 1,000 + (-20) = 980.",
+          "hi": "बाज़ार मूल्य पर GNP = GDP + NFIA = 1,000 + (-20) = 980।"
+        },
+        {
+          "en": "NNP = GNP - depreciation = 980 - 100 = 880.",
+          "hi": "NNP = GNP - मूल्यह्रास = 980 - 100 = 880।"
+        },
+        {
+          "en": "National income = NNP - net indirect taxes = 880 - 80 = 800.",
+          "hi": "राष्ट्रीय आय = NNP - शुद्ध अप्रत्यक्ष कर = 880 - 80 = 800।"
+        }
+      ],
+      "answer": {
+        "en": "800 crore rupees",
+        "hi": "800 करोड़ रुपये"
+      },
+      "answer_value": {
+        "value": 800,
+        "unit": "Rs crore",
+        "tolerance": {
+          "abs": 0
+        }
+      },
+      "common_trap": {
+        "en": "Do not add NFIA to GDP with the wrong sign. A negative NFIA lowers GNP below GDP.",
+        "hi": "NFIA को GDP में गलत चिह्न से न जोड़ें। ऋणात्मक NFIA GNP को GDP से नीचे ले जाता है।"
+      }
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:21",
+      "type": "explainer",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.national.gnp-nfia"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "India: GNP below GDP",
+        "hi": "भारत: GNP, GDP से नीचे"
+      },
+      "body": {
+        "en": "India's NFIA is negative. More factor income leaves the country (profits, interest and royalties paid to foreign owners) than enters it. So India's GNP, also called GNI, is smaller than its GDP.",
+        "hi": "भारत का NFIA ऋणात्मक है। देश से बाहर जाने वाली कारक आय (विदेशी मालिकों को दिए गए लाभ, ब्याज और रॉयल्टी) उसमें आने वाली आय से अधिक है। इसलिए भारत का GNP, जिसे GNI भी कहते हैं, उसके GDP से छोटा है।"
+      },
+      "media": "img.national-income-indicators.gdp-gnp-nnp-worried"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:22",
+      "type": "question",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income"
+      ],
+      "depth": 2,
+      "question": "q.economy.national-income-indicators.gdp-gnp-nnp.0012"
+    },
+    {
+      "id": "economy.national-income-indicators.gdp-gnp-nnp:dd:23",
+      "type": "summary",
+      "concepts": [
+        "economy.national-income-indicators.gdp-gnp-nnp.factor-cost.factor-cost-income"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Market price minus net indirect taxes gives factor cost.",
+          "hi": "बाज़ार मूल्य घटाकर शुद्ध अप्रत्यक्ष कर से कारक लागत मिलती है।"
+        },
+        {
+          "en": "Net indirect taxes = indirect taxes minus subsidies.",
+          "hi": "शुद्ध अप्रत्यक्ष कर = अप्रत्यक्ष कर घटाकर सब्सिडी।"
+        },
+        {
+          "en": "National income = NNP at factor cost.",
+          "hi": "राष्ट्रीय आय = कारक लागत पर NNP।"
+        }
+      ]
+    }
+  ]
+}

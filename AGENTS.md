@@ -19,7 +19,7 @@ Smriti is a gamified, illustrated learning platform for Indian learners: class 1
 
 ## Status
 
-Planning phase. The docs, design tokens and content skills exist. Application code starts with Phase 0 (`docs/IMPLEMENTATION_PLAN.md` §3). Where this file describes folders or commands that don't exist yet, build them as described.
+Built and tested locally, not deployed. The API, the worker, the web app, the mobile app, the marketing site, the shared packages and the SQL migrations (with RLS on every user table) exist and have tests. No real accounts are set up (`docs/DEPLOY.md`) and no content is released (`content/releases.json` is empty). `PROGRESS.md` lists what is done and what is left, `docs/PARITY.md` gives the state of each screen on iOS, Android and web, and `docs/LOCAL_DEV.md` shows how to run everything on one machine.
 
 ## Repository map (target)
 
@@ -49,12 +49,12 @@ Don't swap these without the owner's approval:
 - FastAPI on Railway. Supabase for auth and Postgres. Astro for the marketing site. React Native (Expo) for the mobile apps, and a separate React (Vite) web app. Cloudflare for web hosting. Cloudflare R2 behind the CDN for files.
 - **Agnes AI** for LLM calls and **all** image generation. **Gemini Live** for the realtime voice tutor. **Deepgram** for text-to-speech and speech-to-text.
 - **ClickHouse** as the analytics event store, with Grafana dashboards.
-- On-device SQLite with an action queue, on-device FSRS, versioned content packages with delta patches, and a seed pack in the app.
+- On-device SQLite with an action queue, on-device FSRS, versioned content packages with delta patches, and a seed pack in the app that holds only the content manifests (lessons, questions and images come from the CDN).
 
 ## Rules that always apply
 
 1. **Never write study content by hand in code or docs.** Lessons, questions, mnemonics and every other piece of learning content are produced by running the skills in `skills/`, written to `content/` as JSON, and checked by `content-qa` and a reviewer.
-2. **Never draw illustrations yourself.** No hand-made SVG art, no CSS drawings, no code-generated pictures standing in for illustrations. Every illustration comes from Agnes AI through `skills/visual-director`. Icons come from the Phosphor set. Diagrams that must be interactive are built as sims (`skills/sim-builder`), not drawn as static art.
+2. **Never draw illustrations yourself.** No hand-made SVG art, no CSS drawings, no code-generated pictures standing in for illustrations. Every illustration comes from Agnes AI through `skills/visual-director`. Feature icons are Agnes 3D icons made with `tools/icon3d`; control icons come from the Phosphor set (DESIGN.md §5). Diagrams that must be interactive are built as sims (`skills/sim-builder`), not drawn as static art.
 3. **Never invent facts, numbers or exam patterns.** Every exam pattern cites its official notification (`exam-blueprint`). Every PYQ cites its paper. Every statistic shown to students comes from real data.
 4. **No model identifiers in code.** Model choices come from config (`AI_TIER_*_MODEL`). Call AI through the gateway in `apps/api/ai/`, never a provider SDK directly from a feature.
 5. **No secrets in the repo.** Names go in `.env.example`, values in Railway, Cloudflare and EAS secrets.
@@ -76,17 +76,21 @@ Don't swap these without the owner's approval:
 - **Tests:** pytest for Python, Vitest for packages, Jest and React Native Testing Library for components, Maestro for mobile flows, Playwright for web. Add RLS tests for new tables.
 - **Commits:** imperative mood, one logical change per commit. Pull requests describe what changed, why, and how it was tested, with screenshots for UI changes.
 
-## Commands (to be created in Phase 0)
+## Commands
 
 | Task | Command |
 |---|---|
-| Install | `pnpm install` and `uv sync` |
-| Run everything locally | `docker compose up` then `pnpm dev` |
-| Lint and typecheck | `pnpm lint && pnpm typecheck` and `uv run ruff check && uv run mypy` |
-| Tests | `pnpm test` and `uv run pytest` |
+| Install | `pnpm install`, then `uv sync` in `apps/api` and `apps/worker` |
+| Local database | `pnpm db:up` starts native Postgres on port 54322 and Redis on port 56379 (no Docker; set `PGBIN` if the Postgres binaries are not in `/usr/lib/postgresql/16/bin`). `pnpm db:reset` rebuilds the databases, `pnpm db:down` stops both |
+| Run everything locally | `pnpm stack` (database, content publish, API, worker, web; see `docs/LOCAL_DEV.md`) |
+| Smoke journey | `pnpm stack:smoke` (starts the stack, runs the guest-to-Pro journey over HTTP, stops; see `docs/LOCAL_DEV.md`) |
+| Lint and typecheck | `pnpm lint && pnpm typecheck`, and `uv run ruff check && uv run ruff format --check && uv run mypy` in `apps/api` and `apps/worker` |
+| Tests | `pnpm test`, and `uv run pytest` in `apps/api` and `apps/worker` (needs `pnpm db:up`) |
 | Validate content | `pnpm content:check` (schema, links, coverage) |
+| Check env names | `pnpm env:check` (every variable the code reads is in an `.env.example`, and every listed name is read) |
+| Regenerate the API client | `pnpm --filter @smriti/api-client generate` (CI fails when `check:generated` finds it out of date) |
 | Build a variant | `APP_VARIANT=jee eas build --profile preview` |
-| New migration | `supabase migration new <name>` |
+| New migration | Add `supabase/migrations/<14-digit version>_<name>.sql` with a version later than the last one, then `pnpm db:reset` |
 
 ## Producing content
 

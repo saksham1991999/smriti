@@ -1,0 +1,1208 @@
+{
+  "schema": "media-requests@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Geography of India Part I (Class 11, 2026-27), ch 2 Structure and Physiography",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy102.pdf",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "NCERT Contemporary India I (Class 9, 2022-23), ch 2 Physical Features of India (third-party mirror; official Class 9 link did not return the PDF)",
+      "url": "https://www.cbseguess.com/download-ncert-books/ncert-class-9-sst-5ch02.pdf",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:visual-director",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A, topic himalayas-plains-peninsula (six images) and topic indian-rivers (eight images). All fourteen are Agnes images (agnes-image-2.5-flash, 2K, 3:2, soft 3D house style shaped like the SUNNY style preset). Each was viewed after generation: no text, no letters, no numbers. Status generated: a person must approve each image before publish. subject_family is history for every request in this file, because the schema SubjectFamily enum has no geography member. Several cards in a lesson share one still (see used_by); one topic-01 card (dd:04, Shiwalik) still uses the foothills still because no Shiwalik still exists yet. Run A, topic lakes-waterfalls-india: five Agnes images (agnes-image-2.1-flash, 2K, 3:2, sunny-scene house style). Each was viewed after generation: no text, no letters, no numbers. Status generated: a person must approve each image before publish. No existing still was reused, because no lake or waterfall still existed. Several cards share one still (see used_by). Run A, topic passes-gaps-map: five Agnes images (agnes-image-2.5-flash, 2K, 3:2, soft 3D house style, sunny-scene preset). Each was viewed after generation: no text, no letters, no numbers. Rejected before ingest: one photoreal caravan image (style mismatch), and one first Palakkad image (generic hills and palms, no visible gap). Status generated: a person must approve each image before publish. The himalayan-pass and karakoram-caravan-v2 briefs record the prompt wording as closely as the generation log allows; the other three briefs are the exact prompts sent. No existing still was reused. Several cards share one still (see used_by).",
+  "requests": [
+    {
+      "id": "img.indian-rivers.brahmaputra-braided",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a very wide braided river in a green valley, many pale sand bars and small islands dividing the water into several shallow channels, low green hills on both sides. Soft 3D illustration, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, a soft gradient background in warm sand tint, Indian landscape, clean minimal composition, centred, generous padding. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "very wide channel",
+        "many sand bars",
+        "several parallel channels",
+        "low green hills"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a very wide braided river with many sand bars splitting it into several shallow channels between low green hills.",
+        "hi": "नरम 3D दृश्य में बहुत चौड़ी शाखित नदी, अनेक रेत के टापू उसे कई उथले मार्गों में बाँटते हैं, दोनों ओर नीची हरी पहाड़ियाँ।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.indian-rivers:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "63c234a724f8f90b35a622b6e440c317bf558814ce82329e2cb113f75a805829",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 32350,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.indian-rivers.ganga-plain-meander",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a wide river on a flat green plain seen from a gentle angle: the channel splits around pale sand bars into braided strands, then bends in a broad loop, with a crescent-shaped oxbow lake cut off beside it, low green banks and a few palms. Soft 3D illustration, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, a soft gradient background in warm sand tint, Indian landscape, clean minimal composition, centred, generous padding. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "braided strands",
+        "sand bars",
+        "meander loop",
+        "oxbow lake"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a wide braided river on a flat green plain, with sand bars, a broad meander loop and a crescent oxbow lake.",
+        "hi": "नरम 3D दृश्य में हरे समतल मैदान पर चौड़ी शाखित नदी, रेत के टापू, बड़ा घुमाव और अर्धचंद्राकार ऑक्सबो झील।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.indian-rivers:dd:07",
+        "geography.india-physiography-drainage.indian-rivers:dd:17",
+        "geography.india-physiography-drainage.indian-rivers:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c6c2d4994cf58a8d23784d9c2cf1efcfe6b72d1d725800f1ea0e26ca8cc35ffc",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 28624,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.indian-rivers.himalayan-gorge-river",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a snow-fed Himalayan river in a deep V-shaped gorge between two steep rock walls, tall snow-capped peaks behind, a narrow strip of sky, white water rushing over rounded boulders in the channel. Soft 3D illustration, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, a soft gradient background in warm sand tint, Indian landscape, clean minimal composition, centred, generous padding. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "snow peaks",
+        "deep V-shaped gorge",
+        "fast river with boulders"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a snow-fed Himalayan river cutting a deep V-shaped gorge between two steep rock walls, with snow peaks behind.",
+        "hi": "नरम 3D दृश्य में बर्फ से पोषित हिमालयी नदी दो खड़ी चट्टानी दीवारों के बीच गहरा V आकार का गॉर्ज काटती है, पीछे बर्फीली चोटियाँ हैं।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.indian-rivers:dd:01",
+        "geography.india-physiography-drainage.indian-rivers:dd:03",
+        "geography.india-physiography-drainage.indian-rivers:dd:04",
+        "geography.india-physiography-drainage.indian-rivers:dd:16"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "480849ed2447c73358de36bd27cdee07165f9ce13ac65e06d68919fec37dd3e3",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 80240,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.indian-rivers.peninsular-river-plateau",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a broad shallow river on a rocky plateau: wide flat rocky bed with rounded boulders and thin sandy banks, low scrub and dry grass on both sides, flat-topped hills in the distance, one steady channel with no loops. Soft 3D illustration, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, a soft gradient background in warm sand tint, Indian landscape, clean minimal composition, centred, generous padding. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "shallow wide channel",
+        "rocky bed",
+        "flat-topped hills",
+        "no meanders"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a broad shallow river on a rocky plateau, with a rocky bed, dry scrub banks and flat-topped hills behind.",
+        "hi": "नरम 3D दृश्य में चट्टानी पठार पर चौड़ी उथली नदी, पथरीला तल, सूखी झाड़ियों वाले किनारे और पीछे सपाट शीर्ष की पहाड़ियाँ।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.indian-rivers:dd:09",
+        "geography.india-physiography-drainage.indian-rivers:dd:10",
+        "geography.india-physiography-drainage.indian-rivers:dd:12",
+        "geography.india-physiography-drainage.indian-rivers:dd:13",
+        "geography.india-physiography-drainage.indian-rivers:dd:19"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0208eb974af10c066cbc09801650f4e9e070370dba238c685e04fec5f09b4fbb",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 94976,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.indian-rivers.rift-valley-river",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a straight river running through a rift valley: two long steep parallel escarpments of dark rock on the left and right, a narrow flat floor between them, the river flowing in a nearly straight line down the middle. Soft 3D illustration, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, a soft gradient background in warm sand tint, Indian landscape, clean minimal composition, centred, generous padding. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "two parallel steep walls",
+        "narrow flat valley floor",
+        "straight river channel"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a straight river between two long steep parallel rock walls on a narrow flat valley floor.",
+        "hi": "नरम 3D दृश्य में संकरे समतल तल पर दो लंबी खड़ी समानांतर चट्टानी दीवारों के बीच सीधी बहती नदी।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.indian-rivers:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "8de4049e4651d64040760afb18ae602fe6e3b6ab3d72e23ba38b2dd428f1a1f8",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 44400,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.indian-rivers.river-confluence",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of two rivers meeting: a pale grey-green mountain river arriving from the left and a darker blue-green river arriving from the right, joining at a single point in the centre and flowing on as one wider river towards the viewer, low forested hills behind. Soft 3D illustration, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, a soft gradient background in warm sand tint, Indian landscape, clean minimal composition, centred, generous padding. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "two separate channels",
+        "one meeting point",
+        "one combined channel"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of two rivers meeting at one point and flowing on as a single wider channel, with low forested hills behind.",
+        "hi": "नरम 3D दृश्य में दो नदियाँ एक बिंदु पर मिलकर एक चौड़े मार्ग के रूप में आगे बहती हैं, पीछे नीची वनाच्छादित पहाड़ियाँ हैं।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.indian-rivers:dd:02",
+        "geography.india-physiography-drainage.indian-rivers:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "ccc974dcaa24ee526f2f876eb7450358bc5c743bada954ad8438e3ed27f4b578",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 18808,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.indian-rivers.river-dam-canal",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a multipurpose river project: a tall concrete gravity dam across a river between two green hills, a wide blue reservoir behind it, and an irrigation canal branching off to one side and running between green farm fields. Soft 3D illustration, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, a soft gradient background in warm sand tint, Indian landscape, clean minimal composition, centred, generous padding. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "dam wall",
+        "reservoir",
+        "canal leading to fields"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a concrete dam across a river, a wide reservoir behind it and an irrigation canal running between green fields.",
+        "hi": "नरम 3D दृश्य में नदी पर कंक्रीट का बाँध, पीछे चौड़ा जलाशय और हरे खेतों के बीच बहती सिंचाई नहर।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.indian-rivers:dd:21",
+        "geography.india-physiography-drainage.indian-rivers:dd:22",
+        "geography.india-physiography-drainage.indian-rivers:dd:23",
+        "geography.india-physiography-drainage.indian-rivers:dd:24",
+        "geography.india-physiography-drainage.indian-rivers:dd:25"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "aadb6ab1b2867a4352794ab937ffe1be296e91d9d43e7a73b6bfd223dd9cffb4",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 65574,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.indian-rivers.river-delta-sea",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a river delta seen from above at an angle: one river arriving from the top, splitting into several fan-shaped channels that reach a pale blue sea at the bottom, green mangrove patches and sand spits between the channels, a small fishing boat on the water. Soft 3D illustration, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, a soft gradient background in warm sand tint, Indian landscape, clean minimal composition, centred, generous padding. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "one river splitting into several channels",
+        "fan shape",
+        "sea at the edge",
+        "mangrove patches"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a river delta splitting into fan-shaped channels that reach the sea, with mangrove patches between them.",
+        "hi": "नरम 3D दृश्य में नदी का डेल्टा पंखे के आकार की शाखाओं में बँटकर समुद्र तक पहुँचता है, बीच में मैंग्रोव के झुरमुट हैं।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.indian-rivers:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "2711d38c7d45e2ad5ee24bbadfeff0235209b4d6ae67c34d7137f21c89286a02",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 71938,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.physiography.coral-islands",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a small tropical island ringed by a pale coral reef, a turquoise lagoon inside the ring, palm trees on the sand, and a dark volcanic peak rising on a neighbouring island far out in the sea, rounded simplified scenery, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, a soft gradient background in warm sand tint, clean minimal composition, centred, generous padding. Must show: ring-shaped coral reef, lagoon, palm trees, volcanic peak. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "small coral islands",
+        "lagoon",
+        "palm trees"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of small coral islands with a lagoon and palm trees in clear sea water.",
+        "hi": "नरम 3D दृश्य में साफ समुद्री पानी में छोटे प्रवाल द्वीप, एक लैगून और ताड़ के पेड़।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:22",
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:23"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "3f883c8d294451070fa4678f8edc6a46b8c60c1283cd166ff9b7cbdf7b954876",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 47418,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.physiography.deccan-black-soil",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a broad tableland with flat-topped hills and dark black soil fields, a distant wall of steep green hills along the left edge, the sun low over the plateau, a few dry trees and a small village with rounded houses, rounded simplified scenery, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, a soft gradient background in warm sand tint, Indian landscape, clean minimal composition, centred, generous padding. Must show: flat-topped hills, dark black soil fields, steep hill wall at the edge. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "flat-topped hills",
+        "dark soil fields",
+        "distant wall of hills"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a tableland with flat-topped hills, dark soil fields and a distant wall of hills.",
+        "hi": "नरम 3D दृश्य में समतल पठार: सपाट शीर्ष वाली पहाड़ियाँ, गहरी मिट्टी के खेत और दूर पहाड़ियों की दीवार।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:16",
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:17",
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "cb8c40b35f55036238289459d4401455a21587d57443f0bed7bbfd4824c63423",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 45416,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.physiography.east-coast-delta",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a wide flat coastal plain at the sea: a river fanning out into several channels as it reaches the Bay of Bengal, a broad lagoon, coconut palms, a few small wooden fishing boats on the water, a sandy beach, rounded simplified scenery, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, a soft gradient background in warm sand tint, Indian coast, clean minimal composition, centred, generous padding. Must show: river splitting into channels (delta), wide flat coast, palms, boats. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "branching river channels",
+        "wide flat coastal plain",
+        "sea"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a river delta on a wide coastal plain, with branching channels reaching the sea.",
+        "hi": "नरम 3D दृश्य में चौड़े तटीय मैदान पर नदी डेल्टा, जिसकी शाखाएँ समुद्र तक पहुँचती हैं।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:21",
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:20"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a675a6df13a50bbc33a0aa4a5c13ae35dac3592b1b0f79989115630d397538ac",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 62778,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.physiography.foothills-bhabar-terai",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a scene from the foothills to the plain: in the foreground a broad fan of grey pebbles and boulders where a mountain stream spreads out and sinks into the gravel, then a band of dense green marsh and tall grass with a few trees, then open green fields in the distance, rounded simplified scenery, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, a soft gradient background in warm sand tint, Indian landscape, clean minimal composition, centred, generous padding. Must show: stream sinking into pebbles, marshy green belt, distant fields. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "stream sinking into pebbles",
+        "marshy green belt",
+        "distant fields"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view from hills to plain: a stream sinking into a pebble fan, a marshy green belt, and distant fields.",
+        "hi": "नरम 3D दृश्य में पहाड़ों से मैदान तक: कंकड़ों के पंखे में समाती धारा, दलदली हरी पट्टी और दूर के खेत।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:12",
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:04",
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7d641b3240d08dc6832a02cdb40ff9cd452b035423461ca66d52dec9baf91970",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 92436,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.physiography.himalaya-three-ranges",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a scene of three parallel mountain ranges seen from the south: low green foothills in front, a middle range of forested hills, and tall snow-capped peaks at the back, a deep valley with a small river between the ranges, rounded simplified scenery, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, a soft gradient background in warm sand tint, Indian landscape, clean minimal composition, one clear focal point, centred, generous padding. Must show: three parallel ranges, snow peaks at the back, forested hills in the middle, foothills in front. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "three parallel ranges",
+        "snow peaks at the back",
+        "forested hills in the middle",
+        "foothills in front"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of three parallel Himalayan ranges: foothills, forested hills and snow peaks, with a river valley between.",
+        "hi": "नरम 3D दृश्य में हिमालय की तीन समानांतर श्रेणियाँ: तलहटी, वनाच्छादित पहाड़ियाँ और बर्फीली चोटियाँ, बीच में नदी घाटी।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:01",
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:02",
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:03",
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:05",
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:07",
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:08",
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c8d6a03732cdb9eccd6f7a29a451eabb5f9d0d9ad2276ed825d5534b4f2b0722",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 69086,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.physiography.plain-bhangar-khadar",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a flat river plain seen from a gentle angle: a higher, older terrace of brown-yellow fields on one side, a lower bright green fertile floodplain next to a winding river with a crescent-shaped oxbow lake and small sand bars, rows of crops, rounded simplified scenery, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, a soft gradient background in warm sand tint, Indian landscape, clean minimal composition, centred, generous padding. Must show: a higher terrace and a lower floodplain, winding river, oxbow lake. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "higher terrace",
+        "lower floodplain",
+        "winding river",
+        "oxbow lake"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a river plain: a higher older terrace, a lower green floodplain and a winding river with an oxbow lake.",
+        "hi": "नरम 3D दृश्य में नदी का मैदान: ऊँचा पुराना चबूतरा, नीचा हरा बाढ़ मैदान और घुमावदार नदी के साथ एक ऑक्सबो झील।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:14",
+        "geography.india-physiography-drainage.himalayas-plains-peninsula:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "4b1a59d1853e09ac7096a658f3a7f56da8858337f10f2e102a3d7d97962cbe63",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 35856,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.lakes-waterfalls-india.wular-tectonic-lake",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a large calm freshwater lake in a Himalayan valley in Kashmir, still water reflecting snowy mountains and tall poplar trees along the shore, a few small wooden boats on the water, pine forest on the slopes, no people in close view, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated natural palette with teal and green accents, soft gradient background in pale teal #E3F4F8, rounded simplified scenery, Indian geography setting, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, script, writing, labels, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs, East Asian features",
+      "must_show": [
+        "calm lake in a Himalayan valley",
+        "snowy peaks reflected in water",
+        "poplar trees on shore",
+        "small boats"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a calm lake in a Himalayan valley, reflecting snowy peaks and tall poplar trees, with two small boats on the water.",
+        "hi": "नरम 3D दृश्य में हिमालयी घाटी की शांत झील, जिसमें बर्फ़ीली चोटियाँ और ऊँचे पॉपलर पेड़ प्रतिबिंबित हैं, पानी पर दो छोटी नावें।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.lakes-waterfalls-india:dd:01",
+        "geography.india-physiography-drainage.lakes-waterfalls-india:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c1004751489545a319a559c17c05ea5cef9214dcabaef16bd936b5b92afaa29a",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 57572,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.lakes-waterfalls-india.chilika-lagoon",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a broad shallow brackish lagoon separated from the open sea by a long thin sandy barrier ridge with a line of palm trees, several wooden fishing boats with brown sails on the lagoon, blue sea beyond the ridge, coastal Odisha scenery, no people in close view, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated natural palette with teal and green accents, soft gradient background in pale teal #E3F4F8, rounded simplified scenery, Indian geography setting, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, script, writing, labels, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs, East Asian features",
+      "must_show": [
+        "shallow lagoon",
+        "sandy ridge with palm trees",
+        "brown-sailed fishing boats",
+        "sea beyond the ridge"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a shallow coastal lagoon behind a sandy ridge lined with palm trees, with brown-sailed fishing boats on the water.",
+        "hi": "नरम 3D दृश्य में तटीय उथली लैगून, जिसके पीछे रेतीले टीले पर ताड़ के पेड़ हैं, और पानी पर भूरे पाल वाली मछली पकड़ने की नावें।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.lakes-waterfalls-india:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7766d02ee4fd8381f83f73ba3fb20d5895cc27ef09bc99d15ba976504a30c9af",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 43470,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.lakes-waterfalls-india.sambhar-salt-lake",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a vast flat white salt pan of a dry salt lake at the edge of a desert, shallow pinkish water in patches, a flock of pink flamingos standing in the shallows, low sandstone hills and dry thorn scrub in the background, Rajasthan, no people, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated natural palette with teal and green accents, soft gradient background in pale teal #E3F4F8, rounded simplified scenery, Indian geography setting, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, script, writing, labels, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs, East Asian features",
+      "must_show": [
+        "white salt pan",
+        "pink shallow water",
+        "pink flamingos",
+        "desert hills"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a white salt pan with pink water, where pink flamingos stand in the shallows in front of desert hills.",
+        "hi": "नरम 3D दृश्य में सफ़ेद नमक के मैदान और गुलाबी पानी में खड़े गुलाबी फ़्लेमिंगो, पीछे रेगिस्तानी पहाड़ियाँ।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.lakes-waterfalls-india:dd:03",
+        "geography.india-physiography-drainage.lakes-waterfalls-india:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "bc42fa760905dbf02937c84f227c1cb93b3bcadd4da215b884bb1777b41fd9e0",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 65978,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.lakes-waterfalls-india.lonar-crater-lake",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of an almost circular crater lake sitting in a bowl-shaped rim of dark basalt rock, green forest covering the crater walls, a small green-blue lake at the bottom of the crater, Deccan plateau landscape, no people, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated natural palette with teal and green accents, soft gradient background in pale teal #E3F4F8, rounded simplified scenery, Indian geography setting, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, script, writing, labels, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs, East Asian features",
+      "must_show": [
+        "almost circular crater",
+        "dark basalt rim",
+        "green forest on the slopes",
+        "small lake at the bottom"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a nearly circular crater with dark basalt walls, green forest on the inner slopes and a small green lake at the bottom.",
+        "hi": "नरम 3D दृश्य में लगभग गोल गड्ढा, जिसकी गहरी बेसाल्ट दीवारों पर हरे जंगल हैं और तल पर एक छोटी हरी झील।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.lakes-waterfalls-india:dd:02",
+        "geography.india-physiography-drainage.lakes-waterfalls-india:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d1d663b03a210ffccea47fcd7acb2f70107f78e25563d02152b7e9d6f32a2109",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 83814,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.lakes-waterfalls-india.jog-falls-tiers",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D illustration of a tall waterfall that splits into several white streams and drops down a steep green cliff into a deep chasm, mist rising from the base, dense monsoon forest of the Western Ghats, no people, rounded friendly shapes, clean minimal composition, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated natural palette with teal and green accents, soft gradient background in pale teal #E3F4F8, rounded simplified scenery, Indian geography setting, no text, no letters, no numbers, no logos, high detail, centred, generous padding; negative: text, watermark, logo, signature, letters, numbers, script, writing, labels, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs, East Asian features",
+      "must_show": [
+        "tall waterfall",
+        "several white streams",
+        "green cliff",
+        "mist at the base"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a tall waterfall splitting into several white streams down a green cliff, with mist at its base.",
+        "hi": "नरम 3D दृश्य में एक ऊँचा जलप्रपात, जो हरी चट्टान से गिरती कई सफ़ेद धाराओं में बँटता है, तल पर फुहार।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.lakes-waterfalls-india:dd:09",
+        "geography.india-physiography-drainage.lakes-waterfalls-india:dd:10",
+        "geography.india-physiography-drainage.lakes-waterfalls-india:dd:11",
+        "geography.india-physiography-drainage.lakes-waterfalls-india:dd:12",
+        "geography.india-physiography-drainage.lakes-waterfalls-india:dd:13",
+        "geography.india-physiography-drainage.lakes-waterfalls-india:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "2c6ce656cd1ec5b91cb03a41a70d31c2aea31edcda2cf8cbce5aa404e118bc37",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 43050,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.passes-gaps-map.himalayan-pass",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D stylised illustration of a Himalayan mountain pass: a snowy saddle between high snow peaks, a small cairn with plain prayer flags on the crest, a narrow dirt road climbing to the top, cold blue-white palette with a pale blue gradient background, no people, no text, no letters, no numbers, no signs with writing, centred, generous padding.",
+      "must_show": [
+        "snowy saddle between peaks",
+        "cairn with prayer flags",
+        "narrow road climbing to the pass"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a snowy mountain pass: a low saddle between snow peaks, a small cairn with prayer flags and a narrow dirt road climbing to the top.",
+        "hi": "नरम 3D दृश्य में बर्फ़ीला पर्वत-दर्रा: बर्फ़ीली चोटियों के बीच एक नीची काठी, प्रार्थना-ध्वजों वाला छोटा शिलास्तूप और ऊपर चढ़ती संकरी कच्ची सड़क।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.passes-gaps-map:dd:02",
+        "geography.india-physiography-drainage.passes-gaps-map:dd:05",
+        "geography.india-physiography-drainage.passes-gaps-map:dd:06",
+        "geography.india-physiography-drainage.passes-gaps-map:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "be6f779c9218fbb29b4c5c375654034194d2f544a38b49c441ab2b4b82def6b6",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 50222,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.passes-gaps-map.karakoram-caravan",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D stylised illustration of a high-altitude caravan trail: a dirt track crossing rounded barren hills toward a snow peak and a glacier tongue, a few yaks walking on the trail, pale cool palette, no people, no text, no letters, no numbers, centred, generous padding. (Prompt wording reconstructed from the generation log; the stylised v2 image was accepted, the photoreal first try was rejected.)",
+      "must_show": [
+        "dirt trail over rounded hills",
+        "snow peak",
+        "glacier tongue",
+        "yaks on the trail"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a high mountain route: a dirt trail with yaks crossing rounded hills toward a snow peak and a glacier tongue.",
+        "hi": "नरम 3D दृश्य में ऊँचा पर्वतीय मार्ग: गोल पहाड़ियों के बीच कच्चा रास्ता, जिस पर याक चल रहे हैं, और दूर बर्फ़ीली चोटी तथा हिमनद।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.passes-gaps-map:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "b6120c8874a85a553ab41866a7c3b465dc7591c6fee6151346d7fc80f0a2d6a8",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 23464,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.passes-gaps-map.palakkad-gap",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D stylised illustration of the Palakkad Gap in the Western Ghats: two long forested mountain ranges on the left and right, with a broad low flat valley pass between them in the middle, a single road and a railway track running through the gap, a few clouds drifting in from the left, lush green slopes, muted teal sky, plain light background, no people, no text, no letters, no signs with writing",
+      "must_show": [
+        "two forested ranges",
+        "broad low gap between them",
+        "road and railway through the gap"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a broad low gap between two forested mountain ranges, with a road and a railway track running through the valley floor.",
+        "hi": "नरम 3D दृश्य में दो वनाच्छादित पर्वत श्रेणियों के बीच चौड़ा, नीचा दर्रा, जिसकी घाटी में सड़क और रेल पटरी हैं।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.passes-gaps-map:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "c90442b878f3eb92689b8da71e8925aa31e8fef07bb0dd3b41a8d33f6b60762d",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 67048,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.passes-gaps-map.ghat-railway",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D stylised illustration of a steep mountain railway climbing a forested Western Ghats incline: a single railway track zig-zagging up a steep green hillside through a rock cutting toward a pass, a small tunnel mouth on the slope, misty clouds at the crest, cool palette, plain light background, no people, no text, no letters, no signs with writing",
+      "must_show": [
+        "single railway track zig-zagging uphill",
+        "forested steep slope",
+        "tunnel mouth",
+        "misty crest"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a single railway track zig-zagging up a forested hillside to a tunnel mouth near the crest, with mist over the top.",
+        "hi": "नरम 3D दृश्य में एक रेल पटरी जंगली पहाड़ी पर घुमावदार चढ़ाई करती हुई चोटी के पास सुरंग के मुँह तक जाती है, शिखर पर कोहरा है।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.passes-gaps-map:dd:10",
+        "geography.india-physiography-drainage.passes-gaps-map:dd:12",
+        "geography.india-physiography-drainage.passes-gaps-map:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "214f37c6634834a7c1587b0b36f8a9c343c0bbba6d86873392cf9edd2b4a7d09",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 54956,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.passes-gaps-map.river-gap",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Soft 3D stylised illustration of a river emerging from a gorge in the Shivalik foothills onto a wide flat plain: a broad clear river flowing out of a narrow V-shaped gap between two forested hill ranges, the river spreading onto open green plains in the foreground, pale sky, cool palette, plain light background, no people, no text, no letters, no signs with writing",
+      "must_show": [
+        "river leaving a narrow gap",
+        "forested hill ranges on both sides",
+        "flat green plain in front"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a river flowing out of a narrow gap between two forested hill ranges onto a broad green plain.",
+        "hi": "नरम 3D दृश्य में दो वनाच्छादित पहाड़ी श्रेणियों के संकरे अंतराल से निकलकर चौड़े हरे मैदान में बहती नदी।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.passes-gaps-map:dd:01",
+        "geography.india-physiography-drainage.passes-gaps-map:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "637f45d44915bf90089962ce27e362f62237e0df2d9f32dc5af081197951f815",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 17960,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.doabs-deltas-map.doab-plain",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "a simple scene showing a flat green alluvial plain of farm fields lying between two wide rivers that meet at a confluence, golden crop fields, a small rural Indian village with rounded simplified mud-walled houses in the distance, one clear focal point, soft gradient background in warm sand tint, rounded simplified scenery. Soft 3D illustration, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, clean minimal composition, centred. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "two wide rivers meeting",
+        "flat land between the rivers",
+        "golden crop fields",
+        "rounded village houses"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of flat farm fields lying between two rivers that meet, with a small village of rounded houses in the distance.",
+        "hi": "नरम 3D दृश्य में दो नदियों के बीच समतल खेत हैं, जहाँ नदियाँ मिलती हैं, और दूर एक छोटा गाँव है जिसमें गोल घर हैं।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.doabs-deltas-map:dd:01",
+        "geography.india-physiography-drainage.doabs-deltas-map:dd:02",
+        "geography.india-physiography-drainage.doabs-deltas-map:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "b427124f2022a91e14b061ed06d2a634e22a52b6bef6299503d551581a38338f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 33272,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.doabs-deltas-map.silt-fan",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "a simple scene showing a river flowing out of a narrow rocky valley into a wide flat plain, the water slowing down, golden silt settling as a fan-shaped sandbank at the river mouth, one clear focal point, soft gradient background in warm sand tint, rounded simplified scenery. Soft 3D illustration, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, clean minimal composition, centred. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "river leaving a narrow valley",
+        "water slowing down",
+        "fan-shaped silt deposit at the mouth"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a river leaving a narrow valley and dropping a fan-shaped golden silt deposit at its mouth.",
+        "hi": "नरम 3D दृश्य में एक नदी संकरी घाटी से निकलकर अपने मुहाने पर सुनहरी गाद का पंखे जैसा जमाव छोड़ रही है।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.doabs-deltas-map:dd:04",
+        "geography.india-physiography-drainage.doabs-deltas-map:dd:05",
+        "geography.india-physiography-drainage.doabs-deltas-map:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "4ae79eaaece0c54d36c79695274c95bd60fdba898e9253c147a355170d215eff",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 24318,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.doabs-deltas-map.delta-fan",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "a simple scene showing a river entering the sea and splitting into many branching channels that fan out into the blue water like an open hand, pale brown silt deposits, green wetland edges along the channels, one clear focal point, soft gradient background in warm sand tint, rounded simplified scenery. Soft 3D illustration, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, clean minimal composition, centred. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "river splitting into many channels",
+        "channels fanning out into the sea",
+        "pale silt deposits",
+        "green wetland edges"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a river splitting into many branching channels that fan out into the sea over pale silt.",
+        "hi": "नरम 3D दृश्य में एक नदी कई शाखाओं में बँटकर हल्की गाद के ऊपर से समुद्र में पंखे की तरह फैल रही है।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.doabs-deltas-map:dd:06",
+        "geography.india-physiography-drainage.doabs-deltas-map:dd:09",
+        "geography.india-physiography-drainage.doabs-deltas-map:dd:10",
+        "geography.india-physiography-drainage.doabs-deltas-map:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "60aa4382c080a26618e911eaa0d769be5646761612301f2e036609feb494ee20",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 30864,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.doabs-deltas-map.mangrove-creeks",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "a simple scene showing a dense green mangrove forest standing in shallow brackish water, narrow tidal creeks winding between the tree roots, a calm pale sky, Indian coastal delta landscape, one clear focal point, soft gradient background in warm sand tint, rounded simplified scenery. Soft 3D illustration, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, saturated warm earthy palette with teal accents, clean minimal composition, centred. Must not show: text, letters, numbers, labels, arrows, logos, watermark, people, clutter, harsh shadows, distorted shapes.",
+      "must_show": [
+        "dense mangrove trees with prop roots",
+        "shallow brackish water",
+        "narrow tidal creeks"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels",
+        "watermark",
+        "people"
+      ],
+      "alt": {
+        "en": "Soft 3D view of a dense mangrove forest standing in shallow water, with narrow creeks winding between the roots.",
+        "hi": "नरम 3D दृश्य में घने मैंग्रोव वृक्ष उथले पानी में खड़े हैं, और जड़ों के बीच संकरी धाराएँ बह रही हैं।"
+      },
+      "used_by": [
+        "geography.india-physiography-drainage.doabs-deltas-map:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "55595015eff78240f82711e08eb2ca2beedd206b2e274580d5e8d6957a56807b",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 141482,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    }
+  ]
+}

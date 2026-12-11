@@ -1,0 +1,522 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "NASA Earth Fact Sheet (NSSDC): orbital and bulk parameters",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: Pluto & Dwarf Planets (IAU 2006 definition, three criteria)",
+      "url": "https://science.nasa.gov/dwarf-planets/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: Asteroids (main belt between Mars and Jupiter)",
+      "url": "https://science.nasa.gov/solar-system/asteroids/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Science: The Kuiper Belt (icy region beyond Neptune, home to Pluto)",
+      "url": "https://science.nasa.gov/solar-system/kuiper-belt/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Library of Congress, Everyday Mysteries: Why is Pluto no longer a planet?",
+      "url": "https://www.loc.gov/everyday-mysteries/astronomy/item/why-is-pluto-no-longer-a-planet/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: IAU definition of planet (cites IAU General Assembly Resolutions 5 and 6, 2006-08-24)",
+      "url": "https://en.wikipedia.org/wiki/IAU_definition_of_planet",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A. 8.3 minutes of sunlight travel time is derived from NASA's mean distance and the speed of light (299,792 km/s), not quoted from one source. Kuiper belt distances (30 to 50 AU), perihelion and aphelion dates, and the statement on the Northern Hemisphere are left out (single source or not in scope). Cheat sheet, questions and mnemonics come in Run B.",
+  "id": "geography.earth-universe.solar-system:deep_dive",
+  "topic": "geography.earth-universe.solar-system",
+  "mode": "deep_dive",
+  "estimated_minutes": 17,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.earth-universe.solar-system.belts.asteroid-belt",
+    "geography.earth-universe.solar-system.belts.kuiper-belt",
+    "geography.earth-universe.solar-system.earth-numbers.axial-tilt",
+    "geography.earth-universe.solar-system.earth-numbers.mean-distance",
+    "geography.earth-universe.solar-system.earth-numbers.perihelion-aphelion",
+    "geography.earth-universe.solar-system.earth-numbers.rotation-revolution",
+    "geography.earth-universe.solar-system.planets.eight-planets-order",
+    "geography.earth-universe.solar-system.planets.inner-outer-families",
+    "geography.earth-universe.solar-system.planets.planet-definition-2006",
+    "geography.earth-universe.solar-system.planets.pluto-dwarf-planet"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "The rail of eight",
+        "hi": "आठ का क्रम"
+      },
+      "subtopic": "geography.earth-universe.solar-system.planets",
+      "card_ids": [
+        "geography.earth-universe.solar-system:dd:01",
+        "geography.earth-universe.solar-system:dd:02",
+        "geography.earth-universe.solar-system:dd:03"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Two families",
+        "hi": "दो परिवार"
+      },
+      "subtopic": "geography.earth-universe.solar-system.planets",
+      "card_ids": [
+        "geography.earth-universe.solar-system:dd:04",
+        "geography.earth-universe.solar-system:dd:05"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Three tests",
+        "hi": "तीन परीक्षण"
+      },
+      "subtopic": "geography.earth-universe.solar-system.planets",
+      "card_ids": [
+        "geography.earth-universe.solar-system:dd:06",
+        "geography.earth-universe.solar-system:dd:07",
+        "geography.earth-universe.solar-system:dd:08"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Two belts",
+        "hi": "दो पट्टियाँ"
+      },
+      "subtopic": "geography.earth-universe.solar-system.belts",
+      "card_ids": [
+        "geography.earth-universe.solar-system:dd:09",
+        "geography.earth-universe.solar-system:dd:10"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "Earth's numbers",
+        "hi": "पृथ्वी के आँकड़े"
+      },
+      "subtopic": "geography.earth-universe.solar-system.earth-numbers",
+      "card_ids": [
+        "geography.earth-universe.solar-system:dd:11",
+        "geography.earth-universe.solar-system:dd:12",
+        "geography.earth-universe.solar-system:dd:13",
+        "geography.earth-universe.solar-system:dd:14",
+        "geography.earth-universe.solar-system:dd:15"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-6",
+      "title": {
+        "en": "Remember the order",
+        "hi": "क्रम याद रखो"
+      },
+      "subtopic": "geography.earth-universe.solar-system.planets",
+      "card_ids": [
+        "geography.earth-universe.solar-system:dd:16",
+        "geography.earth-universe.solar-system:dd:17"
+      ],
+      "estimated_minutes": 2
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.earth-universe.solar-system:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.earth-universe.solar-system.planets.planet-definition-2006"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A planet lost its place in 2006",
+        "hi": "2006 में एक ग्रह अपनी जगह खो बैठा"
+      },
+      "body": {
+        "en": "In 2006, the Solar System lost one planet. No object moved in the sky. Only the definition changed. Why did the definition change, and which planet was it?",
+        "hi": "2006 में सौरमंडल ने एक ग्रह खो दिया। आसमान में कोई पिंड नहीं हिला। सिर्फ़ परिभाषा बदली। परिभाषा क्यों बदली, और वह ग्रह कौन सा था?"
+      },
+      "media": "img.earth-universe.hook-samvid"
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solar-system.planets.eight-planets-order"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Eight planets, in one order",
+        "hi": "आठ ग्रह, एक क्रम में"
+      },
+      "body": {
+        "en": "From the Sun outward, the 8 planets are Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune. Earth is planet 3. This order does not change.",
+        "hi": "सूर्य से बाहर की ओर 8 ग्रह हैं: बुध (Mercury), शुक्र (Venus), पृथ्वी (Earth), मंगल (Mars), बृहस्पति (Jupiter), शनि (Saturn), यूरेनस (Uranus) और नेपच्यून (Neptune)। पृथ्वी ग्रह 3 है। यह क्रम नहीं बदलता।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Planet 3",
+            "hi": "ग्रह 3"
+          },
+          "definition": {
+            "en": "Earth, the third planet from the Sun.",
+            "hi": "पृथ्वी, सूर्य से तीसरा ग्रह।"
+          }
+        }
+      ],
+      "media": "img.earth-universe.solar-system-order"
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:03",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.solar-system.planets.eight-planets-order"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "The Solar System has 8 planets.",
+          "hi": "सौरमंडल में 8 ग्रह हैं।"
+        },
+        {
+          "en": "Order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.",
+          "hi": "सूर्य से क्रम: बुध, शुक्र, पृथ्वी, मंगल, बृहस्पति, शनि, यूरेनस, नेपच्यून।"
+        },
+        {
+          "en": "Earth is planet 3.",
+          "hi": "पृथ्वी ग्रह 3 है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solar-system.planets.inner-outer-families"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Two families of four",
+        "hi": "चार-चार के दो परिवार"
+      },
+      "body": {
+        "en": "Mercury, Venus, Earth and Mars are small rocky planets. They are the inner planets. Jupiter, Saturn, Uranus and Neptune are giant planets. They are the outer planets.",
+        "hi": "बुध (Mercury), शुक्र (Venus), पृथ्वी (Earth) और मंगल (Mars) छोटे चट्टानी ग्रह हैं। ये अंदरूनी ग्रह हैं। बृहस्पति (Jupiter), शनि (Saturn), यूरेनस (Uranus) और नेपच्यून (Neptune) विशाल ग्रह हैं। ये बाहरी ग्रह हैं।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Inner planets",
+            "hi": "अंदरूनी ग्रह"
+          },
+          "definition": {
+            "en": "Small and rocky: Mercury, Venus, Earth, Mars.",
+            "hi": "छोटे और चट्टानी: बुध, शुक्र, पृथ्वी, मंगल।"
+          }
+        }
+      ],
+      "media": "img.earth-universe.solar-system-order"
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:05",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.solar-system.planets.inner-outer-families"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Inner planets (4): Mercury, Venus, Earth, Mars. Small and rocky.",
+          "hi": "अंदरूनी ग्रह (4): बुध, शुक्र, पृथ्वी, मंगल। छोटे और चट्टानी।"
+        },
+        {
+          "en": "Outer planets (4): Jupiter, Saturn, Uranus, Neptune. Giant planets.",
+          "hi": "बाहरी ग्रह (4): बृहस्पति, शनि, यूरेनस, नेपच्यून। विशाल ग्रह।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solar-system.planets.planet-definition-2006"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "A planet must pass 3 tests",
+        "hi": "ग्रह बनने के लिए 3 परीक्षण"
+      },
+      "body": {
+        "en": "On 24 August 2006 the International Astronomical Union (IAU) set the definition of a planet. A planet must pass all 3 tests. Test 1: it orbits the Sun. Test 2: its own gravity makes it nearly round. Test 3: it has cleared the neighbourhood around its orbit. Fail one test, and the body is not a planet.",
+        "hi": "24 अगस्त 2006 को अंतर्राष्ट्रीय खगोलीय संघ (International Astronomical Union, IAU) ने ग्रह की परिभाषा तय की। ग्रह को सभी 3 परीक्षण पास करने होते हैं। परीक्षण 1: वह सूर्य की परिक्रमा करता है। परीक्षण 2: उसका अपना गुरुत्व उसे लगभग गोल बनाता है। परीक्षण 3: उसने अपनी कक्षा के आसपास का इलाका साफ़ कर लिया है। एक भी परीक्षण में असफल हुए, तो वह पिंड ग्रह नहीं है।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Test 3",
+            "hi": "परीक्षण 3"
+          },
+          "definition": {
+            "en": "It has cleared the neighbourhood around its orbit.",
+            "hi": "उसने अपनी कक्षा के आसपास का इलाका साफ़ किया है।"
+          }
+        }
+      ],
+      "media": "img.earth-universe.solar-system-order"
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solar-system.planets.pluto-dwarf-planet",
+        "geography.earth-universe.solar-system.planets.planet-definition-2006"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Pluto passes 2 tests and fails 1",
+        "hi": "प्लूटो 2 परीक्षण पास करता है और 1 में असफल है"
+      },
+      "body": {
+        "en": "Pluto orbits the Sun and is nearly round, so it passes tests 1 and 2. It has not cleared its neighbourhood, so it fails test 3. Pluto is therefore a dwarf planet (dwarf planet). It shares its orbital neighbourhood with Kuiper belt objects.",
+        "hi": "प्लूटो सूर्य की परिक्रमा करता है और लगभग गोल है, इसलिए वह परीक्षण 1 और 2 पास करता है। उसने अपनी कक्षा का इलाका साफ़ नहीं किया, इसलिए वह परीक्षण 3 में असफल है। इसलिए प्लूटो एक बौना ग्रह (dwarf planet) है। वह अपनी कक्षा के इलाके में कुइपर पट्टी (Kuiper belt) की वस्तुओं के साथ है।"
+      },
+      "media": "img.earth-universe.pluto-dwarf"
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:08",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.solar-system.planets.planet-definition-2006",
+        "geography.earth-universe.solar-system.planets.pluto-dwarf-planet"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "A planet passes all 3 tests: it orbits the Sun, it is nearly round, and it has cleared its neighbourhood.",
+          "hi": "ग्रह 3 परीक्षण पास करता है: सूर्य की परिक्रमा, लगभग गोल, और इलाका साफ़।"
+        },
+        {
+          "en": "Pluto fails test 3, so it is a dwarf planet.",
+          "hi": "प्लूटो परीक्षण 3 में असफल है, इसलिए वह बौना ग्रह है।"
+        },
+        {
+          "en": "Size is not one of the tests.",
+          "hi": "आकार परीक्षणों में नहीं है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solar-system.belts.asteroid-belt",
+        "geography.earth-universe.solar-system.belts.kuiper-belt"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Two belts of smaller bodies",
+        "hi": "छोटे पिंडों की दो पट्टियाँ"
+      },
+      "body": {
+        "en": "Between Mars and Jupiter lies the asteroid belt, a ring of small rocky bodies. Beyond Neptune lies the Kuiper belt, a region of icy bodies. Pluto is in the Kuiper belt.",
+        "hi": "मंगल (Mars) और बृहस्पति (Jupiter) के बीच क्षुद्रग्रह पट्टी (asteroid belt) है, जो छोटे चट्टानी पिंडों का एक घेरा है। नेपच्यून (Neptune) से आगे कुइपर पट्टी (Kuiper belt) है, जो बर्फ़ीले पिंडों का क्षेत्र है। प्लूटो कुइपर पट्टी में है।"
+      },
+      "highlights": [
+        {
+          "term": {
+            "en": "Asteroid belt",
+            "hi": "क्षुद्रग्रह पट्टी"
+          },
+          "definition": {
+            "en": "Small rocky bodies between Mars and Jupiter.",
+            "hi": "मंगल और बृहस्पति के बीच छोटे चट्टानी पिंड।"
+          }
+        },
+        {
+          "term": {
+            "en": "Kuiper belt",
+            "hi": "कुइपर पट्टी"
+          },
+          "definition": {
+            "en": "Icy bodies beyond Neptune.",
+            "hi": "नेपच्यून से आगे बर्फ़ीले पिंड।"
+          }
+        }
+      ],
+      "media": "img.earth-universe.belts-of-solar-system"
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:10",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.solar-system.belts.asteroid-belt",
+        "geography.earth-universe.solar-system.belts.kuiper-belt",
+        "geography.earth-universe.solar-system.planets.pluto-dwarf-planet"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Asteroid belt: small rocky bodies between Mars and Jupiter.",
+          "hi": "क्षुद्रग्रह पट्टी: मंगल और बृहस्पति के बीच छोटे चट्टानी पिंड।"
+        },
+        {
+          "en": "Kuiper belt: icy bodies beyond Neptune. Pluto is in it.",
+          "hi": "कुइपर पट्टी: नेपच्यून से आगे बर्फ़ीले पिंड। प्लूटो इसमें है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solar-system.earth-numbers.mean-distance"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Earth is 1 AU from the Sun",
+        "hi": "पृथ्वी सूर्य से 1 खगोलीय इकाई दूर है"
+      },
+      "body": {
+        "en": "The Earth's mean distance from the Sun is 149.598 million km. This distance is 1 astronomical unit (AU). Sunlight takes about 8.3 minutes to reach Earth. Earth has 1 natural satellite: the Moon.",
+        "hi": "पृथ्वी की सूर्य से औसत दूरी 149.598 मिलियन किमी है। यह दूरी 1 खगोलीय इकाई (astronomical unit, AU) है। सूर्य का प्रकाश पृथ्वी तक लगभग 8.3 मिनट में पहुँचता है। पृथ्वी का 1 प्राकृतिक उपग्रह है: चंद्रमा (Moon)।"
+      },
+      "media": "img.earth-universe.earth-orbit-ellipse"
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solar-system.earth-numbers.perihelion-aphelion"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The distance changes through the year",
+        "hi": "साल भर में दूरी बदलती है"
+      },
+      "body": {
+        "en": "The Earth's orbit is not a perfect circle. At perihelion, the nearest point, the distance is 147.095 million km. At aphelion, the farthest point, it is 152.100 million km. The distance changes, but only a little.",
+        "hi": "पृथ्वी की कक्षा पूरी तरह गोल नहीं है। उपसौर (perihelion, सबसे नज़दीक का बिंदु) पर दूरी 147.095 मिलियन किमी है। अपसौर (aphelion, सबसे दूर का बिंदु) पर दूरी 152.100 मिलियन किमी है। दूरी बदलती है, पर बहुत थोड़ी।"
+      },
+      "media": "img.earth-universe.earth-orbit-ellipse"
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solar-system.earth-numbers.axial-tilt"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Earth's axis is tilted 23.44 degrees",
+        "hi": "पृथ्वी की धुरी 23.44 डिग्री झुकी है"
+      },
+      "body": {
+        "en": "The Earth's axis is tilted 23.44 degrees from the perpendicular to its orbital plane. The axis is the imaginary line through the North and South Poles.",
+        "hi": "पृथ्वी की धुरी अपने कक्षा-तल के लंबवत से 23.44 डिग्री झुकी है। धुरी वह काल्पनिक रेखा है जो उत्तरी और दक्षिणी ध्रुव से होकर जाती है।"
+      },
+      "media": "img.earth-universe.earth-axial-tilt"
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solar-system.earth-numbers.rotation-revolution"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "One spin and one orbit",
+        "hi": "एक चक्कर और एक परिक्रमा"
+      },
+      "body": {
+        "en": "Sidereal rotation is one full spin of the Earth, measured against the stars: 23 hours 56 minutes 4 seconds. Sidereal revolution is one full orbit of the Sun: 365.256 days.",
+        "hi": "नक्षत्रीय घूर्णन (sidereal rotation) तारों के सापेक्ष पृथ्वी का एक पूरा चक्कर है: 23 घंटे 56 मिनट 4 सेकंड। नक्षत्रीय परिक्रमण (sidereal revolution) सूर्य की एक पूरी परिक्रमा है: 365.256 दिन।"
+      },
+      "media": "img.earth-universe.earth-axial-tilt"
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:15",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.solar-system.earth-numbers.mean-distance",
+        "geography.earth-universe.solar-system.earth-numbers.perihelion-aphelion",
+        "geography.earth-universe.solar-system.earth-numbers.axial-tilt",
+        "geography.earth-universe.solar-system.earth-numbers.rotation-revolution"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Mean distance: 149.598 million km, which is 1 AU.",
+          "hi": "औसत दूरी: 149.598 मिलियन किमी, यानी 1 AU।"
+        },
+        {
+          "en": "Perihelion 147.095 million km. Aphelion 152.100 million km.",
+          "hi": "उपसौर 147.095 मिलियन किमी। अपसौर 152.100 मिलियन किमी।"
+        },
+        {
+          "en": "Axial tilt: 23.44 degrees.",
+          "hi": "अक्षीय झुकाव: 23.44 डिग्री।"
+        },
+        {
+          "en": "Sidereal rotation: 23 hours 56 minutes 4 seconds. Sidereal revolution: 365.256 days.",
+          "hi": "नक्षत्रीय घूर्णन: 23 घंटे 56 मिनट 4 सेकंड। नक्षत्रीय परिक्रमण: 365.256 दिन।"
+        },
+        {
+          "en": "Earth has 1 natural satellite, the Moon.",
+          "hi": "पृथ्वी का 1 प्राकृतिक उपग्रह है, चंद्रमा।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:16",
+      "type": "memory_hook",
+      "concepts": [
+        "geography.earth-universe.solar-system.planets.eight-planets-order"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.geography.earth-universe.solar-system.planets.eight-planets-order.1",
+        "hi": "m.geography.earth-universe.solar-system.planets.eight-planets-order.2"
+      }
+    },
+    {
+      "id": "geography.earth-universe.solar-system:dd:17",
+      "type": "memory_hook",
+      "concepts": [
+        "geography.earth-universe.solar-system.planets.inner-outer-families"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.geography.earth-universe.solar-system.planets.inner-outer-families.1",
+        "hi": "m.geography.earth-universe.solar-system.planets.inner-outer-families.2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,463 @@
+{
+  "schema": "revision_sheet@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Fundamentals of Physical Geography, Class 11, Ch 7 'Composition and Structure of Atmosphere' (Reprint 2026-27) [facts.md S1]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy207.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Fundamentals of Physical Geography, Class 11, Ch 8 'Solar Radiation, Heat Balance and Temperature' (Reprint 2026-27) [facts.md S3]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy208.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "official",
+      "ref": "NOAA JetStream, 'Layers of the Atmosphere' [facts.md S2]",
+      "url": "https://www.noaa.gov/jetstream/atmosphere/layers-of-atmosphere",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "BharatNotes: NCERT Ch 7 text reproduction, used to re-check layer heights, pause temperatures and composition",
+      "url": "https://bharatnotes.com/ncert/class-11/fundamentals-of-physical-geography/composition-and-structure-of-atmosphere/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "BharatNotes: NCERT Ch 8 text reproduction, used to re-check the heat budget, lapse rate and inversion text",
+      "url": "https://bharatnotes.com/ncert/class-11/fundamentals-of-physical-geography/solar-radiation-heat-balance/",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Fundamentals of Physical Geography, Class 11, Ch 10 'Water in the Atmosphere' (2026-27 reprint) [facts.md S1]",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy210.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "official",
+      "ref": "India Meteorological Department, RSMC New Delhi, 'Terminology on Cyclonic disturbances over the North Indian Ocean' [facts.md S3]",
+      "url": "https://rsmcnewdelhi.imd.gov.in/images/pdf/terminology.pdf",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "World Meteorological Organization, International Cloud Atlas, cloud classification summary [facts.md S2]",
+      "url": "https://cloudatlas.wmo.int/en/cloud-classification-summary.html",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Fundamentals of Physical Geography, Class 11, Ch 11 'World Climate and Climate Change' (Reprint 2026-27)",
+      "url": "https://ncert.nic.in/textbook/pdf/kegy211.pdf",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia, 'Koppen climate classification' (group temperature criteria, letters f, m, s, w and a to d)",
+      "url": "https://en.wikipedia.org/wiki/K%C3%B6ppen_climate_classification",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia, 'Mediterranean climate' (the Cs type, west coasts at about 30° to 45°, dry summer and wet winter)",
+      "url": "https://en.wikipedia.org/wiki/Mediterranean_climate",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Chapter revision sheet for climatology. Built batch by batch; atmosphere-layers and pressure-winds are in. Each point comes from facts.md of its topic or from the topic's deep dive. Run B adds clouds-precipitation: concepts and eight points (facts F59301 to F59312; IMD terms from the IMD PDF). Run B (cyclones): 12 concept ids and 12 points added (points carry no id; appended after existing points). Run B (climate-classification): 12 concept ids and 12 points appended (facts F59501 to F59512; the 18°C h/k split keeps its Wikipedia Desert climate source). Run B (jet-streams-elnino): 9 concepts and 9 points appended for this topic. Points have no ids; the existing entries are unchanged. Run B (fronts-airmasses): eleven concepts and eleven points added, one per concept, en and hi.",
+  "id": "rs.geography.climatology",
+  "scope": "chapter",
+  "chapter": "geography.climatology",
+  "title": {
+    "en": "Climatology: atmosphere layers and heat",
+    "hi": "जलवायु विज्ञान: वायुमंडल की परतें और ऊष्मा"
+  },
+  "concepts": [
+    "geography.climatology.atmosphere-layers.composition.dry-air-gases",
+    "geography.climatology.atmosphere-layers.composition.water-vapour-dust",
+    "geography.climatology.atmosphere-layers.layers.five-layers-order",
+    "geography.climatology.atmosphere-layers.layers.troposphere",
+    "geography.climatology.atmosphere-layers.layers.three-pauses",
+    "geography.climatology.atmosphere-layers.layers.stratosphere-ozone",
+    "geography.climatology.atmosphere-layers.layers.mesosphere-meteors",
+    "geography.climatology.atmosphere-layers.layers.thermosphere-ionosphere",
+    "geography.climatology.atmosphere-layers.layers.exosphere",
+    "geography.climatology.atmosphere-layers.energy.ground-heats-air",
+    "geography.climatology.atmosphere-layers.energy.heat-transfer-modes",
+    "geography.climatology.atmosphere-layers.energy.lapse-rate",
+    "geography.climatology.atmosphere-layers.energy.albedo-heat-budget",
+    "geography.climatology.atmosphere-layers.energy.temperature-controls",
+    "geography.climatology.atmosphere-layers.energy.surface-inversion",
+    "geography.climatology.pressure-winds.doldrums-horse-latitudes.pressure-isobars",
+    "geography.climatology.pressure-winds.doldrums-horse-latitudes.four-belts",
+    "geography.climatology.pressure-winds.doldrums-horse-latitudes.doldrums",
+    "geography.climatology.pressure-winds.doldrums-horse-latitudes.horse-latitudes",
+    "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.pressure-gradient-wind",
+    "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.trade-winds",
+    "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.westerlies",
+    "geography.climatology.pressure-winds.trade-winds-westerlies-and-polar-easterlies.polar-easterlies",
+    "geography.climatology.pressure-winds.local-winds.named-local-winds",
+    "geography.climatology.pressure-winds.local-winds.loo",
+    "geography.climatology.pressure-winds.local-winds.foehn-chinook",
+    "geography.climatology.pressure-winds.local-winds.cold-local-winds",
+    "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.coriolis-force",
+    "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.coriolis-direction",
+    "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.coriolis-strength",
+    "geography.climatology.pressure-winds.coriolis-force-and-ferrel-s-law.ferrel-law",
+    "geography.climatology.clouds-precipitation.humidity-condensation.humidity-measures",
+    "geography.climatology.clouds-precipitation.humidity-condensation.relative-humidity-temperature",
+    "geography.climatology.clouds-precipitation.humidity-condensation.condensation-nuclei",
+    "geography.climatology.clouds-precipitation.ground-forms.dew-frost-fog-mist",
+    "geography.climatology.clouds-precipitation.cloud-families.cloud-heights",
+    "geography.climatology.clouds-precipitation.cloud-families.cloud-forms",
+    "geography.climatology.clouds-precipitation.precipitation-types.precipitation-forms",
+    "geography.climatology.clouds-precipitation.precipitation-types.convectional-rain",
+    "geography.climatology.clouds-precipitation.precipitation-types.orographic-rain",
+    "geography.climatology.clouds-precipitation.precipitation-types.cyclonic-frontal-rain",
+    "geography.climatology.clouds-precipitation.precipitation-types.imd-rainfall-categories",
+    "geography.climatology.cyclones.tropical-cyclone-formation-and-structure.formation-conditions",
+    "geography.climatology.cyclones.tropical-cyclone-formation-and-structure.equator-no-cyclone",
+    "geography.climatology.cyclones.tropical-cyclone-formation-and-structure.energy-and-landfall",
+    "geography.climatology.cyclones.tropical-cyclone-formation-and-structure.eye-eyewall-rain-bands",
+    "geography.climatology.cyclones.tropical-cyclone-formation-and-structure.regional-names",
+    "geography.climatology.cyclones.temperate-cyclone-and-fronts.temperate-cyclone",
+    "geography.climatology.cyclones.temperate-cyclone-and-fronts.tropical-vs-temperate",
+    "geography.climatology.cyclones.temperate-cyclone-and-fronts.rotation-direction",
+    "geography.climatology.cyclones.temperate-cyclone-and-fronts.anticyclone",
+    "geography.climatology.cyclones.cyclone-naming-and-imd-classification.imd-wind-categories",
+    "geography.climatology.cyclones.cyclone-naming-and-imd-classification.storm-seasons",
+    "geography.climatology.cyclones.cyclone-naming-and-imd-classification.naming-threshold",
+    "geography.climatology.climate-classification.group-a-and-b.a-tropical-rule",
+    "geography.climatology.climate-classification.group-a-and-b.af-am-aw",
+    "geography.climatology.climate-classification.group-a-and-b.b-dry-rule",
+    "geography.climatology.climate-classification.group-c-d-e.cfa-cfb",
+    "geography.climatology.climate-classification.group-c-d-e.d-cold",
+    "geography.climatology.climate-classification.group-c-d-e.e-polar",
+    "geography.climatology.climate-classification.group-c-d-e.mediterranean-cs",
+    "geography.climatology.climate-classification.koeppen-code.empirical-classification",
+    "geography.climatology.climate-classification.koeppen-code.five-groups",
+    "geography.climatology.climate-classification.koeppen-code.letter-code",
+    "geography.climatology.climate-classification.koeppen-code.reading-a-code",
+    "geography.climatology.climate-classification.koeppen-code.scheme-limits",
+    "geography.climatology.jet-streams-elnino.jet-streams.definition",
+    "geography.climatology.jet-streams-elnino.jet-streams.polar-front-jet",
+    "geography.climatology.jet-streams-elnino.jet-streams.subtropical-jet",
+    "geography.climatology.jet-streams-elnino.jet-streams.tropical-easterly-jet",
+    "geography.climatology.jet-streams-elnino.walker-enso.walker-circulation",
+    "geography.climatology.jet-streams-elnino.walker-enso.el-nino",
+    "geography.climatology.jet-streams-elnino.walker-enso.la-nina",
+    "geography.climatology.jet-streams-elnino.walker-enso.southern-oscillation",
+    "geography.climatology.jet-streams-elnino.indian-ocean-dipole.iod",
+    "geography.climatology.fronts-airmasses.air-masses.air-mass-definition",
+    "geography.climatology.fronts-airmasses.air-masses.source-region",
+    "geography.climatology.fronts-airmasses.air-masses.five-air-mass-types",
+    "geography.climatology.fronts-airmasses.air-masses.air-mass-modification",
+    "geography.climatology.fronts-airmasses.fronts.front-and-frontogenesis",
+    "geography.climatology.fronts-airmasses.fronts.cold-front",
+    "geography.climatology.fronts-airmasses.fronts.warm-front",
+    "geography.climatology.fronts-airmasses.fronts.stationary-front",
+    "geography.climatology.fronts-airmasses.fronts.occluded-front",
+    "geography.climatology.fronts-airmasses.polar-front-and-cyclone.polar-front",
+    "geography.climatology.fronts-airmasses.polar-front-and-cyclone.temperate-cyclone-life-cycle"
+  ],
+  "points": [
+    {
+      "en": "Air: nitrogen about 78%, oxygen about 21%, argon about 0.9% by volume. Water vapour: a few per cent in wet tropics, under 1% in deserts and at the poles.",
+      "hi": "हवा: आयतन के हिसाब से नाइट्रोजन लगभग 78%, ऑक्सीजन लगभग 21%, आर्गन लगभग 0.9%। जलवाष्प: नम उष्ण कटिबंध में कुछ प्रतिशत, मरुस्थलों और ध्रुवों पर 1% से कम।"
+    },
+    {
+      "en": "Five layers from the ground up: troposphere, stratosphere, mesosphere, thermosphere (ionosphere in NCERT), exosphere.",
+      "hi": "भूतल से ऊपर पाँच परतें: क्षोभमंडल, समताप मंडल, मध्यमंडल, तापमंडल (NCERT में आयनमंडल), बहिर्मंडल।"
+    },
+    {
+      "en": "Pauses: tropopause about 13 km, stratopause about 50 km, mesopause about 80 km. Each is an inversion point where the trend turns.",
+      "hi": "विराम-सीमाएँ: क्षोभसीमा लगभग 13 km, समतापसीमा लगभग 50 km, मध्यमंडल सीमा लगभग 80 km। हर एक प्रतिलोमन बिंदु है जहाँ रुझान पलटता है।"
+    },
+    {
+      "en": "Troposphere: 13 km average (8 km at the poles, 18 km at the equator). Temperature falls 1°C per 165 m. All weather happens here.",
+      "hi": "क्षोभमंडल: औसत 13 km (ध्रुवों पर 8 km, विषुवत रेखा पर 18 km)। तापमान 165 m पर 1°C गिरता है। सारा मौसम यहीं बनता है।"
+    },
+    {
+      "en": "Stratosphere: temperature rises with height because ozone (10 to 50 km) absorbs ultraviolet radiation. Ozone does not keep the troposphere warm.",
+      "hi": "समताप मंडल: ओज़ोन (10 से 50 km) पराबैंगनी विकिरण सोखती है, इसलिए ऊँचाई के साथ तापमान बढ़ता है। ओज़ोन क्षोभमंडल को गर्म नहीं रखती।"
+    },
+    {
+      "en": "Mesosphere: temperature falls with height; meteors burn up. Thermosphere, 80 to 400 km: charged particles reflect radio waves; temperature rises.",
+      "hi": "मध्यमंडल: ऊँचाई के साथ तापमान गिरता है; उल्काएँ जलती हैं। तापमंडल, 80 से 400 km: आवेशित कण रेडियो तरंगें परावर्तित करते हैं; तापमान बढ़ता है।"
+    },
+    {
+      "en": "Exosphere: outermost, rarefied, merges with outer space.",
+      "hi": "बहिर्मंडल: सबसे बाहरी, विरल, बाह्य अंतरिक्ष में मिलता है।"
+    },
+    {
+      "en": "The ground heats the air from below: sunlight passes through the air, the ground absorbs it and re-radiates long waves, and greenhouse gases absorb those waves.",
+      "hi": "धरती हवा को नीचे से गर्म करती है: सूर्य का प्रकाश हवा से होकर गुज़रता है, धरती उसे सोखती है और लंबी तरंगें लौटाती है, जिन्हें ग्रीनहाउस गैसें सोखती हैं।"
+    },
+    {
+      "en": "Heat modes: conduction (contact with thin air), convection (rising currents, troposphere only), advection (carried sideways by moving air).",
+      "hi": "ऊष्मा की विधियाँ: चालन (पतली हवा से संपर्क), संवहन (ऊपर उठती धाराएँ, केवल क्षोभमंडल), अभिवहन (चलती हवा से क्षैतिज रूप से)।"
+    },
+    {
+      "en": "Normal lapse rate: 6.5°C per 1,000 m, an average, not a constant. 1°C per 165 m is about 6.1°C per 1,000 m.",
+      "hi": "सामान्य तापीय ह्रास दर: 1,000 m पर 6.5°C, एक औसत, नियतांक नहीं। 165 m पर 1°C, 1,000 m पर लगभग 6.1°C के बराबर है।"
+    },
+    {
+      "en": "Albedo: 35 of 100 units of insolation are reflected in NCERT's heat budget (27 from cloud tops, 2 from snow and ice).",
+      "hi": "एल्बिडो: NCERT के ऊष्मा बजट में सौर विकिरण की 100 इकाइयों में से 35 परावर्तित होती हैं (27 बादलों की ऊपरी सतह से, 2 बर्फ़ व हिम से)।"
+    },
+    {
+      "en": "Six controls of temperature: latitude, altitude, distance from the sea, air masses, ocean currents, local aspect.",
+      "hi": "तापमान के छह नियंत्रक: अक्षांश, ऊँचाई, समुद्र से दूरी, वायु-राशियाँ, महासागरीय धाराएँ, स्थानीय ढलान की दिशा।"
+    },
+    {
+      "en": "Four pressure belts: equatorial low near 0°, subtropical highs near 30°, subpolar lows near 60°, polar highs at the poles.",
+      "hi": "चार वायुदाब पेटियाँ: भूमध्यरेखीय निम्न दाब लगभग 0° पर, उपोष्ण उच्च दाब लगभग 30° पर, उपध्रुवीय निम्न दाब लगभग 60° पर, ध्रुवीय उच्च दाब ध्रुवों पर।"
+    },
+    {
+      "en": "Doldrums (equatorial low): trade winds meet, air rises, winds light, rain heavy and convectional.",
+      "hi": "डोलड्रम्स (भूमध्यरेखीय निम्न दाब): व्यापारिक पवनें मिलती हैं, हवा ऊपर उठती है, पवनें हल्की, वर्षा भारी और संवहनी।"
+    },
+    {
+      "en": "Horse latitudes (about 30° to 35°): subtropical highs, air sinks, skies clear, conditions dry, winds weak.",
+      "hi": "अश्व अक्षांश (लगभग 30° से 35°): उपोष्ण उच्च दाब, हवा नीचे उतरती है, आकाश साफ़, मौसम शुष्क, पवनें कमज़ोर।"
+    },
+    {
+      "en": "Wind starts with the pressure gradient force from high to low pressure. Closer isobars mean a faster wind. Friction near the ground turns it towards the low.",
+      "hi": "पवन दाब प्रवणता बल से उच्च से निम्न दाब की ओर शुरू होती है। समदाब रेखाएँ जितनी पास, पवन उतनी तेज़। भूमि के पास घर्षण इसे निम्न दाब की ओर मोड़ता है।"
+    },
+    {
+      "en": "Trade winds: 0° to 30°; north-east in the north, south-east in the south; they steer cyclones westward.",
+      "hi": "व्यापारिक पवनें: 0° से 30°; उत्तर में उत्तर-पूर्व से, दक्षिण में दक्षिण-पूर्व से; चक्रवातों को पश्चिम की ओर चलाती हैं।"
+    },
+    {
+      "en": "Westerlies: 30° to 60°; south-west in the north, north-west in the south; Roaring Forties 40° to 50° south.",
+      "hi": "पछुआ पवनें: 30° से 60°; उत्तर में दक्षिण-पश्चिम से, दक्षिण में उत्तर-पश्चिम से; रोअरिंग फ़ॉर्टीज़ 40° से 50° दक्षिण।"
+    },
+    {
+      "en": "Polar easterlies: 60° to 90°; north-east in the north, south-east in the south.",
+      "hi": "ध्रुवीय पूर्वी पवनें: 60° से 90°; उत्तर में उत्तर-पूर्व से, दक्षिण में दक्षिण-पूर्व से।"
+    },
+    {
+      "en": "Coriolis force: right in the north, left in the south; zero at the equator, greatest at the poles; grows with wind speed. The rule is Ferrel's law.",
+      "hi": "कोरिऑलिस बल: उत्तर में दाईं ओर, दक्षिण में बाईं ओर; भूमध्य रेखा पर शून्य, ध्रुवों पर सबसे अधिक; पवन की गति के साथ बढ़ता है। यह नियम फेरेल का नियम है।"
+    },
+    {
+      "en": "Local winds: loo (hot, dry, north Indian plains); foehn (Alps) and chinook (Rockies): warm, dry, lee side; sirocco (Sahara to Mediterranean) and harmattan (West Africa, dusty); mistral (southern France) and bora (Adriatic): cold.",
+      "hi": "स्थानीय पवनें: लू (गर्म, शुष्क, उत्तर भारत के मैदान); फ़ॉन (आल्प्स) और चिनूक (रॉकी): गर्म, शुष्क, ओट वाला ढलान; सिरोको (सहारा से भूमध्य सागर) और हरमटन (पश्चिम अफ़्रीका, धूल भरी); मिस्ट्रल (दक्षिणी फ़्रांस) और बोरा (एड्रियाटिक): ठंडी।"
+    },
+    {
+      "en": "Clouds: absolute humidity is vapour per unit volume of air; relative humidity is the percentage of capacity at that temperature; dew point is the temperature at which air becomes saturated.",
+      "hi": "बादल: निरपेक्ष आर्द्रता एकक आयतन हवा में वाष्प है; सापेक्ष आर्द्रता उस तापमान पर धारण क्षमता का प्रतिशत है; ओसांक वह तापमान है जिस पर हवा संतृप्त होती है।"
+    },
+    {
+      "en": "Relative humidity falls when air warms and rises when it cools, even with the same vapour. Highest over oceans, lowest over continents.",
+      "hi": "वाष्प समान रहने पर भी हवा गरम होने पर सापेक्ष आर्द्रता घटती है और ठंडी होने पर बढ़ती है। महासागरों पर सबसे अधिक, महाद्वीपों पर सबसे कम।"
+    },
+    {
+      "en": "Condensation needs cooling to the dew point and a hygroscopic nucleus: dust, smoke or sea salt. Vapour does not condense readily on its own.",
+      "hi": "संघनन के लिए ओसांक तक ठंडा होना और हाइग्रोस्कोपिक केंद्रक चाहिए: धूल, धुआँ या समुद्री नमक। जल-वाष्प अपने आप आसानी से संघनित नहीं होती।"
+    },
+    {
+      "en": "Dew: dew point above freezing. Frost: at or below freezing. Fog: visibility below 1 km. Mist: visibility reduced less.",
+      "hi": "ओस: ओसांक हिमांक से ऊपर। पाला: ओसांक हिमांक पर या नीचे। कोहरा: दृश्यता 1 km से कम। धुंध: दृश्यता कम घटी।"
+    },
+    {
+      "en": "High clouds: cirrus, cirrostratus, cirrocumulus. Middle: altostratus, altocumulus. Low: stratocumulus, nimbostratus. Vertical development: cumulus, cumulonimbus.",
+      "hi": "उच्च बादल: सिरस, सिरोस्ट्रेटस, सिरोक्यूमुलस। मध्य: ऑल्टोस्ट्रेटस, ऑल्टोक्यूमुलस। निम्न: स्ट्रेटोक्यूमुलस, निम्बोस्ट्रेटस। ऊर्ध्वाधर विकास: क्यूमुलस, क्यूमुलोनिंबस।"
+    },
+    {
+      "en": "Precipitation: rain, snow, sleet, hail. Hail needs strong updraughts in cumulonimbus.",
+      "hi": "वर्षण: वर्षा, हिम, स्लीट, ओले। ओलों के लिए क्यूमुलोनिंबस में तेज़ ऊर्ध्वगामी हवाएँ चाहिए।"
+    },
+    {
+      "en": "Convectional: surface heating, short heavy showers. Orographic: mountain barrier, rain shadow. Cyclonic or frontal: warm air over cold at a front, gentle widespread rain.",
+      "hi": "संवहनी: भूतल का गरम होना, छोटी भारी बौछारें। पर्वतीय: पर्वत की बाधा, वृष्टिछाया। चक्रवाती या अग्रीय: अग्र पर गरम हवा ठंडी के ऊपर, हल्की व्यापक वर्षा।"
+    },
+    {
+      "en": "IMD, 24 hours at a station: light 2.5 to 15.5 mm; moderate 15.6 to 64.4 mm; heavy 64.5 to 115.5 mm; extremely heavy above 204.5 mm.",
+      "hi": "IMD, किसी केंद्र पर 24 घंटे: हल्की 2.5 से 15.5 mm; मध्यम 15.6 से 64.4 mm; भारी 64.5 से 115.5 mm; अत्यधिक भारी 204.5 mm से अधिक।"
+    },
+    {
+      "en": "Tropical cyclone: low pressure, closed circulation, no fronts; forms over warm sea above 27°C.",
+      "hi": "उष्णकटिबंधीय चक्रवात: निम्न दाब, बंद परिसंचरण, कोई वाताग्र नहीं; 27°C से अधिक गर्म सागर पर बनता है।"
+    },
+    {
+      "en": "Five formation conditions: warm sea, Coriolis force, small wind shear, weak circulation to start, upper-level divergence.",
+      "hi": "बनने की पाँच शर्तें: गर्म सागर, कोरिऑलिस बल, कम पवन कर्तन, आरंभ के लिए कमज़ोर परिसंचरण, ऊपरी स्तर का अपसरण।"
+    },
+    {
+      "en": "No cyclone at or near the equator: the Coriolis force is too weak to form a closed circulation.",
+      "hi": "भूमध्य रेखा पर या उसके पास चक्रवात नहीं: कोरिऑलिस बल बंद परिसंचरण बनाने के लिए बहुत कमज़ोर है।"
+    },
+    {
+      "en": "Energy: latent heat from condensation in the clouds. Landfall cuts the moisture supply and the cyclone weakens.",
+      "hi": "ऊर्जा: बादलों में संघनन से निकली गुप्त ऊष्मा। स्थलपात नमी की आपूर्ति काटता है और चक्रवात कमज़ोर होता है।"
+    },
+    {
+      "en": "Eye: calm, sinking air. Eye wall: strongest winds and torrential rain. Rain bands: spiral, outside.",
+      "hi": "चक्षु: शांत, नीचे उतरती हवा। भित्ति: सबसे तेज़ पवन और मूसलाधार वर्षा। वर्षा-फीते: सर्पिल, बाहर।"
+    },
+    {
+      "en": "Names: cyclone (Indian Ocean), hurricane (Atlantic), typhoon (western Pacific and South China Sea), willy-willy (western Australia).",
+      "hi": "नाम: चक्रवात (हिंद महासागर), हरिकेन (अटलांटिक), टाइफ़ून (पश्चिमी प्रशांत और दक्षिण चीन सागर), विली-विली (पश्चिमी ऑस्ट्रेलिया)।"
+    },
+    {
+      "en": "Temperate cyclone: polar front, clear warm and cold fronts, larger area, lower winds, west to east.",
+      "hi": "शीतोष्ण चक्रवात: ध्रुवीय वाताग्र, स्पष्ट गर्म और ठंडे वाताग्र, बड़ा क्षेत्र, कम पवन, पश्चिम से पूर्व।"
+    },
+    {
+      "en": "Tropical against temperate: fronts, formation area, size and intensity, and direction (NCERT comparison).",
+      "hi": "उष्णकटिबंधीय बनाम शीतोष्ण: वाताग्र, बनने का क्षेत्र, आकार और तीव्रता, और दिशा (NCERT की तुलना)।"
+    },
+    {
+      "en": "Spin: cyclone anticlockwise in the northern hemisphere, clockwise in the southern. Anticyclone the opposite way.",
+      "hi": "घूर्णन: चक्रवात उत्तरी गोलार्ध में वामावर्त, दक्षिणी में दक्षिणावर्त। प्रति-चक्रवात उलटी दिशा में।"
+    },
+    {
+      "en": "Anticyclone: high pressure, subsiding air, clear, settled and dry weather.",
+      "hi": "प्रति-चक्रवात: उच्च दाब, नीचे उतरती हवा, साफ़, स्थिर और शुष्क मौसम।"
+    },
+    {
+      "en": "IMD categories (km per hour): below 31 low pressure area; 31-49 depression; 50-61 deep depression; 62-88 cyclonic storm; 89-117 severe; 118-166 very severe; 167-221 extremely severe; 222 and above super.",
+      "hi": "IMD वर्ग (किमी प्रति घंटा): 31 से कम निम्न दाब क्षेत्र; 31-49 अवदाब; 50-61 गहरा अवदाब; 62-88 चक्रवाती तूफ़ान; 89-117 गंभीर; 118-166 बहुत गंभीर; 167-221 अति गंभीर; 222 और उससे अधिक सुपर।"
+    },
+    {
+      "en": "North Indian Ocean storm seasons: April to May, and October to December. Naming at 34 knots, from a regional list issued by RSMC New Delhi.",
+      "hi": "उत्तर हिंद महासागर के चक्रवात मौसम: अप्रैल से मई, और अक्टूबर से दिसंबर। 34 नॉट पर नामकरण, RSMC नई दिल्ली द्वारा जारी क्षेत्रीय सूची से।"
+    },
+    {
+      "en": "Koppen scheme: empirical, built from mean monthly and mean annual temperature and rainfall; boundaries fit vegetation; capital letter for the group, small letters for the type.",
+      "hi": "कोएप्पेन पद्धति: आनुभाविक, औसत मासिक और वार्षिक तापमान तथा वर्षण से बनी; सीमाएँ वनस्पति के अनुसार; समूह के लिए बड़ा अक्षर, प्रकार के लिए छोटे अक्षर।"
+    },
+    {
+      "en": "Five groups: A tropical (every month 18°C or more), B dry (the only rainfall-defined group), C warm temperate (coldest month above -3°C and below 18°C), D cold (coldest month -3°C or below), E polar (no month above 10°C).",
+      "hi": "पाँच समूह: A उष्णकटिबंधीय (हर महीना 18°C या अधिक), B शुष्क (अकेला वर्षण-परिभाषित समूह), C गर्म शीतोष्ण (सबसे ठंडा महीना -3°C से ऊपर और 18°C से नीचे), D ठंडा (सबसे ठंडा महीना -3°C या नीचे), E ध्रुवीय (कोई महीना 10°C से ऊपर नहीं)।"
+    },
+    {
+      "en": "A types: Af rainforest, rain every month (Amazon); Am monsoon, short dry season (South and South-east Asia); Aw savanna (Africa and South America, north and south of the rainforest).",
+      "hi": "A प्रकार: Af वर्षावन, हर महीने वर्षा (अमेज़न); Am मानसून, थोड़ा शुष्क मौसम (दक्षिण और दक्षिण-पूर्व एशिया); Aw सवाना (अफ़्रीका और दक्षिण अमेरिका, वर्षावन के उत्तर और दक्षिण में)।"
+    },
+    {
+      "en": "B types: BW desert, BS steppe. Dry belts at 15° to 30° under the subtropical highs (subsidence prevents rain) and at 35° to 60° in continental interiors and behind mountains. BWh: the Sahara and the Thar.",
+      "hi": "B प्रकार: BW मरुस्थल, BS स्टेपी। शुष्क पेटियाँ 15° से 30° पर उपोष्ण उच्च दाबों के नीचे (अवसर्पण वर्षा रोकता है) और 35° से 60° पर महाद्वीपीय भीतरी भागों तथा पर्वतों के पीछे। BWh: सहारा और थार।"
+    },
+    {
+      "en": "Third letter in B: h hot low latitude (mean annual above 18°C), k cold middle latitude (below 18°C); BWk: the Gobi and Ladakh.",
+      "hi": "B में तीसरा अक्षर: h गर्म निम्न अक्षांश (औसत वार्षिक 18°C से अधिक), k ठंडा मध्य अक्षांश (18°C से नीचे); BWk: गोबी और लद्दाख।"
+    },
+    {
+      "en": "C types (about 30° to 50°, eastern and western margins): Cs Mediterranean, west coasts 30° to 40°, dry summer (subtropical high) and wet winter (westerly depressions); Cfa humid subtropical, eastern margins; Cfb marine west coast, rain all year.",
+      "hi": "C प्रकार (लगभग 30° से 50°, पूर्वी और पश्चिमी किनारे): Cs भूमध्यसागरीय, पश्चिमी तट 30° से 40°, शुष्क ग्रीष्म (उपोष्ण उच्च दाब) और आर्द्र शीतकाल (पछुवी चक्रवाती तंत्र); Cfa आर्द्र उपोष्णकटिबंधीय, पूर्वी किनारे; Cfb समुद्री पश्चिम तट, साल भर वर्षा।"
+    },
+    {
+      "en": "D types (about 40° to 70° north, big continental areas): Df snowy winters; Dw, north-eastern Asia, very dry and extremely cold winters.",
+      "hi": "D प्रकार (लगभग 40° से 70° उत्तर, बड़े महाद्वीपीय क्षेत्र): Df बर्फ़ीली सर्दियाँ; Dw, उत्तर-पूर्वी एशिया, बहुत शुष्क और अत्यंत ठंडी सर्दियाँ।"
+    },
+    {
+      "en": "E types (beyond about 70°): ET tundra, frozen subsoil, low plants; EF ice cap, snow and ice accumulate (Greenland, Antarctica).",
+      "hi": "E प्रकार (लगभग 70° से आगे): ET टुंड्रा, जमी उपमृदा, निचले पौधे; EF हिम टोपी, बर्फ़ और हिम जमा होते हैं (ग्रीनलैंड, अंटार्कटिका)।"
+    },
+    {
+      "en": "Letters: second letter f no dry season, m monsoon short dry season, s dry summer, w dry winter; third letter a to d, decreasing summer warmth; limits: averages only, so wind, cloudiness, humidity and rainfall intensity are ignored, and one type can appear in widely separated regions.",
+      "hi": "अक्षर: दूसरा अक्षर f कोई शुष्क मौसम नहीं, m मानसून थोड़ा शुष्क मौसम, s शुष्क ग्रीष्म, w शुष्क शीतकाल; तीसरा अक्षर a से d, घटती ग्रीष्म उष्णता; सीमा: केवल औसत, इसलिए पवन, मेघता, आर्द्रता और वर्षा की तीव्रता अनदेखी, और एक प्रकार दूर-दूर के क्षेत्रों में दिख सकता है।"
+    },
+    {
+      "en": "Read a code letter by letter: B dry group, W desert type, h hot kind. BWh is a hot low-latitude desert, the type of the Sahara and the Thar; BWk is a cold desert.",
+      "hi": "कोड को अक्षर दर अक्षर पढ़ें: B शुष्क समूह, W मरुस्थल प्रकार, h गर्म किस्म। BWh गर्म निम्न अक्षांश का मरुस्थल है, सहारा और थार का प्रकार; BWk ठंडा मरुस्थल है।"
+    },
+    {
+      "en": "A climates have no winter and a small annual temperature range; heavy rain in Af, seasonal rain in Am and Aw.",
+      "hi": "A जलवायु में सर्दी नहीं और तापमान की वार्षिक श्रेणी छोटी; Af में भारी वर्षा, Am और Aw में मौसमी वर्षा।"
+    },
+    {
+      "en": "D keeps at least one month above 10°C; if no month reaches 10°C the climate is E, polar.",
+      "hi": "D में कम से कम एक महीना 10°C से ऊपर रहता है; यदि कोई महीना 10°C तक न पहुँचे तो वह जलवायु E यानी ध्रुवीय है।"
+    },
+    {
+      "en": "Jet stream: narrow, very fast wind band near the tropopause, 20,000 to 40,000 feet or more, usually west to east; core winds 100 to 150 knots, sometimes 250 knots.",
+      "hi": "जेट धारा: क्षोभसीमा के पास, 20,000 से 40,000 फ़ीट या अधिक ऊँचाई पर, बहुत तेज़ पवन की संकरी पट्टी, आम तौर पर पश्चिम से पूर्व; केंद्रीय पवन 100 से 150 नॉट, कभी-कभी 250 नॉट।"
+    },
+    {
+      "en": "Polar front jet: middle latitudes, along the polar front. Subtropical jet: near 30 degrees, not tied to fronts, strongest in winter.",
+      "hi": "ध्रुवीय वाताग्र जेट: मध्य अक्षांश, ध्रुवीय वाताग्र के साथ। उपोष्ण जेट: लगभग 30° पर, वाताग्रों से बंधी नहीं, सर्दियों में सबसे प्रबल।"
+    },
+    {
+      "en": "Tropical easterly jet: blows from the east over southern Asia in summer, linked to the formation and duration of the Indian summer monsoon.",
+      "hi": "उष्णकटिबंधीय पूर्वी जेट: गर्मियों में दक्षिण एशिया के ऊपर पूर्व से बहती है, और भारतीय ग्रीष्म मानसून के बनने और उसकी अवधि से जुड़ी है।"
+    },
+    {
+      "en": "Walker circulation: trade winds blow west, warm water and rain sit over Indonesia, cold water upwells off Peru.",
+      "hi": "वॉकर परिसंचरण: व्यापारिक पवनें पश्चिम की ओर, इंडोनेशिया पर गर्म जल और वर्षा, पेरू के पास ठंडा जल ऊपर आता है।"
+    },
+    {
+      "en": "El Nino: unusually warm water off Peru; trade winds weaken or reverse; rain on the Peruvian coast; drought in Indonesia and Australia; often a weak Indian monsoon.",
+      "hi": "एल नीनो: पेरू के पास असामान्य रूप से गर्म जल; व्यापारिक पवनें कमज़ोर या उलटी; पेरू के तट पर वर्षा; इंडोनेशिया और ऑस्ट्रेलिया में सूखा; अक्सर कमज़ोर भारतीय मानसून।"
+    },
+    {
+      "en": "La Nina: the opposite phase, with colder than normal water in the central and eastern equatorial Pacific.",
+      "hi": "ला नीना: विपरीत चरण, मध्य और पूर्वी भूमध्यरेखीय प्रशांत में सामान्य से ठंडा जल।"
+    },
+    {
+      "en": "Southern Oscillation: pressure see-saw measured between Tahiti and Darwin. El Nino plus the Southern Oscillation is ENSO.",
+      "hi": "दक्षिणी दोलन: टाहिती और डार्विन के बीच मापा गया वायुदाब का झूला। एल नीनो और दक्षिणी दोलन मिलकर ENSO हैं।"
+    },
+    {
+      "en": "Indian Ocean Dipole, positive phase: warmer water in the west and cooler water in the east of the tropical Indian Ocean. It can affect the Indian monsoon's strength.",
+      "hi": "हिंद महासागर द्विध्रुव, सकारात्मक चरण: उष्णकटिबंधीय हिंद महासागर के पश्चिम में गर्म और पूर्व में ठंडा जल। यह भारतीय मानसून की प्रबलता को प्रभावित कर सकता है।"
+    },
+    {
+      "en": "Air mass: a large body of air with little change in temperature and humidity across it. It takes these from the uniform surface it stayed over.",
+      "hi": "वायुराशि: वायु का विशाल पिंड, जिसके आर-पार तापमान और आर्द्रता में कम बदलाव होता है। यह ये गुण उस एक समान सतह से लेती है जिस पर वह ठहरी रहती है।"
+    },
+    {
+      "en": "Source region: a vast, uniform surface such as an ocean, a plain, a desert or an ice sheet. Mountains and dissected plateaus are not source regions.",
+      "hi": "उद्गम क्षेत्र: विशाल और एक समान सतह, जैसे महासागर, मैदान, मरुस्थल या बर्फ़ की चादर। पर्वत और खंडित पठार उद्गम क्षेत्र नहीं होते।"
+    },
+    {
+      "en": "Five air masses: mT warm and moist; cT hot and dry; mP cool and moist; cP cold and dry; cA very cold and very dry.",
+      "hi": "पाँच वायुराशियाँ: mT गर्म और आर्द्र; cT बहुत गर्म और शुष्क; mP ठंडी और आर्द्र; cP ठंडी और शुष्क; cA अत्यंत ठंडी और अत्यंत शुष्क।"
+    },
+    {
+      "en": "Modification: after it leaves its source, the surface beneath an air mass modifies it. Continental polar air crossing a warm sea becomes milder and moister.",
+      "hi": "परिवर्तन: उद्गम से निकलने के बाद नीचे की सतह वायुराशि को बदलती है। गर्म समुद्र पार करने वाली महाद्वीपीय ध्रुवीय वायुराशि अधिक सौम्य और आर्द्र होती है।"
+    },
+    {
+      "en": "Front: the boundary between two air masses of different temperature and humidity. Frontogenesis is its formation. Fronts occur in middle latitudes.",
+      "hi": "वाताग्र: भिन्न तापमान और आर्द्रता वाली दो वायुराशियों के बीच की सीमा। वाताग्रजनन (frontogenesis) इसका बनना है। वाताग्र मध्य अक्षांशों में होते हैं।"
+    },
+    {
+      "en": "Cold front: steep; short, heavy rain or thunder; sharp fall in temperature; rapid clearing.",
+      "hi": "शीत वाताग्र: खड़ा; छोटी, तेज़ वर्षा या गरज; तापमान में तेज़ गिरावट; जल्दी साफ़ आकाश।"
+    },
+    {
+      "en": "Warm front: gentle; long, steady, light to moderate rain; gradual rise in temperature.",
+      "hi": "उष्ण वाताग्र: मंद; लंबी, स्थिर, हल्की से मध्यम वर्षा; तापमान में धीरे-धीरे वृद्धि।"
+    },
+    {
+      "en": "Stationary front: no movement; cloud and rain persist along it.",
+      "hi": "स्थिर वाताग्र: कोई गति नहीं; उसके साथ बादल और वर्षा बने रहते हैं।"
+    },
+    {
+      "en": "Occluded front: the cold front overtakes the warm front and lifts the warm air off the ground. The temperate cyclone decays here.",
+      "hi": "अधिविष्ट वाताग्र: शीत वाताग्र उष्ण वाताग्र को पीछे छोड़ता है और गर्म हवा को ज़मीन से ऊपर उठाता है। यहाँ शीतोष्ण चक्रवात क्षीण होता है।"
+    },
+    {
+      "en": "Polar front: near 60 degrees latitude, the boundary between polar easterlies and westerlies. Temperate cyclones form along it.",
+      "hi": "ध्रुवीय वाताग्र: लगभग 60 अंश अक्षांश पर, ध्रुवीय पूर्वी पवनों और पछुआ पवनों के बीच की सीमा। शीतोष्ण चक्रवात इसी के साथ बनते हैं।"
+    },
+    {
+      "en": "Life cycle of a temperate cyclone: stationary front, wave with a warm sector, maturity, occlusion, decay.",
+      "hi": "शीतोष्ण चक्रवात का जीवन-चक्र: स्थिर वाताग्र, उष्ण क्षेत्र वाली लहर, परिपक्वता, अधिविष्ट, क्षय।"
+    }
+  ],
+  "formulas": []
+}

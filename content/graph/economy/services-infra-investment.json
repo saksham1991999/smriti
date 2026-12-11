@@ -1,0 +1,1561 @@
+{
+  "schema": "chapter@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "PIB release 2288851 on services exports 2025-26 (record USD 421.3 billion), 24 Jul 2026, via PIB Tracker",
+      "retrieved": "2026-10-24",
+      "url": "https://pibtracker.com/article/2026-07-24/india-services-exports-421-billion-fy26-2288851"
+    },
+    {
+      "kind": "other",
+      "ref": "Statistics Times, India GDP sector-wise, new series base 2022-23",
+      "retrieved": "2026-10-24",
+      "url": "https://www.statisticstimes.com/economy/country/india-gdp-sectorwise.php"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI National Accounts classification of tertiary sector; NCERT Class X Economics ch 2 (Sectors of the Indian Economy)",
+      "retrieved": "2026-10-24",
+      "url": "https://www.mospi.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (services sector stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "DD India, 'India crosses 300 GW non-fossil fuel power capacity' MNRE data as of 31 Jul 2026",
+      "retrieved": "2026-10-24",
+      "url": "https://ddindia.co.in/2026/08/india-crosses-300-gw-non-fossil-fuel-power-capacity-achieves-over-60-of-2030-target/"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Economic Affairs, Harmonised Master List of Infrastructure Sub-sectors",
+      "retrieved": "2026-10-24",
+      "url": "https://dea.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Ministry of Road Transport and Highways (Bharatmala), Ministry of Ports, Shipping and Waterways (Sagarmala), Ministry of Civil Aviation (UDAN)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (infrastructure stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Ministry of Road Transport and Highways / NHAI, Hybrid Annuity Model approved by the Cabinet in Jan 2016; Model Concession Agreements",
+      "retrieved": "2026-10-24",
+      "url": "https://morth.nic.in"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Economic Affairs, PPP cell and Viability Gap Funding scheme (2006, revised 2020)",
+      "retrieved": "2026-10-24",
+      "url": "https://www.pppinindia.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Report of the Committee on Revisiting and Revitalising the PPP Model of Infrastructure (Kelkar Committee), Nov 2015",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (BOT, HAM stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "SEBI (Real Estate Investment Trusts) Regulations 2014 and SEBI (Infrastructure Investment Trusts) Regulations 2014, as amended",
+      "retrieved": "2026-10-24",
+      "url": "https://www.sebi.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "SEBI framework for Small and Medium REITs, notified Mar 2024",
+      "retrieved": "2026-10-24",
+      "url": "https://www.sebi.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "NITI Aayog, National Monetisation Pipeline, Aug 2021",
+      "retrieved": "2026-10-24",
+      "url": "https://www.niti.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (REIT, InvIT stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Economic Affairs, Report of the Task Force on National Infrastructure Pipeline (Atanu Chakraborty), Dec 2019 and Apr 2020 India Investment Grid",
+      "retrieved": "2026-10-24",
+      "url": "https://dea.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Union Budget 2026-27, Budget at a Glance (capital expenditure Rs 12,21,821 crore; effective capex Rs 17,14,523 crore), via ORF",
+      "retrieved": "2026-10-24",
+      "url": "https://www.orfonline.org/expert-speak/union-budget-2026-27-spending-and-development-priorities"
+    },
+    {
+      "kind": "official",
+      "ref": "Union Budget 2025-26 speech (Asset Monetisation Plan 2025-30), 1 Feb 2025",
+      "retrieved": "2026-10-24",
+      "url": "https://www.indiabudget.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (NIP stems)",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "authored_by": "skill:syllabus-mapper",
+  "notes": "Built from the video curriculum chapter (subjects/08-economy/09-services-infra-investment). Facts are _shared/facts.md rows F34001-F34425. Conflicts are stated in the facts file (for example the services share depends on the GDP series).",
+  "id": "economy.services-infra-investment",
+  "subject": "economy",
+  "unit": "economy.core",
+  "name": {
+    "en": "Services, Infrastructure and Investment",
+    "hi": "सेवाएँ, अवसंरचना और निवेश"
+  },
+  "ncert_ref": null,
+  "topics": [
+    {
+      "id": "economy.services-infra-investment.services-share",
+      "name": {
+        "en": "Services Share and Sub-sectors",
+        "hi": "सेवा क्षेत्र का हिस्सा और उप-क्षेत्र"
+      },
+      "subtopics": [
+        {
+          "id": "economy.services-infra-investment.services-share.basics",
+          "name": {
+            "en": "What services are",
+            "hi": "सेवाएँ क्या हैं"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.services-share.basics.sectors-definition",
+              "name": {
+                "en": "Services as the tertiary sector",
+                "hi": "सेवाएँ तृतीयक क्षेत्र के रूप में"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Services are the tertiary sector. They produce services, not goods, and support the primary and secondary sectors.",
+                "hi": "सेवाएँ तृतीयक क्षेत्र हैं। ये वस्तुएँ नहीं, सेवाएँ देती हैं और प्राथमिक व द्वितीयक क्षेत्रों को सहारा देती हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "The services sector, or tertiary sector, covers trade, transport, banking, IT, health, education and government services.",
+                  "hi": "सेवा क्षेत्र, या तृतीयक क्षेत्र, में व्यापार, परिवहन, बैंकिंग, IT, स्वास्थ्य, शिक्षा और सरकारी सेवाएँ आती हैं।"
+                },
+                {
+                  "en": "Primary activities use natural resources, secondary activities make goods, and tertiary activities support both with services. Knowledge services are called quaternary by some books.",
+                  "hi": "प्राथमिक गतिविधियाँ प्राकृतिक संसाधन लेती हैं, द्वितीयक वस्तुएँ बनाती हैं और तृतीयक सेवाओं से दोनों को सहारा देती हैं। कुछ किताबें ज्ञान सेवाओं को चतुर्थक कहती हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.services-infra-investment.services-share.basics.national-accounts-groups",
+              "name": {
+                "en": "Three groups in national accounts",
+                "hi": "राष्ट्रीय लेखा के तीन समूह"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "National accounts group services in three. Construction and utilities are not services.",
+                "hi": "राष्ट्रीय लेखा सेवाओं को तीन समूहों में रखता है। निर्माण और उपयोगिता सेवाएँ सेवाओं में नहीं गिनी जातीं।"
+              },
+              "key_points": [
+                {
+                  "en": "Group 1: trade, hotels, transport and communication. Group 2: finance, real estate and professional services. Group 3: public administration, defence and other services.",
+                  "hi": "समूह 1: व्यापार, होटल, परिवहन और संचार। समूह 2: वित्त, रियल एस्टेट और पेशेवर सेवाएँ। समूह 3: लोक प्रशासन, रक्षा और अन्य सेवाएँ।"
+                },
+                {
+                  "en": "Construction is part of industry (secondary sector). Electricity, gas and water supply are also counted in industry.",
+                  "hi": "निर्माण उद्योग (द्वितीयक क्षेत्र) का हिस्सा है। बिजली, गैस और जल आपूर्ति भी उद्योग में गिनी जाती हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.services-share.output",
+          "name": {
+            "en": "Share of output and jobs",
+            "hi": "उत्पादन और रोज़गार में हिस्सा"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.services-share.output.gva-share",
+              "name": {
+                "en": "Services share of GVA",
+                "hi": "GVA में सेवाओं का हिस्सा"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Services are over half of India's GVA: about 54% in the new 2022-23 series for 2025-26, and 56.4% in the old 2011-12 series.",
+                "hi": "सेवाएँ भारत के GVA का आधे से ज़्यादा हैं: नई 2022-23 शृंखला में 2025-26 के लिए लगभग 54%, और पुरानी 2011-12 शृंखला में 56.4%।"
+              },
+              "key_points": [
+                {
+                  "en": "The series matters. The new base 2022-23 gives about 54%; the old base 2011-12 gives 56.4% in the Economic Survey 2025-26.",
+                  "hi": "शृंखला मायने रखती है। नए आधार 2022-23 में लगभग 54%; पुराने आधार 2011-12 में आर्थिक सर्वेक्षण 2025-26 के अनुसार 56.4%।"
+                },
+                {
+                  "en": "In the early 1950s services were under a third of output. A services PMI above 50 means services activity is growing.",
+                  "hi": "1950 के दशक की शुरुआत में सेवाएँ उत्पादन का एक-तिहाई से कम थीं। सेवा PMI 50 से ऊपर हो तो सेवा गतिविधि बढ़ रही है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.services-infra-investment.services-share.output.jobs-informal",
+              "name": {
+                "en": "Output and jobs",
+                "hi": "उत्पादन और रोज़गार"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Services lead India's output, but agriculture employs more people, and many service jobs are informal.",
+                "hi": "उत्पादन में सेवाएँ आगे हैं, पर कृषि ज़्यादा लोगों को रोज़गार देती है, और सेवा क्षेत्र में कई नौकरियाँ असंगठित हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Services are India's largest sector by output.",
+                  "hi": "उत्पादन के हिसाब से सेवाएँ भारत का सबसे बड़ा क्षेत्र हैं।"
+                },
+                {
+                  "en": "Agriculture still employs more people. Many service jobs, such as small shops and street vending, are informal. Critics say services-led growth creates fewer jobs for low-skilled workers.",
+                  "hi": "कृषि अब भी ज़्यादा लोगों को रोज़गार देती है। छोटी दुकानों और फेरी जैसी कई सेवा नौकरियाँ असंगठित हैं। आलोचक कहते हैं कि सेवा-आधारित वृद्धि कम कुशल कामगारों के लिए कम नौकरियाँ बनाती है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.services-share.exports",
+          "name": {
+            "en": "Services exports and trade",
+            "hi": "सेवा निर्यात और व्यापार"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.services-share.exports.record-exports",
+              "name": {
+                "en": "Services exports in 2025-26",
+                "hi": "2025-26 में सेवा निर्यात"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "India's services exports reached a record USD 421.3 billion in 2025-26, up from USD 387.5 billion in 2024-25.",
+                "hi": "भारत का सेवा निर्यात 2025-26 में रिकॉर्ड USD 421.3 अरब रहा, जो 2024-25 में USD 387.5 अरब था।"
+              },
+              "key_points": [
+                {
+                  "en": "Computer, telecom and information services were USD 206.6 billion, about half of exports. Business services were USD 124.2 billion, about 29.5%.",
+                  "hi": "कंप्यूटर, दूरसंचार और सूचना सेवाएँ USD 206.6 अरब थीं, यानी निर्यात का लगभग आधा। व्यवसाय सेवाएँ USD 124.2 अरब, यानी लगभग 29.5% थीं।"
+                },
+                {
+                  "en": "India has about 4.3% of world commercial services exports (WTO data for 2024). Global Capability Centres and tourism add to exports.",
+                  "hi": "भारत का विश्व वाणिज्यिक सेवा निर्यात में लगभग 4.3% हिस्सा है (WTO, 2024)। ग्लोबल कैपेबिलिटी सेंटर (GCC) और पर्यटन भी निर्यात बढ़ाते हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.services-infra-investment.services-share.exports.services-surplus",
+              "name": {
+                "en": "Services trade surplus",
+                "hi": "सेवा व्यापार अधिशेष"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "India runs a goods trade deficit but a services trade surplus, which helps the current account.",
+                "hi": "भारत का वस्तु व्यापार घाटे में है, पर सेवा व्यापार अधिशेष में है, जिससे चालू खाते को सहारा मिलता है।"
+              },
+              "key_points": [
+                {
+                  "en": "India's goods trade is in deficit, but its services trade is in surplus, which helps the current account.",
+                  "hi": "भारत का वस्तु व्यापार घाटे में है, पर सेवा व्यापार अधिशेष में है, जो चालू खाते को सहारा देता है।"
+                },
+                {
+                  "en": "Services exports were USD 421.3 billion in 2025-26 and services imports were about USD 204 billion, so the services surplus was over USD 200 billion.",
+                  "hi": "2025-26 में सेवा निर्यात USD 421.3 अरब और सेवा आयात लगभग USD 204 अरब था, इसलिए सेवा अधिशेष USD 200 अरब से ज़्यादा रहा।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.services-share.growth",
+          "name": {
+            "en": "A services-led path",
+            "hi": "सेवा-आधारित रास्ता"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.services-share.growth.services-led-path",
+              "name": {
+                "en": "A services-led path",
+                "hi": "सेवा-आधारित रास्ता"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "India's growth is called services-led: services grew large before manufacturing did.",
+                "hi": "भारत की वृद्धि को सेवा-आधारित कहा जाता है: विनिर्माण से पहले सेवाएँ बड़ी हुईं।"
+              },
+              "key_points": [
+                {
+                  "en": "Unlike East Asian economies, India's services grew large before manufacturing did.",
+                  "hi": "पूर्वी एशियाई अर्थव्यवस्थाओं के विपरीत, भारत में विनिर्माण से पहले सेवाएँ बड़ी हुईं।"
+                },
+                {
+                  "en": "Software Technology Parks of India, set up in 1991, helped India's IT exports grow.",
+                  "hi": "सॉफ़्टवेयर टेक्नोलॉजी पार्क्स ऑफ़ इंडिया, जो 1991 में बने, भारत के IT निर्यात को बढ़ाने में मददगार रहे।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.infrastructure-sectors",
+      "name": {
+        "en": "Transport, Energy and Social Infra",
+        "hi": "परिवहन, ऊर्जा और सामाजिक अवसंरचना"
+      },
+      "subtopics": [
+        {
+          "id": "economy.services-infra-investment.infrastructure-sectors.basics",
+          "name": {
+            "en": "What infrastructure is",
+            "hi": "अवसंरचना क्या है"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.infrastructure-sectors.basics.infra-definition",
+              "name": {
+                "en": "What infrastructure is",
+                "hi": "अवसंरचना क्या है"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Infrastructure is the basic physical system an economy runs on. Economic infrastructure helps production directly; social infrastructure builds human capital.",
+                "hi": "अवसंरचना वह मूल भौतिक ढाँचा है जिस पर अर्थव्यवस्था चलती है। आर्थिक अवसंरचना उत्पादन को सीधे मदद देती है; सामाजिक अवसंरचना मानव पूँजी बनाती है।"
+              },
+              "key_points": [
+                {
+                  "en": "Infrastructure covers roads, railways, ports, power, water, telecom, schools and hospitals.",
+                  "hi": "अवसंरचना में सड़क, रेल, बंदरगाह, बिजली, जल, दूरसंचार, स्कूल और अस्पताल आते हैं।"
+                },
+                {
+                  "en": "Infrastructure has a multiplier effect: building it creates jobs and demand, and using it lowers costs for other sectors.",
+                  "hi": "अवसंरचना का गुणक प्रभाव होता है: इसे बनाने से रोज़गार और माँग बढ़ती है, और इसके उपयोग से दूसरे क्षेत्रों की लागत घटती है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.services-infra-investment.infrastructure-sectors.basics.master-list-categories",
+              "name": {
+                "en": "Five categories in the master list",
+                "hi": "मास्टर सूची की पाँच श्रेणियाँ"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "India's Harmonised Master List puts infrastructure in five categories. Commercial infrastructure includes cold chains, warehouses and terminal markets.",
+                "hi": "भारत की हार्मोनाइज़्ड मास्टर लिस्ट अवसंरचना को पाँच श्रेणियों में रखती है। वाणिज्यिक अवसंरचना में कोल्ड चेन, गोदाम और टर्मिनल मार्केट आते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "The five categories: transport and logistics, energy, water and sanitation, communication, and social and commercial infrastructure.",
+                  "hi": "पाँच श्रेणियाँ: परिवहन और लॉजिस्टिक्स, ऊर्जा, जल और स्वच्छता, संचार, तथा सामाजिक और वाणिज्यिक अवसंरचना।"
+                },
+                {
+                  "en": "Commercial infrastructure includes cold chains, warehouses and terminal markets.",
+                  "hi": "वाणिज्यिक अवसंरचना में कोल्ड चेन, गोदाम और टर्मिनल मार्केट आते हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.infrastructure-sectors.transport",
+          "name": {
+            "en": "Transport",
+            "hi": "परिवहन"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.infrastructure-sectors.transport.national-schemes",
+              "name": {
+                "en": "Highway, port and air schemes",
+                "hi": "राजमार्ग, बंदरगाह और हवाई योजनाएँ"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Bharatmala builds highways, Sagarmala develops ports, UDAN links regions by air, and PM Gati Shakti maps projects on one digital map.",
+                "hi": "भारतमाला राजमार्ग बनाती है, सागरमाला बंदरगाह विकसित करती है, UDAN क्षेत्रों को हवाई मार्ग से जोड़ती है और PM गति शक्ति परियोजनाओं को एक डिजिटल नक्शे पर रखती है।"
+              },
+              "key_points": [
+                {
+                  "en": "Bharatmala Pariyojana (2017) builds highways and economic corridors; Sagarmala (2015) develops ports and coastal shipping.",
+                  "hi": "भारतमाला परियोजना (2017) राजमार्ग और आर्थिक गलियारे बनाती है; सागरमाला (2015) बंदरगाह और तटीय शिपिंग विकसित करती है।"
+                },
+                {
+                  "en": "UDAN (Ude Desh ka Aam Nagrik), launched in 2016, is a regional air connectivity scheme with capped fares. PM Gati Shakti puts many ministries' projects on one digital map.",
+                  "hi": "UDAN (उड़े देश का आम नागरिक), 2016 में शुरू, क्षेत्रीय हवाई संपर्क योजना है जिसमें किराया सीमित है। PM गति शक्ति कई मंत्रालयों की परियोजनाएँ एक डिजिटल नक्शे पर रखती है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.services-infra-investment.infrastructure-sectors.transport.network-and-waterways",
+              "name": {
+                "en": "Road, rail and waterway networks",
+                "hi": "सड़क, रेल और जलमार्ग नेटवर्क"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "India has the world's second-largest road network. Freight corridors and inland waterways add to the network.",
+                "hi": "भारत के पास विश्व का दूसरा सबसे बड़ा सड़क नेटवर्क है। माल गलियारे और अंतर्देशीय जलमार्ग इस नेटवर्क को बढ़ाते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Indian Railways is among the largest rail networks in the world.",
+                  "hi": "भारतीय रेल विश्व के सबसे बड़े रेल नेटवर्कों में से एक है।"
+                },
+                {
+                  "en": "Dedicated Freight Corridors move goods trains on separate tracks. The Inland Waterways Authority of India runs inland waterways; National Waterway 1 is on the Ganga.",
+                  "hi": "डेडिकेटेड फ़्रेट कॉरिडोर माल गाड़ियों को अलग पटरियों पर चलाते हैं। भारतीय अंतर्देशीय जलमार्ग प्राधिकरण अंतर्देशीय जलमार्ग चलाता है; राष्ट्रीय जलमार्ग 1 गंगा पर है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.infrastructure-sectors.energy",
+          "name": {
+            "en": "Energy",
+            "hi": "ऊर्जा"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.infrastructure-sectors.energy.non-fossil-capacity",
+              "name": {
+                "en": "Non-fossil power capacity",
+                "hi": "ग़ैर-जीवाश्म बिजली क्षमता"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "India's non-fossil power capacity crossed 300 GW: 300.50 GW at 31 July 2026, over 54% of about 552 GW total, against a 500 GW target for 2030.",
+                "hi": "भारत की ग़ैर-जीवाश्म बिजली क्षमता 300 GW पार कर गई: 31 जुलाई 2026 को 300.50 GW, जो कुल लगभग 552 GW का 54% से अधिक है; 2030 का लक्ष्य 500 GW है।"
+              },
+              "key_points": [
+                {
+                  "en": "Solar 164.59 GW, wind 58.14 GW, hydro 57.24 GW, bio-power 11.75 GW and nuclear 8.78 GW (31 July 2026).",
+                  "hi": "सौर 164.59 GW, पवन 58.14 GW, जल 57.24 GW, बायो-पावर 11.75 GW और परमाणु 8.78 GW (31 जुलाई 2026)।"
+                },
+                {
+                  "en": "India added 55.3 GW of non-fossil capacity in 2025-26. It met the 50% non-fossil target in 2025, five years before 2030.",
+                  "hi": "भारत ने 2025-26 में 55.3 GW ग़ैर-जीवाश्म क्षमता जोड़ी। उसने 2025 में 50% ग़ैर-जीवाश्म लक्ष्य पूरा किया, 2030 से पाँच वर्ष पहले।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.services-infra-investment.infrastructure-sectors.energy.coal-still-largest",
+              "name": {
+                "en": "Coal still leads installed capacity",
+                "hi": "स्थापित क्षमता में कोयला अब भी आगे"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Over half of installed capacity is non-fossil, but coal and lignite remain the largest single source and supply most generated electricity.",
+                "hi": "स्थापित क्षमता का आधे से अधिक ग़ैर-जीवाश्म है, पर कोयला और लिग्नाइट अब भी सबसे बड़ा एकल स्रोत हैं और ज़्यादातर बिजली उत्पादन वही देते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Most of the electricity actually generated still comes from coal, even though non-fossil sources are over half of installed capacity.",
+                  "hi": "भले ही ग़ैर-जीवाश्म स्रोत स्थापित क्षमता का आधे से अधिक हैं, फिर भी ज़्यादातर उत्पादित बिजली कोयले से आती है।"
+                },
+                {
+                  "en": "Installed capacity and electricity generated are different measures.",
+                  "hi": "स्थापित क्षमता और उत्पादित बिजली दो अलग माप हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.infrastructure-sectors.social",
+          "name": {
+            "en": "Communication and social infrastructure",
+            "hi": "संचार और सामाजिक अवसंरचना"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.infrastructure-sectors.social.schemes-and-broadband",
+              "name": {
+                "en": "Social schemes and broadband",
+                "hi": "सामाजिक योजनाएँ और ब्रॉडबैंड"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Swachh Bharat (2014) covers sanitation, PM Awas Yojana (2015) covers housing, Jal Jeevan Mission (2019) covers tap water, and BharatNet aims at broadband.",
+                "hi": "स्वच्छ भारत (2014) स्वच्छता, प्रधानमंत्री आवास योजना (2015) आवास, जल जीवन मिशन (2019) नल से जल, और भारतनेट ब्रॉडबैंड के लिए है।"
+              },
+              "key_points": [
+                {
+                  "en": "BharatNet aims to give broadband to every gram panchayat through optical fibre.",
+                  "hi": "भारतनेट का लक्ष्य ऑप्टिकल फ़ाइबर से हर ग्राम पंचायत तक ब्रॉडबैंड पहुँचाना है।"
+                },
+                {
+                  "en": "The three schemes are for sanitation, housing and tap water.",
+                  "hi": "ये तीन योजनाएँ स्वच्छता, आवास और नल से जल के लिए हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.infrastructure-sectors.why",
+          "name": {
+            "en": "Why it matters",
+            "hi": "यह क्यों ज़रूरी है"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.infrastructure-sectors.why.money-and-logistics",
+              "name": {
+                "en": "Money and logistics costs",
+                "hi": "पैसा और लॉजिस्टिक्स लागत"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Infrastructure needs large money up front and pays back slowly, so governments or partnerships build it. Poor infrastructure raises logistics costs.",
+                "hi": "अवसंरचना में शुरू में बड़ा पैसा लगता है और धीरे लौटता है, इसलिए सरकार या साझेदारी इसे बनाती है। ख़राब अवसंरचना लॉजिस्टिक्स लागत बढ़ाती है।"
+              },
+              "key_points": [
+                {
+                  "en": "Infrastructure needs large money up front and pays back slowly, so it is often built by the government or through partnerships.",
+                  "hi": "अवसंरचना में शुरुआत में बड़ी रकम लगती है और भुगतान धीरे होता है, इसलिए अक्सर इसे सरकार या साझेदारी से बनाया जाता है।"
+                },
+                {
+                  "en": "Poor infrastructure raises logistics costs, which makes Indian goods costlier abroad.",
+                  "hi": "ख़राब अवसंरचना से लॉजिस्टिक्स लागत बढ़ती है, जिससे भारतीय वस्तुएँ विदेश में महँगी होती हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.ppp-models",
+      "name": {
+        "en": "PPP Models (BOT, HAM, annuity)",
+        "hi": "PPP मॉडल (BOT, HAM, एन्युइटी)"
+      },
+      "subtopics": [
+        {
+          "id": "economy.services-infra-investment.ppp-models.basics",
+          "name": {
+            "en": "What a PPP is",
+            "hi": "PPP क्या है"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.ppp-models.basics.ppp-definition",
+              "name": {
+                "en": "What a PPP is",
+                "hi": "PPP क्या है"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "A PPP is a long-term contract in which a private firm builds or runs public infrastructure and shares risks with the government.",
+                "hi": "PPP एक दीर्घकालिक अनुबंध है जिसमें निजी कंपनी सार्वजनिक अवसंरचना बनाती या चलाती है और जोखिम सरकार के साथ बाँटती है।"
+              },
+              "key_points": [
+                {
+                  "en": "Risk is shared between the private firm and the government over a long contract.",
+                  "hi": "लंबी अवधि के अनुबंध में जोखिम निजी कंपनी और सरकार के बीच बँटता है।"
+                },
+                {
+                  "en": "PPPs let the government build more without paying the full cost from the budget at once.",
+                  "hi": "PPP से सरकार बजट से पूरी लागत एक साथ दिए बिना अधिक निर्माण कर सकती है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.services-infra-investment.ppp-models.basics.ppp-risks-appraisal",
+              "name": {
+                "en": "Three PPP risks and appraisal",
+                "hi": "PPP के तीन जोखिम और मूल्यांकन"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The three main PPP risks are construction, traffic or demand, and financial risk. The PPP Appraisal Committee appraises central PPP projects.",
+                "hi": "PPP के तीन मुख्य जोखिम हैं: निर्माण, यातायात या माँग, और वित्तीय जोखिम। PPP अप्रेज़ल कमेटी (PPPAC) केंद्रीय PPP परियोजनाओं का मूल्यांकन करती है।"
+              },
+              "key_points": [
+                {
+                  "en": "The three main PPP risks: construction risk, traffic or demand risk, and financial risk.",
+                  "hi": "PPP के तीन मुख्य जोखिम: निर्माण जोखिम, यातायात या माँग जोखिम, और वित्तीय जोखिम।"
+                },
+                {
+                  "en": "The PPP Appraisal Committee (PPPAC), chaired by the Secretary of Economic Affairs, appraises central PPP projects.",
+                  "hi": "PPP अप्रेज़ल कमेटी (PPPAC), जिसकी अध्यक्षता आर्थिक कार्य सचिव करते हैं, केंद्रीय PPP परियोजनाओं का मूल्यांकन करती है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.ppp-models.bot",
+          "name": {
+            "en": "BOT and its kinds",
+            "hi": "BOT और उसके रूप"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.ppp-models.bot.build-operate-transfer",
+              "name": {
+                "en": "Build-Operate-Transfer and its toll and annuity forms",
+                "hi": "बिल्ड-ऑपरेट-ट्रांसफ़र और उसके टोल व एन्युइटी रूप"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "In BOT a private firm builds the asset, runs it for a fixed concession period and hands it back. In BOT-Toll the firm bears traffic risk; in BOT-Annuity the government pays fixed annuities.",
+                "hi": "BOT में निजी कंपनी संपत्ति बनाती है, तय रियायत अवधि तक चलाती है और फिर सरकार को लौटा देती है। BOT-टोल में कंपनी यातायात जोखिम उठाती है; BOT-एन्युइटी में सरकार तय वार्षिकी देती है।"
+              },
+              "key_points": [
+                {
+                  "en": "BOT-Toll: the private firm collects tolls from users and bears the traffic risk.",
+                  "hi": "BOT-टोल: निजी कंपनी उपयोगकर्ताओं से टोल लेती है और यातायात जोखिम उठाती है।"
+                },
+                {
+                  "en": "BOT-Annuity: the government pays the private firm fixed annuities, so the firm bears no traffic risk.",
+                  "hi": "BOT-एन्युइटी: सरकार निजी कंपनी को तय वार्षिकी देती है, इसलिए कंपनी यातायात जोखिम नहीं उठाती।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.services-infra-investment.ppp-models.bot.other-variants",
+              "name": {
+                "en": "BOOT, DBFOT and BOO",
+                "hi": "BOOT, DBFOT और BOO"
+              },
+              "kind": "list",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "BOOT, DBFOT and BOO are variants of BOT. In BOOT the firm owns the asset and transfers it; in BOO it keeps the asset.",
+                "hi": "BOOT, DBFOT और BOO BOT के रूप हैं। BOOT में कंपनी संपत्ति की मालिक होती है और फिर सौंपती है; BOO में कंपनी संपत्ति अपने पास रखती है।"
+              },
+              "key_points": [
+                {
+                  "en": "BOOT is Build-Own-Operate-Transfer: the firm owns the asset during the concession and then transfers it.",
+                  "hi": "BOOT (Build-Own-Operate-Transfer): रियायत के दौरान कंपनी संपत्ति की मालिक होती है और फिर उसे सौंपती है।"
+                },
+                {
+                  "en": "DBFOT adds design and finance. In BOO the private firm keeps the asset, which is never transferred to the government.",
+                  "hi": "DBFOT में डिज़ाइन और वित्त जुड़ते हैं। BOO में निजी कंपनी संपत्ति अपने पास रखती है, जो कभी सरकार को नहीं सौंपी जाती।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.ppp-models.ham",
+          "name": {
+            "en": "Hybrid Annuity Model",
+            "hi": "हाइब्रिड एन्युइटी मॉडल"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.ppp-models.ham.hybrid-annuity",
+              "name": {
+                "en": "Hybrid Annuity Model for highways",
+                "hi": "राजमार्गों के लिए हाइब्रिड एन्युइटी मॉडल"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The Hybrid Annuity Model for highways was approved in January 2016. The government collects the toll and bears the traffic risk.",
+                "hi": "राजमार्गों के लिए हाइब्रिड एन्युइटी मॉडल (HAM) जनवरी 2016 में मंज़ूर हुआ। इसमें सरकार टोल वसूलती है और यातायात जोखिम उठाती है।"
+              },
+              "key_points": [
+                {
+                  "en": "In HAM, the government's 40% is paid in instalments linked to construction progress.",
+                  "hi": "HAM में सरकार का 40% हिस्सा निर्माण की प्रगति से जुड़ी किस्तों में दिया जाता है।"
+                },
+                {
+                  "en": "The private firm gets back its 60% with interest as annuities over about 15 years.",
+                  "hi": "निजी कंपनी अपना 60% ब्याज सहित लगभग 15 वर्ष की वार्षिकी से वापस पाती है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.services-infra-investment.ppp-models.ham.funding-split",
+              "name": {
+                "en": "Who pays: HAM, EPC and BOT-Toll",
+                "hi": "कौन भुगतान करता है: HAM, EPC और BOT-टोल"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "In HAM the government pays 40% of the cost and the private firm 60%. In EPC the government pays the full cost. In BOT-Toll the private firm pays all.",
+                "hi": "HAM में सरकार लागत का 40% और निजी कंपनी 60% देती है। EPC में सरकार पूरी लागत देती है। BOT-टोल में निजी कंपनी सारी लागत लगाती है।"
+              },
+              "key_points": [
+                {
+                  "en": "In HAM the government pays 40% of the project cost during construction, and the private firm raises the other 60%.",
+                  "hi": "HAM में निर्माण के दौरान सरकार परियोजना लागत का 40% देती है, और निजी कंपनी बाकी 60% जुटाती है।"
+                },
+                {
+                  "en": "In EPC (Engineering, Procurement and Construction) the government pays the full cost and the contractor only builds the road. EPC is listed for comparison only.",
+                  "hi": "EPC (इंजीनियरिंग, प्रोक्योरमेंट और कंस्ट्रक्शन) में सरकार पूरी लागत देती है और ठेकेदार केवल सड़क बनाता है। EPC यहाँ केवल तुलना के लिए है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.ppp-models.tools",
+          "name": {
+            "en": "Other tools and reform",
+            "hi": "अन्य उपकरण और सुधार"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.ppp-models.tools.viability-gap",
+              "name": {
+                "en": "Viability Gap Funding",
+                "hi": "विजिबिलिटी गैप फ़ंडिंग"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Viability Gap Funding (VGF), from 2006, is a grant for useful but low-return PPP projects. The Centre gives up to 20% of the project cost.",
+                "hi": "विजिबिलिटी गैप फ़ंडिंग (VGF), 2006 से, उपयोगी पर कम लाभ वाली PPP परियोजनाओं के लिए अनुदान है। केंद्र परियोजना लागत का अधिकतम 20% देता है।"
+              },
+              "key_points": [
+                {
+                  "en": "The classic VGF scheme lets the sponsoring ministry or state add another 20%, for up to 40% in total.",
+                  "hi": "पुरानी VGF योजना में प्रायोजक मंत्रालय या राज्य 20% और जोड़ सकता है, यानी कुल 40% तक।"
+                },
+                {
+                  "en": "The 2020 revision for social sectors such as health and education allows up to 30% from the Centre and 30% from the state or ministry.",
+                  "hi": "स्वास्थ्य और शिक्षा जैसे सामाजिक क्षेत्रों के लिए 2020 के संशोधन में केंद्र 30% और राज्य या मंत्रालय 30% तक दे सकता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.services-infra-investment.ppp-models.tools.tot-swiss-airports",
+              "name": {
+                "en": "TOT, Swiss Challenge and airports",
+                "hi": "TOT, स्विस चैलेंज और हवाई अड्डे"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "Under TOT a private firm pays up front for the right to collect tolls on an existing highway. The Swiss Challenge lets others beat an unsolicited proposal.",
+                "hi": "TOT में निजी कंपनी मौजूदा राजमार्ग पर टोल वसूलने के अधिकार के लिए पहले भुगतान करती है। स्विस चैलेंज में दूसरे लोग बिना माँगे आए प्रस्ताव को पछाड़ सकते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "Under TOT (Toll-Operate-Transfer), the private firm pays the government up front for the right to collect tolls on an existing highway.",
+                  "hi": "TOT (टोल-ऑपरेट-ट्रांसफ़र) में निजी कंपनी मौजूदा राजमार्ग पर टोल वसूलने के अधिकार के लिए सरकार को पहले भुगतान करती है।"
+                },
+                {
+                  "en": "Airports at Delhi, Mumbai, Hyderabad and Bengaluru were built or upgraded through PPPs.",
+                  "hi": "दिल्ली, मुंबई, हैदराबाद और बेंगलुरु के हवाई अड्डे PPP से बने या उन्नत हुए।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.services-infra-investment.ppp-models.tools.kelkar-committee",
+              "name": {
+                "en": "The Kelkar Committee",
+                "hi": "केलकर समिति"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "The Kelkar Committee (2015) reviewed India's PPP model and asked for fairer risk sharing between government and private firms.",
+                "hi": "केलकर समिति (2015) ने भारत के PPP मॉडल की समीक्षा की और सरकार व निजी कंपनियों के बीच जोखिम के अधिक उचित बँटवारे की माँग की।"
+              },
+              "key_points": [
+                {
+                  "en": "The committee's report was titled Revisiting and Revitalising the PPP Model of Infrastructure.",
+                  "hi": "समिति की रिपोर्ट का शीर्षक था: अवसंरचना के PPP मॉडल की पुनर्समीक्षा और पुनरुद्धार।"
+                },
+                {
+                  "en": "Fairer risk sharing between the government and private firms was the main reform asked for.",
+                  "hi": "सरकार और निजी कंपनियों के बीच निष्पक्ष जोखिम बँटवारा मुख्य सुधार था जिसकी माँग हुई।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.invits-reits",
+      "name": {
+        "en": "InvITs and REITs",
+        "hi": "InvIT और REIT"
+      },
+      "subtopics": [
+        {
+          "id": "economy.services-infra-investment.invits-reits.basics",
+          "name": {
+            "en": "What they are",
+            "hi": "ये क्या हैं"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.invits-reits.basics.reit-vs-invit",
+              "name": {
+                "en": "REIT and InvIT: what each owns",
+                "hi": "REIT और InvIT: कौन क्या रखता है"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "A REIT pools investors' money to own completed property that earns rent. An InvIT pools money to own infrastructure assets that earn tolls or fees.",
+                "hi": "REIT निवेशकों का पैसा जोड़कर पूर्ण हो चुकी ऐसी संपत्ति रखता है जो किराया देती है। InvIT पैसा जोड़कर ऐसी अवसंरचना संपत्ति रखता है जो टोल या शुल्क देती है।"
+              },
+              "key_points": [
+                {
+                  "en": "REITs mostly hold office parks rented by IT and global firms, so small investors earn from office rents without buying a building.",
+                  "hi": "REIT मुख्यतः IT और वैश्विक कंपनियों द्वारा किराए पर लिए गए ऑफ़िस पार्क रखते हैं, इसलिए छोटे निवेशक पूरी इमारत ख़रीदे बिना ऑफ़िस किराए से कमाते हैं।"
+                },
+                {
+                  "en": "Roads and power transmission are the largest asset types held by Indian InvITs. The REIT idea began in the United States in 1960.",
+                  "hi": "भारतीय InvIT में सड़कें और बिजली पारेषण सबसे बड़ी संपत्ति श्रेणियाँ हैं। REIT का विचार 1960 में अमेरिका में शुरू हुआ।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.invits-reits.sebi",
+          "name": {
+            "en": "SEBI rules and units",
+            "hi": "SEBI नियम और यूनिट"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.invits-reits.sebi.payout-and-assets",
+              "name": {
+                "en": "The 90% and 80% rules",
+                "hi": "90% और 80% नियम"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "REITs and InvITs must pay out at least 90% of net distributable cash flows. At least 80% of their assets must be completed, revenue-earning projects.",
+                "hi": "REIT और InvIT को शुद्ध वितरण योग्य नकदी प्रवाह का कम से कम 90% बाँटना होता है। उनकी कम से कम 80% संपत्तियाँ पूर्ण, आय-अर्जक परियोजनाएँ होनी चाहिए।"
+              },
+              "key_points": [
+                {
+                  "en": "Payout rule: at least 90% of net distributable cash flows go to unit holders.",
+                  "hi": "वितरण नियम: शुद्ध वितरण योग्य नकदी प्रवाह का कम से कम 90% यूनिट धारकों को जाता है।"
+                },
+                {
+                  "en": "Asset rule: at least 80% of assets must be in completed, revenue-earning projects.",
+                  "hi": "संपत्ति नियम: कम से कम 80% संपत्तियाँ पूर्ण, आय-अर्जक परियोजनाओं में होनी चाहिए।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.services-infra-investment.invits-reits.sebi.units-and-income",
+              "name": {
+                "en": "Units, SEBI and income",
+                "hi": "यूनिट, SEBI और आय"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "SEBI regulates both REITs and InvITs under 2014 regulations. Investors hold listed units that trade like shares, and income passes through to them.",
+                "hi": "SEBI दोनों को 2014 के नियमों के तहत नियंत्रित करता है। निवेशक लिस्टेड यूनिट रखते हैं जो शेयरों की तरह बिकती हैं, और आय उन्हें पहुँचती है।"
+              },
+              "key_points": [
+                {
+                  "en": "Units trade on the BSE and the NSE like shares, so their prices go up and down.",
+                  "hi": "यूनिट BSE और NSE पर शेयरों की तरह बिकती हैं, इसलिए उनके दाम ऊपर-नीचे होते हैं।"
+                },
+                {
+                  "en": "Rental and toll income passes to unit holders as interest, dividend or repayment of debt. Most cash is paid out, so income is steady but growth is slow.",
+                  "hi": "किराये और टोल की आय यूनिट धारकों को ब्याज, लाभांश या ऋण वापसी के रूप में पहुँचती है। ज़्यादातर नकदी बाँटी जाती है, इसलिए आय स्थिर है पर वृद्धि धीमी।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.invits-reits.trust",
+          "name": {
+            "en": "Inside a trust",
+            "hi": "ट्रस्ट के अंदर"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.invits-reits.trust.structure-and-investors",
+              "name": {
+                "en": "Sponsor, trustee, manager and investors",
+                "hi": "प्रायोजक, ट्रस्टी, प्रबंधक और निवेशक"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "A trust has a sponsor, a trustee and a manager. Mutual funds, insurers and pension funds also invest, and developers use the trusts to free money.",
+                "hi": "ट्रस्ट में एक प्रायोजक, एक ट्रस्टी और एक प्रबंधक होता है। म्यूचुअल फ़ंड, बीमा कंपनियाँ और पेंशन फ़ंड भी निवेश करते हैं, और डेवलपर इनसे पैसा निकालते हैं।"
+              },
+              "key_points": [
+                {
+                  "en": "The sponsor sets up the trust, the trustee protects unit holders, and the manager runs the investments.",
+                  "hi": "प्रायोजक ट्रस्ट बनाता है, ट्रस्टी यूनिट धारकों की रक्षा करता है, और प्रबंधक निवेश चलाता है।"
+                },
+                {
+                  "en": "Developers use REITs and InvITs to free money stuck in finished projects and lower their debt.",
+                  "hi": "डेवलपर तैयार परियोजनाओं में फँसा पैसा निकालने और कर्ज़ घटाने के लिए REIT और InvIT का उपयोग करते हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.invits-reits.milestones",
+          "name": {
+            "en": "Milestones",
+            "hi": "मील के पत्थर"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.invits-reits.milestones.listings-and-smreit",
+              "name": {
+                "en": "First listings and SM REITs",
+                "hi": "पहली लिस्टिंग और SM REIT"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "India's first InvIT, IRB InvIT Fund, listed in May 2017. The first REIT, Embassy Office Parks REIT, listed in April 2019.",
+                "hi": "भारत का पहला InvIT, IRB InvIT फ़ंड, मई 2017 में लिस्ट हुआ। पहला REIT, एम्बेसी ऑफ़िस पार्क्स REIT, अप्रैल 2019 में लिस्ट हुआ।"
+              },
+              "key_points": [
+                {
+                  "en": "SEBI's Small and Medium REIT (SM REIT) framework of 2024 covers smaller property pools of Rs 50 crore to under Rs 500 crore.",
+                  "hi": "SEBI का 2024 का स्मॉल और मीडियम REIT (SM REIT) ढाँचा Rs 50 करोड़ से Rs 500 करोड़ से कम की छोटी संपत्ति-पूल पर लागू है।"
+                },
+                {
+                  "en": "Milestones: May 2017 (first InvIT), April 2019 (first REIT), 2024 (SM REIT framework).",
+                  "hi": "पड़ाव: मई 2017 (पहला InvIT), अप्रैल 2019 (पहला REIT), 2024 (SM REIT ढाँचा)।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.invits-reits.monetisation",
+          "name": {
+            "en": "Asset monetisation",
+            "hi": "परिसंपत्ति मुद्रीकरण"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.invits-reits.monetisation.pipeline",
+              "name": {
+                "en": "Asset monetisation and the pipeline",
+                "hi": "परिसंपत्ति मुद्रीकरण और पाइपलाइन"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "InvITs help asset monetisation: owners sell finished assets to an InvIT and reuse the money. The National Monetisation Pipeline (August 2021) planned about Rs 6 lakh crore.",
+                "hi": "InvIT परिसंपत्ति मुद्रीकरण में मदद करते हैं: मालिक तैयार संपत्तियाँ InvIT को बेचते हैं और पैसा फिर लगाते हैं। राष्ट्रीय मुद्रीकरण पाइपलाइन (अगस्त 2021) ने लगभग Rs 6 लाख करोड़ का लक्ष्य रखा।"
+              },
+              "key_points": [
+                {
+                  "en": "The National Monetisation Pipeline planned to raise about Rs 6 lakh crore from existing central assets over 2021-22 to 2024-25.",
+                  "hi": "राष्ट्रीय मुद्रीकरण पाइपलाइन ने 2021-22 से 2024-25 के बीच मौजूदा केंद्रीय संपत्तियों से लगभग Rs 6 लाख करोड़ जुटाने की योजना बनाई।"
+                },
+                {
+                  "en": "Roads, railways, power, pipelines and telecom were the largest parts. NHAI and Power Grid set up their own InvITs. Assets usually return to the government after the lease or concession.",
+                  "hi": "सड़कें, रेल, बिजली, पाइपलाइन और दूरसंचार इस पाइपलाइन के सबसे बड़े हिस्से थे। NHAI और पावर ग्रिड ने अपने InvIT बनाए। लीज़ या रियायत के बाद संपत्तियाँ आम तौर पर सरकार को लौट जाती हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "economy.services-infra-investment.national-infra-pipeline",
+      "name": {
+        "en": "National Infrastructure Pipeline",
+        "hi": "राष्ट्रीय अवसंरचना पाइपलाइन"
+      },
+      "subtopics": [
+        {
+          "id": "economy.services-infra-investment.national-infra-pipeline.nip",
+          "name": {
+            "en": "What the pipeline is",
+            "hi": "पाइपलाइन क्या है"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.national-infra-pipeline.nip.definition-and-launch",
+              "name": {
+                "en": "The NIP and its launch",
+                "hi": "NIP और उसकी शुरुआत"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The National Infrastructure Pipeline (NIP) lists projects worth about Rs 111 lakh crore for 2019-20 to 2024-25. It was launched on 31 December 2019.",
+                "hi": "राष्ट्रीय अवसंरचना पाइपलाइन (NIP) 2019-20 से 2024-25 के लिए लगभग Rs 111 लाख करोड़ की परियोजनाओं की सूची है। इसे 31 दिसंबर 2019 को शुरू किया गया।"
+              },
+              "key_points": [
+                {
+                  "en": "The NIP began at about Rs 102 lakh crore in December 2019 and was raised to Rs 111 lakh crore in the April 2020 final report.",
+                  "hi": "NIP दिसंबर 2019 में लगभग Rs 102 लाख करोड़ से शुरू हुई और अप्रैल 2020 की अंतिम रिपोर्ट में बढ़ाकर Rs 111 लाख करोड़ की गई।"
+                },
+                {
+                  "en": "A task force led by Economic Affairs Secretary Atanu Chakraborty prepared the NIP. The list covers thousands of projects.",
+                  "hi": "आर्थिक कार्य सचिव अतनु चक्रवर्ती की अध्यक्षता वाले टास्क फ़ोर्स ने NIP तैयार की। सूची में हज़ारों परियोजनाएँ हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.services-infra-investment.national-infra-pipeline.nip.approach-and-tracking",
+              "name": {
+                "en": "How projects are planned and tracked",
+                "hi": "परियोजनाओं की योजना और ट्रैकिंग"
+              },
+              "kind": "fact",
+              "intrinsic_depth": 2,
+              "summary": {
+                "en": "NIP projects are tracked on the India Investment Grid and planned with PM Gati Shakti. Delays in land and approvals slow them.",
+                "hi": "NIP परियोजनाओं को इंडिया इन्वेस्टमेंट ग्रिड पर ट्रैक किया जाता है और PM गति शक्ति से योजना बनाई जाती है। भूमि और मंज़ूरी में देरी इन्हें धीमा करती है।"
+              },
+              "key_points": [
+                {
+                  "en": "Projects can be greenfield (new) or brownfield (expanding existing assets). PM Gati Shakti, launched in 2021, plans them on one digital map.",
+                  "hi": "परियोजनाएँ ग्रीनफ़ील्ड (नई) या ब्राउनफ़ील्ड (मौजूदा संपत्ति का विस्तार) हो सकती हैं। PM गति शक्ति (2021) इन्हें एक डिजिटल नक्शे पर योजना में लाती है।"
+                },
+                {
+                  "en": "The task force asked for reforms in contract enforcement, dispute resolution and financing. Delays in land acquisition and approvals are a major cause of slow projects.",
+                  "hi": "टास्क फ़ोर्स ने अनुबंध प्रवर्तन, विवाद समाधान और वित्तपोषण में सुधार माँगे। भूमि अधिग्रहण और मंज़ूरी में देरी धीमी परियोजनाओं का बड़ा कारण है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.national-infra-pipeline.shares",
+          "name": {
+            "en": "Sectors and funding",
+            "hi": "क्षेत्र और वित्तपोषण"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.national-infra-pipeline.shares.sector-shares",
+              "name": {
+                "en": "Sector shares of the NIP",
+                "hi": "NIP में क्षेत्रवार हिस्सा"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Energy has the largest NIP share, about 24%, then roads at 18%, urban infrastructure at 17% and railways at 12%.",
+                "hi": "NIP में ऊर्जा का सबसे बड़ा हिस्सा, लगभग 24%, है; फिर सड़कें 18%, शहरी अवसंरचना 17% और रेल 12%।"
+              },
+              "key_points": [
+                {
+                  "en": "Energy 24%, roads 18%, urban infrastructure 17%, railways 12%.",
+                  "hi": "ऊर्जा 24%, सड़कें 18%, शहरी अवसंरचना 17%, रेल 12%।"
+                },
+                {
+                  "en": "Energy, roads, urban infrastructure and railways together make up about 70% of the NIP.",
+                  "hi": "ऊर्जा, सड़कें, शहरी अवसंरचना और रेल मिलकर NIP का लगभग 70% हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.services-infra-investment.national-infra-pipeline.shares.funding-split",
+              "name": {
+                "en": "Planned funding split",
+                "hi": "योजनाबद्ध वित्तपोषण हिस्सा"
+              },
+              "kind": "list",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "NIP funding was planned as about 39% from the Centre, 40% from the states and 21% from the private sector.",
+                "hi": "NIP के वित्तपोषण की योजना लगभग 39% केंद्र, 40% राज्य और 21% निजी क्षेत्र से थी।"
+              },
+              "key_points": [
+                {
+                  "en": "The private share, 21%, is smaller than the shares of the Centre and the states.",
+                  "hi": "निजी हिस्सा 21% है, जो केंद्र और राज्यों के हिस्सों से छोटा है।"
+                },
+                {
+                  "en": "These shares are planned figures for the pipeline.",
+                  "hi": "ये हिस्से पाइपलाइन के लिए योजना के आँकड़े हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.national-infra-pipeline.capex",
+          "name": {
+            "en": "Central capital spending",
+            "hi": "केंद्र का पूँजीगत व्यय"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.national-infra-pipeline.capex.definition-vs-revenue",
+              "name": {
+                "en": "Capital and revenue expenditure",
+                "hi": "पूँजीगत और राजस्व व्यय"
+              },
+              "kind": "definition",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Capital expenditure builds assets such as roads and railways. Revenue expenditure pays running costs such as salaries and interest.",
+                "hi": "पूँजीगत व्यय सड़कों और रेल जैसी संपत्तियाँ बनाता है। राजस्व व्यय वेतन और ब्याज जैसे चालू खर्च चुकाता है।"
+              },
+              "key_points": [
+                {
+                  "en": "Public capital spending has a larger multiplier effect on growth than most revenue spending.",
+                  "hi": "सार्वजनिक पूँजीगत व्यय का वृद्धि पर गुणक प्रभाव अधिकांश राजस्व व्यय से बड़ा होता है।"
+                },
+                {
+                  "en": "Capital expenditure builds assets; revenue expenditure pays running costs.",
+                  "hi": "पूँजीगत व्यय संपत्ति बनाता है; राजस्व व्यय चालू खर्च चुकाता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            },
+            {
+              "id": "economy.services-infra-investment.national-infra-pipeline.capex.budget-figures",
+              "name": {
+                "en": "Capex figures in the Budget",
+                "hi": "बजट में पूँजीगत व्यय के आँकड़े"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "Central capital expenditure grew from about Rs 2 lakh crore in 2014-15 to Rs 11.21 lakh crore budgeted for 2025-26. Budget 2026-27 sets Rs 12.22 lakh crore.",
+                "hi": "केंद्रीय पूँजीगत व्यय 2014-15 में लगभग Rs 2 लाख करोड़ से बढ़कर 2025-26 के लिए Rs 11.21 लाख करोड़ बजट में रखा गया। बजट 2026-27 में Rs 12.22 लाख करोड़ रखा गया है।"
+              },
+              "key_points": [
+                {
+                  "en": "Effective capital expenditure, which adds grants to states for building assets, is Rs 17.15 lakh crore in Budget 2026-27, about 4.4% of GDP.",
+                  "hi": "प्रभावी पूँजीगत व्यय, जिसमें राज्यों को संपत्ति निर्माण के लिए अनुदान जुड़ते हैं, बजट 2026-27 में Rs 17.15 लाख करोड़ (GDP का लगभग 4.4%) है।"
+                },
+                {
+                  "en": "Central capex is about 3.1% of GDP. Central capex rose about 11.5% over the 2025-26 revised estimate of Rs 10.97 lakh crore. States get 50-year interest-free loans for capital spending.",
+                  "hi": "केंद्रीय पूँजीगत व्यय GDP का लगभग 3.1% है। केंद्रीय पूँजीगत व्यय 2025-26 के संशोधित अनुमान (Rs 10.97 लाख करोड़) से लगभग 11.5% बढ़ा। राज्यों को पूँजीगत खर्च के लिए 50 वर्ष के ब्याज-मुक्त ऋण मिलते हैं।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "economy.services-infra-investment.national-infra-pipeline.finance",
+          "name": {
+            "en": "Money for more projects",
+            "hi": "और परियोजनाओं के लिए पैसा"
+          },
+          "concepts": [
+            {
+              "id": "economy.services-infra-investment.national-infra-pipeline.finance.monetisation-plans",
+              "name": {
+                "en": "Monetisation plans and NaBFID",
+                "hi": "मुद्रीकरण योजनाएँ और NaBFID"
+              },
+              "kind": "date",
+              "intrinsic_depth": 1,
+              "summary": {
+                "en": "The first National Monetisation Pipeline aimed at about Rs 6 lakh crore. Budget 2025-26 announced a second Asset Monetisation Plan for 2025-30, aiming at about Rs 10 lakh crore.",
+                "hi": "पहली राष्ट्रीय मुद्रीकरण पाइपलाइन का लक्ष्य लगभग Rs 6 लाख करोड़ था। बजट 2025-26 ने 2025-30 के लिए दूसरी संपत्ति मुद्रीकरण योजना की घोषणा की, जिसका लक्ष्य लगभग Rs 10 लाख करोड़ है।"
+              },
+              "key_points": [
+                {
+                  "en": "The National Bank for Financing Infrastructure and Development (NaBFID) was set up in 2021 to fund long-term infrastructure.",
+                  "hi": "राष्ट्रीय अवसंरचना वित्त एवं विकास बैंक (NaBFID) 2021 में दीर्घकालिक अवसंरचना के वित्तपोषण के लिए बना।"
+                },
+                {
+                  "en": "Monetisation raises money from existing assets to fund new projects.",
+                  "hi": "मुद्रीकरण मौजूदा संपत्तियों से पैसा जुटाकर नई परियोजनाओं को वित्त देता है।"
+                }
+              ],
+              "prerequisites": [],
+              "related": [],
+              "contrasts": [],
+              "applies_in": [],
+              "aliases": [],
+              "syllabus_refs": [
+                "ssc-cgl-2026:tier-1:unit-2:item-1",
+                "ssc-cgl-2026:tier-2-paper-1:unit-4:item-1"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

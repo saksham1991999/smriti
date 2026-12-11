@@ -1,0 +1,1747 @@
+{
+  "schema": "media-requests@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/formulas/ga-static-core.md, concepts/ga/tricks.md, not public); fact rows checked by the video pipeline [facts.md S1, S2]",
+      "retrieved": "2026-10-25"
+    },
+    {
+      "kind": "pyq",
+      "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study/questions/by-subject/ga.jsonl, not public); fact rows checked by the video pipeline [facts.md S3]",
+      "retrieved": "2026-10-25"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Preamble to the Constitution of India [facts.md S4]",
+      "url": "https://en.wikipedia.org/wiki/Preamble_to_the_Constitution_of_India",
+      "retrieved": "2026-10-25"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Forty-second Amendment of the Constitution of India [facts.md S5]",
+      "url": "https://en.wikipedia.org/wiki/Forty-second_Amendment_of_the_Constitution_of_India",
+      "retrieved": "2026-10-25"
+    }
+  ],
+  "authored_by": "skill:visual-director",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Images reused from the Smriti video pipeline (Agnes AI flat cut-paper style, subjects/07-polity/02-preamble-features-sources/*/work/images, prompts in each topic's work/asset-manifest.csv). Reused video images use the video house style (flat cut-paper, teal ground), not the soft-3D app style. Status generated: a person must approve each image.",
+  "requests": [
+    {
+      "id": "img.preamble-features-sources.preamble-scroll",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "One long scroll with torn edges, unrolled flat, no writing on it (reused video illustration)",
+      "must_show": [
+        "long scroll",
+        "torn edges"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "One long paper scroll lies unrolled flat, its edges torn, with nothing written on it.",
+        "hi": "एक लंबा काग़ज़ का पत्र खुला पड़ा है, किनारे फटे हुए, ऊपर कुछ भी लिखा नहीं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-wording:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "87331a966279cc70ab18f367c890bbf6a66839d0891b3ac039240a888b2418e5",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 16228,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.we-the-people",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Five cut-paper figures seen from behind, shoulder to shoulder, raising one long blank paper sheet above their heads (reused video illustration)",
+      "must_show": [
+        "five figures",
+        "one raised blank sheet"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Five people seen from behind hold one long blank paper sheet above their heads together.",
+        "hi": "पीठ पीछे से देखे गए पाँच लोग मिलकर एक लंबा खाली काग़ज़ का पत्र सिर के ऊपर उठाए हुए हैं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-wording:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "58eafd716c7d90397a300681b638a1c3c05500c1e6cd489bbba50523116b147e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 36478,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.five-keywords-row",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Five blank paper blocks standing in one row along a paper rail (reused video illustration)",
+      "must_show": [
+        "five blocks in a row"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Five blank paper blocks stand upright in one row along a paper rail.",
+        "hi": "काग़ज़ की पट्टी पर पाँच खाली काग़ज़ के ब्लॉक एक कतार में खड़े हैं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-wording:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e57c6dc941ffc673449628bcab6012aefb4fc94df30421e780d4e924a1b746c8",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 22054,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.four-promises-stair",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A paper stair with exactly four steps climbing left to right (reused video illustration)",
+      "must_show": [
+        "four steps"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A small paper staircase with exactly four steps climbs from left to right.",
+        "hi": "काग़ज़ की एक छोटी सीढ़ी, जिसके ठीक चार बाएँ से दाएँ चढ़ते हुए कदम हैं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-wording:dd:04",
+        "polity.preamble-features-sources.preamble-wording:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "fcc21a1a5463b1fc41c5e67062c30db0bb36ad66f0f84efc1b100efe4349ff11",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 12744,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.assembly-lectern",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A paper figure standing at a lectern in front of rows of paper desks (reused video illustration)",
+      "must_show": [
+        "lectern",
+        "desk rows"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A paper figure stands at a lectern before rows of paper desks, as in an assembly hall.",
+        "hi": "काग़ज़ की एक आकृति भाषण-स्टैंड पर खड़ी है; पीछे काग़ज़ की मेज़ों की कतारें हैं, जैसे किसी सभा भवन में।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-wording:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "11a67daf1ae2c1e7e3c62291f6edb6aae135c0945f32d8ceca55619215cb4c2c",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 17660,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.adopted-document-seal",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A paper document bearing a round wax seal (reused video illustration)",
+      "must_show": [
+        "document",
+        "wax seal"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A paper document with torn edges carries a round wax seal pressed on it.",
+        "hi": "फटे किनारों वाले काग़ज़ के दस्तावेज़ पर एक गोल मोम की मुहर लगी है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-wording:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "61b6ab205d582cdd935a23ee1e61638b33cd9f5882679160f94aad8490a28744",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 14870,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.two-words-inserted",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Two coral paper blocks being pushed into a row of mustard paper blocks, one slot kept open (reused video illustration)",
+      "must_show": [
+        "two coral blocks",
+        "row of mustard blocks"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Two coral paper blocks slide into an open slot in a row of mustard paper blocks.",
+        "hi": "सेब जैसे लाल रंग के दो काग़ज़ ब्लॉक सरसों रंग के ब्लॉकों की कतार में खुले स्लॉट में सरक रहे हैं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-wording:dd:13",
+        "polity.preamble-features-sources.preamble-wording:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "093dea932ae8a72d663650bc34485dc85431f9b3f69dbe0194876d537624967e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 19954,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.unity-integrity-clasp",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Two paper strips joined firmly by a coral clasp (reused video illustration)",
+      "must_show": [
+        "two strips",
+        "clasp"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Two long paper strips are held together firmly by one coral clasp.",
+        "hi": "काग़ज़ की दो लंबी पट्टियाँ एक लाल कब्ज़े से मज़बूती से जुड़ी हुई हैं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-wording:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5eb82581346822278970007aadc8ad4d56141f733b88eb05370f8574650f5d7a",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 19978,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.peel-reveal-block",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A coral paper block whose top corner peels back to show a mustard layer underneath (reused video illustration)",
+      "must_show": [
+        "peeling block",
+        "layer underneath"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A coral paper block peels back at the corner, showing a mustard paper layer underneath.",
+        "hi": "लाल काग़ज़ के ब्लॉक का कोना छिलके की तरह उठा है; नीचे सरसों रंग की परत दिखती है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-wording:dd:15"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "89471d32002748f45d452bb938967d22edc374f0b2c18376bbcb4aa8cfc18dd2",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 13358,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.crossed-proposal",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "One blank coral paper block crossed out with two mustard strips (reused video illustration)",
+      "must_show": [
+        "blank block",
+        "crossed strips"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "One blank coral paper block is crossed out by two mustard strips, like a rejected proposal.",
+        "hi": "एक खाली लाल काग़ज़ ब्लॉक को दो सरसों रंग की पट्टियों से काट दिया गया है, जैसे अस्वीकृत प्रस्ताव।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-wording:dd:16"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0922b4edb6d75477ebc4af7a8f3858e909eca19b74a2c31dbf4ca2119523a26e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 16026,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.not-a-feature",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A red cut-paper book mascot (Samvid) raising a flat palm in refusal (reused video illustration)",
+      "must_show": [
+        "book mascot",
+        "raised palm"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A red book mascot raises one flat palm outward in a clear refusal gesture.",
+        "hi": "लाल किताब वाला मैसकॉट एक हथेली साफ़ बाहर की ओर उठाकर इनकार दिखाता है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:01"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "24ba9d64d2dc23691c70db89ad9a7505189b3cd5016d9cd3e87e1dfd53afe19e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 15106,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.lengthiest-stack",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A very tall stack of bound paper volumes reaching the top of the frame (reused video illustration)",
+      "must_show": [
+        "tall stack of volumes"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A very tall stack of bound paper volumes climbs almost to the top of the frame.",
+        "hi": "जिल्दबंद काग़ज़ की मोटी-मोटी किताबों का बहुत ऊँचा ढेर फ़्रेम के ऊपरी किनारे तक चढ़ता है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:02"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "30c17dceb82bd158485ffac7abd5a4a5936288f874db602a189a7a0cab53c56e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 43050,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.old-new-ledger",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A thin old ledger beside a thick new ledger (reused video illustration)",
+      "must_show": [
+        "thin old ledger",
+        "thick new ledger"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A thin old ledger book lies beside a much thicker new one.",
+        "hi": "एक पतली पुरानी बही-खाता किताब के बग़ल में कहीं अधिक मोटी नई किताब पड़ी है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "00acdc449dbca52e2553e4e981c2d3c1464e70f23e501ce85d03a042bcaf5019",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 22908,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.single-volume",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "One enormous hardbound volume lying open on a reading stand (reused video illustration)",
+      "must_show": [
+        "one big volume",
+        "reading stand"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "One enormous hardbound volume lies open on a wooden reading stand.",
+        "hi": "एक विशाल जिल्दबंद किताब लकड़ी के पढ़ाई-स्टैंड पर खुली पड़ी है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "b34d812ef657af60f86d0631901f04a0cf37a91420657a10246c86d5078a27b2",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 25888,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.wall-grid-tags",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A wall grid of blank paper tags pinned in rows (reused video illustration)",
+      "must_show": [
+        "grid of paper tags"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A wall covered with a neat grid of blank paper tags pinned in rows.",
+        "hi": "दीवार पर खाली काग़ज़ के टैगों की सीधी बुनाई है, कतारों में गुँथे हुए।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "8f8ec5c03b7592bce3ca355bf8170121685cb270c1c4ed4fab4fe19b4259adf3",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 26524,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.rigid-flexible-scale",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A paper balance scale with two pans level with each other (reused video illustration)",
+      "must_show": [
+        "balance scale",
+        "two level pans"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A paper balance scale stands with its two pans exactly level.",
+        "hi": "काग़ज़ का एक तराज़ू खड़ा है; उसके दोनों पलड़े बराबर संतुलित हैं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7f1a1d88e9e2d40894ec73c601a47e154e5872e5473c8965eb4e7fc90c973ceb",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 24174,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.union-ring",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "One large paper ring holding many small paper blocks inside it (reused video illustration)",
+      "must_show": [
+        "large ring",
+        "small blocks inside"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "One large paper ring holds many small paper blocks inside its circle.",
+        "hi": "काग़ज़ का एक बड़ा घेरा अपने भीतर कई छोटे काग़ज़ ब्लॉक थामे हुए है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "b70ba03fe9546afcdff409280f7d335fd9f9d3a4175aab0aca57d331002cddae",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 31914,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.parliament-layout",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A semicircle of paper benches facing a raised chair (reused video illustration)",
+      "must_show": [
+        "semicircle of benches",
+        "raised chair"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Paper benches curve in a semicircle, all facing one raised chair on a dais.",
+        "hi": "काग़ज़ की बेंचें अर्धवृत्त में मुड़ी हैं, सब एक ऊँचे चैक पर रखी कुर्सी की ओर मुखातिब।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "b4dacc3ea2c5f585ef7e95f8a8ef0b1174785521070a9f0e283f07634f776ead",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 24150,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.nominal-chair",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "One tall empty paper chair standing on a dais (reused video illustration)",
+      "must_show": [
+        "empty tall chair",
+        "dais"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "One tall empty paper chair stands alone on a dais.",
+        "hi": "एक ऊँची, खाली काग़ज़ की कुर्सी चैक पर अकेली खड़ी है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "dc971cdb8994d04f5f24744846391fdc6638878b451e2556350c4ba806992b2a",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 17458,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.citizenship-stamp",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A paper stamp pressing one round seal onto a sheet (reused video illustration)",
+      "must_show": [
+        "stamp",
+        "one seal"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A paper stamp presses one single round seal onto a sheet of paper.",
+        "hi": "काग़ज़ की एक मुहर-छाप काग़ज़ की शीट पर एक ही गोल मुहर दबा रही है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:15"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d088679d931fd1d83ddf6e90825dba94c464fcf679f26d4f998c74dedfc5878f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 19164,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.franchise-ballot",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A paper ballot box with a folded slip going into its slot (reused video illustration)",
+      "must_show": [
+        "ballot box",
+        "folded slip"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A folded paper slip drops into the slot of a paper ballot box.",
+        "hi": "काग़ज़ का एक मुड़ा हुआ पर्चा बैलट बॉक्स के स्लॉट में गिर रहा है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:16"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "47856f5fa3b29d46a29c9a4fb910954af7f8ceaffd5e799a28b7ee3e0272b38e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 18732,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.three-tier-platforms",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Three paper platforms stacked in steps, one above the other (reused video illustration)",
+      "must_show": [
+        "three stacked platforms"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Three paper platforms stack like steps, one above the other.",
+        "hi": "काग़ज़ के तीन चबूतरे सीढ़ी की तरह, एक दूसरे के ऊपर रखे हैं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:19"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "8cf00a78a081fac510374f86a6547f58713ef7b30c22cc47d45f5488f5e43fe4",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 20852,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.panchayat-tree",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A village meeting of paper figures under a broad paper tree (reused video illustration)",
+      "must_show": [
+        "village meeting",
+        "broad tree"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Paper figures sit in a village meeting under the spread of a broad paper tree.",
+        "hi": "काग़ज़ की आकृतियाँ एक चौड़े काग़ज़ के पेड़ के नीचे गाँव की सभा में बैठी हैं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:20"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "1ba6feaa18883f5e06099c75ae34da0581600f5e776dd0db507d9579765da040",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 23540,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.municipal-building",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A blocky paper municipal building with small windows (reused video illustration)",
+      "must_show": [
+        "municipal building"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A blocky paper building with small windows stands like a town hall.",
+        "hi": "छोटी खिड़कियों वाली ब्लॉकी काग़ज़ इमारत टाउन हॉल जैसी खड़ी है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:20"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "45f5d0dfce58b6a25392ac3a7cfe03266a4c62bb01980d2b9ead16fa1887173c",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 33042,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.parts-ribbon-book",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "An open paper book with three ribbon markers at different pages (reused video illustration)",
+      "must_show": [
+        "open book",
+        "three ribbon markers"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "An open paper book keeps three ribbon markers at three different pages.",
+        "hi": "खुली काग़ज़ की किताब में तीन रिबन निशान तीन अलग-अलग पन्नों पर रखे हैं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:21"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "3a08829f973250dd96b40ad726fdec4024f1ebc33bf120b37eb8430e32353886",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 23948,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.critique-megaphone",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A paper megaphone with a blank mouthpiece (reused video illustration)",
+      "must_show": [
+        "megaphone"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A paper megaphone lies with its mouthpiece blank.",
+        "hi": "काग़ज़ का एक मेगाफ़ोन पड़ा है, जिसका मुख साफ़ खाली है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:23"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "33b6848c371fb11adb51e7546f10a443a631f78382de6f54c8ac203f9bf012d0",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 17190,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.celebrate",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A red cut-paper book mascot (Samvid) celebrating with both arms up (reused video illustration)",
+      "must_show": [
+        "book mascot",
+        "both arms up"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A red book mascot celebrates with both arms thrown up in joy.",
+        "hi": "लाल किताब वाला मैसकॉट ख़ुशी से दोनों बाहें उठाकर जश्न मना रहा है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.salient-features:dd:25"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "44e2c66b2e27490d4aabc35a79f58008f44721083360194c70f6f6690da1531b",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 14672,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.hook-tags",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A101 (flat cut-paper, teal ground), no baked text. Agnes prompt: see the topic's work/asset-manifest.csv.",
+      "must_show": [
+        "paper tags",
+        "brass rod"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Four blank paper tags hang from a brass rod, one turned slightly, with nothing written on them.",
+        "hi": "चार खाली काग़ज़ के टैग एक पीतल की छड़ से लटके हैं, एक थोड़ा मुड़ा हुआ, उन पर कुछ लिखा नहीं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.borrowed-sources:dd:01",
+        "polity.preamble-features-sources.borrowed-sources:dd:12",
+        "polity.preamble-features-sources.borrowed-sources:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a7463e59af21d7832820d9d035696a0dfe3f06f7f67a5700984e2ce406d6267c",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 25988,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.clipped-tags",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A117 (flat cut-paper, teal ground), no baked text. Agnes prompt: see the topic's work/asset-manifest.csv.",
+      "must_show": [
+        "paper tags",
+        "green sheet",
+        "clips"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Three small tags clipped to a green sheet with bulldog clips, with nothing written on them.",
+        "hi": "हरी शीट पर बाइंडर क्लिप से लगे तीन छोटे टैग, उन पर कुछ लिखा नहीं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.borrowed-sources:dd:02",
+        "polity.preamble-features-sources.borrowed-sources:dd:03",
+        "polity.preamble-features-sources.borrowed-sources:dd:10",
+        "polity.preamble-features-sources.borrowed-sources:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e78abdeba0337ca81158b5ba01006a04af268a6ccdf9959564eccc101e347031",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 36968,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.wax-sealed-ledger",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A106 (flat cut-paper, teal ground), no baked text. Agnes prompt: see the topic's work/asset-manifest.csv.",
+      "must_show": [
+        "ledger",
+        "wax seal",
+        "ribbon"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A thick open ledger with a red wax seal and a ribbon beside it, pages blank.",
+        "hi": "एक मोटी खुली बही, पास में लाल मोम की मुहर और फ़ीता, पन्ने ख़ाली।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.borrowed-sources:dd:06",
+        "polity.preamble-features-sources.borrowed-sources:dd:17"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "45b9a719b7c095106f74b5f002b02bc657c814558c4860757987603053f593b9",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 31496,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.speaker-chair",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A109 (flat cut-paper, teal ground), no baked text. Agnes prompt: see the topic's work/asset-manifest.csv.",
+      "must_show": [
+        "wooden chair",
+        "gold staff"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A carved wooden chair with a red seat and a gold ceremonial staff laid across the arm, on torn paper shapes.",
+        "hi": "नक़्क़ाशीदार लकड़ी की कुर्सी, लाल गद्दी, हत्थे पर सुनहरी छड़ी, फटे काग़ज़ के आकारों पर।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.borrowed-sources:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "a1e2f3cc05444e8da948f2086aeb790587aa5b5e567ca84c5d85de85ef1bea12",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 36506,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.marble-scale",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still A113 (flat cut-paper, teal ground), no baked text. Agnes prompt: see the topic's work/asset-manifest.csv.",
+      "must_show": [
+        "balance scale",
+        "marble slab"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A brass balance scale on a marble slab, two empty pans, against paper shapes.",
+        "hi": "संगमरमर की पट्टी पर पीतल का तुला, दोनों पलड़े ख़ाली, काग़ज़ के आकारों के सामने।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.borrowed-sources:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "762faca674fd9ffab38ef85f7f7a25533db3cd40341a27972e5abf5a5a8d053d",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 35970,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.republic-crown",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still work/images/A127.png (flat cut-paper house style, teal ground): a plain gold crown on a shelf, torn paper background. No new Agnes call; no text in the frame.",
+      "must_show": [
+        "a plain gold crown on a shelf, torn paper background"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A plain gold crown rests on a shelf: the hereditary monarchy that a republic does not have.",
+        "hi": "एक सादा सुनहरा मुकुट शेल्फ़ पर रखा है: वंशानुगत राजतंत्र का प्रतीक, जो गणराज्य में नहीं होता।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-keywords:dd:01",
+        "polity.preamble-features-sources.preamble-keywords:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "560a8dfbcf7d46b938685707a49f8b3205aea49240d4bcf9d6a6340c59273015",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 24988,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.sovereign-block",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still work/images/A109.png (flat cut-paper house style, teal ground): one tall block standing alone, nothing attached. No new Agnes call; no text in the frame.",
+      "must_show": [
+        "one tall block standing alone, nothing attached"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "One tall paper block stands alone, with no cords or chains attached.",
+        "hi": "एक ऊँचा काग़ज़ी खंड अकेला खड़ा है, उससे कोई रस्सी या ज़ंजीर नहीं बँधी।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-keywords:dd:02",
+        "polity.preamble-features-sources.preamble-keywords:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "76f697e1fdfb5d8f2f336e2e3d37c328eb919011024fe6810630af2de0c6bb69",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 9436,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.socialist-house-well",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still work/images/A115.png (flat cut-paper house style, teal ground): a private house beside a shared well. No new Agnes call; no text in the frame.",
+      "must_show": [
+        "a private house beside a shared well"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A small house and a brick well stand side by side: one private, one shared.",
+        "hi": "एक छोटा घर और एक ईंट का कुआँ साथ-साथ खड़े हैं: एक निजी, एक साझा।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-keywords:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "23822198b8f23019fa988f8e05c1c659671c78dc06e543d1af803753e34a77fa",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 20372,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.secular-equal-arches",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still work/images/A117.png (flat cut-paper house style, teal ground): three equal-height arches in a row. No new Agnes call; no text in the frame.",
+      "must_show": [
+        "three equal-height arches in a row"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Three arches of equal height stand in a row, none taller than the others.",
+        "hi": "तीन मेहराब एक ही ऊँचाई पर पंक्ति में खड़े हैं, कोई दूसरे से ऊँचा नहीं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-keywords:dd:06",
+        "polity.preamble-features-sources.preamble-keywords:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "ce864d5a1b85c875a4606222c1ca756c5229c1999efac873a64a241cb25c7669",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 15192,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.democratic-voters",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still work/images/A121.png (flat cut-paper house style, teal ground): five paper voters in a queue before a table. No new Agnes call; no text in the frame.",
+      "must_show": [
+        "five paper voters in a queue before a table"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Five paper figures queue before a table that holds one paper slip.",
+        "hi": "पाँच काग़ज़ी आकृतियाँ एक मेज़ के सामने पंक्ति में हैं, मेज़ पर एक काग़ज़ की पर्ची है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-keywords:dd:07",
+        "polity.preamble-features-sources.preamble-keywords:dd:17"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7b334fafa0e4420720a5022a5835b48aeee45c9777ba8a61449e03aad33afb78",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 28844,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.justice-three-columns",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still work/images/A129.png (flat cut-paper house style, teal ground): three equal columns on one base. No new Agnes call; no text in the frame.",
+      "must_show": [
+        "three equal columns on one base"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Three equal columns stand on one base.",
+        "hi": "तीन बराबर स्तंभ एक आधार पर खड़े हैं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-keywords:dd:11",
+        "polity.preamble-features-sources.preamble-keywords:dd:12"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "7190153a0e39ab6a80025440dd5bc4052e286b98231e491edd79075aaa3af57e",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 16018,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.liberty-five-doors",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still work/images/A130.png (flat cut-paper house style, teal ground): five paper doors standing ajar. No new Agnes call; no text in the frame.",
+      "must_show": [
+        "five paper doors standing ajar"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Five paper doors stand in a row, all ajar.",
+        "hi": "पाँच काग़ज़ी दरवाज़े पंक्ति में खड़े हैं, सब थोड़े खुले हुए।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-keywords:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "402905b90290adbbea976569764481c4640a1b37810449e6c8d6c11de8dd6379",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 15082,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.unity-mending",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Reused video still work/images/A119.png (flat cut-paper house style, teal ground): two hands mending a cloth with a thread and needle. No new Agnes call; no text in the frame.",
+      "must_show": [
+        "two hands mending a cloth with a thread and needle"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Two hands mend a loose thread on a cloth, joining the pieces together.",
+        "hi": "दो हाथ एक कपड़े पर धागे से फटी जगह सिल रहे हैं, टुकड़ों को जोड़ते हुए।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-keywords:dd:15",
+        "polity.preamble-features-sources.preamble-keywords:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "2b8ca4567350de2d9e68a56507b5007d7be8bd7ee7ca39181d8af3d27af0657a",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 27406,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.judgment-roll",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A paper judgment roll with a red wax seal and gold ribbon lies unrolled on a table, with no writing on it. Reused video still A111 (flat cut-paper, 16:9). Agnes prompt: work/asset-manifest.csv row A111.",
+      "must_show": [
+        "paper judgment roll",
+        "red wax seal"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A long paper roll with a red seal lies unrolled on a table, with nothing written on it.",
+        "hi": "एक लंबा काग़ज़ का पत्र मेज़ पर खुला पड़ा है, उस पर लाल मोहर लगी है और कुछ लिखा नहीं है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-cases:dd:01",
+        "polity.preamble-features-sources.preamble-cases:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "b5e3ff550659d94a8072769393ac06533398a03253e8f28325f1c5f9116bee69",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 26112,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.padlock-door",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A paper doorway in a gold frame, with a padlock and key hanging on the door, and a plain wall on the left. Reused video still A112 (flat cut-paper, 16:9). Agnes prompt: work/asset-manifest.csv row A112.",
+      "must_show": [
+        "doorway",
+        "padlock",
+        "key"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A doorway in a gold frame has a padlock and key on it. The wall around it is blank.",
+        "hi": "सुनहरे फ़्रेम वाले दरवाज़े पर ताला और चाबी लगी है। आसपास की दीवार ख़ाली है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-cases:dd:02",
+        "polity.preamble-features-sources.preamble-cases:dd:03",
+        "polity.preamble-features-sources.preamble-cases:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "4d341e808ce9ca56c7d2f10f58473a89890e8c9d2b6668bf173f72f7811c1c98",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 25656,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.cracked-beam",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A beam rests on two columns and has a crack along its length, with broken pieces on the floor. Reused video still A113 (flat cut-paper, 16:9). Agnes prompt: work/asset-manifest.csv row A113.",
+      "must_show": [
+        "beam",
+        "two columns",
+        "crack"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A beam rests on two columns. It is cracked along its length, and broken pieces lie on the floor.",
+        "hi": "एक शहतीर दो स्तंभों पर टिकी है। उसमें लंबाई में दरार है और फ़र्श पर टूटे टुकड़े पड़े हैं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-cases:dd:07",
+        "polity.preamble-features-sources.preamble-cases:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "64a75bbee68453b150c365e2afad69b199c07bd1b781c838716dbe409035fdc8",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 29074,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.courtroom-gate",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A rope barrier between two posts blocks a bright doorway in a courtroom wall. Reused video still A117 (flat cut-paper, 16:9). Agnes prompt: work/asset-manifest.csv row A117.",
+      "must_show": [
+        "rope barrier",
+        "doorway"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A rope barrier between two posts blocks an open doorway. Nothing is written on it.",
+        "hi": "दो खंभों के बीच रस्सी की रुकावट एक खुले दरवाज़े को रोकती है। कहीं कुछ लिखा नहीं है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-cases:dd:13",
+        "polity.preamble-features-sources.preamble-cases:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "5277601bfc98f92c050e8d574b238a605f3a0dff1e7b52737d1995be1e29a228",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 20282,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.places-of-worship",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Three buildings of different architectural styles (a dome with minaret, and two with spires or cupolas) stand side by side on a torn paper sheet. Reused video still A125 (flat cut-paper, 16:9). Agnes prompt: work/asset-manifest.csv row A125.",
+      "must_show": [
+        "three religious buildings",
+        "dome",
+        "minaret"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Three religious buildings of different styles stand side by side on a torn paper sheet.",
+        "hi": "काग़ज़ की एक फटी पट्टी पर तीन अलग-अलग शैली की धार्मिक इमारतें साथ-साथ खड़ी हैं।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-cases:dd:11"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "35137bfe55a049187a240541bf1b5396dc8e98586eccba8a4182a7c698f896b5",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 17412,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.preamble-features-sources.kerala-house",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A tiled-roof house among palm trees on a yellow field; a seated person in the doorway; a plough on the ground. Reused video still A130 (flat cut-paper, 16:9). Agnes prompt: work/asset-manifest.csv row A130.",
+      "must_show": [
+        "tiled-roof house",
+        "palm trees",
+        "plough"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A tiled-roof house stands among palm trees. A person sits in the doorway, and a plough lies on the ground.",
+        "hi": "खपरैल की छत वाला एक घर ताड़ के पेड़ों के बीच खड़ा है। दरवाज़े पर एक व्यक्ति बैठा है और ज़मीन पर हल पड़ा है।"
+      },
+      "used_by": [
+        "polity.preamble-features-sources.preamble-cases:dd:06"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "1c7569c85bdc6bdd34a7c03f20df9df08a2921bce7530250128fee352895df83",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 69538,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    }
+  ]
+}

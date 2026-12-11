@@ -1,0 +1,224 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {"kind": "official", "ref": "Make in India portal, launched 25 September 2014 [facts.md S1]", "url": "https://www.makeinindia.com", "retrieved": "2026-10-24"},
+    {"kind": "official", "ref": "PIB, PLI Scheme disburses Rs 15,554 crore in electronics (27 March 2026, data to 31 December 2025) [facts.md S2]", "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2246089", "retrieved": "2026-10-24"},
+    {"kind": "official", "ref": "PIB, Cabinet approval of 12 industrial smart cities, 28 August 2024; NICDC [facts.md S3]", "url": "https://www.nicdc.in", "retrieved": "2026-10-24"},
+    {"kind": "official", "ref": "PIB releases on PM Gati Shakti (13 October 2021) and National Logistics Policy (17 September 2022) [facts.md S4]", "retrieved": "2026-10-24"},
+    {"kind": "pyq", "ref": "Smriti SSC CGL study corpus, Make in India and PLI stems (repo path exams/ssc-cgl/study/questions/by-subject/ga.jsonl, not public) [facts.md S5]", "retrieved": "2026-10-24"}
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Deep Dive rewritten from the video script into card text; facts F33601-F33625 unchanged. PLI figures are as of 31 December 2025, as the PIB release gives them. Images are reused video stills from work/images. No video card: no YouTube upload row exists for this topic.",
+  "id": "economy.industry-policy.corridors-make-india-pli:deep_dive",
+  "topic": "economy.industry-policy.corridors-make-india-pli",
+  "mode": "deep_dive",
+  "estimated_minutes": 18,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "economy.industry-policy.corridors-make-india-pli.make-in-india.launch",
+    "economy.industry-policy.corridors-make-india-pli.pli.scheme",
+    "economy.industry-policy.corridors-make-india-pli.corridors.ncdp",
+    "economy.industry-policy.corridors-make-india-pli.infrastructure.gati-shakti"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {"en": "Make in India", "hi": "मेक इन इंडिया"},
+      "subtopic": "economy.industry-policy.corridors-make-india-pli.make-in-india",
+      "card_ids": [
+        "economy.industry-policy.corridors-make-india-pli:dd:01",
+        "economy.industry-policy.corridors-make-india-pli:dd:02",
+        "economy.industry-policy.corridors-make-india-pli:dd:03"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-2",
+      "title": {"en": "The PLI scheme", "hi": "PLI योजना"},
+      "subtopic": "economy.industry-policy.corridors-make-india-pli.pli",
+      "card_ids": [
+        "economy.industry-policy.corridors-make-india-pli:dd:04",
+        "economy.industry-policy.corridors-make-india-pli:dd:05",
+        "economy.industry-policy.corridors-make-india-pli:dd:06",
+        "economy.industry-policy.corridors-make-india-pli:dd:07"
+      ],
+      "estimated_minutes": 5
+    },
+    {
+      "id": "bite-3",
+      "title": {"en": "Corridors and smart cities", "hi": "कॉरिडोर और स्मार्ट शहर"},
+      "subtopic": "economy.industry-policy.corridors-make-india-pli.corridors",
+      "card_ids": [
+        "economy.industry-policy.corridors-make-india-pli:dd:08",
+        "economy.industry-policy.corridors-make-india-pli:dd:09"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-4",
+      "title": {"en": "Linked infrastructure", "hi": "जुड़ा बुनियादी ढाँचा"},
+      "subtopic": "economy.industry-policy.corridors-make-india-pli.infrastructure",
+      "card_ids": [
+        "economy.industry-policy.corridors-make-india-pli:dd:10",
+        "economy.industry-policy.corridors-make-india-pli:dd:11",
+        "economy.industry-policy.corridors-make-india-pli:dd:12",
+        "economy.industry-policy.corridors-make-india-pli:dd:13"
+      ],
+      "estimated_minutes": 6
+    }
+  ],
+  "cards": [
+    {
+      "id": "economy.industry-policy.corridors-make-india-pli:dd:01",
+      "type": "story",
+      "concepts": ["economy.industry-policy.corridors-make-india-pli.make-in-india.launch"],
+      "depth": 1,
+      "title": {"en": "A factory for the whole country", "hi": "पूरे देश के लिए एक कारखाना"},
+      "body": {
+        "en": "Think of a country that buys most of its phones, cars and clothes from abroad. A government wants those goods made at home, with jobs for its own people.\n\nIn 2014 it started a campaign for that. It was called Make in India.",
+        "hi": "सोचिए एक ऐसा देश जो अपने अधिकांश फ़ोन, कारें और कपड़े विदेश से खरीदता है। सरकार चाहती है कि ये सामान देश में बनें, और अपने लोगों को रोज़गार मिले।\n\n2014 में इसके लिए एक अभियान शुरू हुआ। इसका नाम था मेक इन इंडिया।"
+      },
+      "media": "img.industry-policy.corridors.mascot-thinking"
+    },
+    {
+      "id": "economy.industry-policy.corridors-make-india-pli:dd:02",
+      "type": "explainer",
+      "concepts": ["economy.industry-policy.corridors-make-india-pli.make-in-india.launch"],
+      "depth": 1,
+      "title": {"en": "Make in India: launch and goals", "hi": "मेक इन इंडिया: शुरुआत और लक्ष्य"},
+      "body": {
+        "en": "Make in India was launched on 25 September 2014 to make India a global manufacturing hub. Its logo is a lion made of gears. It first covered 25 sectors, such as automobiles, electronics, textiles and defence.\n\nDPIIT runs the campaign. The National Manufacturing Policy of 2011 had earlier aimed to raise manufacturing to 25 percent of GDP and create 10 crore jobs.",
+        "hi": "मेक इन इंडिया 25 सितंबर 2014 को शुरू हुआ, ताकि भारत वैश्विक विनिर्माण केंद्र बने। इसका लोगो गियर से बना शेर है। इसके आरंभ में 25 क्षेत्र थे, जैसे ऑटोमोबाइल, इलेक्ट्रॉनिक्स, कपड़ा और रक्षा।\n\nइस अभियान को DPIIT चलाता है। इससे पहले राष्ट्रीय विनिर्माण नीति, 2011 का लक्ष्य विनिर्माण को GDP का 25 प्रतिशत करना और 10 करोड़ रोज़गार बनाना था।"
+      },
+      "media": "img.industry-policy.corridors.phone-line",
+      "highlights": [
+        {"term": {"en": "Lion logo", "hi": "शेर लोगो"}, "definition": {"en": "A lion made of gears.", "hi": "गियर से बना शेर।"}},
+        {"term": {"en": "25 sectors", "hi": "25 क्षेत्र"}, "definition": {"en": "The first coverage of Make in India.", "hi": "मेक इन इंडिया का पहला दायरा।"}}
+      ]
+    },
+    {
+      "id": "economy.industry-policy.corridors-make-india-pli:dd:03",
+      "type": "summary",
+      "concepts": ["economy.industry-policy.corridors-make-india-pli.make-in-india.launch"],
+      "depth": 1,
+      "points": [
+        {"en": "Make in India: 25 September 2014; lion logo of gears; 25 sectors; run by DPIIT.", "hi": "मेक इन इंडिया: 25 सितंबर 2014; गियर वाला शेर लोगो; 25 क्षेत्र; DPIIT द्वारा संचालित।"},
+        {"en": "Atmanirbhar Bharat was announced in May 2020.", "hi": "आत्मनिर्भर भारत मई 2020 में घोषित हुआ।"}
+      ]
+    },
+    {
+      "id": "economy.industry-policy.corridors-make-india-pli:dd:04",
+      "type": "explainer",
+      "concepts": ["economy.industry-policy.corridors-make-india-pli.pli.scheme"],
+      "depth": 2,
+      "title": {"en": "How PLI pays", "hi": "PLI कैसे भुगतान करती है"},
+      "body": {
+        "en": "The Production Linked Incentive scheme pays firms a percentage of their extra sales of goods made in India. It pays only on output above a base year, so it rewards firms that grow production.\n\nIt began for mobile phones and electronics in 2020. In 2021 it was extended to 14 sectors, with an outlay of Rs 1.97 lakh crore.",
+        "hi": "उत्पादन से जुड़ी प्रोत्साहन (PLI) योजना फ़र्मों को भारत में बने सामान की अतिरिक्त बिक्री का एक प्रतिशत देती है। यह केवल आधार वर्ष से ऊपर के उत्पादन पर भुगतान करती है, इसलिए यह उन फ़र्मों को इनाम देती है जो उत्पादन बढ़ाती हैं।\n\nयह 2020 में मोबाइल फ़ोन और इलेक्ट्रॉनिक्स के लिए शुरू हुई। 2021 में इसे 14 क्षेत्रों तक बढ़ाया गया, जिसका आवंटन 1.97 लाख करोड़ रुपये था।"
+      },
+      "media": "img.industry-policy.corridors.phone-line"
+    },
+    {
+      "id": "economy.industry-policy.corridors-make-india-pli:dd:05",
+      "type": "question",
+      "concepts": ["economy.industry-policy.corridors-make-india-pli.pli.scheme"],
+      "depth": 2,
+      "question": "q.economy.industry-policy.corridors-make-india-pli.0004"
+    },
+    {
+      "id": "economy.industry-policy.corridors-make-india-pli:dd:06",
+      "type": "explainer",
+      "concepts": ["economy.industry-policy.corridors-make-india-pli.pli.scheme"],
+      "depth": 2,
+      "title": {"en": "Results and criticism", "hi": "परिणाम और आलोचना"},
+      "body": {
+        "en": "As of 31 December 2025, PLI had brought over Rs 2.16 lakh crore of investment. Rs 28,748 crore of incentives had been paid. Electronics received the largest share, about Rs 15,554 crore.\n\nIndia became one of the world's largest makers of mobile phones. Critics say most of the money went to a few large firms, and much of the value is still imported parts.",
+        "hi": "31 दिसंबर 2025 तक PLI ने 2.16 लाख करोड़ रुपये से अधिक निवेश लाया था। 28,748 करोड़ रुपये के प्रोत्साहन दिए जा चुके थे। इलेक्ट्रॉनिक्स को सबसे बड़ा हिस्सा, लगभग 15,554 करोड़ रुपये, मिला।\n\nभारत मोबाइल फ़ोन के सबसे बड़े निर्माताओं में से एक बन गया। आलोचकों के अनुसार अधिकांश पैसा कुछ बड़ी फ़र्मों को गया, और मूल्य का बड़ा हिस्सा अब भी आयातित पुर्ज़ों का है।"
+      },
+      "media": "img.industry-policy.corridors.mascot-worry"
+    },
+    {
+      "id": "economy.industry-policy.corridors-make-india-pli:dd:07",
+      "type": "summary",
+      "concepts": ["economy.industry-policy.corridors-make-india-pli.pli.scheme"],
+      "depth": 2,
+      "points": [
+        {"en": "PLI pays on extra sales above a base year.", "hi": "PLI आधार वर्ष से ऊपर की अतिरिक्त बिक्री पर भुगतान करती है।"},
+        {"en": "2020 start (phones, electronics); 2021: 14 sectors, Rs 1.97 lakh crore.", "hi": "2020 में शुरू (फ़ोन, इलेक्ट्रॉनिक्स); 2021: 14 क्षेत्र, 1.97 लाख करोड़।"},
+        {"en": "31 December 2025: investment over Rs 2.16 lakh crore; incentives Rs 28,748 crore.", "hi": "31 दिसंबर 2025: निवेश 2.16 लाख करोड़ से अधिक; प्रोत्साहन 28,748 करोड़।"}
+      ]
+    },
+    {
+      "id": "economy.industry-policy.corridors-make-india-pli:dd:08",
+      "type": "explainer",
+      "concepts": ["economy.industry-policy.corridors-make-india-pli.corridors.ncdp"],
+      "depth": 2,
+      "title": {"en": "Eleven industrial corridors", "hi": "ग्यारह औद्योगिक कॉरिडोर"},
+      "body": {
+        "en": "The National Industrial Corridor Development Programme has 11 industrial corridors, run through NICDC, the National Industrial Corridor Development Corporation. Corridors are planned along major transport routes, so factories get roads, rail, power and ports together.\n\nThe Delhi-Mumbai Industrial Corridor, built with Japan's help, was the first. Dholera in Gujarat is one of its greenfield smart cities. On 28 August 2024, the Cabinet approved 12 new industrial smart cities at a cost of Rs 28,602 crore.",
+        "hi": "राष्ट्रीय औद्योगिक कॉरिडोर विकास कार्यक्रम के 11 औद्योगिक कॉरिडोर हैं, जिन्हें NICDC (राष्ट्रीय औद्योगिक कॉरिडोर विकास निगम) चलाता है। कॉरिडोर बड़े परिवहन मार्गों के साथ बनते हैं, ताकि कारखानों को सड़क, रेल, बिजली और बंदरगाह एक साथ मिलें।\n\nदिल्ली-मुंबई औद्योगिक कॉरिडोर, जो जापान की सहायता से बना, पहला था। गुजरात का ढोलेरा उसके ग्रीनफ़ील्ड स्मार्ट शहरों में से एक है। 28 अगस्त 2024 को मंत्रिमंडल ने 28,602 करोड़ रुपये की लागत से 12 नए औद्योगिक स्मार्ट शहरों को मंज़ूरी दी।"
+      },
+      "media": "img.industry-policy.corridors.mascot-with-device"
+    },
+    {
+      "id": "economy.industry-policy.corridors-make-india-pli:dd:09",
+      "type": "question",
+      "concepts": ["economy.industry-policy.corridors-make-india-pli.corridors.ncdp"],
+      "depth": 2,
+      "question": "q.economy.industry-policy.corridors-make-india-pli.0010"
+    },
+    {
+      "id": "economy.industry-policy.corridors-make-india-pli:dd:10",
+      "type": "explainer",
+      "concepts": ["economy.industry-policy.corridors-make-india-pli.infrastructure.gati-shakti"],
+      "depth": 2,
+      "title": {"en": "PM Gati Shakti", "hi": "PM गति शक्ति"},
+      "body": {
+        "en": "PM Gati Shakti is a National Master Plan for linked infrastructure. It was launched on 13 October 2021. It brings 16 ministries, including railways and roads, onto one digital platform, so that projects are planned together.",
+        "hi": "PM गति शक्ति जुड़े बुनियादी ढाँचे के लिए राष्ट्रीय मास्टर प्लान है। यह 13 अक्टूबर 2021 को शुरू हुई। यह रेल और सड़क सहित 16 मंत्रालयों को एक डिजिटल मंच पर लाती है, ताकि परियोजनाएँ एक साथ योजनाबद्ध हों।"
+      },
+      "media": "img.industry-policy.corridors.cheer"
+    },
+    {
+      "id": "economy.industry-policy.corridors-make-india-pli:dd:11",
+      "type": "explainer",
+      "concepts": ["economy.industry-policy.corridors-make-india-pli.infrastructure.gati-shakti"],
+      "depth": 2,
+      "title": {"en": "Cheaper logistics", "hi": "सस्ती रसद"},
+      "body": {
+        "en": "The National Logistics Policy was launched on 17 September 2022. Its aim is to cut the cost of moving goods, so that a factory can send its output at a lower price.",
+        "hi": "राष्ट्रीय रसद नीति 17 सितंबर 2022 को शुरू हुई। इसका लक्ष्य माल ढुलाई की लागत घटाना है, ताकि कारखाना अपना उत्पादन कम लागत पर भेज सके।"
+      },
+      "media": "img.industry-policy.corridors.phone-line"
+    },
+    {
+      "id": "economy.industry-policy.corridors-make-india-pli:dd:12",
+      "type": "summary",
+      "concepts": [
+        "economy.industry-policy.corridors-make-india-pli.corridors.ncdp",
+        "economy.industry-policy.corridors-make-india-pli.infrastructure.gati-shakti"
+      ],
+      "depth": 2,
+      "points": [
+        {"en": "11 corridors run by NICDC; Delhi-Mumbai first; 12 smart cities approved on 28 August 2024.", "hi": "11 कॉरिडोर, NICDC द्वारा; दिल्ली-मुंबई पहला; 28 अगस्त 2024 को 12 स्मार्ट शहर मंज़ूर।"},
+        {"en": "PM Gati Shakti: 13 October 2021; 16 ministries. National Logistics Policy: 17 September 2022.", "hi": "PM गति शक्ति: 13 अक्टूबर 2021; 16 मंत्रालय। राष्ट्रीय रसद नीति: 17 सितंबर 2022।"}
+      ]
+    },
+    {
+      "id": "economy.industry-policy.corridors-make-india-pli:dd:13",
+      "type": "memory_hook",
+      "concepts": ["economy.industry-policy.corridors-make-india-pli.make-in-india.launch"],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.economy.industry-policy.corridors-make-india-pli.make-in-india.launch.1",
+        "hi": "m.economy.industry-policy.corridors-make-india-pli.make-in-india.launch.2"
+      },
+      "media": "img.industry-policy.corridors.cheer"
+    }
+  ]
+}

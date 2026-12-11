@@ -1,0 +1,517 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Equinox (UT dates 2026: 20 Mar, 21 Jun, 23 Sep, 21 Dec; Sun overhead at equator; day and night about equal; day longer than night because of refraction and disc size)",
+      "url": "https://en.wikipedia.org/wiki/Equinox",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Solstice (around 20-22 June and 20-22 December; Tropic of Cancer and Capricorn; Arctic and Antarctic Circles at 66.56 degrees)",
+      "url": "https://en.wikipedia.org/wiki/Solstice",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "official",
+      "ref": "NASA Earth Fact Sheet (NSSDC): obliquity to orbit 23.44 degrees",
+      "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A (2026-11-08), topic solstice-equinox-dates. Facts from facts.md F58301 to F58312. Checked on the web: 2026 instants 20 Mar, 21 Jun, 23 Sep, 21 Dec in UT (Wikipedia Equinox table); around 20 to 22 June and 20 to 22 December (Wikipedia Solstice); Arctic and Antarctic Circles, midnight sun and polar night (Wikipedia Solstice); day longer than night at equinox from refraction and disc size, not exactly equal (Wikipedia Equinox); obliquity 23.44 degrees (NASA Earth Fact Sheet; cards say 23.5 as facts.md does). NOT used: facts.md 'observed day a few minutes longer' (conflicts section, no figure in a row; Wikipedia gives about 14 minutes at the equator, so the card gives no figure). USNO Earth Seasons page could not be fetched (HTTP 500), so the 2026 instants are from the Wikipedia table only. Images: reused video stills A120, A102, A116, A121, A122, A118 from work/images; no Agnes call. No video card (no ledger row). Questions, cheat sheet, mnemonics, revision sheet, inventory, fragment-gate and chapter_register are Run B. No cheat_sheet_ref yet.",
+  "id": "geography.earth-universe.solstice-equinox-dates:deep_dive",
+  "topic": "geography.earth-universe.solstice-equinox-dates",
+  "mode": "deep_dive",
+  "estimated_minutes": 14,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "geography.earth-universe.solstice-equinox-dates.dates.december-solstice",
+    "geography.earth-universe.solstice-equinox-dates.dates.equinoxes",
+    "geography.earth-universe.solstice-equinox-dates.dates.instant",
+    "geography.earth-universe.solstice-equinox-dates.dates.june-solstice",
+    "geography.earth-universe.solstice-equinox-dates.dates.year-drift",
+    "geography.earth-universe.solstice-equinox-dates.day-length.hemisphere-swap",
+    "geography.earth-universe.solstice-equinox-dates.day-length.polar-circles",
+    "geography.earth-universe.solstice-equinox-dates.equinox.equal-day-night",
+    "geography.earth-universe.solstice-equinox-dates.equinox.twelve-hour-trap",
+    "geography.earth-universe.solstice-equinox-dates.overhead-sun.declination",
+    "geography.earth-universe.solstice-equinox-dates.overhead-sun.tropics",
+    "geography.earth-universe.solstice-equinox-dates.poles.six-month-day-night"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "Four dates",
+        "hi": "चार तारीखें"
+      },
+      "subtopic": "geography.earth-universe.solstice-equinox-dates.dates",
+      "card_ids": [
+        "geography.earth-universe.solstice-equinox-dates:dd:01",
+        "geography.earth-universe.solstice-equinox-dates:dd:02",
+        "geography.earth-universe.solstice-equinox-dates:dd:03"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "An instant",
+        "hi": "एक क्षण"
+      },
+      "subtopic": "geography.earth-universe.solstice-equinox-dates.dates",
+      "card_ids": [
+        "geography.earth-universe.solstice-equinox-dates:dd:04",
+        "geography.earth-universe.solstice-equinox-dates:dd:05"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "The overhead Sun",
+        "hi": "सिर के ऊपर का सूर्य"
+      },
+      "subtopic": "geography.earth-universe.solstice-equinox-dates.overhead-sun",
+      "card_ids": [
+        "geography.earth-universe.solstice-equinox-dates:dd:06",
+        "geography.earth-universe.solstice-equinox-dates:dd:07",
+        "geography.earth-universe.solstice-equinox-dates:dd:08"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Longest and shortest day",
+        "hi": "सबसे लंबा और सबसे छोटा दिन"
+      },
+      "subtopic": "geography.earth-universe.solstice-equinox-dates.day-length",
+      "card_ids": [
+        "geography.earth-universe.solstice-equinox-dates:dd:09",
+        "geography.earth-universe.solstice-equinox-dates:dd:10"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "The Arctic and Antarctic circles",
+        "hi": "आर्कटिक और अंटार्कटिक वृत्त"
+      },
+      "subtopic": "geography.earth-universe.solstice-equinox-dates.day-length",
+      "card_ids": [
+        "geography.earth-universe.solstice-equinox-dates:dd:11",
+        "geography.earth-universe.solstice-equinox-dates:dd:12"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-6",
+      "title": {
+        "en": "The poles",
+        "hi": "ध्रुव"
+      },
+      "subtopic": "geography.earth-universe.solstice-equinox-dates.poles",
+      "card_ids": [
+        "geography.earth-universe.solstice-equinox-dates:dd:13",
+        "geography.earth-universe.solstice-equinox-dates:dd:14"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-7",
+      "title": {
+        "en": "Equal day and night",
+        "hi": "बराबर दिन और रात"
+      },
+      "subtopic": "geography.earth-universe.solstice-equinox-dates.equinox",
+      "card_ids": [
+        "geography.earth-universe.solstice-equinox-dates:dd:15",
+        "geography.earth-universe.solstice-equinox-dates:dd:16",
+        "geography.earth-universe.solstice-equinox-dates:dd:17"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-8",
+      "title": {
+        "en": "Recap",
+        "hi": "दोहराव"
+      },
+      "subtopic": "geography.earth-universe.solstice-equinox-dates.dates",
+      "card_ids": [
+        "geography.earth-universe.solstice-equinox-dates:dd:18"
+      ],
+      "estimated_minutes": 1
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.dates.june-solstice"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The Sun that would not set",
+        "hi": "वह सूर्य जो नहीं डूबता"
+      },
+      "body": {
+        "en": "On 21 June, north of the Arctic Circle, the Sun does not set. That day there is no sunset in the far north. Why? Four dates shape the daylight of the whole year.",
+        "hi": "21 जून को आर्कटिक वृत्त (Arctic Circle) के उत्तर में सूर्य नहीं डूबता। उस दिन सुदूर उत्तर में सूर्यास्त नहीं होता। क्यों? पूरे साल का दिन-प्रकाश चार तारीखें तय करती हैं।"
+      },
+      "media": "img.earth-universe.solstice-hook-sun"
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.dates.june-solstice",
+        "geography.earth-universe.solstice-equinox-dates.dates.december-solstice",
+        "geography.earth-universe.solstice-equinox-dates.dates.equinoxes"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Four dates, two of each",
+        "hi": "चार तारीखें, दो-दो प्रकार की"
+      },
+      "body": {
+        "en": "The June solstice falls around 21 June. The December solstice falls around 22 December. The two equinoxes fall around 20 or 21 March and around 22 or 23 September. The word around matters: the exact day changes.",
+        "hi": "जून अयनांत (June solstice) लगभग 21 जून को पड़ता है। दिसंबर अयनांत (December solstice) लगभग 22 दिसंबर को पड़ता है। दोनों विषुव (equinox) लगभग 20 या 21 मार्च और लगभग 22 या 23 सितंबर को पड़ते हैं। शब्द \"लगभग\" ध्यान दें: सही दिन हर साल बदलता है।"
+      },
+      "media": "img.earth-universe.solstice-sun-horizon"
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:03",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.dates.june-solstice",
+        "geography.earth-universe.solstice-equinox-dates.dates.december-solstice",
+        "geography.earth-universe.solstice-equinox-dates.dates.equinoxes"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "June solstice: around 21 June.",
+          "hi": "जून अयनांत: लगभग 21 जून।"
+        },
+        {
+          "en": "December solstice: around 22 December.",
+          "hi": "दिसंबर अयनांत: लगभग 22 दिसंबर।"
+        },
+        {
+          "en": "Equinoxes: around 20 or 21 March, and around 22 or 23 September.",
+          "hi": "विषुव: लगभग 20 या 21 मार्च, और लगभग 22 या 23 सितंबर।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.dates.instant",
+        "geography.earth-universe.solstice-equinox-dates.dates.year-drift"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "A moment, not a day",
+        "hi": "एक पल, पूरा दिन नहीं"
+      },
+      "body": {
+        "en": "A solstice or an equinox is an instant. It is the moment the Sun reaches a particular declination. It is not a whole day. The dates also slide by a day from year to year, because the calendar year and the Sun's year do not match exactly.",
+        "hi": "अयनांत या विषुव एक क्षण (instant) है। यह वह पल है जब सूर्य एक खास नति (declination) पर पहुँचता है। यह पूरा दिन नहीं है। तारीखें साल-दर-साल एक दिन भी खिसकती हैं, क्योंकि कैलेंडर वर्ष और सूर्य का वर्ष ठीक-ठीक मेल नहीं खाते।"
+      },
+      "media": "img.earth-universe.solstice-instant-hourglass"
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:05",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.dates.instant",
+        "geography.earth-universe.solstice-equinox-dates.dates.year-drift"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "A solstice or an equinox is an instant, not a whole day.",
+          "hi": "अयनांत या विषुव एक क्षण है, पूरा दिन नहीं।"
+        },
+        {
+          "en": "The dates move by a day from year to year.",
+          "hi": "तारीखें साल-दर-साल एक दिन खिसकती हैं।"
+        },
+        {
+          "en": "Cause: the calendar year and the tropical year do not match exactly. That is why the leap year cycle exists.",
+          "hi": "कारण: कैलेंडर वर्ष और सौर (tropical) वर्ष ठीक-ठीक मेल नहीं खाते। इसी कारण लीप वर्ष का चक्र है।"
+        },
+        {
+          "en": "2026 instants in Universal Time: 20 March, 21 June, 23 September, 21 December. Universal Time is 5 hours 30 minutes behind India, so some instants fall on the next date in India.",
+          "hi": "2026 के क्षण सार्वभौमिक समय (Universal Time) में: 20 मार्च, 21 जून, 23 सितंबर, 21 दिसंबर। सार्वभौमिक समय भारत से 5 घंटे 30 मिनट पीछे है, इसलिए भारत में कुछ क्षण अगली तारीख पर पड़ते हैं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:06",
+      "type": "story",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.overhead-sun.tropics"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Where the Sun stands straight up",
+        "hi": "जहाँ सूर्य ठीक सिर के ऊपर होता है"
+      },
+      "body": {
+        "en": "On 21 June the Sun stands straight overhead at the Tropic of Cancer, 23.5 degrees north. On 22 December it stands straight overhead at the Tropic of Capricorn, 23.5 degrees south. On both equinoxes it stands overhead at the equator.",
+        "hi": "21 जून को सूर्य कर्क रेखा (Tropic of Cancer) पर, 23.5 डिग्री उत्तर में, ठीक सिर के ऊपर होता है। 22 दिसंबर को वह मकर रेखा (Tropic of Capricorn) पर, 23.5 डिग्री दक्षिण में, ठीक सिर के ऊपर होता है। दोनों विषुव पर वह भूमध्य रेखा (equator) के ठीक ऊपर होता है।"
+      }
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.overhead-sun.declination"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Declination: the Sun's north-south position",
+        "hi": "नति (declination): सूर्य की उत्तर-दक्षिण स्थिति"
+      },
+      "body": {
+        "en": "Declination is how far north or south of the equator the Sun stands. On the June solstice it is 23.5 degrees north. At each equinox it is 0. On the December solstice it is 23.5 degrees south. The Sun swings between the two tropics and back.",
+        "hi": "नति (declination) बताती है कि सूर्य भूमध्य रेखा से कितना उत्तर या दक्षिण है। जून अयनांत पर यह 23.5 डिग्री उत्तर है। हर विषुव पर यह 0 है। दिसंबर अयनांत पर यह 23.5 डिग्री दक्षिण है। सूर्य दोनों रेखाओं के बीच आता-जाता है।"
+      },
+      "media": "img.earth-universe.solstice-declination-compass"
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:08",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.overhead-sun.tropics",
+        "geography.earth-universe.solstice-equinox-dates.overhead-sun.declination"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "The point under the overhead Sun crosses every latitude between the two tropics twice a year.",
+          "hi": "जिस बिंदु पर सूर्य ठीक सिर के ऊपर होता है, वह कर्क और मकर रेखा के बीच हर अक्षांश को साल में दो बार पार करता है।"
+        },
+        {
+          "en": "Declination: 23.5 degrees north in June, 0 at each equinox, 23.5 degrees south in December.",
+          "hi": "नति: जून में 23.5 डिग्री उत्तर, हर विषुव पर 0, दिसंबर में 23.5 डिग्री दक्षिण।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.day-length.hemisphere-swap"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "June solstice: the north's longest day",
+        "hi": "जून अयनांत: उत्तर का सबसे लंबा दिन"
+      },
+      "body": {
+        "en": "On the June solstice the Northern Hemisphere has its longest day. On that same date the Southern Hemisphere has its shortest day.",
+        "hi": "जून अयनांत पर उत्तरी गोलार्ध (Northern Hemisphere) का दिन सबसे लंबा होता है। उसी तारीख को दक्षिणी गोलार्ध (Southern Hemisphere) का दिन सबसे छोटा होता है।"
+      },
+      "media": "img.earth-universe.solstice-sun-horizon"
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:10",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.day-length.hemisphere-swap"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "December solstice: the reverse. The Southern Hemisphere has its longest day, and the Northern Hemisphere its shortest.",
+          "hi": "दिसंबर अयनांत: उल्टा। दक्षिणी गोलार्ध का दिन सबसे लंबा, और उत्तरी गोलार्ध का सबसे छोटा।"
+        },
+        {
+          "en": "The long day and the long night take turns between the two hemispheres.",
+          "hi": "लंबा दिन और लंबी रात दोनों गोलार्धों में बारी-बारी से आते हैं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.day-length.polar-circles"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Past the Arctic Circle",
+        "hi": "आर्कटिक वृत्त के पार"
+      },
+      "body": {
+        "en": "On the June solstice the Sun does not set north of the Arctic Circle, at 66.5 degrees north. The Sun does not rise south of the Antarctic Circle, at 66.5 degrees south. The December solstice reverses this.",
+        "hi": "जून अयनांत पर सूर्य 66.5 डिग्री उत्तर पर स्थित आर्कटिक वृत्त के उत्तर में नहीं डूबता। वह 66.5 डिग्री दक्षिण पर स्थित अंटार्कटिक वृत्त (Antarctic Circle) के दक्षिण में नहीं उगता। दिसंबर अयनांत पर यह उलट जाता है।"
+      },
+      "media": "img.earth-universe.solstice-polar-peaks"
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:12",
+      "type": "story",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.day-length.polar-circles"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Twenty four hours of sun, or none",
+        "hi": "चौबीस घंटे सूरज, या बिल्कुल नहीं"
+      },
+      "body": {
+        "en": "North of the Arctic Circle the Sun stays above the horizon for 24 hours on the June solstice. South of the Antarctic Circle the Sun does not rise above the horizon at any time of the day.",
+        "hi": "जून अयनांत पर आर्कटिक वृत्त के उत्तर में सूर्य 24 घंटे क्षितिज के ऊपर रहता है। अंटार्कटिक वृत्त के दक्षिण में दिन के किसी भी समय सूर्य क्षितिज के ऊपर नहीं आता।"
+      }
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.poles.six-month-day-night"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "One day and one night a year",
+        "hi": "साल में एक दिन और एक रात"
+      },
+      "body": {
+        "en": "At the two poles the year has one day and one night. The day lasts about six months. The night lasts about six months. The two equinoxes divide that six month pair.",
+        "hi": "दोनों ध्रुवों पर साल में एक दिन और एक रात होती है। दिन लगभग छह महीने का होता है, और रात भी लगभग छह महीने की होती है। दोनों विषुव इस छह-छह महीने के जोड़े को बाँटते हैं।"
+      },
+      "media": "img.earth-universe.solstice-polar-peaks"
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:14",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.poles.six-month-day-night",
+        "geography.earth-universe.solstice-equinox-dates.day-length.polar-circles"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "The poles: about six months of day and about six months of night, divided by the equinoxes.",
+          "hi": "ध्रुव: लगभग छह महीने का दिन और लगभग छह महीने की रात, जिन्हें विषुव बाँटते हैं।"
+        },
+        {
+          "en": "Past the circles on the solstice dates: a 24 hour day or a 24 hour night.",
+          "hi": "अयनांत की तारीखों पर वृत्तों के पार: 24 घंटे का दिन या 24 घंटे की रात।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.equinox.equal-day-night"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "About equal, at every latitude",
+        "hi": "हर अक्षांश पर लगभग बराबर"
+      },
+      "body": {
+        "en": "At an equinox, day and night are about equal at every latitude. The Sun rises almost exactly in the east and sets almost exactly in the west.",
+        "hi": "विषुव पर हर अक्षांश पर दिन और रात लगभग बराबर होते हैं। सूर्य लगभग ठीक पूर्व में उगता है और लगभग ठीक पश्चिम में डूबता है।"
+      },
+      "media": "img.earth-universe.solstice-equinox-balance"
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:16",
+      "type": "story",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.equinox.twelve-hour-trap"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "The 12 hour trap",
+        "hi": "12 घंटे का जाल"
+      },
+      "body": {
+        "en": "Many students think an equinox gives exactly 12 hours of day and exactly 12 of night. That is not correct. The equinox is an instant. The observed day is longer than the night, because of atmospheric refraction and the size of the Sun's disc. So say about equal, never exactly 12.",
+        "hi": "कई विद्यार्थी सोचते हैं कि विषुव पर ठीक 12 घंटे दिन और ठीक 12 घंटे रात होती है। यह सही नहीं है। विषुव एक क्षण है। देखा गया दिन रात से लंबा होता है, क्योंकि वायुमंडलीय अपवर्तन (refraction) और सूर्य के बिंब (disc) का आकार इसमें जुड़ते हैं। इसलिए कहें: लगभग बराबर, ठीक 12 नहीं।"
+      }
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:17",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.equinox.equal-day-night",
+        "geography.earth-universe.solstice-equinox-dates.equinox.twelve-hour-trap"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "At an equinox: about equal day and night, at every latitude.",
+          "hi": "विषुव पर: हर अक्षांश पर लगभग बराबर दिन-रात।"
+        },
+        {
+          "en": "Never write exactly 12 hours. The observed day is longer than the night.",
+          "hi": "कभी ठीक 12 घंटे न लिखें। देखा गया दिन रात से लंबा होता है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.earth-universe.solstice-equinox-dates:dd:18",
+      "type": "summary",
+      "concepts": [
+        "geography.earth-universe.solstice-equinox-dates.dates.june-solstice",
+        "geography.earth-universe.solstice-equinox-dates.dates.december-solstice",
+        "geography.earth-universe.solstice-equinox-dates.dates.equinoxes",
+        "geography.earth-universe.solstice-equinox-dates.dates.instant",
+        "geography.earth-universe.solstice-equinox-dates.dates.year-drift",
+        "geography.earth-universe.solstice-equinox-dates.overhead-sun.declination",
+        "geography.earth-universe.solstice-equinox-dates.overhead-sun.tropics",
+        "geography.earth-universe.solstice-equinox-dates.day-length.hemisphere-swap",
+        "geography.earth-universe.solstice-equinox-dates.day-length.polar-circles",
+        "geography.earth-universe.solstice-equinox-dates.poles.six-month-day-night",
+        "geography.earth-universe.solstice-equinox-dates.equinox.equal-day-night",
+        "geography.earth-universe.solstice-equinox-dates.equinox.twelve-hour-trap"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Four dates: June solstice around 21 June, December solstice around 22 December, equinoxes around 20 or 21 March and 22 or 23 September.",
+          "hi": "चार तारीखें: जून अयनांत लगभग 21 जून, दिसंबर अयनांत लगभग 22 दिसंबर, विषुव लगभग 20 या 21 मार्च और 22 या 23 सितंबर।"
+        },
+        {
+          "en": "Overhead Sun: Tropic of Cancer in June, equator at the equinoxes, Tropic of Capricorn in December.",
+          "hi": "सिर के ऊपर सूर्य: जून में कर्क रेखा, विषुव पर भूमध्य रेखा, दिसंबर में मकर रेखा।"
+        },
+        {
+          "en": "Declination: 23.5 degrees north, 0, 23.5 degrees south.",
+          "hi": "नति: 23.5 डिग्री उत्तर, 0, 23.5 डिग्री दक्षिण।"
+        },
+        {
+          "en": "Hemispheres swap the longest and shortest days at each solstice.",
+          "hi": "हर अयनांत पर गोलार्धों में सबसे लंबा और सबसे छोटा दिन उलट जाता है।"
+        },
+        {
+          "en": "Poles: about six months of day and six months of night, divided by the equinoxes.",
+          "hi": "ध्रुव: लगभग छह महीने का दिन और छह महीने की रात, विषुव से बँटी हुई।"
+        },
+        {
+          "en": "Equinox: about equal at every latitude, and an instant, never exactly 12 hours.",
+          "hi": "विषुव: हर अक्षांश पर लगभग बराबर, और एक क्षण; ठीक 12 घंटे नहीं।"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,895 @@
+{
+  "schema": "media-requests@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "PIB release 2288851 on services exports 2025-26 (record USD 421.3 billion), 24 Jul 2026, via PIB Tracker",
+      "retrieved": "2026-10-24",
+      "url": "https://pibtracker.com/article/2026-07-24/india-services-exports-421-billion-fy26-2288851"
+    },
+    {
+      "kind": "other",
+      "ref": "Statistics Times, India GDP sector-wise, new series base 2022-23",
+      "retrieved": "2026-10-24",
+      "url": "https://www.statisticstimes.com/economy/country/india-gdp-sectorwise.php"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI National Accounts classification of tertiary sector; NCERT Class X Economics ch 2 (Sectors of the Indian Economy)",
+      "retrieved": "2026-10-24",
+      "url": "https://www.mospi.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (services sector stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "DD India, 'India crosses 300 GW non-fossil fuel power capacity' MNRE data as of 31 Jul 2026",
+      "retrieved": "2026-10-24",
+      "url": "https://ddindia.co.in/2026/08/india-crosses-300-gw-non-fossil-fuel-power-capacity-achieves-over-60-of-2030-target/"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Economic Affairs, Harmonised Master List of Infrastructure Sub-sectors",
+      "retrieved": "2026-10-24",
+      "url": "https://dea.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Ministry of Road Transport and Highways (Bharatmala), Ministry of Ports, Shipping and Waterways (Sagarmala), Ministry of Civil Aviation (UDAN)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (infrastructure stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Ministry of Road Transport and Highways / NHAI, Hybrid Annuity Model approved by the Cabinet in Jan 2016; Model Concession Agreements",
+      "retrieved": "2026-10-24",
+      "url": "https://morth.nic.in"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Economic Affairs, PPP cell and Viability Gap Funding scheme (2006, revised 2020)",
+      "retrieved": "2026-10-24",
+      "url": "https://www.pppinindia.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Report of the Committee on Revisiting and Revitalising the PPP Model of Infrastructure (Kelkar Committee), Nov 2015",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (BOT, HAM stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "SEBI (Real Estate Investment Trusts) Regulations 2014 and SEBI (Infrastructure Investment Trusts) Regulations 2014, as amended",
+      "retrieved": "2026-10-24",
+      "url": "https://www.sebi.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "SEBI framework for Small and Medium REITs, notified Mar 2024",
+      "retrieved": "2026-10-24",
+      "url": "https://www.sebi.gov.in"
+    },
+    {
+      "kind": "official",
+      "ref": "NITI Aayog, National Monetisation Pipeline, Aug 2021",
+      "retrieved": "2026-10-24",
+      "url": "https://www.niti.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (REIT, InvIT stems)",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "Department of Economic Affairs, Report of the Task Force on National Infrastructure Pipeline (Atanu Chakraborty), Dec 2019 and Apr 2020 India Investment Grid",
+      "retrieved": "2026-10-24",
+      "url": "https://dea.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Union Budget 2026-27, Budget at a Glance (capital expenditure Rs 12,21,821 crore; effective capex Rs 17,14,523 crore), via ORF",
+      "retrieved": "2026-10-24",
+      "url": "https://www.orfonline.org/expert-speak/union-budget-2026-27-spending-and-development-priorities"
+    },
+    {
+      "kind": "official",
+      "ref": "Union Budget 2025-26 speech (Asset Monetisation Plan 2025-30), 1 Feb 2025",
+      "retrieved": "2026-10-24",
+      "url": "https://www.indiabudget.gov.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: exams/ssc-cgl/study/questions/by-subject/ga.jsonl (NIP stems)",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "authored_by": "skill:visual-director",
+  "notes": "Images reused from the video pipeline (content-img and work/images, flat cut-paper mascot and scene art). No text baked into any image. Ingested with media_ingest.py.",
+  "requests": [
+    {
+      "id": "img.services-infra-investment.infra-cheer",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "The Smriti mascot celebrating with confetti (reused video illustration).",
+      "must_show": [
+        "mascot character",
+        "raised arms",
+        "confetti"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot raises both arms and smiles while paper confetti falls around it.",
+        "hi": "किरदार दोनों हाथ उठाए मुस्कुराता है और चारों ओर रंगीन कागज़ गिरते हैं।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.infrastructure-sectors:dd:12",
+        "economy.services-infra-investment.infrastructure-sectors:dd:22"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "eec8a1f53424081ab33b2ca724298a991f3eeea25dc0c715ced328c1377f4aa3",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 12070,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.infra-extra",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "The Smriti mascot beside a railway track and power line (reused video illustration).",
+      "must_show": [
+        "mascot character",
+        "railway track",
+        "power line"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot stands beside a railway track and a power line.",
+        "hi": "किरदार रेल पटरी और बिजली की लाइन के पास खड़ा है।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.infrastructure-sectors:dd:03",
+        "economy.services-infra-investment.infrastructure-sectors:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "47dc676a51f30d101661c6c3c3437000c992b8b0fac782b744d50790240fa2a4",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 12014,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.infra-scene",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Solar panels and wind turbines in a field (reused video illustration, flat cut-paper style).",
+      "must_show": [
+        "solar panels",
+        "wind turbines"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Solar panels and two wind turbines stand on a field.",
+        "hi": "एक खेत में सौर पैनल और दो पवन चक्कियाँ खड़ी हैं।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.infrastructure-sectors:dd:07",
+        "economy.services-infra-investment.infrastructure-sectors:dd:18"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "91862dca07a0f6f25ab0bbedf61dfea5cabc3bda9f37e3bb074d4d84243bd408",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 22730,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.infra-think",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "The Smriti mascot in a thinking pose (reused video illustration).",
+      "must_show": [
+        "mascot character",
+        "hand on chin"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot, a soft pill-shaped character, rests a hand on its chin and looks thoughtful.",
+        "hi": "नरम गोली जैसा किरदार, ठुड्डी पर हाथ रखे, सोचता हुआ दिखता है।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.infrastructure-sectors:dd:01",
+        "economy.services-infra-investment.infrastructure-sectors:dd:15"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "8adfbe33b50827334b4e1f7679b04f45568f942b2eccb28cdbebb1e57cbf1d00",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8450,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.nip-cheer",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "The Smriti mascot celebrating with confetti (reused video illustration).",
+      "must_show": [
+        "mascot character",
+        "raised arms",
+        "confetti"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot raises both arms and smiles while paper confetti falls around it.",
+        "hi": "किरदार दोनों हाथ उठाए मुस्कुराता है और चारों ओर रंगीन कागज़ गिरते हैं।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.national-infra-pipeline:dd:10",
+        "economy.services-infra-investment.national-infra-pipeline:dd:20"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "fce3e2ce2cd326a7fc5605d1f0d03b6039c95526b6411a10be80890bf75d8f97",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 11654,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.nip-extra",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "The Smriti mascot holding a rolled plan and pointing (reused video illustration).",
+      "must_show": [
+        "mascot character",
+        "rolled plan",
+        "pointing"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot holds a rolled plan and points ahead.",
+        "hi": "किरदार एक लिपटी हुई योजना पकड़े आगे की ओर इशारा करता है।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.national-infra-pipeline:dd:04"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d420a8bc6a8f9ce8493eb2474ce9c725376e8421c04c01e32fabfddf9ef07a78",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 12754,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.nip-scene",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A crane lifting a beam onto a bridge under construction (reused video illustration, flat cut-paper style).",
+      "must_show": [
+        "crane",
+        "beam",
+        "bridge"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A crane lifts a beam onto a bridge being built.",
+        "hi": "एक निर्माणाधीन पुल पर क्रेन एक शहतीर उठा रही है।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.national-infra-pipeline:dd:01",
+        "economy.services-infra-investment.national-infra-pipeline:dd:16"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "d7209ff41c43b62dde0b56c455da4efe82433ccad1997eb9ec06c24dc15805e4",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 18284,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.nip-think",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "The Smriti mascot in a thinking pose (reused video illustration).",
+      "must_show": [
+        "mascot character",
+        "hand on chin"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot, a soft pill-shaped character, rests a hand on its chin and looks thoughtful.",
+        "hi": "नरम गोली जैसा किरदार, ठुड्डी पर हाथ रखे, सोचता हुआ दिखता है।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.national-infra-pipeline:dd:07",
+        "economy.services-infra-investment.national-infra-pipeline:dd:14"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "b21c0bd9dc4317fffd6a8a1401c03b8b2a019ecd746b45ae329be664b3c29a9c",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 9078,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.ppp-cheer",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "The Smriti mascot celebrating with confetti (reused video illustration).",
+      "must_show": [
+        "mascot character",
+        "raised arms",
+        "confetti"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot raises both arms and smiles while paper confetti falls around it.",
+        "hi": "किरदार दोनों हाथ उठाए मुस्कुराता है और चारों ओर रंगीन कागज़ गिरते हैं।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.ppp-models:dd:09",
+        "economy.services-infra-investment.ppp-models:dd:21"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "f8d8b5ec37a0af4d1ef58dd9bd3f714caac8cce670850b37e1aacf97b15aa055",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 12178,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.ppp-extra",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "The Smriti mascot shaking hands with a worker in a hard hat (reused video illustration).",
+      "must_show": [
+        "mascot character",
+        "worker",
+        "hard hat"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot shakes hands with a worker in an orange hard hat.",
+        "hi": "किरदार नारंगी हेलमेट पहने एक कामगार से हाथ मिलाता है।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.ppp-models:dd:03",
+        "economy.services-infra-investment.ppp-models:dd:19"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "faafa9d3449f1cf89d2ae0416e70c9118c93ff03ea7bdcb5877b9d5dbc5b6d96",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 10772,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.ppp-scene",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "Cars queued at a highway toll plaza (reused video illustration, flat cut-paper style).",
+      "must_show": [
+        "highway",
+        "toll plaza",
+        "cars"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "Cars wait at a highway toll plaza.",
+        "hi": "राजमार्ग के टोल प्लाज़ा पर गाड़ियाँ खड़ी हैं।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.ppp-models:dd:07",
+        "economy.services-infra-investment.ppp-models:dd:15"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "3353b7b9f386d1046437e0d8d6c69af1bfb37012b507c08e8d1160ab18a79aef",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 17976,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.ppp-think",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "The Smriti mascot in a thinking pose (reused video illustration).",
+      "must_show": [
+        "mascot character",
+        "hand on chin"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot, a soft pill-shaped character, rests a hand on its chin and looks thoughtful.",
+        "hi": "नरम गोली जैसा किरदार, ठुड्डी पर हाथ रखे, सोचता हुआ दिखता है।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.ppp-models:dd:01",
+        "economy.services-infra-investment.ppp-models:dd:13",
+        "economy.services-infra-investment.ppp-models:dd:23"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "41cba70892e5f7c50336b2d0f1caa16e12a257e2150d9c3d0db897366701f48f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 9048,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.svc-cheer",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "The Smriti mascot celebrating with confetti (reused video illustration).",
+      "must_show": [
+        "mascot character",
+        "raised arms",
+        "confetti"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot raises both arms and smiles while paper confetti falls around it.",
+        "hi": "किरदार दोनों हाथ उठाए मुस्कुराता है और चारों ओर रंगीन कागज़ गिरते हैं।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.services-share:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0a644e2036460290b2582dc454ea4513909f4a41f679796c2452ad581922acc3",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 11716,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.svc-extra",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "The Smriti mascot holding a laptop (reused video illustration).",
+      "must_show": [
+        "mascot character",
+        "laptop"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot holds an open laptop and smiles.",
+        "hi": "किरदार खुला लैपटॉप पकड़े मुस्कुराता है।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.services-share:dd:03",
+        "economy.services-infra-investment.services-share:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "006c032737db4c6e203e9f2ee93e7fe5ce7a36a07f2aaaf6430a7e8c0d131557",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 9660,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.svc-scene",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "A small shop stall with a woman working on a laptop beside it (reused video illustration, flat cut-paper style).",
+      "must_show": [
+        "tea shop stall",
+        "woman",
+        "laptop"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "A woman works on a laptop beside a tea shop.",
+        "hi": "एक महिला चाय की दुकान के पास लैपटॉप पर काम करती है।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.services-share:dd:10",
+        "economy.services-infra-investment.services-share:dd:19"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "1ad19e294248f0781d018986347b95ac0be9795326f5e545f38fd2de4bc61c89",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 17016,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.svc-think",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "The Smriti mascot in a thinking pose (reused video illustration).",
+      "must_show": [
+        "mascot character",
+        "hand on chin"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot, a soft pill-shaped character, rests a hand on its chin and looks thoughtful.",
+        "hi": "नरम गोली जैसा किरदार, ठुड्डी पर हाथ रखे, सोचता हुआ दिखता है।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.services-share:dd:01",
+        "economy.services-infra-investment.services-share:dd:16"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "042b6a7cf56fa87d351ff2637d00da6bd66af6070ab767233dab32e1d100b1f6",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 9250,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.trust-cheer",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "The Smriti mascot celebrating with confetti (reused video illustration).",
+      "must_show": [
+        "mascot character",
+        "raised arms",
+        "confetti"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot raises both arms and smiles while paper confetti falls around it.",
+        "hi": "किरदार दोनों हाथ उठाए मुस्कुराता है और चारों ओर रंगीन कागज़ गिरते हैं।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.invits-reits:dd:10"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "bc2195335ee38435302ed58de3345ab1211f122362f6a7d7f539a5d00fa8bd27",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 11300,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.trust-extra",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "The Smriti mascot holding a blueprint beside a building (reused video illustration).",
+      "must_show": [
+        "mascot character",
+        "blueprint",
+        "office building"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot holds a rolled blueprint beside a small office building.",
+        "hi": "किरदार एक छोटी दफ़्तर वाली इमारत के पास खुला नक्शा पकड़े है।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.invits-reits:dd:04",
+        "economy.services-infra-investment.invits-reits:dd:17"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "0d65b8ba00a50fc01f05616a7fc726d7af8d324f7ccbf47950a7df5e55cba3b8",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 12408,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.trust-scene",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "An office tower beside a highway (reused video illustration, flat cut-paper style).",
+      "must_show": [
+        "office tower",
+        "highway"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "An office tower stands beside a highway.",
+        "hi": "एक हाईवे के किनारे ऑफ़िस टावर खड़ा है।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.invits-reits:dd:01",
+        "economy.services-infra-investment.invits-reits:dd:13"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "33fcb83d530ad7bfd95c6abe1ae6d11b286e8b3b36e889c976b41f684c5b9276",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 18284,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.services-infra-investment.trust-think",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "polity",
+      "brief": "The Smriti mascot in a thinking pose (reused video illustration).",
+      "must_show": [
+        "mascot character",
+        "hand on chin"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "logos",
+        "labels"
+      ],
+      "alt": {
+        "en": "The mascot, a soft pill-shaped character, rests a hand on its chin and looks thoughtful.",
+        "hi": "नरम गोली जैसा किरदार, ठुड्डी पर हाथ रखे, सोचता हुआ दिखता है।"
+      },
+      "used_by": [
+        "economy.services-infra-investment.invits-reits:dd:07"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "e6e602779c80d7c454fd2c69de57fb94b32bb0ea8fbe240f60f6cf51acbc8b5c",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 8844,
+        "width": 1280,
+        "height": 718,
+        "licence": "owned",
+        "attribution": null
+      }
+    }
+  ]
+}

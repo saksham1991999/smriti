@@ -1,0 +1,110 @@
+{
+  "schema": "cheat_sheet@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "MoSPI, Periodic Labour Force Survey (PLFS) Annual Report July 2023 to June 2024 [facts.md S1]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "official",
+      "ref": "MoSPI, PLFS monthly bulletin (Current Weekly Status), first released May 2025 [facts.md S2]",
+      "url": "https://www.mospi.gov.in",
+      "retrieved": "2026-10-24"
+    },
+    {
+      "kind": "ncert",
+      "ref": "NCERT, Indian Economic Development (Class 11), chapter on employment; Economics (Class 9), chapter on people as resource [facts.md S3]",
+      "url": "https://ncert.nic.in"
+    },
+    {
+      "kind": "other",
+      "ref": "Smriti study corpus: SSC CGL and UPSC CSE General Awareness and Economy question stems (not public); fact rows checked by the video pipeline [facts.md S4]",
+      "retrieved": "2026-10-24"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-06",
+  "hi_source": "translation",
+  "notes": "Cheat sheet for this topic. Hindi written for this file.",
+  "id": "cs.economy.poverty-unemployment-hdi.unemployment-types",
+  "scope": "topic",
+  "topic": "economy.poverty-unemployment-hdi.unemployment-types",
+  "title": {
+    "en": "Unemployment Types; NSSO/PLFS",
+    "hi": "बेरोज़गारी के प्रकार; NSSO/PLFS"
+  },
+  "concepts": [
+    "economy.poverty-unemployment-hdi.unemployment-types.measures.labour-force-terms",
+    "economy.poverty-unemployment-hdi.unemployment-types.measures.unemployment-rate",
+    "economy.poverty-unemployment-hdi.unemployment-types.survey.nsso-and-plfs-origin",
+    "economy.poverty-unemployment-hdi.unemployment-types.survey.status-types",
+    "economy.poverty-unemployment-hdi.unemployment-types.types.cyclical",
+    "economy.poverty-unemployment-hdi.unemployment-types.types.disguised-and-seasonal",
+    "economy.poverty-unemployment-hdi.unemployment-types.types.educated-and-underemployment",
+    "economy.poverty-unemployment-hdi.unemployment-types.types.structural-frictional"
+  ],
+  "key_ideas": [
+    {
+      "en": "Disguised: extra workers add nothing. Seasonal: some months only. Structural: skill mismatch. Frictional: between jobs. Cyclical: slowdown.",
+      "hi": "प्रच्छन्न: अतिरिक्त कामगार कुछ नहीं जोड़ते। मौसमी: केवल कुछ महीने। संरचनात्मक: कौशल का बेमेल। घर्षणात्मक: नौकरियों के बीच। चक्रीय: मंदी।"
+    },
+    {
+      "en": "Natural rate = frictional plus structural. Educated: degrees without suitable jobs. Underemployment: fewer hours or lower skill. Open: no work at all.",
+      "hi": "प्राकृतिक दर = घर्षणात्मक + संरचनात्मक। शिक्षित: डिग्री है पर उचित नौकरी नहीं। अल्प-रोज़गार: कम घंटे या कम कौशल। खुली: बिल्कुल काम नहीं।"
+    },
+    {
+      "en": "NSSO set up 1950; merged with CSO in 2019 to form the NSO. Last five-yearly survey 2011-12. PLFS 2017.",
+      "hi": "NSSO की स्थापना 1950; 2019 में CSO के साथ विलय से NSO। अंतिम पंचवर्षीय सर्वेक्षण 2011-12। PLFS 2017।"
+    },
+    {
+      "en": "PLFS status: usual 365 days, current weekly 7 days, current daily each day. Usual status gives the lower rate.",
+      "hi": "PLFS स्थिति: सामान्य 365 दिन, चालू साप्ताहिक 7 दिन, चालू दैनिक हर दिन। सामान्य स्थिति कम दर देती है।"
+    },
+    {
+      "en": "PLFS 2023-24 usual status: unemployment 3.2%, LFPR 60.1%, WPR 58.2%.",
+      "hi": "PLFS 2023-24 सामान्य स्थिति: बेरोज़गारी 3.2%, LFPR 60.1%, WPR 58.2%।"
+    }
+  ],
+  "formulas": [
+    {
+      "name": {
+        "en": "Unemployment rate",
+        "hi": "बेरोज़गारी दर"
+      },
+      "latex": "\\text{Unemployment rate} = \\frac{\\text{Unemployed persons}}{\\text{Labour force}} \\times 100",
+      "concept": "economy.poverty-unemployment-hdi.unemployment-types.measures.unemployment-rate"
+    }
+  ],
+  "mnemonics": [
+    {
+      "en": "m.economy.poverty-unemployment-hdi.unemployment-types.types.disguised-and-seasonal.1",
+      "hi": "m.economy.poverty-unemployment-hdi.unemployment-types.types.disguised-and-seasonal.2"
+    }
+  ],
+  "traps": [
+    {
+      "mistake": {
+        "en": "Seasonal unemployment is disguised unemployment.",
+        "hi": "मौसमी बेरोज़गारी प्रच्छन्न बेरोज़गारी है।"
+      },
+      "correct": {
+        "en": "Seasonal means work in some months only. Disguised means extra workers add nothing.",
+        "hi": "मौसमी का अर्थ है केवल कुछ महीनों का काम। प्रच्छन्न का अर्थ है अतिरिक्त कामगार कुछ नहीं जोड़ते।"
+      }
+    },
+    {
+      "mistake": {
+        "en": "Usual status gives the higher rate.",
+        "hi": "सामान्य स्थिति ऊँची दर देती है।"
+      },
+      "correct": {
+        "en": "Usual status covers a whole year, so it gives the lower rate.",
+        "hi": "सामान्य स्थिति पूरे वर्ष को देखती है, इसलिए कम दर देती है।"
+      }
+    }
+  ]
+}

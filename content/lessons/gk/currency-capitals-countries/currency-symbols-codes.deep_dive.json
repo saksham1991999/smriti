@@ -1,0 +1,476 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "official",
+      "ref": "ISO: ISO 4217 currency codes (checked 8 Nov 2026)",
+      "url": "https://www.iso.org/iso-4217-currency-codes.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: ISO 4217 (checked 8 Nov 2026; code rules, numeric codes, minor units, active code table)",
+      "url": "https://en.wikipedia.org/wiki/ISO_4217",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "FX Exchange Rate: Currency Symbols and ISO codes (checked 8 Nov 2026)",
+      "url": "https://www.fxexchangerate.com/currency-symbols.html",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "IBAN.com: Country currency codes (ISO 4217), updated 30 July 2026 (checked 8 Nov 2026)",
+      "url": "https://www.iban.com/currency-codes",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Indian rupee sign (checked 8 Nov 2026; 15 July 2010 presentation; currency-symbol navigation box)",
+      "url": "https://en.wikipedia.org/wiki/Indian_rupee_sign",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "CNBC: India Adopts a New Symbol for Its Currency (15 July 2010)",
+      "url": "https://www.cnbc.com/2010/07/15/india-adopts-a-new-symbol-for-its-currency.html",
+      "retrieved": "2026-11-08"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Deep Dive built from scratch (topic folder 04-currency-symbols-codes holds only index.json; no facts.md, content.json or video). Run B added: six lesson-check question cards (dd:16 to dd:21, bite-6) linking to the question file, and the quick revision cheat_sheet_ref. Every fact checked against two sources on 2026-11-08. Images: two reused owned images from this chapter and two new Agnes images.",
+  "id": "gk.currency-capitals-countries.currency-symbols-codes:deep_dive",
+  "topic": "gk.currency-capitals-countries.currency-symbols-codes",
+  "mode": "deep_dive",
+  "estimated_minutes": 14,
+  "min_depth": 1,
+  "max_depth": 2,
+  "concepts": [
+    "gk.currency-capitals-countries.currency-symbols-codes.codes.iso-4217-structure",
+    "gk.currency-capitals-countries.currency-symbols-codes.codes.major-codes",
+    "gk.currency-capitals-countries.currency-symbols-codes.symbols.symbol-vs-code",
+    "gk.currency-capitals-countries.currency-symbols-codes.symbols.shared-symbols",
+    "gk.currency-capitals-countries.currency-symbols-codes.symbols.rupee-sign",
+    "gk.currency-capitals-countries.currency-symbols-codes.symbols.distinctive-symbols"
+  ],
+  "cards": [
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:01",
+      "type": "story",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.symbols.symbol-vs-code"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "One sign, many money",
+        "hi": "एक चिह्न, कई मुद्राएँ"
+      },
+      "body": {
+        "en": "Imagine a price tag with only a $ sign. Is it US dollars, Canadian dollars or Australian dollars? The sign alone does not tell you.\n\nThat is why exchange boards and bank tables print a code such as USD, CAD or AUD. The code names one currency and nothing else.",
+        "hi": "सोचिए कि किसी दाम के टैग पर केवल $ का चिह्न है। यह अमेरिकी डॉलर है, कनाडाई डॉलर है या ऑस्ट्रेलियाई डॉलर? अकेला चिह्न यह नहीं बताता।\n\nइसलिए विनिमय-पटल और बैंक की तालिकाएँ USD, CAD या AUD जैसा कोड छापती हैं। कोड केवल एक मुद्रा का नाम बताता है।"
+      },
+      "media": "img.currency-symbols-codes.symbol-tiles"
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:02",
+      "type": "explainer",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.codes.iso-4217-structure"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The three-letter code",
+        "hi": "तीन अक्षरों का कोड"
+      },
+      "body": {
+        "en": "An ISO 4217 currency code has three letters. The first two letters are the country's ISO 3166 code. The third letter is usually the first letter of the currency's name.\n\nINR: IN (India) and R (rupee). USD: US and D (dollar). CHF: CH (Switzerland) and F (franc). JPY: JP (Japan) and Y (yen). AUD: AU (Australia) and D (dollar).\n\nThe rule holds where possible. The euro code EUR does not follow it exactly: EU is reserved, and R is added.",
+        "hi": "ISO 4217 (मुद्रा कोड का अंतरराष्ट्रीय मानक) कोड में तीन अक्षर होते हैं। पहले दो अक्षर देश का ISO 3166 (देश कोड मानक) होते हैं। तीसरा अक्षर आमतौर पर मुद्रा के नाम का पहला अक्षर होता है।\n\nINR: IN (भारत) और R (रुपया)। USD: US और D (डॉलर)। CHF: CH (स्विट्ज़रलैंड) और F (फ़्रैंक)। JPY: JP (जापान) और Y (येन)। AUD: AU (ऑस्ट्रेलिया) और D (डॉलर)।\n\nनियम जहाँ संभव हो वहीं लागू होता है। यूरो का कोड EUR इसका पूरा पालन नहीं करता: EU आरक्षित है, और उसमें R जोड़ा गया है।"
+      },
+      "media": "img.currency-symbols-codes.plain-coins"
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:03",
+      "type": "explainer",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.codes.iso-4217-structure"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Numbers and the keeper",
+        "hi": "संख्या-कोड और उसका रखवाला"
+      },
+      "body": {
+        "en": "Each currency also has a three-digit numeric code. Where possible, it matches the country's ISO 3166 numeric code. USD is 840, the number of the United States.\n\nISO 4217 is maintained by SIX Financial Information for ISO and the Swiss standards body SNV.\n\nMost currencies have two minor digits (100 minor units to one main unit). The Bahraini dinar (BHD) has three. The Burundian franc (BIF) and the Chilean peso (CLP) have none.",
+        "hi": "हर मुद्रा का तीन अंकों वाला एक संख्यात्मक कोड भी होता है। जहाँ संभव हो, यह देश के ISO 3166 संख्या-कोड जैसा होता है। USD का कोड 840 है, जो संयुक्त राज्य अमेरिका का संख्या-कोड है।\n\nISO 4217 को SIX Financial Information ISO और स्विस मानक संस्था SNV की ओर से रखती है।\n\nअधिकतर मुद्राओं की दो लघु इकाई-अंक होते हैं (एक मुख्य इकाई में 100 लघु इकाइयाँ)। बहरीनी दीनार (BHD) की तीन हैं। बुरुंडी फ़्रैंक (BIF) और चिली पेसो (CLP) की कोई नहीं।"
+      },
+      "media": "img.currency-symbols-codes.plain-coins"
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:04",
+      "type": "summary",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.codes.iso-4217-structure"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "ISO 4217 code = 3 letters: 2 country letters + 1 currency initial (INR, USD, CHF).",
+          "hi": "ISO 4217 कोड = 3 अक्षर: 2 देश के अक्षर + 1 मुद्रा का पहला अक्षर (INR, USD, CHF)।"
+        },
+        {
+          "en": "Numeric code = 3 digits, often the country's number (USD 840).",
+          "hi": "संख्यात्मक कोड = 3 अंक, अक्सर देश का संख्या-कोड (USD 840)।"
+        },
+        {
+          "en": "Maintained by SIX Financial Information for ISO and SNV.",
+          "hi": "SIX Financial Information इसे ISO और SNV की ओर से रखती है।"
+        }
+      ]
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.codes.major-codes"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Codes to know first",
+        "hi": "पहले ये कोड याद कीजिए"
+      },
+      "body": {
+        "en": "INR 356: Indian rupee. USD 840: US dollar. EUR 978: euro. GBP 826: pound sterling. JPY 392: yen. CNY 156: yuan renminbi. RUB 643: Russian ruble. KRW 410: South Korean won. CHF 756: Swiss franc. CAD 124: Canadian dollar. AUD 036: Australian dollar. SAR 682: Saudi riyal. AED 784: UAE dirham.\n\nThe numbers are the same in every list: check the code, not the sign.",
+        "hi": "INR 356: भारतीय रुपया। USD 840: अमेरिकी डॉलर। EUR 978: यूरो। GBP 826: पाउंड स्टर्लिंग। JPY 392: येन। CNY 156: युआन (रेनमिनबी)। RUB 643: रूसी रूबल। KRW 410: दक्षिण कोरियाई वॉन। CHF 756: स्विस फ़्रैंक। CAD 124: कनाडाई डॉलर। AUD 036: ऑस्ट्रेलियाई डॉलर। SAR 682: सऊदी रियाल। AED 784: UAE दिरहम।\n\nसंख्याएँ हर सूची में एक जैसी हैं: चिह्न नहीं, कोड जाँचिए।"
+      },
+      "media": "img.currency-capitals-countries.currency-notes"
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.codes.major-codes"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "South Asia's codes",
+        "hi": "दक्षिण एशिया के कोड"
+      },
+      "body": {
+        "en": "BDT 050: Bangladeshi taka. NPR 524: Nepalese rupee. PKR 586: Pakistan rupee. LKR 144: Sri Lanka rupee. BTN 064: Bhutanese ngultrum. MVR 462: Maldives rufiyaa.\n\nBhutan's table lists BTN and also INR 356, because the Indian rupee is accepted there.",
+        "hi": "BDT 050: बांग्लादेशी टका। NPR 524: नेपाली रुपया। PKR 586: पाकिस्तानी रुपया। LKR 144: श्रीलंकाई रुपया। BTN 064: भूटानी न्गुल्त्रुम। MVR 462: मालदीवी रुफ़िया।\n\nभूटान की तालिका में BTN के साथ INR 356 भी दर्ज है, क्योंकि वहाँ भारतीय रुपया स्वीकार्य है।"
+      },
+      "media": "img.currency-capitals-countries.currency-notes"
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:07",
+      "type": "summary",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.codes.major-codes"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "Big five to know: USD 840, EUR 978, GBP 826, JPY 392, CNY 156.",
+          "hi": "पाँच बड़े कोड: USD 840, EUR 978, GBP 826, JPY 392, CNY 156।"
+        },
+        {
+          "en": "South Asia: INR 356, PKR 586, NPR 524, LKR 144, BDT 050, BTN 064, MVR 462.",
+          "hi": "दक्षिण एशिया: INR 356, PKR 586, NPR 524, LKR 144, BDT 050, BTN 064, MVR 462।"
+        }
+      ]
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.symbols.symbol-vs-code"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Symbol or code?",
+        "hi": "चिह्न या कोड?"
+      },
+      "body": {
+        "en": "A currency symbol is a sign, such as ₹ or €. A currency code is the standard ID, such as USD, INR or EUR.\n\nSeveral currencies use the same sign. The dollar sign is used for the US dollar, the Canadian dollar, the Australian dollar and the Mexican peso, among others. Exchange rates use codes instead of ambiguous symbols.",
+        "hi": "मुद्रा चिह्न एक संकेत है, जैसे ₹ या €। मुद्रा कोड मानक पहचान है, जैसे USD, INR या EUR।\n\nकई मुद्राएँ एक ही चिह्न इस्तेमाल करती हैं। डॉलर चिह्न (dollar sign) अमेरिकी डॉलर, कनाडाई डॉलर, ऑस्ट्रेलियाई डॉलर और मेक्सिकन पेसो सहित कई मुद्राओं के लिए है। विनिमय दरें अस्पष्ट चिह्नों की जगह कोड इस्तेमाल करती हैं।"
+      },
+      "media": "img.currency-symbols-codes.symbol-tiles"
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.symbols.shared-symbols"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Shared signs",
+        "hi": "साझा चिह्न"
+      },
+      "body": {
+        "en": "¥ is used for the Japanese yen (JPY) and the Chinese yuan (CNY). The yuan also uses 元.\n\n₩ is used for the South Korean won (KRW) and the North Korean won (KPW).\n\n₨ is used for the Pakistan rupee (PKR). The Nepalese rupee is written रु.",
+        "hi": "¥ जापानी येन (JPY) और चीनी युआन (CNY) के लिए इस्तेमाल होता है। युआन 元 भी इस्तेमाल करता है।\n\n₩ दक्षिण कोरियाई वॉन (KRW) और उत्तर कोरियाई वॉन (KPW) के लिए इस्तेमाल होता है।\n\n₨ पाकिस्तानी रुपये (PKR) के लिए इस्तेमाल होता है। नेपाली रुपया रु लिखा जाता है।"
+      },
+      "media": "img.currency-symbols-codes.symbol-tiles"
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:10",
+      "type": "summary",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.symbols.symbol-vs-code",
+        "gk.currency-capitals-countries.currency-symbols-codes.symbols.shared-symbols"
+      ],
+      "depth": 2,
+      "points": [
+        {
+          "en": "$ is shared by USD, CAD, AUD and MXN: write the code.",
+          "hi": "$ USD, CAD, AUD और MXN में साझा है: कोड लिखिए।"
+        },
+        {
+          "en": "¥ is shared by JPY (yen) and CNY (yuan); ₩ by KRW and KPW.",
+          "hi": "¥ JPY (येन) और CNY (युआन) में साझा है; ₩ KRW और KPW में।"
+        },
+        {
+          "en": "₨ marks the Pakistan rupee (PKR).",
+          "hi": "₨ पाकिस्तानी रुपये (PKR) को दर्शाता है।"
+        }
+      ]
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:11",
+      "type": "story",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.symbols.rupee-sign"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "A sign for the rupee",
+        "hi": "रुपये के लिए एक चिह्न"
+      },
+      "body": {
+        "en": "On 15 July 2010, the Government of India presented a new sign for its currency: ₹. The sign was chosen through an open competition among Indian residents.\n\nThe sign stands for the Indian rupee, whose ISO code is INR.",
+        "hi": "15 जुलाई 2010 को भारत सरकार ने अपनी मुद्रा के लिए एक नया चिह्न पेश किया: ₹। यह चिह्न भारत के निवासियों की खुली प्रतियोगिता से चुना गया था।\n\nयह चिह्न भारतीय रुपये को दर्शाता है, जिसका ISO कोड INR है।"
+      },
+      "media": "img.currency-capitals-countries.currency-notes"
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.symbols.rupee-sign"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Reading ₹ and INR",
+        "hi": "₹ और INR पढ़ना"
+      },
+      "body": {
+        "en": "₹ 500 and INR 500 both mean five hundred Indian rupees. Use ₹ in running text, and INR in tables and banking.",
+        "hi": "₹ 500 और INR 500, दोनों का अर्थ है पाँच सौ भारतीय रुपये। सामान्य पाठ में ₹ लिखिए, और तालिकाओं व बैंकिंग में INR।"
+      },
+      "media": "img.currency-capitals-countries.currency-notes"
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:13",
+      "type": "summary",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.symbols.rupee-sign"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "₹ = Indian rupee sign. ISO code INR (356).",
+          "hi": "₹ = भारतीय रुपये का चिह्न। ISO कोड INR (356)।"
+        },
+        {
+          "en": "Presented by the Government of India on 15 July 2010.",
+          "hi": "भारत सरकार ने 15 जुलाई 2010 को इसे पेश किया।"
+        }
+      ]
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.symbols.distinctive-symbols"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Signs with one owner",
+        "hi": "एक ही मुद्रा के चिह्न"
+      },
+      "body": {
+        "en": "These signs point to one currency each:\n\n£: pound sterling (GBP). €: euro (EUR). ₽: Russian ruble (RUB). ₺: Turkish lira (TRY). ₦: Nigerian naira (NGN). ₱: Philippine peso (PHP). ₫: Vietnamese dong (VND). ₴: Ukrainian hryvnia (UAH). ₸: Kazakhstani tenge (KZT). ₪: Israeli shekel (ILS). ৳: Bangladeshi taka (BDT).",
+        "hi": "ये चिह्न हर एक का संकेत एक ही मुद्रा के लिए करते हैं:\n\n£: पाउंड स्टर्लिंग (GBP)। €: यूरो (EUR)। ₽: रूसी रूबल (RUB)। ₺: तुर्की लीरा (TRY)। ₦: नाइजीरियाई नायरा (NGN)। ₱: फ़िलीपीन पेसो (PHP)। ₫: वियतनामी डोंग (VND)। ₴: यूक्रेनी ह्रिव्निया (UAH)। ₸: कज़ाख तेंगे (KZT)। ₪: इज़राइली शेकेल (ILS)। ৳: बांग्लादेशी टका (BDT)।"
+      },
+      "media": "img.currency-capitals-countries.euro-coins"
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:15",
+      "type": "summary",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.symbols.distinctive-symbols"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "£ GBP, € EUR, ₽ RUB, ₺ TRY, ₦ NGN, ₱ PHP, ₫ VND.",
+          "hi": "£ GBP, € EUR, ₽ RUB, ₺ TRY, ₦ NGN, ₱ PHP, ₫ VND।"
+        },
+        {
+          "en": "₴ UAH, ₸ KZT, ₪ ILS, ৳ BDT.",
+          "hi": "₴ UAH, ₸ KZT, ₪ ILS, ৳ BDT।"
+        }
+      ]
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:16",
+      "type": "question",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.codes.iso-4217-structure"
+      ],
+      "depth": 1,
+      "question": "q.gk.currency-capitals-countries.currency-symbols-codes.0001"
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:17",
+      "type": "question",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.codes.major-codes",
+        "gk.currency-capitals-countries.currency-symbols-codes.symbols.rupee-sign"
+      ],
+      "depth": 1,
+      "question": "q.gk.currency-capitals-countries.currency-symbols-codes.0006"
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:18",
+      "type": "question",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.symbols.symbol-vs-code"
+      ],
+      "depth": 1,
+      "question": "q.gk.currency-capitals-countries.currency-symbols-codes.0008"
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:19",
+      "type": "question",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.symbols.shared-symbols"
+      ],
+      "depth": 2,
+      "question": "q.gk.currency-capitals-countries.currency-symbols-codes.0010"
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:20",
+      "type": "question",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.symbols.rupee-sign"
+      ],
+      "depth": 1,
+      "question": "q.gk.currency-capitals-countries.currency-symbols-codes.0012"
+    },
+    {
+      "id": "gk.currency-capitals-countries.currency-symbols-codes:dd:21",
+      "type": "question",
+      "concepts": [
+        "gk.currency-capitals-countries.currency-symbols-codes.symbols.distinctive-symbols"
+      ],
+      "depth": 1,
+      "question": "q.gk.currency-capitals-countries.currency-symbols-codes.0014"
+    }
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "The three-letter code",
+        "hi": "तीन अक्षरों का कोड"
+      },
+      "subtopic": "gk.currency-capitals-countries.currency-symbols-codes.codes",
+      "card_ids": [
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:01",
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:02",
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:03",
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:04"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Codes to know",
+        "hi": "याद रखने योग्य कोड"
+      },
+      "subtopic": "gk.currency-capitals-countries.currency-symbols-codes.codes",
+      "card_ids": [
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:05",
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:06",
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:07"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Symbol or code",
+        "hi": "चिह्न या कोड"
+      },
+      "subtopic": "gk.currency-capitals-countries.currency-symbols-codes.symbols",
+      "card_ids": [
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:08",
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:09",
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:10"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "The rupee sign",
+        "hi": "रुपये का चिह्न"
+      },
+      "subtopic": "gk.currency-capitals-countries.currency-symbols-codes.symbols",
+      "card_ids": [
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:11",
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:12",
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:13"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "Signs with one owner",
+        "hi": "एक ही मुद्रा के चिह्न"
+      },
+      "subtopic": "gk.currency-capitals-countries.currency-symbols-codes.symbols",
+      "card_ids": [
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:14",
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:15"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-6",
+      "title": {
+        "en": "Check yourself",
+        "hi": "खुद जाँचिए"
+      },
+      "subtopic": "gk.currency-capitals-countries.currency-symbols-codes.symbols",
+      "card_ids": [
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:16",
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:17",
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:18",
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:19",
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:20",
+        "gk.currency-capitals-countries.currency-symbols-codes:dd:21"
+      ],
+      "estimated_minutes": 3
+    }
+  ]
+}

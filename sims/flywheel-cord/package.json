@@ -1,0 +1,23 @@
+{
+  "name": "@smriti/flywheel-cord",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Sim: pull a cord wound round a disc or ring on a frictionless axle; torque, angular acceleration, and work equal to rotational kinetic energy.",
+  "scripts": {
+    "build": "vite build",
+    "typecheck": "tsc --noEmit -p .",
+    "lint": "tsc --noEmit -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@smriti/sim-bridge": "workspace:*",
+    "@smriti/sim-kit": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.6.3",
+    "vite": "8.3.4",
+    "vitest": "5.0.4"
+  }
+}

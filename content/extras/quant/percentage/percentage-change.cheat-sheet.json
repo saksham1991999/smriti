@@ -1,0 +1,135 @@
+{
+ "schema": "cheat_sheet@1",
+ "status": "review",
+ "sources": [
+  {
+   "kind": "other",
+   "ref": "Wikipedia: Percentage (per centum; percent change is relative to the initial value; successive changes do not add)",
+   "url": "https://en.wikipedia.org/wiki/Percentage",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "ncert",
+   "ref": "NCERT Class 8 Mathematics, Ch 7 Comparing Quantities (reprint 2024-25)",
+   "url": "https://ncert.nic.in/textbook/pdf/hemh107.pdf",
+   "retrieved": "2026-11-05"
+  },
+  {
+   "kind": "textbook",
+   "ref": "Standard arithmetic: results derived from the definition of percent; every number checked by hand (facts.md S5)",
+   "retrieved": "2026-11-06"
+  },
+  {
+   "kind": "other",
+   "ref": "Smriti SSC CGL study corpus (repo path exams/ssc-cgl/study, not public): fact rows S1 to S4 of subjects/02-quantitative-aptitude/05-percentage/_shared/facts.md",
+   "retrieved": "2026-10-06"
+  }
+ ],
+ "authored_by": "skill:lesson-author",
+ "reviewed_by": null,
+ "updated": "2026-11-06",
+ "hi_source": "translation",
+ "notes": "Cheat sheet for the topic. Hindi written for this file.",
+ "id": "cs.quant.percentage.percentage-change",
+ "scope": "topic",
+ "topic": "quant.percentage.percentage-change",
+ "title": {
+  "en": "Increase, Decrease and Net Change",
+  "hi": "वृद्धि, कमी और शुद्ध परिवर्तन"
+ },
+ "concepts": [
+  "quant.percentage.percentage-change.change.percent-increase-decrease",
+  "quant.percentage.percentage-change.change.base-old-value",
+  "quant.percentage.percentage-change.new-value.new-value-after-change",
+  "quant.percentage.percentage-change.reverse-base.a-more-or-less-than-b",
+  "quant.percentage.percentage-change.price-consumption.price-rise-buy-less",
+  "quant.percentage.percentage-change.rise-then-fall.equal-rise-then-fall"
+ ],
+ "key_ideas": [
+  {
+   "en": "Percent change uses the old value as the base.",
+   "hi": "प्रतिशत परिवर्तन का आधार पुराना मान है।"
+  },
+  {
+   "en": "A rise of x% and a fall of x% end x²/100 % lower.",
+   "hi": "x% वृद्धि और x% कमी से मान x²/100 % कम होता है।"
+  },
+  {
+   "en": "Price up r%: cut buying by r/(100 + r) × 100 %.",
+   "hi": "कीमत r% बढ़े: खरीद r/(100 + r) × 100 % घटाएँ।"
+  }
+ ],
+ "formulas": [
+  {
+   "name": {
+    "en": "Percent increase",
+    "hi": "प्रतिशत वृद्धि"
+   },
+   "latex": "\\text{Percent increase} = \\frac{\\text{new} - \\text{old}}{\\text{old}} \\times 100",
+   "concept": "quant.percentage.percentage-change.change.percent-increase-decrease"
+  },
+  {
+   "name": {
+    "en": "Percent decrease",
+    "hi": "प्रतिशत कमी"
+   },
+   "latex": "\\text{Percent decrease} = \\frac{\\text{old} - \\text{new}}{\\text{old}} \\times 100",
+   "concept": "quant.percentage.percentage-change.change.percent-increase-decrease"
+  },
+  {
+   "name": {
+    "en": "New value after a change",
+    "hi": "परिवर्तन के बाद नया मान"
+   },
+   "latex": "\\text{new} = \\text{old} \\times \\left(1 \\pm \\frac{r}{100}\\right)",
+   "concept": "quant.percentage.percentage-change.new-value.new-value-after-change"
+  },
+  {
+   "name": {
+    "en": "Base from a 'more than' or 'less than' statement",
+    "hi": "'अधिक' या 'कम' कथन से आधार"
+   },
+   "latex": "B = \\frac{100}{100 + x} \\times 100\\%\\ \\text{of } A",
+   "concept": "quant.percentage.percentage-change.reverse-base.a-more-or-less-than-b"
+  },
+  {
+   "name": {
+    "en": "Cut in buying after a price rise",
+    "hi": "कीमत बढ़ने पर खरीद में कटौती"
+   },
+   "latex": "\\text{cut} = \\frac{r}{100 + r} \\times 100\\%",
+   "concept": "quant.percentage.percentage-change.price-consumption.price-rise-buy-less"
+  },
+  {
+   "name": {
+    "en": "Net change after an equal rise and fall",
+    "hi": "समान वृद्धि और कमी के बाद शुद्ध परिवर्तन"
+   },
+   "latex": "\\text{net} = -\\frac{x^2}{100}\\%",
+   "concept": "quant.percentage.percentage-change.rise-then-fall.equal-rise-then-fall"
+  }
+ ],
+ "mnemonics": [],
+ "traps": [
+  {
+   "mistake": {
+    "en": "Dividing by the new value.",
+    "hi": "नए मान से भाग देना।"
+   },
+   "correct": {
+    "en": "Divide by the old value.",
+    "hi": "पुराने मान से भाग दें।"
+   }
+  },
+  {
+   "mistake": {
+    "en": "Adding the two changes.",
+    "hi": "दोनों परिवर्तनों को जोड़ना।"
+   },
+   "correct": {
+    "en": "A rise then a fall of the same x% is -x²/100 %, not zero.",
+    "hi": "समान x% वृद्धि और कमी से परिणाम -x²/100 % होता है, शून्य नहीं।"
+   }
+  }
+ ]
+}

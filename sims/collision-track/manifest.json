@@ -1,0 +1,296 @@
+{
+  "id": "collision-track",
+  "version": "1.0.1",
+  "protocolVersion": "1.0.0",
+  "title": {
+    "en": "Collision track",
+    "hi": "संघट्ट पथ"
+  },
+  "subject": "phy",
+  "concepts": [
+    "phy.work-energy-power.collisions.core.elastic-inelastic-collisions"
+  ],
+  "origin": "own",
+  "licence": "owned",
+  "attribution": null,
+  "aspect": "4:3",
+  "preferredOrientation": "any",
+  "entry": "index.html",
+  "capabilities": [
+    "tasks",
+    "record",
+    "pause",
+    "set_params",
+    "snapshot",
+    "resize"
+  ],
+  "params": {
+    "m1": {
+      "type": "number",
+      "default": 1,
+      "min": 0.5,
+      "max": 5,
+      "step": 0.1,
+      "unit": "kg"
+    },
+    "m2": {
+      "type": "number",
+      "default": 3,
+      "min": 0.5,
+      "max": 5,
+      "step": 0.1,
+      "unit": "kg"
+    },
+    "v1": {
+      "type": "number",
+      "default": 4,
+      "min": 0.5,
+      "max": 8,
+      "step": 0.1,
+      "unit": "m/s"
+    },
+    "elastic": {
+      "type": "number",
+      "default": 1,
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "unit": ""
+    }
+  },
+  "readings": [
+    {
+      "name": "v1_final",
+      "unit": "m/s",
+      "label": {
+        "en": "Cart 1 final velocity v1f",
+        "hi": "गाड़ी 1 का अंतिम वेग v1f"
+      }
+    },
+    {
+      "name": "v2_final",
+      "unit": "m/s",
+      "label": {
+        "en": "Cart 2 final velocity v2f",
+        "hi": "गाड़ी 2 का अंतिम वेग v2f"
+      }
+    },
+    {
+      "name": "ke_lost",
+      "unit": "J",
+      "label": {
+        "en": "Kinetic energy lost",
+        "hi": "गतिज ऊर्जा की क्षति"
+      }
+    },
+    {
+      "name": "momentum",
+      "unit": "kg m/s",
+      "label": {
+        "en": "Total momentum p",
+        "hi": "कुल संवेग p"
+      }
+    },
+    {
+      "name": "kinetic_energy",
+      "unit": "J",
+      "label": {
+        "en": "Total kinetic energy K",
+        "hi": "कुल गतिज ऊर्जा K"
+      }
+    },
+    {
+      "name": "mass1",
+      "unit": "kg",
+      "label": {
+        "en": "Mass of cart 1 m1",
+        "hi": "गाड़ी 1 का द्रव्यमान m1"
+      }
+    },
+    {
+      "name": "mass2",
+      "unit": "kg",
+      "label": {
+        "en": "Mass of cart 2 m2",
+        "hi": "गाड़ी 2 का द्रव्यमान m2"
+      }
+    },
+    {
+      "name": "v1_initial",
+      "unit": "m/s",
+      "label": {
+        "en": "Starting velocity of cart 1 v1",
+        "hi": "गाड़ी 1 का प्रारंभिक वेग v1"
+      }
+    }
+  ],
+  "conditions": [
+    {
+      "rule": "collision",
+      "args": {
+        "is": "elastic | stick"
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "equal-masses",
+      "prompt": {
+        "en": "Set both masses to 1 kg, choose an elastic collision and launch cart 1 at 4 m/s. Read the final velocity of cart 2.",
+        "hi": "दोनों द्रव्यमान 1 kg रखिए, प्रत्यास्थ संघट्ट चुनिए और गाड़ी 1 को 4 m/s से चलाइए। गाड़ी 2 का अंतिम वेग पढ़िए।"
+      },
+      "hint": {
+        "en": "Set m1 and m2 to 1 kg, then press Launch and wait for the collision.",
+        "hi": "m1 और m2 को 1 kg रखिए, फिर चलाइए दबाइए और संघट्ट तक रुकिए।"
+      },
+      "check": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "target",
+            "quantity": "mass1",
+            "value": 1,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "mass2",
+            "value": 1,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "v1_initial",
+            "value": 4,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "condition",
+            "rule": "collision",
+            "args": {
+              "is": "elastic"
+            }
+          },
+          {
+            "kind": "target",
+            "quantity": "v2_final",
+            "value": 4,
+            "tolerance": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "id": "light-on-heavy",
+      "prompt": {
+        "en": "Set cart 1 to 1 kg and cart 2 to 3 kg, elastic, 4 m/s. Read the final velocity of cart 1.",
+        "hi": "गाड़ी 1 को 1 kg और गाड़ी 2 को 3 kg रखिए, प्रत्यास्थ, 4 m/s। गाड़ी 1 का अंतिम वेग पढ़िए।"
+      },
+      "hint": {
+        "en": "A negative velocity means cart 1 moves back the way it came.",
+        "hi": "ऋणात्मक वेग का अर्थ है कि गाड़ी 1 जिस ओर से आई थी, उसी ओर वापस जाती है।"
+      },
+      "check": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "target",
+            "quantity": "mass1",
+            "value": 1,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "mass2",
+            "value": 3,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "v1_initial",
+            "value": 4,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "condition",
+            "rule": "collision",
+            "args": {
+              "is": "elastic"
+            }
+          },
+          {
+            "kind": "target",
+            "quantity": "v1_final",
+            "value": -2,
+            "tolerance": 0.05
+          }
+        ]
+      }
+    },
+    {
+      "id": "stick",
+      "prompt": {
+        "en": "Keep 1 kg and 3 kg at 4 m/s but make the carts stick together. Read the kinetic energy lost.",
+        "hi": "1 kg और 3 kg को 4 m/s पर रखिए पर गाड़ियों को आपस में सटने दीजिए। गतिज ऊर्जा की क्षति पढ़िए।"
+      },
+      "hint": {
+        "en": "Choose \"Carts stick together\", then launch again.",
+        "hi": "\"गाड़ियाँ आपस में सट जाती हैं\" चुनिए, फिर दोबारा चलाइए।"
+      },
+      "check": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "target",
+            "quantity": "mass1",
+            "value": 1,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "mass2",
+            "value": 3,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "target",
+            "quantity": "v1_initial",
+            "value": 4,
+            "tolerance": 0.01
+          },
+          {
+            "kind": "condition",
+            "rule": "collision",
+            "args": {
+              "is": "stick"
+            }
+          },
+          {
+            "kind": "target",
+            "quantity": "ke_lost",
+            "value": 6,
+            "tolerance": 0.05
+          }
+        ]
+      }
+    }
+  ],
+  "third_party": [
+    {
+      "name": "Plus Jakarta Sans",
+      "licence": "OFL-1.1",
+      "source": "@fontsource/plus-jakarta-sans 5.3.0"
+    },
+    {
+      "name": "Noto Sans Devanagari",
+      "licence": "OFL-1.1",
+      "source": "@fontsource/noto-sans-devanagari 5.3.0"
+    },
+    {
+      "name": "Phosphor Icons",
+      "licence": "MIT",
+      "source": "@phosphor-icons/core 2.1.1"
+    }
+  ],
+  "size_bytes": 370125
+}

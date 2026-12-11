@@ -1,0 +1,32 @@
+# AI-07 / AI-12 photo doubt entry from PRC-01 "Snap a doubt". Runs after 07-sign-in-and-pro (a
+# signed-in Pro adult) with `feature.photo_doubt` on in the local API's config. The OS camera and
+# photo picker are system UI, so the flow stops at the capture step: the capture, read, hint and
+# offline queue states are covered by test/photo.ui.test.tsx and test/photo-queue.ui.test.tsx.
+appId: ${APP_ID}
+name: Photo doubt
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "HOME-01"
+    timeout: 30000
+- tapOn:
+    id: "tab-bar-practice"
+- scrollUntilVisible:
+    element:
+      id: "prc-snap"
+    direction: DOWN
+- tapOn:
+    id: "prc-snap"
+- extendedWaitUntil:
+    visible:
+      id: "AI-16"
+    timeout: 10000
+- assertVisible:
+    id: "photo-camera"
+- assertVisible:
+    id: "photo-gallery"
+- tapOn:
+    id: "back"
+- assertNotVisible:
+    id: "AI-16"

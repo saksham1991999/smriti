@@ -1,0 +1,999 @@
+{
+  "schema": "lesson@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "ncert",
+      "ref": "NCERT Fundamentals of Physical Geography (Class 11), ch 7 Landforms and their Evolution [facts.md S1]",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Drainage system (geomorphology), redirect from Drainage pattern [facts.md S2]",
+      "url": "https://en.wikipedia.org/wiki/Drainage_pattern",
+      "retrieved": "2026-11-08"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Glacial landform [facts.md S3]",
+      "url": "https://en.wikipedia.org/wiki/Glacial_landform",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Aeolian landform [facts.md S4]",
+      "url": "https://en.wikipedia.org/wiki/Aeolian_landform",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: Coast [facts.md S5]",
+      "url": "https://en.wikipedia.org/wiki/Coast",
+      "retrieved": "2026-10-26"
+    },
+    {
+      "kind": "other",
+      "ref": "Wikipedia: River delta [facts.md S6]",
+      "url": "https://en.wikipedia.org/wiki/River_delta",
+      "retrieved": "2026-10-26"
+    }
+  ],
+  "authored_by": "skill:lesson-author",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Deep Dive for 03-landforms-agents, written from facts.md F58701 to F58712. Run B adds 6 question cards (dd:33 to dd:38, question ids q.geography.geomorphology.landforms-agents.0001 to 0039 range), 4 memory_hook cards (dd:39 to dd:42, system mnemonics), and bites 10 and 11. No video card: work/youtube-upload-state.json has no row for this topic folder. Not written: Narmada and Tapi estuary examples and Ganga and Godavari delta examples from scope.md (not in facts.md). Source S1 is cited from the print book (its NCERT link returned 404, and no lesson cites that link).",
+  "id": "geography.geomorphology.landforms-agents:deep_dive",
+  "topic": "geography.geomorphology.landforms-agents",
+  "mode": "deep_dive",
+  "estimated_minutes": 28,
+  "min_depth": 1,
+  "max_depth": 3,
+  "concepts": [
+    "geography.geomorphology.landforms-agents.river-landforms.river-process",
+    "geography.geomorphology.landforms-agents.surface-agents.four-agents",
+    "geography.geomorphology.landforms-agents.surface-agents.process-plus-landform",
+    "geography.geomorphology.landforms-agents.river-landforms.river-erosional-forms",
+    "geography.geomorphology.landforms-agents.river-landforms.river-depositional-forms",
+    "geography.geomorphology.landforms-agents.river-stages.youthful-stage",
+    "geography.geomorphology.landforms-agents.river-stages.mature-old-stage",
+    "geography.geomorphology.landforms-agents.river-stages.delta-or-estuary",
+    "geography.geomorphology.landforms-agents.glacial-landforms.glacier-process",
+    "geography.geomorphology.landforms-agents.glacial-landforms.glacial-erosional-forms",
+    "geography.geomorphology.landforms-agents.glacial-landforms.glacial-depositional-forms",
+    "geography.geomorphology.landforms-agents.wind-landforms.wind-process",
+    "geography.geomorphology.landforms-agents.wind-landforms.wind-erosional-forms",
+    "geography.geomorphology.landforms-agents.wind-landforms.wind-depositional-forms",
+    "geography.geomorphology.landforms-agents.wind-landforms.wind-condition",
+    "geography.geomorphology.landforms-agents.sea-wave-landforms.wave-process",
+    "geography.geomorphology.landforms-agents.sea-wave-landforms.wave-erosional-forms",
+    "geography.geomorphology.landforms-agents.sea-wave-landforms.wave-depositional-forms",
+    "geography.geomorphology.landforms-agents.sea-wave-landforms.coast-contrast",
+    "geography.geomorphology.landforms-agents.drainage-patterns.drainage-named-by-structure",
+    "geography.geomorphology.landforms-agents.drainage-patterns.drainage-pattern-list",
+    "geography.geomorphology.landforms-agents.indian-examples.india-landforms"
+  ],
+  "bites": [
+    {
+      "id": "bite-1",
+      "title": {
+        "en": "One river, two ends",
+        "hi": "एक नदी, दो सिरे"
+      },
+      "subtopic": "geography.geomorphology.landforms-agents.river-landforms",
+      "card_ids": [
+        "geography.geomorphology.landforms-agents:dd:01",
+        "geography.geomorphology.landforms-agents:dd:02",
+        "geography.geomorphology.landforms-agents:dd:03"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-2",
+      "title": {
+        "en": "Running water: cuts and builds",
+        "hi": "प्रवाहित जल: कटाव और निक्षेप"
+      },
+      "subtopic": "geography.geomorphology.landforms-agents.river-landforms",
+      "card_ids": [
+        "geography.geomorphology.landforms-agents:dd:04",
+        "geography.geomorphology.landforms-agents:dd:05",
+        "geography.geomorphology.landforms-agents:dd:06",
+        "geography.geomorphology.landforms-agents:dd:07",
+        "geography.geomorphology.landforms-agents:dd:08"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-3",
+      "title": {
+        "en": "Three ages and the mouth",
+        "hi": "तीन अवस्थाएँ और मुहाना"
+      },
+      "subtopic": "geography.geomorphology.landforms-agents.river-stages",
+      "card_ids": [
+        "geography.geomorphology.landforms-agents:dd:09",
+        "geography.geomorphology.landforms-agents:dd:10",
+        "geography.geomorphology.landforms-agents:dd:11"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-4",
+      "title": {
+        "en": "Ice carves U",
+        "hi": "बर्फ़ U काटती है"
+      },
+      "subtopic": "geography.geomorphology.landforms-agents.glacial-landforms",
+      "card_ids": [
+        "geography.geomorphology.landforms-agents:dd:12",
+        "geography.geomorphology.landforms-agents:dd:13",
+        "geography.geomorphology.landforms-agents:dd:14",
+        "geography.geomorphology.landforms-agents:dd:15"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-5",
+      "title": {
+        "en": "Wind cuts and builds",
+        "hi": "पवन कटाव और निक्षेप"
+      },
+      "subtopic": "geography.geomorphology.landforms-agents.wind-landforms",
+      "card_ids": [
+        "geography.geomorphology.landforms-agents:dd:16",
+        "geography.geomorphology.landforms-agents:dd:17",
+        "geography.geomorphology.landforms-agents:dd:18",
+        "geography.geomorphology.landforms-agents:dd:19"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-6",
+      "title": {
+        "en": "Sea waves",
+        "hi": "समुद्री तरंगें"
+      },
+      "subtopic": "geography.geomorphology.landforms-agents.sea-wave-landforms",
+      "card_ids": [
+        "geography.geomorphology.landforms-agents:dd:20",
+        "geography.geomorphology.landforms-agents:dd:21",
+        "geography.geomorphology.landforms-agents:dd:22",
+        "geography.geomorphology.landforms-agents:dd:23"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-7",
+      "title": {
+        "en": "Drainage patterns",
+        "hi": "जल-निकास प्रतिरूप"
+      },
+      "subtopic": "geography.geomorphology.landforms-agents.drainage-patterns",
+      "card_ids": [
+        "geography.geomorphology.landforms-agents:dd:24",
+        "geography.geomorphology.landforms-agents:dd:25",
+        "geography.geomorphology.landforms-agents:dd:26",
+        "geography.geomorphology.landforms-agents:dd:27",
+        "geography.geomorphology.landforms-agents:dd:28"
+      ],
+      "estimated_minutes": 3
+    },
+    {
+      "id": "bite-8",
+      "title": {
+        "en": "India",
+        "hi": "भारत"
+      },
+      "subtopic": "geography.geomorphology.landforms-agents.indian-examples",
+      "card_ids": [
+        "geography.geomorphology.landforms-agents:dd:29",
+        "geography.geomorphology.landforms-agents:dd:30",
+        "geography.geomorphology.landforms-agents:dd:31"
+      ],
+      "estimated_minutes": 2
+    },
+    {
+      "id": "bite-9",
+      "title": {
+        "en": "Recap",
+        "hi": "पुनरावलोकन"
+      },
+      "subtopic": "geography.geomorphology.landforms-agents.surface-agents",
+      "card_ids": [
+        "geography.geomorphology.landforms-agents:dd:32"
+      ],
+      "estimated_minutes": 1
+    },
+    {
+      "id": "bite-10",
+      "title": {
+        "en": "Check yourself",
+        "hi": "अपनी जाँच कीजिए"
+      },
+      "subtopic": "geography.geomorphology.landforms-agents.surface-agents",
+      "card_ids": [
+        "geography.geomorphology.landforms-agents:dd:33",
+        "geography.geomorphology.landforms-agents:dd:34",
+        "geography.geomorphology.landforms-agents:dd:35",
+        "geography.geomorphology.landforms-agents:dd:36",
+        "geography.geomorphology.landforms-agents:dd:37",
+        "geography.geomorphology.landforms-agents:dd:38"
+      ],
+      "estimated_minutes": 4
+    },
+    {
+      "id": "bite-11",
+      "title": {
+        "en": "Remember the lists",
+        "hi": "सूचियाँ याद रखिए"
+      },
+      "subtopic": "geography.geomorphology.landforms-agents.surface-agents",
+      "card_ids": [
+        "geography.geomorphology.landforms-agents:dd:39",
+        "geography.geomorphology.landforms-agents:dd:40",
+        "geography.geomorphology.landforms-agents:dd:41",
+        "geography.geomorphology.landforms-agents:dd:42"
+      ],
+      "estimated_minutes": 3
+    }
+  ],
+  "cards": [
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:01",
+      "type": "story",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.river-landforms.river-process"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "One river, two ends",
+        "hi": "एक नदी, दो सिरे"
+      },
+      "body": {
+        "en": "A waterfall and a delta come from the same river. At one end the river cuts. At the other end it drops the load it carried.\n\nThe waterfall is where the river cuts downward. The delta is where it lays its load down at the mouth.",
+        "hi": "झरना और डेल्टा एक ही नदी से बनते हैं। एक सिरे पर नदी काटती है। दूसरे सिरे पर वह अपना ढोया हुआ भार गिरा देती है।\n\nझरना वह जगह है जहाँ नदी नीचे की ओर काटती है। डेल्टा वह जगह है जहाँ वह मुहाने पर अपना भार जमा करती है।"
+      },
+      "media": "img.geomorphology.landforms-waterfall"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:02",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.surface-agents.four-agents",
+        "geography.geomorphology.landforms-agents.surface-agents.process-plus-landform"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "4 agents: running water, glacier ice, wind, sea waves.",
+          "hi": "4 कारक: प्रवाहित जल, हिमनदी की बर्फ़, पवन, समुद्री तरंगें।"
+        },
+        {
+          "en": "Each agent has 3 fields: process, the landform it cuts, the landform it builds.",
+          "hi": "हर कारक के 3 खाँचे हैं: प्रक्रिया, वह स्थलरूप जो वह काटता है, वह स्थलरूप जो वह बनाता है।"
+        },
+        {
+          "en": "The exam answer is the pair: process plus landform, never the shape alone.",
+          "hi": "परीक्षा का उत्तर जोड़ी है: प्रक्रिया और स्थलरूप, केवल आकार नहीं।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:03",
+      "type": "interactive",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.surface-agents.four-agents",
+        "geography.geomorphology.landforms-agents.surface-agents.process-plus-landform"
+      ],
+      "depth": 1,
+      "prompt": {
+        "en": "Drag each landform to the agent that carves it.",
+        "hi": "हर स्थलरूप को उस कारक पर खींचिए जो उसे काटता है।"
+      },
+      "widget": "drag_sort",
+      "config": {
+        "items": [
+          {
+            "id": "v-valley",
+            "text": {
+              "en": "V-shaped valley",
+              "hi": "V आकार की घाटी"
+            }
+          },
+          {
+            "id": "u-valley",
+            "text": {
+              "en": "U-shaped valley",
+              "hi": "U आकार की घाटी"
+            }
+          },
+          {
+            "id": "yardang",
+            "text": {
+              "en": "Yardang",
+              "hi": "यार्डांग (yardang)"
+            }
+          },
+          {
+            "id": "sea-arch",
+            "text": {
+              "en": "Sea arch",
+              "hi": "सागरीय मेहराब (sea arch)"
+            }
+          }
+        ],
+        "bins": [
+          {
+            "id": "river",
+            "label": {
+              "en": "Running water",
+              "hi": "प्रवाहित जल (नदी)"
+            }
+          },
+          {
+            "id": "glacier",
+            "label": {
+              "en": "Glacier ice",
+              "hi": "हिमनदी की बर्फ़"
+            }
+          },
+          {
+            "id": "wind",
+            "label": {
+              "en": "Wind",
+              "hi": "पवन"
+            }
+          },
+          {
+            "id": "sea",
+            "label": {
+              "en": "Sea waves",
+              "hi": "समुद्री तरंगें"
+            }
+          }
+        ],
+        "answer": [
+          {
+            "item": "v-valley",
+            "bin": "river"
+          },
+          {
+            "item": "u-valley",
+            "bin": "glacier"
+          },
+          {
+            "item": "yardang",
+            "bin": "wind"
+          },
+          {
+            "item": "sea-arch",
+            "bin": "sea"
+          }
+        ]
+      }
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:04",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.river-landforms.river-process"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "How running water works",
+        "hi": "प्रवाहित जल कैसे कार्य करता है"
+      },
+      "body": {
+        "en": "Running water wears rock in four ways: corrasion, hydraulic action, attrition and solution.\n\nCorrasion is the load grinding the bed and banks. Hydraulic action is the force of moving water. Attrition breaks the load itself into smaller pieces. Solution dissolves what water can carry in solution.",
+        "hi": "प्रवाहित जल चार तरीकों से चट्टान घिसता है: घर्षण (corrasion), जलीय क्रिया (hydraulic action), टूटन-घिसाव (attrition) और विलयन (solution)।\n\nघर्षण में बहा हुआ भार तल और किनारों को घिसता है। जलीय क्रिया बहते पानी का बल है। टूटन-घिसाव भार के कणों को और छोटा करता है। विलयन वह हिस्सा घोलता है जिसे पानी घोल में ले जा सकता है।"
+      },
+      "media": "img.geomorphology.landforms-gorge"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:05",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.river-landforms.river-erosional-forms"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "River cuts: valleys, falls, potholes",
+        "hi": "नदी के कटाव: घाटी, प्रपात, कुंड"
+      },
+      "body": {
+        "en": "Where the river is steep and young, it cuts down. Its cuts are a V-shaped valley, a gorge or canyon, waterfalls and rapids, and potholes and plunge pools.\n\nA V-shaped valley is the common form, not the only one. Potholes are round holes the river has worn into its bed.",
+        "hi": "जहाँ नदी तीव्र ढलान पर और युवा होती है, वहाँ वह नीचे की ओर काटती है। उसके कटाव हैं: V आकार की घाटी, गॉर्ज या कैन्यन (gorge or canyon), जलप्रपात और द्रुत प्रवाह (waterfalls and rapids), तथा कुंड और प्लंज पूल (potholes and plunge pools)।\n\nV आकार की घाटी सामान्य रूप है, एकमात्र नहीं। कुंड वे गोल गड्ढे हैं जिन्हें नदी ने अपने तल में घिसा है।"
+      },
+      "media": "img.geomorphology.landforms-v-valley"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:06",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.river-landforms.river-depositional-forms"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "River builds: what it leaves",
+        "hi": "नदी के निक्षेप: वह क्या छोड़ती है"
+      },
+      "body": {
+        "en": "Where the river slows and spreads out, it drops its load. Its builds are an alluvial fan, a floodplain, natural levees, point bars, ox-bow lakes and a delta.\n\nIn its mature and old stages, the river deposits more than it cuts.",
+        "hi": "जहाँ नदी धीमी होकर फैलती है, वहाँ वह अपना भार छोड़ती है। उसके निक्षेप वाले स्थलरूप हैं: जलोढ़ पंखा (alluvial fan), बाढ़ मैदान (floodplain), प्राकृतिक तटबंध (natural levees), बिंदु छड़ (point bars), गोखुर झील (ox-bow lakes) और डेल्टा।\n\nपरिपक्व और वृद्ध अवस्था में नदी काटने से अधिक जमा करती है।"
+      },
+      "media": "img.geomorphology.landforms-floodplain"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:07",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.river-landforms.river-depositional-forms"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Ox-bow lakes and natural levees",
+        "hi": "गोखुर झीलें और प्राकृतिक तटबंध"
+      },
+      "body": {
+        "en": "An ox-bow lake is a horseshoe-shaped lake that a river leaves beside its loop. A natural levee is a raised bank built up along the river.\n\nThe Ganga plain has both ox-bow lakes and natural levees.",
+        "hi": "गोखुर झील (ox-bow lake) घोड़े की नाल के आकार की झील है जो नदी अपने मोड़ के पास छोड़ती है। प्राकृतिक तटबंध (natural levee) नदी के साथ-साथ बना ऊँचा किनारा है।\n\nगंगा मैदान पर गोखुर झीलें और प्राकृतिक तटबंध दोनों मिलते हैं।"
+      },
+      "media": "img.geomorphology.landforms-ox-bow"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:08",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.river-landforms.river-depositional-forms"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Alluvial fan at a hill foot",
+        "hi": "पहाड़ी के तल पर जलोढ़ पंखा"
+      },
+      "body": {
+        "en": "An alluvial fan is a fan of sediment that a river drops where it leaves the hills.\n\nIt is a depositional form, not an erosional one.",
+        "hi": "जलोढ़ पंखा (alluvial fan) वह पंखे के आकार का तलछट है जिसे नदी पहाड़ियों से निकलते समय छोड़ती है।\n\nयह निक्षेप का रूप है, कटाव का नहीं।"
+      },
+      "media": "img.geomorphology.landforms-alluvial-fan"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:09",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.river-stages.youthful-stage"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The youthful stage",
+        "hi": "युवा अवस्था"
+      },
+      "body": {
+        "en": "A young river has a steep gradient. It cuts down, not sideways.\n\nIts landforms are a V-shaped valley, rapids, waterfalls and potholes. There is no floodplain yet.",
+        "hi": "युवा नदी की ढलान तीव्र होती है। वह बगल में नहीं, नीचे की ओर काटती है।\n\nउसके स्थलरूप हैं: V आकार की घाटी, द्रुत प्रवाह, जलप्रपात और कुंड। अभी कोई बाढ़ मैदान नहीं होता।"
+      },
+      "media": "img.geomorphology.landforms-youthful-gorge"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:10",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.river-stages.mature-old-stage"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "The mature and old stages",
+        "hi": "परिपक्व और वृद्ध अवस्था"
+      },
+      "body": {
+        "en": "A mature or old river has a gentle gradient. It moves sideways: it cuts its banks and deposits on the plain.\n\nIts landforms are a wide valley, meanders, a floodplain, natural levees, ox-bow lakes, and a delta or estuary at the mouth.",
+        "hi": "परिपक्व या वृद्ध नदी की ढलान मंद होती है। वह बगल में खिसकती है: वह अपने किनारे काटती है और मैदान पर निक्षेप करती है।\n\nउसके स्थलरूप हैं: चौड़ी घाटी, मोड़, बाढ़ मैदान, प्राकृतिक तटबंध, गोखुर झीलें, और मुहाने पर डेल्टा या ज्वारनदमुख।"
+      },
+      "media": "img.geomorphology.landforms-meanders"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:11",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.river-stages.delta-or-estuary"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Delta or estuary at the mouth?",
+        "hi": "मुहाने पर डेल्टा या ज्वारनदमुख?"
+      },
+      "body": {
+        "en": "A river mouth is not always a delta. The answer depends on a balance: what the river brings against what waves and tides remove.\n\nHeavy load with weak tides and waves gives a delta. A strong tidal or wave sweep gives an estuary. Supply against removal decides the shape, not the meeting of river and sea.",
+        "hi": "नदी का मुहाना हमेशा डेल्टा नहीं होता। उत्तर एक संतुलन पर निर्भर है: नदी कितना भार लाती है, और तरंगें व ज्वार कितना हटाते हैं।\n\nअधिक भार और कमज़ोर ज्वार-तरंग से डेल्टा बनता है। प्रबल ज्वारीय या तरंगीय बहाव से ज्वारनदमुख (estuary) बनता है। आकार आपूर्ति बनाम हटाव तय करता है, नदी और समुद्र का मिलना नहीं।"
+      },
+      "media": "img.geomorphology.landforms-estuary-mouth"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:12",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.glacial-landforms.glacier-process",
+        "geography.geomorphology.landforms-agents.glacial-landforms.glacial-erosional-forms"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Glacier: pluck and grind",
+        "hi": "हिमनदी: उखाड़ना और घिसना"
+      },
+      "body": {
+        "en": "A glacier works in two ways. It plucks blocks of rock from its bed. It also grinds the bed with the debris frozen into its ice, which is abrasion.\n\nThe valley it leaves is wide and U-shaped.",
+        "hi": "हिमनदी दो तरह से कार्य करती है। वह तल से चट्टान के खंड उखाड़ती है (plucking)। वह बर्फ़ में जमे मलबे से तल को भी घिसती है, जिसे घर्षण (abrasion) कहते हैं।\n\nवह जो घाटी छोड़ती है वह चौड़ी और U आकार की होती है।"
+      },
+      "media": "img.geomorphology.landforms-u-valley"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:13",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.glacial-landforms.glacial-erosional-forms"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Cirque, arete and horn",
+        "hi": "सर्क, अरेट और शृंग"
+      },
+      "body": {
+        "en": "A cirque (corrie) is an armchair-shaped hollow cut into a slope by ice. An arete is a sharp ridge between two glacier-cut valleys. A horn is a sharp peak cut by several glaciers.\n\nA hanging valley is a side valley that stops above the main U-shaped valley.",
+        "hi": "सर्क (cirque या corrie) बर्फ़ द्वारा ढलान में कटा कुर्सी के आकार का गर्त है। अरेट (arete) दो हिमनद-कटी घाटियों के बीच की तीखी कटक है। शृंग (horn) कई हिमनदों द्वारा कटा नुकीला शिखर है।\n\nलटकती घाटी (hanging valley) वह सहायक घाटी है जो मुख्य U आकार की घाटी के ऊपर समाप्त होती है।"
+      },
+      "media": "img.geomorphology.landforms-cirque"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:14",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.glacial-landforms.glacial-depositional-forms"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Moraine, drumlin and erratic",
+        "hi": "मोरेन, ड्रमलिन और एरेटिक"
+      },
+      "body": {
+        "en": "Glacial debris is dropped as moraine: lateral moraine along the sides, medial moraine in the middle, terminal moraine at the snout, and ground moraine under the ice.\n\nA drumlin is a smooth, streamlined hill. An erratic is a boulder carried far from its source rock.",
+        "hi": "हिमनदी का मलबा मोरेन के रूप में जमता है: किनारों पर पार्श्व मोरेन (lateral), बीच में मध्य मोरेन (medial), मुहाने पर अंतिम मोरेन (terminal), और बर्फ़ के नीचे भूमि मोरेन (ground)।\n\nड्रमलिन (drumlin) चिकनी, धारावत आकार की पहाड़ी है। एरेटिक (erratic) वह शिला है जिसे उसकी मूल चट्टान से दूर ले जाया गया।"
+      },
+      "media": "img.geomorphology.landforms-moraine"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:15",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.glacial-landforms.glacial-depositional-forms"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Esker, outwash and kettle lake",
+        "hi": "एस्कर, बहिःप्रवाह मैदान और केतली झील"
+      },
+      "body": {
+        "en": "An esker is a long, winding ridge of sand and gravel. An outwash plain is a flat plain of sediment spread in front of a glacier. A kettle lake is a lake in a hollow left by melting ice.",
+        "hi": "एस्कर (esker) रेत और बजरी की लंबी, घुमावदार कटक है। बहिःप्रवाह मैदान (outwash plain) हिमनदी के सामने फैला समतल तलछट का मैदान है। केतली झील (kettle lake) पिघली बर्फ़ से बने गर्त में झील है।"
+      },
+      "media": "img.geomorphology.landforms-esker"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:16",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.wind-landforms.wind-process",
+        "geography.geomorphology.landforms-agents.wind-landforms.wind-erosional-forms"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Wind cuts: yardang and mushroom rock",
+        "hi": "पवन के कटाव: यार्डांग और मशरूम चट्टान"
+      },
+      "body": {
+        "en": "Wind works in two ways. Deflation lifts loose grains away. Abrasion sandblasts the rock face.\n\nThe cut forms are a deflation hollow (blowout), a yardang (a wind-cut ridge), a zeugen, a mushroom rock and an inselberg (an isolated hill).",
+        "hi": "पवन दो तरह से कार्य करती है। अपवाहन (deflation) ढीले कणों को उड़ा ले जाता है। घर्षण (abrasion) चट्टान की सतह को रेत की बौछार से घिसता है।\n\nकटाव वाले रूप हैं: अपवाहन गर्त या ब्लोआउट, यार्डांग (yardang, पवन-कटा कटक), ज़ूजन (zeugen), मशरूम चट्टान (mushroom rock) और इनसेलबर्ग (inselberg, अकेली पहाड़ी)।"
+      },
+      "media": "img.geomorphology.landforms-yardang"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:17",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.wind-landforms.wind-depositional-forms"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Wind builds: barchan dunes",
+        "hi": "पवन के निक्षेप: बरखान टीले"
+      },
+      "body": {
+        "en": "A barchan is a crescent-shaped dune. Its two horns point away from the wind.\n\nBarchans are one of the wind's depositional forms in the Thar.",
+        "hi": "बरखान (barchan) अर्धचंद्राकार टीला है। उसके दोनों सींग हवा की दिशा के विपरीत होते हैं।\n\nथार में बरखान पवन के निक्षेप वाले स्थलरूपों में से एक है।"
+      },
+      "media": "img.geomorphology.landforms-barchan"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:18",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.wind-landforms.wind-depositional-forms"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Seif dunes and loess",
+        "hi": "सीफ़ टीले और लोएस"
+      },
+      "body": {
+        "en": "A seif is a long, straight dune, lying along the wind direction. Loess is the finest dust. It travels far beyond the desert and settles as a soft deposit.",
+        "hi": "सीफ़ (seif) लंबा, सीधा टीला है जो हवा की दिशा में पड़ता है। लोएस (loess) सबसे बारीक धूल है। यह मरुस्थल से बहुत दूर जाती है और कोमल निक्षेप बनकर जमती है।"
+      },
+      "media": "img.geomorphology.landforms-seif-dunes"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:19",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.wind-landforms.wind-condition"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Where wind works",
+        "hi": "पवन कहाँ कार्य करती है"
+      },
+      "body": {
+        "en": "Wind works only where plants are too sparse to hold the ground. That is why wind landforms are found in deserts and on dry coasts.\n\nWhere plants hold the soil, wind has little to work on.",
+        "hi": "पवन केवल वहीं कार्य करती है जहाँ वनस्पति इतनी विरल है कि भूमि को न थाम सके। इसीलिए पवन के स्थलरूप मरुस्थल और शुष्क तटों पर मिलते हैं।\n\nजहाँ वनस्पति मिट्टी को थामती है, वहाँ पवन के लिए कम काम होता है।"
+      },
+      "media": "img.geomorphology.landforms-sparse-tussocks"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:20",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.sea-wave-landforms.wave-process",
+        "geography.geomorphology.landforms-agents.sea-wave-landforms.wave-erosional-forms"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Waves cut the coast",
+        "hi": "तरंगें तट को काटती हैं"
+      },
+      "body": {
+        "en": "Sea waves work by hydraulic action in cracks, corrasion by the sediment they carry, attrition and solution.\n\nWhere waves cut into the land, they leave cliffs, notches, wave-cut platforms, sea caves, blowholes, sea arches and sea stacks. The platform at a cliff's foot is a flat rock shelf cut by waves.",
+        "hi": "समुद्री तरंगें दरारों में जलीय क्रिया, अपने साथ के तलछट से घर्षण (corrasion), टूटन-घिसाव (attrition) और विलयन (solution) से कार्य करती हैं।\n\nजहाँ तरंगें भूमि को काटती हैं, वहाँ भृगु (cliff), खाँच (notch), तरंग-कटा मंच (wave-cut platform), सागरीय गुफा, ब्लोहोल, सागरीय मेहराब और सागरीय स्तंभ बनते हैं। भृगु के तल का मंच तरंगों से कटी समतल चट्टानी पट्टी है।"
+      },
+      "media": "img.geomorphology.landforms-wave-platform"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:21",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.sea-wave-landforms.wave-erosional-forms"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Sea arch and sea stack",
+        "hi": "सागरीय मेहराब और सागरीय स्तंभ"
+      },
+      "body": {
+        "en": "A sea arch is a rock span that waves have cut through a headland. A sea stack is a column left standing after the arch collapses.",
+        "hi": "सागरीय मेहराब (sea arch) वह चट्टानी पुल है जिसे तरंगों ने भूशिर के आर-पार काटा है। सागरीय स्तंभ (sea stack) वह खंभा है जो मेहराब गिरने के बाद खड़ा रह जाता है।"
+      },
+      "media": "img.geomorphology.landforms-sea-arch"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:22",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.sea-wave-landforms.wave-depositional-forms"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "Waves build: beach, spit, lagoon",
+        "hi": "तरंगों के निक्षेप: समुद्र तट, भूजिह्वा, लैगून"
+      },
+      "body": {
+        "en": "Where the supply of sand outruns what the waves remove, waves build a beach. A spit is a sand bar that grows out from the land. A lagoon is shallow water cut off from the open sea behind a spit or bar.\n\nTombolos and coastal dunes also come from this sediment.",
+        "hi": "जहाँ रेत की आपूर्ति तरंगों के हटाव से आगे है, वहाँ तरंगें समुद्र तट बनाती हैं। भूजिह्वा (spit) रेत की वह पट्टी है जो भूमि से आगे बढ़ती है। लैगून (lagoon) भूजिह्वा या बार के पीछे खुले समुद्र से कटा उथला पानी है।\n\nटॉम्बोलो (tombolo) और तटीय टीले (coastal dunes) भी इसी तलछट से बनते हैं।"
+      },
+      "media": "img.geomorphology.landforms-spit-lagoon"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:23",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.sea-wave-landforms.coast-contrast"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "Waves cut into the land: cliffs, platforms, stacks.",
+          "hi": "तरंगें भूमि को काटती हैं: भृगु, मंच, स्तंभ।"
+        },
+        {
+          "en": "Supply outruns removal: beaches, spits, lagoons.",
+          "hi": "आपूर्ति हटाव से आगे है: समुद्र तट, भूजिह्वा, लैगून।"
+        },
+        {
+          "en": "The same sea gives both sets, depending on the coast.",
+          "hi": "एक ही समुद्र तट के अनुसार दोनों समूह बना सकता है।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:24",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.drainage-patterns.drainage-named-by-structure",
+        "geography.geomorphology.landforms-agents.drainage-patterns.drainage-pattern-list"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Named by what causes it",
+        "hi": "कारण से नाम"
+      },
+      "body": {
+        "en": "Drainage patterns are named from the rock and slope that cause them. Dendritic drainage forms on uniform rock with a gentle regional slope. Its branching tributaries look like a tree.",
+        "hi": "जल-निकास प्रतिरूपों का नाम उस चट्टान और ढलान से पड़ता है जो उन्हें बनाते हैं। वृक्षाकार (dendritic) जल-निकास एक-सी चट्टान और मंद क्षेत्रीय ढलान पर बनता है। उसकी शाखाएँ पेड़ जैसी दिखती हैं।"
+      },
+      "media": "img.geomorphology.landforms-even-rock"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:25",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.drainage-patterns.drainage-pattern-list"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Trellis drainage",
+        "hi": "जाली जल-निकास"
+      },
+      "body": {
+        "en": "Trellis drainage forms on folded or faulted beds that alternate hard and soft. Tributaries run along the soft beds and join the main river at right angles, like a garden trellis.",
+        "hi": "जाली (trellis) जल-निकास मुड़ी या भ्रंशित परतों पर बनता है जो कठोर और मुलायम बारी-बारी से होती हैं। सहायक नदियाँ मुलायम परतों के साथ बहती हैं और मुख्य नदी से समकोण पर मिलती हैं, जैसे बगीचे की जाली।"
+      },
+      "media": "img.geomorphology.landforms-folded-rock"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:26",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.drainage-patterns.drainage-pattern-list"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Radial and annular drainage",
+        "hi": "अरीय और वलयाकार जल-निकास"
+      },
+      "body": {
+        "en": "Radial drainage: streams flow outward from a dome or volcanic cone.\n\nAnnular drainage: streams trace rings on a dome of concentric hard and soft beds.",
+        "hi": "अरीय (radial) जल-निकास: गुंबद या ज्वालामुखी शंकु से धाराएँ बाहर की ओर बहती हैं।\n\nवलयाकार (annular) जल-निकास: संकेंद्रित कठोर और मुलायम परतों वाले गुंबद पर धाराएँ वलय बनाती हैं।"
+      },
+      "media": "img.geomorphology.landforms-dome"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:27",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.drainage-patterns.drainage-pattern-list"
+      ],
+      "depth": 3,
+      "title": {
+        "en": "Centripetal and deranged drainage",
+        "hi": "अभिकेंद्री और अव्यवस्थित जल-निकास"
+      },
+      "body": {
+        "en": "A centripetal pattern drains inward into a low basin.\n\nA deranged pattern has no clear order. Glaciation has left drainage disorganised, with lakes and streams scattered.",
+        "hi": "अभिकेंद्री (centripetal) प्रतिरूप में धाराएँ एक निचली द्रोणी की ओर भीतर बहती हैं।\n\nअव्यवस्थित (deranged) प्रतिरूप में कोई स्पष्ट क्रम नहीं होता। हिमनदन से जल-निकास अव्यवस्थित हो गया है, और झीलें व धाराएँ बिखरी हैं।"
+      },
+      "media": "img.geomorphology.landforms-basin"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:28",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.drainage-patterns.drainage-pattern-list"
+      ],
+      "depth": 2,
+      "title": {
+        "en": "Rectangular drainage",
+        "hi": "आयताकार जल-निकास"
+      },
+      "body": {
+        "en": "Rectangular drainage forms on jointed rock. The streams turn at right angles, following the joints.",
+        "hi": "आयताकार (rectangular) जल-निकास जोड़ों वाली चट्टान पर बनता है। धाराएँ जोड़ों का अनुसरण करती हुई समकोण पर मुड़ती हैं।"
+      },
+      "media": "img.geomorphology.landforms-jointed-block"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:29",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.indian-examples.india-landforms",
+        "geography.geomorphology.landforms-agents.river-landforms.river-depositional-forms"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "India: the Ganga-Brahmaputra delta",
+        "hi": "भारत: गंगा-ब्रह्मपुत्र डेल्टा"
+      },
+      "body": {
+        "en": "The Ganga-Brahmaputra delta is an Indian delta. Its distributaries carry water and load to the sea through many channels.",
+        "hi": "गंगा-ब्रह्मपुत्र डेल्टा भारत का एक डेल्टा है। उसकी वितरिकाएँ (distributaries) पानी और भार को कई धाराओं से समुद्र तक ले जाती हैं।"
+      },
+      "media": "img.geomorphology.landforms-india-delta"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:30",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.indian-examples.india-landforms"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "India: Himalayan gorges, cirques, ox-bows",
+        "hi": "भारत: हिमालयी गॉर्ज, सर्क, गोखुर"
+      },
+      "body": {
+        "en": "Himalayan rivers cut V-shaped gorges where they cross the range. Higher up, cirques and moraines show where glaciers were.\n\nOn the Ganga plain, ox-bow lakes and natural levees show a mature river at work.",
+        "hi": "हिमालयी नदियाँ पर्वत-श्रेणी को पार करते समय V आकार की गॉर्ज काटती हैं। ऊपर की ओर सर्क और मोरेन बताते हैं कि यहाँ कभी हिमनदियाँ थीं।\n\nगंगा मैदान पर गोखुर झीलें और प्राकृतिक तटबंध परिपक्व नदी के कार्य को दिखाते हैं।"
+      },
+      "media": "img.geomorphology.landforms-himalaya-gorge"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:31",
+      "type": "explainer",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.indian-examples.india-landforms"
+      ],
+      "depth": 1,
+      "title": {
+        "en": "India: Thar dunes and Chilika lagoon",
+        "hi": "भारत: थार के टीले और चिल्का लैगून"
+      },
+      "body": {
+        "en": "Barchans in the Thar are wind-built dunes. The Chilika lagoon on the Odisha coast is a lagoon, one of the sea-built forms in this topic.",
+        "hi": "थार में बरखान पवन-निर्मित टीले हैं। ओडिशा तट पर चिल्का लैगून (Chilika lagoon) एक लैगून है, जो इस विषय के समुद्र-निर्मित रूपों में से एक है।"
+      },
+      "media": "img.geomorphology.landforms-thar-dunes"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:32",
+      "type": "summary",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.surface-agents.process-plus-landform",
+        "geography.geomorphology.landforms-agents.river-stages.delta-or-estuary",
+        "geography.geomorphology.landforms-agents.drainage-patterns.drainage-named-by-structure"
+      ],
+      "depth": 1,
+      "points": [
+        {
+          "en": "The answer is the pair: process plus landform.",
+          "hi": "उत्तर जोड़ी है: प्रक्रिया और स्थलरूप।"
+        },
+        {
+          "en": "Young rivers cut; old rivers deposit.",
+          "hi": "युवा नदियाँ काटती हैं; वृद्ध नदियाँ जमा करती हैं।"
+        },
+        {
+          "en": "The river mouth is decided by supply against removal.",
+          "hi": "नदी का मुहाना आपूर्ति बनाम हटाव से तय होता है।"
+        },
+        {
+          "en": "Drainage patterns are named by the structure that causes them.",
+          "hi": "जल-निकास प्रतिरूप उस संरचना से नामित होते हैं जो उन्हें बनाती है।"
+        },
+        {
+          "en": "Ice cuts a U, a river cuts a V.",
+          "hi": "हिमनदी U काटती है, नदी V।"
+        }
+      ]
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:33",
+      "type": "question",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.glacial-landforms.glacial-erosional-forms",
+        "geography.geomorphology.landforms-agents.surface-agents.four-agents"
+      ],
+      "depth": 1,
+      "question": "q.geography.geomorphology.landforms-agents.0001"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:34",
+      "type": "question",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.river-landforms.river-process"
+      ],
+      "depth": 1,
+      "question": "q.geography.geomorphology.landforms-agents.0004"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:35",
+      "type": "question",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.river-stages.delta-or-estuary",
+        "geography.geomorphology.landforms-agents.river-stages.mature-old-stage"
+      ],
+      "depth": 1,
+      "question": "q.geography.geomorphology.landforms-agents.0010"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:36",
+      "type": "question",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.wind-landforms.wind-depositional-forms"
+      ],
+      "depth": 1,
+      "question": "q.geography.geomorphology.landforms-agents.0022"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:37",
+      "type": "question",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.drainage-patterns.drainage-pattern-list"
+      ],
+      "depth": 1,
+      "question": "q.geography.geomorphology.landforms-agents.0039"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:38",
+      "type": "question",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.sea-wave-landforms.wave-erosional-forms"
+      ],
+      "depth": 1,
+      "question": "q.geography.geomorphology.landforms-agents.0028"
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:39",
+      "type": "memory_hook",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.surface-agents.four-agents"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.geography.geomorphology.landforms-agents.surface-agents.four-agents.1",
+        "hi": "m.geography.geomorphology.landforms-agents.surface-agents.four-agents.2"
+      }
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:40",
+      "type": "memory_hook",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.river-landforms.river-process"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.geography.geomorphology.landforms-agents.river-landforms.river-process.1",
+        "hi": "m.geography.geomorphology.landforms-agents.river-landforms.river-process.2"
+      }
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:41",
+      "type": "memory_hook",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.glacial-landforms.glacial-erosional-forms"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.geography.geomorphology.landforms-agents.glacial-landforms.glacial-erosional-forms.1",
+        "hi": "m.geography.geomorphology.landforms-agents.glacial-landforms.glacial-erosional-forms.2"
+      }
+    },
+    {
+      "id": "geography.geomorphology.landforms-agents:dd:42",
+      "type": "memory_hook",
+      "concepts": [
+        "geography.geomorphology.landforms-agents.drainage-patterns.drainage-pattern-list"
+      ],
+      "depth": 1,
+      "mnemonic": {
+        "en": "m.geography.geomorphology.landforms-agents.drainage-patterns.drainage-pattern-list.1",
+        "hi": "m.geography.geomorphology.landforms-agents.drainage-patterns.drainage-pattern-list.2"
+      }
+    }
+  ]
+}

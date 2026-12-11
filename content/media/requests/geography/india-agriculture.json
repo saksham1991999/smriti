@@ -1,0 +1,173 @@
+{
+  "schema": "media-requests@1",
+  "status": "review",
+  "sources": [
+    {
+      "kind": "other",
+      "ref": "Agnes AI (agnes-image-2.1-flash), generated for the cropping-seasons topic on 2026-11-08 through a direct call with the visual-director base prompt; the exact prompt is inside each request brief. No stills existed in subjects/06-geography/10-india-agriculture/01-cropping-seasons (index.json only)."
+    }
+  ],
+  "authored_by": "skill:visual-director",
+  "reviewed_by": null,
+  "updated": "2026-11-08",
+  "hi_source": "translation",
+  "notes": "Run A of this chapter. cropping-seasons: four requests, five Agnes generations. The first calendar attempt was rejected: its green arc covered about 60 per cent of the ring, but kharif and rabi are both about five months, so the arcs must be near equal. The second calendar attempt was accepted. Rabi, kharif and zaid images were accepted on the first attempt. Ingested with tools/content-research/media_ingest.py. No request is approved; each stays status generated until a reviewer approves it.",
+  "requests": [
+    {
+      "id": "img.cropping-seasons.season-wheel",
+      "kind": "diagram",
+      "preset": "sunny-diagram",
+      "subject_family": "history",
+      "brief": "A plain ring split into three arcs for one year: two long arcs of almost equal length (green for kharif, golden for rabi) and one short orange arc for zaid. Used for the card on the three seasons, the story card and the agricultural-year card. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 1:1, second attempt): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A clear educational diagram of a round seasonal wheel on a plain white background: one full year drawn as a ring split into three arcs. Two long arcs of almost equal length, one soft leaf green and one golden wheat-yellow, sit side by side. One short warm orange arc, about one sixth of the ring, sits between the golden arc and the green arc. The arcs are separated by small gaps. Empty space in the centre and around the rim is reserved for labels. No labels, no arrows with text, no tick marks. Avoid: text, letters, digits, month names, labels, captions, watermark, logo, signature, maps with writing, charts with axes, rulers, photorealistic faces, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "a ring split into three arcs",
+        "two long arcs of almost equal length, one green and one golden",
+        "one short orange arc between the golden and green arcs"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "month names",
+        "arrows with text",
+        "tick marks",
+        "axes"
+      ],
+      "alt": {
+        "en": "A plain ring split into three arcs: two long arcs of nearly equal length, one green and one golden, with one short orange arc between them.",
+        "hi": "एक सादा वृत्त तीन भागों में बँटा: दो लगभग बराबर लंबी चापें, एक हरी और एक सुनहरी, और उनके बीच एक छोटी नारंगी चाप।"
+      },
+      "used_by": [
+        "geography.india-agriculture.cropping-seasons:dd:01",
+        "geography.india-agriculture.cropping-seasons:dd:02",
+        "geography.india-agriculture.cropping-seasons:dd:08"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "91264c788b1cd201db6d2aed477e2351317d379814df65c1c36eab59742a0b0f",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 19142,
+        "width": 1280,
+        "height": 1280,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.cropping-seasons.rabi-wheat",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A winter wheat field with golden ripe ears under a clear sky, and a low farm shed far in the distance. Used for the rabi card. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A simple scene showing a winter wheat field, the golden ears of wheat ripening under a clear bright sky, a faint cool mist at the far horizon, a low mud-plastered farm shed far in the distance, rounded simplified scenery, soft gradient background in golden ochre. No people. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "wheat field with golden ears",
+        "low farm shed in the distance"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "people",
+        "logos"
+      ],
+      "alt": {
+        "en": "A golden wheat field with ripe ears under a clear sky, and a low farm shed far in the distance.",
+        "hi": "साफ़ आसमान के नीचे पके सुनहरे बालों वाला गेहूँ का खेत, और दूर एक नीचा खेत-घर।"
+      },
+      "used_by": [
+        "geography.india-agriculture.cropping-seasons:dd:03"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "85f3a0c2f7893b0d8d0a10b63cfc3fbe8bb76bc3c9183eca30f244f679ecd9eb",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 106968,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.cropping-seasons.kharif-paddy",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "A flooded paddy field of young green rice seedlings just after the first monsoon rain, with monsoon clouds over rounded hills and two palm trees. Used for the kharif card and the rain-and-heat card. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A simple scene showing a flooded paddy field of bright green rice seedlings just after the first monsoon rain, shallow water shining between the rows, dark grey monsoon clouds gathering over rounded hills in the distance, a couple of palm trees at the field edge, rounded simplified scenery, soft gradient background in cool teal green. No people. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "flooded paddy field with green seedlings",
+        "monsoon clouds over hills",
+        "palm trees at the field edge"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "people",
+        "logos"
+      ],
+      "alt": {
+        "en": "A flooded paddy field of young green rice seedlings, with monsoon clouds over the hills and two palm trees.",
+        "hi": "पानी से भरा धान का खेत, जिसमें हरे नन्हे पौधे हैं; पहाड़ियों पर मानसून के बादल और दो ताड़ के पेड़।"
+      },
+      "used_by": [
+        "geography.india-agriculture.cropping-seasons:dd:04",
+        "geography.india-agriculture.cropping-seasons:dd:09"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "252f0884369c3ab2df1222a553ea9341ffd5d97e113c0af4a34c4eba9ef454b3",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 103366,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    },
+    {
+      "id": "img.cropping-seasons.zaid-melons",
+      "kind": "image",
+      "preset": "sunny-scene",
+      "subject_family": "history",
+      "brief": "Watermelon and muskmelon vines on sandy soil, a stone well with a rope and bucket, and a bright summer sun. Used for the zaid card. Agnes prompt (agnes-image-2.1-flash, 2K, ratio 3:2): Soft 3D illustration, clean flat-shaded render with gentle rounded forms, soft key light from the top left, gentle ambient occlusion, subtle contact shadow, warm earthy palette with muted greens and ochres, Indian context, one clear focal point, at most five objects, clean minimal composition, centred, generous padding, no text, no letters, no numbers, no logos, high detail. A simple scene showing a summer field of sandy soil with watermelon and muskmelon vines spreading on the ground, a bright hot sun high in the sky, a simple stone well with a rope and bucket beside the field, rounded simplified scenery, soft gradient background in warm apricot. No people. Avoid: text, letters, digits, labels, captions, watermark, logo, signature, clutter, harsh shadows, neon glow, dark horror tones, distorted hands, extra limbs.",
+      "must_show": [
+        "watermelon and muskmelon vines on sand",
+        "stone well with rope and bucket",
+        "bright summer sun"
+      ],
+      "must_not_show": [
+        "text",
+        "letters",
+        "numbers",
+        "people",
+        "logos"
+      ],
+      "alt": {
+        "en": "Watermelon and muskmelon vines on sandy soil, a stone well with a bucket, and a bright summer sun.",
+        "hi": "रेतीली मिट्टी पर तरबूज और खरबूजे की बेलें, बाल्टी वाला पत्थर का कुआँ, और तेज़ गर्मी की धूप।"
+      },
+      "used_by": [
+        "geography.india-agriculture.cropping-seasons:dd:05"
+      ],
+      "status": "generated",
+      "result": {
+        "sha256": "f1e749417a55aa1fb24f3884e3d2bd9a46332dda4449d95c854ec5f144245915",
+        "asset_id": null,
+        "reused": false,
+        "mime": "image/webp",
+        "bytes": 41704,
+        "width": 1280,
+        "height": 853,
+        "licence": "owned",
+        "attribution": null
+      }
+    }
+  ]
+}

@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import os
 
-from gunicorn.config import Config
-from gunicorn.glogging import Logger
+from gunicorn.config import Config  # type: ignore[import-untyped]
+from gunicorn.glogging import Logger  # type: ignore[import-untyped]
 
 from smriti_api.server import Worker
 

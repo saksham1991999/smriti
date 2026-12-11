@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import json
+import re
 import uuid
 from datetime import UTC, datetime, timedelta
 from typing import Any
@@ -10,10 +12,12 @@ import pytest
 from fsrs.scheduler import DEFAULT_PARAMETERS
 
 from smriti_api.core.auth import AmrEntry, AuthContext
+from smriti_api.core.config import REPO_ROOT
 from smriti_api.core.errors import ApiError
 from smriti_api.core.idempotency import body_fingerprint, validate_key
 from smriti_api.core.pagination import clamp_limit, decode_cursor, encode_cursor, page_from_rows
 from smriti_api.schemas.sync import PetNamed
+from smriti_api.services import copy as copy_svc
 from smriti_api.services.badges import as_rule, rule_met
 from smriti_api.services.flags import FlagContext, FlagRow, evaluate, parse_version
 from smriti_api.services.srs import (
@@ -144,6 +148,31 @@ def test_badge_rules_ignore_malformed_config() -> None:
     assert not rule_met({"gte": 5}, metrics)
     assert as_rule(["xp_total"]) == {}
     assert as_rule({"metric": "xp_total"}) == {"metric": "xp_total"}
+
+
+def test_parent_weekly_report_pluralises_lessons() -> None:
+    def line(n: int) -> str:
+        return copy_svc.text(
+            "me_money", "NTF-01.parent_weekly_report", "en", child="Asha", min=40, n=n
+        )
+
+    assert line(1) == "Asha's week: 40 min, 1 lesson."
+    assert line(2) == "Asha's week: 40 min, 2 lessons."
+
+
+@pytest.mark.parametrize("locale", ["en", "hi"])
+def test_every_plural_copy_resolves_for_each_count(locale: str) -> None:
+    for path in (REPO_ROOT / "packages" / "i18n" / "src" / "locales" / locale).glob("*.json"):
+        for key, raw in json.loads(path.read_text(encoding="utf-8")).items():
+            if not isinstance(raw, str) or "plural," not in raw:
+                continue
+            names = set(re.findall(r"\{([a-z_]+)\}", raw))
+            counted = set(re.findall(r"\{([a-z_]+), plural,", raw))
+            for count in (0, 1, 2):
+                values: dict[str, object] = {name: "x" for name in names}
+                values.update({name: count for name in counted})
+                out = copy_svc.text(path.stem, key, locale, **values)
+                assert "plural," not in out and "{" not in out, (path.stem, key, out)
 
 
 # --- pagination and idempotency ----------------------------------------------------------------

@@ -16,7 +16,7 @@ export interface ResolvedRoute {
   requiresGuardian: boolean;
 }
 
-const KNOWN = new Set(['/learn', '/practice', '/labs', '/me', '/memory', '/mocks', '/tutor', '/challenge', '/settings', '/paywall', '/plan', '/review', '/comeback', '/drill', '/parent', '/exports', '/downloads', '/welcome', '/login', '/focus', '/notification', '/times-up', '/lesson-complete', '/pro']);
+const KNOWN = new Set(['/learn', '/practice', '/labs', '/me', '/memory', '/mocks', '/tutor', '/challenge', '/settings', '/paywall', '/plan', '/review', '/comeback', '/drill', '/parent', '/friends', '/exports', '/downloads', '/welcome', '/login', '/focus', '/notification', '/times-up', '/lesson-complete', '/pro']);
 const PREFIXES = [
   '/check/', '/deck/', '/duel/', '/friends/', '/guardian/', '/invite/', '/labs/', '/learn/', '/lesson/',
   '/me/', '/memory/', '/onboarding/', '/parent/', '/pay/child/', '/practice/', '/pro/', '/social/', '/squad/',

@@ -1,5 +1,5 @@
 import type { TypedBundle } from '@smriti/content-schema/runtime';
-import { LessonSession, lessonConfig, nextBite, planLesson, type EventEnvelope, type LessonConfig, type LessonPlan, type LessonSummary } from '@smriti/lesson-core';
+import { LessonSession, lessonConfig, nextBite, planLesson, resumePoint, type EventEnvelope, type LessonConfig, type LessonPlan, type LessonSummary } from '@smriti/lesson-core';
 
 import type { LessonEnd, SmritiApp } from './app';
 import { loadTopicStates, nextBiteFor, saveLessonResult } from './progress';
@@ -78,6 +78,35 @@ export function prepareLesson(app: SmritiApp, opts: { topicId: string; mode: Les
   });
   const subject = app.deps.content.subjectOf(locale, opts.topicId, exam)?.colorFamily;
   return { plan, bundle: loaded.bundle, config, subject, topicTitle: topic?.name ?? loaded.bundle.topic.name };
+}
+
+const FIRST_LESSON_KEY = 'onboarding.lesson.v1';
+
+interface SavedFirstLesson {
+  topicId: string;
+  biteId: string | null;
+  lastCardIndex: number;
+  bundleVersion: string;
+  savedAt: number;
+}
+
+/** The card the first lesson (ONB-13) reopens at after the app was killed. 0 when the lesson changed. */
+export async function firstLessonResumeIndex(app: SmritiApp, prepared: PreparedLesson): Promise<number> {
+  const saved = JSON.parse((await app.deps.stores.kv.get(FIRST_LESSON_KEY)) ?? 'null') as SavedFirstLesson | null;
+  if (!saved || saved.topicId !== prepared.plan.topicId || saved.biteId !== prepared.plan.biteId) return 0;
+  const point = resumePoint(saved, { bundleVersion: prepared.plan.bundleVersion, cardCount: prepared.plan.cards.length, now: app.now() }, prepared.config);
+  // A changed bundle or a stale save raises the resume sheet, which this screen does not show: start over.
+  return point.showSheet ? 0 : point.index;
+}
+
+/** Keeps the card the first lesson is on, so a killed app reopens it there. */
+export async function saveFirstLessonProgress(app: SmritiApp, prepared: PreparedLesson, lastCardIndex: number): Promise<void> {
+  const saved: SavedFirstLesson = { topicId: prepared.plan.topicId, biteId: prepared.plan.biteId, lastCardIndex, bundleVersion: prepared.plan.bundleVersion, savedAt: app.now() };
+  await app.deps.stores.kv.set(FIRST_LESSON_KEY, JSON.stringify(saved));
+}
+
+export async function clearFirstLessonProgress(app: SmritiApp): Promise<void> {
+  await app.deps.stores.kv.delete(FIRST_LESSON_KEY);
 }
 
 /** Writes lesson envelopes to the outbox one after another; `drain()` waits for the last one. */

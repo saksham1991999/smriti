@@ -8,10 +8,18 @@ import uuid
 
 import pytest
 import structlog
+from pydantic import ValidationError
 
+from smriti_api.core.config import Settings
 from smriti_api.core.logging import configure_logging, scrub_text
 
 JWT = "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjMifQ.c2lnbmF0dXJlLXZhbHVl"
+
+
+def test_log_salt_is_required_outside_local_and_test() -> None:
+    with pytest.raises(ValidationError, match="LOG_HASH_SALT"):
+        Settings(app_env="production", dev_jwt_secret="")
+    assert Settings(app_env="production", dev_jwt_secret="", log_hash_salt="salt")
 
 
 @pytest.mark.parametrize(

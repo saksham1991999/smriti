@@ -138,7 +138,9 @@ async def test_build_gateway_uses_fakes_when_asked(services: AppServices) -> Non
     gw = build_gateway(Settings(ai_provider="fake"), services.db, services.http)
     assert gw.llm.name == gw.image.name == "fake"
     real = build_gateway(
-        Settings(ai_provider="agnes", app_env="production"), services.db, services.http
+        Settings(ai_provider="agnes", app_env="production", log_hash_salt="salt"),
+        services.db,
+        services.http,
     )
     assert real.llm.name == "agnes"
     with pytest.raises(AIConfigError):

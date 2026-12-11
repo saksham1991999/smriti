@@ -189,6 +189,8 @@ async def test_problem_details_shape(client: httpx.AsyncClient) -> None:
 
 
 async def test_dev_auth_is_not_mounted_outside_local(services: AppServices) -> None:
-    app = create_app(Settings(app_env="production", dev_jwt_secret=""), services)
+    app = create_app(
+        Settings(app_env="production", dev_jwt_secret="", log_hash_salt="salt"), services
+    )
     async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="http://t") as c:
         assert (await c.post("/v1/dev/auth/anonymous")).status_code == 404

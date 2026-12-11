@@ -110,6 +110,9 @@ class Settings(BaseSettings):
             self.ai_provider = "fake"
         if "allow_draft_blueprints" not in self.model_fields_set:
             self.allow_draft_blueprints = self.is_dev
+        if not self.is_dev and not self.log_hash_salt:
+            # Without the salt, hashed user ids and emails in logs are plain SHA-256 digests.
+            raise ValueError("LOG_HASH_SALT is required outside local and test")
         return self
 
     @property

@@ -10,14 +10,15 @@ export type { SimViewProps } from './SimView.types';
 /**
  * A downloaded sim in `react-native-webview`, driven by sim-bridge (TRD §7.3). The WebView may load
  * only from the sim's own folder, has no network (the guard script and the sim's CSP), no popups
- * and no universal file access. A killed web process reloads the page and the session sends
- * `init` again.
+ * and no universal file access. A killed web process is reported as a `crashed` event, so the
+ * owner retries it through its crash path (LAB-04).
  */
 export function SimView({ lab, location, init, readyTimeoutMs, maxStateHz, maxErrors, label, onHost, onEvent, testID }: SimViewProps) {
   const ref = useRef<WebView>(null);
   const [host, setHost] = useState<WebViewHost | null>(null);
   const cb = useRef({ onEvent, onHost });
   cb.current = { onEvent, onHost };
+  const renderGone = () => cb.current.onEvent({ kind: 'crashed', reason: 'fatal_error' });
 
   useEffect(() => {
     const h = createWebViewHost({
@@ -52,8 +53,8 @@ export function SimView({ lab, location, init, readyTimeoutMs, maxStateHz, maxEr
           injectedJavaScriptBeforeContentLoaded={SIM_WEBVIEW_GUARD_SCRIPT}
           onShouldStartLoadWithRequest={(r) => host.shouldStartLoad(r.url)}
           onMessage={host.onMessage}
-          onContentProcessDidTerminate={() => ref.current?.reload()}
-          onRenderProcessGone={() => ref.current?.reload()}
+          onContentProcessDidTerminate={renderGone}
+          onRenderProcessGone={renderGone}
           style={styles.fill}
           containerStyle={styles.fill}
           accessibilityLabel={label}

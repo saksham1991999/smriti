@@ -2,19 +2,23 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import re
 import uuid
 from datetime import UTC, datetime, timedelta
-from typing import Any
+from typing import Any, cast
 
 import pytest
 from fsrs.scheduler import DEFAULT_PARAMETERS
+from redis.asyncio import Redis
 
+from smriti_api.core import idempotency
 from smriti_api.core.auth import AmrEntry, AuthContext
 from smriti_api.core.config import REPO_ROOT
+from smriti_api.core.deps import AppServices
 from smriti_api.core.errors import ApiError
-from smriti_api.core.idempotency import body_fingerprint, validate_key
+from smriti_api.core.idempotency import IdempotencyStore, body_fingerprint, validate_key
 from smriti_api.core.pagination import clamp_limit, decode_cursor, encode_cursor, page_from_rows
 from smriti_api.integrations import mail
 from smriti_api.schemas.sync import PetNamed
@@ -263,3 +267,73 @@ def test_pet_names_accept_letters(name: str) -> None:
 def test_pet_names_reject_contact_details_and_symbols(name: str) -> None:
     with pytest.raises(ValueError):
         PetNamed(species="cat", name=name)
+
+
+class _StaleFirstRead:
+    """Stands in for Redis when a request reads before another request stores its result."""
+
+    def __init__(self, redis: Redis) -> None:
+        self._redis = redis
+        self._missed = False
+
+    async def get(self, name: str) -> Any:
+        if not self._missed:
+            self._missed = True
+            return None
+        return await self._redis.get(name)
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self._redis, name)
+
+
+async def test_idempotent_run_reads_again_under_the_lock(services: AppServices) -> None:
+    scope, subject, key = "test_reread", uuid.uuid4().hex, "key-reread-1"
+
+    async def first() -> tuple[int, Any]:
+        return 201, {"id": 1}
+
+    stored = await IdempotencyStore(services.redis).run(
+        scope=scope, subject=subject, key=key, body={}, fn=first
+    )
+    calls: list[int] = []
+
+    async def second() -> tuple[int, Any]:
+        calls.append(1)
+        return 201, {"id": 2}
+
+    stale = IdempotencyStore(cast(Redis, _StaleFirstRead(services.redis)))
+    replay = await stale.run(scope=scope, subject=subject, key=key, body={}, fn=second)
+    assert replay == stored and calls == []
+
+
+async def test_release_never_deletes_a_lock_another_request_holds(services: AppServices) -> None:
+    scope, subject, key = "test_lock_owner", uuid.uuid4().hex, "key-owner-1"
+    lock = f"idem:{scope}:{subject}:{key}:lock"
+
+    async def takeover() -> tuple[int, Any]:
+        await services.redis.set(lock, "other-holder")
+        return 201, {}
+
+    await IdempotencyStore(services.redis).run(
+        scope=scope, subject=subject, key=key, body={}, fn=takeover
+    )
+    assert await services.redis.get(lock) == "other-holder"
+
+
+async def test_lock_is_renewed_while_the_mutation_runs(
+    services: AppServices, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(idempotency, "LOCK_TTL_S", 1)
+    scope, subject, key = "test_lock_renew", uuid.uuid4().hex, "key-renew-1"
+    lock = f"idem:{scope}:{subject}:{key}:lock"
+    held: list[int] = []
+
+    async def slow() -> tuple[int, Any]:
+        await asyncio.sleep(1.5)
+        held.append(await services.redis.exists(lock))
+        return 201, {}
+
+    await IdempotencyStore(services.redis).run(
+        scope=scope, subject=subject, key=key, body={}, fn=slow
+    )
+    assert held == [1]

@@ -345,7 +345,7 @@ The Pet line component (DESIGN §5): 40 px pet avatar plus a bubble on `surface`
    - Topics: row with subject-tint square 40 (`sunny-object` thumbnail), topic title with the matched part in `ink` 700, "{subject_name} · {chapter_title}" `caption`.
    - Formulas: row with a mini Formula box (KaTeX SVG, max height 40), name, chapter.
    - PYQs: row with "{exam_name} {year} · {session_label}" and the first line of the stem. No Pro chip (R25).
-   - Labs and elements: lab rows with the lab thumbnail and name; element rows with the symbol in a 40 square on `surfaceSunken`, the element name and "Element {number}" `caption`.
+   - Labs: lab rows with the lab thumbnail and name. Element rows are not shown until the licence review and the Hindi element names are signed off.
    - Memory: deck rows (`Cards`, deck name, "{n} cards") and palace rows (`Buildings`, palace name; Phase 2).
    - Your notes and cards: row with `NotePencil` or `BookmarkSimple` icon, title.
 5. Offline: caption above results "Showing results on this device".
@@ -354,12 +354,12 @@ The Pet line component (DESIGN §5): 40 px pet avatar plus a bubble on `surface`
 **Copy:**
 | Key | EN | HI |
 |---|---|---|
-| Placeholder | Search topics, formulas, PYQs, labs and elements | टॉपिक, सूत्र, PYQ, लैब और तत्व खोजें |
+| Placeholder | Search topics, formulas, PYQs, labs | टॉपिक, सूत्र, PYQ, लैब खोजें |
 | Cancel | Cancel | रद्द करें |
 | Scopes | All · Topics · Formulas · PYQs · Labs · Mine | सभी · टॉपिक · सूत्र · PYQ · लैब · मेरे |
 | Recent / Clear | Recent · Clear | हाल की खोजें · मिटाएँ |
 | Try | Try | आज़माएँ |
-| Group headings | Topics · Formulas · Previous-year questions · Labs and elements · Memory · Your notes and cards | टॉपिक · सूत्र · पिछले वर्षों के प्रश्न · लैब और तत्व · मेमोरी · आपके नोट्स और कार्ड |
+| Group headings | Topics · Formulas · Previous-year questions · Labs · Memory · Your notes and cards | टॉपिक · सूत्र · पिछले वर्षों के प्रश्न · लैब · मेमोरी · आपके नोट्स और कार्ड |
 | Element meta | Element {number} | तत्व {number} |
 | Deck meta | {n} cards | {n} कार्ड |
 | See all | See all {n} | सभी {n} देखें |

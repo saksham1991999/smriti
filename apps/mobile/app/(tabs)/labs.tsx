@@ -36,7 +36,7 @@ export default function Labs() {
       {!online ? <Banner tone="offline" icon="WifiSlash" text={t('memory_labs:LAB-05.reason_offline')} testID="labs-offline" /> : null}
       <BuddyLine text={t('memory_labs:LAB-01.pet')} />
       <Text variant="heading">{t('memory_labs:LAB-01.featured')}</Text>
-      {progress.isPending ? <Spinner label={t('ui:saveState.saving')} /> : null}
+      {progress.isPending ? <Spinner label={t('ui:common.loading')} /> : null}
       <View style={styles.grid}>
         {LABS.map((lab) => (
           <View key={lab.id} style={styles.tile}>

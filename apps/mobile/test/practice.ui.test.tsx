@@ -93,6 +93,9 @@ test('a tutor query from a link is cut to 1000 characters, so Send works', async
   await screen.findByTestId('AI-02');
   expect((await screen.findByTestId('tutor-input-field')).props.value).toHaveLength(1000);
   await waitFor(() => expect(screen.getByTestId('tutor-input-send')).not.toBeDisabled(), { timeout: 10_000 });
+  await fireEvent.press(screen.getByTestId('tutor-input-send'));
+  // The fake answer echoes the 1,000-character query, so "[fake] " is followed by exactly 1,000 a's.
+  await waitFor(() => expect(screen.getByTestId('tutor-msg-ai')).toHaveTextContent(/\[fake\] a{1000}(?!a)/), { timeout: 10_000 });
 });
 
 test('history reports a partial failure and shows the empty state after retry succeeds', async () => {

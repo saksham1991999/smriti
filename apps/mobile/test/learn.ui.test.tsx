@@ -203,3 +203,13 @@ test.each([
   await waitFor(() => expect(r.getPathname()).toBe('/learn'), { timeout: 10_000 });
   await screen.findByTestId('HOME-01', {}, { timeout: 10_000 });
 });
+
+test('LRN-01 with no chapters says so, and a narrower filter keeps its own message', async () => {
+  await onboard(rig);
+  const subject = rig.app.deps.content.subjects('en', rig.app.examProfileId())[0]!;
+  jest.spyOn(rig.app.deps.content, 'subjects').mockReturnValue([{ ...subject, chapters: [] }]);
+  await renderRouter(appDir, { initialUrl: '/subject/' + subject.id });
+  expect(await screen.findByText('No chapters here yet.', {}, { timeout: 10_000 })).toBeTruthy();
+  await fireEvent.press(within(screen.getByTestId('subject-filters')).getByText('In progress'));
+  expect(await screen.findByText('Nothing here yet. Try "All".')).toBeTruthy();
+});

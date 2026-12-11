@@ -13,6 +13,7 @@ export interface FakePayLink {
   status: "open" | "paid" | "cancelled";
   startedAt?: number;
   approved?: boolean;
+  subscriptionId?: string;
 }
 
 const PRICE = 9900;
@@ -60,10 +61,12 @@ export function createChildPayHandlers(o: { url: (p: string) => string; now: () 
       if (link.status !== "open") return o.problem(409, "link_used");
       if (user.entitlement.plan === "pro") return o.problem(409, "already_pro");
       link.startedAt = o.now();
+      const subscriptionId = `sub_fake${crypto.randomUUID().slice(0, 12)}`;
+      link.subscriptionId = subscriptionId;
       o.save();
       const intro = !user.introClaimed;
       const out: components["schemas"]["RazorpaySubscriptionOut"] = {
-        subscription_id: `sub_fake${crypto.randomUUID().slice(0, 12)}`,
+        subscription_id: subscriptionId,
         key_id: "rzp_test_fake",
         product_id: intro ? "pro_monthly_intro_web" : "pro_monthly_web",
         intro,
@@ -74,9 +77,10 @@ export function createChildPayHandlers(o: { url: (p: string) => string; now: () 
     }),
     // The local test approve step (rzp_test_fake) plays Razorpay's activation webhook; the next view grants Pro.
     http.post(o.url("/v1/dev/billing/approve"), async ({ request }) => {
-      const body = (await request.json()) as { link_token?: string };
+      const body = (await request.json()) as { link_token?: string; subscription_id?: string };
       const found = lookup(body.link_token);
       if (!found?.link.startedAt) return o.problem(404, "not_found");
+      if (!body.subscription_id || body.subscription_id !== found.link.subscriptionId) return o.problem(404, "subscription_not_found");
       found.link.approved = true;
       o.save();
       return HttpResponse.json({});

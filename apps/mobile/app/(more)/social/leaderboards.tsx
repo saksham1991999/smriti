@@ -32,8 +32,8 @@ function Leaderboards() {
   const per = scope === 'all_india' ? period : 'week';
   const board = useQuery({ queryKey: ['social', 'board', scope, per], queryFn: () => loadBoard(app, scope, per) });
   useEffect(() => {
-    app.track('leaderboard_viewed', { scope, period });
-  }, [app, scope, period]);
+    app.track('leaderboard_viewed', { scope, period: per });
+  }, [app, scope, per]);
   const back = () => (router.canGoBack() ? router.back() : router.replace('/friends' as Href));
   const b = board.data;
   const reason = b && !b.available ? (b.reason === 'school_not_set' ? t('tutor_social:SOC-10.pick_school') : b.reason === 'city_not_set' ? t('tutor_social:SOC-10.pick_city') : b.reason === 'no_squad' ? t('tutor_social:SOC-10.not_in_a_squad') : t('tutor_social:SOC-10.unavailable')) : null;

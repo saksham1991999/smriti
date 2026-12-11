@@ -122,6 +122,11 @@ async function createDeviceApp(): Promise<SmritiApp> {
       },
     } }),
     clock: () => Date.now(),
+    logger: {
+      debug() {},
+      warn: (message, fields) => console.warn(message, fields),
+      error: (message, fields) => console.error(message, fields),
+    },
     scheduler: realScheduler,
     timeZone: deviceTimeZone,
     notifier: Platform.OS === 'web' ? new MemoryNotifier() : nativeNotifier(),

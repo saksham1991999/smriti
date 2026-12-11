@@ -29,6 +29,7 @@ export default function Decks() {
     queryFn: async () => {
       const cards = await app.deps.stores.storage.srs_cards.all();
       const exam = app.examProfileId();
+      const counts = await reviews.queueCounts(cards);
       // A topic's count is the queue its session opens; the topic is on the device when one of its bundles is.
       const topics: Record<string, { due: number; onDevice: boolean }> = {};
       for (const row of cards) {
@@ -36,14 +37,14 @@ export default function Decks() {
         if (!topic || topics[topic]) continue;
         const entry = app.deps.content.manifest(locale, exam).topics[topic];
         topics[topic] = {
-          due: (await reviews.queueOf(cards, topic)).cards.length,
+          due: counts.byTopic.get(topic) ?? 0,
           onDevice: (['deep_dive', 'quick_revision', 'practice'] as const).some((mode) => {
             const bundle = entry?.bundles[mode];
             return bundle !== undefined && app.deps.content.has(locale, bundle);
           }),
         };
       }
-      return { decks: await app.deps.stores.storage.decks.all(), cards, now: app.now(), timeZone: app.deps.timeZone(), topics };
+      return { decks: await app.deps.stores.storage.decks.all(), cards, now: app.now(), timeZone: app.deps.timeZone(), topics, studyAll: counts.all };
     },
   });
   const views = useMemo(() => {
@@ -79,7 +80,8 @@ export default function Decks() {
       });
     return [...own, ...system].sort((a, b) => b.due - a.due || a.title.localeCompare(b.title));
   }, [app, locale, query.data, reviews]);
-  const due = views.reduce((total, deck) => total + deck.due, 0);
+  // Study all opens the unfiltered queue, so its count is that queue, not a sum of the rows.
+  const due = query.data?.studyAll ?? 0;
 
   return (
     <Screen testID="MEM-07">

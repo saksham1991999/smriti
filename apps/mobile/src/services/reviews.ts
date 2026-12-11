@@ -52,6 +52,11 @@ interface DayStats {
   durations: number[];
 }
 
+interface QueueInputs {
+  stats: DayStats;
+  plan: ComebackPlan | null;
+}
+
 function text(v: unknown): string {
   if (typeof v === 'string') return v;
   if (Array.isArray(v)) return v.map(text).filter(Boolean).join('\n');
@@ -137,11 +142,13 @@ export class Reviews {
     return this.app.deps.stores.storage.srs_cards.all();
   }
 
-  /** Today's queue (MEM-01) over `cards`: due by the end of today, new up to the daily limit, capped. A `topic` keeps that topic's cards before the cap, so other topics cannot push them out. */
-  async queueOf(cards: SrsCardRow[], topic?: string): Promise<DailyQueue & { plan: ComebackPlan | null }> {
-    const pool = topic ? cards.filter((c) => cardTopic(c) === topic) : cards;
-    const s = await this.stats();
-    const plan = await this.plan();
+  /** The reads every queue of one pass shares: the day's stats and the comeback plan. */
+  private async queueInputs(): Promise<QueueInputs> {
+    return { stats: await this.stats(), plan: await this.plan() };
+  }
+
+  /** Today's queue over `pool` (all cards, or one topic's), from `inputs`. */
+  private queueFrom(pool: SrsCardRow[], { stats: s, plan }: QueueInputs): DailyQueue & { plan: ComebackPlan | null } {
     const q = buildDailyQueue({
       cards: pool,
       now: this.app.now(),
@@ -158,6 +165,28 @@ export class Reviews {
       return { ...q, cards: pool.filter((c) => refs.has(c.card_ref)), plan };
     }
     return { ...q, plan: null };
+  }
+
+  /** Today's queue (MEM-01) over `cards`: due by the end of today, new up to the daily limit, capped. A `topic` keeps that topic's cards before the cap, so other topics cannot push them out. */
+  async queueOf(cards: SrsCardRow[], topic?: string): Promise<DailyQueue & { plan: ComebackPlan | null }> {
+    return this.queueFrom(topic ? cards.filter((c) => cardTopic(c) === topic) : cards, await this.queueInputs());
+  }
+
+  /** MEM-07 counts in one pass. `all` is the queue /review opens with no scope; `byTopic` is each topic's queue, as queueOf gives it. */
+  async queueCounts(cards: SrsCardRow[]): Promise<{ all: number; byTopic: Map<string, number> }> {
+    const inputs = await this.queueInputs();
+    const pools = new Map<string, SrsCardRow[]>();
+    for (const row of cards) {
+      const topic = cardTopic(row);
+      if (!topic) continue;
+      const pool = pools.get(topic) ?? [];
+      pool.push(row);
+      pools.set(topic, pool);
+    }
+    return {
+      all: this.queueFrom(cards, inputs).cards.length,
+      byTopic: new Map([...pools].map(([topic, pool]): [string, number] => [topic, this.queueFrom(pool, inputs).cards.length])),
+    };
   }
 
   /** Today's queue (MEM-01) from the device's cards, or one topic's part of it (see queueOf). */

@@ -67,6 +67,12 @@ describe('RouteResolver', () => {
     expect(resolver.resolve('/guardian/link-requests/abc').route).toBe('/guardian/link-requests/abc');
   });
 
+  it('requires sign-in for each alias that opens an authenticated web screen', () => {
+    for (const path of ['/paywall', '/settings', '/memory', '/mocks', '/challenge']) {
+      expect(resolver.resolve(path).requiresAuth, path).toBe(true);
+    }
+  });
+
   it('drops paths with no web screen so they resolve to Learn', () => {
     for (const path of ['/tutor', '/drill', '/comeback', '/downloads']) {
       expect(resolver.resolve(path)).toEqual({ route: '/learn', kind: 'unknown', requiresAuth: false, requiresGuardian: false });

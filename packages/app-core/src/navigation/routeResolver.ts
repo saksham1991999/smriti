@@ -90,9 +90,11 @@ export class RouteResolver {
 
     const known = PREFIXES.some((item) => path.startsWith(item) && path.length > item.length) || KNOWN.has(path);
     if (known) {
+      // An alias needs the sign-in flag of the web route it opens (for example /settings opens /me/settings).
+      const target = KNOWN.get(path) ?? path;
       const requiresAuth = ['/friends', '/parent', '/paywall', '/exports'].includes(path)
-        || ['/friends/', '/parent/', '/me/', '/memory/', '/practice/', '/tutor/', '/review', '/focus'].some((item) => path.startsWith(item));
-      return { route: `${KNOWN.get(path) ?? path}${suffix}`, kind: options.staleContent ? 'staleContent' : 'known', requiresAuth, requiresGuardian: path === '/friends' || path.startsWith('/friends/') || path.startsWith('/duel/') || path.startsWith('/invite/') || path.startsWith('/squad/') };
+        || ['/friends/', '/parent/', '/me/', '/memory/', '/practice/', '/tutor/', '/review', '/focus'].some((item) => target.startsWith(item));
+      return { route: `${target}${suffix}`, kind: options.staleContent ? 'staleContent' : 'known', requiresAuth, requiresGuardian: path === '/friends' || path.startsWith('/friends/') || path.startsWith('/duel/') || path.startsWith('/invite/') || path.startsWith('/squad/') };
     }
     return { route: '/learn', kind: 'unknown', requiresAuth: false, requiresGuardian: false };
   }

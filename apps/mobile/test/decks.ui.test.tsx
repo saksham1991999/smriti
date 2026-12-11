@@ -1,4 +1,4 @@
-import { SrsScheduler } from '@smriti/app-core';
+import { localDate, SrsScheduler } from '@smriti/app-core';
 import { fireEvent, renderRouter, screen } from 'expo-router/testing-library';
 import path from 'node:path';
 
@@ -65,7 +65,7 @@ test('MEM-07 counts a deck due on the app clock, as Study does', async () => {
   await renderRouter(appDir, { initialUrl: '/decks' });
   expect(await screen.findByTestId('deck-deck-c', {}, { timeout: 10_000 })).toBeTruthy();
   expect(screen.queryByTestId('deck-study-deck-c')).toBeNull();
-  expect(screen.queryByTestId('decks-due')).toBeNull();
+  expect(screen.getByText('1 due across your decks')).toBeTruthy();
 });
 
 test('MEM-07 offers no Study for a topic whose content is not on the device', async () => {
@@ -77,3 +77,66 @@ test('MEM-07 offers no Study for a topic whose content is not on the device', as
   expect(screen.queryByTestId('deck-study-topic:nowhere.topic')).toBeNull();
   expect(screen.getByText('Needs internet')).toBeTruthy();
 });
+
+/** Leaves `left` cards under memory.daily_review_cap today: the day's reviewed count is in review-stats:{day} (reviews.ts). */
+async function leaveUnderCap(left: number) {
+  const day = localDate(rig.app.now(), rig.app.deps.timeZone());
+  const reviewed = rig.app.flags.get('memory.daily_review_cap') - left;
+  await rig.app.deps.stores.kv.set(`review-stats:${day}`, JSON.stringify({ reviewed, introduced: 0, durations: [] }));
+}
+
+async function seedTopicCards(counts: Record<string, number>) {
+  const scheduler = new SrsScheduler({ enableFuzz: false });
+  for (const [topic, n] of Object.entries(counts)) {
+    for (let i = 1; i <= n; i++) {
+      await rig.app.deps.stores.storage.srs_cards.put({ ...scheduler.newCard(`c:${topic}:dd:0${i}`, rig.app.now()), topic_id: null, deck_id: null, due_at: '2000-01-01T00:00:00.000Z' });
+    }
+  }
+}
+
+async function seedDeckCards(deckId: string, n: number) {
+  const stamp = new Date(rig.clock.now).toISOString();
+  const scheduler = new SrsScheduler({ enableFuzz: false });
+  await rig.app.deps.stores.storage.decks.put({ id: deckId, owner_user_id: null, source: 'user', title: deckId, topic_id: null, share_code: null, is_public: false, started_at: null, created_at: stamp, updated_at: stamp, deleted_at: null });
+  for (let i = 1; i <= n; i++) {
+    await rig.app.deps.stores.storage.srs_cards.put({ ...scheduler.newCard(`d:${deckId}-${i}`, rig.app.now()), deck_id: deckId, topic_id: null, due_at: '2000-01-01T00:00:00.000Z' });
+  }
+}
+
+test('MEM-07 Study all shows the capped queue count, not the sum of deck counts', async () => {
+  await onboardAdult(rig);
+  await leaveUnderCap(1);
+  await seedDeckCards('deck-d', 3);
+  await renderRouter(appDir, { initialUrl: '/decks' });
+  expect(await screen.findByText('1 due across your decks', {}, { timeout: 10_000 })).toBeTruthy();
+  expect(screen.queryByText('3 due across your decks')).toBeNull();
+});
+
+test('MEM-07 hides Study all once the daily cap is used up, and a deck still opens its own cards', async () => {
+  await onboardAdult(rig);
+  await leaveUnderCap(0);
+  await seedDeckCards('deck-e', 1);
+  await renderRouter(appDir, { initialUrl: '/decks' });
+  expect(await screen.findByTestId('deck-study-deck-e', {}, { timeout: 10_000 })).toBeTruthy();
+  expect(screen.queryByTestId('decks-study-all')).toBeNull();
+  expect(screen.queryByTestId('decks-due')).toBeNull();
+});
+
+test("MEM-07 topic counts are each topic's own queue", async () => {
+  await onboardAdult(rig);
+  await seedTopicCards({ 'nowhere.alpha': 2, 'nowhere.beta': 1 });
+  await renderRouter(appDir, { initialUrl: '/decks' });
+  await screen.findByTestId('deck-topic:nowhere.alpha', {}, { timeout: 10_000 });
+  expect(screen.getByText(/· 2 due ·/)).toBeTruthy();
+  expect(screen.getByText(/· 1 due ·/)).toBeTruthy();
+});
+
+test('MEM-07 topic counts keep the daily cap per topic, as queueOf does', async () => {
+  await onboardAdult(rig);
+  await leaveUnderCap(1);
+  await seedTopicCards({ 'nowhere.alpha': 2, 'nowhere.beta': 2 });
+  await renderRouter(appDir, { initialUrl: '/decks' });
+  await screen.findByTestId('deck-topic:nowhere.alpha', {}, { timeout: 10_000 });
+  expect(screen.getAllByText(/· 1 due ·/)).toHaveLength(2);
+});
+

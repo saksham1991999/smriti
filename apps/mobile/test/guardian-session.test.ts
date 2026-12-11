@@ -18,12 +18,15 @@ jest.mock('../src/auth/client', () => {
 
 test('native Google sign-in on the ephemeral client never passes an expected user id', async () => {
   const { app } = createTestApp();
-  await app.boot();
-  (app.deps as { google?: unknown }).google = { kind: 'native' };
-  (app.deps as { oauthBrowser?: unknown }).oauthBrowser = { ensureSecureCrypto: () => undefined, open: async () => null };
-  const session = createEphemeralSession(app);
-  // The account check runs after sign-in (delete-account confirmSame), so the id is not sent here.
-  await expect(session.signIn(undefined, 'user-a')).resolves.toBe('ok');
-  expect(mockGoogleOAuth.mock.calls[0]?.[0]).not.toHaveProperty('expectedUserId');
-  app.stop();
+  try {
+    await app.boot();
+    (app.deps as { google?: unknown }).google = { kind: 'native' };
+    (app.deps as { oauthBrowser?: unknown }).oauthBrowser = { ensureSecureCrypto: () => undefined, open: async () => null };
+    const session = createEphemeralSession(app);
+    // The account check runs after sign-in (delete-account confirmSame), so the id is not sent here.
+    await expect(session.signIn(undefined, 'user-a')).resolves.toBe('ok');
+    expect(mockGoogleOAuth.mock.calls[0]?.[0]).not.toHaveProperty('expectedUserId');
+  } finally {
+    app.stop();
+  }
 });

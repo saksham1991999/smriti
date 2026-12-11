@@ -263,10 +263,10 @@ test('LRN-06 defaults to Test out until most topics are learned', () => {
 test('ME-21 counts cached lab bytes in used, and leaves the auto (evictable) bytes alone', async () => {
   const { app } = createTestApp();
   await app.boot();
+  running.push(app);
   app.deps.downloads = { configured: () => true, usage: async () => ({ totalBytes: 100, limitBytes: 1000, pinnedBytes: 40 }), downloadedChapters: async () => [] } as never;
   jest.spyOn(labs, 'simCache').mockReturnValue({ cached: async () => [{ lab: LABS[0]!, bytes: 25 }] } as never);
   expect(await downloadSummary(app)).toMatchObject({ used: 125, limit: 1000, autoBytes: 60 });
-  app.stop();
 });
 
 function memoryFiles(): FileStore & { size(): number } {

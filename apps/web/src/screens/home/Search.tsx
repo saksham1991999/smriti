@@ -89,6 +89,7 @@ export function SearchPalette() {
   const online = useOnline();
   const close = useSearchUI((x) => x.close);
   const pet = useAppStore((x) => x.pet);
+  const userId = useAppStore((x) => x.session.userId);
   const catalog = useCatalog();
   const loadedManifest = catalog.data ?? null;
   const formulaIndex = useQuery({
@@ -134,7 +135,7 @@ export function SearchPalette() {
     },
   });
   const local = useQuery({
-    queryKey: ["search", "local"],
+    queryKey: ["search", "local", userId],
     queryFn: async () => ({
       decks: await s.storage.decks.all(),
       cards: await s.storage.cards.all(),
@@ -285,7 +286,7 @@ export function SearchPalette() {
             title: palace.name,
             meta: t("learn:HOME-05.group_headings.5"),
             icon: "Cards",
-            go: () => void navigate({ to: "/review" }),
+            go: () => void navigate({ to: "/memory/palaces/$palaceId", params: { palaceId: palace.id } }),
           });
     if (scope === "all" || scope === "mine")
       for (const note of local.data?.notes ?? [])
@@ -321,6 +322,8 @@ export function SearchPalette() {
       trackedQuery.current = "";
       return;
     }
+    // Wait until the sources have settled, so the counts describe the results on screen.
+    if (server.isFetching || formulaIndex.isFetching || sims.isFetching || local.isFetching) return;
     const trackingKey = `${normalized}|${online}`;
     if (trackedQuery.current === trackingKey) return;
     trackedQuery.current = trackingKey;
@@ -330,7 +333,7 @@ export function SearchPalette() {
       groups_with_results: String(new Set(hits.map((h) => h.group)).size),
       is_offline: !online,
     });
-  }, [debounced, hits, online, s]);
+  }, [debounced, hits, online, s, server.isFetching, formulaIndex.isFetching, sims.isFetching, local.isFetching]);
 
   const groups: { key: Group; title: string }[] = [
     { key: "topics", title: t("learn:HOME-05.group_headings.1") },

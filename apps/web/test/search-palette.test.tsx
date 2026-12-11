@@ -1,9 +1,9 @@
 /**
- * The HOME-05 search palette: the PYQ group's "See all" opens the PYQ scope with every matching
- * question, not the personal decks.
+ * The HOME-05 search palette: a palace result opens that palace (SRCH-28), a retained query never shows the
+ * previous account's private items (SRCH-45), and search_performed counts the results once they settle (SRCH-26).
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render } from "@testing-library/react";
+import { act, render, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
@@ -20,23 +20,39 @@ const catalog = vi.hoisted(() => ({ data: { profile: "test", baseUrl: "http://fi
 vi.mock("@tanstack/react-router", async (orig) => ({ ...(await orig<object>()), useNavigate: () => navigate }));
 vi.mock("../src/lib/content", async (orig) => ({ ...(await orig<object>()), useCatalog: () => catalog }));
 
-const pyqHits = [1, 2, 3, 4].map((n) => ({ ref_kind: "pyq", ref_id: `q${n}`, title: `Newton question ${n}`, session_label: "2024", body: "" }));
+interface Fixture {
+  userId: string;
+  decks?: unknown[];
+  palaces?: unknown[];
+  pyqHits?: unknown[];
+  server?: Promise<void>;
+}
 
-function harness() {
-  const services = {
-    client: {
-      GET: async (path: string) => ({
-        data: path === "/v1/search" ? { hits: pyqHits } : {},
-        response: new Response(null, { status: 200 }),
-      }),
+function harness(f: Fixture) {
+  const analytics = { track: vi.fn() };
+  const client = {
+    GET: async (path: string) => {
+      if (path === "/v1/search") {
+        await f.server;
+        return { data: { hits: f.pyqHits ?? [] }, response: new Response(null, { status: 200 }) };
+      }
+      return { data: {}, response: new Response(null, { status: 200 }) };
     },
-    analytics: { track: vi.fn() },
+  };
+  const services = {
+    client,
+    analytics,
     fetch: async () => new Response(JSON.stringify({ sims: [] }), { status: 200 }),
     flags: { get: () => 0 },
-    storage: { decks: { all: async () => [] } },
+    storage: {
+      decks: { all: async () => (f.userId === "u1" ? f.decks ?? [] : []) },
+      cards: { all: async () => [] },
+      notes: { all: async () => [] },
+      palaces: { all: async () => (f.userId === "u1" ? f.palaces ?? [] : []) },
+    },
   } as unknown as Services;
   const store = createAppStore();
-  store.getState().setSession({ isGuest: false, userId: "u1" });
+  store.getState().setSession({ isGuest: false, userId: f.userId });
   const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const wrap = ({ children }: { children: ReactNode }) => (
     <QueryClientProvider client={qc}>
@@ -47,7 +63,7 @@ function harness() {
       </AppStoreProvider>
     </QueryClientProvider>
   );
-  return { wrap };
+  return { analytics, wrap, store };
 }
 
 beforeEach(async () => {
@@ -57,13 +73,36 @@ beforeEach(async () => {
 });
 
 describe("the search palette (HOME-05)", () => {
-  it("opens the PYQ scope from the PYQ group's See all", async () => {
-    const view = render(<SearchPalette />, { wrapper: harness().wrap });
+  it("opens a palace result on that palace", async () => {
+    const h = harness({ userId: "u1", palaces: [{ id: "p1", name: "Ancient Rome", deleted_at: null }] });
+    const view = render(<SearchPalette />, { wrapper: h.wrap });
+    await userEvent.type(view.getByTestId("search-input"), "Rome");
+    await userEvent.click(await view.findByTestId("search-hit-palace:p1"));
+    expect(navigate).toHaveBeenCalledWith({ to: "/memory/palaces/$palaceId", params: { palaceId: "p1" } });
+  });
+
+  it("does not show the previous account's private items after an account switch", async () => {
+    const h = harness({ userId: "u1", decks: [{ id: "d1", title: "Private deck", deleted_at: null }] });
+    const view = render(<SearchPalette />, { wrapper: h.wrap });
+    await userEvent.type(view.getByTestId("search-input"), "Private");
+    await view.findByTestId("search-hit-deck:d1");
+    act(() => h.store.getState().setSession({ isGuest: false, userId: "u2" }));
+    await waitFor(() => expect(view.getByTestId("search-empty")).toBeTruthy());
+    expect(view.queryByTestId("search-hit-deck:d1")).toBeNull();
+  });
+
+  it("records search_performed with the results that have settled", async () => {
+    let release!: () => void;
+    const server = new Promise<void>((r) => (release = r));
+    const h = harness({ userId: "u1", server, pyqHits: [{ ref_kind: "pyq", ref_id: "x1", title: "Newton law", session_label: "2024", body: "" }] });
+    const view = render(<SearchPalette />, { wrapper: h.wrap });
     await userEvent.type(view.getByTestId("search-input"), "Newton");
-    expect(await view.findByTestId("search-hit-pyq:q3")).toBeTruthy();
-    expect(view.queryByTestId("search-hit-pyq:q4")).toBeNull();
-    await userEvent.click(view.getByRole("button", { name: "See all 4" }));
-    expect(view.getByRole("radio", { name: "PYQs" }).getAttribute("aria-checked")).toBe("true");
-    expect(await view.findByTestId("search-hit-pyq:q4")).toBeTruthy();
+    await new Promise((r) => setTimeout(r, 400));
+    const performed = () => h.analytics.track.mock.calls.filter(([name]) => name === "search_performed");
+    expect(performed()).toEqual([]);
+    await act(async () => release());
+    await view.findByTestId("search-hit-pyq:x1");
+    await waitFor(() => expect(performed()).toHaveLength(1));
+    expect(performed()[0]?.[1]).toMatchObject({ result_count: 1 });
   });
 });

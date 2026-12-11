@@ -40,7 +40,10 @@ function acquire() {
       // Another run holds it; a lock older than 10 minutes is from a run that died.
       try {
         if (Date.now() - statSync(lock).mtimeMs > 600_000) rmSync(lock, { recursive: true, force: true });
-      } catch {}
+      } catch (err) {
+        // The lock can vanish between the stat and the remove. Any other error is real.
+        if (err.code !== 'ENOENT') throw err;
+      }
       sleep(250);
     }
   }

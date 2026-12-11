@@ -238,12 +238,19 @@ export function DownloadSheet({
     app.track('download_started', { scope: plan.scope, bytes_bucket: bytesBucket(plan.missingBytes) });
     try {
       await downloads.download(plan, exam, setProgress, cancel.current);
-      if (cancel.current.cancelled) return;
+      if (cancel.current.cancelled) {
+        setPhase('idle');
+        return;
+      }
       app.track('download_completed', { scope: plan.scope, bytes_bucket: bytesBucket(plan.missingBytes) });
       setPhase('done');
       onToast(t('learn:LRN-15.done_toast'));
       onOpenChange(false);
     } catch (e) {
+      if (cancel.current.cancelled) {
+        setPhase('idle');
+        return;
+      }
       const code = e instanceof ContentError ? e.code : 'unknown';
       app.track('download_failed', { scope: plan.scope, bytes_bucket: bytesBucket(plan.missingBytes), error_code: code });
       setPhase(code === 'storage_full' ? 'no_space' : 'error');
@@ -282,7 +289,6 @@ export function DownloadSheet({
           label={t('learn:LRN-15.progress.2')}
           onPress={() => {
             cancel.current.cancelled = true;
-            setPhase('idle');
           }}
           fullWidth
           testID="download-pause"

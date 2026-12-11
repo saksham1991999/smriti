@@ -91,7 +91,7 @@ export function useWeakSpots(exam: string | null) {
 /** The PRC-03 scope: a fixed set of question ids, else a plan's concepts, else a topic (exactly one, practice §5.3); a set is AI-19's unless `source` says (PRC-07 "pyq"). */
 export function sessionScope(input: { topicId: string; conceptIds?: readonly string[]; questionIds?: readonly string[]; source?: string }): { topic_id: string; source: string } | { concepts: string[]; source: string } | { question_ids: string[]; source: string } {
   if (input.questionIds?.length) return { question_ids: [...input.questionIds], source: input.source ?? "photo_doubt" };
-  if (input.conceptIds?.length) return { concepts: [...input.conceptIds], source: "concepts" };
+  if (input.conceptIds?.length) return { concepts: [...input.conceptIds], source: input.source ?? "plan" };
   return { topic_id: input.topicId, source: "topic" };
 }
 

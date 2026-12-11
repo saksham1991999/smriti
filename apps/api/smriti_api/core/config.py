@@ -6,7 +6,7 @@ from enum import StrEnum
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field, model_validator
+from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
@@ -62,7 +62,7 @@ class Settings(BaseSettings):
     variants_dir: str = str(REPO_ROOT / "packages" / "config" / "variants")
     # Mocks and PYQ papers may use unreviewed (draft) exam blueprints. Unset: on only when
     # APP_ENV is local or test (see _local_defaults); every other environment needs a reviewed one.
-    allow_draft_blueprints: bool = False
+    allow_draft_blueprints: bool | None = None
 
     # AI (model names only from env, never in code). APP_ENV=local without AI_PROVIDER uses
     # `fake` (see _local_defaults), so a local run needs no AI keys.
@@ -104,11 +104,17 @@ class Settings(BaseSettings):
     rate_default_per_min: int = 300
     rate_analytics_per_min: int = 60
 
+    @field_validator("allow_draft_blueprints", mode="before")
+    @classmethod
+    def _blank_is_unset(cls, value: object) -> object:
+        # A copied .env.example leaves the line blank; blank means "use the environment default".
+        return None if value == "" else value
+
     @model_validator(mode="after")
     def _local_defaults(self) -> Settings:
         if self.app_env is AppEnv.local and "ai_provider" not in self.model_fields_set:
             self.ai_provider = "fake"
-        if "allow_draft_blueprints" not in self.model_fields_set:
+        if self.allow_draft_blueprints is None:
             self.allow_draft_blueprints = self.is_dev
         if not self.is_dev and not self.log_hash_salt:
             # Without the salt, hashed user ids and emails in logs are plain SHA-256 digests.

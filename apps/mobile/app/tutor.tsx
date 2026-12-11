@@ -53,7 +53,7 @@ export default function Tutor() {
   const [bubbles, setBubbles] = useState<Bubble[]>([]);
   const [quota, setQuota] = useState<Quota | null>(null);
   const [capped, setCapped] = useState(false);
-  const [draft, setDraft] = useState(initialQuery);
+  const [draft, setDraft] = useState(initialQuery.slice(0, MAX_CHARS));
   const [sending, setSending] = useState(false);
   const [feedbackFor, setFeedbackFor] = useState<Bubble | null>(null);
   const [toast, setToast] = useState<string | null>(null);

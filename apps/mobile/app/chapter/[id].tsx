@@ -57,7 +57,7 @@ export default function Chapter() {
     return (
       <Screen testID="LRN-02">
         <IconButton icon="CaretLeft" label={t('ui:common.back')} onPress={back} />
-        <EmptyState illustration="ui-search-empty" text={`${t('learn:WEB-01.not_found_title')}. ${t('learn:WEB-01.not_found_body')}`} action={{ label: t('learn:WEB-01.not_found_action'), onPress: back }} testID="chapter-not-found" />
+        <EmptyState illustration="ui-search-empty" text={`${t('learn:WEB-01.not_found_title')}. ${t('learn:WEB-01.not_found_body')}`} action={{ label: t('learn:WEB-01.not_found_action'), onPress: () => router.replace('/learn' as Href) }} testID="chapter-not-found" />
       </Screen>
     );
   }

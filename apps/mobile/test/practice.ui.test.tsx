@@ -87,6 +87,14 @@ test('tutor explains offline state and keeps a retry action visible', async () =
   expect(screen.getByText('Try again')).toBeTruthy();
 });
 
+test('a tutor query from a link is cut to 1000 characters, so Send works', async () => {
+  await onboard(rig);
+  await renderRouter(appDir, { initialUrl: `/tutor?query=${'a'.repeat(1200)}` });
+  await screen.findByTestId('AI-02');
+  expect((await screen.findByTestId('tutor-input-field')).props.value).toHaveLength(1000);
+  await waitFor(() => expect(screen.getByTestId('tutor-input-send')).not.toBeDisabled(), { timeout: 10_000 });
+});
+
 test('history reports a partial failure and shows the empty state after retry succeeds', async () => {
   await onboard(rig);
   const handle = rig.fake.handle.bind(rig.fake);

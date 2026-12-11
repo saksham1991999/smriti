@@ -238,8 +238,12 @@ export function SearchPalette() {
   const views = groupRows.map((g) => ({ ...g, rows: g.rows.map((r): View => ({ ...r, ...present(r) })) }));
   const flat = views.flatMap((g) => g.rows);
 
+  // Reset the keyboard selection only when the query or scope changes, not on each result update.
   useEffect(() => {
     setActive(0);
+  }, [debounced, scope]);
+
+  useEffect(() => {
     const normalized = debounced.trim();
     if (!normalized) {
       trackedQuery.current = "";

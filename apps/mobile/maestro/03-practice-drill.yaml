@@ -28,10 +28,10 @@ name: Practice drill
       - runFlow:
           when:
             visible:
-              id: "option-0"
+              id: "option-.*"
           commands:
             - tapOn:
-                id: "option-0"
+                id: "option-.*"
       - runFlow:
           when:
             visible:

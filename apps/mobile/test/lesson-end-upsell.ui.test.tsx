@@ -1,6 +1,6 @@
 /**
- * LES-08, the lesson-complete screen. Each test that navigates has its own file: the expo-router
- * test renderer keeps the last route between renders in one file.
+ * LES-08, the lesson-complete screen. This file holds one render: a second render in the same file
+ * did not show the screen.
  */
 import { fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import path from 'node:path';
@@ -25,10 +25,14 @@ afterEach(() => {
 
 const summary = { xp: 10, accuracy: null, msTotal: 60_000, total: 0, correct: 0 };
 
-test('an eligible learner sees the upsell card inline on the screen', async () => {
+test('an eligible learner sees the upsell card inline, and Continue does not open the paywall', async () => {
   await rig.app.boot();
   rig.app.ui.setState({ lessonEnd: { topicId: 'fx.chapter-a.topic-a', topicTitle: 'Topic A', mode: 'deep_dive', summary, extra: 'upsell', streakUp: false, stageUp: false, nextBiteTitle: null, nextBiteId: null } as never });
-  renderRouter(appDir, { initialUrl: '/lesson-end' });
+  const r = renderRouter(appDir, { initialUrl: '/lesson-end' });
   await waitFor(() => expect(screen.getByTestId('lesson-end-continue')).toBeTruthy());
   expect(screen.getByTestId('lesson-end-upsell')).toBeTruthy();
+  expect(screen.queryByText(/\{price\}/)).toBeNull();
+  fireEvent.press(screen.getByTestId('lesson-end-continue'));
+  await waitFor(() => expect(r.getPathname()).not.toBe('/lesson-end'));
+  expect(r.getPathname()).not.toBe('/paywall');
 });

@@ -1,6 +1,6 @@
 /**
- * LES-08, the lesson-complete screen. Each test that navigates has its own file: the expo-router
- * test renderer keeps the last route between renders in one file.
+ * LES-08, the lesson-complete screen. This file holds one render: a second render in the same file
+ * did not show the screen.
  */
 import { fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import path from 'node:path';

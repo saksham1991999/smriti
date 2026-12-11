@@ -6,7 +6,7 @@
 import { fireEvent, renderRouter, screen, waitFor } from 'expo-router/testing-library';
 import path from 'node:path';
 
-import { listPalaces } from '../src/features/palace/palaces';
+import { autoPlace, createPalace, listPalaces, loadPalace, palaceSources } from '../src/features/palace/palaces';
 import { provideAppForTests } from '../src/services/device';
 import { onboardAdult } from './features.helpers';
 import { createTestApp, type TestRig } from './harness';
@@ -42,6 +42,19 @@ async function learnListTopic(): Promise<string> {
   await rig.app.deps.stores.storage.topic_status.put({ topic_id: t.id, status: 'learned', learned_via: 'lesson', percent: 100, updated_at: new Date(rig.app.deps.clock()).toISOString() });
   return t.id;
 }
+
+test('a free student can walk a saved palace but not edit or quiz it', async () => {
+  await onboardAdult(rig);
+  const topicId = await learnListTopic();
+  const source = (await palaceSources(rig.app)).find((s) => s.topicId === topicId)!;
+  const id = await createPalace(rig.app, { name: 'Home', template: 'home', items: source.items.map((i) => i.ref), roomName: (n) => `Room ${n}` });
+  await autoPlace(rig.app, (await loadPalace(rig.app, id))!);
+  await renderRouter(appDir, { initialUrl: '/palace' });
+  await screen.findByTestId('MEM-12', {}, { timeout: 10_000 });
+  expect(await screen.findByTestId(`palace-${id}-walk`)).toBeTruthy();
+  expect(screen.queryByTestId(`palace-${id}-quiz`)).toBeNull();
+  expect(screen.queryByTestId(`palace-${id}-open`)).toBeNull();
+});
 
 test('a free student sees the Pro line, and [Build a palace] opens the paywall', async () => {
   await onboardAdult(rig);

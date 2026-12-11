@@ -42,9 +42,9 @@ export default function Palaces() {
             name={palace.name}
             image={`palace-${palace.template}`}
             meta={`${t('memory_labs:MEM-12.meta.1', { rooms })} · ${t('memory_labs:MEM-12.meta.2', { items })}`}
-            onPress={() => open(palace.palace_id, 'edit')}
+            onPress={pro ? () => open(palace.palace_id, 'edit') : undefined}
             onWalk={items ? () => open(palace.palace_id, 'walk') : undefined}
-            onQuiz={items ? () => open(palace.palace_id, 'quiz') : undefined}
+            onQuiz={pro && items ? () => open(palace.palace_id, 'quiz') : undefined}
             testID={`palace-${palace.palace_id}`}
           />
         ))}

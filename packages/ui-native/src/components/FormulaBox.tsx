@@ -23,7 +23,7 @@ export function FormulaBox({ latex, svg, subject, label, symbols, onSymbolPress,
   const s = useSubject(subject);
   return (
     <View testID={testID} style={[{ gap: 12, borderRadius: theme.radius.md, backgroundColor: s.tint, padding: 18 }, style]}>
-      <View accessible accessibilityRole="image" accessibilityLabel={label} style={{ alignItems: "center", minHeight: formulaHeight }}>
+      <View accessible accessibilityRole="image" accessibilityLabel={label || latex || t("formula.loading")} style={{ alignItems: "center", minHeight: formulaHeight }}>
         {svg ? (
           <SvgXml xml={svg} height={formulaHeight} width="100%" color={theme.colors.ink} />
         ) : (

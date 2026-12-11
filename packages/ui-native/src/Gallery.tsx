@@ -678,7 +678,7 @@ function StateStrip({ locale, id }: { locale: Locale; id: string }) {
   return (
     <View testID={`${id}-states`} accessibilityLabel={`${id} state coverage`} style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 6, padding: 8, borderRadius: 12, backgroundColor: "transparent" }}>
       <Text variant="caption" tone="muted">{locale === "hi" ? "स्थितियाँ" : "States"}</Text>
-      {GALLERY_STATES.map((state) => <Chip key={state} testID={`${id}-state-${state}`} kind="status" tone="sunken" label={STATE_LABELS[locale][state] ?? state} accessibilityLabel={`${STATE_LABELS[locale][state] ?? state} state`} />)}
+      {GALLERY_STATES.map((state) => <Chip key={state} testID={`${id}-state-${state}`} kind="status" tone="sunken" label={STATE_LABELS[locale][state] ?? state} />)}
     </View>
   );
 }

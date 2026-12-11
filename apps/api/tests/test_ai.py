@@ -10,6 +10,7 @@ import json
 import os
 import uuid
 from typing import Any
+from unittest.mock import MagicMock
 
 import httpx
 import pytest
@@ -73,6 +74,12 @@ def test_tiers_come_from_settings_only() -> None:
         ModelTiers.from_settings(Settings(ai_tier_tutor_model="")).for_tier("tutor")
     with pytest.raises(AIConfigError):
         ModelTiers.from_settings(Settings(ai_tier_image_model="")).image_model()
+
+
+def test_local_without_an_agnes_key_uses_the_fakes() -> None:
+    settings = Settings(app_env="local", ai_provider="agnes", agnes_ai_api_key="")
+    gw = build_gateway(settings, MagicMock(), MagicMock())
+    assert isinstance(gw.llm, FakeLLMProvider) and isinstance(gw.image, FakeImageProvider)
 
 
 async def test_gateway_records_usage_and_enforces_budget() -> None:

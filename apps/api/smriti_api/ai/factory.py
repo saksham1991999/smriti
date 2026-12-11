@@ -85,20 +85,24 @@ def build_gateway(
         llm, image = FakeLLMProvider(), FakeImageProvider()
         tts, stt, voice = FakeTTSProvider(), FakeSTTProvider(), FakeRealtimeVoiceProvider()
     else:
-        llm = AgnesLLMProvider(
-            http,
-            settings.agnes_base_url,
-            settings.agnes_ai_api_key,
-            tiers,
-            settings.ai_request_timeout_s,
-        )
-        image = AgnesImageProvider(
-            http,
-            settings.agnes_base_url,
-            settings.agnes_ai_api_key,
-            tiers,
-            settings.ai_image_timeout_s,
-        )
+        if settings.is_dev and not settings.agnes_ai_api_key:
+            # Local and test without an Agnes key use the fakes, as the module docstring says.
+            llm, image = FakeLLMProvider(), FakeImageProvider()
+        else:
+            llm = AgnesLLMProvider(
+                http,
+                settings.agnes_base_url,
+                settings.agnes_ai_api_key,
+                tiers,
+                settings.ai_request_timeout_s,
+            )
+            image = AgnesImageProvider(
+                http,
+                settings.agnes_base_url,
+                settings.agnes_ai_api_key,
+                tiers,
+                settings.ai_image_timeout_s,
+            )
         if (
             settings.deepgram_api_key
             and (

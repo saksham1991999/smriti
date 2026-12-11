@@ -118,6 +118,8 @@ jobs:
         env:
           APP_ENV: ${{ needs.gate.outputs.environment }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          # Settings refuses a non-local environment without a salt (LOG_HASH_SALT).
+          LOG_HASH_SALT: ${{ secrets.LOG_HASH_SALT }}
         run: uv run --frozen --no-dev --package smriti-worker python -m smriti_worker.content_apply --report "$RUNNER_TEMP/publish" --root content
 
       - name: Build sims

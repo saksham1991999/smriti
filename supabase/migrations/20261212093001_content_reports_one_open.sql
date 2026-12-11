@@ -9,7 +9,7 @@ where d.status = 'open'
     select 1
     from learn.content_reports k
     where k.status = 'open'
-      and k.user_id is not distinct from d.user_id
+      and k.user_id = d.user_id
       and k.kind = d.kind
       and k.item_ref = d.item_ref
       and k.reason = d.reason

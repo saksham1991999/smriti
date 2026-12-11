@@ -45,7 +45,8 @@ async function readCache<N extends GameName>(app: SmritiApp, name: N): Promise<C
   return { data: saved.data, at: saved.at ?? 0, cached: true };
 }
 
-async function load<N extends GameName>(app: SmritiApp, name: N): Promise<Cached<GameData<N>>> {
+export async function load<N extends GameName>(app: SmritiApp, name: N): Promise<Cached<GameData<N>>> {
+  const requester = app.store.getState().session.userId;
   if (!app.deps.network.isOnline()) {
     const saved = await readCache(app, name);
     if (saved) return saved;
@@ -53,8 +54,11 @@ async function load<N extends GameName>(app: SmritiApp, name: N): Promise<Cached
   try {
     const data = (await GAME[name](app)) as GameData<N>;
     const at = app.now();
-    const row = { userId: app.store.getState().session.userId, at, data };
-    await app.deps.stores.storage.session_state.put({ key: cacheKey(name), data: row as never, updated_at: new Date(at).toISOString() }).catch(() => undefined);
+    // A reply that lands after a sign-out or a switch is not saved for the next account.
+    if (app.store.getState().session.userId === requester) {
+      const row = { userId: requester, at, data };
+      await app.deps.stores.storage.session_state.put({ key: cacheKey(name), data: row as never, updated_at: new Date(at).toISOString() }).catch(() => undefined);
+    }
     return { data, at, cached: false };
   } catch (err) {
     // A refused request (4xx) is an answer; only a network failure falls back to the saved copy.

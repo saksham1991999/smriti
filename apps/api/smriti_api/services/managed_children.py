@@ -18,6 +18,7 @@ import json
 import uuid
 from datetime import UTC, datetime, timedelta
 
+import httpx
 import structlog
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -171,7 +172,15 @@ async def create_child(
     except ApiError as exc:
         if exc.code == "child_limit_reached" and not adopted:
             # A new account this request just made. An adopted guest keeps its progress.
-            await auth_admin.delete_user(child_id)
+            try:
+                await auth_admin.delete_user(child_id)
+            except (AuthAdminError, httpx.HTTPError) as cleanup_exc:
+                # The Supabase admin client raises httpx errors. The limit error still wins.
+                log.warning(
+                    "managed_child_cleanup_failed",
+                    child=hash_user_id(child_id),
+                    error=type(cleanup_exc).__name__,
+                )
         raise
     log.info(
         "managed_child_created",

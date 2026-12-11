@@ -38,17 +38,17 @@ type GameData<N extends GameName> = Awaited<ReturnType<(typeof GAME)[N]>>;
 
 const cacheKey = (name: GameName) => `game.${name}.v1`;
 
-async function readCache<N extends GameName>(app: SmritiApp, name: N): Promise<Cached<GameData<N>> | null> {
+async function readCache<N extends GameName>(app: SmritiApp, name: N, requester: string | null): Promise<Cached<GameData<N>> | null> {
   const row = await app.deps.stores.storage.session_state.get(cacheKey(name)).catch(() => undefined);
   const saved = row?.data as { userId?: string; at?: number; data?: GameData<N> } | undefined;
-  if (!saved?.data || saved.userId !== app.store.getState().session.userId) return null;
+  if (!saved?.data || saved.userId !== requester) return null;
   return { data: saved.data, at: saved.at ?? 0, cached: true };
 }
 
 export async function load<N extends GameName>(app: SmritiApp, name: N): Promise<Cached<GameData<N>>> {
   const requester = app.store.getState().session.userId;
   if (!app.deps.network.isOnline()) {
-    const saved = await readCache(app, name);
+    const saved = await readCache(app, name, requester);
     if (saved) return saved;
   }
   try {
@@ -63,7 +63,7 @@ export async function load<N extends GameName>(app: SmritiApp, name: N): Promise
   } catch (err) {
     // A refused request (4xx) is an answer; only a network failure falls back to the saved copy.
     if (err instanceof ApiError && err.status > 0 && err.status < 500) throw err;
-    const saved = await readCache(app, name);
+    const saved = await readCache(app, name, requester);
     if (saved) return saved;
     throw err;
   }

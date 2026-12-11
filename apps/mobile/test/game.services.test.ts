@@ -27,4 +27,29 @@ describe('game cache (pet, shop, quests)', () => {
     expect(put).not.toHaveBeenCalledWith(expect.objectContaining({ key: 'game.pet.v1' }));
     app.stop();
   });
+
+  it('does not return a saved copy of an account that signed in while the request failed', async () => {
+    const { app } = createTestApp();
+    await app.boot();
+    await app.ensureSession();
+
+    // The saved copy belongs to the account that signs in while the request is in flight.
+    const pet = { name: 'Next learner' } as never;
+    await app.deps.stores.storage.session_state.put({ key: 'game.pet.v1', data: { userId: 'next-learner', at: 1, data: pet } as never, updated_at: new Date(1).toISOString() });
+    const network = new TypeError('Network request failed');
+    let fail!: (err: Error) => void;
+    const get = jest.spyOn(app.api, 'GET').mockImplementation((() => new Promise((_, reject) => {
+      fail = reject;
+    })) as never);
+
+    const pending = load(app, 'pet');
+    app.store.getState().setSession({ status: 'signed_in', userId: 'next-learner', isGuest: false });
+    fail(network);
+
+    await expect(pending).rejects.toBe(network);
+    // The new account still gets its own copy, so the rejection above is not a missing row.
+    get.mockImplementation((() => Promise.reject(network)) as never);
+    await expect(load(app, 'pet')).resolves.toMatchObject({ data: pet, cached: true });
+    app.stop();
+  });
 });

@@ -373,3 +373,18 @@ async def test_analytics_wait_for_consent_when_deferred(
     assert (await agree(client, parent, req["code"], ["account"])).status_code == 200
     await analytics.emit("account_linked", s.user_id, props)
     assert sink.events[-1] == ("account_linked", s.user_id, {"provider": "google"})
+
+
+async def test_a_new_grant_keeps_unasked_scopes_and_drops_unticked_asks(
+    client: httpx.AsyncClient, services: AppServices
+) -> None:
+    s = await teen(client, services)
+    parent = await signed_in(client)
+    first = (await ask(client, s, scopes=["social", "community"])).json()
+    granted = (await agree(client, parent, first["code"], ["social", "community"])).json()
+    assert granted["consent"]["scopes"] == ["account", "social", "community"]
+    # The second request asks for social again. The guardian unticks it: community was not asked.
+    second = (await ask(client, s, scopes=["social"])).json()
+    r = await agree(client, parent, second["code"], ["account"])
+    assert r.status_code == 200, r.text
+    assert r.json()["consent"]["scopes"] == ["account", "community"]

@@ -33,8 +33,9 @@ export function ReadAloudButton({ text, label, size = 44, source = 'chat', testI
     const r = await readAloud(app, text).catch((): SpeakResult => 'unavailable');
     setBusy(false);
     if (stops.current !== started) {
-      // The button left or lost focus while the request ran: the clip must not play here.
+      // The button left or lost focus while the request ran: no clip here, but a failure is still shown.
       if (r === 'played') speechFor(app).out.stop();
+      else setNote(r);
       return;
     }
     playing.current = r === 'played';

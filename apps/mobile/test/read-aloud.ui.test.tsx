@@ -67,6 +67,25 @@ test('read-aloud stops when the button goes away, and a button that never played
   expect(out.stop).not.toHaveBeenCalled();
 });
 
+test('a failed read that ends after the screen loses focus still says why', async () => {
+  const handle = FakeApiServer.prototype.handle;
+  let finish!: () => void;
+  const held = new Promise<void>((resolve) => { finish = resolve; });
+  jest.spyOn(rig.fake, 'handle').mockImplementation(async (url, init) => {
+    if (new URL(url).pathname !== '/v1/speech/read-aloud') return handle.call(rig.fake, url, init);
+    await held;
+    const body = { code: 'limit' };
+    return { status: 429, ok: false, json: async () => body, text: async () => JSON.stringify(body), headers: { get: () => 'application/json' } };
+  });
+  await renderRouter(routes(), { initialUrl: '/' });
+  await fireEvent.press(await screen.findByTestId('ra'));
+  await act(async () => router.push('/other'));
+  await act(async () => finish());
+  await act(async () => router.back());
+  expect(await screen.findByTestId('ra-note')).toHaveTextContent("That's enough listening for today.");
+  expect(out.play).not.toHaveBeenCalled();
+});
+
 test('a clip that starts after the button has gone away is stopped', async () => {
   let release!: () => void;
   const held = new Promise<void>((resolve) => { release = resolve; });

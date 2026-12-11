@@ -400,7 +400,7 @@ export function SearchPalette() {
                       size="sm"
                       label={t("learn:HOME-05.see_all", { n: total })}
                       onPress={() =>
-                        setScope(g.key === "topics" ? "topics" : g.key === "labs" ? "labs" : "mine")
+                        setScope(g.key)
                       }
                     />
                   )}

@@ -194,6 +194,103 @@ async def sign_in_with_google(
     )
 
 
+async def sign_in_with_apple(
+    db: Database, verifier: JwtVerifier, body: DevGoogleRequest, guest: AuthContext | None
+) -> DevSession:
+    """Google's dev flow with an ``apple`` identity: sign in, or link to the guest on link=true.
+    Refresh works unchanged, since it reads the provider from ``raw_app_meta_data``."""
+    email = body.email.lower()
+    sub = body.sub or hashlib.sha256(f"apple:{email}".encode()).hexdigest()[:21]
+    name = body.name.strip()
+    meta = {
+        "iss": "https://appleid.apple.com",
+        "sub": sub,
+        "email": email,
+        "email_verified": True,
+        "name": name,
+        "full_name": name,
+        "given_name": name.split()[0],
+        "provider_id": sub,
+    }
+    params = {"e": email, "m": json.dumps(meta), "a": '{"provider":"apple","providers":["apple"]}'}
+    taken = ApiError(409, "identity_already_exists", "This Apple ID already has a Smriti account")
+    async with db.admin_tx() as session:
+        owner = (
+            await session.execute(
+                text(
+                    "select user_id from auth.identities where provider = 'apple' and provider_id = :s"
+                ),
+                {"s": sub},
+            )
+        ).scalar_one_or_none()
+        if body.link:
+            if guest is None:
+                raise ApiError(401, "unauthorized", "Linking needs the guest's Bearer token")
+            if not guest.is_anonymous:
+                raise ApiError(409, "not_a_guest", "This session is already signed in")
+            if owner is not None and owner != guest.user_id:
+                raise taken
+            email_taken = (
+                await session.execute(
+                    text(
+                        "select 1 from auth.users where email = :e and not is_anonymous and id <> :u"
+                    ),
+                    {"e": email, "u": guest.user_id},
+                )
+            ).first()
+            if email_taken:
+                raise taken
+            user_id = guest.user_id
+            await session.execute(
+                text(
+                    "update auth.users set is_anonymous = false, email = :e, raw_user_meta_data = cast(:m as jsonb),"
+                    " raw_app_meta_data = cast(:a as jsonb), last_sign_in_at = now(), updated_at = now()"
+                    " where id = :u"
+                ),
+                {**params, "u": user_id},
+            )
+        elif owner is not None:
+            user_id = uuid.UUID(str(owner))
+            await session.execute(
+                text("update auth.users set last_sign_in_at = now() where id = :u"), {"u": user_id}
+            )
+        else:
+            existing = (
+                await session.execute(
+                    text("select id from auth.users where email = :e and not is_anonymous"),
+                    {"e": email},
+                )
+            ).scalar_one_or_none()
+            if existing is None:
+                existing = (
+                    await session.execute(
+                        text(
+                            "insert into auth.users (email, is_anonymous, raw_user_meta_data,"
+                            " raw_app_meta_data, last_sign_in_at)"
+                            " values (:e, false, cast(:m as jsonb), cast(:a as jsonb), now()) returning id"
+                        ),
+                        params,
+                    )
+                ).scalar_one()
+            user_id = uuid.UUID(str(existing))
+        if owner is None:
+            await session.execute(
+                text(
+                    "insert into auth.identities (user_id, provider, provider_id, identity_data)"
+                    " values (:u, 'apple', :s, cast(:m as jsonb))"
+                ),
+                {"u": user_id, "s": sub, "m": params["m"]},
+            )
+    return _session(
+        verifier,
+        user_id,
+        is_anonymous=False,
+        email=email,
+        provider="apple",
+        user_metadata=_token_metadata(meta),
+    )
+
+
 def _token_metadata(meta: dict[str, Any]) -> dict[str, Any]:
     keys = ("name", "full_name", "given_name", "email", "email_verified", "sub")
     return {k: meta[k] for k in keys if k in meta}

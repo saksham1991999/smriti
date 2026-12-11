@@ -97,6 +97,27 @@ async def test_minors_show_by_nickname_or_pet_name(
     assert friends == [] or friends[0]["person"]["name"]["kind"] == "hidden"
 
 
+async def test_discoverable_on_profile_follows_the_social_gate(
+    client: httpx.AsyncClient, services: AppServices
+) -> None:
+    teen = await person(client, services, band="13_17")
+    r = await client.patch("/v1/me", json={"discoverable": True}, headers=teen.headers)
+    assert r.status_code == 200 and r.json()["discoverable"] is True
+
+    unconsented = await person(client, services, band="13_17", scopes=None)
+    r = await client.patch("/v1/me", json={"discoverable": True}, headers=unconsented.headers)
+    assert r.status_code == 403 and r.json()["code"] == "guardian_consent_required"
+
+    child = await person(client, services, band="10_12")
+    r = await client.patch("/v1/me", json={"discoverable": True}, headers=child.headers)
+    assert r.status_code == 403 and r.json()["code"] == "social_not_available"
+
+    no_age = await person(client, services, band="18p")
+    await set_profile(services, no_age.user_id, age_band=None)
+    r = await client.patch("/v1/me", json={"discoverable": True}, headers=no_age.headers)
+    assert r.status_code == 403 and r.json()["code"] == "age_required"
+
+
 async def test_requests_presets_block_and_report(
     client: httpx.AsyncClient, services: AppServices
 ) -> None:

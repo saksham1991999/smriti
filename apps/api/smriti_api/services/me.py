@@ -11,9 +11,10 @@ from smriti_api.core.auth import AuthContext
 from smriti_api.core.db import Database
 from smriti_api.core.errors import ApiError
 from smriti_api.schemas.api import ExamsPut, MePatch, MeResponse
-from smriti_api.services import profile_rules
+from smriti_api.services import profile_rules, social_people
 from smriti_api.services.recompute import zone
 from smriti_api.services.state import entitlement_state, profile_state
+from smriti_api.services.usage import load_flags
 from smriti_api.services.versioning import bump, lock_state
 
 
@@ -57,15 +58,11 @@ async def patch_me(db: Database, auth: AuthContext, patch: MePatch) -> MeRespons
         raise ApiError(401, "login_required", "Sign in to continue", reason="discoverable")
     async with db.system_tx() as session:
         await lock_state(session, auth.user_id)
-        minor = (
-            await session.execute(
-                text("select is_minor from app.profiles where user_id = :u"), {"u": auth.user_id}
-            )
-        ).scalar_one_or_none()
-        if fields.get("discoverable") and minor:
-            raise ApiError(
-                403, "not_allowed_for_minors", "Discoverability is off for learners under 18"
-            )
+        if fields.get("discoverable"):
+            # The same gate as social privacy (SET-11): consent for under-18s, never for under-13s.
+            member = await social_people.gate(session, auth, await load_flags(session))
+            if member.age_band == social_people.CHILD:
+                raise ApiError(403, "social_not_available", "This isn't available for your age")
         simple = {
             k: v
             for k, v in fields.items()

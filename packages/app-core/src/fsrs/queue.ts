@@ -133,10 +133,11 @@ export function sessionSlice<T>(queue: readonly T[], sessionSize: number | 'all'
   return sessionSize === 'all' ? [...queue] : queue.slice(0, sessionSize);
 }
 
-/** A deck's session (MEM-03 from MEM-07): its live cards due now, oldest due first. The Study button counts the same cards. */
-export function dueInDeck(cards: readonly SrsCardRow[], deckId: string, now: Instant): SrsCardRow[] {
+/** A deck's session (MEM-03 from MEM-07): its live, unburied cards due now, oldest due first. The Study button counts the same cards. */
+export function dueInDeck(cards: readonly SrsCardRow[], deckId: string, now: Instant, timeZone: string): SrsCardRow[] {
+  const today = localDate(now, timeZone);
   return cards
-    .filter((c) => !c.suspended && c.deck_id === deckId && toMs(c.due_at) <= toMs(now))
+    .filter((c) => !c.suspended && !(c.buried_until && c.buried_until > today) && c.deck_id === deckId && toMs(c.due_at) <= toMs(now))
     .sort((a, b) => toMs(a.due_at) - toMs(b.due_at));
 }
 

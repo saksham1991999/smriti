@@ -1,4 +1,4 @@
-import { knownPercent, type DeckRow, type SrsCardRow, type SrsScheduler } from '@smriti/app-core';
+import { dueInDeck, knownPercent, type DeckRow, type SrsCardRow, type SrsScheduler } from '@smriti/app-core';
 import { useQuery } from '@tanstack/react-query';
 import { router, type Href } from 'expo-router';
 import { useMemo } from 'react';
@@ -10,12 +10,11 @@ import { cardTopic, Reviews } from '../src/services/reviews';
 import { BackHeader, Screen } from '../src/ui/Screen';
 import { useOnline } from '../src/ui/hooks';
 
-type DeckView = { id: string; title: string; cards: number; due: number; known: number; topic?: string };
+type DeckView = { id: string; title: string; cards: number; due: number; known: number; topic?: string; onDevice: boolean };
 
-function summarise(rows: SrsCardRow[], scheduler: SrsScheduler): Pick<DeckView, 'cards' | 'due' | 'known'> {
-  const now = Date.now();
-  const live = rows.filter((row) => !row.suspended);
-  return { cards: live.length, due: live.filter((row) => Date.parse(row.due_at) <= now).length, known: knownPercent(rows, now, scheduler) };
+/** Counts for one deck. `due` is the count its Study button opens; `now` is the app clock the session uses. */
+function summarise(rows: SrsCardRow[], scheduler: SrsScheduler, now: number, due: number): Pick<DeckView, 'cards' | 'due' | 'known'> {
+  return { cards: rows.filter((row) => !row.suspended).length, due, known: knownPercent(rows, now, scheduler) };
 }
 
 /** MEM-07. Device decks are useful offline and open the existing review route. */
@@ -26,14 +25,33 @@ export default function Decks() {
   const online = useOnline();
   const reviews = useMemo(() => new Reviews(app), [app]);
   const query = useQuery({
-    queryKey: ['smriti', 'memory', 'decks'],
-    queryFn: async () => ({ decks: await app.deps.stores.storage.decks.all(), cards: await app.deps.stores.storage.srs_cards.all() }),
+    queryKey: ['smriti', 'memory', 'decks', locale],
+    queryFn: async () => {
+      const cards = await app.deps.stores.storage.srs_cards.all();
+      const exam = app.examProfileId();
+      // A topic's count is the queue its session opens; the topic is on the device when one of its bundles is.
+      const topics: Record<string, { due: number; onDevice: boolean }> = {};
+      for (const row of cards) {
+        const topic = row.deck_id ? null : cardTopic(row);
+        if (!topic || topics[topic]) continue;
+        const entry = app.deps.content.manifest(locale, exam).topics[topic];
+        topics[topic] = {
+          due: (await reviews.queueOf(cards, topic)).cards.length,
+          onDevice: (['deep_dive', 'quick_revision', 'practice'] as const).some((mode) => {
+            const bundle = entry?.bundles[mode];
+            return bundle !== undefined && app.deps.content.has(locale, bundle);
+          }),
+        };
+      }
+      return { decks: await app.deps.stores.storage.decks.all(), cards, now: app.now(), timeZone: app.deps.timeZone(), topics };
+    },
   });
   const views = useMemo(() => {
     if (!query.data) return [];
+    const { decks, cards, now, timeZone, topics } = query.data;
     const byTopic = new Map<string, SrsCardRow[]>();
     const byDeck = new Map<string, SrsCardRow[]>();
-    for (const row of query.data.cards) {
+    for (const row of cards) {
       if (row.deck_id) byDeck.set(row.deck_id, [...(byDeck.get(row.deck_id) ?? []), row]);
       else {
         const topic = cardTopic(row);
@@ -44,16 +62,21 @@ export default function Decks() {
       id: `topic:${topic}`,
       title: app.deps.content.topic(locale, topic, app.examProfileId())?.name ?? topic,
       topic,
-      ...summarise(rows, reviews.scheduler),
+      onDevice: topics[topic]?.onDevice ?? false,
+      ...summarise(rows, reviews.scheduler, now, topics[topic]?.due ?? 0),
     }));
-    const own = query.data.decks
+    const own = decks
       .filter((deck: DeckRow) => !deck.deleted_at)
-      .map((deck: DeckRow) => ({
-        id: deck.id,
-        title: deck.title,
-        topic: undefined,
-        ...summarise(byDeck.get(deck.id) ?? [], reviews.scheduler),
-      }));
+      .map((deck: DeckRow) => {
+        const rows = byDeck.get(deck.id) ?? [];
+        return {
+          id: deck.id,
+          title: deck.title,
+          topic: undefined,
+          onDevice: true,
+          ...summarise(rows, reviews.scheduler, now, dueInDeck(rows, deck.id, now, timeZone).length),
+        };
+      });
     return [...own, ...system].sort((a, b) => b.due - a.due || a.title.localeCompare(b.title));
   }, [app, locale, query.data, reviews]);
   const due = views.reduce((total, deck) => total + deck.due, 0);
@@ -101,7 +124,9 @@ export default function Decks() {
                     {t('memory_labs:MEM-07.meta', { c: deck.cards, d: deck.due, p: deck.known })}
                   </Text>
                 </View>
-                {deck.due > 0 ? (
+                {deck.due === 0 ? (
+                  <Chip kind="status" tone="sunken" label={t('memory_labs:MEM-07.started_chip')} />
+                ) : deck.onDevice ? (
                   <Button
                     size="sm"
                     variant="secondary"
@@ -116,7 +141,7 @@ export default function Decks() {
                     testID={`deck-study-${deck.id}`}
                   />
                 ) : (
-                  <Chip kind="status" tone="sunken" label={t('memory_labs:MEM-07.started_chip')} />
+                  <Chip kind="status" tone="sunken" icon="CloudSlash" label={t('learn:LRN-15.offline')} />
                 )}
               </View>
             </Card>

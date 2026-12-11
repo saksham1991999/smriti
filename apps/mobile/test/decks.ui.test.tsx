@@ -53,3 +53,27 @@ test('Study on an own deck opens a session of that deck only', async () => {
   expect(screen.getByText('1/1')).toBeTruthy();
   expect(screen.queryByText('Deck B card')).toBeNull();
 });
+
+test('MEM-07 counts a deck due on the app clock, as Study does', async () => {
+  await onboardAdult(rig);
+  const stamp = new Date(rig.clock.now).toISOString();
+  const scheduler = new SrsScheduler({ enableFuzz: false });
+  await rig.app.deps.stores.storage.decks.put({ id: 'deck-c', owner_user_id: null, source: 'user', title: 'Deck C', topic_id: null, share_code: null, is_public: false, started_at: null, created_at: stamp, updated_at: stamp, deleted_at: null });
+  await rig.app.deps.stores.storage.cards.put({ id: 'card-deck-c', deck_id: 'deck-c', kind: 'basic', front: 'Deck C card', back: 'Answer', image_asset_id: null, concept_id: null, source_ref: null, created_at: stamp, updated_at: stamp, deleted_at: null });
+  // Due one hour after the app clock: not due now, but due on the real clock.
+  await rig.app.deps.stores.storage.srs_cards.put({ ...scheduler.newCard('d:card-deck-c', rig.app.now()), deck_id: 'deck-c', topic_id: null, due_at: new Date(rig.clock.now + 3_600_000).toISOString() });
+  await renderRouter(appDir, { initialUrl: '/decks' });
+  expect(await screen.findByTestId('deck-deck-c', {}, { timeout: 10_000 })).toBeTruthy();
+  expect(screen.queryByTestId('deck-study-deck-c')).toBeNull();
+  expect(screen.queryByTestId('decks-due')).toBeNull();
+});
+
+test('MEM-07 offers no Study for a topic whose content is not on the device', async () => {
+  await onboardAdult(rig);
+  const scheduler = new SrsScheduler({ enableFuzz: false });
+  await rig.app.deps.stores.storage.srs_cards.put({ ...scheduler.newCard('c:nowhere.topic:dd:01', rig.app.now()), topic_id: null, deck_id: null, due_at: '2000-01-01T00:00:00.000Z' });
+  await renderRouter(appDir, { initialUrl: '/decks' });
+  expect(await screen.findByTestId('deck-topic:nowhere.topic', {}, { timeout: 10_000 })).toBeTruthy();
+  expect(screen.queryByTestId('deck-study-topic:nowhere.topic')).toBeNull();
+  expect(screen.getByText('Needs internet')).toBeTruthy();
+});

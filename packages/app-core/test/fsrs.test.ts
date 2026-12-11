@@ -325,14 +325,15 @@ describe('deck summary and session', () => {
     expect(knownPercent([], NOW, sched)).toBe(0);
   });
 
-  it('dueInDeck takes one deck live cards due now, oldest due first', () => {
+  it('dueInDeck takes one deck live, unburied cards due now, oldest due first', () => {
     const rows = [
       { ...reviewCard('d:late'), deck_id: 'a', due_at: '2026-10-28T00:00:00.000Z' },
       { ...reviewCard('d:early'), deck_id: 'a', due_at: '2026-10-27T00:00:00.000Z' },
       { ...reviewCard('d:future'), deck_id: 'a', due_at: '2026-11-05T00:00:00.000Z' },
       { ...reviewCard('d:other'), deck_id: 'b', due_at: '2026-10-27T00:00:00.000Z' },
       { ...reviewCard('d:off'), deck_id: 'a', due_at: '2026-10-27T00:00:00.000Z', suspended: true },
+      { ...reviewCard('d:buried'), deck_id: 'a', due_at: '2026-10-27T00:00:00.000Z', buried_until: '2026-10-30' }, // buried past 29 Oct IST
     ];
-    expect(dueInDeck(rows, 'a', NOW).map((c) => c.card_ref)).toEqual(['d:early', 'd:late']);
+    expect(dueInDeck(rows, 'a', NOW, TZ).map((c) => c.card_ref)).toEqual(['d:early', 'd:late']);
   });
 });

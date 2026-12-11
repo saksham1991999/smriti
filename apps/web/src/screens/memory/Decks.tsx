@@ -14,6 +14,7 @@ import { findTopic, useCatalog } from "../../lib/content";
 import { useI18n } from "../../lib/i18n";
 import { useSrsCards } from "../../lib/queries";
 import { RouteLoading } from "../../shell/States";
+import { useReviewQueue } from "../../lib/home";
 
 type Filter = "all" | "system" | "mine" | "shared";
 
@@ -50,6 +51,8 @@ export function Decks() {
   const own = useQuery({ queryKey: ["decks", "local"], queryFn: () => s.storage.decks.all() });
   const catalog = useCatalog();
   const [filter, setFilter] = useState<Filter>("all");
+  // The Study all count is the capped queue /review opens, not the sum of the deck rows.
+  const queue = useReviewQueue();
 
   const decks = useMemo<DeckView[]>(() => {
     if (!srs.data || !own.data) return [];
@@ -79,7 +82,7 @@ export function Decks() {
 
   if (srs.isPending || own.isPending) return <RouteLoading />;
   const shown = decks.filter((d) => filter === "all" || d.kind === filter);
-  const due = decks.reduce((n, d) => n + d.due, 0);
+  const due = queue?.cards.length ?? 0;
   const study = (deck: string) => void navigate({ to: "/review", search: { deck } });
 
   return (

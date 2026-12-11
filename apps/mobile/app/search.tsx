@@ -57,7 +57,10 @@ function localized(value: unknown, locale: 'en' | 'hi'): string {
 function jsonText(value: unknown, locale: 'en' | 'hi'): string {
   if (typeof value === 'string') return value;
   if (Array.isArray(value)) return value.map((item) => jsonText(item, locale)).filter(Boolean).join(' ');
-  if (value && typeof value === 'object') return localized(value, locale);
+  if (value && typeof value === 'object') {
+    const text = (value as Record<string, unknown>).text;
+    return localized(value, locale) || (typeof text === 'string' ? text : '');
+  }
   return '';
 }
 
@@ -80,14 +83,18 @@ export default function SearchScreen() {
   const activeQuery = query.trim();
   const deferredQuery = useDeferredValue(activeQuery);
   const remoteQuery = debounced.trim();
+  const recentMax = app.flags.get('search.recent_max') ?? 0; // owner flag: no recents until it is set
 
   useEffect(() => {
     app.track('search_opened', { query_length: '0', result_count: 0 });
+  }, [app]);
+
+  useEffect(() => {
     void app.deps.stores.kv
       .get('search.recent')
-      .then((raw) => setRecent(raw ? (JSON.parse(raw) as unknown[]).filter((item): item is string => typeof item === 'string') : []))
+      .then((raw) => setRecent(raw ? (JSON.parse(raw) as unknown[]).filter((item): item is string => typeof item === 'string').slice(0, recentMax) : []))
       .catch(() => undefined);
-  }, [app]);
+  }, [app, recentMax]);
 
   useEffect(() => {
     const id = setTimeout(() => setDebounced(query), 250);
@@ -215,7 +222,7 @@ export default function SearchScreen() {
   }, [app, online, remoteQuery, rows, server.isFetching, local.isFetching]);
 
   const remember = (value: string) => {
-    const next = [value, ...recent.filter((item) => item !== value)].slice(0, 8);
+    const next = [value, ...recent.filter((item) => item !== value)].slice(0, recentMax);
     setRecent(next);
     void app.deps.stores.kv.set('search.recent', JSON.stringify(next));
   };

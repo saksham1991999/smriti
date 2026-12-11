@@ -4,7 +4,8 @@
 
 /** True when `query` appears in `text`. A blank query never matches. */
 export function matchesQuery(text: string, query: string): boolean {
-  const norm = (x: string) => x.normalize('NFKD').replace(/\p{M}/gu, '').toLocaleLowerCase();
+  // Only Latin combining marks (U+0300 to U+036F) fold; Devanagari vowel signs and virama are letters.
+  const norm = (x: string) => x.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   const q = norm(query.trim());
   return q.length > 0 && norm(text).includes(q);
 }

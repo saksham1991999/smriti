@@ -21,4 +21,11 @@ describe('HOME-05 matching', () => {
     expect(formulaMatches({ ...formula, title: 'Énergie' }, 'ENERGIE')).toBe(true);
     expect(matchesQuery('Kinetic', '   ')).toBe(false);
   });
+
+  it('keeps Devanagari vowel signs, so different Hindi words do not match', () => {
+    expect(matchesQuery('राम', 'रम')).toBe(false);
+    expect(matchesQuery('रम', 'राम')).toBe(false);
+    expect(matchesQuery('राम', 'राम')).toBe(true);
+    expect(matchesQuery('Café', 'cafe')).toBe(true);
+  });
 });

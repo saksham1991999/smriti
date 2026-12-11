@@ -27,15 +27,19 @@ interface Fixture {
   notes?: unknown[];
   cards?: unknown[];
   pyqHits?: unknown[];
-  server?: Promise<void>;
+  gated?: boolean;
 }
 
 function harness(f: Fixture) {
   const analytics = { track: vi.fn() };
+  const searches: string[] = [];
+  const reads: string[] = [];
+  const gate: { release?: () => void } = {};
   const client = {
     GET: async (path: string) => {
       if (path === "/v1/search") {
-        await f.server;
+        searches.push(path);
+        if (f.gated) await new Promise<void>((r) => (gate.release = r));
         return { data: { hits: f.pyqHits ?? [] }, response: new Response(null, { status: 200 }) };
       }
       return { data: {}, response: new Response(null, { status: 200 }) };
@@ -47,10 +51,30 @@ function harness(f: Fixture) {
     fetch: async () => new Response(JSON.stringify({ sims: [] }), { status: 200 }),
     flags: { get: () => 0 },
     storage: {
-      decks: { all: async () => (store.getState().session.userId === "u1" ? f.decks ?? [] : []) },
-      cards: { all: async () => f.cards ?? [] },
-      notes: { all: async () => f.notes ?? [] },
-      palaces: { all: async () => (store.getState().session.userId === "u1" ? f.palaces ?? [] : []) },
+      decks: {
+        all: async () => {
+          reads.push("decks");
+          return store.getState().session.userId === "u1" ? f.decks ?? [] : [];
+        },
+      },
+      cards: {
+        all: async () => {
+          reads.push("cards");
+          return f.cards ?? [];
+        },
+      },
+      notes: {
+        all: async () => {
+          reads.push("notes");
+          return f.notes ?? [];
+        },
+      },
+      palaces: {
+        all: async () => {
+          reads.push("palaces");
+          return store.getState().session.userId === "u1" ? f.palaces ?? [] : [];
+        },
+      },
     },
   } as unknown as Services;
   const store = createAppStore();
@@ -65,7 +89,7 @@ function harness(f: Fixture) {
       </AppStoreProvider>
     </QueryClientProvider>
   );
-  return { analytics, wrap, store };
+  return { analytics, wrap, store, searches, reads, gate };
 }
 
 beforeEach(async () => {
@@ -87,6 +111,25 @@ describe("the search palette (HOME-05)", () => {
     await view.findByTestId("search-hit-deck:d1");
     expect(view.queryByTestId("search-hit-note:n1")).toBeNull();
     expect(view.queryByTestId("search-hit-card:c1")).toBeNull();
+  });
+
+  it("reads only the decks and palaces that it searches", async () => {
+    const h = harness({ userId: "u1", decks: [{ id: "d1", title: "Osmosis deck", deleted_at: null }] });
+    const view = render(<SearchPalette />, { wrapper: h.wrap });
+    await userEvent.type(view.getByTestId("search-input"), "Osmosis");
+    expect(await view.findByTestId("search-hit-deck:d1")).toBeTruthy();
+    expect(h.reads).toEqual(expect.arrayContaining(["decks", "palaces"]));
+    expect(h.reads).not.toContain("cards");
+    expect(h.reads).not.toContain("notes");
+  });
+
+  it("sends no server search for a formula-only query", async () => {
+    const h = harness({ userId: "u1" });
+    const view = render(<SearchPalette />, { wrapper: h.wrap });
+    await userEvent.click(view.getByRole("radio", { name: "Formulas" }));
+    await userEvent.type(view.getByTestId("search-input"), "Osmosis");
+    expect(await view.findByTestId("search-empty")).toBeTruthy();
+    expect(h.searches).toEqual([]);
   });
 
   it("reads the text of a copied shared card", () => {
@@ -112,15 +155,13 @@ describe("the search palette (HOME-05)", () => {
   });
 
   it("records search_performed with the results that have settled", async () => {
-    let release!: () => void;
-    const server = new Promise<void>((r) => (release = r));
-    const h = harness({ userId: "u1", server, pyqHits: [{ ref_kind: "pyq", ref_id: "x1", title: "Newton law", session_label: "2024", body: "" }] });
+    const h = harness({ userId: "u1", gated: true, pyqHits: [{ ref_kind: "pyq", ref_id: "x1", title: "Newton law", session_label: "2024", body: "" }] });
     const view = render(<SearchPalette />, { wrapper: h.wrap });
     await userEvent.type(view.getByTestId("search-input"), "Newton");
-    await new Promise((r) => setTimeout(r, 400));
+    await waitFor(() => expect(h.gate.release).toBeDefined());
     const performed = () => h.analytics.track.mock.calls.filter(([name]) => name === "search_performed");
     expect(performed()).toEqual([]);
-    await act(async () => release());
+    await act(async () => h.gate.release?.());
     await view.findByTestId("search-hit-pyq:x1");
     await waitFor(() => expect(performed()).toHaveLength(1));
     expect(performed()[0]?.[1]).toMatchObject({ result_count: 1 });

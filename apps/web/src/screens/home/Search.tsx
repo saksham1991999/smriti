@@ -64,7 +64,7 @@ function readRecent(): string[] {
 
 /** Case- and accent-insensitive match on any word start or substring. */
 export function matches(text: string, query: string): boolean {
-  const norm = (x: string) => x.normalize("NFKD").replace(/\p{M}/gu, "").toLocaleLowerCase();
+  const norm = (x: string) => x.normalize("NFKD").replace(/[\u0300-\u036F]/g, "").toLocaleLowerCase();
   const q = norm(query.trim());
   return q.length > 0 && norm(text).includes(q);
 }
@@ -138,8 +138,6 @@ export function SearchPalette() {
     queryKey: ["search", "local", userId],
     queryFn: async () => ({
       decks: await s.storage.decks.all(),
-      cards: await s.storage.cards.all(),
-      notes: await s.storage.notes.all(),
       palaces: await s.storage.palaces.all(),
     }),
   });
@@ -163,9 +161,11 @@ export function SearchPalette() {
 
   const serverQuery = debounced.trim();
   // The server's full-text search (topics and PYQs). Two characters is the server's minimum.
+  // Only topics and PYQs come from the server, so the other scopes send no request.
+  const serverScope = scope === "all" || scope === "topics" || scope === "pyq";
   const server = useQuery({
     queryKey: ["search", "server", serverQuery, locale],
-    enabled: online && serverQuery.length >= 2,
+    enabled: online && serverQuery.length >= 2 && serverScope,
     retry: false,
     staleTime: 60_000,
     queryFn: () =>
@@ -441,7 +441,7 @@ export function SearchPalette() {
                 ))}
               </section>
             )
-          ) : flat.length === 0 && ((server.isPending && online && serverQuery.length >= 2) || (formulaIndex.isLoading && (scope === "all" || scope === "formulas"))) ? (
+          ) : flat.length === 0 && ((serverScope && server.isPending && online && serverQuery.length >= 2) || (formulaIndex.isLoading && (scope === "all" || scope === "formulas"))) ? (
             <Spinner label={t("learn:WEB-10.search")} />
           ) : flat.length === 0 ? (
             <div data-testid="search-empty">

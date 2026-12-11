@@ -90,6 +90,8 @@ function analyticsEvents(section) {
   return [...events];
 }
 
+// shortcut: MEM-10 has no mobile route in this PR, so it is web-only; derive platforms from docs/PARITY.md when this script reads it.
+const webOnlyScreenIds = new Set(["MEM-10"]);
 const screens = [];
 let area = "";
 for (const line of screenIndex.split("\n")) {
@@ -107,12 +109,10 @@ for (const line of screenIndex.split("\n")) {
     phase: phase.trim() || "1",
     mockPriority: mock.trim() || null,
     route: redirect?.route ?? `/contract/${id.toLowerCase()}`,
-    platforms: ["mobile", "web"],
+    platforms: webOnlyScreenIds.has(id) ? ["web"] : ["mobile", "web"],
     locales: ["en", "hi"],
     primaryAction: redirect?.action ?? specValue(spec, "Main action", `Open ${name}`),
     entryPath: redirect ? `Retired alias → ${redirect.target} (${redirect.route})` : specValue(spec, "Entry → exits", "App launch or shared navigation"),
-    entryRoutes: [],
-    exitRoutes: [],
     deepLinks: [...spec.matchAll(/(?:`|\s)(\/(?:[A-Za-z0-9_{}?=&.-]+(?:\/[A-Za-z0-9_{}?=&.-]+)*))/g)].map((match) => match[1]),
     redirect,
     analyticsEvents: analyticsEvents(spec),
@@ -186,8 +186,11 @@ writeArtifact(contractFramePath, `<!doctype html><meta charset="utf-8"><title>Sm
 
 if (fallbackOutputDir) {
   for (const screen of screens) {
-    if (screen.contractFrame) screen.contractFrame = join(fallbackOutputDir, basename(contractFramePath));
+    if (screen.contractFrame) screen.contractFrame = `${join(fallbackOutputDir, basename(contractFramePath))}#${screen.id}`;
   }
+}
+for (const screen of screens) {
+  if (screen.contractFrame) assert.ok(screen.contractFrame.endsWith(`#${screen.id}`), `${screen.id} contract frame has no screen fragment`);
 }
 
 writeArtifact(outputPath, `${JSON.stringify(result, null, 2)}\n`);

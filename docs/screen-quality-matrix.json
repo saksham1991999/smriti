@@ -48,8 +48,6 @@
       ],
       "primaryAction": "none (automatic).",
       "entryPath": "app launch → MOCK-14 (an open mock attempt in `mock_local`, checked first), ENT-03, ENT-04, ENT-06, ONB-01, a resumed ONB step, ENT-08 then HOME-01 or HOME-06, HOME-01, HOME-06.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -101,8 +99,6 @@
       ],
       "primaryAction": "[Update].",
       "entryPath": "over HOME-01 after launch (never in onboarding, a lesson, a payment, or while a mock attempt is open) → store page or Play flexible update; [Later] → HOME-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -154,8 +150,6 @@
       ],
       "primaryAction": "[Update now].",
       "entryPath": "ENT-01, or any screen at a safe point (after a mock attempt is submitted and synced) → store or Play immediate update. No other exit.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -207,8 +201,6 @@
       ],
       "primaryAction": "[Study offline] when something is usable, otherwise [Try again].",
       "entryPath": "ENT-01, or a server-only action → HOME-01 (offline), the previous screen, or retry.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/v1/config"
       ],
@@ -261,8 +253,6 @@
       ],
       "primaryAction": "[Continue].",
       "entryPath": "over ONB-01 on first launch with no network → ONB-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -313,8 +303,6 @@
       ],
       "primaryAction": "the link's primary button.",
       "entryPath": "ENT-01 with a pending link (onboarding not done), or a web `/start?topic=|lab=|mock=|deck=` URL → ONB-01 in the link's lane (flow doc §6.10): fast lane (topic) ends in ONB-13 with the topic; direct lane ends in LAB-03, MOCK-02 or SOC-21 (then MEM-08 on Add); social lane ends in SOC-20 or SOC-13 through AUTH-02 (`social`); invite runs normal onboarding then SOC-04. [Not now] → ONB-01 normal path (the link is dropped).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/start?topic=",
         "/start?topic="
@@ -369,8 +357,6 @@
       ],
       "primaryAction": "[Start learning] (or the variant-specific action).",
       "entryPath": "ENT-06 checks, or any deep link → ONB-01 (new student), HOME-01 (returning), the web topic page, the store page.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -421,8 +407,6 @@
       ],
       "primaryAction": "the variant's primary ([Keep it going], [Water it now], [Start the revival quest]).",
       "entryPath": "launch to HOME-01 or HOME-06 (at most once a day; never on onboarding day; a deep link, a notification target or MOCK-14 wins, and then the Home streak card carries the message), comeback pushes that deep-link to Home → the hero lesson (LES-01), a review (MEM-03), ME-08 (revival quest), ME-10 (See streak), MEM-02 (comeback plan, 30+ days), ONB-06 `edit` (30+ days), or dismiss → Home. NTF-06 (freeze) and NTF-07 (comeback, resting) in me-money's index point here.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/me/summary"
       ],
@@ -476,8 +460,6 @@
       ],
       "primaryAction": "none until done; then automatic.",
       "entryPath": "AUTH-04 after a restore (from ONB-01's link through AUTH-02 `restore`, from ONB-01's returning-account card, from AUTH-29 on web, or a reinstall), AUTH-28 per child → missing steps if any (ONB-10 with no pet; ONB-06 and ONB-07 for a per-exam app's new exam; ONB-15 if never asked on this device) → AUTH-06 Welcome back → HOME-01, or HOME-06 / AUTH-25 for a managed child.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -528,8 +510,6 @@
       ],
       "primaryAction": "[Start in English] or [हिन्दी में शुरू करें] (two equal primaries, one per language).",
       "entryPath": "ENT-01, ENT-06, AUTH-12 / AUTH-15 sign-out (fresh guest) → ONB-02 (all-exams app or multi-profile variant), ONB-04 (single-profile per-exam app); the link lanes then follow flow doc §6.10; \"I already have an account\" → AUTH-02 (`restore`) → AUTH-04 → ENT-09; returning-account card → AUTH-04 (`restore`) → ENT-09.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -585,8 +565,6 @@
       ],
       "primaryAction": "[Continue].",
       "entryPath": "ONB-01, or HOME-04 [Add an exam] in `add` mode → ONB-03 (School tapped), ONB-04, ONB-06, ONB-07, ONB-10; `add` mode → ONB-06 `add` → HOME-04; back → ONB-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/v1/config"
       ],
@@ -641,8 +619,6 @@
       ],
       "primaryAction": "tap a class (closes the sheet).",
       "entryPath": "ONB-02 (School tapped) → ONB-02 with School set; class 1–5 (Phase 3) → ONB-05; swipe down → ONB-02 unchanged.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -693,8 +669,6 @@
       ],
       "primaryAction": "[Continue].",
       "entryPath": "ONB-02, or ONB-01 in a single-profile per-exam app (then it is the first question screen) → ONB-06, ONB-07 or ONB-10; under 10 in the all-exams app (Phase 3) → kids' offer → ONB-03; back → previous step.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -746,8 +720,6 @@
       ],
       "primaryAction": "[I'm the parent or guardian. Continue].",
       "entryPath": "ONB-03 (class 1–5) → ONB-08 (parent wording) → ONB-15 (parent wording) → ONB-09; [Go back] → ONB-03 with the class cleared.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -799,8 +771,6 @@
       ],
       "primaryAction": "[Continue].",
       "entryPath": "ONB-02 or ONB-04 → ONB-07 (or ONB-10 when ONB-07 doesn't apply); fast lane: after ONB-14 → ONB-08; `add` mode: ONB-02 `add` → HOME-04; `edit` mode: Home's \"Exam date passed\" card or ENT-08's long-break row → back to the origin; ENT-09 for a per-exam app's new exam → ONB-07.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -851,8 +821,6 @@
       ],
       "primaryAction": "[Continue].",
       "entryPath": "ONB-06, ONB-04 or ONB-02 → ONB-10; ENT-09 for a per-exam app's new exam → AUTH-06; back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -903,8 +871,6 @@
       ],
       "primaryAction": "[Set my goal] (or [Set goal] for the parent).",
       "entryPath": "ONB-14 → ONB-15; fast lane: ONB-14 → ONB-06 → ONB-08 → ONB-15; deferred (after \"Finish later\" or a direct lane): the first finished LES-08 (or first mock section) → ONB-08 → ONB-15; little learner (Phase 3): ONB-05 → ONB-08 → ONB-15. No back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -955,8 +921,6 @@
       ],
       "primaryAction": "[Ready! Let's go].",
       "entryPath": "ONB-15 (parent wording), AUTH-26 / AUTH-20 child variant (a parent adding another child) → ONB-10 (read-aloud on); back → ONB-15.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1007,8 +971,6 @@
       ],
       "primaryAction": "[Continue].",
       "entryPath": "ONB-07, ONB-06, ONB-04 or ONB-02 (whichever was last), ONB-09 (little learner), ENT-09 when the account has no pet → ONB-12 (or AUTH-02 `social` in the social lane, or ENT-09's next step); back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1060,8 +1022,6 @@
       ],
       "primaryAction": "tap the pot, then [Start my first lesson].",
       "entryPath": "ONB-10 → ONB-13 (first lesson, or the shared topic); direct lane → LAB-03, MOCK-02 or SOC-21; back → ONB-10.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1113,8 +1073,6 @@
       ],
       "primaryAction": "finish the lesson.",
       "entryPath": "ONB-12 → LES-01 (`mode=onboarding`) → ONB-14; ✕ → LES-05 (onboarding copy) → [Keep going] back to the card, or [Finish later] → HOME-01 `start_here` (or HOME-06), with ONB-08 and ONB-15 deferred to after the first finished LES-08; app killed → LES-06 on the next launch; load failure → LES-11.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1167,8 +1125,6 @@
       ],
       "primaryAction": "[Continue].",
       "entryPath": "ONB-13 (completed) → ONB-08 (standard path), ONB-06 (topic fast lane), HOME-06 (little learner, whose parent already set the goal and reminder). No back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1219,8 +1175,6 @@
       ],
       "primaryAction": "[Yes, remind me].",
       "entryPath": "ONB-08 (standard, fast lane and deferred), ONB-08 parent wording (little learner), ENT-09 on a device that was never asked → OS permission prompt → HOME-01, SOC-04 (a pending invite link), ONB-09 (little learner parent), the deferred origin (Home after LES-08), or back to ENT-09's next step. Later re-asks are NTF-03 (me-money), with SET-03 as the permanent home; web without push support skips this screen and uses NTF-02 later.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1273,8 +1227,6 @@
       ],
       "primaryAction": "Continue with Google.",
       "entryPath": "LES-08 (3rd lesson, `lesson_3`; 1st lesson on Safari and iOS browsers, `web_storage_risk`), HOME-01 streak card \"Save your plant\" (`streak_day_2`), ME-01 \"Not saved yet\" row and AUTH-33 chip, SET-02 guest row, inline \"Sign in to...\" links (`save_progress`), PRC-12 and MOCK-24 \"Sign in to appear on the leaderboard\" (`leaderboard`) → AUTH-03 (age unknown), AUTH-04, AUTH-05 (iOS), AUTH-18 (teen, when `minor.defer_sync_until_consent` is on), AUTH-24 (under 13), AUTH-30, back to the origin on [Later], swipe down or back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1329,8 +1281,6 @@
       ],
       "primaryAction": "Continue with Google.",
       "entryPath": "SOC-02 and other SOC entry points and deep links (`social`), PAY-01 [Start for ₹1] or [Get Pro] (`start_trial`), ONB-01 \"I already have an account\" (`restore`), MEM-11 share and community submit (`share_deck`, `community`), SET-02 after AUTH-12 (`switch_account`), AUTH-31 (`session_expired`) → AUTH-03, AUTH-04, AUTH-05, AUTH-24 (under 13, or the \"Restoring your child's account?\" row), AUTH-10 (Android and web link), AUTH-30, origin on [Back].",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1385,8 +1335,6 @@
       ],
       "primaryAction": "Continue.",
       "entryPath": "AUTH-01, AUTH-02, SOC-02 social gate (tutor and social doc §B4) → AUTH-04 / AUTH-05 (13 and over), AUTH-24 (under 13), back to the sheet.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1438,8 +1386,6 @@
       ],
       "primaryAction": "none (a waiting state).",
       "entryPath": "AUTH-01, AUTH-02, AUTH-15, AUTH-19, AUTH-22, AUTH-24, AUTH-29 → Google's own UI (Credential Manager sheet, Google account chooser, `ASWebAuthenticationSession`, GIS popup or redirect) → AUTH-06, AUTH-07, AUTH-08, AUTH-09, AUTH-30, back to the origin sheet on cancel.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/auth/callback"
       ],
@@ -1493,8 +1439,6 @@
       ],
       "primaryAction": "Continue with Apple (Apple's own sheet).",
       "entryPath": "AUTH-01, AUTH-02, AUTH-15, AUTH-19, AUTH-24 (iOS) → Apple's system sheet (Face ID or passcode, name and Hide My Email choices) → AUTH-04 signing-in state → AUTH-06 / AUTH-08 / AUTH-30.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1546,8 +1490,6 @@
       ],
       "primaryAction": "none for the toast; [Continue] on the restore card.",
       "entryPath": "AUTH-04 after a link (toast over the origin screen), ENT-09 after a restore (card) → the origin (AUTH-01/02 caller) with any pending action resumed, HOME-01 or AUTH-25 (restore), AUTH-18 (teen when `auth.guardian_consent_gate = signin`), AUTH-11 (iOS, from the \"Add Google too\" action).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/v1/auth/linked"
       ],
@@ -1600,8 +1542,6 @@
       ],
       "primaryAction": "Yes, add it.",
       "entryPath": "merge path, only when this phone had another account signed out on it (flow §6.4) → AUTH-04 merging state → AUTH-08 (added) or AUTH-06 (started fresh).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1652,8 +1592,6 @@
       ],
       "primaryAction": "Great.",
       "entryPath": "AUTH-04 merging state → origin (resume the pending action), HOME-01 (restore), AUTH-18 (teen with gate `signin`).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1706,8 +1644,6 @@
       ],
       "primaryAction": "depends on the variant (see Copy).",
       "entryPath": "merge path `409 account_is_guardian`, AUTH-31 when a different account signs in, AUTH-11 when the Google account already has its own Smriti account → AUTH-02 (pick another account), AUTH-08 (learn too), SET-23 (support), origin.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1759,8 +1695,6 @@
       ],
       "primaryAction": "Got it.",
       "entryPath": "AUTH-02 and AUTH-29 link → back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1811,8 +1745,6 @@
       ],
       "primaryAction": "Continue with Google (or Apple).",
       "entryPath": "SET-02 \"Add Google\" or \"Add Apple\" rows, AUTH-06 row (iOS) → AUTH-04 / AUTH-05 → SET-02 with a toast, AUTH-09 (already has its own account), AUTH-30.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1863,8 +1795,6 @@
       ],
       "primaryAction": "Sign out.",
       "entryPath": "SET-02 [Sign out], SET-02 [Switch account] → sign-out steps (flow §6.7) → ONB-01 (fresh guest) or AUTH-02 (`switch_account`); [Cancel] → SET-02.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1916,8 +1846,6 @@
       ],
       "primaryAction": "Continue.",
       "entryPath": "SET-02 and SET-11 [Delete account], `app.<domain>/delete-account`, SET-14 (parent deleting a child) → AUTH-15, store subscription page (from the AUTH-14 panel), SET-12 (download data first), back to the origin on [Keep my account].",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -1968,8 +1896,6 @@
       ],
       "primaryAction": "Open the store's subscriptions (store); none for web (AUTH-13's [Continue] carries on).",
       "entryPath": "shown inside AUTH-13 when Pro is active → store subscription page (Play or App Store) and back; AUTH-13 [Continue] → AUTH-15.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2023,8 +1949,6 @@
       ],
       "primaryAction": "Delete my account (after re-sign-in).",
       "entryPath": "AUTH-13 or AUTH-14 → Google or Apple re-sign-in (AUTH-04 / AUTH-05) → AUTH-16; back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/v1/account/deletion"
       ],
@@ -2078,8 +2002,6 @@
       ],
       "primaryAction": "Done.",
       "entryPath": "AUTH-15 → ONB-01 (fresh guest).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [],
@@ -2128,8 +2050,6 @@
       ],
       "primaryAction": "Keep my account.",
       "entryPath": "any sign-in that finds `deletion_scheduled_for` set → HOME-01 (kept), ONB-01 (continue deleting).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2180,8 +2100,6 @@
       ],
       "primaryAction": "My parent is here (or Send them a link).",
       "entryPath": "the gated feature (SOC-02, the AI-12 voice and AI-16 photo gates, MEM-11 share and community submit), AUTH-06 / AUTH-08 (gate `signin`), SET-11 consent rows → AUTH-19, AUTH-21, origin on [Not now].",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2232,8 +2150,6 @@
       ],
       "primaryAction": "student view: They have it. Guardian view: Continue with Google.",
       "entryPath": "AUTH-18 option 1 → guardian sign-in (AUTH-04 / AUTH-05 in an in-memory session) → AUTH-20; [Not now, give it back] → AUTH-18.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2284,8 +2200,6 @@
       ],
       "primaryAction": "I agree.",
       "entryPath": "AUTH-19 (same device), AUTH-22 (guardian's own phone), AUTH-24 / AUTH-26 (parent creating a managed child, child variant), SET-17 (granting a scope later) → AUTH-23 on the teen's phone, a done state on the guardian's phone, SET-14 (parent flow).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2336,8 +2250,6 @@
       ],
       "primaryAction": "Share link.",
       "entryPath": "AUTH-18 option 2 → system share sheet, AUTH-23 (when the guardian answers), back to the origin (the request keeps waiting).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2389,8 +2301,6 @@
       ],
       "primaryAction": "Continue with Google.",
       "entryPath": "`smriti.app/guardian/{code}` (app if installed, otherwise the web app) → AUTH-04 → AUTH-20; expired or used links → a closed state.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2442,8 +2352,6 @@
       ],
       "primaryAction": "Continue.",
       "entryPath": "AUTH-20 (same phone), AUTH-21 (link), a push → the gated feature (agreed), the origin (declined, expired), SET-11 (revoked).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2496,8 +2404,6 @@
       ],
       "primaryAction": "Continue with Google.",
       "entryPath": "SET-13 parent gate (first time on this device), HOME-06 grown-ups corner and the LES-08 \"Ask a grown-up\" row (through SET-13), AUTH-02 \"Restoring your child's account?\", AUTH-03 (under 13 result) → AUTH-04 / AUTH-05 → AUTH-20 (child variant, first time), AUTH-26 (add a child), AUTH-28 (restore), SET-14 (Parent dashboard), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2548,8 +2454,6 @@
       ],
       "primaryAction": "tap a profile.",
       "entryPath": "app launch when the device has 2 or more profiles, the profile switch in the top bar of HOME-06 and ME-01, SET-20 → HOME-01 / HOME-06 for the chosen profile, SET-13 (adult profiles, Grown-ups, and every tile when \"Ask before switching profiles\" is on), AUTH-26 (via SET-13).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2600,8 +2504,6 @@
       ],
       "primaryAction": "Create profile.",
       "entryPath": "SET-18 \"Create a child account\" (behind SET-13), AUTH-25 via SET-13, AUTH-28 empty state → AUTH-20 child variant (consent) → ONB-09 (hand the phone to the child, little-learner onboarding) → HOME-06.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2652,8 +2554,6 @@
       ],
       "primaryAction": "Yes, link.",
       "entryPath": "QR or link from SET-18 \"Link a teen\" on the parent's phone, opened on the teen's phone → AUTH-02 if the teen isn't signed in → AUTH-20 on the parent's phone, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2705,8 +2605,6 @@
       ],
       "primaryAction": "Bring back.",
       "entryPath": "AUTH-24 restore entry, AUTH-25 \"Ask a grown-up\" card via SET-13 → ENT-09 (restoring each child) → AUTH-25 (several profiles) or HOME-06; AUTH-26 from the empty state.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2757,8 +2655,6 @@
       ],
       "primaryAction": "Continue with Google (or One Tap).",
       "entryPath": "marketing site \"Sign in\" (`app.<domain>/login?next=`), web AUTH-02 `restore`, `/auth/callback` (redirect return) → `next` route, HOME-01, ONB-02 (brand-new account), AUTH-10, AUTH-30.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/auth/callback"
       ],
@@ -2813,8 +2709,6 @@
       ],
       "primaryAction": "depends on the error (usually Try again).",
       "entryPath": "AUTH-01, 02, 04, 11, 15, 19, 22, 24, 29 → retry, browser fallback, system settings, SET-23 support, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2866,8 +2760,6 @@
       ],
       "primaryAction": "Sign in again.",
       "entryPath": "any screen when a refresh fails with an auth error (flow §6.9) → AUTH-02 (`session_expired`), AUTH-09 (different account), origin with a banner on [Not now].",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2918,8 +2810,6 @@
       ],
       "primaryAction": "Continue with Google.",
       "entryPath": "ONB-01 on first launch, Android 14 and later, after the silent query finds a candidate (flow §6.12; onboarding doc §6.9.1) → AUTH-04 (`reason = restore`, no AUTH-02) → ENT-09 → AUTH-06 restore card → HOME-01 (or AUTH-25); [Close] → ONB-01 without the card; AUTH-09 when the account is a parent's.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -2973,8 +2863,6 @@
       ],
       "primaryAction": "tap (guest: save; signed in: see the account).",
       "entryPath": "embedded in the ME-01 header, the SET-02 account row, LES-08 (one line, first lesson complete after the first sign-in only), and ONB-14 (onboarding doc) → AUTH-01 (`save_progress`) for guests, SET-02 for signed-in students.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -3025,8 +2913,6 @@
       ],
       "primaryAction": "the hero card button ([Start], [Review], [Resume], [Start deep dive], [Do it now]).",
       "entryPath": "ENT-01 launch, ENT-08 streak check-in, ONB-14 / ONB-15 end of onboarding, tab tap, notifications, widgets → hero target (LES-01, LRN-03, LRN-07, MEM-03, MEM-02, PRC-11), strip topic node → LRN-03, strip review node → MEM-03 `?topic=`, strip [Cheat sheet] → LRN-08, \"See chapter\" → LRN-02, secondary row → LES-01 / MEM-03 / PRC-02, HOME-02, HOME-04 (exam chip), HOME-05, HOME-08 (Find my level card), LRN-01, Memory tile → MEM-01, Library tile → LRN-09, LRN-16, pet avatar → ME-04, plant → ME-07, streak pill and freeze slots → ME-10, gem pill → ME-17, revival card → ME-08, \"Save your plant\" → AUTH-01 (trigger `streak_day_2`), exam-passed card → ONB-06 (`edit` mode).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/review?set=rescue"
       ],
@@ -3094,8 +2980,6 @@
       ],
       "primaryAction": "[Start] on the first unfinished item.",
       "entryPath": "HOME-01 plan row, widget \"Plan\", deep link `smriti.app/plan`, notifications → MEM-03 or MEM-02 (review item), LRN-03 / LES-01 (learn item), LRN-07 (revise item), PRC-03 (drill item), MOCK-02 (mock item), PRC-11 (daily challenge item), HOME-03, HOME-08 (footer link).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -3147,8 +3031,6 @@
       ],
       "primaryAction": "[Update plan].",
       "entryPath": "HOME-02 [Change plan] → HOME-02.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -3199,8 +3081,6 @@
       ],
       "primaryAction": "tap an exam row.",
       "entryPath": "HOME-01 exam chip, PRC-01 and MOCK-01 (practice reuses this sheet) → the calling screen (re-rendered); [Add an exam] → ONB-02 → ONB-06 (`add` mode) → back here; \"Manage exams\" → ME-03.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -3252,8 +3132,6 @@
       ],
       "primaryAction": "tap a result.",
       "entryPath": "search icon on any main screen, \"/\" on web → LRN-03 (topic), LRN-10 (formula), PRC-07 at that question (PYQ; PRC-17 when the free daily cap is used), LAB-03 (lab), LAB-14 (element), MEM-08 (deck), MEM-17 (palace, Phase 2), LRN-13 (note, Phase 2), LES-01 (saved card in context), AI-02 with the query pre-filled (no results), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -3309,8 +3187,6 @@
       ],
       "primaryAction": "[Play] on the current node.",
       "entryPath": "launch (after AUTH-25 \"Who's learning?\" picks the child), tab tap → LES-01 (little-learner variant) or LRN-11 (storybook); subject picture button → that subject's current unit path (same screen, re-rendered); \"For grown-ups\" (hold) → SET-13 → SET-14; time limit reached → SET-19; tutor button (only if the parent turned it on in SET-14) → AI-02 little-learner variant.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -3361,8 +3237,6 @@
       ],
       "primaryAction": "Open SET-19 Time's up",
       "entryPath": "Retired alias → SET-19 (/contract/set-19)",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": {
         "target": "SET-19",
@@ -3415,8 +3289,6 @@
       ],
       "primaryAction": "[Start].",
       "entryPath": "HOME-01 Find my level card, LRN-01 overflow \"Find my level\", HOME-02 footer link → LES-12 (`mode=check`, `kind=placement`) → LES-13; [Not now] → back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -3469,8 +3341,6 @@
       ],
       "primaryAction": "tap a chapter card.",
       "entryPath": "HOME-01 subject tile, HOME-05 → LRN-02, LRN-15 (overflow \"Download subject\"; free students see LRN-05 first), LRN-14 (overflow \"Subject mind map\", Phase 2), HOME-08 (overflow \"Find my level\", when the subject has a placement set), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -3523,8 +3393,6 @@
       ],
       "primaryAction": "the pinned [Continue: {topic_title}] (or [Start: {topic_title}]).",
       "entryPath": "LRN-01, HOME-01 strip \"See chapter\" or \"+n\", HOME-05 → LRN-03, LRN-04 (via LRN-03), header card → LRN-08 (chapter cheat sheet; A16), LRN-08 (formula sheet view), review node → MEM-03 `?topic=`, Practise tool → PRC-03 (chapter prefilled), chapter test row → LRN-06, LRN-14 (Phase 2), LRN-15, long-press \"Mark as learned\" → LES-12 (one topic), overflow \"Report a problem\" → SET-24, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -3580,8 +3448,6 @@
       ],
       "primaryAction": "the pinned [Start deep dive] or [Start quick revision].",
       "entryPath": "LRN-02, HOME-01 hero or strip, HOME-05, deep link `/t/{topicSlug}` (via ENT-06), PRC-05 / MOCK-22 \"Learn this topic\", MOCK-19 \"Fix next\", AI-02 \"Open lesson\", LAB-03 / LAB-07 \"Learn the theory\" → LES-01 (Deep dive), LRN-07 (Quick revision), LRN-04, LRN-05, LRN-12, LRN-11, LRN-13 (Phase 2), LRN-15, LAB-03 (Lab chip), PRC-03 (\"Practise this topic\"), AI-10 or AI-07 (\"Explain it back\", Phase 2), AI-02 (tutor button), memory trick sheet, SET-24 (Report a problem), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/t/{topicSlug}"
       ],
@@ -3639,8 +3505,6 @@
       ],
       "primaryAction": "[Go to {prereq_topic_title}].",
       "entryPath": "LRN-03 start, HOME-01 hero start, LRN-02 row start → LRN-03 (prerequisite topic) or LES-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -3692,8 +3556,6 @@
       ],
       "primaryAction": "[Preview free] where a preview exists, else [Try Pro for ₹1].",
       "entryPath": "LRN-03 gated Deep dive, LRN-02 gated row, LRN-01 / LRN-02 / LRN-03 / LRN-15 download (free student), LRN-13 AI fill (Phase 2), LRN-14 AI links (Phase 2), HOME-06 gated node (`u10`) → LES-01 (`mode=preview`), PAY-01 (trigger `deep_dive_lock`, `offline_download` or `ai_tools_lock`), LRN-07 (free alternative), SET-13 → PAY-01 (`u10` variant), PAY-01 → PAY-03 (`10_12` variant), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/v1/config"
       ],
@@ -3747,8 +3609,6 @@
       ],
       "primaryAction": "the default choice's button.",
       "entryPath": "LRN-02 Chapter test tool, chapter test row or [Practise this chapter] CTA → LES-12 (`mode=check`, `kind=test_out`) → LES-13; PRC-03 (chapter prefilled, chapter mode) → PRC-04 → PRC-06; MOCK-02 (`kind = chapter`) → MOCK-19; back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -3800,8 +3660,6 @@
       ],
       "primaryAction": "[Start rapid cards].",
       "entryPath": "LRN-03 Quick revision, HOME-01 hero, HOME-02 revise item, MEM-02 \"Relearn with Quick Revision\" (`source=comeback`) → LES-10, LRN-10 (tap a formula), ME-22 (overflow \"Save as PDF\", Phase 2), SET-24 (Report a problem), back (to MEM-02 when `source=comeback`).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -3854,8 +3712,6 @@
       ],
       "primaryAction": "read; secondary [Save as PDF].",
       "entryPath": "LRN-02 header card (A16) and Formula sheet tool, HOME-01 strip [Cheat sheet], LRN-09, HOME-05 → LRN-10, LRN-03 (\"Open topic\"), ME-22 (Save as PDF, Phase 2; ME-22 shows its own Pro lock), SET-24 (Report a problem), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -3907,8 +3763,6 @@
       ],
       "primaryAction": "tap an item.",
       "entryPath": "HOME-01 Library tile, ME-01 (link) → LRN-10, LES-01 (saved card in context), LRN-13 (Phase 2), LRN-14 (Phase 2), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -3961,8 +3815,6 @@
       ],
       "primaryAction": "[Practise this].",
       "entryPath": "LRN-07, LRN-08, LRN-09, HOME-05, LES-01.3 → LES-01 (source card), PRC-03 (prefilled with the formula's concept), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4014,8 +3866,6 @@
       ],
       "primaryAction": "[Next] (or swipe).",
       "entryPath": "LRN-03 \"Storybook\", HOME-06 node, LES-01 (story card \"Read the full story\") → LES-08 (storybook counts as a lesson), back. AI-20 (generated story) reuses this layout through the shared `StorybookReader` component.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4068,8 +3918,6 @@
       ],
       "primaryAction": "play.",
       "entryPath": "LRN-03 video card, LES-01.17 \"Watch full video\" → LRN-13 (take notes, Phase 2), MEM-08 (flashcards from the video, Phase 2), YouTube app ([Open in YouTube]), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4122,8 +3970,6 @@
       ],
       "primaryAction": "write; then [Turn into flashcards].",
       "entryPath": "LRN-03 overflow \"Take notes\", LRN-09 Notes, LRN-12 → LRN-05 (AI fill, free; then PAY-01 `ai_tools_lock`), MEM-08 (after turning into flashcards), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4176,8 +4022,6 @@
       ],
       "primaryAction": "tap a node to open it.",
       "entryPath": "LRN-02 tools, LRN-01 overflow, LRN-09 → LRN-03 (topic node), LES-01 (concept node, at its first teaching card), LRN-05 (AI links, free; then PAY-01 `ai_tools_lock`), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4230,8 +4074,6 @@
       ],
       "primaryAction": "[Download].",
       "entryPath": "LRN-02 tools or overflow, LRN-01 overflow, LRN-03 overflow, LRN-16 [Download for later], ME-21 → back. Free students get LRN-05 (download gate, then PAY-01 `offline_download`) instead of this sheet.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4284,8 +4126,6 @@
       ],
       "primaryAction": "[Try again] (when back online) or [See downloaded lessons].",
       "entryPath": "any LRN or LES entry to content that is not local while offline → back, ME-21 ([See downloaded lessons]), LRN-15 (back online, Pro), \"Save when online\" (back online, free).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4337,8 +4177,6 @@
       ],
       "primaryAction": "[Continue] on teaching cards, [Check] on question cards.",
       "entryPath": "LRN-03, HOME-01 hero, HOME-06 node, LRN-07 (via LES-10), deep link, AI-02 \"Open lesson\", ONB-13 (`mode=onboarding`) → LES-02, LES-03, LES-04, LES-05, LES-06, LES-07 → LES-08, LES-09, LES-11, LRN-16, AI-01 → AI-02 (tutor), AI-21 (role play, hosted in place), LAB-04 / LAB-08 / LAB-10 (inline and full screen), LAB-05 (fallback), MEM-19 (Make my own), PRC-18 (PYQ source), SET-24 (via LES-04), SET-19 (little learner time limit, after the current card). LES-12 and LES-14 use this same shell.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4394,8 +4232,6 @@
       ],
       "primaryAction": "[Continue] (correct), [Try again] (first wrong), [Got it] (second wrong or \"don't know\").",
       "entryPath": "LES-01 [Check] or [I don't know yet], LES-14 → LES-01 (same or next card), LES-01.7 sim card in a sheet ([Try it in the sim]), AI-02 with the question as context ([Ask {pet_name} why]; AI-06 at the free limit).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4452,8 +4288,6 @@
       ],
       "primaryAction": "close; secondary [Add to deck].",
       "entryPath": "LES-01.2 key term, LES-01.3 symbol, LRN-10 symbol → back to the card; [Add to deck] adds a card to the topic deck (MEM-08 via the toast's [See deck]).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4505,8 +4339,6 @@
       ],
       "primaryAction": "the chosen menu item.",
       "entryPath": "LES-01 overflow, LES-10 overflow → back to the card; \"Ask about this card\" → AI-02 (card as context); \"Explain as a story\" → AI-20; \"Report a problem\" → SET-24 (me+money owns the report form, with this card's id).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4560,8 +4392,6 @@
       ],
       "primaryAction": "[Keep going].",
       "entryPath": "LES-01 close, back gesture, Escape → LES-01 (stay) or the screen the lesson was opened from; onboarding variant [Finish later] → HOME-01 `start_here` (ONB-13 owns that hand-off).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4613,8 +4443,6 @@
       ],
       "primaryAction": "[Resume].",
       "entryPath": "opening a topic with progress → LES-01 at the resume card or at the bite start.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4666,8 +4494,6 @@
       ],
       "primaryAction": "pick a rating (or [Skip]).",
       "entryPath": "last card of a bite or of rapid cards → LES-08; \"See how well you judge\" → MEM-25.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4718,8 +4544,6 @@
       ],
       "primaryAction": "[Continue].",
       "entryPath": "LES-07, LES-10 end, LRN-11 end, LRN-12 (segment watched) → LES-01 (next bite), LRN-03 (topic learned), HOME-01, MEM-02 (relearn, `source=comeback`), LES-14 (Fix mistakes row), PRC-03 (Practise this topic), AI-10 or AI-07 (Explain it back, Phase 2), ONB-15 (deferred reminder ask), AUTH-01 (3rd lesson, guest), PAY-19 (every 5th lesson, free, 13+) → PAY-01, SET-13 → AUTH-24 (little learner save-stars row), ME-07 (plant line tap), ME-20 (quest row), ME-16 (badge row), OS share sheet, SOC-15 (Challenge a friend, Phase 2).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4779,8 +4603,6 @@
       ],
       "primaryAction": "[Try Pro for ₹1].",
       "entryPath": "LES-01 preview limit reached (after `free.deep_dive_preview_cards` cards) → PAY-01 (trigger `deep_dive_lock`), LRN-07 (quick revision), LRN-03; kid variants as LRN-05 (SET-13 or PAY-03).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4832,8 +4654,6 @@
       ],
       "primaryAction": "answer and move on quickly.",
       "entryPath": "LRN-07 [Start rapid cards] (including the MEM-02 relearn variant) → LES-02 (compact), LES-04, LES-05, LES-07 → LES-08.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4886,8 +4706,6 @@
       ],
       "primaryAction": "none while loading; [Try again] on error.",
       "entryPath": "any lesson start → LES-01; error → LES-01 (retry), LRN-03 (back), LRN-16 (if offline).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4938,8 +4756,6 @@
       ],
       "primaryAction": "[Check], then [Next].",
       "entryPath": "HOME-08 [Start] (`kind=placement`), LRN-06 [Start test out] (`kind=test_out`, chapter), LRN-02 long-press \"Mark as learned\" (`kind=test_out`, one topic) → LES-02 (check-mode band) → LES-13; close → LES-05 (check variant) → back to the opening screen.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -4993,8 +4809,6 @@
       ],
       "primaryAction": "[Use this] (placement) or [Continue] (test out).",
       "entryPath": "LES-12 last question → placement: [Use this] → HOME-01 (plan's current chapter updated), [Keep my plan] → HOME-01; test out: [Continue] → LRN-02, [Start {topic_title}] → LRN-03; \"Undo\" link → LRN-02 overflow \"Reset chapter progress\" (test out) or HOME-08 (redo placement).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5047,8 +4861,6 @@
       ],
       "primaryAction": "[Check] on each question.",
       "entryPath": "LES-08 Fix row → LES-02 (normal two tries and help ladder) → LES-08 (row updated); close → back to LES-08 with progress kept.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5101,8 +4913,6 @@
       ],
       "primaryAction": "[Start review].",
       "entryPath": "HOME-01 (Memory row \"See all\"), ME-01 (My memory row), HOME-05 search, MEM-23 → MEM-03 (also rescue mode), MEM-02, MEM-07, MEM-12, MEM-19, MEM-22, MEM-24, MEM-25, MEM-28, MEM-06.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5157,8 +4967,6 @@
       ],
       "primaryAction": "[Start today's {k} cards].",
       "entryPath": "HOME-01 Review row, NTF-07 Welcome back (30+ days away), MEM-01, `smriti.app/review` when the backlog rule fires (flow §5.2) → MEM-03 (today's chunk), LRN-07 Quick revision sheet (relearn topics), MEM-03 normal (\"Just review normally\"), back to HOME-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5214,8 +5022,6 @@
       ],
       "primaryAction": "rate the card (P1).",
       "entryPath": "MEM-01, MEM-02, MEM-08 (Study now, Free practice), HOME-01 (Review row, streak card rescue link), HOME-06 (little learner), `smriti.app/review` (`set=quick`, `set=rescue`, `set=bedtime`, `topic=`), NTF-01 (`review_due`, `streak_risk`, `weak_area`, `sleep_review`), NTF-08 and NTF-09 widgets, MEM-18 (palace mode), PRC and MOCK toasts [Review now] → MEM-04 (end), MEM-32 (rescue end), MEM-05 (leech, over the card), MEM-31 (overflow), MEM-27 (feeling), MEM-19, AI-02 (\"Ask about this card\", card back only), back to entry ([✕]).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5270,8 +5076,6 @@
       ],
       "primaryAction": "[Done].",
       "entryPath": "MEM-03 → back to the entry screen (HOME-01, MEM-01, MEM-08), MEM-03 (\"Another {n}\"), LRN-07 (relearn topic), MEM-26 (if the session had sure-but-wrong answers).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5326,8 +5130,6 @@
       ],
       "primaryAction": "[Make it stick].",
       "entryPath": "MEM-03 (after the leech-threshold rating) → MEM-19, LES-01 (the teaching card, then back), MEM-09 (own cards), MEM-03 (pause or keep going).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5379,8 +5181,6 @@
       ],
       "primaryAction": "change a setting (saves instantly).",
       "entryPath": "MEM-01 (gear), MEM-03 overflow, SET-10 Study preferences → back. PAY-01 (sleep review for free adults), SET-03 Notifications (for reminder time).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5431,8 +5231,6 @@
       ],
       "primaryAction": "open a deck.",
       "entryPath": "MEM-01, ME-01, HOME-05 search, MEM-23, SOC-21 ([Share one of yours]), PRC-05 and MOCK-22 toasts ([View]) → MEM-08, MEM-10 (New deck), SOC-21 Shared decks (\"Find shared decks\"), MEM-11 (share, from a row's quick actions), MEM-03 (Study due from a row action).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5488,8 +5286,6 @@
       ],
       "primaryAction": "[Study now] (or [Start this deck] for an unstarted system deck, [Add a copy] for a deck that isn't yours).",
       "entryPath": "MEM-07, SOC-21 Shared decks, `smriti.app/deck/{code}` (ENT-06 first when the app isn't installed), LRN-13 Cornell notepad, LRN-12 Video lesson, AI-04 toast [View deck] → MEM-03 (study, free practice), MEM-09 (add or edit card), MEM-10 (edit deck), MEM-11 (share), MEM-24 (deck's audio hooks), SOC-23 (report a shared deck, R39), AUTH-02 (guest adding a copy), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5548,8 +5344,6 @@
       ],
       "primaryAction": "[Save card] (or [Save and add another]).",
       "entryPath": "MEM-08 (+ Add card, Edit), AI-04 toast [Edit] (pre-filled, deck \"From the tutor\"; Save returns to AI-02), LAB-09 and LAB-11 (\"Make a card from this\"), MEM-05 (Edit), MEM-31 (Edit) → back to the entry, MEM-10 (pick or create deck).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5592,7 +5386,6 @@
       "mockPriority": "P2",
       "route": "/contract/mem-10",
       "platforms": [
-        "mobile",
         "web"
       ],
       "locales": [
@@ -5601,8 +5394,6 @@
       ],
       "primaryAction": "[Create deck] / [Save].",
       "entryPath": "MEM-07 (+), MEM-09 (deck picker), MEM-08 (Edit deck) → MEM-08 (new deck), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5656,8 +5447,6 @@
       ],
       "primaryAction": "[Share link].",
       "entryPath": "MEM-08 overflow, MEM-07 long press, SOC-21 [Share one of yours] via MEM-07 → OS share sheet, AUTH-02 (sign-in), AUTH-18 (guardian consent with the `community` scope), MEM-09 (fix a blocked card), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5713,8 +5502,6 @@
       ],
       "primaryAction": "[Build a palace] (or open a palace).",
       "entryPath": "MEM-01, MEM-23 (method of loci), HOME-05 search → MEM-13 (build), MEM-14 (edit), MEM-17 (walk), MEM-18 (quiz), PAY-01 (free users).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5768,8 +5555,6 @@
       ],
       "primaryAction": "pick a template, then [Next].",
       "entryPath": "MEM-12, LAB-10 (\"Use this place as a memory palace\", P2), MEM-23 → MEM-15 (what to memorise) after naming, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5820,8 +5605,6 @@
       ],
       "primaryAction": "drag an item onto a spot (then [Walk it]).",
       "entryPath": "MEM-15 (after auto-place), MEM-12 (edit) → MEM-16 (tap a spot), MEM-15 (add items), MEM-17 ([Walk it]), back (saved automatically).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5877,8 +5660,6 @@
       ],
       "primaryAction": "[Use these {n} items].",
       "entryPath": "MEM-13 (after naming), MEM-14 ([+ items]) → MEM-14.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5929,8 +5710,6 @@
       ],
       "primaryAction": "[Save].",
       "entryPath": "MEM-14 (tap a spot), MEM-17 (edit from walk) → MEM-19 (suggest a scene), MEM-27 (feeling), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -5983,8 +5762,6 @@
       ],
       "primaryAction": "[Next spot].",
       "entryPath": "MEM-12, MEM-14 ([Walk it]), LES-01.15 memory hook card with a palace mnemonic (read-only system walk) → MEM-18 ([Quiz me]), MEM-16 (edit, own palaces), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6038,8 +5815,6 @@
       ],
       "primaryAction": "reveal then rate each spot (P1), or place items back.",
       "entryPath": "MEM-17 ([Quiz me]), MEM-12, review queue palace cards → result panel → MEM-12, MEM-17 (walk again), MEM-14 (fix a spot).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6091,8 +5866,6 @@
       ],
       "primaryAction": "[Make my hook] (Pro) or [Save] on a chosen hook.",
       "entryPath": "LES-01.15 memory hook card (concept preselected, returns to the card), MEM-05, MEM-03 overflow (MEM-31), MEM-16, MEM-23 ([Try it]), AI-02 (a `forge_mnemonic` result card, drafts already shown), LAB-07, LAB-14 (element group mnemonic), LAB-16, typed request from MEM-01 → MEM-20 (edit), MEM-21 (all community hooks), PAY-01, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6149,8 +5922,6 @@
       ],
       "primaryAction": "[Save].",
       "entryPath": "MEM-19 ([Edit] or \"Write your own\"), MEM-08 (a card's hook) → MEM-19, back. AUTH-02 (sign-in) or AUTH-18 (guardian consent) before sharing.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6202,8 +5973,6 @@
       ],
       "primaryAction": "[Save] a hook (or vote \"Helpful\").",
       "entryPath": "MEM-19 ([See all]), LES-01.15 memory hook card (\"More hooks\"), LAB-14 → SET-24 Report content (the one shared report sheet, R39), AUTH-01 (soft login to vote), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6258,8 +6027,6 @@
       ],
       "primaryAction": "open a technique.",
       "entryPath": "MEM-01, LES-01.15 (\"What's this technique?\" link), HOME-05 search → MEM-23.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6311,8 +6078,6 @@
       ],
       "primaryAction": "[Try it].",
       "entryPath": "MEM-22 → MEM-19, MEM-13, MEM-12, MEM-07, MEM-03, MEM-28, AI-10 Feynman, LRN-13 Cornell notepad or LRN-14 Mind map viewer (flow §5.8 table), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6367,8 +6132,6 @@
       ],
       "primaryAction": "play / pause.",
       "entryPath": "MEM-01, MEM-08 (deck's hooks), LRN-03 topic card (\"Listen to hooks\"), MEM-19 ([Hear it] opens the mini player only) → back; mini player persists across Memory screens.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6422,8 +6185,6 @@
       ],
       "primaryAction": "[Practise sure-but-wrong topics].",
       "entryPath": "MEM-01, MEM-04 (sure-but-wrong note), MOCK-21 Concept and confidence analysis, PRC-14 Analytics dashboard (calibration card), ME-01 stats → MEM-26, PRC-03 Drill setup (prefilled), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6478,8 +6239,6 @@
       ],
       "primaryAction": "[Practise these].",
       "entryPath": "MEM-25, MEM-04, PRC-14 and MOCK-21 (\"Sure but wrong\" callouts) → PRC-03 Drill setup (prefilled with the concept list), MEM-03 (review these cards), LES-01 (open the teaching card), MOCK-22 (mock items), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6533,8 +6292,6 @@
       ],
       "primaryAction": "[Save].",
       "entryPath": "MEM-03 (card back chip), MEM-31, LES-04 card menu, MEM-16 → back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6585,8 +6342,6 @@
       ],
       "primaryAction": "[Start focus].",
       "entryPath": "MEM-01, MEM-23 (Pomodoro / distributed practice), HOME-02 Today's plan (optional \"Focus\" action), SET-10 Study preferences → MEM-29, Android system settings (DND access), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6641,8 +6396,6 @@
       ],
       "primaryAction": "[Pause] (the timer itself is the content).",
       "entryPath": "MEM-28 → MEM-30 (end), any app screen (the slim focus bar stays), MEM-03 or LES-01 via \"Study now\" shortcuts, back to MEM-29 by tapping the focus bar.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6699,8 +6452,6 @@
       ],
       "primaryAction": "[Done].",
       "entryPath": "MEM-29 → HOME-01 or the entry screen, MEM-28 (another session).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6754,8 +6505,6 @@
       ],
       "primaryAction": "pick an action.",
       "entryPath": "MEM-03 overflow → MEM-09 (edit own card), MEM-19, MEM-27, LES-01 (open lesson part), SET-24 Report content (system cards), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6808,8 +6557,6 @@
       ],
       "primaryAction": "[Keep going: {n} more].",
       "entryPath": "MEM-03 in rescue mode (from HOME-01 streak card, NTF-01 `streak_risk`, NTF-08 or NTF-09 evening widget, MEM-01) → MEM-03 with exactly {n} more cards (then MEM-04 with \"Streak kept\"), back to the entry screen ([Done for today]).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6863,8 +6610,6 @@
       ],
       "primaryAction": "open a lab card.",
       "entryPath": "Labs tab, HOME-05 search → LAB-03, LAB-02 (see all), LAB-13, LAB-15, LAB-19, LAB-20.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/config",
         "/config"
@@ -6920,8 +6665,6 @@
       ],
       "primaryAction": "open a lab.",
       "entryPath": "LAB-01 ([See all]), LRN-02 Chapter (\"Labs in this chapter\"), HOME-05 search → LAB-03.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -6975,8 +6718,6 @@
       ],
       "primaryAction": "[Start lab].",
       "entryPath": "LAB-01, LAB-02, LRN-02 Chapter, LRN-03 Topic card, LAB-14 (3D atom), HOME-05 search, `smriti.app/lab/{id}` → LAB-04, LAB-08, LAB-10, LAB-18, PAY-01 (only from [Download for offline]), LRN-03 (\"Learn the topic first\"; learn's LRN-05 preview if that chapter's Deep Dive is locked), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7032,8 +6773,6 @@
       ],
       "primaryAction": "the current task's action ([Check task] / [Next task] / [Finish lab]).",
       "entryPath": "LAB-03, LES-01.7 sim card ([Expand], the same WebView, keeps state), HOME-05 search → LAB-06 (readings), LAB-05 (fallback), LAB-07 (complete), LAB-18 (info), AI-02 Tutor chat sheet, back to LAB-03 or the same lesson card with the task results.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7091,8 +6830,6 @@
       ],
       "primaryAction": "[Continue] (or [Try again]).",
       "entryPath": "LAB-03 (offline, not cached), LAB-04 (timeout, crash, unsupported, \"Show me without the lab\"), LAB-08 and LAB-10 (GL failure) → back to the lesson card in LES-01 or LAB-03, LAB-04 (Try again), LRN-12 Video lesson ([Watch it instead]).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7148,8 +6885,6 @@
       ],
       "primaryAction": "review the readings table.",
       "entryPath": "LAB-04 (Readings link) → back to LAB-04.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7204,8 +6939,6 @@
       ],
       "primaryAction": "[Continue] (back to the lesson) or [Done].",
       "entryPath": "LAB-04 (sim `complete` or all tasks done) → LES-01 (next card), LAB-01, LAB-03 (next lab), MEM-19 (\"Make it stick\" for the key idea), AI-02.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7256,8 +6989,6 @@
       ],
       "primaryAction": "rotate the model (drag) and tap pins.",
       "entryPath": "LES-01.8 3D card ([Explore in 3D], with the card's `labels[]` as pins and its `exploded_view`), LAB-03, LAB-14 ([3D atom]), AI-02 (a model in an answer) → LAB-09 (part), LAB-12 (view settings), LAB-18 (info), LAB-05 (GL failure), back to the same lesson card with the parts viewed (flow §6.9).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7314,8 +7045,6 @@
       ],
       "primaryAction": "read, then [Next part].",
       "entryPath": "LAB-08 (pin or parts list) → LAB-08 (next or previous part), MEM-09 (\"Make a card from this\", Phase 1 nice-to-have), AI-02.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7366,8 +7095,6 @@
       ],
       "primaryAction": "look around (move the phone or drag) and tap hotspots.",
       "entryPath": "LES-01.9 360° card ([Look around], with the card's `hotspots[]`; returns the hotspots found to the card, flow §6.9), LAB-03, MEM-14 / MEM-17 (360° palaces) → LAB-11 (hotspot), LAB-12 (comfort), LAB-18, LAB-05 (GL failure), MEM-13 (\"Use this place as a memory palace\", P2), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7424,8 +7151,6 @@
       ],
       "primaryAction": "read, then [Next hotspot].",
       "entryPath": "LAB-10 → LAB-10 (next hotspot, view turns), AI-02, MEM-09 (make a card, optional).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7479,8 +7204,6 @@
       ],
       "primaryAction": "change a setting (applies at once).",
       "entryPath": "LAB-08 and LAB-10 overflow, the dizzy tip → back. SET-09 Accessibility (reduced motion).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7531,8 +7254,6 @@
       ],
       "primaryAction": "tap an element.",
       "entryPath": "LAB-01 (Tools), LES-01 (chemistry cards linking an element), HOME-05 search, ME-11 Card album → LAB-14, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7584,8 +7305,6 @@
       ],
       "primaryAction": "read; secondary [3D atom].",
       "entryPath": "LAB-13, HOME-05 search, LES-01 → LAB-08 (3D atom), MEM-21 and MEM-19 (group mnemonic), ME-11 Card album ([Collect card]), AI-02, back (swipe left and right for neighbours).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7643,8 +7362,6 @@
       ],
       "primaryAction": "open an experiment.",
       "entryPath": "LAB-01 (Tools), LES-01.18 experiment card, LRN-02 Chapter, HOME-05 search → LAB-16, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7699,8 +7416,6 @@
       ],
       "primaryAction": "[Start] (after the safety check), then [I did it!].",
       "entryPath": "LAB-15, LES-01.18 experiment card, HOME-05 search → LAB-17 (safety check), MEM-19 (make it stick), AI-02, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7756,8 +7471,6 @@
       ],
       "primaryAction": "[We're ready].",
       "entryPath": "LAB-16 ([Start]) → LAB-16 (steps unlocked), back (cancel).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7811,8 +7524,6 @@
       ],
       "primaryAction": "read; [Report a problem].",
       "entryPath": "LAB-03, LAB-04, LAB-08, LAB-10 ([ⓘ]) → SET-24 Report content, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7869,8 +7580,6 @@
       ],
       "primaryAction": "type a value and read the result.",
       "entryPath": "LAB-01 (Tools), LRN-09 Library (formula vault), HOME-05 search → back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7923,8 +7632,6 @@
       ],
       "primaryAction": "find a constant.",
       "entryPath": "LAB-01 (Tools), LRN-09 Library (formula vault), HOME-05 search → LRN-09 (add to formula vault), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -7979,8 +7686,6 @@
       ],
       "primaryAction": "start the top suggested practice (resume a mock, play today's challenge, or drill a weak spot, in that order of precedence).",
       "entryPath": "Tab bar Practice, web sidebar, deep link `smriti.app/practice`, ME-01 stats, HOME-05 search → MOCK-14 (resume card), PRC-11, PRC-12, PRC-02, PRC-03, PRC-07, MOCK-01, PRC-14, PRC-16, MOCK-02 (suggested mock), PRC-17, HOME-04 exam switcher sheet, AI-01 / AI-02 tutor (floating button), AI-16 photo capture or AI-07 Pro teaser (\"Snap a doubt\" row), PAY-01 paywall (Pro link, trigger `practice_limit`), SET-13 parent gate (under-13 [Ask a grown-up]).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8037,8 +7742,6 @@
       ],
       "primaryAction": "[Drill all top {n}] (a mixed drill over the listed concepts).",
       "entryPath": "PRC-01, HOME-01 weak-area card, PRC-14, MEM-25 metacognitive dashboard, MEM-26 \"Sure but wrong\" list → PRC-03 (prefilled with a concept list), LRN-03 topic card (via \"Open lesson\"), MEM-03 review session (via \"Review cards\"), back. The NTF-01 `weak_area` push deep-links to the review queue (`/review?topic`), not here.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/review?topic"
       ],
@@ -8092,8 +7795,6 @@
       ],
       "primaryAction": "[Start drill].",
       "entryPath": "PRC-01, PRC-02, PRC-06 (\"Drill again\"), PRC-15, LRN-03 topic card, LRN-06 chapter test entry sheet (chapter mode), LES-08 lesson complete, AI-02 tutor `start_practice`, AI-19 \"Similar questions\", MEM-26 [Practise these], HOME-02 plan item, MOCK-19 Fix next → PRC-04, PRC-17 (if the cap is already reached, dismissible), close.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8145,8 +7846,6 @@
       ],
       "primaryAction": "[Check].",
       "entryPath": "PRC-03, PRC-09, PRC-10, HOME-05 search (opens a PYQ at that question), PRC-05 (after each answer), PRC-06 (end), AI-02 tutor chat sheet (after Check), SET-24 report content, exit sheet → back to where the drill started.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8200,8 +7899,6 @@
       ],
       "primaryAction": "[Next].",
       "entryPath": "PRC-04 (after Check), PRC-06 rows, PRC-12 \"See solution\", PRC-09 rows → PRC-04 (next), AI-02 tutor chat sheet ([Ask why], `context_ref = question:{question_id}`), LRN-03 topic card (\"Learn this topic\"), \"Add to my cards\" (adds to the student's deck in MEM-07, with a toast), SET-24 report content, PRC-18 (citation). MOCK-22 has its own layout and uses [Ask tutor].",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8257,8 +7954,6 @@
       ],
       "primaryAction": "the first \"Next step\" button.",
       "entryPath": "PRC-04 → PRC-03 (\"Drill again\"), PRC-05 (question rows), MEM-03 review session, LRN-03 topic card, LRN-02 chapter (chapter-test variant), PRC-01 (Done) or back to where the session began.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8310,8 +8005,6 @@
       ],
       "primaryAction": "open a chapter (topic view) or a paper (paper view).",
       "entryPath": "PRC-01 tile, deep link `smriti.app/pyq`, Astro PYQ pages → PRC-09, PRC-10, PRC-08, PRC-18, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8364,8 +8057,6 @@
       ],
       "primaryAction": "[Show {n} questions].",
       "entryPath": "PRC-07, PRC-09 → back to the caller with filters applied.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8416,8 +8107,6 @@
       ],
       "primaryAction": "[Practise all {n}].",
       "entryPath": "PRC-07 (topic view), LRN-02 chapter \"PYQs\" → PRC-04 (context `pyq`), PRC-08, PRC-18, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8470,8 +8159,6 @@
       ],
       "primaryAction": "[Take as a timed mock].",
       "entryPath": "PRC-07 (paper view), deep link `smriti.app/pyq/{paperId}`, Astro paper pages, ENT-06 shared link landing → MOCK-04 (timed mock), PRC-04 (question by question), PRC-18 (source), MOCK-19 (past attempt report), PAY-01 paywall (Pro chip on a timed paper, trigger `mock_limit`), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8524,8 +8211,6 @@
       ],
       "primaryAction": "[Start] then [Submit].",
       "entryPath": "PRC-01, HOME-01, HOME-02, NTF-01 `challenge_ready` (folded into the daily reminder for minors), home-screen widget (Phase 2), deep link `smriti.app/challenge` → PRC-12, PRC-03 (offline alternative), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8578,8 +8263,6 @@
       ],
       "primaryAction": "[See solution] when wrong, [Share] when right.",
       "entryPath": "PRC-11, PRC-01 card → PRC-05 (solution), PRC-13 (share), AUTH-01 soft sheet (guest link, reason `leaderboard`), AUTH-18 guardian consent (teen \"Ask a parent\"), SET-13 parent gate (under-13 \"Ask a grown-up\"), SOC-04 add friends (Friends tab empty, Phase 2), SOC-07 friend profile (tap a friend row, Phase 2), PRC-01 (Done).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8632,8 +8315,6 @@
       ],
       "primaryAction": "[Share].",
       "entryPath": "PRC-12 → OS share sheet (mobile), Web Share API or [Download image] (web), back to PRC-12.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8684,8 +8365,6 @@
       ],
       "primaryAction": "tap a card to drill into it; the readiness card's [Practise weak spots].",
       "entryPath": "PRC-01 tile, ME-01 stats, MOCK-19 (\"See all analytics\") → PRC-15 (subject), PRC-02 (weak spots), PRC-03 (drill from a chapter dot), MEM-25 metacognitive dashboard (calibration card), MOCK-25 (trend card), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8737,8 +8416,6 @@
       ],
       "primaryAction": "[Drill] on the weakest chapter.",
       "entryPath": "PRC-14 subject row → PRC-03 (chapter or concept prefilled), LRN-02 chapter, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8790,8 +8467,6 @@
       ],
       "primaryAction": "open a session.",
       "entryPath": "PRC-01 \"See all\" → PRC-06 (past session summary, read-only), MOCK-19 (mock rows), PRC-12 (challenge rows), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8844,8 +8519,6 @@
       ],
       "primaryAction": "the free alternative ([Do my reviews] or [Start the next lesson]); [Try Pro for ₹1] sits beside it.",
       "entryPath": "PRC-01 limit meter, PRC-03 \"Why?\" link (daily question count used), MOCK-01 / MOCK-02 (weekly sectional mock used, locked mock), MOCK-19 (locked report section), PRC-10 → PAY-01 paywall (trigger `practice_limit`, `mock_limit` or `analytics_lock`, then back to the exact place), SET-13 parent gate (under 13), MEM-03 review session, LRN-02 (next lesson), close (back to where the student was).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8898,8 +8571,6 @@
       ],
       "primaryAction": "[Open official source].",
       "entryPath": "Citation chip on PRC-04, PRC-05, PRC-09, PRC-10, MOCK-22 → in-app browser (official URL), PRC-10 (\"See the whole paper\"), close.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -8950,8 +8621,6 @@
       ],
       "primaryAction": "open the recommended mock.",
       "entryPath": "PRC-01 tile, HOME-02 plan, LRN-06 chapter test entry sheet (timed chapter mock), deep link `smriti.app/mock/{mockId}` (via MOCK-02) → MOCK-02, MOCK-03 (live, Phase 3), MOCK-26 (custom, Phase 2), MOCK-25 (history), MOCK-19 (a past report), MOCK-14 (resume card), PRC-17 (dismissible), PAY-01 paywall (Pro chip tapped, trigger `mock_limit`), SET-13 parent gate (under 13), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9005,8 +8674,6 @@
       ],
       "primaryAction": "[Start mock].",
       "entryPath": "MOCK-01, deep link `smriti.app/mock/{mockId}`, ENT-06 shared link landing, HOME-02 plan, LRN-06 chapter test entry sheet, PRC-01 suggested mock → MOCK-04, MOCK-19 (past attempt), MOCK-23 (compare), MOCK-14 (if in progress), PRC-17 / PAY-01 paywall (locked, trigger `mock_limit`), in-app browser (official instructions), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9059,8 +8726,6 @@
       ],
       "primaryAction": "[Register], later [Start now].",
       "entryPath": "MOCK-01 live strip, NTF-01 `mock_reminder` push, deep link → MOCK-04 (when the window is open), MOCK-24 (after results), PAY-01 paywall (free, trigger `mock_limit`), AUTH-02 (guest, via PAY-01), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9112,8 +8777,6 @@
       ],
       "primaryAction": "[Continue to instructions].",
       "entryPath": "MOCK-02, MOCK-03, PRC-10 → MOCK-05, MOCK-14 (another mock in progress), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9164,8 +8827,6 @@
       ],
       "primaryAction": "[Next].",
       "entryPath": "MOCK-04 → MOCK-06, back (to MOCK-04).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9216,8 +8877,6 @@
       ],
       "primaryAction": "[I am ready to begin].",
       "entryPath": "MOCK-05 → MOCK-07 or MOCK-08 (timer starts), back to MOCK-05.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9269,8 +8928,6 @@
       ],
       "primaryAction": "[Save & next].",
       "entryPath": "MOCK-06, MOCK-14 (resume) → MOCK-09, MOCK-10, MOCK-11, MOCK-12, MOCK-13 (section ends), MOCK-15 (back gesture or menu), MOCK-16 (Submit), MOCK-17 (time up).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9327,8 +8984,6 @@
       ],
       "primaryAction": "[Save & next].",
       "entryPath": "MOCK-06, MOCK-14 → MOCK-10 (floating), MOCK-11 (side panel), MOCK-12, MOCK-13, MOCK-15, MOCK-16, MOCK-17. The palette (MOCK-09) is part of this screen.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9379,8 +9034,6 @@
       ],
       "primaryAction": "tap a question cell.",
       "entryPath": "MOCK-07 palette button (sheet), part of MOCK-08 (fixed panel) → the chosen question in MOCK-07 / MOCK-08, MOCK-16 (Submit at the bottom of the sheet).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9432,8 +9085,6 @@
       ],
       "primaryAction": "calculate, then close.",
       "entryPath": "MOCK-07 / MOCK-08 question header or top bar (only when `blueprint.calculator` is `basic` or `scientific`) → back to the same question.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9484,8 +9135,6 @@
       ],
       "primaryAction": "draw or type, then close.",
       "entryPath": "MOCK-07 / MOCK-08 rough-work tool → back to the question. Later shown in MOCK-22 on the same device.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9536,8 +9185,6 @@
       ],
       "primaryAction": "jump to a question.",
       "entryPath": "MOCK-07 menu, MOCK-08 top bar → the chosen question, close.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9589,8 +9236,6 @@
       ],
       "primaryAction": "none needed; it continues on its own.",
       "entryPath": "MOCK-07 / MOCK-08 when a sectional timer reaches zero (locked or timed navigation) or the student submits a section early (if the blueprint allows) → the next section's first question; MOCK-17 after the last section.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9641,8 +9286,6 @@
       ],
       "primaryAction": "[Resume].",
       "entryPath": "MOCK-07 / MOCK-08 menu Pause (practice policy), app returning from background (practice policy), ENT-01 splash after a crash or kill, PRC-01 / MOCK-01 resume card, another device's takeover → MOCK-07 / MOCK-08 at the last question, MOCK-17 (deadline passed under strict or live), MOCK-15 (Leave).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9695,8 +9338,6 @@
       ],
       "primaryAction": "[Keep going].",
       "entryPath": "Android back, iOS swipe-back (disabled in the runner, so only the menu), MOCK-07 / MOCK-08 menu, MOCK-14 → back to the runner, MOCK-01 (leave and keep for later, practice policy), MOCK-16 (submit now), discard → MOCK-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9750,8 +9391,6 @@
       ],
       "primaryAction": "[Submit].",
       "entryPath": "MOCK-07 / MOCK-08 Submit, MOCK-09 Submit, MOCK-15 Submit now → MOCK-18, back to the runner ([Go back]).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9803,8 +9442,6 @@
       ],
       "primaryAction": "[See my report].",
       "entryPath": "MOCK-07 / MOCK-08 at zero, MOCK-13 after the last section, MOCK-14 when a strict or live deadline passed while away → MOCK-18.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9855,8 +9492,6 @@
       ],
       "primaryAction": "wait, then open the report automatically.",
       "entryPath": "MOCK-16, MOCK-17 → MOCK-19 (when ready), MOCK-01 / PRC-01 ([Done] while offline), local notification \"Your mock report is ready\" → MOCK-19 (NTF-01 `report_ready`, a local exam alert that the student caused, outside the daily reminder volume of R34).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9908,8 +9543,6 @@
       ],
       "primaryAction": "[Fix next] (start the drill for the top lost concepts).",
       "entryPath": "MOCK-18, MOCK-25, MOCK-02, PRC-10, PRC-01 recent, report-ready local notification (NTF-01 `report_ready`) → MOCK-20, MOCK-21, MOCK-22, MOCK-23, MOCK-24 (Phase 3), PRC-03 (Fix next), PRC-14 (\"See all analytics\"), PRC-17 / PAY-01 paywall (locked sections, trigger `analytics_lock`), SET-13 (under 13), MEM-03 review session (cards added to the queue), SOC-15 duel setup (\"Challenge a friend\", Phase 2), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -9963,8 +9596,6 @@
       ],
       "primaryAction": "open a question from a bucket.",
       "entryPath": "MOCK-19 time tiles and strip → MOCK-22 (filtered), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10016,8 +9647,6 @@
       ],
       "primaryAction": "[Drill] on a weak chapter.",
       "entryPath": "MOCK-19 heat map and confidence card → PRC-03 (prefilled with `concepts[]`), MOCK-22 (filtered by chapter), MEM-25 metacognitive dashboard, MEM-26 \"Sure but wrong\" list, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10070,8 +9699,6 @@
       ],
       "primaryAction": "[Next] through the filtered list.",
       "entryPath": "MOCK-19, MOCK-20, MOCK-21, MOCK-25 → AI-02 tutor chat sheet ([Ask tutor], opened with `context_ref = question:{question_id}`), LRN-03 topic card (\"Learn this topic\"), \"Add to my cards\" (adds to the student's deck in MEM-07, with a toast), PRC-03 (\"Drill this concept\", `concepts[]`), PRC-18 (PYQ citation), SET-24 report content, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/v1/attempts/{id}/solutions"
       ],
@@ -10127,8 +9754,6 @@
       ],
       "primaryAction": "open an attempt's report.",
       "entryPath": "MOCK-19 \"Compare\", MOCK-02 \"Compare\", MOCK-25 → MOCK-19 (a chosen attempt), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10179,8 +9804,6 @@
       ],
       "primaryAction": "find your own position.",
       "entryPath": "MOCK-19 (live), MOCK-03 (closed) → SOC-07 friend profile (Friends tab, consented users, Phase 2), AUTH-01 soft sheet (guest link, reason `leaderboard`), AUTH-18 guardian consent (teen), SET-13 (under 13), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10231,8 +9854,6 @@
       ],
       "primaryAction": "open a report.",
       "entryPath": "MOCK-01 \"See all\", ME-01 stats → MOCK-19, MOCK-23, MOCK-14 (in-progress row), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10284,8 +9905,6 @@
       ],
       "primaryAction": "[Create mock].",
       "entryPath": "MOCK-01 custom card, PRC-02 (\"Make a mock from these\") → MOCK-02 (the generated mock's detail), PAY-01 paywall (free, tapped, trigger `mock_limit`), SET-13 (under 13), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/v1/mocks/generate"
       ],
@@ -10339,8 +9958,6 @@
       ],
       "primaryAction": "Tap to open the tutor.",
       "entryPath": "Shown on the screens listed in the flow doc §A4 (LES-01 lesson player, LRN-03 topic card, LAB-04 sim player, MEM-03 review card back, PRC-05 solution sheet, MOCK-22 solutions review, LRN-11 storybook reader). Never in the PRC-04 drill runner or the MOCK-07/MOCK-08 mock runner (R24) → AI-02 (its little-learner variant when a parent turned the tutor on).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10391,8 +10008,6 @@
       ],
       "primaryAction": "Send a question.",
       "entryPath": "AI-01; LES-04 card menu [Ask {pet_name}]; LES-02 answer feedback [Ask {pet_name}]; LAB-04 [Ask tutor] (lab, task and sim state as context); MEM-03 review card back; PRC-05 solution sheet and PRC-07 PYQ [Ask why] (`context_ref = question:{id}`); MOCK-22 solutions review (`context_ref = question:{id}`, only after the mock is submitted); HOME-05 search with no results (the search text pre-fills the input, not sent); AI-15 [Continue in text]; AI-19 [Ask a follow-up] → AI-03, AI-04, AI-05, AI-06, AI-07, AI-08, AI-09, AI-10, AI-12/AI-13 (mic), AI-12/AI-16 (camera), AI-20, LRN-03 topic card (concept chips), PAY-01 paywall, back to the opening screen. Never opened from PRC-04 or MOCK-07/MOCK-08 while a question is live.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10449,8 +10064,6 @@
       ],
       "primaryAction": "Zoom and read the image.",
       "entryPath": "Tap an image in AI-02, AI-14 board or AI-19 → back to the source; AI-04 (save as flashcard with this image); SET-24 (report image).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10502,8 +10115,6 @@
       ],
       "primaryAction": "Tap \"Save as flashcard\" (it quick-saves).",
       "entryPath": "AI-02 action row, AI-03, AI-14 (voice: \"save that as a flashcard\"), AI-19, AI-20 → quick save to the \"From the tutor\" deck with a Toast (NTF-05). Toast [Edit] → MEM-09 Card editor, pre-filled (\"From your tutor chat\"). Toast [View deck] → MEM-08.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10555,8 +10166,6 @@
       ],
       "primaryAction": "Pick a reason and send.",
       "entryPath": "Thumbs down in AI-02, AI-19, AI-20, AI-21 → back to the source with a thank-you Toast. (The Report menu item opens SET-24 Report content, owned by me+money, which serves every content report in the app.)",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10607,8 +10216,6 @@
       ],
       "primaryAction": "[Try Pro for ₹1].",
       "entryPath": "AI-02 when `quota_exhausted` arrives, or on opening AI-02 with nothing left → PAY-01 paywall (`source = tutor_limit`; guests go through AUTH-02 hard login sheet before checkout, per APP_FLOW §3.7) → back to AI-02; or [Come back tomorrow] → stays in AI-02 with input disabled.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10659,8 +10266,6 @@
       ],
       "primaryAction": "[See Pro].",
       "entryPath": "Camera, mic, \"Draw it\" or Feynman for a free user aged 13 or over (AI-02, AI-21 mic, LRN-03 topic card, LES-08 \"Explain it back\", PRC-01 \"Snap a doubt\" row) → PAY-01 paywall (`source` = `tutor_voice`, `tutor_photo`, `tutor_feynman` or `tutor_image`; guests pass AUTH-02 first) → back to the source with the tool unlocked; or [Not now] → back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10712,8 +10317,6 @@
       ],
       "primaryAction": "Refusal: get back to studying. Crisis: call a helpline or talk to someone.",
       "entryPath": "AI-02, AI-14 (voice: the tutor speaks a short version and the card appears on screen), AI-21, AI-20 → back to the chat, the dialler (crisis), or \"Keep talking\" in a supportive mode in AI-02.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10767,8 +10370,6 @@
       ],
       "primaryAction": "Reopen a chat.",
       "entryPath": "AI-02 overflow \"Your chats\", AI-15 [View transcript], ME-01 \"Your chats\" row → AI-02 (reopened session, read-only for voice transcripts), AI-20 (saved story), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10820,8 +10421,6 @@
       ],
       "primaryAction": "Submit the explanation.",
       "entryPath": "AI-02 menu \"Teach it back\", LRN-03 topic card, LES-08 lesson complete \"Explain it back\", MEM-22 technique library (Feynman) → AI-11; AI-12 (mic permission); back. Free students reach AI-07 first.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10873,8 +10472,6 @@
       ],
       "primaryAction": "Work on a gap ([Learn this] or [Add gaps to review]).",
       "entryPath": "AI-10 → LES-01 at the card for a key point ([Learn this]), the review queue (gaps added as cards in the \"From the tutor\" deck, MEM-08), AI-10 [Try again], back to the entry screen [Done].",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10925,8 +10522,6 @@
       ],
       "primaryAction": "[Allow].",
       "entryPath": "First mic use (AI-02 mic for Pro, AI-10 Speak, AI-21 mic) or first camera use (AI-02 camera, PRC-01 \"Snap a doubt\") → OS permission prompt → AI-13 (mic) or AI-16 (camera); denied → [Open settings] or the fallback ([Use text instead] → AI-02, [Pick from gallery] → AI-17).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -10978,8 +10573,6 @@
       ],
       "primaryAction": "Wait (or cancel).",
       "entryPath": "AI-02 mic (Pro, permission granted), AI-12 → AI-14 (connected), error state → [Try again] or [Switch to text] → AI-02; [Cancel] → back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11031,8 +10624,6 @@
       ],
       "primaryAction": "Talk (the mic is live); [End] to finish.",
       "entryPath": "AI-13 → AI-15 (end, cap, network loss), AI-02 ([Switch to text]), AI-03 (tap a board image), AI-04 (toast [Edit]), AI-08 crisis card over this screen.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11085,8 +10676,6 @@
       ],
       "primaryAction": "[Back to {where_from}] (normal end) or [Continue in text] (dropped).",
       "entryPath": "AI-14 → back to the source screen, AI-02 (continue in text, with the transcript summary as context), AI-09 transcript view.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11138,8 +10727,6 @@
       ],
       "primaryAction": "Tap the shutter.",
       "entryPath": "AI-02 camera, PRC-01 \"Snap a doubt\" row, AI-12 → AI-17; gallery → AI-17; close → back. Not available to under-13s (the PRC-01 row is hidden) or to teens without the `uploads` scope (AUTH-18 first).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11190,8 +10777,6 @@
       ],
       "primaryAction": "[Use photo].",
       "entryPath": "AI-16, gallery → AI-18; [Retake] → AI-16.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11242,8 +10827,6 @@
       ],
       "primaryAction": "[Solve this].",
       "entryPath": "AI-17 → AI-19; [Edit] stays here; [Retake] → AI-16; error → AI-16.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11294,8 +10877,6 @@
       ],
       "primaryAction": "Reveal the next step (or the hint).",
       "entryPath": "AI-18 → LRN-03 topic card (concept chip), PRC-03 drill setup pre-filled with a fixed set (`question_ids[]` from the tutor, scope row \"Similar questions ({n})\"), AI-04, AI-02 ([Ask a follow-up]), AI-03, AI-05 (thumbs down), SET-24 (Report), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11348,8 +10929,6 @@
       ],
       "primaryAction": "Read through the pages.",
       "entryPath": "LRN-03 topic card, LES-04 card menu \"Explain as a story\" (the current card is the context), AI-02 chip \"Make it a story\", AI-09 (saved story) → AI-04, AI-05 (thumbs down), SET-24 (Report), PRC-03 drill on the concept (quick question at the end), back to the source card.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11402,8 +10981,6 @@
       ],
       "primaryAction": "Send a reply (tap a suggested reply).",
       "entryPath": "LES-01.16 role-play entry card: tapping a suggested reply, the mic or [Start chat] starts the chat in place inside the lesson player, with the chosen reply as the first student message → summary card → LES-01 next card ([Continue lesson]); [Skip] → LES-01 next card; SET-24 (report a reply); AI-07 (mic, free user aged 13 or over); AI-08 (safety).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11457,8 +11034,6 @@
       ],
       "primaryAction": "Open the league (or, with no friends yet, [Add friends]).",
       "entryPath": "Bottom tab \"Friends\" (students aged 10 and over who pass the gate), NTF-01 pushes and NTF-04 banners for social events → SOC-08, SOC-04, SOC-06, SOC-07, SOC-12, SOC-25, SOC-11, SOC-14, SOC-13, SOC-15, SOC-10, SOC-21, SOC-22. The tutor button is not shown on this tab (it is not a study screen, flow doc §A4).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11513,8 +11088,6 @@
       ],
       "primaryAction": "Guest: [Continue with Google]. Teen: [Ask a parent]. Consent pending: [Show the QR again]. Under-13: [Ask a grown-up].",
       "entryPath": "Bottom tab \"Friends\", plus any social deep link or action when the gate fails (flow doc §B4) → AUTH-02 (guest, reason `social`; on iOS Apple sits under Google), AUTH-03 (age unknown), AUTH-18 (teen), AUTH-21 (pending: show the QR or link again), AUTH-19 (pending: do it on this phone), SET-13 then SET-17 (under-13 managed account), SOC-03 or SOC-01 once the gate passes. Little learners (class 1–5) have no Friends tab (R14). A social deep link opened in little-learner mode goes to ENT-07 \"Link not available\".",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11566,8 +11139,6 @@
       ],
       "primaryAction": "[Continue].",
       "entryPath": "First pass through the gate (after AUTH-02 and, for minors, AUTH-18 to AUTH-23 consent) → the screen the student was going to (SOC-01, SOC-04, a deep link target). Also from SET-11 privacy to change it (once every `handle_change_days`).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/v1/auth/linked"
       ],
@@ -11620,8 +11191,6 @@
       ],
       "primaryAction": "[Share link].",
       "entryPath": "SOC-01 header and empty state, SOC-02 after unlock, invite deep link (confirm variant) → OS share sheet, SOC-05, SOC-07 (found user), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11674,8 +11243,6 @@
       ],
       "primaryAction": "Show my QR (or scan).",
       "entryPath": "SOC-04 → SOC-04 confirm variant after a scan; camera permission pre-prompt (reuses the AI-12 camera variant with social copy) → back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11726,8 +11293,6 @@
       ],
       "primaryAction": "Respond to the top item.",
       "entryPath": "SOC-01 inbox button, NTF-01 pushes (`friend_request`, `friend_accepted`, `friend_cheer`, `duo_invite`, `duo_nudge`, `duel_challenge`) → SOC-07 (accept → profile), SOC-20 (duel), SOC-11 receiver variant (Duo invite), SOC-23 (block or report), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11781,8 +11346,6 @@
       ],
       "primaryAction": "[Challenge].",
       "entryPath": "SOC-01 avatars and activity, SOC-06, SOC-08 and SOC-10 rows (friends get the full profile; non-friends get the mini profile sheet), SOC-14 members, SOC-19 opponent card → SOC-15 (prefilled), SOC-22, SOC-11 (friend preselected), SOC-25 (an existing Duo with this friend), SOC-23, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11836,8 +11399,6 @@
       ],
       "primaryAction": "Earn XP (CTA [Start a lesson]) when in or near the demotion zone; otherwise read the standings.",
       "entryPath": "SOC-01 league card, NTF-01 `league_ending`, NTF-04 banner → SOC-07 (friend row), SOC-07 mini profile (others), SOC-24, SOC-09 (after rollover), HOME-01 ([Start a lesson]).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11888,8 +11449,6 @@
       ],
       "primaryAction": "[Continue].",
       "entryPath": "First app open after Sunday rollover (any tab except a runner, shown once as a sheet), NTF-01 `league_promoted` or `league_result` (new template for stayed and demoted, see the flow doc §B15) → SOC-08 (new week), share sheet.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11940,8 +11499,6 @@
       ],
       "primaryAction": "Switch scope and read the board.",
       "entryPath": "SOC-01 link, SOC-14 → SOC-07 (friends), SOC-07 mini profile, ME-02 edit profile to pick a school or city (ME-02 has the optional School or coaching and City fields), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -11992,8 +11549,6 @@
       ],
       "primaryAction": "[Send invites] (or [Accept]).",
       "entryPath": "SOC-07 [Start a Duo] (friend preselected), SOC-12 [Add a Duo], SOC-01 Duos row \"Start a Duo\", SOC-06 Duo invite, NTF-01 `duo_invite` (new template, see the flow doc §B15) → SOC-25 (on accept, the new pair), SOC-12, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12045,8 +11600,6 @@
       ],
       "primaryAction": "Open a Duo (or [Start a Duo] when there is none).",
       "entryPath": "SOC-01 Duos row, NTF-01 `duo_nudge` → SOC-25 (one pair), SOC-11 ([Add a Duo]), SOC-22 (cheer), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12099,8 +11652,6 @@
       ],
       "primaryAction": "[Nudge {name}] when they haven't studied today. Otherwise it is a status view with no main action.",
       "entryPath": "SOC-12 card, SOC-11 (just accepted), SOC-07 \"Duo\" row, NTF-01 `duo_nudge` → SOC-22 (cheer), SOC-07 (profile), SOC-12, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12153,8 +11704,6 @@
       ],
       "primaryAction": "[Create] (or [Join]).",
       "entryPath": "SOC-01 squads [Create] or [Join], squad deep link → SOC-14, share sheet (invite), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12206,8 +11755,6 @@
       ],
       "primaryAction": "Contribute to the squad quest ([Start a lesson]).",
       "entryPath": "SOC-01 squad rows, SOC-13, NTF-01 `squad_quest_done` (new template, flow doc §B15) → SOC-07, SOC-07 mini profile, SOC-10 (squad scope), SOC-22 (cheer the squad), group mock (Phase 3, TODO(PRACTICE): no squad mock lobby screen exists in practice yet), share sheet (invite), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12260,8 +11807,6 @@
       ],
       "primaryAction": "[Start duel].",
       "entryPath": "SOC-01 [Duel], SOC-07 [Challenge] (friend preselected), LES-08 lesson complete or MOCK-19 mock report \"Challenge a friend\" (subject preselected; both hidden without the `social` scope), SOC-19 [New opponent] → SOC-16, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12312,8 +11857,6 @@
       ],
       "primaryAction": "Wait (or [Cancel]).",
       "entryPath": "SOC-15 → SOC-17 (accepted or matched), async challenge sent → SOC-01 with a Toast, [Practise solo] → SOC-17 solo variant then SOC-18 solo variant (the same question set, no opponent, not ranked, A31), SOC-15 (challenge a friend instead), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12364,8 +11907,6 @@
       ],
       "primaryAction": "None (automatic).",
       "entryPath": "SOC-16, SOC-20 [Play now], SOC-19 [Rematch] → SOC-18.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12416,8 +11957,6 @@
       ],
       "primaryAction": "Tap an option.",
       "entryPath": "SOC-17 → SOC-19; [Leave] (confirm) → SOC-19 (\"You left\" variant). No tutor button here, and no in-app banners.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/v1/duels/{id}/answers"
       ],
@@ -12470,8 +12009,6 @@
       ],
       "primaryAction": "[Rematch].",
       "entryPath": "SOC-18, async challenge finished (NTF-01 `duel_result`, new template) → SOC-17 (rematch accepted), SOC-15 ([New opponent]), AI-02 (\"Ask tutor why\" for a question, after the duel, with `context_ref = question:{id}`), SOC-07 mini profile (opponent card), SOC-23 (report), SOC-01 ([Done]).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12525,8 +12062,6 @@
       ],
       "primaryAction": "[Play now].",
       "entryPath": "NTF-04 in-app banner (top, over any screen except MOCK-07/MOCK-08, PRC-04, SOC-18 and AI-14), NTF-01 `duel_challenge` push, SOC-06, `smriti.app/duel/{code}` (signed-out or new users land on ENT-06 duel variant first, then AUTH-02) → SOC-17 (live accept), a short async start screen that leads to SOC-17 (async), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12579,8 +12114,6 @@
       ],
       "primaryAction": "List: open a deck preview. Preview: [Add a copy].",
       "entryPath": "MEM-07 footer \"Find shared decks\", SOC-01 \"Shared decks\" link row, SOC-07 (a friend's shared decks), and the deep link `smriti.app/deck/{code}`, which opens the preview directly (R41; signed-out or new users see ENT-06 first) → preview → [Add a copy] → MEM-08 (the student's own copy) (R41); MEM-07 ([Share one of yours], which picks a deck and then opens MEM-11); SOC-23 (report a deck, R39); back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12634,8 +12167,6 @@
       ],
       "primaryAction": "Tap a message to send it.",
       "entryPath": "SOC-07 [Cheer], SOC-25 [Cheer] and [Nudge] (the nudge set, A34), SOC-14 [Cheer the squad], SOC-06 [Cheer back] → back with a Toast. The recipient gets NTF-01 `friend_cheer` or `duo_nudge` and an SOC-06 inbox row.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12686,8 +12217,6 @@
       ],
       "primaryAction": "[Send report] (or [Block]). Other content (tutor answers, images, community mnemonics) is reported through SET-24, the shared content report sheet (R39).",
       "entryPath": "Overflow menus in SOC-06, SOC-07, SOC-08 rows (long press), SOC-14 members, SOC-25; the visible [Report] on SOC-07 mini profile and on the SOC-19 opponent card (A36); SOC-21 preview overflow \"Report deck\" (R39) → back with a Toast; SET-11 privacy (manage blocked users).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12739,8 +12268,6 @@
       ],
       "primaryAction": "[Got it].",
       "entryPath": "SOC-08 info button, SOC-01 league card long press and teen join card → back; SET-11 privacy (\"Turn it off in Privacy\" link); an XP rules page (TODO(ME): no XP rules screen exists in me-money yet).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12791,8 +12318,6 @@
       ],
       "primaryAction": "open the pet room (\"Visit {pet}\").",
       "entryPath": "Tab bar (Me), HOME-01 header name → ME-02, ME-04, ME-07, ME-10, ME-11, ME-14, ME-17, ME-20, ME-21, ME-22, MEM-01 (My memory), AI-09 (Your chats), PAY-01, PAY-12, PAY-15, SET-01, SET-13, AUTH-01 (from the AUTH-33 chip or the guest card), AUTH-25 (profile switch, shared phones).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12843,8 +12368,6 @@
       ],
       "primaryAction": "Save.",
       "entryPath": "ME-01 [Edit] → ME-01 (save or back), ME-03, ME-05 (avatar outfit).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12895,8 +12418,6 @@
       ],
       "primaryAction": "Save changes.",
       "entryPath": "ME-02, SET-10 → ME-02 / SET-10.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -12949,8 +12470,6 @@
       ],
       "primaryAction": "[Study together].",
       "entryPath": "ME-01, HOME-01 pet avatar, medium widget, `pet_misses_you` push → ME-05, ME-06, ME-07, ME-08, ME-17 (treats), MEM-03 or LES-01 (Study together).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13002,8 +12521,6 @@
       ],
       "primaryAction": "[Wear] / [Use].",
       "entryPath": "ME-04, ME-02 → ME-04, ME-18 (buy an unowned item), PAY-01 (source `me_card`, for Pro-only items when free).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13054,8 +12571,6 @@
       ],
       "primaryAction": "Save.",
       "entryPath": "ME-04 menu → ME-04.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13107,8 +12622,6 @@
       ],
       "primaryAction": "[Water it: start a lesson] when not yet watered today, otherwise none beyond browsing.",
       "entryPath": "ME-01, HOME-01 streak card, small widget, plant pushes → ME-08, ME-09, ME-10, LES-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13160,8 +12673,6 @@
       ],
       "primaryAction": "[Start today's lesson].",
       "entryPath": "ME-04 / ME-07 revival card, ENT-08 (opened by the NTF-07 trigger) → LES-01 or MEM-03, ME-16 on completion, back to the previous screen.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13214,8 +12725,6 @@
       ],
       "primaryAction": "none beyond viewing (back).",
       "entryPath": "ME-07 past plants → ME-07.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13266,8 +12775,6 @@
       ],
       "primaryAction": "[Plan a rest day].",
       "entryPath": "ME-01, HOME-01 streak pill, SET-10 → ME-17 (buy a freeze), back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13320,8 +12827,6 @@
       ],
       "primaryAction": "open a collection.",
       "entryPath": "ME-01 → ME-12.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13372,8 +12877,6 @@
       ],
       "primaryAction": "open a card.",
       "entryPath": "ME-11 → ME-13, LES-01 (from a locked card's \"Go to lesson\").",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13424,8 +12927,6 @@
       ],
       "primaryAction": "[Review this topic].",
       "entryPath": "ME-12 → LES-01 (topic), ME-12.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [],
@@ -13474,8 +12975,6 @@
       ],
       "primaryAction": "open a badge.",
       "entryPath": "ME-01 → ME-15.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13526,8 +13025,6 @@
       ],
       "primaryAction": "[Share] for earned badges (13 and up; the share card carries no personal data, ME-16), else close.",
       "entryPath": "ME-14, ME-16 → ME-14, system share sheet.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13578,8 +13075,6 @@
       ],
       "primaryAction": "[Nice!] (continue).",
       "entryPath": "any screen after a reward event, ME-20 claim, ME-07 stage-up, ME-08 completion → back to the same screen, ME-15 (badge \"See badge\").",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13634,8 +13129,6 @@
       ],
       "primaryAction": "pick an item (opens ME-18).",
       "entryPath": "ME-01, HOME-01 gem pill, ME-04 (treats), ME-10 (freeze), ME-05 → ME-18, ME-19, PAY-01 (Pro-only items when free).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13687,8 +13180,6 @@
       ],
       "primaryAction": "[Buy for {n} gems].",
       "entryPath": "ME-17, ME-05 → ME-17 or ME-05 (with the item selected), ME-16 (none; a toast instead).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13740,8 +13231,6 @@
       ],
       "primaryAction": "none (read).",
       "entryPath": "ME-17 balance pill → ME-17.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [],
@@ -13790,8 +13279,6 @@
       ],
       "primaryAction": "[Claim] on a finished quest, else [Start a lesson].",
       "entryPath": "ME-01, HOME-01, quest toasts → ME-16, LES-01, MEM-03.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13843,8 +13330,6 @@
       ],
       "primaryAction": "Pro: [Download a subject]; free: [See Pro for downloads].",
       "entryPath": "ME-01, SET-01, `storage_low` banner, topic and chapter screens (Download buttons, learn agent; a free student sees LRN-05 first, which offers \"Save when online\") → LRN-05 then PAY-01 (source `offline_download`), topic screens, LAB-01 (a cached lab).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13899,8 +13384,6 @@
       ],
       "primaryAction": "[Make my book].",
       "entryPath": "ME-01, chapter and topic menus (learn agent) → ME-23, PAY-01 (source `pdf_export`).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -13952,8 +13435,6 @@
       ],
       "primaryAction": "[Open] on a ready book.",
       "entryPath": "ME-22, `export_ready` push, email link → system PDF viewer or share sheet, ME-22 (Make again).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -14006,8 +13487,6 @@
       ],
       "primaryAction": "open a group.",
       "entryPath": "ME-01 gear, web sidebar → SET-02, PAY-12, PAY-01 (source `settings`), SET-10, ME-03, ME-21, SET-03, SET-06, SET-07, SET-08, SET-09, NTF-11, SET-11, SET-13, SET-21, SET-23, SET-25, AUTH-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -14058,8 +13537,6 @@
       ],
       "primaryAction": "none primary; the rows are actions.",
       "entryPath": "SET-01 → AUTH-12 (sign out, switch account, guest erase), AUTH-11 (add Google or Apple), AUTH-13, AUTH-01 (guest), SET-11 (guardian row), PAY-12.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [],
@@ -14108,8 +13585,6 @@
       ],
       "primaryAction": "toggle a type.",
       "entryPath": "SET-01, email footer link, NTF-04 `notifications_off` banner → SET-04, SET-05, NTF-03, NTF-02 (web).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/v1/notification-prefs"
       ],
@@ -14162,8 +13637,6 @@
       ],
       "primaryAction": "[Save].",
       "entryPath": "SET-03, ONB reminder step reuse → SET-03.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -14214,8 +13687,6 @@
       ],
       "primaryAction": "[Save].",
       "entryPath": "SET-03 → SET-03.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -14266,8 +13737,6 @@
       ],
       "primaryAction": "pick a language.",
       "entryPath": "SET-01 → SET-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -14318,8 +13787,6 @@
       ],
       "primaryAction": "pick a mode.",
       "entryPath": "SET-01 → SET-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -14370,8 +13837,6 @@
       ],
       "primaryAction": "toggle.",
       "entryPath": "SET-01 → SET-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -14422,8 +13887,6 @@
       ],
       "primaryAction": "toggle.",
       "entryPath": "SET-01 → SET-01, system text-size settings (link).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -14474,8 +13937,6 @@
       ],
       "primaryAction": "pick a daily goal.",
       "entryPath": "SET-01 → ME-10 (rest days), ME-03, MEM-28 (focus timer setup).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -14526,8 +13987,6 @@
       ],
       "primaryAction": "[Request a copy of my data].",
       "entryPath": "SET-01, SET-02 guardian row → SET-12, AUTH-18, AUTH-13, the privacy policy and terms (in-app web view).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/v1/guardian/consents/{id}/scopes/{scope}"
       ],
@@ -14583,8 +14042,6 @@
       ],
       "primaryAction": "[Request a copy] then [Download].",
       "entryPath": "SET-11, `data_export_ready` push and email → system download.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -14636,8 +14093,6 @@
       ],
       "primaryAction": "[I'm a parent: continue].",
       "entryPath": "SET-01, ME-01 \"For grown-ups\", locked rows, PAY-01 gate for little learners, `smriti.app/parent` → AUTH-24, SET-14, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -14688,8 +14143,6 @@
       ],
       "primaryAction": "open a child's weekly report.",
       "entryPath": "SET-13, the parent's own Me tab, `parent_*` pushes, the weekly email → SET-15, SET-16, SET-17, SET-18, PAY-17, AUTH-25, AUTH-28, AUTH-13 (delete a child).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -14741,8 +14194,6 @@
       ],
       "primaryAction": "none required; [Share with my child] (a cheer) is optional.",
       "entryPath": "SET-14, weekly email, `parent_weekly_report` push → SET-14.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -14793,8 +14244,6 @@
       ],
       "primaryAction": "[Save].",
       "entryPath": "SET-14 → SET-14.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -14845,8 +14294,6 @@
       ],
       "primaryAction": "grant or withdraw a consent.",
       "entryPath": "SET-14, `parent_consent_needed` push → AUTH-20 (review and agree), SET-14.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/v1/guardian/consents/{id}/scopes/{scope}"
       ],
@@ -14900,8 +14347,6 @@
       ],
       "primaryAction": "pick the kind of child account.",
       "entryPath": "SET-14 → AUTH-26 (create a managed child) or AUTH-27 (link a teen, who scans the QR from their own phone), SET-14.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [],
@@ -14950,8 +14395,6 @@
       ],
       "primaryAction": "[OK, see you tomorrow].",
       "entryPath": "any screen when the limit or allowed hours end (after the current card or mock section) → app closes to Home in a locked state, SET-13 (parent override), back to Home after approval.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -15003,8 +14446,6 @@
       ],
       "primaryAction": "Open AUTH-25 Who's learning?",
       "entryPath": "Retired alias → AUTH-25 (/contract/auth-25)",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": {
         "target": "AUTH-25",
@@ -15057,8 +14498,6 @@
       ],
       "primaryAction": "search or open a topic.",
       "entryPath": "SET-01, PAY-12, PAY-15, error states → SET-22, SET-23.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -15109,8 +14548,6 @@
       ],
       "primaryAction": "[This helped] or follow the article's action button.",
       "entryPath": "SET-21, deep links from errors → the screen the article points to (for example PAY-12), SET-23.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -15161,8 +14598,6 @@
       ],
       "primaryAction": "[Send].",
       "entryPath": "SET-01, SET-21, SET-22, PAY-11, error screens → toast and back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -15213,8 +14648,6 @@
       ],
       "primaryAction": "[Send report].",
       "entryPath": "the card menu in LES-04 (lesson cards and questions, with `question_id` from practice), the ⋯ menu on review cards (MEM-03), mock solutions (MOCK-22), album cards (ME-13), community mnemonics (MEM-21), system cards and labs (LAB-03, LAB-04), the Report item on tutor answers, images, story pages and role-play replies (AI-02, AI-03, AI-05, AI-20, AI-21) → back to the same card with a toast. Shared decks and people go to SOC-23 instead.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -15265,8 +14698,6 @@
       ],
       "primaryAction": "open a document.",
       "entryPath": "SET-01 → in-app web views (Terms, Privacy), licence list, asset credits list, the store review prompt.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [],
@@ -15315,8 +14746,6 @@
       ],
       "primaryAction": "[Start for ₹1] (or [Get Pro] when the ₹1 offer isn't available).",
       "entryPath": "never during onboarding (research A38, X4). Any Pro gate (source table in the flow doc §5.2), PAY-19, ME-01, SET-01, `smriti.app/pro` → PAY-02, PAY-03, PAY-04, PAY-05, PAY-06, PAY-14, AUTH-02 (guest, hard login, reason `start_trial`), `return_to` (\"Maybe later\").",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -15369,8 +14798,6 @@
       ],
       "primaryAction": "[Start for ₹1] (or [Get Pro]).",
       "entryPath": "PAY-01 → PAY-01 (back), PAY-03/04/05/06 (CTA).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -15421,8 +14848,6 @@
       ],
       "primaryAction": "[Yes, a parent is here].",
       "entryPath": "PAY-01 CTA (13–17), PAY-19 (13–17) → PAY-04 / PAY-05 / PAY-06 (with a parent banner), PAY-17 (Send to my parent, web or flag on), PAY-01 (Not now).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -15473,8 +14898,6 @@
       ],
       "primaryAction": "the student confirms in Google's sheet.",
       "entryPath": "PAY-01, PAY-03, PAY-17 → PAY-09 (success), PAY-10 (pending), PAY-11 (error), PAY-01 (user cancelled).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -15526,8 +14949,6 @@
       ],
       "primaryAction": "the student confirms in Apple's sheet.",
       "entryPath": "PAY-01, PAY-03, PAY-17 → PAY-09, PAY-10 (Ask to Buy), PAY-11, PAY-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -15579,8 +15000,6 @@
       ],
       "primaryAction": "[Continue to pay ₹1] (or [Continue to pay ₹99]).",
       "entryPath": "PAY-01 (web), PAY-03, PAY-17 → PAY-07, PAY-01 (back).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/v1/billing/razorpay/subscription"
       ],
@@ -15633,8 +15052,6 @@
       ],
       "primaryAction": "the student approves in their UPI app (or pays by card or netbanking).",
       "entryPath": "PAY-06 → PAY-08 (handler returned), PAY-11 (failed or timed out), PAY-06 (closed).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -15685,8 +15102,6 @@
       ],
       "primaryAction": "wait (no action needed); after 10 s, [Check again].",
       "entryPath": "PAY-07 handler, return from the UPI app → PAY-09 (active), PAY-10 (no confirmation after 60 s), PAY-11 (failed).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -15737,8 +15152,6 @@
       ],
       "primaryAction": "[Continue] (to `return_to`).",
       "entryPath": "PAY-04/05/08, `pro_activated` push, app open after a background confirmation → `return_to` (the unlocked item), ME-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -15789,8 +15202,6 @@
       ],
       "primaryAction": "[Back to learning].",
       "entryPath": "PAY-04 (pending), PAY-05 (Ask to Buy), PAY-08 (60 s), Me Pro card → `return_to`; later PAY-09 (by push or in-app) or `payment_not_completed` push → PAY-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -15841,8 +15252,6 @@
       ],
       "primaryAction": "[Try again].",
       "entryPath": "PAY-04/05/07/08/10 → PAY-01, PAY-06, PAY-07 (another UPI app), SET-23.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -15893,8 +15302,6 @@
       ],
       "primaryAction": "none primary; the most common action, [Cancel Pro], is always visible.",
       "entryPath": "ME-01, SET-01, `trial_ending` push, `/pro/manage` → PAY-13, PAY-14, PAY-15, PAY-16, PAY-01 (resubscribe), SET-21 (Pro and payments help), PAY-02.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/pro/manage"
       ],
@@ -15947,8 +15354,6 @@
       ],
       "primaryAction": "[Cancel Pro] (web) or [Go to Google Play] / [Go to the App Store].",
       "entryPath": "PAY-12, AUTH-14 (the subscription step of deleting an account) → PAY-12 (done or kept), the Play subscriptions page, Apple's manage-subscriptions sheet.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -16002,8 +15407,6 @@
       ],
       "primaryAction": "the restore runs on open; then [OK].",
       "entryPath": "PAY-01 link, PAY-12 → PAY-09 (restored), PAY-12, AUTH-12 (sign out, to switch accounts).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -16055,8 +15458,6 @@
       ],
       "primaryAction": "[Fix payment].",
       "entryPath": "`billing_issue` / `billing_on_hold` banners, `billing_issue` push, Pro gates during hold, PAY-12 → the store's payment-method page, Razorpay (new mandate via PAY-06), PAY-12, SET-23.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -16107,8 +15508,6 @@
       ],
       "primaryAction": "[OK].",
       "entryPath": "any buy attempt when Pro exists, `/pro` deep link while Pro, PAY-11 \"already\" → back, PAY-12.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/pro"
       ],
@@ -16159,8 +15558,6 @@
       ],
       "primaryAction": "[Continue to pay].",
       "entryPath": "SET-14 child card, PAY-03 \"Send to my parent\" link (web `smriti.app/pay/child/{token}`) → PAY-04 / PAY-05 / PAY-06 (on the child's account), PAY-09 variant (parent side: \"Done! {child} has Pro.\"), link expired state.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -16212,8 +15609,6 @@
       ],
       "primaryAction": "[Continue free].",
       "entryPath": "first open after expiry, refund or hold end → HOME-01, PAY-01 (Get Pro again).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -16264,8 +15659,6 @@
       ],
       "primaryAction": "[See Pro] (opens PAY-01 with the placement's trigger).",
       "entryPath": "placed in LES-08 (every 5th lesson for free students), AI-02 (\"{n} of {limit} free questions left today\"; at the limit AI-06 is shown instead), locked list rows, ME-21 → PAY-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -16317,8 +15710,6 @@
       ],
       "primaryAction": "tap opens the deep link.",
       "entryPath": "the rules engine and the local scheduler (flow doc §6) → the deep link in each row of the flow doc §6.3 table (`/review`, `/review?set=rescue`, `/home`, `/garden`, `/pet`, `/challenge`, `/mock/{id}`, `/mock/{id}/report`, `/focus`, `/duel/{code}`, SOC-06, SOC-08, SOC-09, SOC-14, SOC-19, SOC-20, SOC-25, `/pro/manage`, `/pro/fix`, `/books/{id}`, `/privacy/export/{id}`, `/parent`).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/review",
         "/review?set=rescue",
@@ -16388,8 +15779,6 @@
       ],
       "primaryAction": "[Allow reminders].",
       "entryPath": "SET-03 on web, and browsers where ONB-15 couldn't ask (iOS browsers without the installed web app, unsupported browsers). ONB-15 asks everyone else during onboarding → the browser's permission prompt, SET-03, back.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -16440,8 +15829,6 @@
       ],
       "primaryAction": "[Turn on] (system prompt) or [Open settings].",
       "entryPath": "SET-03 permission card, NTF-04 `notifications_off` banner, and the onboarding re-ask policy (after ONB-15 was declined: at most 2 more times, at value moments such as streak day 3 or the first finished review session, never twice within 7 days) → the system prompt or the OS app settings, SET-03.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -16492,8 +15879,6 @@
       ],
       "primaryAction": "the banner's action (for example [Fix]).",
       "entryPath": "shown on HOME-01, ME-01, ME-21, PAY-12 per the priority table in the flow doc §6.5 → PAY-15, PAY-10, NTF-03, ME-21.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -16546,8 +15931,6 @@
       ],
       "primaryAction": "optional single action.",
       "entryPath": "any screen → stays, or the toast's action target.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [],
@@ -16596,8 +15979,6 @@
       ],
       "primaryAction": "as ENT-08 ([Keep it going]).",
       "entryPath": "the nightly roll-up used a freeze, or `streak.incident_freeze` covered a day → on the next launch to Home, ENT's routing (onboarding flow doc §6.13: at most once a day, never on onboarding day, a deep link or MOCK-14 wins) opens ENT-08 freeze or incident variant → HOME-01, ME-10 ([See streak]).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -16648,8 +16029,6 @@
       ],
       "primaryAction": "as ENT-08 ([Water it now], [Start the revival quest]).",
       "entryPath": "first launch to Home after 2 or more missed days with no freeze, or a tap on `comeback_30` → ENT-08 → LES-01, ME-08 (revival quest, when the plant is wilted or resting), MEM-02 and ONB-06 `edit` (the 30+ day rows), HOME-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -16701,8 +16080,6 @@
       ],
       "primaryAction": "tap opens ME-07.",
       "entryPath": "home screen → `smriti.app/garden` (ME-07); in the evening state → `/review?set=rescue` (MEM-03).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/review?set=rescue",
         "/review?set=rescue"
@@ -16758,8 +16135,6 @@
       ],
       "primaryAction": "[Review] deep link.",
       "entryPath": "home screen → `/pet` (ME-04) on the pet, `/review` (MEM-03) on [Review], `/home` elsewhere.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/pet",
         "/review",
@@ -16817,8 +16192,6 @@
       ],
       "primaryAction": "tap a plan item.",
       "entryPath": "home screen → each item's deep link, header → `/plan` (HOME-02).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/plan"
       ],
@@ -16871,8 +16244,6 @@
       ],
       "primaryAction": "[Show me how].",
       "entryPath": "SET-01 \"Add a widget\", a one-time Home card after a 3-day streak (learn agent places it) → system widget picker (Android `requestPinAppWidget`), SET-01.",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [],
       "redirect": null,
       "analyticsEvents": [
@@ -16923,8 +16294,6 @@
       ],
       "primaryAction": "the one button in each email.",
       "entryPath": "worker sends → the deep link in each email (`/parent`, `/privacy/export/{id}`, `/books/{id}`, `/home`), the unsubscribe page (`/settings/notifications`).",
-      "entryRoutes": [],
-      "exitRoutes": [],
       "deepLinks": [
         "/parent",
         "/privacy/export/{id}",

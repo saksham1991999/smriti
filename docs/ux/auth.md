@@ -597,6 +597,7 @@ No name field, no school or city question, no pet sheet in either form.
 | Cancel | Cancel | रद्द करें |
 | Unsynced question | {n} lessons haven't saved yet. Stay signed in until they do? | {n} लेसन अभी सेव नहीं हुए हैं। जब तक सेव न हों, साइन इन रहें? |
 | Unsynced counts | {n} lessons and {m} reviews will save when you're online. Check the chip in Me: it says "Saved" when it's safe. | {n} लेसन और {m} रिव्यू ऑनलाइन होते ही सेव होंगे। 'मैं' टैब का चिप "सेव है" दिखाए, तब सब सुरक्षित है। |
+| Unsynced other | Some changes will save when you're online. Check the chip in Me: it says "Saved" when it's safe. | कुछ बदलाव ऑनलाइन होते ही सेव होंगे। 'मैं' टैब का चिप "सेव है" दिखाए, तब सब सुरक्षित है। |
 | Stay signed in | Stay signed in | साइन इन रहें |
 | Sign out anyway | Sign out anyway | फिर भी साइन आउट करें |
 | Saving | Saving your progress… | आपकी प्रोग्रेस सेव हो रही है… |
@@ -607,7 +608,7 @@ No name field, no school or city question, no pet sheet in either form.
 **States:**
 - **Default:** body, the all-devices switch, Sign out.
 - **Saving:** after tapping Sign out while online with a small outbox, the button shows its spinner and "Saving your progress…" until the flush finishes (then sign-out continues) or fails (then the unsynced variant).
-- **Unsynced** (offline, or the flush failed): the warning card, [Stay signed in] (primary, returns to SET-02), [Sign out anyway] (destructive), [Cancel]. Only lessons are counted in the question; reviews appear in the counts line. With 0 lessons the question reads "{m} reviews haven't saved yet. Stay signed in until they do?" / "{m} रिव्यू अभी सेव नहीं हुए हैं। जब तक सेव न हों, साइन इन रहें?"
+- **Unsynced** (offline, or the flush failed): the warning card, [Stay signed in] (primary, returns to SET-02), [Sign out anyway] (destructive), [Cancel]. Only lessons are counted in the question; reviews appear in the counts line. With 0 lessons the question reads "{m} reviews haven't saved yet. Stay signed in until they do?" / "{m} रिव्यू अभी सेव नहीं हुए हैं। जब तक सेव न हों, साइन इन रहें?" With 0 lessons and 0 reviews but other unsent events, the counts line reads the "Unsynced other" copy.
 - **Pro:** no difference (Pro stays on the account).
 - **Managed child:** never shown (no sign-out for children; Parent mode handles it).
 - **Guest:** never shown (SET-02 shows "Erase this phone's progress" instead, which uses this sheet's layout with the erase copy below).

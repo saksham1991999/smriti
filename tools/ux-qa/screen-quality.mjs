@@ -57,7 +57,7 @@ for (const file of readdirSync(join(root, "docs", "ux"))) {
 }
 
 function stateApplicability(section) {
-  const explicit = section.match(/\*\*States:\*\*\s*([^\n]+)/i)?.[1] ?? "";
+  const explicit = section.match(/\*\*States:\*\*\s*([\s\S]*?)(?=\n\s*\n|\n\*\*[^\n]*?:\*\*|$)/i)?.[1] ?? "";
   const text = explicit.toLowerCase();
   const result = Object.fromEntries(states.map((state) => [state, "not_applicable"]));
   result.ready = "required";
@@ -65,7 +65,7 @@ function stateApplicability(section) {
   if (/\bempty\b|no results|nothing yet|none yet/.test(text)) result.empty = "required";
   if (/\berror\b|try again|failed/.test(text)) result.error = "required";
   if (/\boffline\b|without internet|needs internet/.test(text)) result.offline = "required";
-  if (/\bpro\b|paywall|locked/.test(text)) result.proLocked = "required";
+  if (/\bpro\b[^;.\n]*\b(?:gated|lapsed)\b|\bunlock with pro\b|\bpro[- ]only\b|\bsee pro\b|(?<!\bno )\bpro (?:chip|badge)s?\b|\block (?:card|badges?)\b|\bshows the upsell\b|\bopens? (?:the )?pay-01\b|\bpay-01 (?:first|trigger)\b|\bp2\b/.test(text)) result.proLocked = "required";
   if (/guardian|minor|under-18|under 18/.test(text)) result.minorGuardianGate = "required";
   if (/permission denied|permission ask|camera permission|microphone permission/.test(text)) result.permissionDenied = "required";
   if (/signed out|session ended|logged out/.test(text)) result.signedOut = "required";
@@ -80,10 +80,12 @@ function specValue(section, label, fallback) {
 
 function analyticsEvents(section) {
   const events = new Set();
+  const token = /`([a-z][a-z0-9]*(?:_[a-z0-9]+)+)\s*`/g;
   for (const line of section.matchAll(/^\*\*Analytics:\*\*([^\n]*)/gim)) {
-    for (const match of line[1].matchAll(/`([a-z][a-z0-9_]+)`/g)) {
-      if (analyticsCatalogue.has(match[1])) events.add(match[1]);
-    }
+    const text = line[1].replace(/\{[^}]*\}/g, "");
+    // Names in parentheses are often properties, so keep them only when the catalogue knows them.
+    for (const match of text.replace(/\([^)]*\)/g, "").matchAll(token)) events.add(match[1]);
+    for (const match of text.matchAll(token)) if (analyticsCatalogue.has(match[1])) events.add(match[1]);
   }
   return [...events];
 }
@@ -114,6 +116,7 @@ for (const line of screenIndex.split("\n")) {
     deepLinks: [...spec.matchAll(/(?:`|\s)(\/(?:[A-Za-z0-9_{}?=&.-]+(?:\/[A-Za-z0-9_{}?=&.-]+)*))/g)].map((match) => match[1]),
     redirect,
     analyticsEvents: analyticsEvents(spec),
+    undeclaredAnalyticsEvents: analyticsEvents(spec).filter((event) => !analyticsCatalogue.has(event)),
     assetSlots: ["subject", "pet", "neutral"],
     states: stateApplicability(spec),
     hasMock: false,
@@ -143,8 +146,6 @@ for (const screen of screens) {
   screen.mockVariants = mockCounts.get(screen.id) ?? 0;
   screen.hasMock = screen.mockVariants > 0;
   if (!screen.hasMock) screen.contractFrame = `ux-contract-frames.html#${screen.id}`;
-  screen.entryRoutes = [screen.entryPath];
-  screen.exitRoutes = screen.deepLinks;
   screen.sourceCoverage = { mobile: sourceReferences.mobile.get(screen.id) ?? 0, web: sourceReferences.web.get(screen.id) ?? 0, referenced: Boolean(sourceReferences.mobile.get(screen.id) || sourceReferences.web.get(screen.id)) };
   screen.implementationStatus = screen.sourceCoverage.referenced ? "source_referenced" : screen.contractFrame ? "contract_only" : screen.hasMock ? "mock_only" : "untracked";
 }
